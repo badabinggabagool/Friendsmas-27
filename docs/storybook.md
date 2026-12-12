@@ -11,7 +11,11 @@ M's outline from Nov 19, the story the game is moving to. The pie heist and all 
 1. **The void.** Regis floats in the abyss, wondering where he is. Thinking back, he remembers losing to that game show contestant. Now he has to work out where he is.
 2. **The rooms.** He lands in the first location, and the game begins. Then come puzzle rooms, flashbacks to moments of his life, random encounters that make him reflect, and challenges and battles.
 3. **The realization.** It all builds to him realizing that his friends and love matter more than money.
-4. **The ending.** He ends up in a room full of his friends and his wife, who takes him back, or is glad he's nicer to her.
+4. **The ending.** He ends up in a room full of his friends and his wife, Joy, who takes him back, or is glad he's nicer to her.
+
+Decided so far:
+
+- Joy, from the rooftop, is Regis's wife (Dec 12, 2026).
 
 ## Who's talking
 
