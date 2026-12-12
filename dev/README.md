@@ -14,7 +14,7 @@ project doc `claude/pie-heist-code-guide.md`.
 
 The game itself is a folder: `index.html` (the code and styles), `script.js` (every word, with
 `[voices]` for who is talking), `lib/cannon-es.js` (the physics library) and `art/` (pictures,
-such as Joy's four faces). The page loads the others itself, online or opened straight from disk.
+such as Joy's faces). The page loads the others itself, online or opened straight from disk.
 
 ## Getting set up in a new chat
 

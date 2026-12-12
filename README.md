@@ -22,7 +22,8 @@ It runs in any web browser. Nothing to install.
 | `index.html` | The game: all the code and styles. |
 | `script.js` | Every word the game shows, room by room, in play order. Edit the words here without touching code; the notes at the top explain how. |
 | `lib/cannon-es.js` | The physics library behind the castle battle and the snow fort (MIT licence, kept as is). |
-| `art/` | Joy's four faces for the dating sim: neutral, smile, pout and blush. |
+| `art/` | Joy's faces for the dating sim. The game uses four so far: neutral, smile, pout and blush. The other 21, like `cheeky.webp`, are ready but not in the game yet. |
+| `extra images/` | The full-size originals of those 21 faces, as transparent PNGs. |
 | `dev/` | Tools for checking and packaging the game. `dev/README.md` explains each one. |
 | `download/friendsmas-pie-heist.html` | The whole game in one file, made from the files above with `node dev/bundle.js download/friendsmas-pie-heist.html`. |
 | `docs/pie-heist-code-guide.md` | A map of the code: where each room and system lives, and the house rules for changing it. |

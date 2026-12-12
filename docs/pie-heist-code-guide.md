@@ -4,7 +4,7 @@ A one-page map of the Friendsmas 2027 game code for any chat that works on it. R
 
 ## Where everything lives
 
-- **The game:** the artifact "Friendsmas Pie Heist" (slug `dbfa268d-5427-4c5a-9b6c-98e91aea3aaf`, https://claude.ai/artifact/UAVk2rdeVBmULDF48gst1c). The game is a folder: `index.html` (the code and styles), `script.js` (every word), `lib/cannon-es.js` (the physics library), `art/` (pictures: Joy's four faces so far) and a `dev/` folder of tools. The page loads the others itself, online or opened straight from disk. For one file to download or share, run `node dev/bundle.js` (see "Checking and publishing").
+- **The game:** the artifact "Friendsmas Pie Heist" (slug `dbfa268d-5427-4c5a-9b6c-98e91aea3aaf`, https://claude.ai/artifact/UAVk2rdeVBmULDF48gst1c). The game is a folder: `index.html` (the code and styles), `script.js` (every word), `lib/cannon-es.js` (the physics library), `art/` (pictures: Joy's faces, four of them in the game so far) and a `dev/` folder of tools. The page loads the others itself, online or opened straight from disk. For one file to download or share, run `node dev/bundle.js` (see "Checking and publishing").
 - **Story and rules:** the docs "Friendsmas 2027 Storybook" and "Pie Heist Room Rulebook".
 - **Path map:** the whiteboard "Pie Heist Path Map" (slug `486e8d32-83f6-46e0-809b-f0240e5a0b5f`), kept in step with the game by `dev/pathmap.js`.
 
@@ -29,6 +29,7 @@ Regis is the game show host in the gold tie, and he is the one you play. The scr
 | `script.js` | **The script.** Every word the game shows, as `key: text` lines in `[sections]`, in play order, as plain text wrapped in one line of code at the very top and one at the very bottom. Its header explains the format. `[voices]`, first, lists who can talk (see the house rules). |
 | `lib/cannon-es.js` | cannon-es, the physics library behind the castle battle and the snow fort, minified, with its MIT licence. Never edit or print it. |
 | `art/neutral.webp`, `art/happy.webp`, `art/pouting_blush.webp`, `art/flustered_blush.webp` | Joy, the dating sim's character, one picture per face (the code calls them neutral, smile, pout and blush): M's own art cut out of its white background. `VN_FACES` names them, `vnArt()` places them where she stands, and the CSS shows the current face. To swap one, cut the new picture out the same way and keep the same size and pose (1008 x 1792 source, shown 252 x 448 in the painting). |
+| The other 21 pictures in `art/` | More of Joy's faces, named by emotion, like `art/cheeky.webp` and `art/angry_blush.webp`, and not in the game yet. Each comes from the transparent PNG of the same name in `extra images/` (1008 x 1792), resized to 800 x 1422 like the four above and saved as WebP at quality 80 with exact transparency, about 190 KB each. To give Joy one, add it to `VN_FACES` and to the CSS rule that shows the current face (search for `data-f~=`), add its name to the faces listed in the script's notes, and start a line with `joy.` and that name. Every picture in `VN_FACES` goes into the one-file download, about 250 KB each. |
 
 ## index.html, top to bottom
 
