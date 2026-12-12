@@ -63,7 +63,7 @@ node dev/bundle.js path/to/out.html   # or anywhere
 ```
 
 It puts `script.js` and the library inside the page and turns each picture the code names, like
-`'art/joy-smile.webp'`, into a data: address. To check the bundle plays the same, run
+`'art/happy.webp'`, into a data: address. To check the bundle plays the same, run
 `node dev/check.js path/to/out.html --only=script,text,rooms,play`. The `edit` check needs the
 folder, so it does not run on a bundle.
 

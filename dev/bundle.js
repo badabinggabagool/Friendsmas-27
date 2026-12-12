@@ -6,7 +6,7 @@
      node dev/bundle.js                    writes friendsmas-pie-heist.html beside the game's folder
      node dev/bundle.js path/to/out.html   writes it there
    Every <script src="..."> goes inside the page, and every picture in art/ that the code names
-   (like 'art/joy-smile.webp') becomes a data: address. The game itself is not changed.
+   (like 'art/happy.webp') becomes a data: address. The game itself is not changed.
    ========================================================================= */
 const fs = require('fs'), path = require('path');
 const HOME = path.join(__dirname, '..');
