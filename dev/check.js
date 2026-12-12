@@ -1,0 +1,736 @@
+#!/usr/bin/env node
+/* =========================================================================
+   THE PIE HEIST CHECKS. One command runs all of them:
+     node dev/check.js                      checks the index.html next to dev/
+     node dev/check.js path/to/game.html    checks another copy
+     --only=script,text                     runs just those
+     --accept                               saves the game's text as the new baseline
+
+   script  Every line the code asks for is in the script, and every script line is used. The game's
+           other files load: its words (script.js), the physics library and Joy's pictures.
+   text    Every line the game shows, room by room, compared with dev/baseline.txt.
+           After a planned wording change, read the differences, then run again with --accept.
+   play    Two full games from the title screen to the ending, on a phone and a laptop, checking
+           that no room makes the page scroll sideways. Each room is played by its type's entry in
+           PLAYERS below, so a new kind of room needs one.
+   order   The running order: Start, with no names to type, opens on the recap, then The Void, then
+           the first room, each room flowing straight into the next with no turns or pass screens;
+           the last room leads into The Finale, then the ending. The room select lists the main
+           path in order and comes back to a room by its name.
+   rooms   Every room in the room select opens without errors, and the ` key comes back.
+   edit    Editing the script changes the game the way the script's own notes say it will, including
+           saying who is talking with a name from [voices].
+   castle  The castle battle: castles stand until hit, shots knock blocks loose, the kid takes turns,
+           a battle ends, and the room hands its 3D context back each time it closes.
+   fling   The snow fort: the fort stands until hit, the Space key and a drag on the picture both
+           fire, four fruitcakes end the room with the right prize or cost, and leaving lets go.
+   jungle  The jungle, not on the path yet: it fills the window on a laptop and a phone, keeps
+           moving, and its spots light up and say their lines by mouse and by keyboard. Taking the
+           monkey statue asks run or wait: waiting brings the jaguar and its pet-or-leave question,
+           running fades to the lake. Both also open from the room select. A phone pans to a spot
+           off the edge and turns to face the jaguar, and reduced motion skips the fade and the wait.
+   mmo     FriendScape, the old online game, not on the path yet: its window fits a laptop and a phone
+           and keeps moving. Pointing at someone names the first option in the corner, a right-click
+           lists them all, and the whole quest plays by mouse and keyboard: the newbie asks for a fire,
+           a tree gives logs, the logs light, the cracker pulls, and keeping or taking the hat both
+           end the room. The Wilderness warns, then kills you a heart down. Reduced motion too.
+   map     The path map's record (dev/board.json) shows every room the game has, by its current
+           name. When this fails, sync the map: see dev/README.md.
+
+   Needs Node and Playwright (npm i playwright, then npx playwright install chromium if the
+   machine has no Chrome). Exits with 1 if anything failed.
+   ========================================================================= */
+const fs = require('fs'), os = require('os'), path = require('path');
+const args = process.argv.slice(2);
+const GAME = path.resolve(args.find(a => !a.startsWith('--')) || path.join(__dirname, '..', 'index.html'));
+const ONLY = (args.find(a => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean);
+const ACCEPT = args.includes('--accept');
+const BASELINE = path.join(__dirname, 'baseline.txt');
+
+function playwright(){
+  for (const m of ['playwright', '/opt/npm-tools/node_modules/playwright']) { try { return require(m); } catch (e) {} }
+  console.error('Playwright is missing. Run: npm i playwright'); process.exit(2);
+}
+const CHROME = ['/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].find(f => fs.existsSync(f));
+
+const results = [];
+const expect = (section, name, ok, got = '') => { results.push({ section, name, ok: !!ok, got: String(got).slice(0, 3000) }); return !!ok; };
+
+/* Open the game in a fresh tab. Options: viewport, still (reduced motion), random (a fixed Math.random),
+   file (another copy of the page). Errors and warnings from the page collect in g.problems. */
+async function open(browser, o = {}){
+  const ctx = await browser.newContext({ viewport: o.viewport || { width: 1280, height: 720 }, reducedMotion: o.still ? 'reduce' : 'no-preference' });
+  const page = await ctx.newPage(); page.setDefaultTimeout(9000);
+  if (o.random !== undefined) await page.addInitScript(r => { Math.random = () => r; }, o.random);
+  const problems = [];
+  page.on('pageerror', e => problems.push('error: ' + e.message));
+  page.on('console', m => { if (['warning', 'error'].includes(m.type()) && !/fonts|ERR_|Failed to load|GL Driver Message/.test(m.text())) problems.push(m.type() + ': ' + m.text()); });
+  await page.goto('file://' + (o.file || GAME)); await page.waitForTimeout(300);
+  const g = {
+    page, ctx, problems,
+    txt: sel => page.evaluate(s => { const e = document.querySelector(s); return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; }, sel),
+    phase: () => page.evaluate(() => S.phase),
+    async jump(id, a = {}){                         // through the room select, by the room's id
+      if (await g.phase() !== 'debug'){
+        await page.evaluate(() => document.activeElement && document.activeElement.blur());
+        await page.keyboard.press('Backquote'); await page.waitForTimeout(80);
+      }
+      for (const [k, v] of [['buddy', a.buddy || ''], ['hearts', a.hearts || 3], ['bag', a.bag || 'empty']]) await page.click(`.segbtn[data-key="${k}"][data-v="${v}"]`);
+      const b = await page.$(`.dbg__room[data-room="${id}"]`);
+      if (!b) throw new Error('no room with id ' + id);
+      await b.click(); await page.waitForTimeout(150);
+    },
+    async rescue(){                                 // if the fake game over is up, mash until the player is back up
+      if (!(await page.evaluate(() => over.busy))) return false;
+      await page.waitForSelector('#pull');
+      for (let i = 0; i < 16 && !(await page.$('#resume')); i++) await page.click('#pull').catch(() => {});
+      await page.waitForSelector('#resume:not([disabled])'); await page.click('#resume'); await page.waitForTimeout(100);
+      return true;
+    }
+  };
+  return g;
+}
+
+/* ---------------------------------------------------------------- script */
+async function checkScript(browser){
+  const g = await open(browser);
+  const r = await g.page.evaluate(() => {
+    const code = [...document.scripts].filter(s => !s.type).map(s => s.textContent).join('\n');
+    const named = new Set();
+    for (const m of code.matchAll(/\b(?:words|wordList|wordAt)\('([a-z0-9_.-]+)'/g)) if (!m[1].endsWith('.')) named.add(m[1]);
+    for (const m of code.matchAll(/\bplural\('([a-z0-9_.-]+)'/g)) named.add(m[1]).add(m[1] + '.one');
+    // lines the code finds by a pattern instead of by name
+    const used = new Set(named), sec = n => SCRIPT.sections[n] || [], QUIZ = ['question', 'option', 'right', 'wrong'];
+    ROOMS.concat(TEST_ROOMS).forEach(t => sec(t.id).forEach(({ key }) => { if (ROOM_KEYS.includes(key) || QUIZ.includes(key)) used.add(t.id + '.' + key); }));
+    Object.entries(DEST).forEach(([id, d]) => ['title', 'tease'].concat(d.dead ? ['intro', 'exit', 'exit.cat', 'exit.pigeon'].concat(d.hots.map(h => h.id)) : [])
+      .forEach(k => used.add(id + '.' + k)));
+    Object.values(MAZE_DEAD_ENDS).forEach(k => used.add('maze.' + k));
+    sec('rooftop.scene').forEach(({ key }) => used.add('rooftop.scene.' + key));
+    sec('voices').forEach(({ key }) => used.add('voices.' + key));
+    VN_CHOICES.forEach(c => sec('rooftop.' + c.k).forEach(({ key }) => { if (['choice', 'route'].includes(key) || key.startsWith('joy')) used.add('rooftop.' + c.k + '.' + key); }));
+    const have = Object.keys(SCRIPT.lines);
+    // a lower-case name and a colon at the start of a line's words names who is talking: it must be in [voices]
+    const unknown = [];
+    Object.entries(SCRIPT.lines).forEach(([k, list]) => list.forEach(text => { const m = /^([a-z]+)(?:\.[a-z]+)?:/.exec(text); if (m && !(m[1] in VOICES)) unknown.push(k + ': ' + m[1]); }));
+    sec('rooftop.scene').forEach(({ key }) => { const n = key.split('.')[0]; if (n !== 'buddy' && !(n in VOICES)) unknown.push('rooftop.scene: ' + n); });
+    return { missing: [...named].filter(k => !SCRIPT.lines[k]), unused: have.filter(k => !used.has(k)), unknown, keys: have.length, sections: Object.keys(SCRIPT.sections).filter(Boolean).length };
+  });
+  expect('script', `every line the code asks for is in the script (${r.keys} names in ${r.sections} sections)`, !r.missing.length, 'missing: ' + r.missing.join(', '));
+  expect('script', 'every line in the script is used somewhere', !r.unused.length, 'unused: ' + r.unused.join(', '));
+  expect('script', 'everyone a line says is talking is in [voices]', !r.unknown.length, 'not in [voices]: ' + r.unknown.join(', '));
+  expect('script', 'the page loads with no errors or warnings', !g.problems.length, g.problems.join('\n'));
+  const lost = await g.page.evaluate(async () => {
+    const out = [];
+    if (typeof SCRIPT_TEXT !== 'string') out.push('script.js');
+    if (typeof CANNON !== 'object') out.push('lib/cannon-es.js');
+    for (const src of Object.values(VN_FACES)){
+      const ok = await new Promise(done => { const im = new Image(); im.onload = () => done(im.naturalWidth > 0); im.onerror = () => done(false); im.src = src; });
+      if (!ok) out.push(src);
+    }
+    return out;
+  });
+  expect('script', "the game's other files all load: its words, the physics library and Joy's pictures", !lost.length, 'missing: ' + lost.join(', '));
+  await g.ctx.close();
+}
+
+/* ---------------------------------------------------------------- text */
+function changes(a, b){                             // what was taken out (-) and put in (+), in order
+  const n = a.length, m = b.length, L = Array.from({ length: n + 1 }, () => new Int32Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const out = [];
+  for (let i = 0, j = 0; i < n || j < m;){
+    if (i < n && j < m && a[i] === b[j]){ i++; j++; }
+    else if (j < m && (i === n || L[i][j + 1] >= L[i + 1][j])) out.push('+ ' + b[j++]);
+    else out.push('- ' + a[i++]);
+  }
+  return out;
+}
+async function checkText(browser){
+  const { lines, errors } = await require('./harvest.js')(browser, GAME);
+  expect('text', 'the tour of every room ran with no errors or warnings', !errors.length, errors.join('\n'));
+  const steady = list => list.filter(l => l && !l.startsWith('~'));
+  if (ACCEPT){
+    fs.writeFileSync(BASELINE, lines.join('\n') + '\n');
+    return expect('text', `saved ${lines.length} lines as the new baseline`, true);
+  }
+  if (!fs.existsSync(BASELINE)) return expect('text', 'dev/baseline.txt exists (run with --accept to make one)', false);
+  const d = changes(steady(fs.readFileSync(BASELINE, 'utf8').split('\n')), steady(lines));
+  expect('text', `all ${steady(lines).length} lines of text match the baseline`, !d.length,
+    d.slice(0, 40).join('\n') + (d.length > 40 ? `\n...and ${d.length - 40} more` : '') + '\nIf these changes were planned, run again with --accept.');
+}
+
+/* ---------------------------------------------------------------- play */
+/* How a full game plays each type of room. A new type of room needs an entry here. */
+const PLAYERS = {
+  async placeholder(){},                             // a stand-in room: nothing to do but move on
+  async trivia(g, t, run){ await g.page.keyboard.press(String((run.right ? t.answers[0] : (t.answers[0] + 1) % 4) + 1)); },
+  async timing(g){ await g.page.click('#stop'); },
+  async shed(g){ for (const s of ['[data-hot=rug]', '#keybtn', '[data-hot=door]']) await g.page.click(s); },
+  async alley(g, t, run){
+    const p = g.page;
+    if (run.branch === 'bin'){ await p.keyboard.press('1'); await p.click('#lid'); return; }
+    await p.keyboard.press('2');
+    for (let i = 0; i < 4 && !(await p.$('#next')); i++){ await g.rescue(); await p.click('[data-g=higher]'); }
+  },
+  async portal(g, t, run){
+    const p = g.page;
+    if (!run.portals++){                            // first visit: a dead end, then the cave and the yeti
+      await p.click('[data-hot=party]'); await p.click('#enter'); await p.click('#back');
+      await p.click('[data-hot=cave]'); await p.click('#enter'); await p.click('[data-hot=tunnel]'); await p.keyboard.press('1');
+      return;
+    }
+    await p.click('[data-hot=kitchen]'); await p.click('#enter'); await p.click('[data-hot=oven]');   // then the pattern game
+    await p.waitForSelector('.pad:not([disabled])');
+    const seq = await p.evaluate(() => Math.floor(Math.random() * 4));   // Math.random is fixed in these runs
+    for (let i = 0; i < 4; i++) await p.click(`.pad--${seq}`);
+  },
+  async dating(g, t, run){
+    const p = g.page;
+    await p.waitForTimeout(1300);
+    for (let n = 0; n < 30 && !(await p.$('#vnchoices:not([hidden]) .vn__choice')); n++) await p.click('#vnbox');
+    await p.click(`.vn__choice[data-n="${run.route}"]`);
+    for (let n = 0; n < 8 && !(await p.$('#vnend')); n++) await p.click('#vnbox');
+    await p.click('#vnend');
+  },
+  async triviaroom(g, t, run){
+    for (const a of t.answers){ await g.rescue(); await g.page.keyboard.press(String((run.right ? a : (a + 1) % 4) + 1)); await g.page.waitForTimeout(60); }
+  },
+  async maze(g){
+    const p = g.page;
+    await p.evaluate(() => Object.assign(mazeDebug.me, { x: MAZE_PORTAL.x, y: MAZE_PORTAL.y - 1.9, a: Math.PI / 2 }));   // facing the portal's corridor
+    await p.keyboard.down('ArrowUp'); await p.waitForSelector('#next'); await p.keyboard.up('ArrowUp');
+  },
+  async vault(g, t, run){
+    const p = g.page;
+    for (const h of await p.evaluate(() => VAULT_HOTS.map(v => v.id).filter(id => id !== 'mirror' && id !== 'boxes'))) await p.click(`[data-hot=${h}]`);
+    await p.click('[data-hot=mirror]'); await p.click('#remember');
+    for (let i = 0; i < 12 && await p.$('#fwd'); i++) await p.click('#fwd');
+    await p.keyboard.press(String(run.self));
+  },
+  async castle(g){                                // a fast battle: good lobs at the kid's chest until it ends
+    const p = g.page;
+    await p.evaluate(() => { castleDebug.speed = 8; });
+    for (let i = 0; i < 600 && !(await p.$('#next')); i++){
+      if (await p.evaluate(() => castleDebug.state === 'aim')) await p.evaluate(() => castleDebug.shoot(castleDebug.solve(0.6)));
+      await g.rescue();
+      await p.waitForTimeout(100);
+    }
+  },
+  async fling(g){                                 // aimed shots at the snowmen, sped up, until the room ends
+    const p = g.page;
+    await p.evaluate(() => { flingDebug.speed = 8; });
+    for (let i = 0; i < 600 && !(await p.$('#next')); i++){
+      if (await p.evaluate(() => flingDebug.state === 'aim'))
+        await p.evaluate(() => flingDebug.shoot(flingDebug.solve(0, 0.45) || flingDebug.solve(0, 0.8) || { angle: 0.5, power: 0.8 }));
+      await g.rescue();
+      await p.waitForTimeout(100);
+    }
+  },
+  async stash(g){
+    const p = g.page;
+    for (let i = 0; i < 3 && !(await p.$('#next')); i++){ await g.rescue(); const b = await p.$('.giftbtn[data-i]'); if (b) await b.click(); await p.waitForTimeout(60); }
+  }
+};
+async function checkPlay(browser){
+  for (const run of [
+    { name: 'phone', viewport: { width: 390, height: 760 }, branch: 'bin', route: 2, right: true, self: 2 },
+    { name: 'laptop', viewport: { width: 1280, height: 720 }, branch: 'door', route: 1, right: false, self: 1 }]){
+    const g = await open(browser, { viewport: run.viewport, random: 0.5 }), p = g.page;
+    run.portals = 0;
+    const rooms = await p.evaluate(() => ROOMS.map(t => ({ id: t.id, type: t.type, answers: t.questions.map(q => q.answer) })));
+    let stuck = '', at = '';
+    const wide = [];
+    try {
+      await p.click('button[type=submit]');
+      for (const t of rooms){
+        at = t.id;
+        if (!PLAYERS[t.type]){ stuck = `no player for room type "${t.type}" (${t.id}): add one to PLAYERS in dev/check.js`; break; }
+        const here = await p.evaluate(() => S.room);
+        await PLAYERS[t.type](g, t, run);
+        if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) wide.push(t.id);
+        await g.rescue();
+        const moved = await p.evaluate(was => S.phase !== 'play' || S.room !== was, here);   // some rooms, like the dating sim, move on by themselves
+        if (!moved){ await p.waitForSelector('#next'); await p.click('#next'); }
+      }
+    } catch (e) { stuck = `stopped during ${at}: ${e.message.split('\n')[0]}`; }
+    const phase = await g.phase();
+    expect('play', `${run.name}: a full game reaches the ending (${rooms.length} rooms)`, !stuck && phase === 'win', stuck || 'ended in phase ' + phase);
+    expect('play', `${run.name}: no room makes the page scroll sideways`, !wide.length, 'too wide during: ' + wide.join(', '));
+    expect('play', `${run.name}: no errors or warnings on the way`, !g.problems.length, g.problems.join('\n'));
+    await g.ctx.close();
+  }
+}
+
+/* ---------------------------------------------------------------- order */
+async function checkOrder(browser){
+  const g = await open(browser), p = g.page;
+  const w = (k, v = {}) => p.evaluate(([k, v]) => words(k, v), [k, v]);
+  const look = () => p.evaluate(() => ({ phase: S.phase, id: (ROOMS[S.room] || {}).id, top: (document.querySelector('#stage .eyebrow') || {}).textContent || '',
+    title: (document.getElementById('roomtitle') || {}).textContent || '', frame: (document.querySelector('.bgslot') || {}).textContent || '',
+    button: (document.getElementById('next') || {}).textContent || '' }));
+  const fields = await p.$$eval('#stage input, #stage textarea', x => x.length);
+  const lede = await g.txt('.lede');
+  await p.keyboard.press('Enter'); await p.waitForTimeout(80);   // the Start button has focus
+  const a = await look();
+  await p.click('#next'); await p.waitForTimeout(80);
+  const b = await look();
+  await p.click('#next'); await p.waitForTimeout(80);
+  const c = await look();
+  const first = await p.evaluate(() => ROOMS[2]);
+  expect('order', 'the title screen asks for no names, and Start (Enter works) opens on Previously on Friendsmas',
+    !fields && !/turn/i.test(lede) && a.phase === 'play' && a.id === 'previously' && a.top === await w('previously.kind') && a.title === await w('previously.title')
+    && a.frame.includes(a.title) && a.button === await w('room.next'), JSON.stringify({ fields, lede, a }));
+  expect('order', 'Continue goes on to The Void, and from there straight into the first room, with its kind above its title',
+    b.id === 'void' && b.title === await w('void.title') && b.top === await w('void.kind') && b.button === await w('room.next')
+    && c.phase === 'play' && c.id === first.id && c.top === first.kind && c.title === first.title, JSON.stringify({ b, c }));
+
+  await g.jump('stash');
+  for (let i = 0; i < 3 && !(await p.$('#next')); i++){ await g.rescue(); const box = await p.$('.giftbtn[data-i]'); if (box) await box.click(); await p.waitForTimeout(60); }
+  const d = await look();
+  await p.click('#next'); await p.waitForTimeout(80);
+  const e = await look();
+  await p.click('#next'); await p.waitForTimeout(80);
+  const end = await g.phase();
+  expect('order', 'the last room leads into The Finale, and The Finale into the ending',
+    d.id === 'stash' && d.button === await w('room.next') && e.id === 'finale' && e.top === await w('finale.kind') && e.title === await w('finale.title')
+    && e.button === await w('room.last') && end === 'win', JSON.stringify({ d, e, end }));
+  await p.click('#again'); await p.waitForTimeout(80);
+  const f = await look();
+  expect('order', 'Play again starts over at Previously on Friendsmas', f.phase === 'play' && f.id === 'previously', JSON.stringify(f));
+
+  await p.keyboard.press('Backquote'); await p.waitForTimeout(80);
+  const list = await p.evaluate(() => ({ order: [...document.querySelectorAll('.dbg__grid')[0].querySelectorAll('.dbg__room')].map(b => b.dataset.room),
+    want: ROOMS.map(t => t.id), numbered: [...document.querySelectorAll('.dbg__room')].filter(b => /^\d+ · /.test(b.textContent)).length,
+    ending: (document.querySelector('.dbg__room[data-room="ending"]') || {}).textContent }));
+  expect('order', 'the room select lists the main path in order, with no turn numbers, and the ending by its name',
+    JSON.stringify(list.order) === JSON.stringify(list.want) && !list.numbered && list.ending === await w('ending.title'), JSON.stringify(list));
+  await g.jump('void'); await p.waitForTimeout(60);
+  await p.keyboard.press('Backquote'); await p.waitForTimeout(80);
+  const back = await g.txt('#dbgback');
+  await p.click('#dbgback'); await p.waitForTimeout(80);
+  const again = await look();
+  expect('order', 'opened from a room, the room select offers to go back to it by name, and does', back === 'Back to ' + await w('void.title') && again.id === 'void' && again.phase === 'play', JSON.stringify({ back, again }));
+  expect('order', 'no errors or warnings', !g.problems.length, g.problems.join('\n'));
+  await g.ctx.close();
+}
+
+/* ---------------------------------------------------------------- rooms */
+async function checkRooms(browser){
+  const g = await open(browser, { random: 0.5 }), p = g.page;
+  await p.click('#todebug'); await p.waitForTimeout(150);
+  const rooms = await p.evaluate(() => [...document.querySelectorAll('.dbg__room')].map(b => ({ id: b.dataset.room, label: b.textContent })));
+  expect('rooms', `the room select lists ${rooms.length} rooms, each with its own id`, rooms.length && rooms.every(r => r.id) && new Set(rooms.map(r => r.id)).size === rooms.length, JSON.stringify(rooms));
+  const bad = [];
+  for (const r of rooms){
+    const before = g.problems.length;
+    try {
+      await g.jump(r.id);
+      if (r.id === 'gameover') await g.rescue();
+      const phase = await g.phase(), want = { arena: 'arena', ending: 'win', title: 'title' }[r.id] || 'play';
+      if (phase !== want) bad.push(`${r.id}: opened as ${phase}, not ${want}`);
+      if (/dead end/.test(r.label) && !(await p.$('#back'))) bad.push(`${r.id}: no way back out`);
+    } catch (e) { bad.push(`${r.id}: ${e.message.split('\n')[0]}`); }
+    if (g.problems.length > before) bad.push(`${r.id}: ${g.problems.slice(before).join(' / ')}`);
+  }
+  expect('rooms', 'every room opens without errors, and the ` key comes back each time', !bad.length, bad.join('\n'));
+  await g.jump('alley', { buddy: 'pigeon', hearts: 1, bag: 'all' });
+  const st = await p.evaluate(() => ({ buddy: S.buddy, hearts: S.hearts, items: S.items.length, all: Object.keys(ITEMS).length }));
+  expect('rooms', 'arriving with a companion, one heart and every item works', st.buddy === 'pigeon' && st.hearts === 1 && st.items === st.all, JSON.stringify(st));
+  await g.jump('arena'); await p.waitForTimeout(400);
+  const x0 = await p.evaluate(() => arenaDebug.player.x);
+  await p.keyboard.down('ArrowRight'); await p.waitForTimeout(450); await p.keyboard.up('ArrowRight');
+  const x1 = await p.evaluate(() => arenaDebug.player.x);
+  expect('rooms', 'in the Controller Room the arrow keys move the fighter', x1 > x0 + 20, `x ${Math.round(x0)} -> ${Math.round(x1)}`);
+  await p.keyboard.press('Backquote'); await p.waitForTimeout(100); await p.click('#dbgoff'); await p.waitForTimeout(100);
+  const off = await p.evaluate(() => ({ phase: S.phase, debug: !!S.debug, tabHidden: document.getElementById('dbgtab').hidden }));
+  expect('rooms', 'turning debug off goes back to the title and hides the Rooms tab', off.phase === 'title' && !off.debug && off.tabHidden, JSON.stringify(off));
+  await g.ctx.close();
+}
+
+/* ---------------------------------------------------------------- edit */
+async function checkEdit(browser){
+  const home = path.dirname(GAME);
+  const lines = fs.readFileSync(path.join(home, 'script.js'), 'utf8').split('\n');   // the words
+  const page = fs.readFileSync(GAME, 'utf8').split('\n');                           // the code, for the Trivia Room's picture setting
+  const find = (sec, key) => {                      // every "key:" line in [sec] of the script
+    let i = lines.findIndex(l => l.trim().toLowerCase() === `[${sec}]`);
+    if (i < 0) throw new Error(`no [${sec}] in the script`);
+    const out = [], re = new RegExp(`^\\s*${key.replace(/\./g, '\\.')}\\s*:`, 'i');
+    for (i++; i < lines.length && !/^\s*\[/.test(lines[i]) && !/^`/.test(lines[i]); i++) if (re.test(lines[i])) out.push(i);
+    if (!out.length) throw new Error(`no ${key}: line in [${sec}]`);
+    return out;
+  };
+  const value = i => lines[i].slice(lines[i].indexOf(':') + 1).trim();
+
+  const [ti] = find('snowman', 'title'), title = value(ti) + ', Again';
+  lines[ti] = 'title: ' + title;                                            // rename a room
+  const opts = find('snowman', 'option'), was = opts.findIndex(i => value(i).startsWith('*')), now = (was + 1) % opts.length;
+  lines[opts[was]] = 'option: ' + value(opts[was]).slice(1); lines[opts[now]] = 'option: *' + value(opts[now]);   // move the star
+  const win = value(find('snowman', 'win')[0]);
+  const wrong = find('triviaroom', 'wrong');                               // add a second question
+  lines[wrong[wrong.length - 1]] += '\nquestion: What falls in winter?\noption: Leaves\noption: *Snow\nright: "Snow. Obviously."\nwrong: "Snow, friend."';
+  const [wi] = find('shed', 'window'); lines[wi] = '';                     // delete a line
+  const [ci] = find('shed', 'crate.again'), crate = value(ci); lines[ci] = 'crate.again:    ' + crate + '   ';   // sloppy spacing
+  const scene = lines.findIndex(l => l.trim() === '[rooftop.scene]');      // capitals, and a new first line
+  lines[scene] = '[Rooftop.Scene]\nnarrator: A brand new opening line.';
+  const [pi] = find('waiting', 'plant'), plant = value(pi);                // a capital key, and an extra line
+  lines[pi] = 'Plant: ' + plant + '\nplant: The fern again. Still a fern.';
+  const [ni] = find('voices', 'joy'); lines[ni] = 'joy: Hinata';           // rename the speaker
+  const [di] = find('shed', 'door'), door = value(di); lines[di] = 'door: regis.thinks: ' + door;   // say who is talking
+  const [vi] = find('voices', 'regis.thinks'), thinking = value(vi);
+  const bg = page.findIndex(l => /id: 'triviaroom',.*background: ''/.test(l));    // give the Trivia Room a picture
+  if (bg < 0) throw new Error("no background: '' on the triviaroom room");
+  page[bg] = page[bg].replace("background: ''", "background: 'trivia-room.png'");
+  // the edited game goes in a folder of its own, with the same library and pictures
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pie-heist-edited-')), file = path.join(dir, 'index.html');
+  fs.writeFileSync(file, page.join('\n'));
+  fs.writeFileSync(path.join(dir, 'script.js'), lines.join('\n'));
+  for (const sub of ['lib', 'art']) fs.cpSync(path.join(home, sub), path.join(dir, sub), { recursive: true });
+
+  const g = await open(browser, { file, still: true }), p = g.page;
+  const say = () => g.txt('#dialog');
+  await g.jump('snowman');
+  expect('edit', 'a renamed room shows its new title', (await g.txt('#roomtitle')) === title, await g.txt('#roomtitle'));
+  await p.keyboard.press(String(now + 1));
+  expect('edit', 'moving the * changes the right answer', (await say()) === win, await say());
+  await g.jump('triviaroom');
+  expect('edit', "a room's background setting shows its picture", await p.$('#scene img.bgimg[src="trivia-room.png"]'), await p.evaluate(() => document.getElementById('scene').innerHTML.slice(0, 200)));
+  const right = await p.evaluate(() => ROOMS.find(t => t.id === 'triviaroom').questions[0].answer);
+  await p.keyboard.press(String(right + 1));
+  expect('edit', 'an added question block is asked next', (await say()).includes('What falls in winter?') && (await g.txt('#controls')).includes('Leaves'), await say());
+  await p.keyboard.press('2');
+  expect('edit', '...with its own answers and lines', (await say()).startsWith('"Snow. Obviously."'), await say());
+  await g.jump('shed');
+  await p.click('[data-hot="window"]'); await p.waitForTimeout(50);
+  expect('edit', 'a deleted line shows its name in brackets', (await say()) === '[shed.window]', await say());
+  expect('edit', '...and warns in the console', g.problems.some(w => w.includes('Missing script line: shed.window')), g.problems.join(' / '));
+  await p.click('[data-hot="crate"]'); await p.click('[data-hot="crate"]'); await p.waitForTimeout(50);
+  expect('edit', 'spaces around a line do not matter', (await say()) === crate, await say());
+  await p.click('[data-hot="door"]'); await p.waitForTimeout(50);
+  const voiced = await p.evaluate(() => { const d = document.getElementById('dialog'), q = s => (d.querySelector(s) || {}).textContent || ''; return { who: q('.dialog__who'), words: q('.dialog__words'), voice: d.dataset.voice, how: d.dataset.how }; });
+  expect('edit', "a name from [voices] at the start of a line shows that voice's name tag over the words",
+    voiced.who === thinking && voiced.words === door && voiced.voice === 'regis' && voiced.how === 'thinks', JSON.stringify(voiced));
+  await g.jump('rooftop'); await p.waitForTimeout(250);
+  expect('edit', 'section names ignore capitals, and a new first line plays first', (await g.txt('#vntext')) === 'A brand new opening line.', await g.txt('#vntext'));
+  for (let i = 0; i < 10 && !(await g.txt('#vnname')); i++){ await p.click('#vnbox'); await p.waitForTimeout(80); }
+  expect('edit', 'a renamed speaker shows on her name tag', (await g.txt('#vnname')) === 'Hinata', await g.txt('#vnname'));
+  await g.jump('waiting');
+  await p.click('[data-hot="plant"]'); await p.waitForTimeout(50); const first = await say();
+  await p.click('[data-hot="plant"]'); await p.waitForTimeout(50);
+  expect('edit', 'line names ignore capitals, and an added line plays on the next tap', first === plant && (await say()) === 'The fern again. Still a fern.', first + ' / ' + await say());
+  const other = g.problems.filter(w => !w.includes('shed.window') && !w.includes('trivia-room.png'));
+  expect('edit', 'no other errors or warnings', !other.length, other.join('\n'));
+  await g.ctx.close();
+
+  // give the narrator a name, and every line with no voice shows it
+  const [na] = find('voices', 'narrator'); lines[na] = 'narrator: The Spirit of Christmas';
+  fs.writeFileSync(path.join(dir, 'script.js'), lines.join('\n'));
+  const n = await open(browser, { file, still: true });
+  await n.jump('shed');
+  expect('edit', 'naming the narrator in [voices] puts that name over every line with no voice', (await n.txt('#dialog .dialog__who')) === 'The Spirit of Christmas', await n.txt('#dialog'));
+  await n.ctx.close();
+  fs.rmSync(dir, { recursive: true, force: true });
+}
+
+/* ---------------------------------------------------------------- castle */
+async function checkCastle(browser){
+  const g = await open(browser, { random: 0.5 }), p = g.page;
+  await g.jump('playroom'); await p.waitForTimeout(300);
+  const before = await p.evaluate(() => castleDebug.blocks());
+  await p.evaluate(() => castleDebug.wakeAll()); await p.waitForTimeout(3000);
+  const awake = await p.evaluate(() => castleDebug.blocks());
+  const drift = Math.max(...before.map((b, i) => Math.hypot(b[0] - awake[i][0], b[1] - awake[i][1], b[2] - awake[i][2])));
+  expect('castle', `both castles stand on their own with every block awake (${before.length} bodies)`, drift < 0.05, 'moved ' + drift.toFixed(3));
+  await p.evaluate(() => { castleDebug.speed = 6; castleDebug.shoot(castleDebug.solve(0.3)); });
+  for (let i = 0; i < 150 && await p.evaluate(() => castleDebug.state === 'flight'); i++) await p.waitForTimeout(100);
+  const hit = await p.evaluate(() => castleDebug.blocks());
+  const moved = awake.filter((b, i) => Math.hypot(b[0] - hit[i][0], b[1] - hit[i][1], b[2] - hit[i][2]) > 0.3).length;
+  const turn = await p.evaluate(() => ({ state: castleDebug.state, round: castleDebug.round }));
+  expect('castle', `a shot at the kid's castle knocks blocks loose (${moved}), then the kid takes a turn`, moved > 0 && turn.state === 'kid' && turn.round === 1, JSON.stringify(turn));
+  for (let i = 0; i < 600 && !(await p.$('#next')); i++){
+    if (await p.evaluate(() => castleDebug.state === 'aim')) await p.evaluate(() => castleDebug.shoot(castleDebug.solve(0.6)));
+    await g.rescue(); await p.waitForTimeout(100);
+  }
+  const done = await p.evaluate(() => ({ state: castleDebug.state, round: castleDebug.round, next: !!document.getElementById('next') }));
+  expect('castle', `the battle ends with a result and a Next button (round ${done.round})`, done.state === 'over' && done.next, JSON.stringify(done));
+  const seen = g.problems.length;
+  for (let i = 0; i < 18; i++) await g.jump('playroom');
+  expect('castle', 'opening the room 18 times in a row hands each 3D context back', g.problems.length === seen, g.problems.slice(seen).join('\n'));
+  expect('castle', 'no errors or warnings', !g.problems.length, g.problems.join('\n'));
+  await g.ctx.close();
+}
+
+/* ---------------------------------------------------------------- fling */
+async function checkFling(browser){
+  const g = await open(browser, { random: 0.5 }), p = g.page;
+  const st = () => p.evaluate(() => ({ state: flingDebug.state, used: flingDebug.used, standing: flingDebug.standing }));
+  const waitShot = async () => { for (let i = 0; i < 150 && (await st()).state === 'flight'; i++) await p.waitForTimeout(100); return st(); };
+  await g.jump('snowfort'); await p.waitForTimeout(300);
+  const before = await p.evaluate(() => flingDebug.things());
+  await p.evaluate(() => flingDebug.wakeAll()); await p.waitForTimeout(3000);
+  const awake = await p.evaluate(() => flingDebug.things());
+  const drift = Math.max(...before.map((b, i) => awake[i] ? Math.hypot(b[1] - awake[i][1], b[2] - awake[i][2]) : 99));
+  expect('fling', `the fort stands on its own with every piece awake (${before.length} pieces, ${(await st()).standing} snowmen)`,
+    drift < 0.05 && awake.length === before.length, 'moved ' + drift.toFixed(3));
+  await p.evaluate(() => { flingDebug.speed = 6; if (document.activeElement) document.activeElement.blur(); });
+  await p.keyboard.down('Space'); await p.waitForTimeout(400);
+  const charging = await p.evaluate(() => document.getElementById('fpow').style.width);
+  await p.keyboard.up('Space');
+  const fired = (await st()).state;
+  const one = await waitShot(), said = await g.txt('#dialog');
+  expect('fling', `holding Space fills the power bar (${charging}) and letting go flings a fruitcake, then the next one is ready`,
+    parseInt(charging) > 0 && fired === 'flight' && one.state === 'aim' && one.used === 1 && /Next fruitcake/.test(said), JSON.stringify({ charging, fired, one, said }));
+  const box = await p.locator('#flingview').boundingBox(), x = box.x + box.width / 2, y = box.y + box.height / 2;
+  await p.mouse.move(x, y); await p.mouse.down(); await p.mouse.move(x - box.width * 0.12, y + box.width * 0.1, { steps: 5 });
+  const pulling = await p.evaluate(() => document.getElementById('flingview').classList.contains('pulling'));
+  await p.mouse.up();
+  const dragged = (await st()).state, two = await waitShot();
+  expect('fling', 'dragging back on the picture and letting go flings a fruitcake', pulling && dragged === 'flight' && two.used === 2, JSON.stringify({ pulling, dragged, two }));
+  await p.evaluate(() => { flingDebug.speed = 8; });
+  for (let i = 0; i < 300 && !(await p.$('#next')); i++){
+    if ((await st()).state === 'aim') await p.evaluate(() => flingDebug.shoot(flingDebug.solve(0, 0.45) || flingDebug.solve(0, 0.8)));
+    await g.rescue(); await p.waitForTimeout(100);
+  }
+  const end = await p.evaluate(() => ({ result: flingDebug.result, used: flingDebug.used, standing: flingDebug.standing, hearts: S.hearts, mitten: S.items.includes('mitten'), next: !!document.getElementById('next') }));
+  const paid = end.result === 'win' ? end.standing === 0 && end.mitten && end.hearts === 3 : end.used === 4 && end.standing > 0 && end.hearts === 2;
+  expect('fling', `the turn ends with a Next button, a ${end.result} after ${end.used} fruitcakes, with its prize or cost`, end.next && paid, JSON.stringify(end));
+  await p.evaluate(() => { window.oldFling = flingDebug; });
+  for (let i = 0; i < 6; i++) await g.jump('snowfort');
+  await g.jump('pond');
+  const gone = await p.evaluate(() => window.oldFling.live === false && flingDebug.live === false);
+  expect('fling', 'leaving the room lets go of it each time', gone, 'a room was still live after leaving');
+  expect('fling', 'no errors or warnings', !g.problems.length, g.problems.join('\n'));
+  await g.ctx.close();
+}
+
+/* ---------------------------------------------------------------- jungle */
+async function checkJungle(browser){
+  const state = p => p.evaluate(() => ({ scene: jungleDebug.scene, step: jungleDebug.step, statue: jungleDebug.statue, jaguar: jungleDebug.jaguar,
+    bag: S.items.slice(), said: document.getElementById('dialog').textContent.replace(/\s+/g, ' ').trim(),
+    title: document.getElementById('roomtitle').textContent,
+    spots: [...document.querySelectorAll('.jungle__hot')].filter(b => !b.hidden).length,
+    buttons: [...document.querySelectorAll('#controls button')].map(b => b.dataset.k || b.id) }));
+  const drawn = p => p.evaluate(() => { const d = document.getElementById('jover').getContext('2d').getImageData(0, 0, 960, 540).data; for (let i = 3; i < d.length; i += 4) if (d[i]) return true; return false; });
+  for (const [kind, viewport] of [['laptop', { width: 1280, height: 720 }], ['phone', { width: 390, height: 844 }]]){
+    const g = await open(browser, { viewport }), p = g.page;
+    const say = k => p.evaluate(x => words(x), k);
+    await g.jump('jungle'); await p.waitForTimeout(400);
+    const top = await g.txt('.stage--jungle .eyebrow');
+    const cover = await p.evaluate(() => { const r = document.getElementById('jframe').getBoundingClientRect(); return r.left <= 0.5 && r.top <= 0.5 && r.right >= innerWidth - 0.5 && r.bottom >= innerHeight - 0.5; });
+    expect('jungle', `${kind}: the picture fills the window, marked as not on the path yet`, cover && /not on the path yet/i.test(top), top);
+    if (kind === 'laptop'){
+      const a = await p.evaluate(() => document.getElementById('jart').toDataURL()); await p.waitForTimeout(300);
+      expect('jungle', 'the jungle keeps moving', a !== await p.evaluate(() => document.getElementById('jart').toDataURL()), 'two frames 300 ms apart were the same');
+      const said = [];
+      for (const id of ['macaw', 'vine', 'idol']){
+        const b = await (await p.$(`.jungle__hot[data-hot="${id}"]`)).boundingBox();
+        await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await p.waitForTimeout(60);
+        const lit = await p.evaluate(() => ({ hot: jungleDebug.hot, tag: document.getElementById('jtag').hidden ? '' : document.getElementById('jtag').textContent }));
+        const name = await say(`jungle.${id}.name`);
+        if (id === 'idol'){ said.push(lit.hot === id && lit.tag === name ? id : `${id} (${JSON.stringify(lit)})`); break; }   // clicking the statue takes it, below
+        await p.mouse.click(b.x + b.width / 2, b.y + b.height / 2); await p.waitForTimeout(60);
+        const line = await g.txt('#dialog'), want = await say('jungle.' + id);
+        said.push(lit.hot === id && lit.tag === name && line === want ? id : `${id} (${JSON.stringify(lit)}, said "${line.slice(0, 40)}")`);
+      }
+      expect('jungle', 'pointing at each spot lights it up with its name, and clicking the macaw or the vine says its line', said.every(x => !x.includes('(')), said.join(', '));
+      await p.mouse.move(5, 5);
+      await p.focus('.jungle__hot[data-hot="idol"]'); await p.keyboard.press('Tab'); await p.keyboard.press('Enter'); await p.waitForTimeout(60);
+      const kb = await p.evaluate(() => ({ hot: jungleDebug.hot, focus: document.activeElement.dataset.hot, said: document.getElementById('dialog').textContent.trim() }));
+      expect('jungle', 'Tab moves between the spots and Enter says the line', kb.hot === 'vine' && kb.focus === 'vine' && kb.said === await say('jungle.vine'), JSON.stringify(kb));
+
+      // the statue: take it, then wait for what is coming
+      await p.click('.jungle__hot[data-hot="idol"]'); await p.waitForTimeout(80);
+      let s = await state(p);
+      const chip = await g.txt('#hud'), monkey = await say('items.monkey');
+      expect('jungle', 'clicking the statue takes it: gone from the altar, in the bag, the spots put away, and the run-or-wait question asked',
+        !s.statue && s.bag.includes('monkey') && chip.includes(monkey) && !s.spots && s.said === await say('jungle.take') &&
+        JSON.stringify(s.buttons) === '["run","wait"]' && (await g.txt('#controls')).includes(await say('jungle.run')) && (await g.txt('#controls')).includes(await say('jungle.wait')),
+        JSON.stringify(Object.assign(s, { chip })));
+      await p.keyboard.press('2');
+      await p.waitForSelector('#controls [data-k="pet"]', { timeout: 5000 }).catch(() => {});
+      s = await state(p);
+      expect('jungle', 'pressing 2 waits: the jaguar comes out of the leaves and asks pet or leave it alone',
+        s.jaguar && await drawn(p) && s.said === await say('jaguar.appear') && JSON.stringify(s.buttons) === '["pet","leave"]', JSON.stringify(s));
+      const j1 = await p.evaluate(() => document.getElementById('jover').toDataURL()); await p.waitForTimeout(400);
+      expect('jungle', 'the jaguar keeps wobbling', j1 !== await p.evaluate(() => document.getElementById('jover').toDataURL()), 'two frames 400 ms apart were the same');
+      await p.click('#controls [data-k="pet"]'); await p.waitForTimeout(80);
+      s = await state(p);
+      expect('jungle', 'petting it says so and ends with a Next button', s.said === await say('jaguar.petted') && !!(await p.$('#next')), JSON.stringify(s));
+      await p.click('#next'); await p.waitForTimeout(150);
+      expect('jungle', 'Next goes back to the room select, since the jungle is not on the path yet', await g.phase() === 'debug', await g.phase());
+
+      // the other way: run
+      await g.jump('jungle'); await p.waitForTimeout(150);
+      await p.click('.jungle__hot[data-hot="idol"]'); await p.waitForTimeout(80);
+      await p.click('#controls [data-k="run"]');
+      const mid = await p.evaluate(() => new Promise(r => setTimeout(() => r(jungleDebug.step), 250)));
+      await p.waitForFunction(() => jungleDebug.step === 'end', null, { timeout: 5000 }).catch(() => {});
+      s = await state(p);
+      expect('jungle', 'Run fades to the lake: its title, its story and a Next button',
+        mid === 'run' && s.scene === 'lake' && s.title === await say('lake.title') && s.said === await say('lake.story') && !!(await p.$('#next')) && !(await drawn(p)), JSON.stringify(Object.assign(s, { mid })));
+      const l1 = await p.evaluate(() => document.getElementById('jart').toDataURL()); await p.waitForTimeout(300);
+      expect('jungle', 'the lake keeps moving after the story', l1 !== await p.evaluate(() => document.getElementById('jart').toDataURL()), 'two frames 300 ms apart were the same');
+
+      // the room select marks the jungle, goes back to it, and opens each branch by itself
+      await g.jump('jungle');
+      await p.keyboard.press('Backquote'); await p.waitForTimeout(80);
+      const back = await g.txt('#dbgback'), here = await g.txt('.dbg__room--here');
+      await p.click('#dbgback'); await p.waitForTimeout(200);
+      expect('jungle', 'the room select marks it and goes back to it', back === 'Back to The Jungle' && here === 'The Jungle' && !!(await p.$('#jart')), JSON.stringify({ back, here }));
+      await g.jump('jaguar'); await p.waitForTimeout(100);
+      s = await state(p);
+      const jaguarAtOnce = s.jaguar && s.step === 'jaguar' && !s.statue && s.bag.includes('monkey') && JSON.stringify(s.buttons) === '["pet","leave"]';
+      await p.keyboard.press('2'); await p.waitForTimeout(80);
+      s = await state(p);
+      expect('jungle', 'The Jaguar in the room select opens with the jaguar already there, and 2 leaves it alone', jaguarAtOnce && s.said === await say('jaguar.left') && !!(await p.$('#next')), JSON.stringify(s));
+      await g.jump('lake'); await p.waitForTimeout(100);
+      s = await state(p);
+      expect('jungle', 'Above the Lake in the room select opens on the lake', s.scene === 'lake' && s.title === await say('lake.title') && s.said === await say('lake.story') && s.bag.includes('monkey'), JSON.stringify(s));
+    } else {
+      const before = await p.evaluate(() => jungleDebug.pan);
+      await p.focus('.jungle__hot[data-hot="macaw"]'); await p.waitForTimeout(60);
+      const b = await (await p.$('.jungle__hot[data-hot="macaw"]')).boundingBox();
+      expect('jungle', 'phone: the picture opens on the statue and pans to a spot off the edge when it gets focus', before < 0 && b.x >= 0 && b.x + b.width <= 390, JSON.stringify({ before, x: Math.round(b.x) }));
+      const sx = await p.evaluate(() => document.documentElement.scrollWidth);
+      expect('jungle', 'phone: the page does not scroll sideways', sx <= 390, 'scrollWidth ' + sx);
+      await g.jump('jaguar'); await p.waitForTimeout(100);
+      const face = await p.evaluate(() => { const r = document.getElementById('jframe').getBoundingClientRect(), h = JAGUAR.head;
+        return [h.x - h.rx, h.x + h.rx].map(x => Math.round(r.left + (JAGUAR_AT.x + x) / 960 * r.width)); });
+      expect('jungle', 'phone: the picture turns to the jaguar, so its whole head is on screen', face[0] > 0 && face[1] < 390, 'head from x ' + face.join(' to '));
+    }
+    expect('jungle', `${kind}: no errors or warnings`, !g.problems.length, g.problems.join('\n'));
+    await g.ctx.close();
+  }
+  // reduced motion: no fade and no wait
+  const g = await open(browser, { still: true }), p = g.page;
+  await g.jump('jungle'); await p.waitForTimeout(100);
+  await p.click('.jungle__hot[data-hot="idol"]'); await p.click('#controls [data-k="wait"]'); await p.waitForTimeout(80);
+  let s = await state(p);
+  const now = s.jaguar && JSON.stringify(s.buttons) === '["pet","leave"]';
+  await g.jump('jungle'); await p.waitForTimeout(100);
+  await p.click('.jungle__hot[data-hot="idol"]'); await p.click('#controls [data-k="run"]'); await p.waitForTimeout(80);
+  s = await state(p);
+  expect('jungle', 'with reduced motion, the jaguar is there at once and Run goes straight to the lake', now && s.scene === 'lake' && s.step === 'end', JSON.stringify(Object.assign(s, { now })));
+  expect('jungle', 'reduced motion: no errors or warnings', !g.problems.length, g.problems.join('\n'));
+  await g.ctx.close();
+}
+
+/* ---------------------------------------------------------------- mmo */
+async function checkMmo(browser){
+  const state = p => p.evaluate(() => Object.assign(mmoDebug.state, {
+    said: document.getElementById('dialog').textContent.replace(/\s+/g, ' ').trim(),
+    controls: [...document.querySelectorAll('#controls button')].map(b => b.textContent.replace(/\s+/g, ' ').trim()),
+    friends: document.getElementById('mmofriends').textContent.replace(/\s+/g, ' ').trim(),
+    scroll: document.getElementById('mmoscroll').hidden ? '' : document.getElementById('mmoscroll').textContent.replace(/\s+/g, ' ').trim() }));
+  const picture = p => p.evaluate(() => document.getElementById('mmoart').toDataURL());
+  for (const [kind, viewport] of [['laptop', { width: 1280, height: 720 }], ['phone', { width: 390, height: 844 }]]){
+    const g = await open(browser, { viewport }), p = g.page;
+    const say = (k, v) => p.evaluate(([x, w]) => words(x, w), [k, v]);
+    await g.jump('mmo'); await p.waitForTimeout(400);
+    const top = await g.txt('.stage--mmo .eyebrow'), sx = await p.evaluate(() => document.documentElement.scrollWidth);
+    const fits = await p.evaluate(() => [document.getElementById('mmo'), ...document.querySelectorAll('#mmoinv button')]
+      .every(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.left >= -1 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1; }));
+    expect('mmo', `${kind}: the game's window and the bag fit the screen, with no sideways scrolling, marked as not on the path yet`, fits && sx <= viewport.width && /not on the path yet/i.test(top), JSON.stringify({ fits, sx, top }));
+    const a = await picture(p); await p.waitForTimeout(300);
+    expect('mmo', `${kind}: the town keeps moving`, a !== await picture(p), 'two frames 300 ms apart were the same');
+    if (kind === 'laptop'){
+      // pointing at someone names the first option in the corner; a right-click lists them all
+      await p.evaluate(() => mmoDebug.look(-0.9, 0.8)); await p.waitForTimeout(100);
+      const s = await p.evaluate(() => mmoDebug.spot('tim')), tim = await p.evaluate(() => VOICES.tim);
+      await p.mouse.move(s.x, s.y); await p.waitForTimeout(80);
+      const over = await p.evaluate(() => mmoDebug.over);
+      expect('mmo', 'pointing at the newbie names what a click will do, in the top corner', over === `${await say('mmo.menu.talk')} ${tim} ${await say('mmo.menu.level', { n: 3 })}`, over);
+      await p.mouse.click(s.x, s.y, { button: 'right' }); await p.waitForTimeout(80);
+      const menu = await p.evaluate(() => [...document.querySelectorAll('#mmomenu .mmo__mopt')].map(b => b.textContent));
+      await p.keyboard.press('Escape');
+      const shut = await p.evaluate(() => document.getElementById('mmomenu').hidden);
+      expect('mmo', 'a right-click opens Choose Option with every option and Cancel, and Escape shuts it',
+        menu.length === 5 && menu[0] === over && menu[4] === await say('mmo.menu.cancel') && shut, JSON.stringify({ menu, shut }));
+      // the whole quest by mouse and keyboard, four times as fast
+      await p.evaluate(() => { mmoDebug.speed = 4; });
+      await p.mouse.click(s.x, s.y);
+      await p.waitForFunction(() => mmoDebug.state.asked, null, { timeout: 8000 });
+      await p.waitForTimeout(900);
+      let st = await state(p);
+      expect('mmo', 'clicking the newbie walks over to him: he asks for a fire, and the next line says how', st.said === await say('mmo.tim.how'), st.said);
+      await p.focus('[data-hot="tree1"]'); await p.keyboard.press('Enter');
+      await p.waitForFunction(() => mmoDebug.state.bag.includes('logs'), null, { timeout: 8000 });
+      st = await state(p);
+      expect('mmo', 'Enter on one of his trees chops it, and the logs go in the bag', st.bag.join() === 'cracker,axe,tinderbox,logs', JSON.stringify(st));
+      await p.click('#mmoinv button[data-i="3"]');
+      await p.waitForFunction(() => mmoDebug.state.warm, null, { timeout: 12000 });
+      await p.waitForTimeout(900);
+      st = await state(p);
+      expect('mmo', 'clicking the logs lights them, and the newbie comes over to the fire', st.fires === 1 && st.bag.join() === 'cracker,axe,tinderbox' && st.said === await say('mmo.tim.hint'), JSON.stringify(st));
+      await p.click('#mmoinv button[data-i="0"]');
+      const t2 = await p.evaluate(() => mmoDebug.spot('tim'));
+      await p.mouse.move(t2.x, t2.y); await p.waitForTimeout(80);
+      const use = await p.evaluate(() => [mmoDebug.state.using, mmoDebug.over]);
+      await p.mouse.click(t2.x, t2.y);
+      await p.waitForFunction(() => document.querySelectorAll('#controls .mmo__opt').length === 2, null, { timeout: 12000 });
+      st = await state(p);
+      expect('mmo', 'click the cracker, then him: you pull it together, he gets a party hat and offers it to you',
+        use[0] === 'cracker' && use[1].startsWith(`${await say('mmo.menu.use')} ${await say('mmo.cracker')} -> ${tim}`) && st.pulled && st.hat === 'tim' && !st.bag.includes('cracker') &&
+        st.controls.join('|') === `1${await say('mmo.keep')}|2${await say('mmo.take')}`, JSON.stringify(Object.assign(st, { use })));
+      await p.keyboard.press('1');
+      await p.waitForSelector('#next', { timeout: 12000 });
+      st = await state(p);
+      expect('mmo', 'pressing 1 lets him keep it: he goes on your friends list, the quest scroll shows, and a Continue button',
+        st.friend && st.friends.includes(tim) && st.scroll.includes(await say('mmo.quest.done')) && st.said.startsWith(await say('mmo.kept.end')), JSON.stringify(st));
+      await p.click('#next'); await p.waitForTimeout(100);
+      expect('mmo', 'Continue goes back to the room select, since the game is not on the path yet', await g.phase() === 'debug', await g.phase());
+    }
+    expect('mmo', `${kind}: no errors or warnings`, !g.problems.length, g.problems.join('\n'));
+    await g.ctx.close();
+  }
+  // reduced motion: walking and chopping happen at once. Take the hat this time, then try the Wilderness
+  const g = await open(browser, { still: true }), p = g.page;
+  const say = (k, v) => p.evaluate(([x, w]) => words(x, w), [k, v]);
+  const hot = async id => { await p.focus(`[data-hot="${id}"]`); await p.keyboard.press('Enter'); await p.waitForTimeout(40); };
+  const slot = async i => { await p.focus(`#mmoinv button[data-i="${i}"]`); await p.keyboard.press('Enter'); await p.waitForTimeout(40); };
+  await g.jump('mmo'); await p.waitForTimeout(150);
+  await hot('tim'); await hot('tree1'); await slot(3); await slot(0); await hot('tim');
+  let st = await state(p);
+  const offered = st.controls.length === 2;
+  await p.keyboard.press('2'); await p.waitForTimeout(60);
+  st = await state(p);
+  const bag = await p.evaluate(() => S.items.slice());
+  expect('mmo', 'with reduced motion the quest runs at once by keyboard alone, and taking the hat puts it on you and in the bag',
+    offered && st.done && st.hat === 'you' && bag.includes('partyhat') && st.said.startsWith(await say('mmo.took.end')) && !!(await p.$('#next')), JSON.stringify(Object.assign(st, { offered, bag })));
+  await g.jump('mmo'); await p.waitForTimeout(100);
+  await hot('ditch');
+  st = await state(p);
+  const warned = st.said === await say('mmo.wild.warn') && st.controls.length === 2;
+  await p.keyboard.press('1'); await p.waitForTimeout(60);
+  st = await state(p);
+  expect('mmo', 'crossing the ditch warns first; going on gets you killed, and you wake by the Christmas tree a heart down',
+    warned && !st.wild && st.me.join() === '13,15' && st.hearts === 2 && st.said.startsWith(await say('mmo.dead')), JSON.stringify(Object.assign(st, { warned })));
+  expect('mmo', 'reduced motion: no errors or warnings', !g.problems.length, g.problems.join('\n'));
+  await g.ctx.close();
+}
+
+/* ---------------------------------------------------------------- map */
+async function checkMap(){
+  const { promisify } = require('util'), run = promisify(require('child_process').execFile);
+  const { stdout } = await run(process.execPath, [path.join(__dirname, 'pathmap.js'), GAME], { encoding: 'utf8' });
+  expect('map', 'the path map shows every room the game has, by its current name', /The board already matches the game\./.test(stdout),
+    stdout.trim() + '\nSync the map to fix this: see dev/README.md.');
+}
+
+/* ---------------------------------------------------------------- run */
+(async () => {
+  if (!fs.existsSync(GAME)){ console.error('No game at ' + GAME); process.exit(2); }
+  const browser = await playwright().chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
+  const ALL = { script: checkScript, text: checkText, play: checkPlay, order: checkOrder, rooms: checkRooms, edit: checkEdit, castle: checkCastle, fling: checkFling, jungle: checkJungle, mmo: checkMmo, map: checkMap };
+  const run = Object.keys(ALL).filter(k => !ONLY.length || ONLY.includes(k));
+  const t0 = Date.now();
+  await Promise.all(run.map(k => ALL[k](browser).catch(e => expect(k, 'ran to the end', false, e.stack || e.message))));
+  await browser.close();
+  for (const k of run) for (const r of results.filter(x => x.section === k)){
+    console.log(`${k.padEnd(7)}${r.ok ? 'PASS' : 'FAIL'}  ${r.name}`);
+    if (!r.ok && r.got) console.log(r.got.split('\n').map(l => '             ' + l).join('\n'));
+  }
+  const failed = results.filter(r => !r.ok).length;
+  console.log(`\n${failed ? `${failed} of ${results.length} checks failed` : `All ${results.length} checks passed`} in ${Math.round((Date.now() - t0) / 1000)}s.`);
+  process.exit(failed ? 1 : 0);
+})();

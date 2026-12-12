@@ -1,0 +1,665 @@
+title eyebrow: Friendsmas 2027 · prototype
+title h1: The Pie Heist
+title lede: Regis, a game show host in a gold tie, stole the Friendsmas pie. Get it back. You have 3 hearts.
+title buttons: Start the heist | Controller Room | Room select (debug)
+previously title: Previously on Friendsmas
+previously eyebrow: Recap video, placeholder
+previously say: A quick recap of last year's Friendsmas plays here.
+previously controls: Continue
+previously scene: Previously on Friendsmas
+void title: The Void
+void eyebrow: Opening scene, placeholder
+void say: The game begins here, in the void.
+void controls: Continue
+void scene: The Void
+snowman title: The Snowman Bouncer
+snowman eyebrow: Trivia
+snowman say: Pie crumbs lead to a snowman in sunglasses. "You again," he says. "Nobody gets past unless they know their snow."How many arms does a classic snowflake have?
+snowman controls: 1Four2Six3Eight4Twelve
+snowman scene: 
+snowman wrong: "Wrong. It is six." He lobs a snowball at you, then waves you through out of pity. You lose a heart.
+snowman next: Continue
+snowman hud: 
+after snowman: The Frozen Pond
+snowman right: "Six. Correct." He lowers his sunglasses, impressed, and steps aside.
+pond title: The Frozen Pond
+pond eyebrow: Timing
+pond say: The trail crosses a frozen pond. Stop the marker on the thick ice to cross safely.
+pond controls: Stop!
+pond scene: Thin ice Thick ice Perfect
+~pond result: Crack. Splash. You wade out soaked and shivering. You lose a heart.
+snowfort title: The Snow Fort
+snowfort eyebrow: Slingshot
+snowfort say: Past the pond, three snowmen peer over the walls of a snow fort. "Our cousin the bouncer warned us about you." Someone left a candy-cane slingshot here, and four fruitcakes nobody was ever going to eat. Knock all three snowmen down.
+snowfort controls: Fling Drag back on the picture and let go, or aim with the up and down keys and hold Space.Drag back on the picture and let go.
+snowfort scene: 
+snowfort shot: Thud. The fruitcake sinks into the snow, and the snowmen snicker. Next fruitcake.
+snowfort shot: Thud. The fruitcake sinks into the snow, and the snowmen snicker. The dotted line now shows the whole flight. Next fruitcake.
+snowfort shot: That knocks down 2 snowmen at once! Next fruitcake.
+snowfort shot: The fort shakes, but no snowman falls. Next fruitcake.
+snowfort shot: One snowman down! Next fruitcake.
+snowfort win, 2 spare, 3 hearts, bag empty: The last snowman falls apart, and the fort is yours. One of them leaves behind a lucky mitten. It will block the next lost heart. You still have 2 fruitcakes. Nobody wants them.
+snowfort win hud: Lucky mitten
+snowfort win, 1 spare, 2 hearts, bag all: The last snowman falls apart, and the fort is yours. Winning puts one heart back. You still have one fruitcake. Nobody wants it.
+snowfort win hud: Lucky mitten | Lucky coin | Matchbook | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
+snowfort win, 0 spare, 3 hearts, bag all: The last snowman falls apart, and the fort is yours.
+snowfort win hud: Lucky mitten | Lucky coin | Matchbook | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
+snowfort lose, 0 spare, 3 hearts, bag empty: Out of fruitcakes. The snowmen climb out and pelt you with snowballs until you leave. You lose a heart.
+snowfort lose hud: 
+snowfort lose, 0 spare, 2 hearts, bag all: Out of fruitcakes. The snowmen climb out and pelt you with snowballs until you leave. The lucky mitten takes the hit, so no heart is lost.
+snowfort lose hud: Lucky coin | Matchbook | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
+shed title: Regis's Shed
+shed eyebrow: Point and click
+shed say: The tracks end at a shed. The back door is locked, and something is asleep in the corner. Tap around to search.
+shed controls: In handNothing yet
+shed scene: z Z z
+shed tap window: A full moon over the yard. Good light for a heist.
+shed tap door: Locked tight. There must be a key somewhere in here.
+shed tap crate: You pry the crate open and find a jingle bell. Into the bag it goes. Someone may need it later.
+shed tap crate: Only packing straw left.
+shed tap rug: You lift the corner of the rug. A brass key, right where you somehow knew it would be.
+shed tap rug: Nothing else under there but dust.
+shed tap door: Locked. Tap the brass key below, then tap the door.
+shed hand: In handBrass key
+shed hud: Jingle bell
+shed key up: You hold up the key. Tap what you want to use it on.
+shed hand2: In handBrass key (ready)
+shed key down: You put the key away.
+shed tap goose: HONK! The guard goose wakes up and bites. You lose a heart.
+shed tap goose: The goose stares at you. It will let this slide. Once.
+shed tap door: The key turns. Behind the door, a stone ring hums with violet light. You lean in for a closer look, and the fog leans back.
+shed end: Continue
+alley title: Chicago. Night.
+alley eyebrow: Noir
+alley say: The fog lets go. A back alley in Chicago, and rain coming down like it is paid by the drop. A garbage bin. A back door, open a crack. A case like this, you only get to pick one.
+alley controls: 1Investigate the bin2Enter the back door
+alley scene: JAZZ
+alley tap train: The L rattles overhead and shakes the rain sideways. Nobody up there is looking down.
+alley tap escape: A fire escape, slick with rain. Up is not the way out. You would know. You are not sure how you would know.
+alley tap sign: The sign says JAZZ. About half the letters mean it.
+alley tap bin: A garbage bin, lid not quite shut. Something inside shifts its weight. Part of you wants to climb right in, and you cannot say why.
+alley tap door: A back door, open a crack. Warm light, a walking bass line, the smell of something frying. Doors like that are open for a reason.
+bin title: Inside the Bin
+bin eyebrow: Noir
+bin say: You lift the lid and lean in. It is dry in here, and oddly cozy. You are better at this than you expected. Three digs, then your nerve runs out.
+bin controls: Close the lid and move onDigs left: 3
+bin scene: Trash bagTrash bagTrash bagTrash bagTrash bagTrash bag
+bin bags: Trash bag | Trash bag | Trash bag | Trash bag | Trash bag | Trash bag
+bin dig: A banana peel. A classic. You put it back with respect.
+bin bags: Banana peel | Trash bag | Trash bag | Trash bag | Trash bag | Trash bag
+bin controls: Close the lid and move onDigs left: 2
+bin dig: A matchbook from a pie shop. The logo on the cover is a tiny gold microphone. You pocket it. It might shed light on something later.
+bin bags: Banana peel | Matchbook | Trash bag | Trash bag | Trash bag | Trash bag
+bin controls: Close the lid and move onDigs left: 1
+bin dig: Half a deep-dish slice, still warm. You are not hungry. You eat it anyway. It is deep-dish. That is enough digging for one night. At the bottom of the bin, a seam of violet light. Of course the way back is through the garbage. The alley cat watches you climb in, then follows.
+bin bags: Banana peel | Matchbook | Deep-dish slice | Trash bag | Trash bag | Trash bag
+bin controls: Continue
+bin hud: Alley cat | Matchbook
+bin lid: You lower the lid gently, like tucking something in. At the bottom of the bin, a seam of violet light. Of course the way back is through the garbage. The alley cat watches you climb in, then follows.
+backroom title: The Back Room
+backroom eyebrow: Noir
+backroom say: A back room, a green felt table, a pigeon in a fedora. "You want out of this town, you play. Higher or lower, first to two, aces low." The card on the table is a seven.
+backroom controls: 1Higher 2Lower You 0 · The house 0 · First to two
+backroom scene: 7
+backroom higher: He flips a jack. You called it. Higher or lower than that?
+backroom controls: 1Higher 2Lower You 1 · The house 0 · First to two
+backroom higher: He flips an ace. Wrong way. Higher or lower than that?
+backroom controls: 1Higher 2Lower You 1 · The house 1 · First to two
+backroom higher: He flips a queen. You called it. That makes two. He slides a lucky coin across the felt. "Funny thing. The one who took that pie had your walk." He nods at the freezer door, which is leaking violet light. "Your ride. I am coming with you. I want to see how this ends."
+backroom controls: Continue
+backroom hud: The pigeon | Lucky coin
+backroom lower: He flips a two. You called it. Higher or lower than that?
+backroom lower: He flips a two. Same card. The pigeon shrugs. "House rule. Ties go to the stranger." That makes two. He slides a lucky coin across the felt. "Funny thing. The one who took that pie had your walk." He nods at the freezer door, which is leaking violet light. "Your ride. I am coming with you. I want to see how this ends."
+portal title: The Portal Room
+portal eyebrow: Portal
+portal say: You land back in the portal room, dripping. Each rune stone tunes the ring to a different place, and the vault on the far wall needs two star shards.
+portal controls: Tap a rune stone to tune the portal.
+portal scene: 
+portal tap portal: The ring hums but shows only fog. Tap a rune stone to tune it.
+portal tap vault: Regis's vault. It has two star-shaped sockets, and neither is filled.
+portal tap kitchen: The portal glows amber. You smell gingerbread, and something starting to burn.
+portal tap cave: The portal turns pale blue. Cold air pours out. Far away, something is snoring.
+portal tap roof: The portal goes deep violet. You see stars, and a long way down.
+portal tap waiting: The portal turns the color of old paper. You hear a number being called. It is not yours.
+portal tap party: The portal flashes pink. Music, laughter, and somebody tapping a microphone.
+portal tap laundro: The portal goes mint green. Warm air, a steady hum, and the smell of lavender.
+portal tuned controls: Step through
+laundro-from-hub title: The Laundromat
+laundro-from-hub eyebrow: Portal
+laundro-from-hub say: A laundromat at three in the morning. Everything hums. Somebody, or something, is folding.
+laundro-from-hub controls: Tap around to explore. Looked at 0 of 7.Step back through the portal
+laundro-from-hub scene: OPEN 24 HRS
+portal back: Dead end. You step back out smelling faintly of lavender. Its rune stone is crossed out now. Try another.
+portal back controls: Tap a rune stone to tune the portal.Dead end, crossed out: The Laundromat.
+portal crossed tap laundro: Crossed out. The Laundromat was a dead end. There is nothing in there for you.
+portal cat arrive: You land back in the portal room, dripping. Each rune stone tunes the ring to a different place, and the vault on the far wall needs two star shards. The alley cat climbs out of the ring behind you and sits down like it owns the place.
+portal2 title: The Portal Room
+portal2 eyebrow: Portal
+portal2 say: Back in the portal room, with one socket left to fill. Pick a rune you have not tried yet.
+portal2 controls: Tap a rune stone to tune the portal.
+portal2 scene: 
+portal2 tap kitchen: That rune has gone dark. You already have its star shard.
+portal2 tap vault: Regis's vault. It has two star-shaped sockets, and one is filled.
+kitchen title: The Gingerbread Kitchen
+kitchen eyebrow: Portal
+kitchen say: A cozy kitchen, far too quiet for a game show host. Something gold is glowing inside the oven.
+kitchen controls: Tap around to explore.
+kitchen scene: 
+kitchen tap jar: The cookie jar is empty. There are smudged fingerprints on the lid.
+kitchen tap mug: Hot cocoa, still steaming. You drink it and feel much better. One heart restored.
+kitchen tap mug: The mug is empty now.
+kitchen tap oven: A gingerbread star is baking with the shard inside. The oven beeps a pattern. Repeat it to open the door.
+cookie game: Your turn. Repeat the pattern.
+cookie game pads: 1 | 2 | 3 | 4
+memory press: Continue
+memory result: Wrong beep. Smoke pours out. You grab the shard with singed fingers. You lose a heart. You carry a star shard back through the portal.
+kitchen cat tap jar: The cat knocks the jar off the counter while looking you dead in the eye. One last cookie rolls out. One heart restored.
+kitchen cat tap jar: Crumbs and broken pottery. The cat regrets nothing.
+kitchen cat full tap jar: The cat knocks the jar off the counter while looking you dead in the eye. One last cookie rolls out. You eat it. You were fine already, so it is just a snack.
+kitchen full tap mug: Hot cocoa, still steaming. You drink it. You were fine before, and now you are fine and warm.
+kitchen pigeon tap oven: A gingerbread star is baking with the shard inside. The oven beeps a pattern. Repeat it to open the door.
+memory encore: Your turn. Repeat the pattern.Ask the pigeon to tap it again
+memory encore2: The pigeon taps it out on the counter. Watch.
+memory result2: Wrong beep. Smoke pours out. You grab the shard with singed fingers. You lose a heart. You carry a star shard back through the portal.
+cave title: The Ice Cave
+cave eyebrow: Portal
+cave say: Blue ice in every direction, and no shard in sight. A tunnel at the back leaks warm air and loud snoring.
+cave controls: Tap around to explore.
+cave scene: 
+cave tap icicles: You flick an icicle. It rings like a tiny bell.
+cave tap pile: You dig through the snow pile and find a second, smaller snow pile.
+cave tap fish: A fish, frozen mid-swim. It looks as surprised as you are.
+cave tap tunnel: A yeti lives back here, and he is using a star shard as a night light. He looks you over. "Back so soon? Yes?"
+den options: 1"Nice place. Love the stalactites."2"Hand over the star, fuzzball."
+den title: The Yeti's Den
+den nice: He beams. "Nobody ever notices the stalactites." He hands you the shard and a brochure. You carry a star shard back through the portal.
+den rude: "Rude." He flicks you out of the den with one finger. The shard bounces out after you. You lose a heart. You carry a star shard back through the portal.
+den options items: 1"Nice place. Love the stalactites."2"Hand over the star, fuzzball."3"Trade you this lucky mitten for it."
+den trade: He holds up the lucky mitten and gasps. Best gift he has ever had. He hands you the shard. Then he hugs you, and the warmth restores a heart. You carry a star shard back through the portal.
+den options cat: 1"Nice place. Love the stalactites."2"Hand over the star, fuzzball."3Hold up the alley cat.
+den cat: The yeti gasps. "A tiny yeti!" The cat allows exactly one pat. He hands over the shard without being asked. You carry a star shard back through the portal.
+den options pigeon: 1"Nice place. Love the stalactites."2"Hand over the star, fuzzball."3"My associate will play you for it."
+den pigeon: The pigeon deals. The yeti loses three hands in a row, laughing harder each time, and pays up with the shard. You carry a star shard back through the portal.
+roof title: The Starlit Roof
+roof eyebrow: Portal
+roof say: A snowy rooftop under a huge moon. A locked chest sits in the snow beside a brass telescope.
+roof controls: Tap around to explore.
+roof scene: 
+roof tap moon: The moon. Still not made of pie. You checked.
+roof tap chimney: You shout down the chimney. Something shouts back. You leave it alone.
+roof tap telescope: Through the telescope you count one star over the pond, one star over the shed and five stars over the hill.
+roof tap chest: The chest has a star-shaped lock with three dials, marked pond, shed and hill. You get one try.
+roof lock: 1Pond1Shed1Hill Try the lock
+roof wrong: Bzzt. The lock bites your finger, then pops open anyway. You lose a heart. You carry a star shard back through the portal.
+roof cat tap chest: The chest has a star-shaped lock with three dials, marked pond, shed and hill. You get one try.
+roof cat forgive: Bzzt. The lock snaps at your finger, and the cat snaps back. The lock thinks it over. You get one more try.
+roof cat wrong: Bzzt. The lock bites your finger, then pops open anyway. You lose a heart. You carry a star shard back through the portal.
+roof pigeon tap chest: The chest has a star-shaped lock with three dials, marked pond, shed and hill. You get one try.
+roof pigeon forgive: Bzzt. The pigeon catches your wrist before the lock does. "Wrong. Look again, kid." You get one more try.
+roof right tap telescope: Through the telescope you count three stars over the pond, one star over the shed and two stars over the hill.
+roof right tap chest: The chest has a star-shaped lock with three dials, marked pond, shed and hill. You get one try.
+roof dials: 3Pond1Shed2Hill Try the lock
+roof right: Click. The lid lifts. Inside is a star shard, cold as the sky. You carry a star shard back through the portal.
+waiting title: The Waiting Room
+waiting eyebrow: Portal
+waiting say: A waiting room. Beige walls, a humming light and a row of snowmen holding paper tickets. Nobody looks up.
+waiting controls: Tap around to explore. Looked at 0 of 8.Step back through the portal
+waiting scene: NOW SERVING4
+waiting tap machine: You take a ticket. Number 9,412.
+waiting tap machine: You take another. 9,413. That feels worse.
+waiting tap machine: The machine is out of tickets. It seems relieved.
+waiting status: Tap around to explore. Looked at 1 of 8.Step back through the portal
+waiting tap clock: The clock has no hands. It ticks anyway.
+waiting tap clock: The clock has no hands. It ticks anyway.
+waiting tap clock: The clock has no hands. It ticks anyway.
+waiting status: Tap around to explore. Looked at 2 of 8.Step back through the portal
+waiting tap sign: NOW SERVING 4. It has said 4 for a long time. Someone drew a small face in the dust on it.
+waiting tap sign: NOW SERVING 4. It has said 4 for a long time. Someone drew a small face in the dust on it.
+waiting tap sign: NOW SERVING 4. It has said 4 for a long time. Someone drew a small face in the dust on it.
+waiting status: Tap around to explore. Looked at 3 of 8.Step back through the portal
+waiting tap snowman: "Been here since the first frost," says the snowman. "Any minute now." He is reading a magazine about gravel.
+waiting tap snowman: "Been here since the first frost," says the snowman. "Any minute now." He is reading a magazine about gravel.
+waiting tap snowman: "Been here since the first frost," says the snowman. "Any minute now." He is reading a magazine about gravel.
+waiting status: Tap around to explore. Looked at 4 of 8.Step back through the portal
+waiting tap puddle: A hat, a carrot and a puddle. A ticket floats in it. Number 5. So close.
+waiting tap puddle: A hat, a carrot and a puddle. A ticket floats in it. Number 5. So close.
+waiting tap puddle: A hat, a carrot and a puddle. A ticket floats in it. Number 5. So close.
+waiting status: Tap around to explore. Looked at 5 of 8.Step back through the portal
+waiting tap sleeper: This one is asleep. His ticket says 7. You think about waking him when they call it. You think about how long that could take.
+waiting tap sleeper: This one is asleep. His ticket says 7. You think about waking him when they call it. You think about how long that could take.
+waiting tap sleeper: This one is asleep. His ticket says 7. You think about waking him when they call it. You think about how long that could take.
+waiting status: Tap around to explore. Looked at 6 of 8.Step back through the portal
+waiting tap window: The shutter is down. A note says BACK IN 5 MINUTES. The note is laminated.
+waiting tap window: The shutter is down. A note says BACK IN 5 MINUTES. The note is laminated.
+waiting tap window: The shutter is down. A note says BACK IN 5 MINUTES. The note is laminated.
+waiting status: Tap around to explore. Looked at 7 of 8.Step back through the portal
+waiting tap plant: A plastic fern. You check behind it anyway. More fern.
+waiting tap plant: A plastic fern. You check behind it anyway. More fern.
+waiting tap plant: A plastic fern. You check behind it anyway. More fern.
+waiting status: That is everything. Nothing here helps. This place is a dead end.Dead end. Step back through the portal
+waiting stamp: Dead end
+waiting back: Dead end. You step back out with nothing but a number. Its rune stone is crossed out now. Try another.
+waiting back controls: Tap a rune stone to tune the portal.Dead end, crossed out: The Waiting Room.
+waiting crossed tap waiting: Crossed out. The Waiting Room was a dead end. There is nothing in there for you.
+party title: The Office Party
+party eyebrow: Portal
+party say: An office break room. Penguins in ties, a karaoke machine, string lights. It is a retirement party, and it is going well.
+party controls: Tap around to explore. Looked at 0 of 6.Step back through the portal
+party scene: HAPPY RETIREMENT DOUG
+party tap banner: HAPPY RETIREMENT, DOUG. You ask around. Nobody is sure which one is Doug. One of them thinks Doug left in March.
+party tap banner: HAPPY RETIREMENT, DOUG. You ask around. Nobody is sure which one is Doug. One of them thinks Doug left in March.
+party tap banner: HAPPY RETIREMENT, DOUG. You ask around. Nobody is sure which one is Doug. One of them thinks Doug left in March.
+party status: Tap around to explore. Looked at 1 of 6.Step back through the portal
+party tap cake: A sheet cake. Somebody already took the corner piece with the frosting rose. There is no justice in here either.
+party tap cake: A sheet cake. Somebody already took the corner piece with the frosting rose. There is no justice in here either.
+party tap cake: A sheet cake. Somebody already took the corner piece with the frosting rose. There is no justice in here either.
+party status: Tap around to explore. Looked at 2 of 6.Step back through the portal
+party tap punch: Fish punch. You decide you are not thirsty.
+party tap punch: Fish punch. You decide you are not thirsty.
+party tap punch: Fish punch. You decide you are not thirsty.
+party status: Tap around to explore. Looked at 3 of 6.Step back through the portal
+party tap singer: A penguin is singing something slow and heartfelt. It has been four minutes. Everyone is being very supportive.
+party tap singer: Still singing. There is a key change coming. You can feel it.
+party tap singer: Still singing. There is a key change coming. You can feel it.
+party status: Tap around to explore. Looked at 4 of 6.Step back through the portal
+party tap copier: The photocopier is warm. The tray is full of copies of a flipper.
+party tap copier: The photocopier is warm. The tray is full of copies of a flipper.
+party tap copier: The photocopier is warm. The tray is full of copies of a flipper.
+party status: Tap around to explore. Looked at 5 of 6.Step back through the portal
+party tap accounts: Two penguins from Accounts are arguing about ice. You nod along. You are now in the argument.
+party tap accounts: They would like your opinion on ice. You do not have one. This is noted.
+party tap accounts: They would like your opinion on ice. You do not have one. This is noted.
+party status: That is everything. Nothing here helps. This place is a dead end.Dead end. Step back through the portal
+party stamp: Dead end
+party back: Dead end. You slip back out. Nobody noticed you arrive, and nobody notices you leave. The cat has frosting on one ear and no comment. Its rune stone is crossed out now. Try another.
+party back controls: Tap a rune stone to tune the portal.Dead end, crossed out: The Office Party.
+party crossed tap party: Crossed out. The Office Party was a dead end. There is nothing in there for you.
+laundro title: The Laundromat
+laundro eyebrow: Portal
+laundro say: A laundromat at three in the morning. Everything hums. Somebody, or something, is folding.
+laundro controls: Tap around to explore. Looked at 0 of 7.Step back through the portal
+laundro scene: OPEN 24 HRS
+laundro tap sign: OPEN 24 HRS. You believe it. This place has the feel of somewhere that has never closed.
+laundro tap sign: OPEN 24 HRS. You believe it. This place has the feel of somewhere that has never closed.
+laundro tap sign: OPEN 24 HRS. You believe it. This place has the feel of somewhere that has never closed.
+laundro status: Tap around to explore. Looked at 1 of 7.Step back through the portal
+laundro tap board: LOST: one mitten. FOUND: a different mitten. The two notices are pinned side by side.
+laundro tap board: LOST: one mitten. FOUND: a different mitten. The two notices are pinned side by side.
+laundro tap board: LOST: one mitten. FOUND: a different mitten. The two notices are pinned side by side.
+laundro status: Tap around to explore. Looked at 2 of 7.Step back through the portal
+laundro tap ghost: A ghost is trying to fold a fitted sheet. It is not going well. You relate, and say nothing.
+laundro tap ghost: On closer inspection, the ghost may be the fitted sheet. You leave them to it.
+laundro tap ghost: On closer inspection, the ghost may be the fitted sheet. You leave them to it.
+laundro status: Tap around to explore. Looked at 3 of 7.Step back through the portal
+laundro tap washer: Suds, going round. Hypnotic. Still only suds.
+laundro tap washer: Suds, going round. Hypnotic. Still only suds.
+laundro tap washer: Suds, going round. Hypnotic. Still only suds.
+laundro status: Tap around to explore. Looked at 4 of 7.Step back through the portal
+laundro tap dryer: One sock, tumbling alone. You watch a full cycle. It is still one sock.
+laundro tap dryer: One sock, tumbling alone. You watch a full cycle. It is still one sock.
+laundro tap dryer: One sock, tumbling alone. You watch a full cycle. It is still one sock.
+laundro status: Tap around to explore. Looked at 5 of 7.Step back through the portal
+laundro tap broken: This one is out of order. It says so on three separate signs.
+laundro tap broken: This one is out of order. It says so on three separate signs.
+laundro tap broken: This one is out of order. It says so on three separate signs.
+laundro status: Tap around to explore. Looked at 6 of 7.Step back through the portal
+laundro tap vending: The vending machine sells one detergent pod, slot B4, exact change only. You have no pockets. You have never had pockets.
+laundro tap vending: The vending machine sells one detergent pod, slot B4, exact change only. You have no pockets. You have never had pockets.
+laundro tap vending: The vending machine sells one detergent pod, slot B4, exact change only. You have no pockets. You have never had pockets.
+laundro status: That is everything. Nothing here helps. This place is a dead end.Dead end. Step back through the portal
+laundro stamp: Dead end
+laundro back: Dead end. You step back out smelling faintly of lavender. The pigeon checks his hat for lint. Its rune stone is crossed out now. Try another.
+laundro back controls: Tap a rune stone to tune the portal.Dead end, crossed out: The Laundromat.
+laundro crossed tap laundro: Crossed out. The Laundromat was a dead end. There is nothing in there for you.
+vn pills: Rooftop, sunset | ♥♡♡ Affection
+vn line: :: The portal hiccups. The world goes soft. One by one, the pixels smooth themselves out. :: neutral
+vn line: :: A rooftop at sunset. Cherry blossoms, even though it is December. Somewhere, a piano you cannot see. :: neutral
+vn line: Joy :: You. You are the one who has been setting off my alarms all night. :: pout
+vn line: Joy :: I am Joy. I look after these portals. Night shift. Do you know how much paperwork one unplanned trip to Chicago is? :: neutral
+vn line: Joy :: I-it is not like I was worried about you or anything. I just noticed. That you were gone a while. :: blush
+vn line: Joy :: Nice tie, by the way. Very... you. :: neutral
+vn line: Joy :: My shift ends when the sun does. I can send you anywhere from here. So. Where are we going? :: smile
+vn choices: 1The winter festival. I hear there are games. | 2The last train. Walk me to the station? | 3Honestly? Wherever the pie went.
+vn reply: Joy :: The festival? Fine. But I am not winning you a goldfish. ...Maybe one goldfish.
+vn love: ♥♥♥ Affection
+vn outro: Joy's affection went up. Route chosen: The Winter Festival. The rooftop flickers, and pixels start creeping back in at the edges.
+vn end: Back to the pixels
+vn pills: Rooftop, sunset | ♥♡♡ Affection
+vn line: :: The portal hiccups. The world goes soft. One by one, the pixels smooth themselves out. :: neutral
+vn line: :: A rooftop at sunset. Cherry blossoms, even though it is December. Somewhere, a piano you cannot see. :: neutral
+vn line: :: The alley cat has gone soft-focus and sparkly. It looks appalled. :: neutral
+vn line: Joy :: You. You are the one who has been setting off my alarms all night. :: pout
+vn line: Joy :: I am Joy. I look after these portals. Night shift. Do you know how much paperwork one unplanned trip to Chicago is? :: neutral
+vn line: Joy :: I-it is not like I was worried about you or anything. I just noticed. That you were gone a while. :: blush
+vn line: Joy :: Nice tie, by the way. Very... you. :: neutral
+vn line: Joy :: My shift ends when the sun does. I can send you anywhere from here. So. Where are we going? :: smile
+vn choices: 1The winter festival. I hear there are games. | 2The last train. Walk me to the station? | 3Honestly? Wherever the pie went.
+vn reply: Joy :: T-the station? That is a ten minute walk. Alone. With me. ...Fine. Keep up.
+vn love: ♥♥♥ Affection
+vn outro: Joy's affection went up. Route chosen: The Last Train. The rooftop flickers, and pixels start creeping back in at the edges.
+vn end: Back to the pixels
+vn pills: Rooftop, sunset | ♥♡♡ Affection
+vn line: :: The portal hiccups. The world goes soft. One by one, the pixels smooth themselves out. :: neutral
+vn line: :: A rooftop at sunset. Cherry blossoms, even though it is December. Somewhere, a piano you cannot see. :: neutral
+vn line: :: The pigeon has huge shimmering eyes now. He refuses to discuss it. :: neutral
+vn line: Joy :: You. You are the one who has been setting off my alarms all night. :: pout
+vn line: Joy :: I am Joy. I look after these portals. Night shift. Do you know how much paperwork one unplanned trip to Chicago is? :: neutral
+vn line: Joy :: I-it is not like I was worried about you or anything. I just noticed. That you were gone a while. :: blush
+vn line: Joy :: Nice tie, by the way. Very... you. :: neutral
+vn line: Joy :: My shift ends when the sun does. I can send you anywhere from here. So. Where are we going? :: smile
+vn choices: 1The winter festival. I hear there are games. | 2The last train. Walk me to the station? | 3Honestly? Wherever the pie went.
+vn reply: Joy :: Pie. I offer you anywhere in the world and you say pie. ...That is actually kind of charming. Do not tell anyone I said so.
+vn love: ♥♥♥ Affection
+vn outro: Joy's affection went up. Route chosen: The Pie Trail. The rooftop flickers, and pixels start creeping back in at the edges.
+vn end: Back to the pixels
+triviaroom title: Trivia Room
+triviaroom eyebrow: Trivia
+triviaroom say: The pixels snap back, but this is not the portal room. "Shortcut," says Joy, from nowhere in particular. "One question, then I put you back on course."Which planet is known as the Red Planet?
+triviaroom controls: 1Venus2Mars3Jupiter4Mercury
+triviaroom scene: Trivia RoomBackground image goes hereA 16:10 picture fits exactly
+triviaroom right: "Mars. Correct." The room folds itself up like a letter and posts you back where you belong.
+triviaroom wrong: "Wrong. It is Mars." You lose a heart. The room folds itself up like a letter and posts you back where you belong.
+playroom title: The Playroom
+playroom eyebrow: Castle battle
+playroom say: Wherever you belong, it is further back than you thought: a playroom, years ago. You are small again, in a clip-on gold tie. Two toy-block castles face off across the rug, and a kid in a paper crown guards the far one. Your shot: knock the kid's treasure chest over, or off its red square.
+playroom controls: Fire Round 1 of 8 · Aim with the arrow keys or W A S D. Hold Space, then let go to fire.
+playroom scene: 
+playroom win, 3 hearts, bag empty: Down goes the kid's chest, and you do a victory dance on the wreckage. Then you help yourself to a lucky coin from inside it. From the doorway, somebody says, "Be nice." Looking back, you remember thinking that nice was for people who lose. You are not sure you ever stopped.
+playroom win hud: Lucky coin
+playroom win, 2 hearts, bag all: Down goes the kid's chest, and you do a victory dance on the wreckage. Winning puts one heart back. From the doorway, somebody says, "Be nice." Looking back, you remember thinking that nice was for people who lose. You are not sure you ever stopped.
+playroom win hud: Lucky mitten | Lucky coin | Matchbook | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
+playroom win, 3 hearts, bag all: Down goes the kid's chest, and you do a victory dance on the wreckage. From the doorway, somebody says, "Be nice." Looking back, you remember thinking that nice was for people who lose. You are not sure you ever stopped.
+playroom win hud: Lucky mitten | Lucky coin | Matchbook | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
+playroom lose, 3 hearts, bag empty: Down goes your chest. The kid does a victory lap, so you throw a block. From the doorway, somebody says, "Be nice." Looking back, you remember thinking that nice was for people who lose. You are not sure you ever stopped. You lose a heart.
+playroom lose hud: 
+playroom draw, 3 hearts, bag empty: A bell rings for nap time. Both chests are still standing, and you both say you won. From the doorway, somebody says, "Be nice." Looking back, you remember thinking that nice was for people who lose. You are not sure you ever stopped.
+playroom draw hud: 
+playroom no 3D: This room needs 3D graphics, and this browser has them turned off.
+playroom no 3D controls: Skip ahead
+playroom skipped: You skip the castle battle. The kid looks relieved.
+maze  title: The Maze
+maze  eyebrow: 3D maze
+maze  say: The floor tilts. Torch-lit dungeon corridors, a low ceiling, and everything looks a bit 1996. Somewhere down here is a portal out.
+maze  controls: MapListen for the portal Arrow keys or W A S D: walk and turn. Q, E: sidestep. M: map. A controller stick works too.
+maze  scene: 
+maze hintbtn: Listen for the portal
+maze spot: Dead end. A snowman is standing here. He is also lost.
+maze spot: Dead end. The guard goose is in the way. You decide not to argue.
+maze spot: Dead end. The sign is very clear about it.
+maze spot: A painting of a pie. Close, but this is not the pie. Dead end.
+maze spot: Dead end, one corridor away from the way out. Cruel.
+maze hint: You hold still. The hum is coming from to the left.
+maze hint: You hold still. The hum is coming from back the way you came.
+maze hint: You hold still. The hum is coming from straight ahead.
+maze hint: You hold still. The hum is coming from back the way you came.
+maze win: You walk into the swirl. The corridors fold away like a screensaver switching off, and you are standing in front of the vault with both shards.
+maze cat title: The Maze
+maze cat eyebrow: 3D maze
+maze cat say: The floor tilts. Torch-lit dungeon corridors, a low ceiling, and everything looks a bit 1996. Somewhere down here is a portal out.
+maze cat controls: MapAsk the alley cat Arrow keys or W A S D: walk and turn. Q, E: sidestep. M: map. A controller stick works too.
+maze cat scene: 
+maze hintbtn: Ask the alley cat
+maze spot: Dead end. A snowman is standing here. He is also lost.
+maze spot: Dead end. The guard goose is in the way. You decide not to argue.
+maze spot: Dead end. The sign is very clear about it.
+maze spot: A painting of a pie. Close, but this is not the pie. Dead end.
+maze spot: Dead end, one corridor away from the way out. Cruel.
+maze hint: The cat's ears swivel to the left.
+maze hint: The cat's ears swivel back the way you came.
+maze hint: The cat's ears swivel straight ahead.
+maze hint: The cat's ears swivel back the way you came.
+maze win: You walk into the swirl. The corridors fold away like a screensaver switching off, and you are standing in front of the vault with both shards.
+maze pigeon title: The Maze
+maze pigeon eyebrow: 3D maze
+maze pigeon say: The floor tilts. Torch-lit dungeon corridors, a low ceiling, and everything looks a bit 1996. Somewhere down here is a portal out.
+maze pigeon controls: MapAsk the pigeon Arrow keys or W A S D: walk and turn. Q, E: sidestep. M: map. A controller stick works too.
+maze pigeon scene: 
+maze hintbtn: Ask the pigeon
+maze spot: Dead end. A snowman is standing here. He is also lost.
+maze spot: Dead end. The guard goose is in the way. You decide not to argue.
+maze spot: Dead end. The sign is very clear about it.
+maze spot: A painting of a pie. Close, but this is not the pie. Dead end.
+maze spot: Dead end, one corridor away from the way out. Cruel.
+maze hint: The pigeon tips his hat to the left. "That way. Probably."
+maze hint: The pigeon tips his hat back the way you came. "That way. Probably."
+maze hint: The pigeon tips his hat straight ahead. "That way. Probably."
+maze hint: The pigeon tips his hat back the way you came. "That way. Probably."
+maze win: You walk into the swirl. The corridors fold away like a screensaver switching off, and you are standing in front of the vault with both shards.
+vault title: The Vault
+vault eyebrow: Story
+vault say: Both shards click in and the vault swings open. No treasure. Just a small, tidy room that smells like cinnamon. Somebody lives here.
+vault controls: Tap around the room. Memories stirring: 0 of 3
+vault scene: 
+vault tap mirror: A tall mirror under a dust sheet. Your hand stops halfway. Not yet. Look around first.
+vault status: Tap around the room. Memories stirring: 0 of 3
+vault tap scarf: A spare tie on a hook. Gold, and a little loud. You look down. You are wearing the same one. Have you always been?
+vault status: Tap around the room. Memories stirring: 1 of 3
+vault tap drawing: A crayon drawing of the Friendsmas table. Every chair has a name on it. At the end is one extra chair, pushed back from the table, with no name at all.
+vault status: Tap around the room. Memories stirring: 2 of 3
+vault tap boxes: Three gift boxes, each wrapped with suspicious care. They can wait a minute.
+vault status: Tap around the room. Memories stirring: 2 of 3
+vault tap recipe: A recipe card for Friendsmas pie, with notes in the margins. You know this handwriting. It is yours.
+vault status: All three memories are stirring. The mirror is waiting under its sheet.
+vault tap mirror: You pull the sheet away. Regis looks back at you, gold tie and all. You wave. So does Regis.
+vault remember: Remember
+flash title: Earlier Tonight
+flash say: Earlier tonight. The windows are warm and yellow, and everyone you know is inside. You are outside in the snow, where you always are.
+flash controls: Keep rememberingMemory 1 of 4
+flash title: Earlier Tonight
+flash say: Every year you watch Friendsmas through the glass. Every year you count the chairs. There is never one for you.
+flash controls: Keep rememberingMemory 2 of 4
+flash title: Earlier Tonight
+flash say: So tonight you took the pie. You did not want to eat it. You wanted somebody to come looking.
+flash controls: Keep rememberingMemory 3 of 4
+flash title: Earlier Tonight
+flash say: You carried it through the portal to hide it. The fog took the plan right out of your head, and then it took your name. You walked back out and joined the search.
+flash controls: Come back to nowMemory 4 of 4
+vault after: It was you. You are Regis, the host in the gold tie, and you have been chasing yourself all night. So who are you, really?
+vault choices: 1"The one who wanted a seat at the table."2"The one with the plan. I hid that pie well."3"A bandit. The grin stays on."
+vault answer: You say it out loud. It feels like setting down something heavy. A heart returns.
+vault answer hud: 
+vault title: The Vault
+vault eyebrow: Story
+vault say: Both shards click in and the vault swings open. No treasure. Just a small, tidy room that smells like cinnamon. Somebody lives here.
+vault controls: Tap around the room. Memories stirring: 0 of 3
+vault scene: 
+vault tap mirror: A tall mirror under a dust sheet. Your hand stops halfway. Not yet. Look around first.
+vault status: Tap around the room. Memories stirring: 0 of 3
+vault tap scarf: A spare tie on a hook. Gold, and a little loud. You look down. You are wearing the same one. Have you always been?
+vault status: Tap around the room. Memories stirring: 1 of 3
+vault tap drawing: A crayon drawing of the Friendsmas table. Every chair has a name on it. At the end is one extra chair, pushed back from the table, with no name at all.
+vault status: Tap around the room. Memories stirring: 2 of 3
+vault tap boxes: Three gift boxes, each wrapped with suspicious care. They can wait a minute.
+vault status: Tap around the room. Memories stirring: 2 of 3
+vault tap recipe: A recipe card for Friendsmas pie, with notes in the margins. You know this handwriting. It is yours.
+vault status: All three memories are stirring. The mirror is waiting under its sheet.
+vault tap mirror: You pull the sheet away. Regis looks back at you, gold tie and all. You wave. So does Regis. The cat is not surprised. The cat has known all night.
+vault remember: Remember
+flash title: Earlier Tonight
+flash say: Earlier tonight. The windows are warm and yellow, and everyone you know is inside. You are outside in the snow, where you always are.
+flash controls: Keep rememberingMemory 1 of 4
+flash title: Earlier Tonight
+flash say: Every year you watch Friendsmas through the glass. Every year you count the chairs. There is never one for you.
+flash controls: Keep rememberingMemory 2 of 4
+flash title: Earlier Tonight
+flash say: So tonight you took the pie. You did not want to eat it. You wanted somebody to come looking.
+flash controls: Keep rememberingMemory 3 of 4
+flash title: Earlier Tonight
+flash say: You carried it through the portal to hide it. The fog took the plan right out of your head, and then it took your name. You walked back out and joined the search.
+flash controls: Come back to nowMemory 4 of 4
+vault after: It was you. You are Regis, the host in the gold tie, and you have been chasing yourself all night. So who are you, really?
+vault choices: 1"The one who wanted a seat at the table."2"The one with the plan. I hid that pie well."3"A bandit. The grin stays on."
+vault answer: It starts coming back. Three boxes. Two traps. You can almost remember which is which, and you hold on to that faint memory.
+vault answer hud: Alley cat | Faint memory
+vault title: The Vault
+vault eyebrow: Story
+vault say: Both shards click in and the vault swings open. No treasure. Just a small, tidy room that smells like cinnamon. Somebody lives here.
+vault controls: Tap around the room. Memories stirring: 0 of 3
+vault scene: 
+vault tap mirror: A tall mirror under a dust sheet. Your hand stops halfway. Not yet. Look around first.
+vault status: Tap around the room. Memories stirring: 0 of 3
+vault tap scarf: A spare tie on a hook. Gold, and a little loud. You look down. You are wearing the same one. Have you always been?
+vault status: Tap around the room. Memories stirring: 1 of 3
+vault tap drawing: A crayon drawing of the Friendsmas table. Every chair has a name on it. At the end is one extra chair, pushed back from the table, with no name at all.
+vault status: Tap around the room. Memories stirring: 2 of 3
+vault tap boxes: Three gift boxes, each wrapped with suspicious care. They can wait a minute.
+vault status: Tap around the room. Memories stirring: 2 of 3
+vault tap recipe: A recipe card for Friendsmas pie, with notes in the margins. You know this handwriting. It is yours.
+vault status: All three memories are stirring. The mirror is waiting under its sheet.
+vault tap mirror: You pull the sheet away. Regis looks back at you, gold tie and all. You wave. So does Regis. The pigeon coughs. "I did say you had his walk."
+vault remember: Remember
+flash title: Earlier Tonight
+flash say: Earlier tonight. The windows are warm and yellow, and everyone you know is inside. You are outside in the snow, where you always are.
+flash controls: Keep rememberingMemory 1 of 4
+flash title: Earlier Tonight
+flash say: Every year you watch Friendsmas through the glass. Every year you count the chairs. There is never one for you.
+flash controls: Keep rememberingMemory 2 of 4
+flash title: Earlier Tonight
+flash say: So tonight you took the pie. You did not want to eat it. You wanted somebody to come looking.
+flash controls: Keep rememberingMemory 3 of 4
+flash title: Earlier Tonight
+flash say: You carried it through the portal to hide it. The fog took the plan right out of your head, and then it took your name. You walked back out and joined the search.
+flash controls: Come back to nowMemory 4 of 4
+vault after: It was you. You are Regis, the host in the gold tie, and you have been chasing yourself all night. So who are you, really?
+vault choices: 1"The one who wanted a seat at the table."2"The one with the plan. I hid that pie well."3"A bandit. The grin stays on."
+vault answer: You straighten your tie. It suits you. Bandits bounce back, so you pull a lucky mitten out of your own pocket.
+vault answer hud: The pigeon | Lucky mitten
+stash title: The Stash
+stash eyebrow: Pick a box
+stash say: The pie is in one of your three gift boxes. You rigged the other two with snowballs. You were thorough, and you do not remember which is which.
+stash controls: Nothing in the bag helps here. Trust your gut.
+stash scene: Green boxBlue boxPlum box
+stash open: Snowball to the face. You lose a heart. Pick again.
+stash boxes: Snowball trap | Blue box | Plum box
+stash open: There it is. Still warm.
+stash boxes: Snowball trap | The pie! | Plum box
+stash controls: Continue
+finale title: The Finale
+finale eyebrow: Finale with music, placeholder
+finale say: The big finale plays here, with music.
+finale controls: See the ending
+finale scene: The Finale
+win: The end Pie saved You carry the pie back yourself and knock. Somebody pulls up a chair for you. You are the one who wanted a seat at the table, and now you have it. Finished with 2 hearts to spare. Play again
+stash tools: Ring the jingle bell
+stash tool: Ring the jingle bell
+stash reveal: You ring the bell. The green box rattles back. Something in there is spring-loaded.
+stash boxes: It rattles. Trap! | Blue box | Plum box
+stash tool: Try to remember
+stash reveal: You close your eyes. The blue box. You remember wiring that one yourself, and feeling clever about it.
+stash boxes: It rattles. Trap! | You rigged this one. | Plum box
+stash after tools: 
+over 1: Out of heartsGame overThe trail goes cold. The snow keeps falling.
+over 2: Out of heartsGame over? Something honks. The guard goose has you by the tie, and it is pulling. Get back up. Mash the button, or any key. Pull!
+over 3: Second windBack up The goose lets go and looks away, embarrassed to have cared. Two hearts, and you are back on the trail. Keep going
+over 1: Out of heartsGame overThe trail goes cold. The snow keeps falling.
+over 2: Out of heartsGame over? A stick arm reaches down. The snowman bouncer. "Nobody goes down on my shift." Get back up. Mash the button, or any key. Pull!
+over 3: Second windBack up "We never speak of this," says the snowman. Two hearts, and you are back on the trail. This is definitely the last time. Keep going
+over 1: Out of heartsGame overThe trail goes cold. The snow keeps falling.
+over 2: Out of heartsGame over? Something honks. The guard goose has you by the tie, and it is pulling. Get back up. Mash the button, or any key. Pull!
+over 3: Second windBack up The goose lets go and looks away, embarrassed to have cared. Two hearts, and you are back on the trail. This is definitely, absolutely the last time. Keep going
+over 1: Out of heartsGame overThe trail goes cold. The snow keeps falling.
+over 2: Out of heartsGame over? Something small and warm sits down on your chest. The alley cat. It is not going to let you lie here. Get back up. Mash the button, or any key. Pull!
+over 3: Second windBack up The cat hops off, satisfied. Two hearts, and you are back on the trail. Keep going
+over 1: Out of heartsGame overThe trail goes cold. The snow keeps falling.
+over 2: Out of heartsGame over? A wing slaps you across the face, twice. "Not in my town. And this is not even my town." Get back up. Mash the button, or any key. Pull!
+over 3: Second windBack up The pigeon straightens your tie. "Do not make me do that again." Two hearts, and you are back on the trail. Keep going
+ending pigeon: The end Pie saved You carry the pie back yourself and knock. Somebody pulls up a chair for you. You are the one who wanted a seat at the table, and now you have it. The pigeon deals everyone in. Finished with 3 hearts to spare. Play again
+ending hud: Lucky mitten | Lucky coin | Matchbook | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
+ending: The end Pie saved You carry the pie back yourself and knock. Somebody pulls up a chair for you. You are the one who wanted a seat at the table, and now you have it. Finished with 3 hearts to spare. Play again
+jungle title: The Jungle
+jungle eyebrow: Not on the path yet
+jungle say: The air turns warm and heavy. Sunlight spills through a gap in the canopy onto old stone steps, and somewhere behind the trees a waterfall roars. A few things here catch your eye.
+jungle controls: 
+jungle scene: 
+jungle macaw: Scarlet macaw | A scarlet macaw watches you from its branch with its head tilted, like it has heard all about you.
+jungle vine: Hanging vine | A thick vine hangs from the canopy, knotted into a loop at the bottom. It looks strong enough to hold a grown game show host.
+jungle idol: Monkey statue
+jungle take: You hear something moving in the leaves nearby. Something is coming. Do you run or wait for it to come?
+jungle take controls: 1Run2Wait
+jungle take hud: Golden monkey statue
+jaguar title: The Jungle
+jaguar eyebrow: Not on the path yet
+jaguar say: A jaguar steps out of the leaves, the deadliest hunter in the jungle. Do you pet the jaguar or leave it alone?
+jaguar controls: 1Pet it2Leave it alone
+jaguar scene: 
+jaguar pet: You reach out and pet the jaguar. To be continued.
+jaguar pet controls: Continue
+jaguar room title: The Jungle
+jaguar room eyebrow: Not on the path yet
+jaguar room say: A jaguar steps out of the leaves, the deadliest hunter in the jungle. Do you pet the jaguar or leave it alone?
+jaguar room controls: 1Pet it2Leave it alone
+jaguar room scene: 
+jaguar leave: You leave the jaguar alone. To be continued.
+jaguar leave controls: Continue
+lake title: Above the Lake
+lake eyebrow: Not on the path yet
+lake say: You run until the trees open up, and skid to a stop at the edge of a cliff. Far below, a wide, still lake glitters in the late sun. To be continued.
+lake controls: Continue
+lake scene: 
+lake hud: Golden monkey statue
+lake room title: Above the Lake
+lake room eyebrow: Not on the path yet
+lake room say: You run until the trees open up, and skid to a stop at the edge of a cliff. Far below, a wide, still lake glitters in the late sun. To be continued.
+lake room controls: Continue
+lake room scene: 
+mmo title: FriendScape
+mmo eyebrow: Not on the path yet
+mmo say: The world goes blocky. You're in a little polygon town under a black sky, where strangers shout in yellow letters. Your bag holds an axe, a tinderbox and a Christmas cracker, but not one coin. A yellow arrow bobs over a newbie by the trees.
+mmo controls: 
+mmo scene: Welcome to FriendScape.The world goes blocky. You're in a little polygon town under a black sky, where strangers shout in yellow letters. Your bag holds an axe, a tinderbox and a Christmas cracker, but not one coin. A yellow arrow bobs over a newbie by the trees. Inventory Friends Nobody yet.
+mmo over tim: Talk-to Tiny Tim 07 (level-3)
+mmo talk rich: Mr Moneybagsbuying gf
+mmo talk doubler: Trust Me 99DOUBLING MONEY!! trade me
+mmo talk bot: Xq7vbz2kCHEAP GOLD!! FAST DELIVERY!!
+mmo talk pker: Pk3r Pure1v1 me wildy
+mmo talk fisher: Afk Andy is too busy fishing to answer.
+mmo trade rich menu: Talk-to Mr Moneybags (level-126) | Trade with Mr Moneybags (level-126) | Report Mr Moneybags (level-126) | Walk here | Cancel
+mmo trade rich: Mr Moneybagslol ur poor
+mmo trade doubler menu: Talk-to Trust Me 99 (level-41) | Trade with Trust Me 99 (level-41) | Report Trust Me 99 (level-41) | Walk here | Cancel
+mmo trade doubler: You have 0 coins. Doubled, that's still 0.
+mmo trade pker menu: Talk-to Pk3r Pure (level-66) | Trade with Pk3r Pure (level-66) | Report Pk3r Pure (level-66) | Walk here | Cancel
+mmo trade pker: Pk3r Puretrade? meet me past the ditch
+mmo trade tim menu: Talk-to Tiny Tim 07 (level-3) | Trade with Tiny Tim 07 (level-3) | Report Tiny Tim 07 (level-3) | Walk here | Cancel
+mmo trade tim: Tiny Tim 07i dont have anything 2 trade. i dont even have a fire
+mmo second tree1 menu: Chop down Tree | Examine Tree | Walk here | Cancel
+mmo second tree1: A tree. Perfectly ordinary, and full of logs.
+mmo second pine menu: Examine Christmas tree | Chop down Christmas tree | Walk here | Cancel
+mmo second pine: You raise your axe, and the whole town gasps. You lower your axe.
+mmo second ditch menu: Cross Wilderness ditch | Examine Wilderness ditch | Walk here | Cancel
+mmo second ditch: The edge of the Wilderness. Nothing good is on the other side.
+mmo item 0 menu: Use Christmas cracker | Pull Christmas cracker | Examine Christmas cracker | Cancel
+mmo item 0: You can't pull a cracker on your own. Use it on another player: click it in your bag, then click them.
+mmo item 1 menu: Use Bronze axe | Examine Bronze axe | Cancel
+mmo item 1: A bronze axe. It has seen better days, and so have you.
+mmo item 2 menu: Use Tinderbox | Examine Tinderbox | Cancel
+mmo item 2: Useful for lighting a fire.
+mmo cracker rich: Mr Moneybagsi have 6 party hats. still lonely tho | The edge of the Wilderness. Nothing good is on the other side. | You can't pull a cracker on your own. Use it on another player: click it in your bag, then click them. | A bronze axe. It has seen better days, and so have you. | Useful for lighting a fire.
+mmo cracker doubler: You've met this kind of player before. You've hosted this kind of player before. | A bronze axe. It has seen better days, and so have you. | Useful for lighting a fire. | Mr Moneybagsi have 6 party hats. still lonely tho | Trust Me 99hand it over, ill pull it 4 u. trust me
+mmo cracker pker: Pk3r Purewildy. now. bring the cracker | Useful for lighting a fire. | Mr Moneybagsi have 6 party hats. still lonely tho | Trust Me 99hand it over, ill pull it 4 u. trust me | You've met this kind of player before. You've hosted this kind of player before.
+mmo cracker tim: You do, as it happens. Chop down a tree for some logs, then light them with your tinderbox. | Trust Me 99hand it over, ill pull it 4 u. trust me | You've met this kind of player before. You've hosted this kind of player before. | Pk3r Purewildy. now. bring the cracker | Tiny Tim 07my hands r 2 cold 2 pull anything :(
+mmo tim: You do, as it happens. Chop down a tree for some logs, then light them with your tinderbox.
+mmo tim log: Welcome to FriendScape. | The world goes blocky. You're in a little polygon town under a black sky, where strangers shout in yellow letters. Your bag holds an axe, a tinderbox and a Christmas cracker, but not one coin. A yellow arrow bobs over a newbie by the trees. | Tiny Tim 07hi... im new. its so cold here. do u know how 2 make a fire?
+mmo chop: Logs! Click them in your bag to light them.
+mmo chop log: You do, as it happens. Chop down a tree for some logs, then light them with your tinderbox. | You swing your axe at the tree. | You get some logs. | Congratulations, you've just advanced a Woodcutting level! You are now level 2.
+mmo chop bag: Christmas cracker, Bronze axe, Tinderbox, Logs
+mmo light: He's warming his hands by your fire. Now pull your cracker with him: click it in your bag, then click him.
+mmo light log: You crouch down and strike your tinderbox. | The fire catches, and the logs begin to burn. | Congratulations, you've just advanced a Firemaking level! You are now level 2. | Tiny Tim 07a fire!!! can i sit here?? ty Final Answer!!
+mmo pull: Tiny Tim 07wait. it was ur cracker. u should have it
+mmo pull controls: 1Keep it, kid2Take the hat
+mmo pull log: Trust Me 99ill double it 4 u!! | Xq7vbz2kBUY GOLD!! SELL HATS!! | Pk3r Purebring it wildy ;) | Tiny Tim 07OMG A PARTY HAT!!!!
+mmo keep: One fire, one newbie, one name on your friends list. You've had bigger wins. You can't think of a better one. You get a heart back.
+mmo keep controls: Continue
+mmo keep log: Tiny Tim 07OMG A PARTY HAT!!!! | Tiny Tim 07wait. it was ur cracker. u should have it | Tiny Tim 07god bless us every 1!!! | Tiny Tim 07 has been added to your friends list.
+mmo keep scroll: Quest complete!You have completed A Cracker for Two! You are awarded:1 Quest Point1 friendA warm feeling
+mmo keep friends: Tiny Tim 07World 1
+mmo keep hud: 
+mmo take: The rarest hat in the game, and a crowd of strangers who want it. Somehow your head has never felt colder.
+mmo take log: Tiny Tim 07wait. it was ur cracker. u should have it | You put on the rarest hat in the game. Every player in town wants to trade you. | Tiny Tim 07np! merry friendsmas :) | Tiny Tim 07 has logged out.
+mmo take scroll: Quest complete!You have completed A Cracker for Two! You are awarded:1 Quest Point1 blue party hatA cold head
+mmo take hud: Blue party hat
+mmo ditch: WARNING! Past this ditch is the Wilderness, where other players can attack you. Cross it anyway?
+mmo ditch controls: 1Cross the ditch2Stay here
+mmo stay: Probably wise.
+mmo dead: Oh dear, you are dead! You wake up under the Christmas tree with all your things. This game is kinder than most. You lose a heart.
+mmo dead log: WARNING! Past this ditch is the Wilderness, where other players can attack you. Cross it anyway? | Probably wise. | WARNING! Past this ditch is the Wilderness, where other players can attack you. Cross it anyway? | Pk3r PureSIT
+mmo dead hud: 

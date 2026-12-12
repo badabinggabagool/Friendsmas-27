@@ -1,0 +1,52 @@
+# Friendsmas 2027: The Pie Heist
+
+A homemade party game for the Friendsmas get-together. You play Regis, last year's money-hungry
+game show host, through one continuous run of rooms: trivia, a frozen pond, a snow fort slingshot,
+a point-and-click shed, a portal to other places, a dating sim, a 3D maze, a castle battle, a vault
+with a twist, and more. Nobody can really lose, and the whole room plays along.
+
+It runs in any web browser. Nothing to install.
+
+## How to play it
+
+- **Easiest:** download `download/friendsmas-pie-heist.html` and double-click it. That one file
+  holds the whole game.
+- **From this folder:** download the repository (green **Code** button, then **Download ZIP**),
+  unzip it, and open `index.html` in a browser. Keep the folders next to it, because the page
+  loads `script.js`, `lib/` and `art/` from there.
+
+## What's in here
+
+| Path | What it is |
+| --- | --- |
+| `index.html` | The game: all the code and styles. |
+| `script.js` | Every word the game shows, room by room, in play order. Edit the words here without touching code; the notes at the top explain how. |
+| `lib/cannon-es.js` | The physics library behind the castle battle and the snow fort (MIT licence, kept as is). |
+| `art/` | Joy's four faces for the dating sim: neutral, smile, pout and blush. |
+| `dev/` | Tools for checking and packaging the game. `dev/README.md` explains each one. |
+| `download/friendsmas-pie-heist.html` | The whole game in one file, made from the files above with `node dev/bundle.js download/friendsmas-pie-heist.html`. |
+| `docs/pie-heist-code-guide.md` | A map of the code: where each room and system lives, and the house rules for changing it. |
+| `docs/storybook.md` | The story: Regis's arc, the outline the game is moving to, and open questions. |
+| `docs/room-rulebook.md` | The eleven rules every room follows, a new-room checklist and a room card. |
+
+Rooms that are built but not on the main path yet (the jungle, the jaguar, the lake and the
+FriendScape room) open from the **Rooms** select in the game.
+
+## Changing it
+
+- **Words:** edit `script.js`, save, and reload the page.
+- **Checks:** `node dev/check.js` tours every room and confirms nothing broke. It needs Node.js
+  and Playwright; setup is in `dev/README.md`.
+- **One-file copy:** after a change, run `node dev/bundle.js download/friendsmas-pie-heist.html`
+  to rebuild the download.
+
+## Where the rest lives
+
+This copy was taken on 2026-12-12 from the "Friendsmas Pie Heist" artifact in the Friendsmas 2027
+Claude project. Some things stay in Claude and aren't in this repository:
+
+- The design conversations: "Simple multiplayer game ideas" (where the game was built),
+  "Friendsmas prize redemption design", "Regis Christmas Carol plot" and
+  "Space station cockpit pixel art".
+- The "Pie Heist Path Map" whiteboard. `dev/board.json` holds a snapshot of it.
+- Screenshots and work-in-progress pieces from those chats, already folded into `index.html`.

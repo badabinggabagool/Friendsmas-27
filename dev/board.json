@@ -1,0 +1,1185 @@
+{
+ "slug": "486e8d32-83f6-46e0-809b-f0240e5a0b5f",
+ "meta": {
+  "version": 1,
+  "title": "Pie Heist Path Map",
+  "order": [
+   "e8",
+   "e9",
+   "e10",
+   "e1",
+   "e2",
+   "e3",
+   "e4",
+   "e5",
+   "e6",
+   "e7",
+   "e11",
+   "e12",
+   "e13",
+   "e14",
+   "e15",
+   "e16",
+   "e17",
+   "e18",
+   "e19",
+   "e20",
+   "e21",
+   "e22",
+   "e23",
+   "e24",
+   "e25",
+   "e26",
+   "e27",
+   "e28",
+   "e29",
+   "e30",
+   "e31",
+   "e32",
+   "e33",
+   "e34",
+   "e35",
+   "e36",
+   "e37",
+   "e38",
+   "e39",
+   "e40",
+   "e41",
+   "e42",
+   "e43",
+   "e44",
+   "e45",
+   "e46",
+   "e47",
+   "e48",
+   "e49",
+   "e50",
+   "e51",
+   "e52",
+   "e53",
+   "e79"
+  ]
+ },
+ "table": "e55",
+ "rooms": {
+  "title": "e59",
+  "arena": "e58",
+  "snowman": "e11",
+  "pond": "e12",
+  "shed": "e13",
+  "alley": "e14",
+  "portal": "e17",
+  "rooftop": "e27",
+  "triviaroom": "e56",
+  "portal.again": "e31",
+  "maze": "e62",
+  "vault": "e32",
+  "stash": "e35",
+  "ending": "e36",
+  "bin": "e15",
+  "backroom": "e16",
+  "kitchen": "e18",
+  "cave": "e19",
+  "den": "e21",
+  "roof": "e20",
+  "waiting": "e24",
+  "party": "e25",
+  "laundro": "e26",
+  "flashback": "e33",
+  "route.festival": "e28",
+  "route.train": "e29",
+  "route.pie": "e30",
+  "playroom": "e64",
+  "snowfort": "e66",
+  "jungle": "e68",
+  "lake": "e69",
+  "jaguar": "e70",
+  "previously": "e73",
+  "void": "e75",
+  "finale": "e77",
+  "mmo": "e79"
+ },
+ "items": {
+  "item:mitten": "r2",
+  "item:coin": "r3",
+  "item:bell": "r4",
+  "item:match": "r5",
+  "item:memory": "r6",
+  "buddy:cat": "r8",
+  "buddy:pigeon": "r9",
+  "item:monkey": "r13",
+  "item:partyhat": "r14"
+ },
+ "elements": {
+  "e1": {
+   "v": 1,
+   "d": {
+    "size": "title",
+    "text": "Pie Heist path map",
+    "type": "text",
+    "x": 0,
+    "y": 0
+   }
+  },
+  "e10": {
+   "v": 1,
+   "d": {
+    "h": 136,
+    "text": "Routes picked on the rooftop: saved, rooms not built yet",
+    "type": "container",
+    "w": 756,
+    "x": 374,
+    "y": 1200
+   }
+  },
+  "e11": {
+   "v": 4,
+   "d": {
+    "color": "blue",
+    "h": 88,
+    "kind": "rounded",
+    "size": "body",
+    "text": "**The Snowman Bouncer**\nTrivia",
+    "type": "shape",
+    "w": 230,
+    "x": 588,
+    "y": 260
+   }
+  },
+  "e12": {
+   "v": 4,
+   "d": {
+    "color": "blue",
+    "h": 88,
+    "kind": "rounded",
+    "size": "body",
+    "text": "**The Frozen Pond**\nTiming bar",
+    "type": "shape",
+    "w": 230,
+    "x": 882,
+    "y": 260
+   }
+  },
+  "e13": {
+   "v": 6,
+   "d": {
+    "color": "blue",
+    "h": 88,
+    "kind": "rounded",
+    "size": "body",
+    "text": "**Regis's Shed**\nPoint and click",
+    "type": "shape",
+    "w": 230,
+    "x": 1470,
+    "y": 260
+   }
+  },
+  "e14": {
+   "v": 4,
+   "d": {
+    "color": "blue",
+    "h": 88,
+    "kind": "rounded",
+    "size": "body",
+    "text": "**Chicago. Night.**\nNoir alley, choose one",
+    "type": "shape",
+    "w": 230,
+    "x": 1764,
+    "y": 260
+   }
+  },
+  "e15": {
+   "v": 3,
+   "d": {
+    "color": "green",
+    "h": 88,
+    "kind": "rounded",
+    "size": "body",
+    "text": "**Inside the Bin**\nDig for loot, cat joins",
+    "type": "shape",
+    "w": 230,
+    "x": 2138,
+    "y": 200
+   }
+  },
+  "e16": {
+   "v": 3,
+   "d": {
+    "color": "green",
+    "h": 88,
+    "kind": "rounded",
+    "size": "body",
+    "text": "**The Back Room**\nCard game, pigeon joins",
+    "type": "shape",
+    "w": 230,
+    "x": 2138,
+    "y": 320
+   }
+  },
+  "e17": {
+   "v": 3,
+   "d": {
+    "color": "blue",
+    "h": 100,
+    "kind": "rounded",
+    "size": "body",
+    "text": "**The Portal Room**\nTune one rune stone",
+    "type": "shape",
+    "w": 230,
+    "x": 0,
+    "y": 726
+   }
+  },
+  "e18": {
+   "v": 2,
+   "d": {
+    "color": "green",
+    "h": 88,
+    "kind": "rounded",
+    "size": "body",
+    "text": "**The Gingerbread Kitchen**\nMemory game",
+    "type": "shape",
+    "w": 220,
+    "x": 398,
+    "y": 584
+   }
+  },
+  "e19": {
+   "v": 2,
+   "d": {
+    "color": "green",
+    "h": 88,
+    "kind": "rounded",
+    "size": "body",
+    "text": "**The Ice Cave**\nA tunnel leads deeper",
+    "type": "shape",
+    "w": 220,
+    "x": 642,
+    "y": 584
+   }
+  },
+  "e2": {
+   "v": 1,
+   "d": {
+    "size": "large",
+    "text": "Every path reaches the same ending.",
+    "type": "text",
+    "x": 0,
+    "y": 84
+   }
+  },
+  "e20": {
+   "v": 2,
+   "d": {
+    "color": "green",
+    "h": 88,
+    "kind": "rounded",
+    "size": "body",
+    "text": "**The Starlit Roof**\nCode lock",
+    "type": "shape",
+    "w": 220,
+    "x": 886,
+    "y": 584
+   }
+  },
+  "e21": {
+   "v": 2,
+   "d": {
+    "color": "green",
+    "h": 88,
+    "kind": "rounded",
+    "size": "body",
+    "text": "**The Yeti's Den**\nDialogue choice",
+    "type": "shape",
+    "w": 220,
+    "x": 642,
+    "y": 736
+   }
+  },
+  "e22": {
+   "v": 1,
+   "d": {
+    "size": "small",
+    "text": "Real places: each one ends with a star shard.",
+    "type": "text",
+    "wrap": 220,
+    "x": 398,
+    "y": 756
+   }
+  },
+  "e23": {
+   "v": 2,
+   "d": {
+    "size": "small",
+    "text": "Dead ends: look around, step back out, pick again. Crossed out once explored.",
+    "type": "text",
+    "x": 398,
+    "y": 846
+   }
+  },
+  "e24": {
+   "v": 1,
+   "d": {
+    "color": "pink",
+    "h": 88,
+    "kind": "rounded",
+    "size": "body",
+    "text": "**The Waiting Room**\nSnowmen and tickets",
+    "type": "shape",
+    "w": 220,
+    "x": 398,
+    "y": 880
+   }
+  },
+  "e25": {
+   "v": 1,
+   "d": {
+    "color": "pink",
+    "h": 88,
+    "kind": "rounded",
+    "size": "body",
+    "text": "**The Office Party**\nPenguins, karaoke",
+    "type": "shape",
+    "w": 220,
+    "x": 642,
+    "y": 880
+   }
+  },
+  "e26": {
+   "v": 1,
+   "d": {
+    "color": "pink",
+    "h": 88,
+    "kind": "rounded",
+    "size": "body",
+    "text": "**The Laundromat**\nOne sock, one ghost",
+    "type": "shape",
+    "w": 220,
+    "x": 886,
+    "y": 880
+   }
+  },
+  "e27": {
+   "v": 3,
+   "d": {
+    "color": "blue",
+    "h": 88,
+    "kind": "rounded",
+    "size": "body",
+    "text": "**Rooftop, Sunset**\nAnime dating sim",
+    "type": "shape",
+    "w": 230,
+    "x": 0,
+    "y": 1224
+   }
+  },
+  "e28": {
+   "v": 1,
+   "d": {
+    "color": "white",
+    "h": 88,
+    "kind": "rounded",
+    "size": "body",
+    "text": "**The Winter Festival**\nNot built yet",
+    "type": "shape",
+    "w": 220,
+    "x": 398,
+    "y": 1224
+   }
+  },
+  "e29": {
+   "v": 1,
+   "d": {
+    "color": "white",
+    "h": 88,
+    "kind": "rounded",
+    "size": "body",
+    "text": "**The Last Train**\nNot built yet",
+    "type": "shape",
+    "w": 220,
+    "x": 642,
+    "y": 1224
+   }
+  },
+  "e3": {
+   "v": 2,
+   "d": {
+    "text": "**Anywhere:** running out of hearts shows a fake game over. Mash a button, and play carries on with two hearts.",
+    "type": "text",
+    "wrap": 760,
+    "x": 0,
+    "y": 140
+   }
+  },
+  "e30": {
+   "v": 1,
+   "d": {
+    "color": "white",
+    "h": 88,
+    "kind": "rounded",
+    "size": "body",
+    "text": "**The Pie Trail**\nNot built yet",
+    "type": "shape",
+    "w": 220,
+    "x": 886,
+    "y": 1224
+   }
+  },
+  "e31": {
+   "v": 6,
+   "d": {
+    "color": "blue",
+    "h": 88,
+    "kind": "rounded",
+    "size": "body",
+    "text": "**The Portal Room again**\nA second real place",
+    "type": "shape",
+    "w": 230,
+    "x": 1862,
+    "y": 1224
+   }
+  },
+  "e32": {
+   "v": 6,
+   "d": {
+    "color": "blue",
+    "h": 100,
+    "kind": "rounded",
+    "size": "body",
+    "text": "**The Vault**\nMementos, then a mirror",
+    "type": "shape",
+    "w": 230,
+    "x": 294,
+    "y": 1470
+   }
+  },
+  "e33": {
+   "v": 2,
+   "d": {
+    "color": "blue",
+    "h": 100,
+    "kind": "rounded",
+    "size": "body",
+    "text": "**Flashback**\nEarlier Tonight",
+    "type": "shape",
+    "w": 230,
+    "x": 588,
+    "y": 1470
+   }
+  },
+  "e34": {
+   "v": 2,
+   "d": {
+    "color": "blue",
+    "h": 100,
+    "kind": "rounded",
+    "size": "body",
+    "text": "**Who are you, really?**\nGuest, planner or bandit",
+    "type": "shape",
+    "w": 230,
+    "x": 882,
+    "y": 1470
+   }
+  },
+  "e35": {
+   "v": 6,
+   "d": {
+    "color": "blue",
+    "h": 100,
+    "kind": "rounded",
+    "size": "body",
+    "text": "**The Stash**\nThree boxes, one pie",
+    "type": "shape",
+    "w": 230,
+    "x": 1176,
+    "y": 1470
+   }
+  },
+  "e36": {
+   "v": 3,
+   "d": {
+    "color": "blue",
+    "h": 100,
+    "kind": "pill",
+    "size": "body",
+    "stroke": "terracotta",
+    "text": "**The Ending**\nThe one ending",
+    "type": "shape",
+    "w": 250,
+    "x": 1764,
+    "y": 1470
+   }
+  },
+  "e37": {
+   "v": 1,
+   "d": {
+    "from": "e11",
+    "fromSide": "right",
+    "to": "e12",
+    "toSide": "left",
+    "type": "arrow"
+   }
+  },
+  "e38": {
+   "v": 2,
+   "d": {
+    "from": "e12",
+    "fromSide": "right",
+    "to": "e66",
+    "toSide": "left",
+    "type": "arrow"
+   }
+  },
+  "e39": {
+   "v": 1,
+   "d": {
+    "from": "e13",
+    "fromSide": "right",
+    "to": "e14",
+    "toSide": "left",
+    "type": "arrow"
+   }
+  },
+  "e4": {
+   "v": 2,
+   "d": {
+    "color": "blue",
+    "h": 44,
+    "kind": "pill",
+    "size": "small",
+    "text": "Main path",
+    "type": "shape",
+    "w": 150,
+    "x": 870,
+    "y": 16
+   }
+  },
+  "e40": {
+   "v": 1,
+   "d": {
+    "from": "e14",
+    "fromSide": "right",
+    "label": "bin",
+    "to": "e15",
+    "toSide": "left",
+    "type": "arrow"
+   }
+  },
+  "e41": {
+   "v": 1,
+   "d": {
+    "from": "e14",
+    "fromSide": "right",
+    "label": "back door",
+    "to": "e16",
+    "toSide": "left",
+    "type": "arrow"
+   }
+  },
+  "e42": {
+   "v": 1,
+   "d": {
+    "bends": [
+     "v",
+     176
+    ],
+    "from": "e8",
+    "to": "e17",
+    "type": "arrow"
+   }
+  },
+  "e43": {
+   "v": 1,
+   "d": {
+    "from": "e17",
+    "fromSide": "right",
+    "label": "step through",
+    "to": "e9",
+    "toSide": "left",
+    "type": "arrow"
+   }
+  },
+  "e44": {
+   "v": 1,
+   "d": {
+    "from": "e19",
+    "fromSide": "bottom",
+    "to": "e21",
+    "toSide": "top",
+    "type": "arrow"
+   }
+  },
+  "e45": {
+   "v": 1,
+   "d": {
+    "from": "e17",
+    "fromSide": "bottom",
+    "label": "after the first shard",
+    "to": "e27",
+    "toSide": "top",
+    "type": "arrow"
+   }
+  },
+  "e46": {
+   "v": 1,
+   "d": {
+    "from": "e27",
+    "fromSide": "right",
+    "label": "your pick",
+    "to": "e10",
+    "toSide": "left",
+    "type": "arrow"
+   }
+  },
+  "e47": {
+   "v": 2,
+   "d": {
+    "from": "e10",
+    "fromSide": "right",
+    "label": "for now",
+    "to": "e56",
+    "toSide": "left",
+    "type": "arrow"
+   }
+  },
+  "e48": {
+   "v": 1,
+   "d": {
+    "from": "e31",
+    "fromSide": "top",
+    "label": "second visit",
+    "to": "e9",
+    "toSide": "right",
+    "type": "arrow"
+   }
+  },
+  "e49": {
+   "v": 2,
+   "d": {
+    "bends": [
+     "v",
+     132
+    ],
+    "from": "e31",
+    "to": "e62",
+    "type": "arrow"
+   }
+  },
+  "e5": {
+   "v": 1,
+   "d": {
+    "color": "green",
+    "h": 44,
+    "kind": "pill",
+    "size": "small",
+    "text": "Branch room",
+    "type": "shape",
+    "w": 150,
+    "x": 1030,
+    "y": 16
+   }
+  },
+  "e50": {
+   "v": 1,
+   "d": {
+    "from": "e32",
+    "fromSide": "right",
+    "to": "e33",
+    "toSide": "left",
+    "type": "arrow"
+   }
+  },
+  "e51": {
+   "v": 1,
+   "d": {
+    "from": "e33",
+    "fromSide": "right",
+    "to": "e34",
+    "toSide": "left",
+    "type": "arrow"
+   }
+  },
+  "e52": {
+   "v": 1,
+   "d": {
+    "from": "e34",
+    "fromSide": "right",
+    "to": "e35",
+    "toSide": "left",
+    "type": "arrow"
+   }
+  },
+  "e53": {
+   "v": 2,
+   "d": {
+    "from": "e35",
+    "fromSide": "right",
+    "to": "e77",
+    "toSide": "left",
+    "type": "arrow"
+   }
+  },
+  "e54": {
+   "v": 1,
+   "d": {
+    "size": "large",
+    "text": "What carries between rooms",
+    "type": "text",
+    "x": 0,
+    "y": 1660
+   }
+  },
+  "e55": {
+   "v": 6,
+   "d": {
+    "cols": {
+     "c1": {
+      "at": 1,
+      "w": 170
+     },
+     "c2": {
+      "at": 2,
+      "w": 360
+     },
+     "c3": {
+      "at": 3,
+      "w": 420
+     }
+    },
+    "rows": {
+     "r1": {
+      "at": 1,
+      "c1": "What",
+      "c2": "Where it comes from",
+      "c3": "What it does later"
+     },
+     "r10": {
+      "at": 10,
+      "c1": "A heart back",
+      "c2": "Kitchen cocoa. The deep-dish slice in the Bin. The guest answer in the Vault.",
+      "c3": "Refills one of your three hearts."
+     },
+     "r11": {
+      "at": 11,
+      "c1": "Vault answer",
+      "c2": "Guest, planner or bandit.",
+      "c3": "Changes one line of the ending."
+     },
+     "r12": {
+      "at": 12,
+      "c1": "Rooftop route",
+      "c2": "Your pick in the dating sim.",
+      "c3": "Saved. Nothing uses it yet."
+     },
+     "r13": {
+      "at": 13,
+      "c1": "Golden monkey statue",
+      "c2": "The altar in the Jungle, not on the path yet.",
+      "c3": "Carried in the bag. Nothing uses it yet."
+     },
+     "r2": {
+      "at": 2,
+      "c1": "Lucky mitten",
+      "c2": "Frozen Pond, on a perfect stop. Or the bandit answer in the Vault.",
+      "c3": "Blocks the next lost heart."
+     },
+     "r3": {
+      "at": 3,
+      "c1": "Lucky coin",
+      "c2": "The Back Room, if you beat the pigeon.",
+      "c3": "Blocks the next lost heart."
+     },
+     "r4": {
+      "at": 4,
+      "c1": "Jingle bell",
+      "c2": "The crate in Regis's Shed.",
+      "c3": "Reveals one trap box in the Stash."
+     },
+     "r5": {
+      "at": 5,
+      "c1": "Matchbook",
+      "c2": "One of the six bags Inside the Bin.",
+      "c3": "Reveals one trap box in the Stash."
+     },
+     "r6": {
+      "at": 6,
+      "c1": "Faint memory",
+      "c2": "The planner answer in the Vault.",
+      "c3": "Reveals one trap box in the Stash."
+     },
+     "r7": {
+      "at": 7,
+      "c1": "Star shard",
+      "c2": "Each real place behind the portal.",
+      "c3": "Two of them open the Vault."
+     },
+     "r8": {
+      "at": 8,
+      "c1": "Alley cat",
+      "c2": "Follows you out of the Bin.",
+      "c3": "Kitchen: a cookie and a heart back. Den: an extra option. Roof: one wrong code forgiven. Pulls you up at a game over."
+     },
+     "r9": {
+      "at": 9,
+      "c1": "The pigeon",
+      "c2": "Follows you out of the Back Room.",
+      "c3": "Kitchen: replays the pattern. Den: an extra option. Roof: one wrong code forgiven. Pulls you up at a game over."
+     },
+     "r14": {
+      "at": 14,
+      "c1": "Blue party hat",
+      "c2": "",
+      "c3": "The rarest hat in an old online game."
+     }
+    },
+    "type": "table",
+    "x": 0,
+    "y": 1724
+   }
+  },
+  "e56": {
+   "v": 3,
+   "d": {
+    "color": "blue",
+    "h": 88,
+    "kind": "rounded",
+    "size": "body",
+    "text": "**Trivia Room**\nPlaceholder, art to come",
+    "type": "shape",
+    "w": 230,
+    "x": 1274,
+    "y": 1224
+   }
+  },
+  "e57": {
+   "v": 2,
+   "d": {
+    "from": "e56",
+    "fromSide": "right",
+    "to": "e64",
+    "toSide": "left",
+    "type": "arrow"
+   }
+  },
+  "e58": {
+   "v": 2,
+   "d": {
+    "color": "white",
+    "h": 88,
+    "kind": "rounded",
+    "size": "body",
+    "text": "**Controller Room**\nTest stage, off the path",
+    "type": "shape",
+    "w": 230,
+    "x": -294,
+    "y": 108
+   }
+  },
+  "e59": {
+   "v": 2,
+   "d": {
+    "color": "blue",
+    "h": 88,
+    "kind": "pill",
+    "size": "body",
+    "text": "**Title screen**\nPress start",
+    "type": "shape",
+    "w": 230,
+    "x": -294,
+    "y": 260
+   }
+  },
+  "e6": {
+   "v": 1,
+   "d": {
+    "color": "pink",
+    "h": 44,
+    "kind": "pill",
+    "size": "small",
+    "text": "Dead end",
+    "type": "shape",
+    "w": 150,
+    "x": 1190,
+    "y": 16
+   }
+  },
+  "e60": {
+   "v": 2,
+   "d": {
+    "from": "e59",
+    "fromSide": "right",
+    "to": "e73",
+    "toSide": "left",
+    "type": "arrow"
+   }
+  },
+  "e61": {
+   "v": 1,
+   "d": {
+    "from": "e59",
+    "fromSide": "top",
+    "to": "e58",
+    "toSide": "bottom",
+    "type": "arrow"
+   }
+  },
+  "e62": {
+   "v": 4,
+   "d": {
+    "color": "blue",
+    "h": 100,
+    "kind": "rounded",
+    "size": "body",
+    "text": "**The Maze**\n3D maze, five dead ends",
+    "type": "shape",
+    "w": 230,
+    "x": 0,
+    "y": 1470
+   }
+  },
+  "e63": {
+   "v": 1,
+   "d": {
+    "from": "e62",
+    "fromSide": "right",
+    "to": "e32",
+    "toSide": "left",
+    "type": "arrow"
+   }
+  },
+  "e64": {
+   "v": 3,
+   "d": {
+    "color": "blue",
+    "h": 88,
+    "kind": "rounded",
+    "size": "body",
+    "text": "**The Playroom**\nCastle battle",
+    "type": "shape",
+    "w": 230,
+    "x": 1568,
+    "y": 1224
+   }
+  },
+  "e65": {
+   "v": 1,
+   "d": {
+    "from": "e64",
+    "fromSide": "right",
+    "to": "e31",
+    "toSide": "left",
+    "type": "arrow"
+   }
+  },
+  "e66": {
+   "v": 3,
+   "d": {
+    "color": "blue",
+    "h": 88,
+    "kind": "rounded",
+    "size": "body",
+    "text": "**The Snow Fort**\nSlingshot",
+    "type": "shape",
+    "w": 230,
+    "x": 1176,
+    "y": 260
+   }
+  },
+  "e67": {
+   "v": 1,
+   "d": {
+    "from": "e66",
+    "fromSide": "right",
+    "to": "e13",
+    "toSide": "left",
+    "type": "arrow"
+   }
+  },
+  "e68": {
+   "v": 1,
+   "d": {
+    "color": "white",
+    "h": 88,
+    "kind": "rounded",
+    "size": "body",
+    "text": "**The Jungle**\nNot on the path yet",
+    "type": "shape",
+    "w": 230,
+    "x": -294,
+    "y": -12
+   }
+  },
+  "e69": {
+   "v": 1,
+   "d": {
+    "color": "white",
+    "h": 88,
+    "kind": "rounded",
+    "size": "body",
+    "text": "**Above the Lake**\nNot on the path yet",
+    "type": "shape",
+    "w": 230,
+    "x": -588,
+    "y": -12
+   }
+  },
+  "e7": {
+   "v": 2,
+   "d": {
+    "color": "white",
+    "h": 44,
+    "kind": "pill",
+    "size": "small",
+    "text": "Not on the path yet",
+    "type": "shape",
+    "w": 150,
+    "x": 1350,
+    "y": 16
+   }
+  },
+  "e70": {
+   "v": 1,
+   "d": {
+    "color": "white",
+    "h": 88,
+    "kind": "rounded",
+    "size": "body",
+    "text": "**The Jaguar**\nNot on the path yet",
+    "type": "shape",
+    "w": 230,
+    "x": -588,
+    "y": 108
+   }
+  },
+  "e71": {
+   "v": 1,
+   "d": {
+    "from": "e68",
+    "fromSide": "left",
+    "label": "run",
+    "to": "e69",
+    "toSide": "right",
+    "type": "arrow"
+   }
+  },
+  "e72": {
+   "v": 1,
+   "d": {
+    "from": "e68",
+    "fromSide": "left",
+    "label": "wait",
+    "to": "e70",
+    "toSide": "right",
+    "type": "arrow"
+   }
+  },
+  "e73": {
+   "v": 1,
+   "d": {
+    "color": "blue",
+    "h": 88,
+    "kind": "rounded",
+    "size": "body",
+    "text": "**Previously on Friendsmas**\nRecap video, placeholder",
+    "type": "shape",
+    "w": 230,
+    "x": 0,
+    "y": 260
+   }
+  },
+  "e74": {
+   "v": 1,
+   "d": {
+    "from": "e73",
+    "fromSide": "right",
+    "to": "e75",
+    "toSide": "left",
+    "type": "arrow"
+   }
+  },
+  "e75": {
+   "v": 1,
+   "d": {
+    "color": "blue",
+    "h": 88,
+    "kind": "rounded",
+    "size": "body",
+    "text": "**The Void**\nOpening scene, placeholder",
+    "type": "shape",
+    "w": 230,
+    "x": 294,
+    "y": 260
+   }
+  },
+  "e76": {
+   "v": 1,
+   "d": {
+    "from": "e75",
+    "fromSide": "right",
+    "to": "e11",
+    "toSide": "left",
+    "type": "arrow"
+   }
+  },
+  "e77": {
+   "v": 1,
+   "d": {
+    "color": "blue",
+    "h": 100,
+    "kind": "rounded",
+    "size": "body",
+    "text": "**The Finale**\nFinale with music, placeholder",
+    "type": "shape",
+    "w": 230,
+    "x": 1470,
+    "y": 1470
+   }
+  },
+  "e78": {
+   "v": 1,
+   "d": {
+    "from": "e77",
+    "fromSide": "right",
+    "to": "e36",
+    "toSide": "left",
+    "type": "arrow"
+   }
+  },
+  "e8": {
+   "v": 3,
+   "d": {
+    "h": 256,
+    "text": "A companion joins here",
+    "type": "container",
+    "w": 278,
+    "x": 2114,
+    "y": 176
+   }
+  },
+  "e9": {
+   "v": 1,
+   "d": {
+    "h": 432,
+    "text": "Six rune stones: three real places, three dead ends",
+    "type": "container",
+    "w": 756,
+    "x": 374,
+    "y": 560
+   }
+  },
+  "e79": {
+   "v": 1,
+   "d": {
+    "type": "shape",
+    "kind": "rounded",
+    "color": "white",
+    "size": "body",
+    "x": -294,
+    "y": -132,
+    "w": 230,
+    "h": 88,
+    "text": "**FriendScape**\nNot on the path yet"
+   }
+  }
+ }
+}
