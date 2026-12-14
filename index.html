@@ -234,11 +234,9 @@ input::placeholder{color:#7482b8}
 .dialog--noir{background:#0d0f1c;color:#dfe3f0}
 .dialog--noir.pixel{box-shadow:-4px 0 0 0 #8d93ad,4px 0 0 0 #8d93ad,0 -4px 0 0 #8d93ad,0 4px 0 0 #8d93ad}
 .bin{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;width:min(100% - 8px,24rem);padding:.75rem;background:#0f1220}
-.trashbag{display:grid;justify-items:center;align-content:end;gap:.3rem;min-height:4.6rem;padding:.4rem .1rem;border:0;background:#1a1e33;color:var(--snow);font:inherit;font-size:.8rem;cursor:pointer}
-.trashbag .spr{width:min(60%,3rem)}
 @media (min-width:40rem){.bin{grid-template-columns:repeat(6,1fr);width:min(100% - 8px,42rem)}}
-.trashbag[disabled]{cursor:default}
-.trashbag:not([data-i]){background:transparent}
+.bin.bin--cat{display:flex;justify-content:center;padding:1.5rem}
+.bincat{width:6rem}
 
 /* flashback: sepia picture, letterbox bars, parchment text box */
 .flashback .room{filter:sepia(.9) saturate(.75) contrast(1.05)}
@@ -619,7 +617,6 @@ const PARTY_HAT = ['b...b...b', 'bb.bbb.bb', 'bbbbbbbbb', 'bbbbbbbbb', 'ssssssss
 const ITEMS = {
   mitten: { name: words('items.mitten'), hint: words('items.mitten.hint'), rows: MITTEN, shield: true },
   coin:   { name: words('items.coin'), hint: words('items.coin.hint'), rows: COIN, shield: true },
-  match:  { name: words('items.match'), hint: words('items.match.hint'), rows: ['.rrrrr.', '.rrrrr.', '.rwwwr.', '.rrrrr.', '.yyyyy.', '.w.w.w.', '.w.w.w.'] },
   bell:   { name: words('items.bell'), hint: words('items.bell.hint'), rows: BELL },
   memory: { name: words('items.memory'), hint: words('items.memory.hint'), rows: SPARK },
   monkey: { name: words('items.monkey'), hint: words('items.monkey.hint'), rows: MONKEY },
@@ -1501,7 +1498,7 @@ GAMES.shed = (t, ui) => {
 /* =========================================================================
    THE ALLEY. A noir detour: the portal fog drops the hero in a rainy back
    alley in Chicago. Look around, then choose one of two ways forward.
-   The garbage bin leads to a push-your-luck rummage. The back door leads
+   Digging in the garbage bin brings out the alley cat. The back door leads
    to a higher-or-lower card game. Either way ends back at the portal.
    ========================================================================= */
 function shuffle(list){
@@ -1567,50 +1564,13 @@ GAMES.alley = (t, ui) => {
   ], k => (k === 'bin' ? binMoment : backRoom)(ui), 'choices--two');
 };
 
-/* --- Branch 1, the bin: three digs, six bags. Dinner, a clue, junk, or a cat. Stop whenever you like. --- */
-const BAG = ['...tt....', '..tttt...', '.sssssss.', 'sssssssss', 'sssssbsss', 'sssssssss', 'sssssssss', '.sssssss.'];
-const FOUND = {
-  slice: { label: words('bin.found.slice'), rows: ['.......cc', '.....ccfc', '...ccfffc', '.ccyfyffc', 'cfffyfffc', 'ccccccccc'] },
-  match: { label: words('bin.found.match'),       rows: ['.rrrrr.', '.rrrrr.', '.rwwwr.', '.rrrrr.', '.yyyyy.', '.w.w.w.', '.w.w.w.'] },
-  cat:   { label: words('bin.found.cat'),       rows: ['k.......k', 'kk.....kk', 'kkkkkkkkk', 'kkekkkekk', 'kkkkkkkkk', 'kkkkrkkkk', '.kkkkkkk.', '..kkkkk..'], pal: { k: '#6b728a', e: '#9dff8a', r: '#e5546a' } },
-  boot:  { label: words('bin.found.boot'),    rows: ['..kkk...', '..kkk...', '..kkk...', '..kkk...', '..kkkk..', '..kkkkkk', '..kkkkkk', '..tttttt'], pal: { k: '#7a4d2c', t: '#3a2218' } },
-  paper: { label: words('bin.found.paper'),   rows: ['wwwwwwww', 'wttttttw', 'wwwwwwww', 'wttwtttw', 'wwwwwwww', 'wttttwtw', 'wwwwwwww'] },
-  peel:  { label: words('bin.found.peel'),     rows: ['...yy...', '...yy...', '..yyyy..', '.yy.yyy.', 'yy..y.yy', 'y...y..y', '....y...'] }
-};
+/* --- Branch 1, the bin: dig in, and the alley cat climbs out and adopts you. It follows you from here on. --- */
+const ALLEY_CAT = { rows: ['k.......k', 'kk.....kk', 'kkkkkkkkk', 'kkekkkekk', 'kkkkkkkkk', 'kkkkrkkkk', '.kkkkkkk.', '..kkkkk..'], pal: { k: '#6b728a', e: '#9dff8a', r: '#e5546a' } };
 function binMoment(ui){
   ui.title(words('bin.title'));
-  const contents = shuffle(Object.keys(FOUND));
-  const open = contents.map(() => false);
-  let digs = 3, done = false;
-  const WAY_BACK = (' ' + words('bin.out'));
-
-  const draw = () => {
-    ui.scene(`<div class="bin pixel">${contents.map((c, i) => open[i]
-      ? `<button class="trashbag" disabled>${spr(FOUND[c].rows, FOUND[c].pal || PALETTE)}<span>${FOUND[c].label}</span></button>`
-      : `<button class="trashbag" data-i="${i}"${done ? ' disabled' : ''}>${spr(BAG, PALETTE)}<span>${words('bin.bag')}</span></button>`).join('')}<div class="rain"></div></div>`);
-    document.querySelectorAll('.trashbag[data-i]').forEach(b => { b.onclick = () => dig(+b.dataset.i); });
-    if (done) return;
-    ui.controls(`<button class="btn btn--alt" id="lid">${words('bin.lid')}</button><p class="muted">${words('bin.digs', { n: digs })}</p>`);
-    $('#lid').onclick = () => out(words('bin.lid.closed'));
-  };
-  const out = text => { done = true; S.buddy = 'cat'; renderHud(); draw(); ui.finish(text + WAY_BACK); };
-  const dig = i => {
-    if (done || open[i]) return;
-    open[i] = true; digs--;
-    const c = contents[i];
-    let text;
-    if (c === 'cat') return out(words('bin.cat'));          // the scratch costs no heart
-    if (c === 'slice') text = words('bin.slice');            // no heart back: the game is dropping hearts
-    if (c === 'match'){ S.items.push('match'); renderHud(); text = words('bin.match'); }
-    if (c === 'boot') text = words('bin.boot');
-    if (c === 'paper') text = words('bin.paper');
-    if (c === 'peel') text = words('bin.peel');
-    if (digs === 0) return out(text + (' ' + words('bin.last')));
-    draw();
-    ui.say(text);
-  };
-  draw();
-  ui.say(words('bin.story'));
+  ui.scene(`<div class="bin bin--cat pixel">${spr(ALLEY_CAT.rows, ALLEY_CAT.pal, 'bincat')}<div class="rain"></div></div>`);
+  S.buddy = 'cat'; renderHud();
+  ui.finish(words('bin.story') + ' ' + words('bin.out'));
 }
 
 /* --- Branch 2, the back door: higher or lower against the house. First to two. --- */
@@ -1678,7 +1638,7 @@ function backRoom(ui){
 
 /* Whoever you met in the alley follows you for the rest of the night and changes what happens next. */
 const BUDDY = {
-  cat:    { name: words('companions.cat'),  rows: FOUND.cat.rows, pal: FOUND.cat.pal, arrive: words('companions.cat.arrive') },
+  cat:    { name: words('companions.cat'),  rows: ALLEY_CAT.rows, pal: ALLEY_CAT.pal, arrive: words('companions.cat.arrive') },
   pigeon: { name: words('companions.pigeon'), rows: PIGEON,         pal: PIGEON_PAL,    arrive: words('companions.pigeon.arrive') }
 };
 
@@ -3100,8 +3060,7 @@ GAMES.stash = (t, ui) => {
   const b = { pie: Math.floor(Math.random() * 3), open: [0, 0, 0], mark: [0, 0, 0], done: false };
   const TOOLS = {
     bell:   { use: words('stash.bell'), mark: words('stash.bell.mark') },
-    memory: { use: words('stash.memory'),      mark: words('stash.memory.mark') },
-    match:  { use: words('stash.match'),       mark: words('stash.match.mark') }
+    memory: { use: words('stash.memory'),      mark: words('stash.memory.mark') }
   };
   const tool = () => Object.keys(TOOLS).find(id => S.items.includes(id));
   const hadTool = !!tool();
@@ -3132,8 +3091,7 @@ GAMES.stash = (t, ui) => {
     const box = COLORS[i].n.toLowerCase();
     ui.say({
       bell:   words('stash.bell.after', { box }),
-      memory: words('stash.memory.after', { box }),
-      match:  words('stash.match.after', { box })
+      memory: words('stash.memory.after', { box })
     }[id]);
   };
   const open = i => {

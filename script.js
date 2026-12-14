@@ -85,8 +85,6 @@ mitten: Lucky mitten
 mitten.hint: Blocks the next lost heart
 coin: Lucky coin
 coin.hint: Blocks the next lost heart
-match: Matchbook
-match.hint: Might shed light on something later
 bell: Jingle bell
 bell.hint: Might come in handy later
 memory: Faint memory
@@ -231,33 +229,15 @@ escape: A fire escape, slick with rain. Up is not the way out.
 sign: The sign says JAZZ. About half the letters mean it.
 bin: A garbage bin, lid not quite shut. Something inside shifts its weight.
 door: A back door, open a crack. Warm light, a walking bass line, the smell of something frying. Doors like that are open for a reason.
-choice.bin: Investigate the bin
+choice.bin: Dig into the bin
 choice.door: Enter the back door
 
 [bin]
-# Inside the bin: three digs through six trash bags. Stop whenever you like.
+# Inside the bin: you dig in, and the alley cat climbs out and decides you belong to it.
+# It follows you for the rest of the night.
 title: Inside the Bin
-story: You lift the lid and lean in. It is dry in here, and oddly cozy. Three digs, then your nerve runs out.
-bag: Trash bag
-digs: Digs left: {n}
-lid: Close the lid and move on
-lid.closed: You lower the lid gently, like tucking something in.
-# What turns up. Each "found" line is the label under the opened bag.
-found.slice: Deep-dish slice
-slice: Half a deep-dish slice, still warm. You are not hungry. You eat it anyway. It is deep-dish.
-found.match: Matchbook
-match: A matchbook from a pie shop. The logo on the cover is a tiny gold microphone. You pocket it. It might shed light on something later.
-found.cat: Alley cat
-cat: Two green eyes, then claws. The alley cat was here first, and it wants you to know that.
-found.boot: One wet boot
-boot: One wet boot. The other one knows what it did.
-found.paper: Wet newspaper
-paper: A newspaper, soaked through. You can still read the headline. PIE VANISHES. SUSPECT GRINNING, WELL DRESSED.
-found.peel: Banana peel
-peel: A banana peel. A classic. You put it back with respect.
-last: That is enough digging for one night.
-# Added when the bin is done, whichever way it went.
-out: At the bottom of the bin, a seam of violet light. Of course the way back is through the garbage. The alley cat watches you climb in, then follows.
+story: You lift the lid and dig in. Two green eyes look up at you from the garbage. The alley cat climbs out, sniffs your gold tie, and decides you belong to it now.
+out: At the bottom of the bin, a seam of violet light. Of course the way back is through the garbage. The alley cat follows you in.
 
 [backroom]
 # Behind the back door: higher or lower against a pigeon in a fedora. First to two.
@@ -655,9 +635,6 @@ bell.after: You ring the bell. The {box} box rattles back. Something in there is
 memory: Try to remember
 memory.mark: You rigged this one.
 memory.after: You close your eyes. The {box} box. You remember wiring that one yourself, and feeling clever about it.
-match: Strike a match
-match.mark: Tripwire. Trap!
-match.after: You strike a match. In its light, a thin tripwire glints on the {box} box.
 # Opening a trap.
 face: Snowball to the face.
 again: Pick again.

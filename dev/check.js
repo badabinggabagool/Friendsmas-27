@@ -169,7 +169,7 @@ const PLAYERS = {
   async shed(g){ for (const s of ['[data-hot=rug]', '#keybtn', '[data-hot=door]']) await g.page.click(s); },
   async alley(g, t, run){
     const p = g.page;
-    if (run.branch === 'bin'){ await p.keyboard.press('1'); await p.click('#lid'); return; }
+    if (run.branch === 'bin'){ await p.keyboard.press('1'); return; }   // the cat joins straight away
     await p.keyboard.press('2');
     for (let i = 0; i < 4 && !(await p.$('#next')); i++){ await g.rescue(); await p.click('[data-g=higher]'); }
   },

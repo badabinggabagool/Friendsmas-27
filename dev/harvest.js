@@ -80,13 +80,8 @@ module.exports = async function harvest(browser, file) {
   await section('alley', async () => {
     await jump('alley'); await snap('alley');
     for (const id of ['train', 'escape', 'sign', 'bin', 'door']) await tap(id, 'alley');
-    await p.keyboard.press('1'); await snap('bin'); rec('bin bags', await all('.trashbag span'));
-    for (let i = 0; i < 6 && !(await p.$('#next')); i++) {
-      await p.locator('.trashbag[data-i]:not([disabled])').first().click(); await p.waitForTimeout(30);
-      rec('bin dig', await dlg()); rec('bin bags', await all('.trashbag span')); rec('bin controls', await ctl());
-    }
+    await p.keyboard.press('1'); await snap('bin');
     await hud('bin');
-    await jump('bin'); await p.click('#lid'); rec('bin lid', await dlg());
     await jump('alley'); await p.keyboard.press('2'); await snap('backroom');
     for (let i = 0; i < 4 && !(await p.$('#next')); i++) { await p.click('[data-g=higher]'); rec('backroom higher', await dlg()); rec('backroom controls', await ctl()); }
     await hud('backroom');

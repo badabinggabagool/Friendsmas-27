@@ -43,13 +43,13 @@ snowfort shot: One snowman down! Next fruitcake.
 snowfort win, 2 spare, 3 hearts, bag empty: The last snowman falls apart, and the fort is yours. One of them leaves behind a lucky mitten. It will block the next lost heart. You still have 2 fruitcakes. Nobody wants them.RegisMotherfuckers, where's my money?
 snowfort win hud: Lucky mitten
 snowfort win, 1 spare, 2 hearts, bag all: The last snowman falls apart, and the fort is yours. You still have one fruitcake. Nobody wants it.RegisMotherfuckers, where's my money?
-snowfort win hud: Lucky mitten | Lucky coin | Matchbook | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
+snowfort win hud: Lucky mitten | Lucky coin | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
 snowfort win, 0 spare, 3 hearts, bag all: The last snowman falls apart, and the fort is yours.RegisMotherfuckers, where's my money?
-snowfort win hud: Lucky mitten | Lucky coin | Matchbook | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
+snowfort win hud: Lucky mitten | Lucky coin | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
 snowfort lose, 0 spare, 3 hearts, bag empty: Out of fruitcakes. The snowmen climb out and pelt you with snowballs until you leave.RegisMotherfuckers, where's my money?
 snowfort lose hud: 
 snowfort lose, 0 spare, 2 hearts, bag all: Out of fruitcakes. The snowmen climb out and pelt you with snowballs until you leave.RegisMotherfuckers, where's my money?
-snowfort lose hud: Lucky mitten | Lucky coin | Matchbook | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
+snowfort lose hud: Lucky mitten | Lucky coin | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
 shed title: Regis's Shed
 shed eyebrow: Point and click
 shed say: Past the fort stands a shed with your name over the door. You don't remember it. The back door is locked, and something is asleep in the corner. Tap around to search.
@@ -74,7 +74,7 @@ shed end: Continue
 alley title: Chicago. Night.
 alley eyebrow: Noir
 alley say: The fog lets go. A back alley in Chicago, and rain coming down like it is paid by the drop. A garbage bin. A back door, open a crack. A case like this, you only get to pick one.
-alley controls: 1Investigate the bin2Enter the back door
+alley controls: 1Dig into the bin2Enter the back door
 alley scene: JAZZ
 alley tap train: The L rattles overhead and shakes the rain sideways. Nobody up there is looking down.
 alley tap escape: A fire escape, slick with rain. Up is not the way out.
@@ -83,21 +83,10 @@ alley tap bin: A garbage bin, lid not quite shut. Something inside shifts its we
 alley tap door: A back door, open a crack. Warm light, a walking bass line, the smell of something frying. Doors like that are open for a reason.
 bin title: Inside the Bin
 bin eyebrow: Noir
-bin say: You lift the lid and lean in. It is dry in here, and oddly cozy. Three digs, then your nerve runs out.
-bin controls: Close the lid and move onDigs left: 3
-bin scene: Trash bagTrash bagTrash bagTrash bagTrash bagTrash bag
-bin bags: Trash bag | Trash bag | Trash bag | Trash bag | Trash bag | Trash bag
-bin dig: A banana peel. A classic. You put it back with respect.
-bin bags: Banana peel | Trash bag | Trash bag | Trash bag | Trash bag | Trash bag
-bin controls: Close the lid and move onDigs left: 2
-bin dig: A matchbook from a pie shop. The logo on the cover is a tiny gold microphone. You pocket it. It might shed light on something later.
-bin bags: Banana peel | Matchbook | Trash bag | Trash bag | Trash bag | Trash bag
-bin controls: Close the lid and move onDigs left: 1
-bin dig: Half a deep-dish slice, still warm. You are not hungry. You eat it anyway. It is deep-dish. That is enough digging for one night. At the bottom of the bin, a seam of violet light. Of course the way back is through the garbage. The alley cat watches you climb in, then follows.
-bin bags: Banana peel | Matchbook | Deep-dish slice | Trash bag | Trash bag | Trash bag
+bin say: You lift the lid and dig in. Two green eyes look up at you from the garbage. The alley cat climbs out, sniffs your gold tie, and decides you belong to it now. At the bottom of the bin, a seam of violet light. Of course the way back is through the garbage. The alley cat follows you in.
 bin controls: Continue
-bin hud: Alley cat | Matchbook
-bin lid: You lower the lid gently, like tucking something in. At the bottom of the bin, a seam of violet light. Of course the way back is through the garbage. The alley cat watches you climb in, then follows.
+bin scene: 
+bin hud: Alley cat
 backroom title: The Back Room
 backroom eyebrow: Noir
 backroom say: A back room, a green felt table, a pigeon in a fedora. "You want out of this town, you play. Higher or lower, first to two, aces low." The card on the table is a seven.
@@ -369,9 +358,9 @@ playroom scene:
 playroom win, 3 hearts, bag empty: Down goes the kid's chest, and you do a victory dance on the wreckage. Then you help yourself to a lucky coin from inside it. From the doorway, somebody says, "Be nice." Looking back, you remember thinking that nice was for people who lose. You are not sure you ever stopped.
 playroom win hud: Lucky coin
 playroom win, 2 hearts, bag all: Down goes the kid's chest, and you do a victory dance on the wreckage. Winning puts one heart back. From the doorway, somebody says, "Be nice." Looking back, you remember thinking that nice was for people who lose. You are not sure you ever stopped.
-playroom win hud: Lucky mitten | Lucky coin | Matchbook | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
+playroom win hud: Lucky mitten | Lucky coin | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
 playroom win, 3 hearts, bag all: Down goes the kid's chest, and you do a victory dance on the wreckage. From the doorway, somebody says, "Be nice." Looking back, you remember thinking that nice was for people who lose. You are not sure you ever stopped.
-playroom win hud: Lucky mitten | Lucky coin | Matchbook | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
+playroom win hud: Lucky mitten | Lucky coin | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
 playroom lose, 3 hearts, bag empty: Down goes your chest. The kid does a victory lap, so you throw a block. From the doorway, somebody says, "Be nice." Looking back, you remember thinking that nice was for people who lose. You are not sure you ever stopped. You lose a heart.
 playroom lose hud: 
 playroom draw, 3 hearts, bag empty: A bell rings for nap time. Both chests are still standing, and you both say you won. From the doorway, somebody says, "Be nice." Looking back, you remember thinking that nice was for people who lose. You are not sure you ever stopped.
@@ -566,7 +555,7 @@ over 1: Out of heartsGame overThe lights go down. The snow keeps falling.
 over 2: Out of heartsGame over? A wing slaps you across the face, twice. "Not in my town. And this is not even my town." Get back up. Mash the button, or any key. Pull!
 over 3: Second windBack up The pigeon straightens your tie. "Do not make me do that again." Two hearts, and you are back on the trail. Keep going
 ending pigeon: The end Pie saved You carry the pie back yourself and knock. Somebody pulls up a chair for you. You are the one who wanted a seat at the table, and now you have it. The pigeon deals everyone in. Finished with 3 hearts to spare. Play again
-ending hud: Lucky mitten | Lucky coin | Matchbook | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
+ending hud: Lucky mitten | Lucky coin | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
 ending: The end Pie saved You carry the pie back yourself and knock. Somebody pulls up a chair for you. You are the one who wanted a seat at the table, and now you have it. Finished with 3 hearts to spare. Play again
 jungle title: The Jungle
 jungle eyebrow: Not on the path yet
