@@ -1485,7 +1485,7 @@ GAMES.shed = (t, ui) => {
     if (id === 'goose'){
       if (r.goose) return ui.say(words('shed.goose.again'));
       r.goose = true; draw();
-      return ui.say(words('shed.goose') + hurt());
+      return ui.say(words('shed.goose'));                    // the bite costs no heart
     }
     if (id === 'door'){
       if (!r.key) return ui.say(words('shed.door'));

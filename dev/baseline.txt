@@ -52,14 +52,14 @@ snowfort lose, 0 spare, 2 hearts, bag all: Out of fruitcakes. The snowmen climb 
 snowfort lose hud: Lucky mitten | Lucky coin | Matchbook | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
 shed title: Regis's Shed
 shed eyebrow: Point and click
-shed say: The tracks end at a shed. The back door is locked, and something is asleep in the corner. Tap around to search.
+shed say: Past the fort stands a shed with your name over the door. You don't remember it. The back door is locked, and something is asleep in the corner. Tap around to search.
 shed controls: In handNothing yet
 shed scene: z Z z
-shed tap window: A full moon over the yard. Good light for a heist.
+shed tap window: Your reflection in the glass. Gold tie, perfect hair. Still got it.
 shed tap door: Locked tight. There must be a key somewhere in here.
-shed tap crate: You pry the crate open and find a jingle bell. Into the bag it goes. Someone may need it later.
+shed tap crate: You pry the crate open and find a jingle bell on a faded ribbon. It tugs at something in you. Into the bag it goes.
 shed tap crate: Only packing straw left.
-shed tap rug: You lift the corner of the rug. A brass key, right where you somehow knew it would be.
+shed tap rug: You lift the corner of the rug. A brass key, right where you always kept it. You don't remember how you know that.
 shed tap rug: Nothing else under there but dust.
 shed tap door: Locked. Tap the brass key below, then tap the door.
 shed hand: In handBrass key
@@ -67,7 +67,7 @@ shed hud: Jingle bell
 shed key up: You hold up the key. Tap what you want to use it on.
 shed hand2: In handBrass key (ready)
 shed key down: You put the key away.
-shed tap goose: HONK! The guard goose wakes up and bites. You lose a heart.
+shed tap goose: HONK! The guard goose wakes up and bites.
 shed tap goose: The goose stares at you. It will let this slide. Once.
 shed tap door: The key turns. Behind the door, a stone ring hums with violet light. You lean in for a closer look, and the fog leans back.
 shed end: Continue

@@ -198,10 +198,11 @@ lose: Out of fruitcakes. The snowmen climb out and pelt you with snowballs until
 after: regis: Motherfuckers, where's my money?
 
 [shed]
-# Point and click. Find the key under the rug and use it on the door.
+# Point and click. Find the key under the rug and use it on the door. The goose bites but
+# costs no heart.
 kind: Point and click
 title: Regis's Shed
-story: The tracks end at a shed. The back door is locked, and something is asleep in the corner. Tap around to search.
+story: Past the fort stands a shed with your name over the door. You don't remember it. The back door is locked, and something is asleep in the corner. Tap around to search.
 hand: In hand
 hand.empty: Nothing yet
 key: Brass key
@@ -209,10 +210,10 @@ key.ready: (ready)
 key.up: You hold up the key. Tap what you want to use it on.
 key.down: You put the key away.
 # What each thing says when tapped. ".again" lines are for the second tap.
-window: A full moon over the yard. Good light for a heist.
-crate: You pry the crate open and find a jingle bell. Into the bag it goes. Someone may need it later.
+window: Your reflection in the glass. Gold tie, perfect hair. Still got it.
+crate: You pry the crate open and find a jingle bell on a faded ribbon. It tugs at something in you. Into the bag it goes.
 crate.again: Only packing straw left.
-rug: You lift the corner of the rug. A brass key, right where you somehow knew it would be.
+rug: You lift the corner of the rug. A brass key, right where you always kept it. You don't remember how you know that.
 rug.again: Nothing else under there but dust.
 goose: HONK! The guard goose wakes up and bites.
 goose.again: The goose stares at you. It will let this slide. Once.
