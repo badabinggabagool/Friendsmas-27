@@ -513,7 +513,7 @@ const MAX_HEARTS = 3;
 const ROOMS = [
   { id: 'previously',   type: 'placeholder' },   // the recap of last year
   { id: 'void',         type: 'placeholder' },   // where the game begins
-  { id: 'snowman',      type: 'trivia' },
+  { id: 'snowman',      type: 'bouncer' },
   { id: 'pond',         type: 'timing' },
   { id: 'snowfort',     type: 'fling' },
   { id: 'shed',         type: 'shed' },
@@ -1281,7 +1281,7 @@ $('#dbgtab').onclick = openRoomSelect;
    ========================================================================= */
 const GAMES = {};
 
-/* --- Trivia: one question, four answers. Wrong costs a heart. --- */
+/* --- Trivia: one question, four answers. Wrong costs a heart. No room on the path uses it right now. --- */
 GAMES.trivia = (t, ui) => {
   const q = t.questions[0];
   ui.scene(spr(SNOWMAN, PALETTE, 'snowman'));
@@ -1291,6 +1291,27 @@ GAMES.trivia = (t, ui) => {
   const pick = i => ui.finish(i === q.answer ? t.win : t.lose + hurt());
   document.querySelectorAll('.options .btn').forEach(b => { b.onclick = () => pick(+b.dataset.i); });
   onKey = e => { const n = +e.key; if (n >= 1 && n <= q.options.length) pick(n - 1); };
+};
+
+/* --- The Snowman Bouncer: a question with no wrong answer. The snowman asks money or love,
+   Regis thinks it over, then you pick one and he lets you through. Each "option" line in
+   [snowman] has a "reply" line, in the same order. Nothing is saved from the pick yet. --- */
+GAMES.bouncer = (t, ui) => {
+  ui.scene(spr(SNOWMAN, PALETTE, 'snowman'));
+  ui.say(t.story);
+  ui.controls(`<button class="btn" id="more">${words('snowman.more')}</button>`);
+  const ask = () => {
+    const options = wordList('snowman.option'), replies = wordList('snowman.reply');
+    ui.say(words('snowman.think'));
+    ui.controls(`<div class="options">${options.map((o, i) =>
+      `<button class="btn btn--alt" data-i="${i}"><span class="num">${i + 1}</span>${esc(o)}</button>`).join('')}</div>`);
+    const pick = i => { onKey = null; ui.finish(replies[Math.min(i, replies.length - 1)]); };
+    document.querySelectorAll('.options .btn').forEach(b => { b.onclick = () => pick(+b.dataset.i); });
+    onKey = e => { const n = +e.key; if (n >= 1 && n <= options.length) pick(n - 1); };
+    focus($('.options .btn'));
+  };
+  $('#more').onclick = ask;
+  focus($('#more'));
 };
 
 /* A room or scene that is still to come: a stand-in frame with its title, then its story and a

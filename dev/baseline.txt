@@ -13,15 +13,17 @@ void say: Regis (thinking)Where am I? The last thing I remember is losing to tha
 void controls: Continue
 void scene: The Void
 snowman title: The Snowman Bouncer
-snowman eyebrow: Trivia
-snowman say: Pie crumbs lead to a snowman in sunglasses. "You again," he says. "Nobody gets past unless they know their snow."How many arms does a classic snowflake have?
-snowman controls: 1Four2Six3Eight4Twelve
+snowman eyebrow: A question
+snowman say: You drop out of the dark into deep snow. A snowman in sunglasses guards a velvet rope. He looks you up and down. "Before you go in. Are you here for the money, or for the love?"
+snowman controls: ...
 snowman scene: 
-snowman wrong: "Wrong. It is six." He lobs a snowball at you, then waves you through out of pity. You lose a heart.
+snowman think: Regis (thinking)I'm never on the side that gets asked the questions... I'M the game show host...
+snowman options: 1The money2The love
+snowman money: He snorts. "Honest, at least." He lifts the rope and waves you through.
 snowman next: Continue
 snowman hud: 
 after snowman: The Frozen Pond
-snowman right: "Six. Correct." He lowers his sunglasses, impressed, and steps aside.
+snowman love: He lowers his sunglasses and looks at you for a long moment. "We'll see." He lifts the rope.
 pond title: The Frozen Pond
 pond eyebrow: Timing
 pond say: The trail crosses a frozen pond. Stop the marker on the thick ice to cross safely.

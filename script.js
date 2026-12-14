@@ -139,18 +139,19 @@ title: The Void
 story: regis.thinks: Where am I? The last thing I remember is losing to that contestant.
 
 [snowman]
-# Trivia: one question, four answers. A wrong answer costs a heart.
+# A question with no wrong answer. The snowman asks, "more" is the button that moves on,
+# "think" is what Regis thinks about it, then the two answers. Each "option" has a "reply",
+# in the same order. Either one lets you through.
 # "kind" is the small line above the title, and "title" is the room's heading.
-kind: Trivia
+kind: A question
 title: The Snowman Bouncer
-story: Pie crumbs lead to a snowman in sunglasses. "You again," he says. "Nobody gets past unless they know their snow."
-question: How many arms does a classic snowflake have?
-option: Four
-option: *Six
-option: Eight
-option: Twelve
-win: "Six. Correct." He lowers his sunglasses, impressed, and steps aside.
-lose: "Wrong. It is six." He lobs a snowball at you, then waves you through out of pity.
+story: You drop out of the dark into deep snow. A snowman in sunglasses guards a velvet rope. He looks you up and down. "Before you go in. Are you here for the money, or for the love?"
+more: ...
+think: regis.thinks: I'm never on the side that gets asked the questions... I'M the game show host...
+option: The money
+option: The love
+reply: He snorts. "Honest, at least." He lifts the rope and waves you through.
+reply: He lowers his sunglasses and looks at you for a long moment. "We'll see." He lifts the rope.
 
 [pond]
 # Stop the marker on the thick ice. The gold strip in the middle earns a lucky mitten.

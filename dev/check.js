@@ -163,6 +163,7 @@ async function checkText(browser){
 /* How a full game plays each type of room. A new type of room needs an entry here. */
 const PLAYERS = {
   async placeholder(){},                             // a stand-in room: nothing to do but move on
+  async bouncer(g, t, run){ await g.page.click('#more'); await g.page.keyboard.press(run.right ? '2' : '1'); },   // either answer lets you through
   async trivia(g, t, run){ await g.page.keyboard.press(String((run.right ? t.answers[0] : (t.answers[0] + 1) % 4) + 1)); },
   async timing(g){ await g.page.click('#stop'); },
   async shed(g){ for (const s of ['[data-hot=rug]', '#keybtn', '[data-hot=door]']) await g.page.click(s); },
@@ -364,9 +365,9 @@ async function checkEdit(browser){
 
   const [ti] = find('snowman', 'title'), title = value(ti) + ', Again';
   lines[ti] = 'title: ' + title;                                            // rename a room
-  const opts = find('snowman', 'option'), was = opts.findIndex(i => value(i).startsWith('*')), now = (was + 1) % opts.length;
+  const opts = find('triviaroom', 'option').slice(0, 4), was = opts.findIndex(i => value(i).startsWith('*')), now = (was + 1) % opts.length;
   lines[opts[was]] = 'option: ' + value(opts[was]).slice(1); lines[opts[now]] = 'option: *' + value(opts[now]);   // move the star
-  const win = value(find('snowman', 'win')[0]);
+  const win = value(find('triviaroom', 'right')[0]);
   const wrong = find('triviaroom', 'wrong');                               // add a second question
   lines[wrong[wrong.length - 1]] += '\nquestion: What falls in winter?\noption: Leaves\noption: *Snow\nright: "Snow. Obviously."\nwrong: "Snow, friend."';
   const [wi] = find('shed', 'window'); lines[wi] = '';                     // delete a line
@@ -391,12 +392,10 @@ async function checkEdit(browser){
   const say = () => g.txt('#dialog');
   await g.jump('snowman');
   expect('edit', 'a renamed room shows its new title', (await g.txt('#roomtitle')) === title, await g.txt('#roomtitle'));
-  await p.keyboard.press(String(now + 1));
-  expect('edit', 'moving the * changes the right answer', (await say()) === win, await say());
   await g.jump('triviaroom');
   expect('edit', "a room's background setting shows its picture", await p.$('#scene img.bgimg[src="trivia-room.png"]'), await p.evaluate(() => document.getElementById('scene').innerHTML.slice(0, 200)));
-  const right = await p.evaluate(() => ROOMS.find(t => t.id === 'triviaroom').questions[0].answer);
-  await p.keyboard.press(String(right + 1));
+  await p.keyboard.press(String(now + 1));
+  expect('edit', 'moving the * changes the right answer', (await say()).startsWith(win), await say());
   expect('edit', 'an added question block is asked next', (await say()).includes('What falls in winter?') && (await g.txt('#controls')).includes('Leaves'), await say());
   await p.keyboard.press('2');
   expect('edit', '...with its own answers and lines', (await say()).startsWith('"Snow. Obviously."'), await say());
