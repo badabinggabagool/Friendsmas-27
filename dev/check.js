@@ -491,7 +491,7 @@ async function checkFling(browser){
     await g.rescue(); await p.waitForTimeout(100);
   }
   const end = await p.evaluate(() => ({ result: flingDebug.result, used: flingDebug.used, standing: flingDebug.standing, hearts: S.hearts, mitten: S.items.includes('mitten'), next: !!document.getElementById('next') }));
-  const paid = end.result === 'win' ? end.standing === 0 && end.mitten && end.hearts === 3 : end.used === 4 && end.standing > 0 && end.hearts === 2;
+  const paid = end.result === 'win' ? end.standing === 0 && end.mitten && end.hearts === 3 : end.used === 4 && end.standing > 0 && end.hearts === 3;   // losing costs no heart
   expect('fling', `the turn ends with a Next button, a ${end.result} after ${end.used} fruitcakes, with its prize or cost`, end.next && paid, JSON.stringify(end));
   await p.evaluate(() => { window.oldFling = flingDebug; });
   for (let i = 0; i < 6; i++) await g.jump('snowfort');

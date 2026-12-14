@@ -72,6 +72,7 @@ p{margin:0}
    carries data-voice (narrator, regis, joy...) and data-how (thinks, smile...), so each voice and way
    of talking can get its own look here. For now, thinking is in italics. */
 .dialog__who{font-family:var(--font-display);font-size:1rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:-.3rem}
+.dialog__who--more{margin-top:.7rem}
 .dialog[data-how="thinks"] .dialog__words{font-style:italic;color:var(--frost)}
 .controls{display:grid;gap:.9rem}
 
@@ -3815,11 +3816,14 @@ GAMES.fling = (t, ui) => {
     if (how === 'win'){
       line = words('snowfort.win');
       if (!S.items.includes('mitten')){ S.items.push('mitten'); line += ' ' + words('snowfort.win.mitten'); }
-      else if (S.hearts < MAX_HEARTS){ S.hearts++; line += ' ' + words('snowfort.win.heart'); }
       if (used < FLING.shots) line += ' ' + plural('snowfort.spare', FLING.shots - used);
       renderHud();
-    } else line = words('snowfort.lose') + hurt();
-    later(() => ui.finish(line), 1300);               // a moment to watch the last snowman go
+    } else line = words('snowfort.lose');            // losing costs no heart
+    later(() => {                                     // a moment to watch the last snowman go
+      ui.finish(line);
+      const v = voiceOf(words('snowfort.after'));     // then Regis has the last word, under the outcome
+      $('#dialog').insertAdjacentHTML('beforeend', (v.tag ? `<p class="dialog__who dialog__who--more">${esc(v.tag)}</p>` : '') + `<p class="dialog__words">${v.text}</p>`);
+    }, 1300);
   };
   // everything has stopped moving: how the shot went, and what happens next
   const settled = () => {

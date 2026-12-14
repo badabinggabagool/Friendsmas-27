@@ -72,6 +72,7 @@ p{margin:0}
    carries data-voice (narrator, regis, joy...) and data-how (thinks, smile...), so each voice and way
    of talking can get its own look here. For now, thinking is in italics. */
 .dialog__who{font-family:var(--font-display);font-size:1rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:-.3rem}
+.dialog__who--more{margin-top:.7rem}
 .dialog[data-how="thinks"] .dialog__words{font-style:italic;color:var(--frost)}
 .controls{display:grid;gap:.9rem}
 
@@ -588,10 +589,11 @@ lose: Crack. Splash. You wade out soaked and shivering.
 [snowfort]
 # A slingshot game seen from the side, after Angry Birds and Crush the Castle. Four
 # fruitcakes to knock down all three snowmen in the fort. A snowman falls apart when it is hit
-# hard, tips over, or falls. A win brings a lucky mitten, or a heart if you already have one.
+# hard, tips over, or falls. A win brings a lucky mitten. Losing costs no heart. However it
+# ends, Regis has the last word ("after").
 kind: Slingshot
 title: The Snow Fort
-story: Past the pond, three snowmen peer over the walls of a snow fort. "Our cousin the bouncer warned us about you." Someone left a candy-cane slingshot here, and four fruitcakes nobody was ever going to eat.
+story: Past the pond, three snowmen peer over the walls of a snow fort. "Our cousin says you're a game show host. Let's see you play for once." Someone left a candy-cane slingshot here, and four fruitcakes nobody was ever going to eat.
 first: Knock all three snowmen down.
 again: Next fruitcake.
 keys: Drag back on the picture and let go, or aim with the up and down keys and hold Space.
@@ -607,10 +609,11 @@ help: The dotted line now shows the whole flight.
 # How it ends. A win adds a prize line, then a line about any fruitcakes left over.
 win: The last snowman falls apart, and the fort is yours.
 win.mitten: One of them leaves behind a lucky mitten. It will block the next lost heart.
-win.heart: Winning puts one heart back.
 spare.one: You still have one fruitcake. Nobody wants it.
 spare: You still have {n} fruitcakes. Nobody wants them.
 lose: Out of fruitcakes. The snowmen climb out and pelt you with snowballs until you leave.
+# Said out loud by Regis after the win or the loss, under the line above.
+after: regis: Motherfuckers, where's my money?
 
 [shed]
 # Point and click. Find the key under the rug and use it on the door.
@@ -4723,11 +4726,14 @@ GAMES.fling = (t, ui) => {
     if (how === 'win'){
       line = words('snowfort.win');
       if (!S.items.includes('mitten')){ S.items.push('mitten'); line += ' ' + words('snowfort.win.mitten'); }
-      else if (S.hearts < MAX_HEARTS){ S.hearts++; line += ' ' + words('snowfort.win.heart'); }
       if (used < FLING.shots) line += ' ' + plural('snowfort.spare', FLING.shots - used);
       renderHud();
-    } else line = words('snowfort.lose') + hurt();
-    later(() => ui.finish(line), 1300);               // a moment to watch the last snowman go
+    } else line = words('snowfort.lose');            // losing costs no heart
+    later(() => {                                     // a moment to watch the last snowman go
+      ui.finish(line);
+      const v = voiceOf(words('snowfort.after'));     // then Regis has the last word, under the outcome
+      $('#dialog').insertAdjacentHTML('beforeend', (v.tag ? `<p class="dialog__who dialog__who--more">${esc(v.tag)}</p>` : '') + `<p class="dialog__words">${v.text}</p>`);
+    }, 1300);
   };
   // everything has stopped moving: how the shot went, and what happens next
   const settled = () => {

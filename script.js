@@ -171,10 +171,11 @@ lose: Crack. Splash. You wade out soaked and shivering.
 [snowfort]
 # A slingshot game seen from the side, after Angry Birds and Crush the Castle. Four
 # fruitcakes to knock down all three snowmen in the fort. A snowman falls apart when it is hit
-# hard, tips over, or falls. A win brings a lucky mitten, or a heart if you already have one.
+# hard, tips over, or falls. A win brings a lucky mitten. Losing costs no heart. However it
+# ends, Regis has the last word ("after").
 kind: Slingshot
 title: The Snow Fort
-story: Past the pond, three snowmen peer over the walls of a snow fort. "Our cousin the bouncer warned us about you." Someone left a candy-cane slingshot here, and four fruitcakes nobody was ever going to eat.
+story: Past the pond, three snowmen peer over the walls of a snow fort. "Our cousin says you're a game show host. Let's see you play for once." Someone left a candy-cane slingshot here, and four fruitcakes nobody was ever going to eat.
 first: Knock all three snowmen down.
 again: Next fruitcake.
 keys: Drag back on the picture and let go, or aim with the up and down keys and hold Space.
@@ -190,10 +191,11 @@ help: The dotted line now shows the whole flight.
 # How it ends. A win adds a prize line, then a line about any fruitcakes left over.
 win: The last snowman falls apart, and the fort is yours.
 win.mitten: One of them leaves behind a lucky mitten. It will block the next lost heart.
-win.heart: Winning puts one heart back.
 spare.one: You still have one fruitcake. Nobody wants it.
 spare: You still have {n} fruitcakes. Nobody wants them.
 lose: Out of fruitcakes. The snowmen climb out and pelt you with snowballs until you leave.
+# Said out loud by Regis after the win or the loss, under the line above.
+after: regis: Motherfuckers, where's my money?
 
 [shed]
 # Point and click. Find the key under the rug and use it on the door.

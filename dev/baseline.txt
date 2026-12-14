@@ -32,7 +32,7 @@ pond scene: Thin ice Thick ice Perfect
 ~pond result: Crack. Splash. You wade out soaked and shivering.
 snowfort title: The Snow Fort
 snowfort eyebrow: Slingshot
-snowfort say: Past the pond, three snowmen peer over the walls of a snow fort. "Our cousin the bouncer warned us about you." Someone left a candy-cane slingshot here, and four fruitcakes nobody was ever going to eat. Knock all three snowmen down.
+snowfort say: Past the pond, three snowmen peer over the walls of a snow fort. "Our cousin says you're a game show host. Let's see you play for once." Someone left a candy-cane slingshot here, and four fruitcakes nobody was ever going to eat. Knock all three snowmen down.
 snowfort controls: Fling Drag back on the picture and let go, or aim with the up and down keys and hold Space.Drag back on the picture and let go.
 snowfort scene: 
 snowfort shot: Thud. The fruitcake sinks into the snow, and the snowmen snicker. Next fruitcake.
@@ -40,16 +40,16 @@ snowfort shot: Thud. The fruitcake sinks into the snow, and the snowmen snicker.
 snowfort shot: That knocks down 2 snowmen at once! Next fruitcake.
 snowfort shot: The fort shakes, but no snowman falls. Next fruitcake.
 snowfort shot: One snowman down! Next fruitcake.
-snowfort win, 2 spare, 3 hearts, bag empty: The last snowman falls apart, and the fort is yours. One of them leaves behind a lucky mitten. It will block the next lost heart. You still have 2 fruitcakes. Nobody wants them.
+snowfort win, 2 spare, 3 hearts, bag empty: The last snowman falls apart, and the fort is yours. One of them leaves behind a lucky mitten. It will block the next lost heart. You still have 2 fruitcakes. Nobody wants them.RegisMotherfuckers, where's my money?
 snowfort win hud: Lucky mitten
-snowfort win, 1 spare, 2 hearts, bag all: The last snowman falls apart, and the fort is yours. Winning puts one heart back. You still have one fruitcake. Nobody wants it.
+snowfort win, 1 spare, 2 hearts, bag all: The last snowman falls apart, and the fort is yours. You still have one fruitcake. Nobody wants it.RegisMotherfuckers, where's my money?
 snowfort win hud: Lucky mitten | Lucky coin | Matchbook | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
-snowfort win, 0 spare, 3 hearts, bag all: The last snowman falls apart, and the fort is yours.
+snowfort win, 0 spare, 3 hearts, bag all: The last snowman falls apart, and the fort is yours.RegisMotherfuckers, where's my money?
 snowfort win hud: Lucky mitten | Lucky coin | Matchbook | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
-snowfort lose, 0 spare, 3 hearts, bag empty: Out of fruitcakes. The snowmen climb out and pelt you with snowballs until you leave. You lose a heart.
+snowfort lose, 0 spare, 3 hearts, bag empty: Out of fruitcakes. The snowmen climb out and pelt you with snowballs until you leave.RegisMotherfuckers, where's my money?
 snowfort lose hud: 
-snowfort lose, 0 spare, 2 hearts, bag all: Out of fruitcakes. The snowmen climb out and pelt you with snowballs until you leave. The lucky mitten takes the hit, so no heart is lost.
-snowfort lose hud: Lucky coin | Matchbook | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
+snowfort lose, 0 spare, 2 hearts, bag all: Out of fruitcakes. The snowmen climb out and pelt you with snowballs until you leave.RegisMotherfuckers, where's my money?
+snowfort lose hud: Lucky mitten | Lucky coin | Matchbook | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
 shed title: Regis's Shed
 shed eyebrow: Point and click
 shed say: The tracks end at a shed. The back door is locked, and something is asleep in the corner. Tap around to search.
