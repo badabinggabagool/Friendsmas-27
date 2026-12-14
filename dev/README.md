@@ -10,6 +10,7 @@ project doc `claude/pie-heist-code-guide.md`.
 | `baseline.txt` | The text the game showed the last time it was checked. |
 | `pathmap.js` | Syncs the Pie Heist Path Map whiteboard with the game. |
 | `board.json` | Which board element shows which room or item, and the board as of the last sync. |
+| `mapdraw.js` | Draws `board.json` as a picture, `docs/path-map.svg`, on the page `docs/path-map.md`. |
 | `bundle.js` | Puts the whole game back into one HTML file, for downloading or sharing. |
 
 The game itself is a folder: `index.html` (the code and styles), `script.js` (every word, with
@@ -82,6 +83,7 @@ node dev/pathmap.js index.html --board=now.jsonl --ops=ops.json  # also writes t
 4. Send each batch in `ops.json` as one `db_write` call, waiting 2 seconds between batches.
 5. Once every batch has gone through, run `node dev/pathmap.js --commit`, then publish the new
    `board.json` with the game.
+6. Run `node dev/mapdraw.js` to redraw the picture of the map in `docs/path-map.svg`.
 
 The sync renames, adds and removes rooms to match the game, and changes an old name
 wherever it appears. It keeps everything people moved, wrote or added by hand. A new item gets a

@@ -6,7 +6,7 @@ A one-page map of the Friendsmas 2027 game code for any chat that works on it. R
 
 - **The game:** the artifact "Friendsmas Pie Heist" (slug `dbfa268d-5427-4c5a-9b6c-98e91aea3aaf`, https://claude.ai/artifact/UAVk2rdeVBmULDF48gst1c). The game is a folder: `index.html` (the code and styles), `script.js` (every word), `lib/cannon-es.js` (the physics library), `art/` (pictures: Joy's faces, four of them in the game so far) and a `dev/` folder of tools. The page loads the others itself, online or opened straight from disk. For one file to download or share, run `node dev/bundle.js` (see "Checking and publishing").
 - **Story and rules:** the docs "Friendsmas 2027 Storybook" and "Pie Heist Room Rulebook".
-- **Path map:** the whiteboard "Pie Heist Path Map" (slug `486e8d32-83f6-46e0-809b-f0240e5a0b5f`), kept in step with the game by `dev/pathmap.js`.
+- **Path map:** the whiteboard "Pie Heist Path Map" (slug `486e8d32-83f6-46e0-809b-f0240e5a0b5f`), kept in step with the game by `dev/pathmap.js`. On GitHub, `docs/path-map.md` shows it as a picture, drawn from the snapshot in `dev/board.json` by `dev/mapdraw.js`.
 
 ## One continuous run
 
@@ -97,6 +97,7 @@ A room not on the path yet, in the style of online games around 2005: a town of 
 ## The path map
 
 - When rooms or names change, the `map` check fails. To sync: `db_get board/meta` and `db_list elements`, save them as `now.jsonl`, run `node dev/pathmap.js index.html --board=now.jsonl --ops=ops.json`, send each batch with `db_write`, then run `--commit` and publish `dev/board.json`. `dev/README.md` has the details.
+- After a sync, run `node dev/mapdraw.js`. It redraws `docs/path-map.svg`, the picture of the board that `docs/path-map.md` shows on GitHub.
 - Rooms on the main path are blue blocks with no numbers; the arrows show the order.
 - The sync only follows the game. It keeps anything people moved, wrote or added by hand. Read its `check:` lines, which flag things for a person to decide. A new item gets a table row with its name and hint, and the other two columns need filling in.
 - For any other change to the whiteboard, read its type's instructions first (`describe_type`).

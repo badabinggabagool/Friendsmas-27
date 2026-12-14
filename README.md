@@ -29,6 +29,7 @@ It runs in any web browser. Nothing to install.
 | `docs/pie-heist-code-guide.md` | A map of the code: where each room and system lives, and the house rules for changing it. |
 | `docs/storybook.md` | The story: Regis's arc, the outline the game is moving to, and open questions. |
 | `docs/room-rulebook.md` | The eleven rules every room follows, a new-room checklist and a room card. |
+| `docs/path-map.md` | The path map as a picture: every room and how they connect, then what carries between rooms. |
 
 Rooms that are built but not on the main path yet (the jungle, the jaguar, the lake and the
 FriendScape room) open from the **Rooms** select in the game.
@@ -49,5 +50,6 @@ Claude project. Some things stay in Claude and aren't in this repository:
 - The design conversations: "Simple multiplayer game ideas" (where the game was built),
   "Friendsmas prize redemption design", "Regis Christmas Carol plot" and
   "Space station cockpit pixel art".
-- The "Pie Heist Path Map" whiteboard. `dev/board.json` holds a snapshot of it.
+- The "Pie Heist Path Map" whiteboard. `dev/board.json` holds a snapshot of it, and
+  `docs/path-map.md` shows that snapshot as a picture.
 - Screenshots and work-in-progress pieces from those chats, already folded into `index.html`.
