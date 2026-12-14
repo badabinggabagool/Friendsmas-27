@@ -77,13 +77,13 @@ alley say: The fog lets go. A back alley in Chicago, and rain coming down like i
 alley controls: 1Investigate the bin2Enter the back door
 alley scene: JAZZ
 alley tap train: The L rattles overhead and shakes the rain sideways. Nobody up there is looking down.
-alley tap escape: A fire escape, slick with rain. Up is not the way out. You would know. You are not sure how you would know.
+alley tap escape: A fire escape, slick with rain. Up is not the way out.
 alley tap sign: The sign says JAZZ. About half the letters mean it.
-alley tap bin: A garbage bin, lid not quite shut. Something inside shifts its weight. Part of you wants to climb right in, and you cannot say why.
+alley tap bin: A garbage bin, lid not quite shut. Something inside shifts its weight.
 alley tap door: A back door, open a crack. Warm light, a walking bass line, the smell of something frying. Doors like that are open for a reason.
 bin title: Inside the Bin
 bin eyebrow: Noir
-bin say: You lift the lid and lean in. It is dry in here, and oddly cozy. You are better at this than you expected. Three digs, then your nerve runs out.
+bin say: You lift the lid and lean in. It is dry in here, and oddly cozy. Three digs, then your nerve runs out.
 bin controls: Close the lid and move onDigs left: 3
 bin scene: Trash bagTrash bagTrash bagTrash bagTrash bagTrash bag
 bin bags: Trash bag | Trash bag | Trash bag | Trash bag | Trash bag | Trash bag
@@ -107,11 +107,11 @@ backroom higher: He flips a jack. You called it. Higher or lower than that?
 backroom controls: 1Higher 2Lower You 1 · The house 0 · First to two
 backroom higher: He flips an ace. Wrong way. Higher or lower than that?
 backroom controls: 1Higher 2Lower You 1 · The house 1 · First to two
-backroom higher: He flips a queen. You called it. That makes two. He slides a lucky coin across the felt. "Funny thing. The one who took that pie had your walk." He nods at the freezer door, which is leaking violet light. "Your ride. I am coming with you. I want to see how this ends."
+backroom higher: He flips a queen. You called it. That makes two. He slides a lucky coin across the felt. "Funny thing. I watched your show once. You never let anybody win." He nods at the freezer door, which is leaking violet light. "Your ride. I am coming with you. I want to see how this ends."
 backroom controls: Continue
 backroom hud: The pigeon | Lucky coin
 backroom lower: He flips a two. You called it. Higher or lower than that?
-backroom lower: He flips a two. Same card. The pigeon shrugs. "House rule. Ties go to the stranger." That makes two. He slides a lucky coin across the felt. "Funny thing. The one who took that pie had your walk." He nods at the freezer door, which is leaking violet light. "Your ride. I am coming with you. I want to see how this ends."
+backroom lower: He flips a two. Same card. The pigeon shrugs. "House rule. Ties go to the stranger." That makes two. He slides a lucky coin across the felt. "Funny thing. I watched your show once. You never let anybody win." He nods at the freezer door, which is leaking violet light. "Your ride. I am coming with you. I want to see how this ends."
 portal title: The Portal Room
 portal eyebrow: Portal
 portal say: You land back in the portal room, dripping. Each rune stone tunes the ring to a different place, and the vault on the far wall needs two star shards.

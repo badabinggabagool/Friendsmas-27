@@ -1599,11 +1599,8 @@ function binMoment(ui){
     open[i] = true; digs--;
     const c = contents[i];
     let text;
-    if (c === 'cat') return out(words('bin.cat') + hurt());
-    if (c === 'slice'){
-      if (S.hearts < MAX_HEARTS){ S.hearts++; renderHud(); text = words('bin.slice'); }
-      else text = words('bin.slice.full');
-    }
+    if (c === 'cat') return out(words('bin.cat'));          // the scratch costs no heart
+    if (c === 'slice') text = words('bin.slice');            // no heart back: the game is dropping hearts
     if (c === 'match'){ S.items.push('match'); renderHud(); text = words('bin.match'); }
     if (c === 'boot') text = words('bin.boot');
     if (c === 'paper') text = words('bin.paper');
@@ -1667,7 +1664,7 @@ function backRoom(ui){
     }
     if (house === 2){
       S.buddy = 'pigeon';
-      text += (' ' + words('backroom.lost')) + hurt();
+      text += (' ' + words('backroom.lost'));                  // losing costs no heart
       renderHud();
       return ui.finish(text + WAY_BACK);
     }

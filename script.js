@@ -227,9 +227,9 @@ kind: Noir
 title: Chicago. Night.
 story: The fog lets go. A back alley in Chicago, and rain coming down like it is paid by the drop. A garbage bin. A back door, open a crack. A case like this, you only get to pick one.
 train: The L rattles overhead and shakes the rain sideways. Nobody up there is looking down.
-escape: A fire escape, slick with rain. Up is not the way out. You would know. You are not sure how you would know.
+escape: A fire escape, slick with rain. Up is not the way out.
 sign: The sign says JAZZ. About half the letters mean it.
-bin: A garbage bin, lid not quite shut. Something inside shifts its weight. Part of you wants to climb right in, and you cannot say why.
+bin: A garbage bin, lid not quite shut. Something inside shifts its weight.
 door: A back door, open a crack. Warm light, a walking bass line, the smell of something frying. Doors like that are open for a reason.
 choice.bin: Investigate the bin
 choice.door: Enter the back door
@@ -237,15 +237,14 @@ choice.door: Enter the back door
 [bin]
 # Inside the bin: three digs through six trash bags. Stop whenever you like.
 title: Inside the Bin
-story: You lift the lid and lean in. It is dry in here, and oddly cozy. You are better at this than you expected. Three digs, then your nerve runs out.
+story: You lift the lid and lean in. It is dry in here, and oddly cozy. Three digs, then your nerve runs out.
 bag: Trash bag
 digs: Digs left: {n}
 lid: Close the lid and move on
 lid.closed: You lower the lid gently, like tucking something in.
 # What turns up. Each "found" line is the label under the opened bag.
 found.slice: Deep-dish slice
-slice: Half a deep-dish slice, still in the box, still warm. This town looks after its own. One heart restored.
-slice.full: Half a deep-dish slice, still warm. You are not hungry. You eat it anyway. It is deep-dish.
+slice: Half a deep-dish slice, still warm. You are not hungry. You eat it anyway. It is deep-dish.
 found.match: Matchbook
 match: A matchbook from a pie shop. The logo on the cover is a tiny gold microphone. You pocket it. It might shed light on something later.
 found.cat: Alley cat
@@ -271,7 +270,7 @@ tie: He flips {card}. Same card. The pigeon shrugs. "House rule. Ties go to the 
 right: He flips {card}. You called it.
 wrong: He flips {card}. Wrong way.
 again: Higher or lower than that?
-won: That makes two. He slides a lucky coin across the felt. "Funny thing. The one who took that pie had your walk."
+won: That makes two. He slides a lucky coin across the felt. "Funny thing. I watched your show once. You never let anybody win."
 lost: That makes two for the house. "Tough town," says the pigeon, and rakes in the pot.
 # Added at the end, win or lose.
 out: He nods at the freezer door, which is leaking violet light. "Your ride. I am coming with you. I want to see how this ends."
