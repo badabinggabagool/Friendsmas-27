@@ -101,7 +101,7 @@ partyhat.hint: The rarest hat in an old online game
 # back up. Nobody can actually lose.
 top: Out of hearts
 heading: Game over
-story: The trail goes cold. The snow keeps falling.
+story: The lights go down. The snow keeps falling.
 # Who comes to help: the companion from Chicago if there is one. Otherwise the goose and the snowman take turns.
 goose: Something honks. The guard goose has you by the tie, and it is pulling.
 snowman: A stick arm reaches down. The snowman bouncer. "Nobody goes down on my shift."
@@ -155,16 +155,17 @@ reply: He lowers his sunglasses and looks at you for a long moment. "We'll see."
 
 [pond]
 # Stop the marker on the thick ice. The gold strip in the middle earns a lucky mitten.
+# Thin ice costs no heart: the game is dropping hearts, room by room.
 kind: Timing
 title: The Frozen Pond
-story: The trail crosses a frozen pond. Stop the marker on the thick ice to cross safely.
+story: Past the rope, a frozen pond lies between you and the lights on the far side. Stop the marker on the thick ice to cross safely.
 legend.thin: Thin ice
 legend.thick: Thick ice
 legend.perfect: Perfect
 stop: Stop!
 # "win" is thick ice, "perfect" is the gold strip, "lose" is thin ice.
 win: Solid ice. You glide across like you meant to.
-perfect: Dead center. You glide across and spot a lucky mitten in the snow. It will block the next lost heart.
+perfect: Dead center. You glide across. On a post at the far edge hangs a lucky mitten, as if someone left it there for you. It will block the next lost heart.
 lose: Crack. Splash. You wade out soaked and shivering.
 
 [snowfort]

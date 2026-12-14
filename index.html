@@ -1384,7 +1384,7 @@ GAMES.timing = (t, ui) => {
     const x = pos * 100;
     if (x >= pLeft && x <= pLeft + perfect){ S.items.push('mitten'); renderHud(); ui.finish(t.perfect); }
     else if (x >= left && x <= left + thick) ui.finish(t.win);
-    else ui.finish(t.lose + hurt());
+    else ui.finish(t.lose);                             // thin ice costs no heart
   };
   focus(stop);
 };

@@ -26,10 +26,10 @@ after snowman: The Frozen Pond
 snowman love: He lowers his sunglasses and looks at you for a long moment. "We'll see." He lifts the rope.
 pond title: The Frozen Pond
 pond eyebrow: Timing
-pond say: The trail crosses a frozen pond. Stop the marker on the thick ice to cross safely.
+pond say: Past the rope, a frozen pond lies between you and the lights on the far side. Stop the marker on the thick ice to cross safely.
 pond controls: Stop!
 pond scene: Thin ice Thick ice Perfect
-~pond result: Crack. Splash. You wade out soaked and shivering. You lose a heart.
+~pond result: Crack. Splash. You wade out soaked and shivering.
 snowfort title: The Snow Fort
 snowfort eyebrow: Slingshot
 snowfort say: Past the pond, three snowmen peer over the walls of a snow fort. "Our cousin the bouncer warned us about you." Someone left a candy-cane slingshot here, and four fruitcakes nobody was ever going to eat. Knock all three snowmen down.
@@ -550,19 +550,19 @@ stash tool: Try to remember
 stash reveal: You close your eyes. The blue box. You remember wiring that one yourself, and feeling clever about it.
 stash boxes: It rattles. Trap! | You rigged this one. | Plum box
 stash after tools: 
-over 1: Out of heartsGame overThe trail goes cold. The snow keeps falling.
+over 1: Out of heartsGame overThe lights go down. The snow keeps falling.
 over 2: Out of heartsGame over? Something honks. The guard goose has you by the tie, and it is pulling. Get back up. Mash the button, or any key. Pull!
 over 3: Second windBack up The goose lets go and looks away, embarrassed to have cared. Two hearts, and you are back on the trail. Keep going
-over 1: Out of heartsGame overThe trail goes cold. The snow keeps falling.
+over 1: Out of heartsGame overThe lights go down. The snow keeps falling.
 over 2: Out of heartsGame over? A stick arm reaches down. The snowman bouncer. "Nobody goes down on my shift." Get back up. Mash the button, or any key. Pull!
 over 3: Second windBack up "We never speak of this," says the snowman. Two hearts, and you are back on the trail. This is definitely the last time. Keep going
-over 1: Out of heartsGame overThe trail goes cold. The snow keeps falling.
+over 1: Out of heartsGame overThe lights go down. The snow keeps falling.
 over 2: Out of heartsGame over? Something honks. The guard goose has you by the tie, and it is pulling. Get back up. Mash the button, or any key. Pull!
 over 3: Second windBack up The goose lets go and looks away, embarrassed to have cared. Two hearts, and you are back on the trail. This is definitely, absolutely the last time. Keep going
-over 1: Out of heartsGame overThe trail goes cold. The snow keeps falling.
+over 1: Out of heartsGame overThe lights go down. The snow keeps falling.
 over 2: Out of heartsGame over? Something small and warm sits down on your chest. The alley cat. It is not going to let you lie here. Get back up. Mash the button, or any key. Pull!
 over 3: Second windBack up The cat hops off, satisfied. Two hearts, and you are back on the trail. Keep going
-over 1: Out of heartsGame overThe trail goes cold. The snow keeps falling.
+over 1: Out of heartsGame overThe lights go down. The snow keeps falling.
 over 2: Out of heartsGame over? A wing slaps you across the face, twice. "Not in my town. And this is not even my town." Get back up. Mash the button, or any key. Pull!
 over 3: Second windBack up The pigeon straightens your tie. "Do not make me do that again." Two hearts, and you are back on the trail. Keep going
 ending pigeon: The end Pie saved You carry the pie back yourself and knock. Somebody pulls up a chair for you. You are the one who wanted a seat at the table, and now you have it. The pigeon deals everyone in. Finished with 3 hearts to spare. Play again
