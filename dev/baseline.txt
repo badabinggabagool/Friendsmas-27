@@ -1,7 +1,7 @@
 title eyebrow: Friendsmas 2027 · prototype
-title h1: The Pie Heist
-title lede: Regis, a game show host in a gold tie, stole the Friendsmas pie. Get it back. You have 3 hearts.
-title buttons: Start the heist | Controller Room | Room select (debug)
+title h1: Final Answer
+title lede: Last Friendsmas, the friends beat Regis, the game show host in the gold tie, and he faded into smoke. You are Regis. You have 3 hearts.
+title buttons: Begin | Controller Room | Room select (debug)
 previously title: Previously on Friendsmas
 previously eyebrow: Recap video, placeholder
 previously say: A quick recap of last year's Friendsmas plays here.
@@ -9,7 +9,7 @@ previously controls: Continue
 previously scene: Previously on Friendsmas
 void title: The Void
 void eyebrow: Opening scene, placeholder
-void say: The game begins here, in the void.
+void say: Regis (thinking)Where am I? The last thing I remember is losing to that contestant.
 void controls: Continue
 void scene: The Void
 snowman title: The Snowman Bouncer

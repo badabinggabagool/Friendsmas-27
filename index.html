@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Friendsmas Pie Heist</title>
+<title>Friendsmas 2027: Final Answer</title>
 <link href="https://fonts.googleapis.com/css2?family=Jersey+20&family=Pixelify+Sans:wght@400;600&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -62,6 +62,7 @@ p{margin:0}
 .art{display:flex;align-items:flex-end;gap:1.25rem}
 .art .host{width:4.6rem}
 .art .pie{width:5rem}
+.art .smoke{width:5rem}
 
 .stage>*{flex-shrink:0}
 .scene{flex:1 0 auto;min-height:7rem;display:grid;place-items:center}
@@ -292,7 +293,7 @@ input::placeholder{color:#7482b8}
 .steam{animation:steam 1.4s steps(2) infinite}
 @keyframes steam{50%{transform:translateY(-1px);opacity:.55}}
 @media (prefers-reduced-motion:reduce){.shake,.giftbtn.rattle .spr,.swirl,.flashin .room,.rain,.train,.neon,.twinkle,.stir,.flicker,.jingle,.steam{animation:none}.snore{animation:none;opacity:1}}
-@media (max-width:26rem){.btn{font-size:1.4rem}.art .host{width:3.8rem}.art .pie{width:4rem}}
+@media (max-width:26rem){.btn{font-size:1.4rem}.art .host{width:3.8rem}.art .pie{width:4rem}.art .smoke{width:4rem}}
 .castleview{image-rendering:pixelated;image-rendering:crisp-edges;background:#2c2a4a}
 .stage--castle .roomwrap{width:min(100cqw - 8px,(100cqh - 8px)*1.78,60rem)}
 .stage--castle .dialog{min-height:3em}
@@ -417,7 +418,7 @@ span.mmo__slot{cursor:default}
 <script src="lib/cannon-es.js"></script>
 <script>
 /* =========================================================================
-   FRIENDSMAS PIE HEIST - prototype
+   FRIENDSMAS 2027: FINAL ANSWER - prototype
    No build step. To add a room, add an entry to ROOMS below.
    Each room has a "type" that matches a mini-game in GAMES further down.
    Every word the game shows lives in the script, script.js next to this
@@ -555,6 +556,8 @@ const KEY = ['.yyy.....','y...yyyyy','y...y.y.y','.yyy.....'];
 const BELL = ['...k...','..yyy..','.ywyyy.','.ywyyy.','.yyyyy.','yyyyyyy','...o...'];
 const MITTEN = ['..rrrr.','.rrrrrr','.rrrrrr','rrrrrrr','rrrrrrr','.rrrrrr','.wwwwww','.wwwwww'];
 const SNOWBALL = ['.wwww.','wwwwww','wwwwww','wwwwbb','wwbbbb','.bbbb.'];
+/* A puff of grey smoke: what Regis faded into at the end of last year's game. */
+const SMOKE = ['.....bbb....','...bbwwbb...','..bwwbbwwb..','.bwbbggbbwb.','bwbggttggbwb','.bggttttggb.','..gtt..ttg..','...t....t...'];
 const PIE = ['...s...s....','....s...s...','..cccccccc..','.cfcfcfcfcc.','cccccccccccc','.tttttttttt.','..tttttttt..'];
 const SNOWMAN = [
   '....kkkkkk....','....kkkkkk....','....krrrrk....','..kkkkkkkkkk..','....wwwwww....',
@@ -813,7 +816,7 @@ function screenTitle(){
   stage.className = 'stage stage--card';
   stage.innerHTML = `
     <p class="eyebrow">${words('title.top')}</p>
-    <div class="masthead"><h1>${words('title.heading')}</h1><div class="art">${spr(HOST, HOST_PAL, 'host')}${spr(PIE, PALETTE, 'pie')}</div></div>
+    <div class="masthead"><h1>${words('title.heading')}</h1><div class="art">${spr(HOST, HOST_PAL, 'host')}${spr(SMOKE, PALETTE, 'smoke')}</div></div>
     <p class="lede">${words('title.story', { hearts: MAX_HEARTS })}</p>
     <form class="controls" id="startform">
       <button class="btn" type="submit">${words('title.start')}</button>

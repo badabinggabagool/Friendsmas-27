@@ -1,15 +1,15 @@
 /* The game's words, read by index.html: see the notes below. */ const SCRIPT_TEXT = String.raw`
 # ===========================================================================
-#  THE PIE HEIST: THE SCRIPT
+#  FRIENDSMAS 2027: FINAL ANSWER. THE SCRIPT
 #  Every word the game shows is in here, room by room, in play order.
 #  Change the words, save, and reload the page. No code needed.
 #  This file is wrapped in code on its very first line and its very last
 #  line. Leave those two lines alone, and never type a backtick (the key
 #  left of 1) anywhere in the words.
 #
-#  The main character is Regis, the game show host in the gold tie. The words
-#  call him "you". The title screen names Regis as the pie thief; that you are
-#  Regis stays a secret until the mirror in the vault.
+#  The main character is Regis, the game show host in the gold tie, who faded
+#  into smoke at the end of last year's game. The words call him "you", and
+#  the title screen says from the start that you are Regis.
 #
 #  [shed]         starts a section. Each room or screen has its own.
 #  window: ...    is one line. Change the words after the colon as much as
@@ -63,9 +63,9 @@ fisher: Afk Andy
 [title]
 # The title screen. "top" is always the small line at the top of a screen.
 top: Friendsmas 2027 · prototype
-heading: The Pie Heist
-story: Regis, a game show host in a gold tie, stole the Friendsmas pie. Get it back. You have {hearts} hearts.
-start: Start the heist
+heading: Final Answer
+story: Last Friendsmas, the friends beat Regis, the game show host in the gold tie, and he faded into smoke. You are Regis. You have {hearts} hearts.
+start: Begin
 
 [room]
 # The button at the end of every room, and on the last one, before the ending.
@@ -132,11 +132,11 @@ title: Previously on Friendsmas
 story: A quick recap of last year's Friendsmas plays here.
 
 [void]
-# PLACEHOLDER. Right after the recap: where the game begins. For now it leads into
-# the first room below.
+# PLACEHOLDER. Right after the recap: where the game begins. Regis drifts in the dark
+# where last year's game left him. For now it leads into the first room below.
 kind: Opening scene, placeholder
 title: The Void
-story: The game begins here, in the void.
+story: regis.thinks: Where am I? The last thing I remember is losing to that contestant.
 
 [snowman]
 # Trivia: one question, four answers. A wrong answer costs a heart.
