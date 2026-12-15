@@ -1039,15 +1039,15 @@ done: Come back to now
 count: Memory {n} of {total}
 
 [stash]
-# The pie is in one of three gift boxes. The other two are snowball traps.
+# The grand prize is in one of three gift boxes. The other two are snowball traps.
 kind: Pick a box
 title: The Stash
-story: The pie is in one of your three gift boxes. You rigged the other two with snowballs. You were thorough, and you do not remember which is which.
+story: Three gift boxes, each wrapped with suspicious care. One holds the grand prize from last Friendsmas. You rigged the other two with snowballs so nobody could beat you, and you do not remember which is which.
 green: Green
 blue: Blue
 plum: Plum
 box: {color} box
-pie: The pie!
+pie: The prize!
 trap: Snowball trap
 nothing: Nothing in the bag helps here. Trust your gut.
 # Something in the bag can give away one trap: the button, the label on that box, then what happens.
@@ -1060,7 +1060,7 @@ memory.after: You close your eyes. The {box} box. You remember wiring that one y
 # Opening a trap.
 face: Snowball to the face.
 again: Pick again.
-win: There it is. Still warm.
+win: There it is: a gold envelope marked GRAND PRIZE. Your money, at last.
 
 [finale]
 # PLACEHOLDER. The last stop before the ending, with music. Still to come.
@@ -3779,13 +3779,13 @@ const FLASHBACK = [
   {
     text: words('flashback.panel1'),
     svg: () => {
-      let s = svgRect(0, 0, 160, 100, '#141a38') + svgRect(44, 0, 116, 80, '#3a2a3f');
-      for (let y = 10; y < 80; y += 10) s += svgRect(44, y, 116, 1, '#2f2233');
-      s += svgRect(66, 22, 76, 46, '#4a2f1c') + svgRect(69, 25, 70, 40, '#ffd166') + svgRect(103, 25, 2, 40, '#4a2f1c') + svgRect(69, 44, 70, 2, '#4a2f1c') + svgRect(62, 68, 84, 3, '#7d5528');
-      [[75, '#7a4d2c'], [89, '#5a4130'], [110, '#7a4d2c'], [124, '#5a4130']].forEach(([x, c]) => { s += svgRect(x, 49, 8, 8, c) + svgRect(x - 2, 57, 12, 8, c); });
-      s += svgRect(0, 80, 160, 20, '#f3efe2') + svgRect(0, 80, 160, 2, '#d7f2ff') + svgSprite(8, 36, 2, HOST, HOST_PAL);
-      [[20, 14], [34, 30], [4, 30], [150, 12], [30, 18]].forEach(([x, y]) => { s += svgRect(x, y, 1, 1, '#f3efe2'); });
-      return svgScene('Regis stands in the snow outside a bright window full of people', s);
+      let s = svgRect(0, 0, 160, 100, '#1e1830');
+      [[30, 0], [130, 0]].forEach(([x]) => { for (let y = 0; y < 82; y++){ const w = 6 + y * 0.5; s += svgRect(x - w / 2, y, w, 1, '#ffd166', 0.12); } });   // hot studio lights
+      s += svgRect(26, 0, 8, 4, '#8d93ad') + svgRect(126, 0, 8, 4, '#8d93ad');
+      s += svgRect(0, 82, 160, 18, '#3a2a3f') + svgRect(0, 82, 160, 1, '#5a3a6e');
+      s += svgSprite(64, 22, 2, HOST.slice(0, 15), HOST_PAL);                                             // Regis, behind the host's desk
+      s += svgRect(40, 52, 80, 30, '#4a2f1c') + svgRect(40, 52, 80, 3, '#7d5528') + svgRect(72, 62, 16, 10, '#ffd166');
+      return svgScene("Regis behind the host's desk under hot studio lights", s);
     }
   },
   {
