@@ -78,9 +78,9 @@ last: See the ending
 # Things you can carry. The name shows in the bag at the top of the screen,
 # and the hint shows when you point at it.
 mitten: Lucky mitten
-mitten.hint: Blocks the next lost heart
+mitten.hint: A little extra luck, for when you need it
 coin: Lucky coin
-coin.hint: Blocks the next lost heart
+coin.hint: Heavy, gold and lucky
 bell: Jingle bell
 bell.hint: Might come in handy later
 memory: Faint memory
@@ -131,7 +131,7 @@ legend.perfect: Perfect
 stop: Stop!
 # "win" is thick ice, "perfect" is the gold strip, "lose" is thin ice.
 win: Solid ice. You glide across like you meant to.
-perfect: Dead center. You glide across. On a post at the far edge hangs a lucky mitten, as if someone left it there for you. It will block the next lost heart.
+perfect: Dead center. You glide across. On a post at the far edge hangs a lucky mitten, as if someone left it there for you.
 lose: Crack. Splash. You wade out soaked and shivering.
 
 [snowfort]
@@ -156,7 +156,7 @@ down: That knocks down {n} snowmen at once!
 help: The dotted line now shows the whole flight.
 # How it ends. A first win adds the coin line, then a line about any fruitcakes left over.
 win: The last snowman falls apart, and the fort is yours.
-win.mitten: One of them leaves behind a lucky mitten. It will block the next lost heart.
+win.mitten: One of them leaves behind a lucky mitten.
 spare.one: You still have one fruitcake. Nobody wants it.
 spare: You still have {n} fruitcakes. Nobody wants them.
 lose: Out of fruitcakes. The snowmen climb out and pelt you with snowballs until you leave.

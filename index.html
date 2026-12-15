@@ -7,7 +7,7 @@
 <link href="fonts/fonts.css" rel="stylesheet">
 <style>
 :root{
-  /* Layout: one fixed game screen. Hearts and bag on top, the scene in the
+  /* Layout: one fixed game screen. Companion and bag on top, the scene in the
      middle, a text box and the controls at the bottom. One night-time theme by choice. */
   color-scheme:dark;
   --night:#12162b;
@@ -2989,7 +2989,7 @@ GAMES.stash = (t, ui) => {
    chest on a red square in the middle. You and the kid take turns firing
    one cannonball each. Knock the other side's chest over, or off its
    square, to win.
-   Losing costs a heart, and after the last round it is a draw.
+   Losing costs nothing, and after the last round it is a draw.
    The blocks are real physics bodies (cannon-es, in the lib-cannon script
    at the end of the page), drawn by the small WebGL renderer below.
    The numbers to tune are in CASTLE.
@@ -3470,8 +3470,8 @@ GAMES.castle = (t, ui) => {
    snowmen in the fort. A snowman falls apart when something hits it hard,
    when it tips over, or when it falls. Ice shatters and wood snaps if hit
    hard enough; stone only gets pushed around.
-   Winning brings a lucky mitten (or a heart back), and running out of
-   fruitcakes costs a heart.
+   Winning brings a lucky mitten, and running out of fruitcakes costs
+   nothing.
    The fort is real physics (the Playroom's cannon-es, held flat so nothing
    moves toward or away from the screen), drawn on a plain 2D canvas.
    The numbers to tune are in FLING and FLING_STUFF, and the fort is FORT.

@@ -152,7 +152,7 @@
 </style>
 <style>
 :root{
-  /* Layout: one fixed game screen. Hearts and bag on top, the scene in the
+  /* Layout: one fixed game screen. Companion and bag on top, the scene in the
      middle, a text box and the controls at the bottom. One night-time theme by choice. */
   color-scheme:dark;
   --night:#12162b;
@@ -626,9 +626,9 @@ last: See the ending
 # Things you can carry. The name shows in the bag at the top of the screen,
 # and the hint shows when you point at it.
 mitten: Lucky mitten
-mitten.hint: Blocks the next lost heart
+mitten.hint: A little extra luck, for when you need it
 coin: Lucky coin
-coin.hint: Blocks the next lost heart
+coin.hint: Heavy, gold and lucky
 bell: Jingle bell
 bell.hint: Might come in handy later
 memory: Faint memory
@@ -679,7 +679,7 @@ legend.perfect: Perfect
 stop: Stop!
 # "win" is thick ice, "perfect" is the gold strip, "lose" is thin ice.
 win: Solid ice. You glide across like you meant to.
-perfect: Dead center. You glide across. On a post at the far edge hangs a lucky mitten, as if someone left it there for you. It will block the next lost heart.
+perfect: Dead center. You glide across. On a post at the far edge hangs a lucky mitten, as if someone left it there for you.
 lose: Crack. Splash. You wade out soaked and shivering.
 
 [snowfort]
@@ -704,7 +704,7 @@ down: That knocks down {n} snowmen at once!
 help: The dotted line now shows the whole flight.
 # How it ends. A first win adds the coin line, then a line about any fruitcakes left over.
 win: The last snowman falls apart, and the fort is yours.
-win.mitten: One of them leaves behind a lucky mitten. It will block the next lost heart.
+win.mitten: One of them leaves behind a lucky mitten.
 spare.one: You still have one fruitcake. Nobody wants it.
 spare: You still have {n} fruitcakes. Nobody wants them.
 lose: Out of fruitcakes. The snowmen climb out and pelt you with snowballs until you leave.
@@ -3987,7 +3987,7 @@ GAMES.stash = (t, ui) => {
    chest on a red square in the middle. You and the kid take turns firing
    one cannonball each. Knock the other side's chest over, or off its
    square, to win.
-   Losing costs a heart, and after the last round it is a draw.
+   Losing costs nothing, and after the last round it is a draw.
    The blocks are real physics bodies (cannon-es, in the lib-cannon script
    at the end of the page), drawn by the small WebGL renderer below.
    The numbers to tune are in CASTLE.
@@ -4468,8 +4468,8 @@ GAMES.castle = (t, ui) => {
    snowmen in the fort. A snowman falls apart when something hits it hard,
    when it tips over, or when it falls. Ice shatters and wood snaps if hit
    hard enough; stone only gets pushed around.
-   Winning brings a lucky mitten (or a heart back), and running out of
-   fruitcakes costs a heart.
+   Winning brings a lucky mitten, and running out of fruitcakes costs
+   nothing.
    The fort is real physics (the Playroom's cannon-es, held flat so nothing
    moves toward or away from the screen), drawn on a plain 2D canvas.
    The numbers to tune are in FLING and FLING_STUFF, and the fort is FORT.

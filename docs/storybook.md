@@ -67,6 +67,8 @@ These let the game show money versus love through play, without spelling it out.
 - **Money versus hearts.** The coins he hoards along the way turn out worthless at the end. The hearts, already the health bar, are what carry him.
 - **Friends pull him up.** When he runs out of hearts, the fake game over has the whole room help him back on his feet.
 
+(Since Dec 15, 2026 the game has no hearts at all, so these two ideas would need another way to show his health or his low point.)
+
 ## Open questions
 
 - [ ] How the players beat him in last year's game
