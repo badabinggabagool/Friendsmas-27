@@ -605,7 +605,7 @@ down.one: One snowman down!
 down: That knocks down {n} snowmen at once!
 # After two shots that knock nobody down. From then on the dotted line shows the whole flight.
 help: The dotted line now shows the whole flight.
-# How it ends. A win adds a prize line, then a line about any fruitcakes left over.
+# How it ends. A first win adds the coin line, then a line about any fruitcakes left over.
 win: The last snowman falls apart, and the fort is yours.
 win.mitten: One of them leaves behind a lucky mitten. It will block the next lost heart.
 spare.one: You still have one fruitcake. Nobody wants it.
@@ -939,7 +939,7 @@ outro: The spotlight clicks off, and the stage folds away behind you.
 # childhood flashback: somebody tells him to be nice, and grown-up Regis looks back on it.
 kind: Castle battle
 title: The Playroom
-story: Wherever you belong, it is further back than you thought: a playroom, years ago. You are small again, in a clip-on gold tie. Two toy-block castles face off across the rug, and a kid in a paper crown guards the far one.
+story: Behind the stage is a playroom from years ago. You are small again, in a clip-on gold tie. Two toy-block castles face off across the rug, and a kid in a paper crown guards the far one. The boy in the red coat sits in the corner, watching.
 first: Your shot: knock the kid's treasure chest over, or off its red square.
 again: Your shot.
 keys: Aim with the arrow keys or W A S D. Hold Space, then let go to fire.
@@ -956,11 +956,10 @@ theirhit: Your castle takes a hit.
 theirwobble: Your chest wobbles. Careful.
 # After two misses. From then on the dotted line shows the whole flight.
 help: The dotted line now shows the whole flight. High shots drop in over the walls.
-# How it ends. A win adds a prize line, and then every ending goes on with "nice" and "looking":
+# How it ends. A first win adds the coin line, and then every ending goes on with "nice" and "looking":
 # the moment somebody told him to be nice, and what grown-up Regis makes of it now.
 win: Down goes the kid's chest, and you do a victory dance on the wreckage.
 win.coin: Then you help yourself to a lucky coin from inside it.
-win.heart: Winning puts one heart back.
 lose: Down goes your chest. The kid does a victory lap, so you throw a block.
 draw: A bell rings for nap time. Both chests are still standing, and you both say you won.
 nice: From the doorway, somebody says, "Be nice."
@@ -4273,10 +4272,9 @@ GAMES.castle = (t, ui) => {
     if (how === 'win'){
       line = words('playroom.win');
       if (!S.items.includes('coin')){ S.items.push('coin'); line += ' ' + words('playroom.win.coin'); }
-      else if (S.hearts < MAX_HEARTS){ S.hearts++; line += ' ' + words('playroom.win.heart'); }
       line += memory;
       renderHud();
-    } else if (how === 'lose') line = words('playroom.lose') + memory + hurt();
+    } else if (how === 'lose') line = words('playroom.lose') + memory;   // losing costs no heart
     else line = words('playroom.draw') + memory;
     later(() => ui.finish(line), how === 'draw' ? 500 : 1300);   // a moment to watch the chest go
   };

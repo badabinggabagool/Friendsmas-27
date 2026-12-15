@@ -3379,10 +3379,9 @@ GAMES.castle = (t, ui) => {
     if (how === 'win'){
       line = words('playroom.win');
       if (!S.items.includes('coin')){ S.items.push('coin'); line += ' ' + words('playroom.win.coin'); }
-      else if (S.hearts < MAX_HEARTS){ S.hearts++; line += ' ' + words('playroom.win.heart'); }
       line += memory;
       renderHud();
-    } else if (how === 'lose') line = words('playroom.lose') + memory + hurt();
+    } else if (how === 'lose') line = words('playroom.lose') + memory;   // losing costs no heart
     else line = words('playroom.draw') + memory;
     later(() => ui.finish(line), how === 'draw' ? 500 : 1300);   // a moment to watch the chest go
   };

@@ -357,16 +357,16 @@ triviaroom right: The Christmas SpiritRed! Correct! Not bad, for someone on the 
 triviaroom wrong: The Christmas SpiritOoh, so close. It's red. I thought a game show host would know that.The spotlight clicks off, and the stage folds away behind you.
 playroom title: The Playroom
 playroom eyebrow: Castle battle
-playroom say: Wherever you belong, it is further back than you thought: a playroom, years ago. You are small again, in a clip-on gold tie. Two toy-block castles face off across the rug, and a kid in a paper crown guards the far one. Your shot: knock the kid's treasure chest over, or off its red square.
+playroom say: Behind the stage is a playroom from years ago. You are small again, in a clip-on gold tie. Two toy-block castles face off across the rug, and a kid in a paper crown guards the far one. The boy in the red coat sits in the corner, watching. Your shot: knock the kid's treasure chest over, or off its red square.
 playroom controls: Fire Round 1 of 8 · Aim with the arrow keys or W A S D. Hold Space, then let go to fire.
 playroom scene: 
 playroom win, 3 hearts, bag empty: Down goes the kid's chest, and you do a victory dance on the wreckage. Then you help yourself to a lucky coin from inside it. From the doorway, somebody says, "Be nice." Looking back, you remember thinking that nice was for people who lose. You are not sure you ever stopped.
 playroom win hud: Lucky coin
-playroom win, 2 hearts, bag all: Down goes the kid's chest, and you do a victory dance on the wreckage. Winning puts one heart back. From the doorway, somebody says, "Be nice." Looking back, you remember thinking that nice was for people who lose. You are not sure you ever stopped.
+playroom win, 2 hearts, bag all: Down goes the kid's chest, and you do a victory dance on the wreckage. From the doorway, somebody says, "Be nice." Looking back, you remember thinking that nice was for people who lose. You are not sure you ever stopped.
 playroom win hud: Lucky mitten | Lucky coin | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
 playroom win, 3 hearts, bag all: Down goes the kid's chest, and you do a victory dance on the wreckage. From the doorway, somebody says, "Be nice." Looking back, you remember thinking that nice was for people who lose. You are not sure you ever stopped.
 playroom win hud: Lucky mitten | Lucky coin | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
-playroom lose, 3 hearts, bag empty: Down goes your chest. The kid does a victory lap, so you throw a block. From the doorway, somebody says, "Be nice." Looking back, you remember thinking that nice was for people who lose. You are not sure you ever stopped. You lose a heart.
+playroom lose, 3 hearts, bag empty: Down goes your chest. The kid does a victory lap, so you throw a block. From the doorway, somebody says, "Be nice." Looking back, you remember thinking that nice was for people who lose. You are not sure you ever stopped.
 playroom lose hud: 
 playroom draw, 3 hearts, bag empty: A bell rings for nap time. Both chests are still standing, and you both say you won. From the doorway, somebody says, "Be nice." Looking back, you remember thinking that nice was for people who lose. You are not sure you ever stopped.
 playroom draw hud: 
