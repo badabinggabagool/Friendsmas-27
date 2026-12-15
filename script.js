@@ -580,7 +580,7 @@ way.right: to the right
 snowman: Dead end. A snowman is standing here. He is also lost.
 goose: Dead end. The guard goose is in the way. You decide not to argue.
 sign: Dead end. The sign is very clear about it.
-painting: A painting of a pie. Close, but this is not the pie. Dead end.
+painting: A painting of you, gold tie, perfect hair, under studio lights. You don't remember sitting for it. Dead end.
 cruel: Dead end, one corridor away from the way out. Cruel.
 win: You walk into the swirl. The corridors fold away like a screensaver switching off, and you are standing in front of the vault with both shards.
 

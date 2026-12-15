@@ -2440,7 +2440,7 @@ let mazeArt = null;   // textures are built once, the first time the maze opens
 /* The maze is a dark dungeon. Its walls come in three looks that change as you get deeper,
    so parts of it are recognisable: rough grey stone near the start, damp mossy stone in the
    middle, and old crumbling brick near the way out. Some wall faces carry something extra on
-   top of their look: a DEAD END board, the pie painting, or a torch in an iron bracket.
+   top of their look: a DEAD END board, Regis's portrait, or a torch in an iron bracket.
    Every texture is 64 x 64 pixels, drawn here from a fixed seed, so the dungeon looks the
    same every time. */
 function buildMazeArt(){
@@ -2548,7 +2548,7 @@ function buildMazeArt(){
     text(t, 'DEAD', 10, 11, 3, hex('#2a140c')); text(t, 'END', 16, 27, 3, hex('#8e1a26'));
     return t;
   };
-  // the pie painting, in a gold frame, hanging from a nail
+  // Regis's portrait, in a gold frame, hanging from a nail: his head and gold tie, under a studio spotlight
   const painting = wall => {
     const t = wall.slice();
     for (let n = 0; n <= 18; n++){ const y = 3 + Math.round(n / 2); rect(t, 32 - n, y, 1, 1, hex('#8a7a5a')); rect(t, 32 + n, y, 1, 1, hex('#8a7a5a')); }
@@ -2556,8 +2556,9 @@ function buildMazeArt(){
     rect(t, 9, 50, 47, 2, hex('#140e0a')); rect(t, 55, 13, 1, 39, hex('#140e0a'));
     rect(t, 9, 12, 46, 38, hex('#d9a93e')); rect(t, 9, 12, 46, 1, hex('#ffe08a')); rect(t, 9, 49, 46, 1, hex('#7a5410')); rect(t, 54, 12, 1, 38, hex('#7a5410'));
     rect(t, 11, 14, 42, 34, hex('#7a5410'));
-    rect(t, 12, 15, 40, 32, hex('#27356e')); rect(t, 12, 39, 40, 8, hex('#5a3a2e'));
-    rows(t, PIE, PALETTE, 14, 22, 3);
+    rect(t, 12, 15, 40, 32, hex('#2e2346'));
+    for (let y = 15; y < 47; y++) for (let x = 12; x < 52; x++) if ((x - 32) ** 2 + (y - 26) ** 2 < 150) rect(t, x, y, 1, 1, hex('#4a3d6e'));   // the spotlight
+    rows(t, HOST.slice(0, 15), HOST_PAL, 16, 16, 2);
     return t;
   };
   // a torch in an iron bracket, in three flickers; it lights up the stone around it
@@ -2635,7 +2636,7 @@ GAMES.maze = (t, ui) => {
   });
   // three looks of wall (grey stone, mossy stone, old brick), changing as you get deeper, so parts of the maze are recognisable
   for (let y = 0; y < MAZE_H; y++) for (let x = 0; x < MAZE_W; x++) if (grid[y * MAZE_W + x]) grid[y * MAZE_W + x] = x + y < 9 ? 1 : x + y < 17 ? 2 : 3;
-  // single wall faces that carry something extra: "x,y,side of that wall square" -> 4 a DEAD END board, 5 the painting, 6 a torch
+  // single wall faces that carry something extra: "x,y,side of that wall square" -> 4 a DEAD END board, 5 the portrait, 6 a torch
   const faces = { '1,8,N': 4, '3,10,N': 4, '13,6,N': 4, '8,11,E': 4, '7,12,N': 5 };
   // torches here and there: some on the way out, some down wrong turns
   ['6,1,W', '2,3,E', '0,6,E', '8,5,W', '14,1,W', '10,6,S', '6,10,E', '14,7,W', '10,9,E', '12,11,E', '14,11,W'].forEach(k => { faces[k] = 6; });

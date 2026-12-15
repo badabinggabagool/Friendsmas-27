@@ -382,7 +382,7 @@ maze hintbtn: Listen for the portal
 maze spot: Dead end. A snowman is standing here. He is also lost.
 maze spot: Dead end. The guard goose is in the way. You decide not to argue.
 maze spot: Dead end. The sign is very clear about it.
-maze spot: A painting of a pie. Close, but this is not the pie. Dead end.
+maze spot: A painting of you, gold tie, perfect hair, under studio lights. You don't remember sitting for it. Dead end.
 maze spot: Dead end, one corridor away from the way out. Cruel.
 maze hint: You hold still. The hum is coming from to the left.
 maze hint: You hold still. The hum is coming from back the way you came.
@@ -398,7 +398,7 @@ maze hintbtn: Ask the alley cat
 maze spot: Dead end. A snowman is standing here. He is also lost.
 maze spot: Dead end. The guard goose is in the way. You decide not to argue.
 maze spot: Dead end. The sign is very clear about it.
-maze spot: A painting of a pie. Close, but this is not the pie. Dead end.
+maze spot: A painting of you, gold tie, perfect hair, under studio lights. You don't remember sitting for it. Dead end.
 maze spot: Dead end, one corridor away from the way out. Cruel.
 maze hint: The cat's ears swivel to the left.
 maze hint: The cat's ears swivel back the way you came.
@@ -414,7 +414,7 @@ maze hintbtn: Ask the pigeon
 maze spot: Dead end. A snowman is standing here. He is also lost.
 maze spot: Dead end. The guard goose is in the way. You decide not to argue.
 maze spot: Dead end. The sign is very clear about it.
-maze spot: A painting of a pie. Close, but this is not the pie. Dead end.
+maze spot: A painting of you, gold tie, perfect hair, under studio lights. You don't remember sitting for it. Dead end.
 maze spot: Dead end, one corridor away from the way out. Cruel.
 maze hint: The pigeon tips his hat to the left. "That way. Probably."
 maze hint: The pigeon tips his hat back the way you came. "That way. Probably."
