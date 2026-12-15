@@ -5,7 +5,7 @@ game show host, through one continuous run of rooms: trivia, a frozen pond, a sn
 a point-and-click shed, a portal to other places, a dating sim, a 3D maze, a castle battle, a vault
 full of memories, and more. Nobody can really lose, and the whole room plays along.
 
-It runs in any web browser. Nothing to install.
+It runs in any web browser, fully offline. Nothing to install.
 
 ## How to play it
 
@@ -21,6 +21,7 @@ It runs in any web browser. Nothing to install.
 | --- | --- |
 | `index.html` | The game: all the code and styles. |
 | `script.js` | Every word the game shows, room by room, in play order. Edit the words here without touching code; the notes at the top explain how. |
+| `fonts/` | The game's three fonts (Jersey 20, Pixelify Sans, Zen Maru Gothic), saved from Google Fonts so the game needs no internet. Each is free under the SIL Open Font License, included beside it. |
 | `lib/cannon-es.js` | The physics library behind the castle battle and the snow fort (MIT licence, kept as is). |
 | `art/` | Joy's faces for the dating sim. The game uses four so far: neutral, smile, pout and blush. The other 21, like `cheeky.webp`, are ready but not in the game yet. |
 | `extra images/` | The full-size originals of those 21 faces, as transparent PNGs. |
