@@ -1959,22 +1959,18 @@ DEST.kitchen.play = ui => {
       if (k.jar) return ui.say(words('kitchen.jar.again'));
       if (S.buddy !== 'cat') return ui.say(words('kitchen.jar'));
       k.jar = true;
-      let line = words('kitchen.jar.cat');
-      if (S.hearts < MAX_HEARTS){ S.hearts++; renderHud(); line += (' ' + words('kitchen.jar.heal')); }
-      else line += (' ' + words('kitchen.jar.full'));
-      return ui.say(line);
+      return ui.say(words('kitchen.jar.cat'));
     }
     if (id === 'mug'){
       if (k.mug) return ui.say(words('kitchen.mug.again'));
       k.mug = true; draw();
-      if (S.hearts < MAX_HEARTS){ S.hearts++; renderHud(); return ui.say(words('kitchen.mug')); }
-      return ui.say(words('kitchen.mug.full'));
+      return ui.say(words('kitchen.mug'));
     }
     if (id === 'oven'){
       ui.say(words('kitchen.oven'));
       cookieGame(ui, ok => leave(ui, ok
         ? words('kitchen.win')
-        : words('kitchen.lose') + hurt()));
+        : words('kitchen.lose')));                    // a wrong beep costs no heart
     }
   };
   draw();
@@ -2104,15 +2100,13 @@ function yetiDen(ui){
     onKey = null;
     d.shard = false; drawScene(ui, denSvg(d), [], () => {});
     if (k === 'nice') return leave(ui, words('den.nice.after'));
-    if (k === 'rude') return leave(ui, words('den.rude.after') + hurt());
+    if (k === 'rude') return leave(ui, words('den.rude.after'));          // rudeness costs no heart
     if (k === 'buddy') return leave(ui, S.buddy === 'cat'
       ? words('den.cat.after')
       : words('den.pigeon.after'));
     S.items.splice(S.items.indexOf(trade), 1);
-    let hug = '';
-    if (S.hearts < MAX_HEARTS){ S.hearts++; hug = (' ' + words('den.hug')); }
     renderHud();
-    leave(ui, words('den.trade.after', { item: ITEMS[trade].name.toLowerCase() }) + hug);
+    leave(ui, words('den.trade.after', { item: ITEMS[trade].name.toLowerCase() }) + ' ' + words('den.hug'));
   };
   document.querySelectorAll('.choices .btn').forEach(b => { b.onclick = () => choose(b.dataset.k); });
   onKey = e => { const n = +e.key; if (n >= 1 && n <= opts.length) choose(opts[n - 1].k); };
@@ -2183,7 +2177,7 @@ DEST.roof.play = ui => {
       o.open = true; draw();
       leave(ui, right
         ? words('roof.win')
-        : words('roof.lose') + hurt());
+        : words('roof.lose'));                     // a wrong code costs no heart
     };
   };
   const tap = id => {

@@ -288,8 +288,8 @@ story: You land back in the portal room, dripping. Each rune stone tunes the rin
 fog: The ring hums but shows only fog. Tap a rune stone to tune it.
 tune: Tap a rune stone to tune the portal.
 step: Step through
-vault: Regis's vault. It has two star-shaped sockets, and neither is filled.
-vault.one: Regis's vault. It has two star-shaped sockets, and one is filled.
+vault: Your vault. It has two star-shaped sockets, and neither is filled.
+vault.one: Your vault. It has two star-shaped sockets, and one is filled.
 dark: That rune has gone dark. You already have its star shard.
 crossed: Crossed out. {place} was a dead end. There is nothing in there for you.
 # Coming back out of a dead end. {exit} is that place's own exit line.
@@ -309,20 +309,16 @@ back.dead: Dead end. Step back through the portal
 stamp: Dead end
 
 [kitchen]
-# Behind the cookie rune stone. Cocoa heals, and the oven hides a pattern game.
+# Behind the cookie rune stone. Cocoa warms you up, and the oven hides a pattern game.
 # "tease" is what the portal shows when this rune stone is picked.
 title: The Gingerbread Kitchen
 tease: The portal glows amber. You smell gingerbread, and something starting to burn.
 intro: A cozy kitchen, far too quiet for a game show host. Something gold is glowing inside the oven.
-# ".full" lines are for when you already have every heart.
-mug: Hot cocoa, still steaming. You drink it and feel much better. One heart restored.
-mug.full: Hot cocoa, still steaming. You drink it. You were fine before, and now you are fine and warm.
+mug: Hot cocoa, still steaming. You drink it, and you are warm all the way through.
 mug.again: The mug is empty now.
 jar: The cookie jar is empty. There are smudged fingerprints on the lid.
 # The jar with the alley cat along.
-jar.cat: The cat knocks the jar off the counter while looking you dead in the eye. One last cookie rolls out.
-jar.heal: One heart restored.
-jar.full: You eat it. You were fine already, so it is just a snack.
+jar.cat: The cat knocks the jar off the counter while looking you dead in the eye. One last cookie rolls out. You eat it.
 jar.again: Crumbs and broken pottery. The cat regrets nothing.
 oven: A gingerbread star is baking with the shard inside. The oven beeps a pattern. Repeat it to open the door.
 # The pattern game in the oven.
@@ -346,7 +342,7 @@ fish: A fish, frozen mid-swim. It looks as surprised as you are.
 [den]
 # Through the cave's tunnel. Talk the yeti out of his star shard.
 title: The Yeti's Den
-intro: A yeti lives back here, and he is using a star shard as a night light. He looks you over. "Back so soon? Yes?"
+intro: A yeti lives back here, and he is using a star shard as a night light. He looks you over. "A game show host? In my den?"
 # What you can say. The third answer depends on who, or what, is with you.
 nice: "Nice place. Love the stalactites."
 rude: "Hand over the star, fuzzball."
@@ -359,14 +355,15 @@ rude.after: "Rude." He flicks you out of the den with one finger. The shard boun
 cat.after: The yeti gasps. "A tiny yeti!" The cat allows exactly one pat. He hands over the shard without being asked.
 pigeon.after: The pigeon deals. The yeti loses three hands in a row, laughing harder each time, and pays up with the shard.
 trade.after: He holds up the {item} and gasps. Best gift he has ever had. He hands you the shard.
-hug: Then he hugs you, and the warmth restores a heart.
+# Added after a trade.
+hug: Then he hugs you. You don't remember the last time anyone did.
 
 [roof]
 # Behind the moon rune stone. The telescope gives away the code for the chest.
 title: The Starlit Roof
 tease: The portal goes deep violet. You see stars, and a long way down.
 intro: A snowy rooftop under a huge moon. A locked chest sits in the snow beside a brass telescope.
-moon: The moon. Still not made of pie. You checked.
+moon: The moon. Big, round and gold, like a prize coin. You checked. It isn't one.
 chimney: You shout down the chimney. Something shouts back. You leave it alone.
 telescope: Through the telescope you count {pond} over the pond, {shed} over the shed and {hill} over the hill.
 # How the telescope counts, from one star up to five.

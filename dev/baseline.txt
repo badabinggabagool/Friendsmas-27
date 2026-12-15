@@ -107,7 +107,7 @@ portal say: You land back in the portal room, dripping. Each rune stone tunes th
 portal controls: Tap a rune stone to tune the portal.
 portal scene: 
 portal tap portal: The ring hums but shows only fog. Tap a rune stone to tune it.
-portal tap vault: Regis's vault. It has two star-shaped sockets, and neither is filled.
+portal tap vault: Your vault. It has two star-shaped sockets, and neither is filled.
 portal tap kitchen: The portal glows amber. You smell gingerbread, and something starting to burn.
 portal tap cave: The portal turns pale blue. Cold air pours out. Far away, something is snoring.
 portal tap roof: The portal goes deep violet. You see stars, and a long way down.
@@ -130,24 +130,24 @@ portal2 say: Back in the portal room, with one socket left to fill. Pick a rune 
 portal2 controls: Tap a rune stone to tune the portal.
 portal2 scene: 
 portal2 tap kitchen: That rune has gone dark. You already have its star shard.
-portal2 tap vault: Regis's vault. It has two star-shaped sockets, and one is filled.
+portal2 tap vault: Your vault. It has two star-shaped sockets, and one is filled.
 kitchen title: The Gingerbread Kitchen
 kitchen eyebrow: Portal
 kitchen say: A cozy kitchen, far too quiet for a game show host. Something gold is glowing inside the oven.
 kitchen controls: Tap around to explore.
 kitchen scene: 
 kitchen tap jar: The cookie jar is empty. There are smudged fingerprints on the lid.
-kitchen tap mug: Hot cocoa, still steaming. You drink it and feel much better. One heart restored.
+kitchen tap mug: Hot cocoa, still steaming. You drink it, and you are warm all the way through.
 kitchen tap mug: The mug is empty now.
 kitchen tap oven: A gingerbread star is baking with the shard inside. The oven beeps a pattern. Repeat it to open the door.
 cookie game: Your turn. Repeat the pattern.
 cookie game pads: 1 | 2 | 3 | 4
 memory press: Continue
 memory result: Wrong beep. Smoke pours out. You grab the shard with singed fingers. You lose a heart. You carry a star shard back through the portal.
-kitchen cat tap jar: The cat knocks the jar off the counter while looking you dead in the eye. One last cookie rolls out. One heart restored.
+kitchen cat tap jar: The cat knocks the jar off the counter while looking you dead in the eye. One last cookie rolls out. You eat it.
 kitchen cat tap jar: Crumbs and broken pottery. The cat regrets nothing.
-kitchen cat full tap jar: The cat knocks the jar off the counter while looking you dead in the eye. One last cookie rolls out. You eat it. You were fine already, so it is just a snack.
-kitchen full tap mug: Hot cocoa, still steaming. You drink it. You were fine before, and now you are fine and warm.
+kitchen cat full tap jar: The cat knocks the jar off the counter while looking you dead in the eye. One last cookie rolls out. You eat it.
+kitchen full tap mug: Hot cocoa, still steaming. You drink it, and you are warm all the way through.
 kitchen pigeon tap oven: A gingerbread star is baking with the shard inside. The oven beeps a pattern. Repeat it to open the door.
 memory encore: Your turn. Repeat the pattern.Ask the pigeon to tap it again
 memory encore2: The pigeon taps it out on the counter. Watch.
@@ -160,13 +160,13 @@ cave scene:
 cave tap icicles: You flick an icicle. It rings like a tiny bell.
 cave tap pile: You dig through the snow pile and find a second, smaller snow pile.
 cave tap fish: A fish, frozen mid-swim. It looks as surprised as you are.
-cave tap tunnel: A yeti lives back here, and he is using a star shard as a night light. He looks you over. "Back so soon? Yes?"
+cave tap tunnel: A yeti lives back here, and he is using a star shard as a night light. He looks you over. "A game show host? In my den?"
 den options: 1"Nice place. Love the stalactites."2"Hand over the star, fuzzball."
 den title: The Yeti's Den
 den nice: He beams. "Nobody ever notices the stalactites." He hands you the shard and a brochure. You carry a star shard back through the portal.
-den rude: "Rude." He flicks you out of the den with one finger. The shard bounces out after you. You lose a heart. You carry a star shard back through the portal.
+den rude: "Rude." He flicks you out of the den with one finger. The shard bounces out after you. You carry a star shard back through the portal.
 den options items: 1"Nice place. Love the stalactites."2"Hand over the star, fuzzball."3"Trade you this lucky mitten for it."
-den trade: He holds up the lucky mitten and gasps. Best gift he has ever had. He hands you the shard. Then he hugs you, and the warmth restores a heart. You carry a star shard back through the portal.
+den trade: He holds up the lucky mitten and gasps. Best gift he has ever had. He hands you the shard. Then he hugs you. You don't remember the last time anyone did. You carry a star shard back through the portal.
 den options cat: 1"Nice place. Love the stalactites."2"Hand over the star, fuzzball."3Hold up the alley cat.
 den cat: The yeti gasps. "A tiny yeti!" The cat allows exactly one pat. He hands over the shard without being asked. You carry a star shard back through the portal.
 den options pigeon: 1"Nice place. Love the stalactites."2"Hand over the star, fuzzball."3"My associate will play you for it."
@@ -176,15 +176,15 @@ roof eyebrow: Portal
 roof say: A snowy rooftop under a huge moon. A locked chest sits in the snow beside a brass telescope.
 roof controls: Tap around to explore.
 roof scene: 
-roof tap moon: The moon. Still not made of pie. You checked.
+roof tap moon: The moon. Big, round and gold, like a prize coin. You checked. It isn't one.
 roof tap chimney: You shout down the chimney. Something shouts back. You leave it alone.
 roof tap telescope: Through the telescope you count one star over the pond, one star over the shed and five stars over the hill.
 roof tap chest: The chest has a star-shaped lock with three dials, marked pond, shed and hill. You get one try.
 roof lock: 1Pond1Shed1Hill Try the lock
-roof wrong: Bzzt. The lock bites your finger, then pops open anyway. You lose a heart. You carry a star shard back through the portal.
+roof wrong: Bzzt. The lock bites your finger, then pops open anyway. You carry a star shard back through the portal.
 roof cat tap chest: The chest has a star-shaped lock with three dials, marked pond, shed and hill. You get one try.
 roof cat forgive: Bzzt. The lock snaps at your finger, and the cat snaps back. The lock thinks it over. You get one more try.
-roof cat wrong: Bzzt. The lock bites your finger, then pops open anyway. You lose a heart. You carry a star shard back through the portal.
+roof cat wrong: Bzzt. The lock bites your finger, then pops open anyway. You carry a star shard back through the portal.
 roof pigeon tap chest: The chest has a star-shaped lock with three dials, marked pond, shed and hill. You get one try.
 roof pigeon forgive: Bzzt. The pigeon catches your wrist before the lock does. "Wrong. Look again, kid." You get one more try.
 roof right tap telescope: Through the telescope you count three stars over the pond, one star over the shed and two stars over the hill.
