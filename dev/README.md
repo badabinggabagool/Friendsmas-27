@@ -1,4 +1,4 @@
-# Pie Heist dev kit
+# Final Answer dev kit
 
 Tools that live next to the game, so any new chat can check its work. The full code guide is the
 project doc `claude/pie-heist-code-guide.md`.
@@ -59,7 +59,7 @@ needs a new entry there.
 ## One file to take away
 
 ```
-node dev/bundle.js                    # friendsmas-pie-heist.html, beside the game's folder
+node dev/bundle.js                    # friendsmas-final-answer.html, beside the game's folder
 node dev/bundle.js path/to/out.html   # or anywhere
 ```
 

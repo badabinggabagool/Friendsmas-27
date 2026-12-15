@@ -1,15 +1,15 @@
-# Friendsmas 2027: The Pie Heist
+# Friendsmas 2027: Final Answer
 
 A homemade party game for the Friendsmas get-together. You play Regis, last year's money-hungry
 game show host, through one continuous run of rooms: trivia, a frozen pond, a snow fort slingshot,
 a point-and-click shed, a portal to other places, a dating sim, a 3D maze, a castle battle, a vault
-with a twist, and more. Nobody can really lose, and the whole room plays along.
+full of memories, and more. Nobody can really lose, and the whole room plays along.
 
 It runs in any web browser. Nothing to install.
 
 ## How to play it
 
-- **Easiest:** download `download/friendsmas-pie-heist.html` and double-click it. That one file
+- **Easiest:** download `download/friendsmas-final-answer.html` and double-click it. That one file
   holds the whole game.
 - **From this folder:** download the repository (green **Code** button, then **Download ZIP**),
   unzip it, and open `index.html` in a browser. Keep the folders next to it, because the page
@@ -25,8 +25,8 @@ It runs in any web browser. Nothing to install.
 | `art/` | Joy's faces for the dating sim. The game uses four so far: neutral, smile, pout and blush. The other 21, like `cheeky.webp`, are ready but not in the game yet. |
 | `extra images/` | The full-size originals of those 21 faces, as transparent PNGs. |
 | `dev/` | Tools for checking and packaging the game. `dev/README.md` explains each one. |
-| `download/friendsmas-pie-heist.html` | The whole game in one file, made from the files above with `node dev/bundle.js download/friendsmas-pie-heist.html`. |
-| `docs/pie-heist-code-guide.md` | A map of the code: where each room and system lives, and the house rules for changing it. |
+| `download/friendsmas-final-answer.html` | The whole game in one file, made from the files above with `node dev/bundle.js download/friendsmas-final-answer.html`. |
+| `docs/code-guide.md` | A map of the code: where each room and system lives, and the house rules for changing it. |
 | `docs/storybook.md` | The story: Regis's arc, the outline the game is moving to, and open questions. |
 | `docs/room-rulebook.md` | The eleven rules every room follows, a new-room checklist and a room card. |
 | `docs/path-map.md` | The path map as a picture: every room and how they connect, then what carries between rooms. |
@@ -39,7 +39,7 @@ FriendScape room) open from the **Rooms** select in the game.
 - **Words:** edit `script.js`, save, and reload the page.
 - **Checks:** `node dev/check.js` tours every room and confirms nothing broke. It needs Node.js
   and Playwright; setup is in `dev/README.md`.
-- **One-file copy:** after a change, run `node dev/bundle.js download/friendsmas-pie-heist.html`
+- **One-file copy:** after a change, run `node dev/bundle.js download/friendsmas-final-answer.html`
   to rebuild the download.
 
 ## Where the rest lives

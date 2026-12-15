@@ -3,14 +3,14 @@
    ONE FILE TO TAKE AWAY. The game lives in a folder: index.html, its words in script.js,
    the physics library in lib/ and pictures in art/. This puts them all back into a single
    HTML file that works on its own, for downloading, sending, or opening without the folder.
-     node dev/bundle.js                    writes friendsmas-pie-heist.html beside the game's folder
+     node dev/bundle.js                    writes friendsmas-final-answer.html beside the game's folder
      node dev/bundle.js path/to/out.html   writes it there
    Every <script src="..."> goes inside the page, and every picture in art/ that the code names
    (like 'art/happy.webp') becomes a data: address. The game itself is not changed.
    ========================================================================= */
 const fs = require('fs'), path = require('path');
 const HOME = path.join(__dirname, '..');
-const out = path.resolve(process.argv[2] || path.join(HOME, '..', 'friendsmas-pie-heist.html'));
+const out = path.resolve(process.argv[2] || path.join(HOME, '..', 'friendsmas-final-answer.html'));
 const MIME = { webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', svg: 'image/svg+xml' };
 
 let html = fs.readFileSync(path.join(HOME, 'index.html'), 'utf8');

@@ -1,4 +1,4 @@
-# Pie Heist code guide
+# Final Answer code guide
 
 A one-page map of the Friendsmas 2027 game code for any chat that works on it. Read this first, then open only the parts of the game you need.
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* =========================================================================
-   THE PIE HEIST CHECKS. One command runs all of them:
+   THE FINAL ANSWER CHECKS. One command runs all of them:
      node dev/check.js                      checks the index.html next to dev/
      node dev/check.js path/to/game.html    checks another copy
      --only=script,text                     runs just those
@@ -384,7 +384,7 @@ async function checkEdit(browser){
   if (bg < 0) throw new Error("no background: '' on the triviaroom room");
   page[bg] = page[bg].replace("background: ''", "background: 'trivia-room.png'");
   // the edited game goes in a folder of its own, with the same library and pictures
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pie-heist-edited-')), file = path.join(dir, 'index.html');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'final-answer-edited-')), file = path.join(dir, 'index.html');
   fs.writeFileSync(file, page.join('\n'));
   fs.writeFileSync(path.join(dir, 'script.js'), lines.join('\n'));
   for (const sub of ['lib', 'art']) fs.cpSync(path.join(home, sub), path.join(dir, sub), { recursive: true });
