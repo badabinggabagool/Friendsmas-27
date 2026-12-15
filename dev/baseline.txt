@@ -535,7 +535,7 @@ finale eyebrow: Finale with music, placeholder
 finale say: The big finale plays here, with music.
 finale controls: See the ending
 finale scene: The Finale
-win: The end Pie saved You carry the pie back yourself and knock. Somebody pulls up a chair for you. You are the one who wanted a seat at the table, and now you have it. Finished with 2 hearts to spare. Play again
+win: The end Final answer You carry the gold envelope back to the friends' door and knock. Somebody pulls up a chair for you. You are the one who wanted a seat at the table, and now you have it. Finished with 2 hearts to spare. Play again
 stash tools: Ring the jingle bell
 stash tool: Ring the jingle bell
 stash reveal: You ring the bell. The green box rattles back. Something in there is spring-loaded.
@@ -559,9 +559,9 @@ over 3: Second windBack up The cat hops off, satisfied. Two hearts, and you are 
 over 1: Out of heartsGame overThe lights go down. The snow keeps falling.
 over 2: Out of heartsGame over? A wing slaps you across the face, twice. "Not in my town. And this is not even my town." Get back up. Mash the button, or any key. Pull!
 over 3: Second windBack up The pigeon straightens your tie. "Do not make me do that again." Two hearts, and you are back on the trail. Keep going
-ending pigeon: The end Pie saved You carry the pie back yourself and knock. Somebody pulls up a chair for you. You are the one who wanted a seat at the table, and now you have it. The pigeon deals everyone in. Finished with 3 hearts to spare. Play again
+ending pigeon: The end Final answer You carry the gold envelope back to the friends' door and knock. Somebody pulls up a chair for you. You are the one who wanted a seat at the table, and now you have it. The pigeon deals everyone in. Play again
 ending hud: Lucky mitten | Lucky coin | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
-ending: The end Pie saved You carry the pie back yourself and knock. Somebody pulls up a chair for you. You are the one who wanted a seat at the table, and now you have it. Finished with 3 hearts to spare. Play again
+ending: The end Final answer You carry the gold envelope back to the friends' door and knock. Somebody pulls up a chair for you. You are the one who wanted a seat at the table, and now you have it. Play again
 jungle title: The Jungle
 jungle eyebrow: Not on the path yet
 jungle say: The air turns warm and heavy. Sunlight spills through a gap in the canopy onto old stone steps, and somewhere behind the trees a waterfall roars. A few things here catch your eye.

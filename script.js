@@ -656,19 +656,17 @@ story: The big finale plays here, with music.
 # the room select; the screen itself shows "top" and "heading".
 title: The Ending
 top: The end
-heading: Pie saved
-story: You carry the pie back yourself and knock. Somebody pulls up a chair for you.
-# Then one of these, from his answer in the vault to "So who are you, really?"
+heading: Final answer
+story: You carry the gold envelope back to the friends' door and knock. Somebody pulls up a chair for you.
+# Then one of these, from his answer in the vault to "What were you, really?"
 self.guest: You are the one who wanted a seat at the table, and now you have it.
-self.planner: You are the one with the plan. Next year, maybe just ask.
-self.bandit: You are still a bandit. The grin stays on, and so does the gold tie.
+self.planner: You are the one who always had to win. Next year, maybe just ask to play.
+self.bandit: You are still a showman. The grin stays on, and so does the gold tie.
 # Then this, if a companion came along.
 with.cat: The cat takes the chair next to yours without asking.
 with.pigeon: The pigeon deals everyone in.
-# The tally at the bottom. ".one" lines are used when the number is 1.
+# The tally at the bottom, shown only if there was a second wind or a wrong turn. ".one" lines are used when the number is 1.
 finished: Finished with {list}.
-hearts: {n} hearts to spare
-hearts.one: {n} heart to spare
 rescues: {n} second winds
 rescues.one: {n} second wind
 detours: {n} wrong turns

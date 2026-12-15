@@ -61,7 +61,7 @@ p{margin:0}
 .spr{display:block;height:auto}
 .art{display:flex;align-items:flex-end;gap:1.25rem}
 .art .host{width:4.6rem}
-.art .pie{width:5rem}
+.art .prize{width:4.5rem}
 .art .smoke{width:5rem}
 
 .stage>*{flex-shrink:0}
@@ -293,7 +293,7 @@ input::placeholder{color:#7482b8}
 .steam{animation:steam 1.4s steps(2) infinite}
 @keyframes steam{50%{transform:translateY(-1px);opacity:.55}}
 @media (prefers-reduced-motion:reduce){.shake,.giftbtn.rattle .spr,.swirl,.flashin .room,.rain,.train,.neon,.twinkle,.stir,.flicker,.jingle,.steam{animation:none}.snore{animation:none;opacity:1}}
-@media (max-width:26rem){.btn{font-size:1.4rem}.art .host{width:3.8rem}.art .pie{width:4rem}.art .smoke{width:4rem}}
+@media (max-width:26rem){.btn{font-size:1.4rem}.art .host{width:3.8rem}.art .prize{width:3.6rem}.art .smoke{width:4rem}}
 .castleview{image-rendering:pixelated;image-rendering:crisp-edges;background:#2c2a4a}
 .stage--castle .roomwrap{width:min(100cqw - 8px,(100cqh - 8px)*1.78,60rem)}
 .stage--castle .dialog{min-height:3em}
@@ -559,7 +559,6 @@ const SNOWBALL = ['.wwww.','wwwwww','wwwwww','wwwwbb','wwbbbb','.bbbb.'];
 const PRIZE = ['yyyyyyyyyyyy','ycyyyyyyyycy','yyccyyyyccyy','yyyyccccyyyy','yyyyyrryyyyy','yyyyyrryyyyy','yyyyyyyyyyyy','cccccccccccc'];   // the gold GRAND PRIZE envelope, with a red seal
 /* A puff of grey smoke: what Regis faded into at the end of last year's game. */
 const SMOKE = ['.....bbb....','...bbwwbb...','..bwwbbwwb..','.bwbbggbbwb.','bwbggttggbwb','.bggttttggb.','..gtt..ttg..','...t....t...'];
-const PIE = ['...s...s....','....s...s...','..cccccccc..','.cfcfcfcfcc.','cccccccccccc','.tttttttttt.','..tttttttt..'];
 const SNOWMAN = [
   '....kkkkkk....','....kkkkkk....','....krrrrk....','..kkkkkkkkkk..','....wwwwww....',
   '...kkkkkkkk...','...wkkwwkkw...','...wwwoooooo..','...wwwwwwww...','....wwwwww....',
@@ -859,17 +858,17 @@ function screenPlay(){
 }
 
 function screenWin(){
+  const tally = [                                   // no hearts here: nobody loses them now
+    S.rescues ? plural('ending.rescues', S.rescues) : '',
+    S.detours ? plural('ending.detours', S.detours) : ''
+  ].filter(Boolean).join(', ');
   stage.className = 'stage stage--card';
   stage.innerHTML = `
     <p class="eyebrow">${words('ending.top')}</p>
     <h1>${words('ending.heading')}</h1>
-    <div class="art">${spr(HOST, HOST_PAL, 'host')}${spr(PIE, PALETTE, 'pie')}</div>
+    <div class="art">${spr(HOST, HOST_PAL, 'host')}${spr(PRIZE, PALETTE, 'prize')}</div>
     <p class="lede">${words('ending.story')} ${WHO[S.self] || ''}${{ cat: ' ' + words('ending.with.cat'), pigeon: ' ' + words('ending.with.pigeon') }[S.buddy] || ''}</p>
-    <p class="muted">${words('ending.finished', { list: [
-      plural('ending.hearts', S.hearts),
-      S.rescues ? plural('ending.rescues', S.rescues) : '',
-      S.detours ? plural('ending.detours', S.detours) : ''
-    ].filter(Boolean).join(', ') })}</p>
+    ${tally ? `<p class="muted">${words('ending.finished', { list: tally })}</p>` : ''}
     <div class="controls"><button class="btn" id="again">${words('ending.again')}</button></div>`;
   $('#again').onclick = () => newRun();
   focus($('#again'));
