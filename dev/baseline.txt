@@ -345,11 +345,16 @@ vn outro: Joy's affection went up. Route chosen: The Pie Trail. The rooftop flic
 vn end: Back to the pixels
 triviaroom title: Trivia Room
 triviaroom eyebrow: Trivia
-triviaroom say: The pixels snap back, but this is not the portal room. "Shortcut," says Joy, from nowhere in particular. "One question, then I put you back on course."Which planet is known as the Red Planet?
-triviaroom controls: 1Venus2Mars3Jupiter4Mercury
+triviaroom say: The pixels snap back, but this is not the portal room. A stage, a podium and one spotlight. Behind the podium stands a small boy in a glowing red coat, holding a stack of cards.
+triviaroom controls: ...
 triviaroom scene: Trivia RoomBackground image goes hereA 16:10 picture fits exactly
-triviaroom right: "Mars. Correct." The room folds itself up like a letter and posts you back where you belong.
-triviaroom wrong: "Wrong. It is Mars." You lose a heart. The room folds itself up like a letter and posts you back where you belong.
+triviaroom talk: The Christmas SpiritWelcome, welcome! Tonight's contestant is a man who has asked a lot of questions.
+triviaroom talk: RegisWho are you? That's my podium.
+triviaroom talk: Regis (thinking)A kid in a red coat. Why does he look familiar?
+triviaroom talk: The Christmas SpiritNot tonight. Tonight, you answer. One question, then you can go.What color is Santa's suit?
+triviaroom options: 1Green2Red3Blue4Purple
+triviaroom right: The Christmas SpiritRed! Correct! Not bad, for someone on the wrong side of the podium.The spotlight clicks off, and the stage folds away behind you.
+triviaroom wrong: The Christmas SpiritOoh, so close. It's red. I thought a game show host would know that.The spotlight clicks off, and the stage folds away behind you.
 playroom title: The Playroom
 playroom eyebrow: Castle battle
 playroom say: Wherever you belong, it is further back than you thought: a playroom, years ago. You are small again, in a clip-on gold tie. Two toy-block castles face off across the rug, and a kid in a paper crown guards the far one. Your shot: knock the kid's treasure chest over, or off its red square.

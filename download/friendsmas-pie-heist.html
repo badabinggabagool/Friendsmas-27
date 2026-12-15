@@ -73,6 +73,7 @@ p{margin:0}
    of talking can get its own look here. For now, thinking is in italics. */
 .dialog__who{font-family:var(--font-display);font-size:1rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:-.3rem}
 .dialog__who--more{margin-top:.7rem}
+.dialog__words--more{margin-top:.7rem}
 .dialog[data-how="thinks"] .dialog__words{font-style:italic;color:var(--frost)}
 .controls{display:grid;gap:.9rem}
 
@@ -468,6 +469,8 @@ narrator:
 regis: Regis
 regis.thinks: Regis (thinking)
 joy: Joy
+# The Christmas Spirit hosts the Trivia Room. His name tag is a placeholder.
+spirit: The Christmas Spirit
 # The players in FriendScape, the old online game (not on the path yet). Each tag is a username.
 tim: Tiny Tim 07
 rich: Mr Moneybags
@@ -906,20 +909,28 @@ joy.pout: Pie. I offer you anywhere in the world and you say pie. ...That is act
 route: The Pie Trail
 
 [triviaroom]
-# A placeholder room, waiting for its background picture. Each question is a
-# block: the question, its answers (a * marks the right one), then what is said after a right
-# or a wrong answer. Add more blocks and they are asked in order.
+# A placeholder room, waiting for its background picture. The Christmas Spirit hosts it.
+# The story shows first, then each "talk" line, one tap at a time. The first question shows
+# under the last talk line.
+# Each question is a block: the question, its answers (a * marks the right one), then what is
+# said after a right or a wrong answer. Add more blocks and they are asked in order.
+# All of these words are placeholders for now.
 kind: Trivia
 title: Trivia Room
-story: The pixels snap back, but this is not the portal room. "Shortcut," says Joy, from nowhere in particular. "One question, then I put you back on course."
-question: Which planet is known as the Red Planet?
-option: Venus
-option: *Mars
-option: Jupiter
-option: Mercury
-right: "Mars. Correct."
-wrong: "Wrong. It is Mars."
-outro: The room folds itself up like a letter and posts you back where you belong.
+story: The pixels snap back, but this is not the portal room. A stage, a podium and one spotlight. Behind the podium stands a small boy in a glowing red coat, holding a stack of cards.
+more: ...
+talk: spirit: Welcome, welcome! Tonight's contestant is a man who has asked a lot of questions.
+talk: regis: Who are you? That's my podium.
+talk: regis.thinks: A kid in a red coat. Why does he look familiar?
+talk: spirit: Not tonight. Tonight, you answer. One question, then you can go.
+question: What color is Santa's suit?
+option: Green
+option: *Red
+option: Blue
+option: Purple
+right: spirit: Red! Correct! Not bad, for someone on the wrong side of the podium.
+wrong: spirit: Ooh, so close. It's red. I thought a game show host would know that.
+outro: The spotlight clicks off, and the stage folds away behind you.
 
 [playroom]
 # Regis's childhood memory, played as a castle battle with toy blocks, after Neopets'
@@ -2209,7 +2220,8 @@ GAMES.triviaroom = (t, ui) => {
     ? `<img class="bgimg" src="${esc(t.background)}" alt="">`
     : '<div class="bgslot"><b>Trivia Room</b><span>Background image goes here</span><span>A 16:10 picture fits exactly</span></div>';
   ui.scene(`<div class="roombox"><div class="roomwrap pixel bgframe">${picture}</div></div>`);
-  let n = 0;
+  const talk = SCRIPT.lines['triviaroom.talk'] ? wordList('triviaroom.talk') : [];   // the host and Regis, one tap at a time
+  let n = 0, said = 0;
   const ask = lead => {
     const q = t.questions[n];
     sayIn($('#dialog'), lead, `<p class="q">${q.q}</p>`);
@@ -2221,12 +2233,24 @@ GAMES.triviaroom = (t, ui) => {
   const pick = i => {
     onKey = null;
     const q = t.questions[n];
-    const result = i === q.answer ? q.right : q.wrong + hurt();
+    const result = i === q.answer ? q.right : q.wrong;          // a wrong answer costs no heart
     n++;
     if (n < t.questions.length) return ask(result);
-    ui.finish(result + ' ' + t.outro);
+    ui.finish(result);
+    if (t.outro){                                               // then the narrator's last line, under the answer
+      const v = voiceOf(t.outro);
+      $('#dialog').insertAdjacentHTML('beforeend', (v.tag ? `<p class="dialog__who dialog__who--more">${esc(v.tag)}</p>` : '') + `<p class="dialog__words dialog__words--more">${v.text}</p>`);
+    }
   };
-  ask(t.story);
+  const next = () => {
+    if (said >= talk.length) return ask(talk.length ? talk[talk.length - 1] : t.story);
+    ui.say(said ? talk[said - 1] : t.story);
+    said++;
+    ui.controls(`<button class="btn" id="more">${words('triviaroom.more')}</button>`);
+    $('#more').onclick = next;
+    focus($('#more'));
+  };
+  if (talk.length) next(); else ask(t.story);
 };
 
 /* --- Timing: stop the marker on the thick ice. The gold strip earns an item. --- */

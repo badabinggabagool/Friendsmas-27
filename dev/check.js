@@ -194,6 +194,7 @@ const PLAYERS = {
     await p.click('#vnend');
   },
   async triviaroom(g, t, run){
+    for (let n = 0; n < 10 && await g.page.$('#more'); n++) await g.page.click('#more');   // the host and Regis talk first
     for (const a of t.answers){ await g.rescue(); await g.page.keyboard.press(String((run.right ? a : (a + 1) % 4) + 1)); await g.page.waitForTimeout(60); }
   },
   async maze(g){
@@ -367,7 +368,7 @@ async function checkEdit(browser){
   lines[ti] = 'title: ' + title;                                            // rename a room
   const opts = find('triviaroom', 'option').slice(0, 4), was = opts.findIndex(i => value(i).startsWith('*')), now = (was + 1) % opts.length;
   lines[opts[was]] = 'option: ' + value(opts[was]).slice(1); lines[opts[now]] = 'option: *' + value(opts[now]);   // move the star
-  const win = value(find('triviaroom', 'right')[0]);
+  const win = value(find('triviaroom', 'right')[0]).replace(/^[a-z]+(\.[a-z]+)?:\s*/, '');   // the words, without who says them
   const wrong = find('triviaroom', 'wrong');                               // add a second question
   lines[wrong[wrong.length - 1]] += '\nquestion: What falls in winter?\noption: Leaves\noption: *Snow\nright: "Snow. Obviously."\nwrong: "Snow, friend."';
   const [wi] = find('shed', 'window'); lines[wi] = '';                     // delete a line
@@ -394,8 +395,9 @@ async function checkEdit(browser){
   expect('edit', 'a renamed room shows its new title', (await g.txt('#roomtitle')) === title, await g.txt('#roomtitle'));
   await g.jump('triviaroom');
   expect('edit', "a room's background setting shows its picture", await p.$('#scene img.bgimg[src="trivia-room.png"]'), await p.evaluate(() => document.getElementById('scene').innerHTML.slice(0, 200)));
+  for (let n = 0; n < 10 && await p.$('#more'); n++) await p.click('#more');   // through the talk to the question
   await p.keyboard.press(String(now + 1));
-  expect('edit', 'moving the * changes the right answer', (await say()).startsWith(win), await say());
+  expect('edit', 'moving the * changes the right answer', (await g.txt('#dialog .dialog__words')).startsWith(win), await say());
   expect('edit', 'an added question block is asked next', (await say()).includes('What falls in winter?') && (await g.txt('#controls')).includes('Leaves'), await say());
   await p.keyboard.press('2');
   expect('edit', '...with its own answers and lines', (await say()).startsWith('"Snow. Obviously."'), await say());

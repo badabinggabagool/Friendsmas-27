@@ -155,8 +155,12 @@ module.exports = async function harvest(browser, file) {
     });
   }
   await section('triviaroom', async () => {
-    await jump('triviaroom'); await snap('triviaroom'); await p.keyboard.press('2'); rec('triviaroom right', await dlg());
-    await jump('triviaroom'); await p.keyboard.press('1'); rec('triviaroom wrong', await dlg());
+    await jump('triviaroom'); await snap('triviaroom');
+    for (let i = 0; i < 10 && await p.$('#more'); i++) { await p.click('#more'); rec('triviaroom talk', await dlg()); }
+    rec('triviaroom options', await ctl());
+    await p.keyboard.press('2'); rec('triviaroom right', await dlg());
+    await jump('triviaroom'); for (let i = 0; i < 10 && await p.$('#more'); i++) await p.click('#more');
+    await p.keyboard.press('1'); rec('triviaroom wrong', await dlg());
   });
   await section('playroom', async () => {
     await jump('playroom'); await p.waitForTimeout(200); await snap('playroom');

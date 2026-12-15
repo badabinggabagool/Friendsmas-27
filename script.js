@@ -52,6 +52,8 @@ narrator:
 regis: Regis
 regis.thinks: Regis (thinking)
 joy: Joy
+# The Christmas Spirit hosts the Trivia Room. His name tag is a placeholder.
+spirit: The Christmas Spirit
 # The players in FriendScape, the old online game (not on the path yet). Each tag is a username.
 tim: Tiny Tim 07
 rich: Mr Moneybags
@@ -490,20 +492,28 @@ joy.pout: Pie. I offer you anywhere in the world and you say pie. ...That is act
 route: The Pie Trail
 
 [triviaroom]
-# A placeholder room, waiting for its background picture. Each question is a
-# block: the question, its answers (a * marks the right one), then what is said after a right
-# or a wrong answer. Add more blocks and they are asked in order.
+# A placeholder room, waiting for its background picture. The Christmas Spirit hosts it.
+# The story shows first, then each "talk" line, one tap at a time. The first question shows
+# under the last talk line.
+# Each question is a block: the question, its answers (a * marks the right one), then what is
+# said after a right or a wrong answer. Add more blocks and they are asked in order.
+# All of these words are placeholders for now.
 kind: Trivia
 title: Trivia Room
-story: The pixels snap back, but this is not the portal room. "Shortcut," says Joy, from nowhere in particular. "One question, then I put you back on course."
-question: Which planet is known as the Red Planet?
-option: Venus
-option: *Mars
-option: Jupiter
-option: Mercury
-right: "Mars. Correct."
-wrong: "Wrong. It is Mars."
-outro: The room folds itself up like a letter and posts you back where you belong.
+story: The pixels snap back, but this is not the portal room. A stage, a podium and one spotlight. Behind the podium stands a small boy in a glowing red coat, holding a stack of cards.
+more: ...
+talk: spirit: Welcome, welcome! Tonight's contestant is a man who has asked a lot of questions.
+talk: regis: Who are you? That's my podium.
+talk: regis.thinks: A kid in a red coat. Why does he look familiar?
+talk: spirit: Not tonight. Tonight, you answer. One question, then you can go.
+question: What color is Santa's suit?
+option: Green
+option: *Red
+option: Blue
+option: Purple
+right: spirit: Red! Correct! Not bad, for someone on the wrong side of the podium.
+wrong: spirit: Ooh, so close. It's red. I thought a game show host would know that.
+outro: The spotlight clicks off, and the stage folds away behind you.
 
 [playroom]
 # Regis's childhood memory, played as a castle battle with toy blocks, after Neopets'
