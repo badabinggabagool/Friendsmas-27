@@ -556,6 +556,7 @@ const KEY = ['.yyy.....','y...yyyyy','y...y.y.y','.yyy.....'];
 const BELL = ['...k...','..yyy..','.ywyyy.','.ywyyy.','.yyyyy.','yyyyyyy','...o...'];
 const MITTEN = ['..rrrr.','.rrrrrr','.rrrrrr','rrrrrrr','rrrrrrr','.rrrrrr','.wwwwww','.wwwwww'];
 const SNOWBALL = ['.wwww.','wwwwww','wwwwww','wwwwbb','wwbbbb','.bbbb.'];
+const PRIZE = ['yyyyyyyyyyyy','ycyyyyyyyycy','yyccyyyyccyy','yyyyccccyyyy','yyyyyrryyyyy','yyyyyrryyyyy','yyyyyyyyyyyy','cccccccccccc'];   // the gold GRAND PRIZE envelope, with a red seal
 /* A puff of grey smoke: what Regis faded into at the end of last year's game. */
 const SMOKE = ['.....bbb....','...bbwwbb...','..bwwbbwwb..','.bwbbggbbwb.','bwbggttggbwb','.bggttttggb.','..gtt..ttg..','...t....t...'];
 const PIE = ['...s...s....','....s...s...','..cccccccc..','.cfcfcfcfcc.','cccccccccccc','.tttttttttt.','..tttttttt..'];
@@ -3079,7 +3080,7 @@ GAMES.stash = (t, ui) => {
   const draw = () => {
     ui.scene(`<div class="boxes">${COLORS.map((c, i) => {
       const pal = Object.assign({}, PALETTE, { G: c.c });
-      if (b.open[i]) return `<button class="giftbtn" disabled>${spr(i === b.pie ? PIE : SNOWBALL, PALETTE, 'content')}${spr(GIFT_OPEN, pal)}<span>${i === b.pie ? words('stash.pie') : words('stash.trap')}</span></button>`;
+      if (b.open[i]) return `<button class="giftbtn" disabled>${spr(i === b.pie ? PRIZE : SNOWBALL, PALETTE, 'content')}${spr(GIFT_OPEN, pal)}<span>${i === b.pie ? words('stash.pie') : words('stash.trap')}</span></button>`;
       if (b.mark[i]) return `<button class="giftbtn rattle" disabled>${spr(GIFT, pal)}<span>${TOOLS[b.mark[i]].mark}</span></button>`;
       return `<button class="giftbtn" data-i="${i}">${spr(GIFT, pal)}<span>${words('stash.box', { color: c.n })}</span></button>`;
     }).join('')}</div>`);
@@ -3110,7 +3111,7 @@ GAMES.stash = (t, ui) => {
     b.open[i] = 1;
     if (i === b.pie){ b.done = true; draw(); return ui.finish(t.win); }
     draw();
-    ui.say(words('stash.face') + hurt() + (' ' + words('stash.again')));
+    ui.say(words('stash.face') + ' ' + words('stash.again'));   // a snowball costs no heart
   };
   draw();
   ui.say(t.story);

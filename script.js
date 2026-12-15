@@ -622,15 +622,15 @@ done: Come back to now
 count: Memory {n} of {total}
 
 [stash]
-# The pie is in one of three gift boxes. The other two are snowball traps.
+# The grand prize is in one of three gift boxes. The other two are snowball traps.
 kind: Pick a box
 title: The Stash
-story: The pie is in one of your three gift boxes. You rigged the other two with snowballs. You were thorough, and you do not remember which is which.
+story: Three gift boxes, each wrapped with suspicious care. One holds the grand prize from last Friendsmas. You rigged the other two with snowballs so nobody could beat you, and you do not remember which is which.
 green: Green
 blue: Blue
 plum: Plum
 box: {color} box
-pie: The pie!
+pie: The prize!
 trap: Snowball trap
 nothing: Nothing in the bag helps here. Trust your gut.
 # Something in the bag can give away one trap: the button, the label on that box, then what happens.
@@ -643,7 +643,7 @@ memory.after: You close your eyes. The {box} box. You remember wiring that one y
 # Opening a trap.
 face: Snowball to the face.
 again: Pick again.
-win: There it is. Still warm.
+win: There it is: a gold envelope marked GRAND PRIZE. Your money, at last.
 
 [finale]
 # PLACEHOLDER. The last stop before the ending, with music. Still to come.

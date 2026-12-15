@@ -522,13 +522,13 @@ vault answer: You straighten your tie. The show must go on, so you pull a lucky 
 vault answer hud: The pigeon | Lucky mitten
 stash title: The Stash
 stash eyebrow: Pick a box
-stash say: The pie is in one of your three gift boxes. You rigged the other two with snowballs. You were thorough, and you do not remember which is which.
+stash say: Three gift boxes, each wrapped with suspicious care. One holds the grand prize from last Friendsmas. You rigged the other two with snowballs so nobody could beat you, and you do not remember which is which.
 stash controls: Nothing in the bag helps here. Trust your gut.
 stash scene: Green boxBlue boxPlum box
-stash open: Snowball to the face. You lose a heart. Pick again.
+stash open: Snowball to the face. Pick again.
 stash boxes: Snowball trap | Blue box | Plum box
-stash open: There it is. Still warm.
-stash boxes: Snowball trap | The pie! | Plum box
+stash open: There it is: a gold envelope marked GRAND PRIZE. Your money, at last.
+stash boxes: Snowball trap | The prize! | Plum box
 stash controls: Continue
 finale title: The Finale
 finale eyebrow: Finale with music, placeholder
