@@ -33,7 +33,7 @@
            and keeps moving. Pointing at someone names the first option in the corner, a right-click
            lists them all, and the whole quest plays by mouse and keyboard: the newbie asks for a fire,
            a tree gives logs, the logs light, the cracker pulls, and keeping or taking the hat both
-           end the room. The Wilderness warns, then kills you a heart down. Reduced motion too.
+           end the room. The Wilderness warns, then kills you. Reduced motion too.
    map     The path map's record (dev/board.json) shows every room the game has, by its current
            name. When this fails, sync the map: see dev/README.md.
 
@@ -75,17 +75,10 @@ async function open(browser, o = {}){
         await page.evaluate(() => document.activeElement && document.activeElement.blur());
         await page.keyboard.press('Backquote'); await page.waitForTimeout(80);
       }
-      for (const [k, v] of [['buddy', a.buddy || ''], ['hearts', a.hearts || 3], ['bag', a.bag || 'empty']]) await page.click(`.segbtn[data-key="${k}"][data-v="${v}"]`);
+      for (const [k, v] of [['buddy', a.buddy || ''], ['bag', a.bag || 'empty']]) await page.click(`.segbtn[data-key="${k}"][data-v="${v}"]`);
       const b = await page.$(`.dbg__room[data-room="${id}"]`);
       if (!b) throw new Error('no room with id ' + id);
       await b.click(); await page.waitForTimeout(150);
-    },
-    async rescue(){                                 // if the fake game over is up, mash until the player is back up
-      if (!(await page.evaluate(() => over.busy))) return false;
-      await page.waitForSelector('#pull');
-      for (let i = 0; i < 16 && !(await page.$('#resume')); i++) await page.click('#pull').catch(() => {});
-      await page.waitForSelector('#resume:not([disabled])'); await page.click('#resume'); await page.waitForTimeout(100);
-      return true;
     }
   };
   return g;
@@ -171,7 +164,7 @@ const PLAYERS = {
     const p = g.page;
     if (run.branch === 'bin'){ await p.keyboard.press('1'); return; }   // the cat joins straight away
     await p.keyboard.press('2');
-    for (let i = 0; i < 4 && !(await p.$('#next')); i++){ await g.rescue(); await p.click('[data-g=higher]'); }
+    for (let i = 0; i < 4 && !(await p.$('#next')); i++){ await p.click('[data-g=higher]'); }
   },
   async portal(g, t, run){
     const p = g.page;
@@ -195,7 +188,7 @@ const PLAYERS = {
   },
   async triviaroom(g, t, run){
     for (let n = 0; n < 10 && await g.page.$('#more'); n++) await g.page.click('#more');   // the host and Regis talk first
-    for (const a of t.answers){ await g.rescue(); await g.page.keyboard.press(String((run.right ? a : (a + 1) % 4) + 1)); await g.page.waitForTimeout(60); }
+    for (const a of t.answers){ await g.page.keyboard.press(String((run.right ? a : (a + 1) % 4) + 1)); await g.page.waitForTimeout(60); }
   },
   async maze(g){
     const p = g.page;
@@ -214,7 +207,6 @@ const PLAYERS = {
     await p.evaluate(() => { castleDebug.speed = 8; });
     for (let i = 0; i < 600 && !(await p.$('#next')); i++){
       if (await p.evaluate(() => castleDebug.state === 'aim')) await p.evaluate(() => castleDebug.shoot(castleDebug.solve(0.6)));
-      await g.rescue();
       await p.waitForTimeout(100);
     }
   },
@@ -224,13 +216,12 @@ const PLAYERS = {
     for (let i = 0; i < 600 && !(await p.$('#next')); i++){
       if (await p.evaluate(() => flingDebug.state === 'aim'))
         await p.evaluate(() => flingDebug.shoot(flingDebug.solve(0, 0.45) || flingDebug.solve(0, 0.8) || { angle: 0.5, power: 0.8 }));
-      await g.rescue();
       await p.waitForTimeout(100);
     }
   },
   async stash(g){
     const p = g.page;
-    for (let i = 0; i < 3 && !(await p.$('#next')); i++){ await g.rescue(); const b = await p.$('.giftbtn[data-i]'); if (b) await b.click(); await p.waitForTimeout(60); }
+    for (let i = 0; i < 3 && !(await p.$('#next')); i++){ const b = await p.$('.giftbtn[data-i]'); if (b) await b.click(); await p.waitForTimeout(60); }
   }
 };
 async function checkPlay(browser){
@@ -250,7 +241,6 @@ async function checkPlay(browser){
         const here = await p.evaluate(() => S.room);
         await PLAYERS[t.type](g, t, run);
         if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) wide.push(t.id);
-        await g.rescue();
         const moved = await p.evaluate(was => S.phase !== 'play' || S.room !== was, here);   // some rooms, like the dating sim, move on by themselves
         if (!moved){ await p.waitForSelector('#next'); await p.click('#next'); }
       }
@@ -287,7 +277,7 @@ async function checkOrder(browser){
     && c.phase === 'play' && c.id === first.id && c.top === first.kind && c.title === first.title, JSON.stringify({ b, c }));
 
   await g.jump('stash');
-  for (let i = 0; i < 3 && !(await p.$('#next')); i++){ await g.rescue(); const box = await p.$('.giftbtn[data-i]'); if (box) await box.click(); await p.waitForTimeout(60); }
+  for (let i = 0; i < 3 && !(await p.$('#next')); i++){ const box = await p.$('.giftbtn[data-i]'); if (box) await box.click(); await p.waitForTimeout(60); }
   const d = await look();
   await p.click('#next'); await p.waitForTimeout(80);
   const e = await look();
@@ -327,7 +317,6 @@ async function checkRooms(browser){
     const before = g.problems.length;
     try {
       await g.jump(r.id);
-      if (r.id === 'gameover') await g.rescue();
       const phase = await g.phase(), want = { arena: 'arena', ending: 'win', title: 'title' }[r.id] || 'play';
       if (phase !== want) bad.push(`${r.id}: opened as ${phase}, not ${want}`);
       if (/dead end/.test(r.label) && !(await p.$('#back'))) bad.push(`${r.id}: no way back out`);
@@ -335,9 +324,9 @@ async function checkRooms(browser){
     if (g.problems.length > before) bad.push(`${r.id}: ${g.problems.slice(before).join(' / ')}`);
   }
   expect('rooms', 'every room opens without errors, and the ` key comes back each time', !bad.length, bad.join('\n'));
-  await g.jump('alley', { buddy: 'pigeon', hearts: 1, bag: 'all' });
-  const st = await p.evaluate(() => ({ buddy: S.buddy, hearts: S.hearts, items: S.items.length, all: Object.keys(ITEMS).length }));
-  expect('rooms', 'arriving with a companion, one heart and every item works', st.buddy === 'pigeon' && st.hearts === 1 && st.items === st.all, JSON.stringify(st));
+  await g.jump('alley', { buddy: 'pigeon', bag: 'all' });
+  const st = await p.evaluate(() => ({ buddy: S.buddy, items: S.items.length, all: Object.keys(ITEMS).length, hud: !!document.querySelector('#hud .hearts') }));
+  expect('rooms', 'arriving with a companion and every item works, and the top bar shows no hearts', st.buddy === 'pigeon' && st.items === st.all && !st.hud, JSON.stringify(st));
   await g.jump('arena'); await p.waitForTimeout(400);
   const x0 = await p.evaluate(() => arenaDebug.player.x);
   await p.keyboard.down('ArrowRight'); await p.waitForTimeout(450); await p.keyboard.up('ArrowRight');
@@ -450,7 +439,7 @@ async function checkCastle(browser){
   expect('castle', `a shot at the kid's castle knocks blocks loose (${moved}), then the kid takes a turn`, moved > 0 && turn.state === 'kid' && turn.round === 1, JSON.stringify(turn));
   for (let i = 0; i < 600 && !(await p.$('#next')); i++){
     if (await p.evaluate(() => castleDebug.state === 'aim')) await p.evaluate(() => castleDebug.shoot(castleDebug.solve(0.6)));
-    await g.rescue(); await p.waitForTimeout(100);
+    await p.waitForTimeout(100);
   }
   const done = await p.evaluate(() => ({ state: castleDebug.state, round: castleDebug.round, next: !!document.getElementById('next') }));
   expect('castle', `the battle ends with a result and a Next button (round ${done.round})`, done.state === 'over' && done.next, JSON.stringify(done));
@@ -490,10 +479,10 @@ async function checkFling(browser){
   await p.evaluate(() => { flingDebug.speed = 8; });
   for (let i = 0; i < 300 && !(await p.$('#next')); i++){
     if ((await st()).state === 'aim') await p.evaluate(() => flingDebug.shoot(flingDebug.solve(0, 0.45) || flingDebug.solve(0, 0.8)));
-    await g.rescue(); await p.waitForTimeout(100);
+    await p.waitForTimeout(100);
   }
-  const end = await p.evaluate(() => ({ result: flingDebug.result, used: flingDebug.used, standing: flingDebug.standing, hearts: S.hearts, mitten: S.items.includes('mitten'), next: !!document.getElementById('next') }));
-  const paid = end.result === 'win' ? end.standing === 0 && end.mitten && end.hearts === 3 : end.used === 4 && end.standing > 0 && end.hearts === 3;   // losing costs no heart
+  const end = await p.evaluate(() => ({ result: flingDebug.result, used: flingDebug.used, standing: flingDebug.standing, mitten: S.items.includes('mitten'), next: !!document.getElementById('next') }));
+  const paid = end.result === 'win' ? end.standing === 0 && end.mitten : end.used === 4 && end.standing > 0;   // losing costs nothing
   expect('fling', `the turn ends with a Next button, a ${end.result} after ${end.used} fruitcakes, with its prize or cost`, end.next && paid, JSON.stringify(end));
   await p.evaluate(() => { window.oldFling = flingDebug; });
   for (let i = 0; i < 6; i++) await g.jump('snowfort');
@@ -704,8 +693,8 @@ async function checkMmo(browser){
   const warned = st.said === await say('mmo.wild.warn') && st.controls.length === 2;
   await p.keyboard.press('1'); await p.waitForTimeout(60);
   st = await state(p);
-  expect('mmo', 'crossing the ditch warns first; going on gets you killed, and you wake by the Christmas tree a heart down',
-    warned && !st.wild && st.me.join() === '13,15' && st.hearts === 2 && st.said.startsWith(await say('mmo.dead')), JSON.stringify(Object.assign(st, { warned })));
+  expect('mmo', 'crossing the ditch warns first; going on gets you killed, and you wake by the Christmas tree',
+    warned && !st.wild && st.me.join() === '13,15' && st.said.startsWith(await say('mmo.dead')), JSON.stringify(Object.assign(st, { warned })));
   expect('mmo', 'reduced motion: no errors or warnings', !g.problems.length, g.problems.join('\n'));
   await g.ctx.close();
 }

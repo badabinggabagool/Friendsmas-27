@@ -27,7 +27,7 @@ module.exports = async function harvest(browser, file) {
   const set = async (key, v) => p.click(`.segbtn[data-key="${key}"][data-v="${v}"]`);
   const jump = async (id, opts = {}) => {
     await openSelect();
-    await set('buddy', opts.buddy || ''); await set('hearts', String(opts.hearts || 3)); await set('bag', opts.bag || 'empty');
+    await set('buddy', opts.buddy || ''); await set('bag', opts.bag || 'empty');
     const b = await p.$(`.dbg__room[data-room="${id}"]`);
     if (!b) throw new Error('no room with id ' + id);
     await b.click(); await p.waitForTimeout(120);
@@ -62,10 +62,10 @@ module.exports = async function harvest(browser, file) {
       if (shots.length > 1) await snap('snowfort');
       for (const s of shots) { await shoot(s); rec('snowfort shot', await dlg()); }
     }
-    for (const [how, spare, hearts, bag] of [['win', 2, 3, 'empty'], ['win', 1, 2, 'all'], ['win', 0, 3, 'all'], ['lose', 0, 3, 'empty'], ['lose', 0, 2, 'all']]) {
-      await jump('snowfort', { hearts, bag }); await p.waitForTimeout(100);
+    for (const [how, spare, bag] of [['win', 2, 'empty'], ['win', 1, 'all'], ['win', 0, 'all'], ['lose', 0, 'empty'], ['lose', 0, 'all']]) {
+      await jump('snowfort', { bag }); await p.waitForTimeout(100);
       await p.evaluate(([h, n]) => flingDebug.finish(h, n), [how, spare]); await p.waitForSelector('#next', { timeout: 5000 });
-      rec(`snowfort ${how}, ${spare} spare, ${hearts} hearts, bag ${bag}`, await dlg()); await hud(`snowfort ${how}`);
+      rec(`snowfort ${how}, ${spare} spare, bag ${bag}`, await dlg()); await hud(`snowfort ${how}`);
     }
   });
   await section('shed', async () => {
@@ -99,13 +99,13 @@ module.exports = async function harvest(browser, file) {
     await jump('portal.again'); await snap('portal2'); await tap('kitchen', 'portal2'); await tap('vault', 'portal2');
   });
   await section('kitchen', async () => {
-    await jump('kitchen', { hearts: 2 }); await snap('kitchen');
+    await jump('kitchen'); await snap('kitchen');
     for (const id of ['jar', 'mug', 'mug']) await tap(id, 'kitchen');
     await tap('oven', 'kitchen'); await p.waitForSelector('.pad:not([disabled])'); rec('cookie game', await ctl()); rec('cookie game pads', await all('.pad'));
     for (let i = 0; i < 4 && !(await p.$('#next')); i++) { await p.click('.pad--0'); rec('memory press', await ctl()); }
     rec('memory result', await dlg());
-    await jump('kitchen', { buddy: 'cat', hearts: 2 }); await tap('jar', 'kitchen cat'); await tap('jar', 'kitchen cat');
-    await jump('kitchen', { buddy: 'cat', hearts: 3 }); await tap('jar', 'kitchen cat full'); await tap('mug', 'kitchen full');
+    await jump('kitchen', { buddy: 'cat' }); await tap('jar', 'kitchen cat'); await tap('jar', 'kitchen cat');
+    await jump('kitchen', { buddy: 'cat' }); await tap('jar', 'kitchen cat full'); await tap('mug', 'kitchen full');
     await jump('kitchen', { buddy: 'pigeon' }); await tap('oven', 'kitchen pigeon'); await p.waitForSelector('#encore'); rec('memory encore', await ctl());
     await p.click('#encore'); rec('memory encore2', await ctl()); await p.waitForSelector('.pad:not([disabled])');
     for (let i = 0; i < 4 && !(await p.$('#next')); i++) await p.click('.pad--3');
@@ -117,7 +117,7 @@ module.exports = async function harvest(browser, file) {
     await tap('tunnel', 'cave'); rec('den options', await ctl()); rec('den title', await txt('#roomtitle'));
     await p.keyboard.press('1'); rec('den nice', await dlg());
     await jump('den'); await p.keyboard.press('2'); rec('den rude', await dlg());
-    await jump('den', { bag: 'all', hearts: 2 }); rec('den options items', await ctl()); await p.keyboard.press('3'); rec('den trade', await dlg());
+    await jump('den', { bag: 'all' }); rec('den options items', await ctl()); await p.keyboard.press('3'); rec('den trade', await dlg());
     await jump('den', { buddy: 'cat' }); rec('den options cat', await ctl()); await p.keyboard.press('3'); rec('den cat', await dlg());
     await jump('den', { buddy: 'pigeon' }); rec('den options pigeon', await ctl()); await p.keyboard.press('3'); rec('den pigeon', await dlg());
   });
@@ -164,10 +164,10 @@ module.exports = async function harvest(browser, file) {
   });
   await section('playroom', async () => {
     await jump('playroom'); await p.waitForTimeout(200); await snap('playroom');
-    for (const [how, hearts, bag] of [['win', 3, 'empty'], ['win', 2, 'all'], ['win', 3, 'all'], ['lose', 3, 'empty'], ['draw', 3, 'empty']]) {
-      await jump('playroom', { hearts, bag }); await p.waitForTimeout(150);
+    for (const [how, bag] of [['win', 'empty'], ['win', 'all'], ['lose', 'empty'], ['draw', 'empty']]) {
+      await jump('playroom', { bag }); await p.waitForTimeout(150);
       await p.evaluate(h => castleDebug.finish(h), how); await p.waitForSelector('#next', { timeout: 5000 });
-      rec(`playroom ${how}, ${hearts} hearts, bag ${bag}`, await dlg()); await hud(`playroom ${how}`);
+      rec(`playroom ${how}, bag ${bag}`, await dlg()); await hud(`playroom ${how}`);
     }
     // with 3D graphics turned off, the room offers a way past it
     await p.evaluate(() => { const g = HTMLCanvasElement.prototype.getContext; window.__getContext = g; HTMLCanvasElement.prototype.getContext = function (type, o) { return /webgl/.test(type) ? null : g.call(this, type, o); }; });
@@ -186,7 +186,7 @@ module.exports = async function harvest(browser, file) {
   }
   for (const [n, buddy] of [[1, ''], [2, 'cat'], [3, 'pigeon']]) {
     await section('vault' + n, async () => {
-      await jump('vault', { buddy, hearts: 2 }); await snap('vault');
+      await jump('vault', { buddy }); await snap('vault');
       for (const id of ['mirror', 'scarf', 'drawing', 'boxes', 'recipe']) { await tap(id, 'vault'); rec('vault status', await ctl()); }
       await tap('mirror', 'vault'); rec('vault remember', await ctl());
       await p.click('#remember');
@@ -203,18 +203,6 @@ module.exports = async function harvest(browser, file) {
     await jump('stash', { bag: 'all' }); rec('stash tools', await ctl());
     for (let i = 0; i < 3 && await p.$('#tool'); i++) { rec('stash tool', await txt('#tool')); await p.click('#tool'); rec('stash reveal', await dlg()); rec('stash boxes', await all('.giftbtn span')); }
     rec('stash after tools', await ctl());
-  });
-  await section('rescue', async () => {
-    for (const buddy of ['', 'cat', 'pigeon']) {
-      await jump('gameover', { buddy });
-      for (let k = 0; k < (buddy ? 1 : 3); k++) {
-        if (k) await p.evaluate(() => { S.items = []; S.hearts = 1; hurt(); });
-        await p.waitForSelector('#over:not([hidden]) h1'); rec('over 1', await txt('#over'));
-        await p.waitForSelector('#pull'); rec('over 2', (await txt('#over')).replace(/\d+( \. \. \. hanging on)?\s*$/, ''));
-        for (let i = 0; i < 12; i++) if (await p.$('#pull')) await p.click('#pull').catch(() => {});
-        await p.waitForSelector('#resume:not([disabled])'); rec('over 3', await txt('#over')); await p.click('#resume');
-      }
-    }
   });
   await section('ending', async () => {
     await jump('ending', { buddy: 'pigeon' }); rec('ending pigeon', await txt('#stage'));
@@ -258,8 +246,8 @@ module.exports = async function harvest(browser, file) {
     for (const id of ['tree1', 'pine', 'ditch']) await menu(`[data-hot="${id}"]`, `mmo second ${id}`);
     for (const i of [0, 1, 2]) await menu(`#mmoinv button[data-i="${i}"]`, `mmo item ${i}`);
     for (const id of ['rich', 'doubler', 'pker', 'tim']){ await slot(0); await hot(id); rec(`mmo cracker ${id}`, await dlg() + ' | ' + await lines()); }
-    // the quest: talk to him, chop, light, pull; let him keep the hat (arriving a heart down, to get it back)
-    await jump('mmo', { hearts: 2 }); await p.waitForTimeout(100);
+    // the quest: talk to him, chop, light, pull; let him keep the hat
+    await jump('mmo'); await p.waitForTimeout(100);
     await hot('tim'); rec('mmo tim', await dlg()); rec('mmo tim log', await lines());
     await hot('tree1'); rec('mmo chop', await dlg()); rec('mmo chop log', await lines());
     rec('mmo chop bag', await p.evaluate(() => [...document.querySelectorAll('#mmoinv button')].map(b => b.getAttribute('aria-label')).join(', ')));

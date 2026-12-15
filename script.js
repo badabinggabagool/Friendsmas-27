@@ -30,7 +30,7 @@
 #  If the game ever shows something like [shed.window], that line is missing
 #  here, or its name is spelled differently.
 #
-#  Sections: voices (who can talk), then in play order: title, room, hearts, items, gameover,
+#  Sections: voices (who can talk), then in play order: title, room, items,
 #  previously, void, snowman, pond, snowfort, shed, alley, bin, backroom,
 #  companions, portal, places, kitchen, cave, den, roof, waiting, party,
 #  laundro, rooftop, rooftop.scene, rooftop.festival, rooftop.train,
@@ -66,19 +66,13 @@ fisher: Afk Andy
 # The title screen. "top" is always the small line at the top of a screen.
 top: Friendsmas 2027 · prototype
 heading: Final Answer
-story: Last Friendsmas, the friends beat Regis, the game show host in the gold tie, and he faded into smoke. You are Regis. You have {hearts} hearts.
+story: Last Friendsmas, the friends beat Regis, the game show host in the gold tie, and he faded into smoke. You are Regis.
 start: Begin
 
 [room]
 # The button at the end of every room, and on the last one, before the ending.
 next: Continue
 last: See the ending
-
-[hearts]
-# Added to the end of a line whenever you get hurt.
-blocked: The {item} takes the hit, so no heart is lost.
-lose: You lose a heart.
-last: That was the last heart.
 
 [items]
 # Things you can carry. The name shows in the bag at the top of the screen,
@@ -95,34 +89,6 @@ monkey: Golden monkey statue
 monkey.hint: Taken from an altar deep in the jungle
 partyhat: Blue party hat
 partyhat.hint: The rarest hat in an old online game
-
-[gameover]
-# When the hearts run out. It looks like the end, then you mash a button to get
-# back up. Nobody can actually lose.
-top: Out of hearts
-heading: Game over
-story: The lights go down. The snow keeps falling.
-# Who comes to help: the companion from Chicago if there is one. Otherwise the goose and the snowman take turns.
-goose: Something honks. The guard goose has you by the tie, and it is pulling.
-snowman: A stick arm reaches down. The snowman bouncer. "Nobody goes down on my shift."
-cat: Something small and warm sits down on your chest. The alley cat. It is not going to let you lie here.
-pigeon: A wing slaps you across the face, twice. "Not in my town. And this is not even my town."
-help: Get back up. Mash the button, or any key.
-pull: Pull!
-# The countdown stops here, so nobody ever runs out of time.
-hanging: 1 . . . hanging on
-up.top: Second wind
-up.heading: Back up
-# Back on their feet: the helper has the first word, then comes the "up" line.
-goose.after: The goose lets go and looks away, embarrassed to have cared.
-snowman.after: "We never speak of this," says the snowman.
-cat.after: The cat hops off, satisfied.
-pigeon.after: The pigeon straightens your tie. "Do not make me do that again."
-up: Two hearts, and you are back on the trail.
-# Added on the second rescue, then on every one after that.
-again: This is definitely the last time.
-again.more: This is definitely, absolutely the last time.
-resume: Keep going
 
 [previously]
 # PLACEHOLDER. The game opens with it, right after Start: a recap of last year's
@@ -155,7 +121,7 @@ reply: He lowers his sunglasses and looks at you for a long moment. "We'll see."
 
 [pond]
 # Stop the marker on the thick ice. The gold strip in the middle earns a lucky mitten.
-# Thin ice costs no heart: the game is dropping hearts, room by room.
+# Thin ice costs nothing.
 kind: Timing
 title: The Frozen Pond
 story: Past the rope, a frozen pond lies between you and the lights on the far side. Stop the marker on the thick ice to cross safely.
@@ -171,7 +137,7 @@ lose: Crack. Splash. You wade out soaked and shivering.
 [snowfort]
 # A slingshot game seen from the side, after Angry Birds and Crush the Castle. Four
 # fruitcakes to knock down all three snowmen in the fort. A snowman falls apart when it is hit
-# hard, tips over, or falls. A win brings a lucky mitten. Losing costs no heart. However it
+# hard, tips over, or falls. A win brings a lucky mitten. Losing costs nothing. However it
 # ends, Regis has the last word ("after").
 kind: Slingshot
 title: The Snow Fort
@@ -198,8 +164,8 @@ lose: Out of fruitcakes. The snowmen climb out and pelt you with snowballs until
 after: regis: Motherfuckers, where's my money?
 
 [shed]
-# Point and click. Find the key under the rug and use it on the door. The goose bites but
-# costs no heart.
+# Point and click. Find the key under the rug and use it on the door. The goose bites, but
+# nothing is lost.
 kind: Point and click
 title: Regis's Shed
 story: Past the fort stands a shed with your name over the door. You don't remember it. The back door is locked, and something is asleep in the corner. Tap around to search.
@@ -665,10 +631,8 @@ self.bandit: You are still a showman. The grin stays on, and so does the gold ti
 # Then this, if a companion came along.
 with.cat: The cat takes the chair next to yours without asking.
 with.pigeon: The pigeon deals everyone in.
-# The tally at the bottom, shown only if there was a second wind or a wrong turn. ".one" lines are used when the number is 1.
+# The tally at the bottom, shown only if there was a wrong turn. ".one" lines are used when the number is 1.
 finished: Finished with {list}.
-rescues: {n} second winds
-rescues.one: {n} second wind
 detours: {n} wrong turns
 detours.one: {n} wrong turn
 again: Play again
@@ -820,7 +784,6 @@ take: Take the hat
 kept: tim: wave: god bless us every 1!!!
 kept.friend: {tim} has been added to your friends list.
 kept.end: One fire, one newbie, one name on your friends list. You've had bigger wins. You can't think of a better one.
-kept.heal: You get a heart back.
 # If you take it.
 took: You put on the rarest hat in the game. Every player in town wants to trade you.
 took.tim: tim: np! merry friendsmas :)

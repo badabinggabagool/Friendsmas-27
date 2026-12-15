@@ -44,10 +44,8 @@ p{margin:0}
 /* hud */
 .hud{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;min-height:2rem}
 .hudleft{display:flex;align-items:center;gap:.9rem}
-.hearts{display:flex;gap:.4rem}
 .shards{display:flex;gap:.3rem}
 .shards .spr{width:1.5rem}
-.hearts .spr{width:1.75rem}
 .bag{display:flex;gap:.5rem;flex-wrap:wrap}
 .chip{display:flex;align-items:center;gap:.4rem;padding:.15rem .5rem;border:2px solid var(--line);background:var(--panel);font-size:.85rem}
 .chip .spr{width:1rem}
@@ -210,16 +208,7 @@ input::placeholder{color:#7482b8}
 .dbg__room{min-height:2.35rem;padding:.3rem .7rem;font-family:var(--font-body);font-size:.95rem;line-height:1.15}
 .dbg__room--here{background:#2e3a6e;box-shadow:-4px 0 0 0 var(--gold),4px 0 0 0 var(--gold),0 -4px 0 0 var(--gold),0 4px 0 0 var(--gold),0 9px 0 0 rgba(0,0,0,.5)}
 
-/* the fake game over, and the companion's chip in the top bar */
-.over{position:fixed;inset:0;z-index:5;background:#0c0509;display:flex;padding:1.5rem 1.25rem;overflow-y:auto}
-.over__in{width:100%;max-width:42rem;margin:auto;display:flex;flex-direction:column;gap:1.1rem}
-.over h1{color:var(--berry)}
-.over .q{color:var(--gold)}
-.over--up{background:#07130e}
-.over--up h1{color:var(--pine)}
-.meter{height:1.6rem;margin:4px;background:var(--panel)}
-.meter__fill{width:0;height:100%;background:var(--pine)}
-.over .count{font-family:var(--font-display);font-size:1.6rem;color:var(--frost)}
+/* disabled buttons, and the companion's chip in the top bar */
 .btn:disabled{opacity:.5;cursor:default}
 .chip--buddy{border-color:var(--gold)}
 
@@ -277,8 +266,6 @@ input::placeholder{color:#7482b8}
 
 @keyframes rattle{50%{transform:translateX(3px) rotate(2deg)}}
 @keyframes pulse{50%{opacity:.6}}
-@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-.shake{animation:shake .18s steps(2) 3}
 /* small moving touches inside scenes: twinkling stars, a stirring dust sheet, a candle, snores, steam, jingling icicles */
 .twinkle{animation:twinkle 1.6s steps(2) infinite}
 @keyframes twinkle{50%{opacity:.4}}
@@ -292,7 +279,7 @@ input::placeholder{color:#7482b8}
 @keyframes jingle{50%{transform:translateX(1px)}}
 .steam{animation:steam 1.4s steps(2) infinite}
 @keyframes steam{50%{transform:translateY(-1px);opacity:.55}}
-@media (prefers-reduced-motion:reduce){.shake,.giftbtn.rattle .spr,.swirl,.flashin .room,.rain,.train,.neon,.twinkle,.stir,.flicker,.jingle,.steam{animation:none}.snore{animation:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.giftbtn.rattle .spr,.swirl,.flashin .room,.rain,.train,.neon,.twinkle,.stir,.flicker,.jingle,.steam{animation:none}.snore{animation:none;opacity:1}}
 @media (max-width:26rem){.btn{font-size:1.4rem}.art .host{width:3.8rem}.art .prize{width:3.6rem}.art .smoke{width:4rem}}
 .castleview{image-rendering:pixelated;image-rendering:crisp-edges;background:#2c2a4a}
 .stage--castle .roomwrap{width:min(100cqw - 8px,(100cqh - 8px)*1.78,60rem)}
@@ -409,7 +396,6 @@ span.mmo__slot{cursor:default}
   <header class="hud" id="hud" hidden></header>
   <main class="stage" id="stage"></main>
 </div>
-<div class="over" id="over" hidden></div>
 <button class="dbgtab" id="dbgtab" type="button" hidden>Rooms</button>
 
 <!-- The game's other files: its words (script.js), the physics library for the castle battle and
@@ -447,7 +433,7 @@ span.mmo__slot{cursor:default}
 #  If the game ever shows something like [shed.window], that line is missing
 #  here, or its name is spelled differently.
 #
-#  Sections: voices (who can talk), then in play order: title, room, hearts, items, gameover,
+#  Sections: voices (who can talk), then in play order: title, room, items,
 #  previously, void, snowman, pond, snowfort, shed, alley, bin, backroom,
 #  companions, portal, places, kitchen, cave, den, roof, waiting, party,
 #  laundro, rooftop, rooftop.scene, rooftop.festival, rooftop.train,
@@ -483,19 +469,13 @@ fisher: Afk Andy
 # The title screen. "top" is always the small line at the top of a screen.
 top: Friendsmas 2027 · prototype
 heading: Final Answer
-story: Last Friendsmas, the friends beat Regis, the game show host in the gold tie, and he faded into smoke. You are Regis. You have {hearts} hearts.
+story: Last Friendsmas, the friends beat Regis, the game show host in the gold tie, and he faded into smoke. You are Regis.
 start: Begin
 
 [room]
 # The button at the end of every room, and on the last one, before the ending.
 next: Continue
 last: See the ending
-
-[hearts]
-# Added to the end of a line whenever you get hurt.
-blocked: The {item} takes the hit, so no heart is lost.
-lose: You lose a heart.
-last: That was the last heart.
 
 [items]
 # Things you can carry. The name shows in the bag at the top of the screen,
@@ -512,34 +492,6 @@ monkey: Golden monkey statue
 monkey.hint: Taken from an altar deep in the jungle
 partyhat: Blue party hat
 partyhat.hint: The rarest hat in an old online game
-
-[gameover]
-# When the hearts run out. It looks like the end, then you mash a button to get
-# back up. Nobody can actually lose.
-top: Out of hearts
-heading: Game over
-story: The lights go down. The snow keeps falling.
-# Who comes to help: the companion from Chicago if there is one. Otherwise the goose and the snowman take turns.
-goose: Something honks. The guard goose has you by the tie, and it is pulling.
-snowman: A stick arm reaches down. The snowman bouncer. "Nobody goes down on my shift."
-cat: Something small and warm sits down on your chest. The alley cat. It is not going to let you lie here.
-pigeon: A wing slaps you across the face, twice. "Not in my town. And this is not even my town."
-help: Get back up. Mash the button, or any key.
-pull: Pull!
-# The countdown stops here, so nobody ever runs out of time.
-hanging: 1 . . . hanging on
-up.top: Second wind
-up.heading: Back up
-# Back on their feet: the helper has the first word, then comes the "up" line.
-goose.after: The goose lets go and looks away, embarrassed to have cared.
-snowman.after: "We never speak of this," says the snowman.
-cat.after: The cat hops off, satisfied.
-pigeon.after: The pigeon straightens your tie. "Do not make me do that again."
-up: Two hearts, and you are back on the trail.
-# Added on the second rescue, then on every one after that.
-again: This is definitely the last time.
-again.more: This is definitely, absolutely the last time.
-resume: Keep going
 
 [previously]
 # PLACEHOLDER. The game opens with it, right after Start: a recap of last year's
@@ -572,7 +524,7 @@ reply: He lowers his sunglasses and looks at you for a long moment. "We'll see."
 
 [pond]
 # Stop the marker on the thick ice. The gold strip in the middle earns a lucky mitten.
-# Thin ice costs no heart: the game is dropping hearts, room by room.
+# Thin ice costs nothing.
 kind: Timing
 title: The Frozen Pond
 story: Past the rope, a frozen pond lies between you and the lights on the far side. Stop the marker on the thick ice to cross safely.
@@ -588,7 +540,7 @@ lose: Crack. Splash. You wade out soaked and shivering.
 [snowfort]
 # A slingshot game seen from the side, after Angry Birds and Crush the Castle. Four
 # fruitcakes to knock down all three snowmen in the fort. A snowman falls apart when it is hit
-# hard, tips over, or falls. A win brings a lucky mitten. Losing costs no heart. However it
+# hard, tips over, or falls. A win brings a lucky mitten. Losing costs nothing. However it
 # ends, Regis has the last word ("after").
 kind: Slingshot
 title: The Snow Fort
@@ -615,8 +567,8 @@ lose: Out of fruitcakes. The snowmen climb out and pelt you with snowballs until
 after: regis: Motherfuckers, where's my money?
 
 [shed]
-# Point and click. Find the key under the rug and use it on the door. The goose bites but
-# costs no heart.
+# Point and click. Find the key under the rug and use it on the door. The goose bites, but
+# nothing is lost.
 kind: Point and click
 title: Regis's Shed
 story: Past the fort stands a shed with your name over the door. You don't remember it. The back door is locked, and something is asleep in the corner. Tap around to search.
@@ -1082,10 +1034,8 @@ self.bandit: You are still a showman. The grin stays on, and so does the gold ti
 # Then this, if a companion came along.
 with.cat: The cat takes the chair next to yours without asking.
 with.pigeon: The pigeon deals everyone in.
-# The tally at the bottom, shown only if there was a second wind or a wrong turn. ".one" lines are used when the number is 1.
+# The tally at the bottom, shown only if there was a wrong turn. ".one" lines are used when the number is 1.
 finished: Finished with {list}.
-rescues: {n} second winds
-rescues.one: {n} second wind
 detours: {n} wrong turns
 detours.one: {n} wrong turn
 again: Play again
@@ -1237,7 +1187,6 @@ take: Take the hat
 kept: tim: wave: god bless us every 1!!!
 kept.friend: {tim} has been added to your friends list.
 kept.end: One fire, one newbie, one name on your friends list. You've had bigger wins. You can't think of a better one.
-kept.heal: You get a heart back.
 # If you take it.
 took: You put on the rarest hat in the game. Every player in town wants to trade you.
 took.tim: tim: np! merry friendsmas :)
@@ -1394,8 +1343,6 @@ function roomWords(id){
   return t;
 }
 
-const MAX_HEARTS = 3;
-
 /* The running order, one room after another, from Start to the ending. Each room's words (its
    kind, title, story, outcomes and any trivia questions) are in the script, in the section named
    by its id. "type" names its mini-game in GAMES. A placeholder stands in for a room or scene
@@ -1548,8 +1495,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, hearts: MAX_HEARTS, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, rescues: 0, detours: 0, route: null };
-const over = { busy: false, mash: null, timers: [] };   // the fake game over screen
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, detours: 0, route: null };
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -1567,19 +1513,12 @@ const hud = $('#hud'), stage = $('#stage');
 
 document.addEventListener('keydown', e => {
   if ((e.key === '`' || e.code === 'Backquote') && !e.repeat && !/^(INPUT|TEXTAREA)$/.test(e.target.tagName)){ e.preventDefault(); return openRoomSelect(); }   // debug: open the room select
-  if (over.busy){
-    // during a rescue every key counts as a mash (Enter and Space already press the button)
-    if (over.mash && !e.repeat && !['Tab', 'Enter', ' '].includes(e.key)) over.mash();
-    return;
-  }
   if (onKey) onKey(e);
 });
 
-function renderHud(shake){
+function renderHud(){
   if (['title', 'arena', 'debug'].includes(S.phase)){ hud.hidden = true; return; }
   hud.hidden = false;
-  let hearts = '';
-  for (let i = 0; i < MAX_HEARTS; i++) hearts += spr(HEART, i < S.hearts ? PALETTE : { r: '#46528c' });
   const bag = S.items.map(id => `<span class="chip" title="${esc(ITEMS[id].hint)}">${spr(ITEMS[id].rows, PALETTE)}${ITEMS[id].name}</span>`).join('');
   let shards = '';
   if (S.room >= FIRST_PORTAL && FIRST_PORTAL > -1){
@@ -1587,101 +1526,8 @@ function renderHud(shake){
     shards = `<div class="shards" role="img" aria-label="${S.shards} of ${SHARDS_NEEDED} star shards found">${shards}</div>`;
   }
   const buddy = S.buddy ? `<span class="chip chip--buddy" title="${esc(words('companions.hint'))}">${spr(BUDDY[S.buddy].rows, BUDDY[S.buddy].pal)}${BUDDY[S.buddy].name}</span>` : '';
-  hud.innerHTML = `<div class="hudleft"><div class="hearts${shake ? ' shake' : ''}" role="img" aria-label="${S.hearts} of ${MAX_HEARTS} hearts left">${hearts}</div>${shards}</div><div class="bag">${buddy}${bag}</div>`;
+  hud.innerHTML = `<div class="hudleft">${shards}</div><div class="bag">${buddy}${bag}</div>`;
 }
-
-/* Take one heart, unless the team is carrying the lucky mitten. Returns the sentence to show. */
-function hurt(){
-  const i = S.items.findIndex(id => ITEMS[id].shield);
-  if (i > -1){
-    const name = ITEMS[S.items[i]].name.toLowerCase();
-    S.items.splice(i, 1); renderHud();
-    return ' ' + words('hearts.blocked', { item: name });
-  }
-  S.hearts = Math.max(0, S.hearts - 1); renderHud(true);
-  if (S.hearts > 0) return (' ' + words('hearts.lose'));
-  knockout();
-  return (' ' + words('hearts.last'));
-}
-
-/* =========================================================================
-   NO REAL GAME OVER. Zero hearts looks like the end for a moment, then the
-   whole room mashes one button to pull the player back up. It cannot fail:
-   the countdown stalls at 1, and there is no limit on rescues. Whatever
-   room was in progress carries on afterwards, so every path reaches the
-   same ending.
-   ========================================================================= */
-const RESCUERS = {
-  goose:   { line: words('gameover.goose'), after: words('gameover.goose.after') },
-  snowman: { line: words('gameover.snowman'), after: words('gameover.snowman.after') },
-  cat:     { line: words('gameover.cat'), after: words('gameover.cat.after') },
-  pigeon:  { line: words('gameover.pigeon'), after: words('gameover.pigeon.after') }
-};
-function knockout(){
-  if (over.busy) return;
-  over.busy = true;
-  stage.inert = true;
-  const el = $('#over');
-  const r = RESCUERS[S.buddy || (S.rescues % 2 ? 'snowman' : 'goose')];
-  const wait = (fn, ms) => { over.timers.push(setTimeout(fn, ms)); };
-
-  // 1. let the bad news land, then show what looks like the end
-  wait(() => {
-    el.hidden = false; el.className = 'over';
-    el.innerHTML = `<div class="over__in"><p class="eyebrow">${words('gameover.top')}</p><h1>${words('gameover.heading')}</h1><p class="lede">${words('gameover.story')}</p></div>`;
-  }, 1200);
-
-  // 2. the question mark, the rescuer, and the mash
-  wait(() => {
-    const NEED = 12;
-    let n = 0, t = 10;
-    el.innerHTML = `<div class="over__in"><p class="eyebrow">${words('gameover.top')}</p><h1>${words('gameover.heading')}<span class="q">?</span></h1>
-      <p class="lede">${r.line}</p>
-      <p class="lede">${words('gameover.help')}</p>
-      <div class="meter pixel" id="meter" role="progressbar" aria-label="Getting back up" aria-valuemin="0" aria-valuemax="${NEED}" aria-valuenow="0"><div class="meter__fill" id="fill"></div></div>
-      <div class="controls"><button class="btn" id="pull">${words('gameover.pull')}</button></div>
-      <p class="count" id="count" aria-hidden="true">10</p></div>`;
-    const tick = () => {
-      t--;
-      if (t > 1){ $('#count').textContent = t; wait(tick, t > 4 ? 900 : 1500); }
-      else $('#count').textContent = words('gameover.hanging');
-    };
-    wait(tick, 900);
-    over.mash = () => {
-      n++;
-      $('#fill').style.width = Math.min(100, n / NEED * 100) + '%';
-      $('#meter').setAttribute('aria-valuenow', Math.min(n, NEED));
-      if (n >= NEED) up();
-    };
-    $('#pull').onclick = () => { if (over.mash) over.mash(); };
-    focus($('#pull'));
-  }, 3600);
-
-  // 3. back up, with two hearts
-  const up = () => {
-    over.mash = null;
-    over.timers.forEach(clearTimeout); over.timers = [];
-    S.hearts = 2; S.rescues++; renderHud();
-    const gag = S.rescues === 1 ? '' : S.rescues === 2 ? (' ' + words('gameover.again')) : (' ' + words('gameover.again.more'));
-    el.className = 'over over--up';
-    el.innerHTML = `<div class="over__in"><p class="eyebrow">${words('gameover.up.top')}</p><h1>${words('gameover.up.heading')}</h1>
-      <p class="lede">${r.after} ${words('gameover.up')}${gag}</p>
-      <div class="controls"><button class="btn" id="resume" disabled>${words('gameover.resume')}</button></div></div>`;
-    // a short pause, so the last few mashes do not skip this screen
-    wait(() => {
-      const b = $('#resume');
-      b.disabled = false;
-      b.onclick = () => {
-        el.hidden = true; el.innerHTML = '';
-        over.busy = false; stage.inert = false;
-        const back = $('#next') || stage.querySelector('button:not([disabled])');
-        if (back) focus(back);
-      };
-      focus(b);
-    }, 900);
-  };
-}
-
 
 const screenFor = phase => ({ title: screenTitle, play: screenPlay, win: screenWin, arena: screenArena, debug: screenDebug })[phase];
 function go(phase){ S.phase = phase; show(); }
@@ -1696,7 +1542,7 @@ function show(){
   screenFor(S.phase)();
 }
 function newRun(){
-  S = { phase: 'play', room: 0, hearts: MAX_HEARTS, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, rescues: 0, detours: 0, route: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, detours: 0, route: null, debug: !!S.debug };
   show();
 }
 
@@ -1706,7 +1552,7 @@ function screenTitle(){
   stage.innerHTML = `
     <p class="eyebrow">${words('title.top')}</p>
     <div class="masthead"><h1>${words('title.heading')}</h1><div class="art">${spr(HOST, HOST_PAL, 'host')}${spr(SMOKE, PALETTE, 'smoke')}</div></div>
-    <p class="lede">${words('title.story', { hearts: MAX_HEARTS })}</p>
+    <p class="lede">${words('title.story')}</p>
     <form class="controls" id="startform">
       <button class="btn" type="submit">${words('title.start')}</button>
       <div class="titlelinks"><button class="btn btn--alt" type="button" id="toarena">Controller Room</button><button class="btn btn--alt" type="button" id="todebug">Room select (debug)</button></div>
@@ -1748,10 +1594,7 @@ function screenPlay(){
 }
 
 function screenWin(){
-  const tally = [                                   // no hearts here: nobody loses them now
-    S.rescues ? plural('ending.rescues', S.rescues) : '',
-    S.detours ? plural('ending.detours', S.detours) : ''
-  ].filter(Boolean).join(', ');
+  const tally = S.detours ? plural('ending.detours', S.detours) : '';   // only wrong turns now: there are no hearts to lose
   stage.className = 'stage stage--card';
   stage.innerHTML = `
     <p class="eyebrow">${words('ending.top')}</p>
@@ -2059,7 +1902,7 @@ function screenArena(){
    screen once debug is on, or with the ` key. Rooms are listed from ROOMS
    and DEST, so anything added there shows up here by itself.
    ========================================================================= */
-const DEBUG = { buddy: '', hearts: MAX_HEARTS, bag: 'empty' };   // how you arrive
+const DEBUG = { buddy: '', bag: 'empty' };                      // how you arrive
 let debugJump = null;                                            // tells a room to skip straight to one of its side rooms
 let debugFrom = null;                                            // where the room select was opened from, for its Back button
 function openRoomSelect(){
@@ -2089,24 +1932,14 @@ function debugRooms(){
         { id: 'lake', from: 'jungle', label: words('lake.title'), test: 'jungle', jump: { branch: 'lake' }, edge: words('jungle.run') },
         { id: 'jaguar', from: 'jungle', label: words('jaguar.title'), test: 'jungle', jump: { branch: 'jaguar' }, edge: words('jungle.wait') } ]) },
     { name: 'Everything else', rooms: [
-        { id: 'arena', label: 'Controller Room', go: 'arena' }, { id: 'gameover', label: 'Fake game over', rescue: true },
+        { id: 'arena', label: 'Controller Room', go: 'arena' },
         { id: 'ending', label: words('ending.title'), go: 'win' }, { id: 'title', label: 'Title screen', go: 'title' } ] }
   ];
 }
 
-/* Shut the fake game over, wherever it had got to. */
-function closeOver(){
-  const el = $('#over');
-  over.timers.forEach(clearTimeout); over.timers = [];
-  over.mash = null; over.busy = false;
-  el.hidden = true; el.innerHTML = '';
-  stage.inert = false;
-}
-
 /* Set the game up as if you had played to this room, then open it. */
 function debugGo(entry){
-  closeOver();
-  const arrive = { hearts: DEBUG.hearts, items: DEBUG.bag === 'all' ? Object.keys(ITEMS) : [], buddy: DEBUG.buddy || null, rescues: 0, detours: 0, route: null, debug: true };
+  const arrive = { items: DEBUG.bag === 'all' ? Object.keys(ITEMS) : [], buddy: DEBUG.buddy || null, detours: 0, route: null, debug: true };
   if (entry.go === 'win'){
     S = Object.assign(arrive, { phase: 'win', room: ROOMS.length - 1, shards: SHARDS_NEEDED, visited: [], known: true, self: 'guest' });
     return show();
@@ -2119,7 +1952,7 @@ function debugGo(entry){
     debugJump = null;
     return;
   }
-  const at = entry.rescue ? ROOMS.findIndex(t => t.type !== 'placeholder') : entry.room, vault = ROOMS.findIndex(t => t.type === 'vault');
+  const at = entry.room, vault = ROOMS.findIndex(t => t.type === 'vault');
   const shards = ROOMS.filter((t, i) => t.type === 'portal' && i < at).length;            // shards you would have by now
   const going = entry.jump && (entry.jump.place === 'den' ? 'cave' : entry.jump.place);
   const visited = Object.keys(DEST).filter(id => !DEST[id].dead && id !== going).slice(0, shards);
@@ -2127,15 +1960,12 @@ function debugGo(entry){
   debugJump = entry.jump || null;
   show();
   debugJump = null;
-  if (entry.rescue){ S.hearts = 0; renderHud(true); knockout(); }   // the last heart goes, whatever is in the bag
 }
 
 function screenDebug(){
-  closeOver();
   S.debug = true;
   $('#app').classList.add('wide-mode');
   stage.className = 'stage stage--debug';
-  const hearts = Array.from({ length: MAX_HEARTS }, (_, i) => [i + 1, String(i + 1)]);
   const group = (name, key, opts) => `<div class="seg" role="group" aria-label="${name}"><span class="eyebrow">${name}</span>${opts.map(([v, label]) =>
     `<button type="button" class="segbtn" data-key="${key}" data-v="${v}" aria-pressed="${String(DEBUG[key]) === String(v)}">${label}</button>`).join('')}</div>`;
   const rooms = debugRooms(), from = debugFrom;
@@ -2148,13 +1978,12 @@ function screenDebug(){
     <p class="muted dbg__intro">Pick how you arrive, then a room. Finishing a room carries on with the game from there. To come back here, use the Rooms tab at the top or the &#96; key (left of 1).</p>
     <div class="segs">
       ${group('Companion', 'buddy', [['', 'None'], ['cat', 'Alley cat'], ['pigeon', 'The pigeon']])}
-      ${group('Hearts', 'hearts', hearts)}
       ${group('Bag', 'bag', [['empty', 'Empty'], ['all', 'Every item']])}
     </div>
     ${rooms.map((g, gi) => `<h3 class="dbg__group">${g.name}</h3><div class="dbg__grid">${g.rooms.map((r, ri) =>
       `<button class="btn btn--alt dbg__room${here(r) ? ' dbg__room--here' : ''}" type="button" data-room="${esc(r.id)}" data-g="${gi}" data-r="${ri}"${here(r) ? ' aria-current="true"' : ''}>${esc(r.label)}</button>`).join('')}</div>`).join('')}`;
   stage.querySelectorAll('.segbtn').forEach(b => { b.onclick = () => {
-    DEBUG[b.dataset.key] = b.dataset.key === 'hearts' ? +b.dataset.v : b.dataset.v;
+    DEBUG[b.dataset.key] = b.dataset.v;
     stage.querySelectorAll(`.segbtn[data-key="${b.dataset.key}"]`).forEach(o => o.setAttribute('aria-pressed', String(o === b)));
   }; });
   stage.querySelectorAll('.dbg__room').forEach(b => { b.onclick = () => debugGo(rooms[+b.dataset.g].rooms[+b.dataset.r]); });
@@ -2170,14 +1999,14 @@ $('#dbgtab').onclick = openRoomSelect;
    ========================================================================= */
 const GAMES = {};
 
-/* --- Trivia: one question, four answers. Wrong costs a heart. No room on the path uses it right now. --- */
+/* --- Trivia: one question, four answers. No room on the path uses it right now. --- */
 GAMES.trivia = (t, ui) => {
   const q = t.questions[0];
   ui.scene(spr(SNOWMAN, PALETTE, 'snowman'));
   sayIn($('#dialog'), t.story, `<p class="q">${q.q}</p>`);
   ui.controls(`<div class="options">${q.options.map((o, i) =>
     `<button class="btn btn--alt" data-i="${i}"><span class="num">${i + 1}</span>${esc(o)}</button>`).join('')}</div>`);
-  const pick = i => ui.finish(i === q.answer ? t.win : t.lose + hurt());
+  const pick = i => ui.finish(i === q.answer ? t.win : t.lose);
   document.querySelectorAll('.options .btn').forEach(b => { b.onclick = () => pick(+b.dataset.i); });
   onKey = e => { const n = +e.key; if (n >= 1 && n <= q.options.length) pick(n - 1); };
 };
@@ -7280,9 +7109,7 @@ GAMES.mmo = (t, ui) => {
     after(2200, () => { friend = true; drawFriends(); showTab('friends'); say(words('mmo.kept.friend', V)); });
     after(4600, () => {
       tim.anim = '';
-      let line = words('mmo.kept.end');
-      if (S.hearts < MAX_HEARTS){ S.hearts++; renderHud(); line += ' ' + words('mmo.kept.heal'); }
-      end('keep', line);
+      end('keep', words('mmo.kept.end'));
     });
   };
   const take = () => {
@@ -7368,7 +7195,7 @@ GAMES.mmo = (t, ui) => {
         fade = still ? null : { at: clock, to: 0 };
         dead = false; lock = false;
         overhead(words('mmo.dead.taunt'));
-        say(words('mmo.dead') + ' ' + words('mmo.dead.back') + hurt());
+        say(words('mmo.dead') + ' ' + words('mmo.dead.back'));
       });
     };
     after(450, blow);
@@ -7731,7 +7558,7 @@ GAMES.mmo = (t, ui) => {
   };
 
   window.mmoDebug = {
-    get state(){ return { asked, warm, pulled, done, friend, dead, lock, bag: bag.slice(), fires: fires.length, me: [me.tx, me.tz], wild: wild(me), using: using === null ? null : bag[using], hearts: S.hearts, hat: me.look.hat ? 'you' : tim.look.hat ? 'tim' : null }; },
+    get state(){ return { asked, warm, pulled, done, friend, dead, lock, bag: bag.slice(), fires: fires.length, me: [me.tx, me.tz], wild: wild(me), using: using === null ? null : bag[using], hat: me.look.hat ? 'you' : tim.look.hat ? 'tim' : null }; },
     get over(){ return shownOver; },
     get speed(){ return speed; }, set speed(v){ speed = v; },
     // where a person or a thing is on the page, for clicking on it
@@ -7783,7 +7610,6 @@ function startGame(saved){
   if (saved && saved.phase && typeof saved.room === 'number'){
     S = Object.assign(S, saved);
     if (!screenFor(S.phase)) S.phase = 'title';
-    if (S.hearts <= 0) S.hearts = 2;
   }
   show();
 }

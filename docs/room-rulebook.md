@@ -8,13 +8,13 @@ Every room in Final Answer follows these eleven rules. Run a new room idea throu
 
 1. **One goal, said in one line.** Within ten seconds the player knows what "done" looks like, such as "Find the portal."
 2. **Two to three minutes a room.** A room that runs past four minutes needs a shortcut or stronger help. Story scenes and dead ends can be shorter.
-3. **Nobody can really lose.** A mistake costs a heart, an item or a detour, never the run. Every room ends by moving the game on, and the fake game over always pulls the player back up.
+3. **Nobody can really lose.** A mistake costs an item or a detour, never the run. There are no hearts. Every room ends by moving the game on.
 4. **Help arrives before boredom does.** After about 30 seconds stuck, the room offers a hint, the way the maze's companion points the way. If they stay stuck, a stronger nudge follows.
 5. **The watchers get a job.** Everyone not holding the controller has something to do: shout answers, vote, warn or react. A room that only works in silence doesn't go in.
 6. **Readable from the couch.** Big text, few words on screen at once, and the controls shown in one line. Check it on the TV from across the room.
 7. **Same controls everywhere.** Every room works with the input chosen for the night. A room asks the player to learn two buttons at most.
 8. **Every room feeds something forward.** It gives or changes something that matters later: an item, a companion, a choice or a story clue. A room that gives nothing is a marked dead end.
-9. **Dead ends are fair.** A dead end never costs a heart, always has something worth looking at, and is crossed out once explored.
+9. **Dead ends are fair.** A dead end never costs anything, always has something worth looking at, and is crossed out once explored.
 10. **Every room touches the story.** It plants something for a later twist or pays one off, even if only in one line of dialogue.
 11. **Art and words are swappable.** A room runs with stand-in art, and its pictures, dialogue and settings can change without touching the game code.
 

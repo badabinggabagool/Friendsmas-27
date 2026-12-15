@@ -1,6 +1,6 @@
 title eyebrow: Friendsmas 2027 · prototype
 title h1: Final Answer
-title lede: Last Friendsmas, the friends beat Regis, the game show host in the gold tie, and he faded into smoke. You are Regis. You have 3 hearts.
+title lede: Last Friendsmas, the friends beat Regis, the game show host in the gold tie, and he faded into smoke. You are Regis.
 title buttons: Begin | Controller Room | Room select (debug)
 previously title: Previously on Friendsmas
 previously eyebrow: Recap video, placeholder
@@ -40,15 +40,15 @@ snowfort shot: Thud. The fruitcake sinks into the snow, and the snowmen snicker.
 snowfort shot: That knocks down 2 snowmen at once! Next fruitcake.
 snowfort shot: The fort shakes, but no snowman falls. Next fruitcake.
 snowfort shot: One snowman down! Next fruitcake.
-snowfort win, 2 spare, 3 hearts, bag empty: The last snowman falls apart, and the fort is yours. One of them leaves behind a lucky mitten. It will block the next lost heart. You still have 2 fruitcakes. Nobody wants them.RegisMotherfuckers, where's my money?
+snowfort win, 2 spare, bag empty: The last snowman falls apart, and the fort is yours. One of them leaves behind a lucky mitten. It will block the next lost heart. You still have 2 fruitcakes. Nobody wants them.RegisMotherfuckers, where's my money?
 snowfort win hud: Lucky mitten
-snowfort win, 1 spare, 2 hearts, bag all: The last snowman falls apart, and the fort is yours. You still have one fruitcake. Nobody wants it.RegisMotherfuckers, where's my money?
+snowfort win, 1 spare, bag all: The last snowman falls apart, and the fort is yours. You still have one fruitcake. Nobody wants it.RegisMotherfuckers, where's my money?
 snowfort win hud: Lucky mitten | Lucky coin | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
-snowfort win, 0 spare, 3 hearts, bag all: The last snowman falls apart, and the fort is yours.RegisMotherfuckers, where's my money?
+snowfort win, 0 spare, bag all: The last snowman falls apart, and the fort is yours.RegisMotherfuckers, where's my money?
 snowfort win hud: Lucky mitten | Lucky coin | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
-snowfort lose, 0 spare, 3 hearts, bag empty: Out of fruitcakes. The snowmen climb out and pelt you with snowballs until you leave.RegisMotherfuckers, where's my money?
+snowfort lose, 0 spare, bag empty: Out of fruitcakes. The snowmen climb out and pelt you with snowballs until you leave.RegisMotherfuckers, where's my money?
 snowfort lose hud: 
-snowfort lose, 0 spare, 2 hearts, bag all: Out of fruitcakes. The snowmen climb out and pelt you with snowballs until you leave.RegisMotherfuckers, where's my money?
+snowfort lose, 0 spare, bag all: Out of fruitcakes. The snowmen climb out and pelt you with snowballs until you leave.RegisMotherfuckers, where's my money?
 snowfort lose hud: Lucky mitten | Lucky coin | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
 shed title: Regis's Shed
 shed eyebrow: Point and click
@@ -360,15 +360,13 @@ playroom eyebrow: Castle battle
 playroom say: Behind the stage is a playroom from years ago. You are small again, in a clip-on gold tie. Two toy-block castles face off across the rug, and a kid in a paper crown guards the far one. The boy in the red coat sits in the corner, watching. Your shot: knock the kid's treasure chest over, or off its red square.
 playroom controls: Fire Round 1 of 8 · Aim with the arrow keys or W A S D. Hold Space, then let go to fire.
 playroom scene: 
-playroom win, 3 hearts, bag empty: Down goes the kid's chest, and you do a victory dance on the wreckage. Then you help yourself to a lucky coin from inside it. From the doorway, somebody says, "Be nice." Looking back, you remember thinking that nice was for people who lose. You are not sure you ever stopped.
+playroom win, bag empty: Down goes the kid's chest, and you do a victory dance on the wreckage. Then you help yourself to a lucky coin from inside it. From the doorway, somebody says, "Be nice." Looking back, you remember thinking that nice was for people who lose. You are not sure you ever stopped.
 playroom win hud: Lucky coin
-playroom win, 2 hearts, bag all: Down goes the kid's chest, and you do a victory dance on the wreckage. From the doorway, somebody says, "Be nice." Looking back, you remember thinking that nice was for people who lose. You are not sure you ever stopped.
+playroom win, bag all: Down goes the kid's chest, and you do a victory dance on the wreckage. From the doorway, somebody says, "Be nice." Looking back, you remember thinking that nice was for people who lose. You are not sure you ever stopped.
 playroom win hud: Lucky mitten | Lucky coin | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
-playroom win, 3 hearts, bag all: Down goes the kid's chest, and you do a victory dance on the wreckage. From the doorway, somebody says, "Be nice." Looking back, you remember thinking that nice was for people who lose. You are not sure you ever stopped.
-playroom win hud: Lucky mitten | Lucky coin | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
-playroom lose, 3 hearts, bag empty: Down goes your chest. The kid does a victory lap, so you throw a block. From the doorway, somebody says, "Be nice." Looking back, you remember thinking that nice was for people who lose. You are not sure you ever stopped.
+playroom lose, bag empty: Down goes your chest. The kid does a victory lap, so you throw a block. From the doorway, somebody says, "Be nice." Looking back, you remember thinking that nice was for people who lose. You are not sure you ever stopped.
 playroom lose hud: 
-playroom draw, 3 hearts, bag empty: A bell rings for nap time. Both chests are still standing, and you both say you won. From the doorway, somebody says, "Be nice." Looking back, you remember thinking that nice was for people who lose. You are not sure you ever stopped.
+playroom draw, bag empty: A bell rings for nap time. Both chests are still standing, and you both say you won. From the doorway, somebody says, "Be nice." Looking back, you remember thinking that nice was for people who lose. You are not sure you ever stopped.
 playroom draw hud: 
 playroom no 3D: This room needs 3D graphics, and this browser has them turned off.
 playroom no 3D controls: Skip ahead
@@ -535,7 +533,7 @@ finale eyebrow: Finale with music, placeholder
 finale say: The big finale plays here, with music.
 finale controls: See the ending
 finale scene: The Finale
-win: The end Final answer You carry the gold envelope back to the friends' door and knock. Somebody pulls up a chair for you. You are the one who wanted a seat at the table, and now you have it. Finished with 2 hearts to spare. Play again
+win: The end Final answer You carry the gold envelope back to the friends' door and knock. Somebody pulls up a chair for you. You are the one who wanted a seat at the table, and now you have it. Play again
 stash tools: Ring the jingle bell
 stash tool: Ring the jingle bell
 stash reveal: You ring the bell. The green box rattles back. Something in there is spring-loaded.
@@ -544,21 +542,6 @@ stash tool: Try to remember
 stash reveal: You close your eyes. The blue box. You remember wiring that one yourself, and feeling clever about it.
 stash boxes: It rattles. Trap! | You rigged this one. | Plum box
 stash after tools: 
-over 1: Out of heartsGame overThe lights go down. The snow keeps falling.
-over 2: Out of heartsGame over? Something honks. The guard goose has you by the tie, and it is pulling. Get back up. Mash the button, or any key. Pull!
-over 3: Second windBack up The goose lets go and looks away, embarrassed to have cared. Two hearts, and you are back on the trail. Keep going
-over 1: Out of heartsGame overThe lights go down. The snow keeps falling.
-over 2: Out of heartsGame over? A stick arm reaches down. The snowman bouncer. "Nobody goes down on my shift." Get back up. Mash the button, or any key. Pull!
-over 3: Second windBack up "We never speak of this," says the snowman. Two hearts, and you are back on the trail. This is definitely the last time. Keep going
-over 1: Out of heartsGame overThe lights go down. The snow keeps falling.
-over 2: Out of heartsGame over? Something honks. The guard goose has you by the tie, and it is pulling. Get back up. Mash the button, or any key. Pull!
-over 3: Second windBack up The goose lets go and looks away, embarrassed to have cared. Two hearts, and you are back on the trail. This is definitely, absolutely the last time. Keep going
-over 1: Out of heartsGame overThe lights go down. The snow keeps falling.
-over 2: Out of heartsGame over? Something small and warm sits down on your chest. The alley cat. It is not going to let you lie here. Get back up. Mash the button, or any key. Pull!
-over 3: Second windBack up The cat hops off, satisfied. Two hearts, and you are back on the trail. Keep going
-over 1: Out of heartsGame overThe lights go down. The snow keeps falling.
-over 2: Out of heartsGame over? A wing slaps you across the face, twice. "Not in my town. And this is not even my town." Get back up. Mash the button, or any key. Pull!
-over 3: Second windBack up The pigeon straightens your tie. "Do not make me do that again." Two hearts, and you are back on the trail. Keep going
 ending pigeon: The end Final answer You carry the gold envelope back to the friends' door and knock. Somebody pulls up a chair for you. You are the one who wanted a seat at the table, and now you have it. The pigeon deals everyone in. Play again
 ending hud: Lucky mitten | Lucky coin | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
 ending: The end Final answer You carry the gold envelope back to the friends' door and knock. Somebody pulls up a chair for you. You are the one who wanted a seat at the table, and now you have it. Play again
@@ -643,7 +626,7 @@ mmo light log: You crouch down and strike your tinderbox. | The fire catches, an
 mmo pull: Tiny Tim 07wait. it was ur cracker. u should have it
 mmo pull controls: 1Keep it, kid2Take the hat
 mmo pull log: Trust Me 99ill double it 4 u!! | Xq7vbz2kBUY GOLD!! SELL HATS!! | Pk3r Purebring it wildy ;) | Tiny Tim 07OMG A PARTY HAT!!!!
-mmo keep: One fire, one newbie, one name on your friends list. You've had bigger wins. You can't think of a better one. You get a heart back.
+mmo keep: One fire, one newbie, one name on your friends list. You've had bigger wins. You can't think of a better one.
 mmo keep controls: Continue
 mmo keep log: Tiny Tim 07OMG A PARTY HAT!!!! | Tiny Tim 07wait. it was ur cracker. u should have it | Tiny Tim 07god bless us every 1!!! | Tiny Tim 07 has been added to your friends list.
 mmo keep scroll: Quest complete!You have completed A Cracker for Two! You are awarded:1 Quest Point1 friendA warm feeling
@@ -656,6 +639,6 @@ mmo take hud: Blue party hat
 mmo ditch: WARNING! Past this ditch is the Wilderness, where other players can attack you. Cross it anyway?
 mmo ditch controls: 1Cross the ditch2Stay here
 mmo stay: Probably wise.
-mmo dead: Oh dear, you are dead! You wake up under the Christmas tree with all your things. This game is kinder than most. You lose a heart.
+mmo dead: Oh dear, you are dead! You wake up under the Christmas tree with all your things. This game is kinder than most.
 mmo dead log: WARNING! Past this ditch is the Wilderness, where other players can attack you. Cross it anyway? | Probably wise. | WARNING! Past this ditch is the Wilderness, where other players can attack you. Cross it anyway? | Pk3r PureSIT
 mmo dead hud: 
