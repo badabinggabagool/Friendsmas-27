@@ -12,16 +12,14 @@ Blue: the main path. Green: rooms you branch into. Pink: dead ends. White: not o
 
 | What | Where it comes from | What it does later |
 | --- | --- | --- |
-| Lucky mitten | Frozen Pond, on a perfect stop. Or the bandit answer in the Vault. | Blocks the next lost heart. |
-| Lucky coin | The Back Room, if you beat the pigeon. | Blocks the next lost heart. |
+| Lucky mitten | Frozen Pond, on a perfect stop. The Snow Fort, if you win. Or the showman answer in the Vault. | New job to be decided. |
+| Lucky coin | The Back Room, if you beat the pigeon. The Playroom, if you win. | New job to be decided. |
 | Jingle bell | The crate in Regis's Shed. | Reveals one trap box in the Stash. |
-| Matchbook | One of the six bags Inside the Bin. | Reveals one trap box in the Stash. |
-| Faint memory | The planner answer in the Vault. | Reveals one trap box in the Stash. |
+| Faint memory | The "always had to win" answer in the Vault. | Reveals one trap box in the Stash. |
 | Star shard | Each real place behind the portal. | Two of them open the Vault. |
-| Alley cat | Follows you out of the Bin. | Kitchen: a cookie and a heart back. Den: an extra option. Roof: one wrong code forgiven. Pulls you up at a game over. |
-| The pigeon | Follows you out of the Back Room. | Kitchen: replays the pattern. Den: an extra option. Roof: one wrong code forgiven. Pulls you up at a game over. |
-| A heart back | Kitchen cocoa. The deep-dish slice in the Bin. The guest answer in the Vault. | Refills one of your three hearts. |
-| Vault answer | Guest, planner or bandit. | Changes one line of the ending. |
+| Alley cat | Follows you out of the Bin. | Kitchen: one last cookie. Den: an extra option. Roof: one wrong code forgiven. Maze: points the way out. |
+| The pigeon | Follows you out of the Back Room. | Kitchen: replays the pattern. Den: an extra option. Roof: one wrong code forgiven. Maze: points the way out. |
+| Vault answer | Guest, winner or showman, at the Vault mirror. | Changes one line of the ending. |
 | Rooftop route | Your pick in the dating sim. | Saved. Nothing uses it yet. |
 | Golden monkey statue | The altar in the Jungle, not on the path yet. | Carried in the bag. Nothing uses it yet. |
 | Blue party hat |  | The rarest hat in an old online game. |

@@ -9,7 +9,6 @@
    "e10",
    "e1",
    "e2",
-   "e3",
    "e4",
    "e5",
    "e6",
@@ -103,7 +102,6 @@
   "item:mitten": "r2",
   "item:coin": "r3",
   "item:bell": "r4",
-  "item:match": "r5",
   "item:memory": "r6",
   "buddy:cat": "r8",
   "buddy:pigeon": "r9",
@@ -112,10 +110,10 @@
  },
  "elements": {
   "e1": {
-   "v": 1,
+   "v": 2,
    "d": {
     "size": "title",
-    "text": "Pie Heist path map",
+    "text": "Final Answer path map",
     "type": "text",
     "x": 0,
     "y": 0
@@ -133,13 +131,13 @@
    }
   },
   "e11": {
-   "v": 4,
+   "v": 5,
    "d": {
     "color": "blue",
     "h": 88,
     "kind": "rounded",
     "size": "body",
-    "text": "**The Snowman Bouncer**\nTrivia",
+    "text": "**The Snowman Bouncer**\nMoney or love?",
     "type": "shape",
     "w": 230,
     "x": 588,
@@ -189,13 +187,13 @@
    }
   },
   "e15": {
-   "v": 3,
+   "v": 4,
    "d": {
     "color": "green",
     "h": 88,
     "kind": "rounded",
     "size": "body",
-    "text": "**Inside the Bin**\nDig for loot, cat joins",
+    "text": "**Inside the Bin**\nDig in, the cat joins",
     "type": "shape",
     "w": 230,
     "x": 2138,
@@ -401,16 +399,6 @@
     "y": 1224
    }
   },
-  "e3": {
-   "v": 2,
-   "d": {
-    "text": "**Anywhere:** running out of hearts shows a fake game over. Mash a button, and play carries on with two hearts.",
-    "type": "text",
-    "wrap": 760,
-    "x": 0,
-    "y": 140
-   }
-  },
   "e30": {
    "v": 1,
    "d": {
@@ -454,13 +442,13 @@
    }
   },
   "e33": {
-   "v": 2,
+   "v": 3,
    "d": {
     "color": "blue",
     "h": 100,
     "kind": "rounded",
     "size": "body",
-    "text": "**Flashback**\nEarlier Tonight",
+    "text": "**Flashback**\nLast Friendsmas",
     "type": "shape",
     "w": 230,
     "x": 588,
@@ -468,13 +456,13 @@
    }
   },
   "e34": {
-   "v": 2,
+   "v": 3,
    "d": {
     "color": "blue",
     "h": 100,
     "kind": "rounded",
     "size": "body",
-    "text": "**Who are you, really?**\nGuest, planner or bandit",
+    "text": "**What were you, really?**\nGuest, winner or showman",
     "type": "shape",
     "w": 230,
     "x": 882,
@@ -482,13 +470,13 @@
    }
   },
   "e35": {
-   "v": 6,
+   "v": 7,
    "d": {
     "color": "blue",
     "h": 100,
     "kind": "rounded",
     "size": "body",
-    "text": "**The Stash**\nThree boxes, one pie",
+    "text": "**The Stash**\nThree boxes, one prize",
     "type": "shape",
     "w": 230,
     "x": 1176,
@@ -730,7 +718,7 @@
    }
   },
   "e55": {
-   "v": 6,
+   "v": 7,
    "d": {
     "cols": {
      "c1": {
@@ -753,26 +741,20 @@
       "c2": "Where it comes from",
       "c3": "What it does later"
      },
-     "r10": {
-      "at": 10,
-      "c1": "A heart back",
-      "c2": "Kitchen cocoa. The deep-dish slice in the Bin. The guest answer in the Vault.",
-      "c3": "Refills one of your three hearts."
-     },
      "r11": {
-      "at": 11,
+      "at": 9,
       "c1": "Vault answer",
-      "c2": "Guest, planner or bandit.",
+      "c2": "Guest, winner or showman, at the Vault mirror.",
       "c3": "Changes one line of the ending."
      },
      "r12": {
-      "at": 12,
+      "at": 10,
       "c1": "Rooftop route",
       "c2": "Your pick in the dating sim.",
       "c3": "Saved. Nothing uses it yet."
      },
      "r13": {
-      "at": 13,
+      "at": 11,
       "c1": "Golden monkey statue",
       "c2": "The altar in the Jungle, not on the path yet.",
       "c3": "Carried in the bag. Nothing uses it yet."
@@ -780,14 +762,14 @@
      "r2": {
       "at": 2,
       "c1": "Lucky mitten",
-      "c2": "Frozen Pond, on a perfect stop. Or the bandit answer in the Vault.",
-      "c3": "Blocks the next lost heart."
+      "c2": "Frozen Pond, on a perfect stop. The Snow Fort, if you win. Or the showman answer in the Vault.",
+      "c3": "New job to be decided."
      },
      "r3": {
       "at": 3,
       "c1": "Lucky coin",
-      "c2": "The Back Room, if you beat the pigeon.",
-      "c3": "Blocks the next lost heart."
+      "c2": "The Back Room, if you beat the pigeon. The Playroom, if you win.",
+      "c3": "New job to be decided."
      },
      "r4": {
       "at": 4,
@@ -795,38 +777,32 @@
       "c2": "The crate in Regis's Shed.",
       "c3": "Reveals one trap box in the Stash."
      },
-     "r5": {
-      "at": 5,
-      "c1": "Matchbook",
-      "c2": "One of the six bags Inside the Bin.",
-      "c3": "Reveals one trap box in the Stash."
-     },
      "r6": {
-      "at": 6,
+      "at": 5,
       "c1": "Faint memory",
-      "c2": "The planner answer in the Vault.",
+      "c2": "The \"always had to win\" answer in the Vault.",
       "c3": "Reveals one trap box in the Stash."
      },
      "r7": {
-      "at": 7,
+      "at": 6,
       "c1": "Star shard",
       "c2": "Each real place behind the portal.",
       "c3": "Two of them open the Vault."
      },
      "r8": {
-      "at": 8,
+      "at": 7,
       "c1": "Alley cat",
       "c2": "Follows you out of the Bin.",
-      "c3": "Kitchen: a cookie and a heart back. Den: an extra option. Roof: one wrong code forgiven. Pulls you up at a game over."
+      "c3": "Kitchen: one last cookie. Den: an extra option. Roof: one wrong code forgiven. Maze: points the way out."
      },
      "r9": {
-      "at": 9,
+      "at": 8,
       "c1": "The pigeon",
       "c2": "Follows you out of the Back Room.",
-      "c3": "Kitchen: replays the pattern. Den: an extra option. Roof: one wrong code forgiven. Pulls you up at a game over."
+      "c3": "Kitchen: replays the pattern. Den: an extra option. Roof: one wrong code forgiven. Maze: points the way out."
      },
      "r14": {
-      "at": 14,
+      "at": 12,
       "c1": "Blue party hat",
       "c2": "",
       "c3": "The rarest hat in an old online game."
@@ -838,13 +814,13 @@
    }
   },
   "e56": {
-   "v": 3,
+   "v": 4,
    "d": {
     "color": "blue",
     "h": 88,
     "kind": "rounded",
     "size": "body",
-    "text": "**Trivia Room**\nPlaceholder, art to come",
+    "text": "**Trivia Room**\nThe Christmas Spirit's quiz",
     "type": "shape",
     "w": 230,
     "x": 1274,
