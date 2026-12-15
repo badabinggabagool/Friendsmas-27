@@ -14,7 +14,7 @@ The game has no players, names, turns or pass screens. M decided this on 2026-11
 
 ## The main character is Regis
 
-Regis is the game show host in the gold tie, and he is the one you play. The script calls him "you". The title screen names Regis as the pie thief, his shed and vault carry his name, and the vault's mirror reveals that you are Regis. Keep his name out of lines that address you before the vault, so the twist holds. In FriendScape his username is "Final Answer" (`mmo.username`), which hints without naming him. The Storybook's new outline has him openly the hero from the void, so this twist goes when that story replaces the pie heist.
+Regis is the game show host in the gold tie, and he is the one you play. The script calls him "you". Last Friendsmas the friends beat him and he faded into smoke (the title screen), and the game follows him from the void. He knows who he is from the start; the vault's mirror shows him fading, and its flashback replays last Friendsmas. In FriendScape his username is "Final Answer" (`mmo.username`).
 
 ## Starting a session
 

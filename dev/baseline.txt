@@ -428,31 +428,31 @@ vault controls: Tap around the room. Memories stirring: 0 of 3
 vault scene: 
 vault tap mirror: A tall mirror under a dust sheet. Your hand stops halfway. Not yet. Look around first.
 vault status: Tap around the room. Memories stirring: 0 of 3
-vault tap scarf: A spare tie on a hook. Gold, and a little loud. You look down. You are wearing the same one. Have you always been?
+vault tap scarf: A spare gold tie on a hook, still in its dry-cleaning bag from the studio.
 vault status: Tap around the room. Memories stirring: 1 of 3
 vault tap drawing: A crayon drawing of the Friendsmas table. Every chair has a name on it. At the end is one extra chair, pushed back from the table, with no name at all.
 vault status: Tap around the room. Memories stirring: 2 of 3
 vault tap boxes: Three gift boxes, each wrapped with suspicious care. They can wait a minute.
 vault status: Tap around the room. Memories stirring: 2 of 3
-vault tap recipe: A recipe card for Friendsmas pie, with notes in the margins. You know this handwriting. It is yours.
+vault tap recipe: A cue card from last Friendsmas. It says "And the grand prize goes to..." The rest is scorched.
 vault status: All three memories are stirring. The mirror is waiting under its sheet.
-vault tap mirror: You pull the sheet away. Regis looks back at you, gold tie and all. You wave. So does Regis.
+vault tap mirror: You pull the sheet away. The man in the mirror is thinner than you remember, a little see-through at the edges, like smoke.
 vault remember: Remember
-flash title: Earlier Tonight
-flash say: Earlier tonight. The windows are warm and yellow, and everyone you know is inside. You are outside in the snow, where you always are.
+flash title: Last Friendsmas
+flash say: Last Friendsmas. The studio lights are hot, and you are where you always are: behind the host's desk.
 flash controls: Keep rememberingMemory 1 of 4
-flash title: Earlier Tonight
-flash say: Every year you watch Friendsmas through the glass. Every year you count the chairs. There is never one for you.
+flash title: Last Friendsmas
+flash say: Every year you ask the questions while the friends laugh together between rounds. Every year you count the chairs at their table. There is never one for you.
 flash controls: Keep rememberingMemory 2 of 4
-flash title: Earlier Tonight
-flash say: So tonight you took the pie. You did not want to eat it. You wanted somebody to come looking.
+flash title: Last Friendsmas
+flash say: Then they beat you anyway. The confetti came down, and the money went to them.
 flash controls: Keep rememberingMemory 3 of 4
-flash title: Earlier Tonight
-flash say: You carried it through the portal to hide it. The fog took the plan right out of your head, and then it took your name. You walked back out and joined the search.
+flash title: Last Friendsmas
+flash say: The lights went out, and you faded into smoke right there at the desk.
 flash controls: Come back to nowMemory 4 of 4
-vault after: It was you. You are Regis, the host in the gold tie, and you have been chasing yourself all night. So who are you, really?
-vault choices: 1"The one who wanted a seat at the table."2"The one with the plan. I hid that pie well."3"A bandit. The grin stays on."
-vault answer: You say it out loud. It feels like setting down something heavy. A heart returns.
+vault after: All those years at the podium. What were you, really?
+vault choices: 1"The one who wanted a seat at the table."2"The one who always had to win."3"A showman. The grin stays on."
+vault answer: You say it out loud. It feels like setting down something heavy.
 vault answer hud: 
 vault title: The Vault
 vault eyebrow: Story
@@ -461,31 +461,31 @@ vault controls: Tap around the room. Memories stirring: 0 of 3
 vault scene: 
 vault tap mirror: A tall mirror under a dust sheet. Your hand stops halfway. Not yet. Look around first.
 vault status: Tap around the room. Memories stirring: 0 of 3
-vault tap scarf: A spare tie on a hook. Gold, and a little loud. You look down. You are wearing the same one. Have you always been?
+vault tap scarf: A spare gold tie on a hook, still in its dry-cleaning bag from the studio.
 vault status: Tap around the room. Memories stirring: 1 of 3
 vault tap drawing: A crayon drawing of the Friendsmas table. Every chair has a name on it. At the end is one extra chair, pushed back from the table, with no name at all.
 vault status: Tap around the room. Memories stirring: 2 of 3
 vault tap boxes: Three gift boxes, each wrapped with suspicious care. They can wait a minute.
 vault status: Tap around the room. Memories stirring: 2 of 3
-vault tap recipe: A recipe card for Friendsmas pie, with notes in the margins. You know this handwriting. It is yours.
+vault tap recipe: A cue card from last Friendsmas. It says "And the grand prize goes to..." The rest is scorched.
 vault status: All three memories are stirring. The mirror is waiting under its sheet.
-vault tap mirror: You pull the sheet away. Regis looks back at you, gold tie and all. You wave. So does Regis. The cat is not surprised. The cat has known all night.
+vault tap mirror: You pull the sheet away. The man in the mirror is thinner than you remember, a little see-through at the edges, like smoke. The cat presses against your leg and stays close.
 vault remember: Remember
-flash title: Earlier Tonight
-flash say: Earlier tonight. The windows are warm and yellow, and everyone you know is inside. You are outside in the snow, where you always are.
+flash title: Last Friendsmas
+flash say: Last Friendsmas. The studio lights are hot, and you are where you always are: behind the host's desk.
 flash controls: Keep rememberingMemory 1 of 4
-flash title: Earlier Tonight
-flash say: Every year you watch Friendsmas through the glass. Every year you count the chairs. There is never one for you.
+flash title: Last Friendsmas
+flash say: Every year you ask the questions while the friends laugh together between rounds. Every year you count the chairs at their table. There is never one for you.
 flash controls: Keep rememberingMemory 2 of 4
-flash title: Earlier Tonight
-flash say: So tonight you took the pie. You did not want to eat it. You wanted somebody to come looking.
+flash title: Last Friendsmas
+flash say: Then they beat you anyway. The confetti came down, and the money went to them.
 flash controls: Keep rememberingMemory 3 of 4
-flash title: Earlier Tonight
-flash say: You carried it through the portal to hide it. The fog took the plan right out of your head, and then it took your name. You walked back out and joined the search.
+flash title: Last Friendsmas
+flash say: The lights went out, and you faded into smoke right there at the desk.
 flash controls: Come back to nowMemory 4 of 4
-vault after: It was you. You are Regis, the host in the gold tie, and you have been chasing yourself all night. So who are you, really?
-vault choices: 1"The one who wanted a seat at the table."2"The one with the plan. I hid that pie well."3"A bandit. The grin stays on."
-vault answer: It starts coming back. Three boxes. Two traps. You can almost remember which is which, and you hold on to that faint memory.
+vault after: All those years at the podium. What were you, really?
+vault choices: 1"The one who wanted a seat at the table."2"The one who always had to win."3"A showman. The grin stays on."
+vault answer: It starts coming back. Three boxes. Two traps. You set those traps yourself, years ago, so nobody could beat you. You can almost remember which is which, and you hold on to that faint memory.
 vault answer hud: Alley cat | Faint memory
 vault title: The Vault
 vault eyebrow: Story
@@ -494,31 +494,31 @@ vault controls: Tap around the room. Memories stirring: 0 of 3
 vault scene: 
 vault tap mirror: A tall mirror under a dust sheet. Your hand stops halfway. Not yet. Look around first.
 vault status: Tap around the room. Memories stirring: 0 of 3
-vault tap scarf: A spare tie on a hook. Gold, and a little loud. You look down. You are wearing the same one. Have you always been?
+vault tap scarf: A spare gold tie on a hook, still in its dry-cleaning bag from the studio.
 vault status: Tap around the room. Memories stirring: 1 of 3
 vault tap drawing: A crayon drawing of the Friendsmas table. Every chair has a name on it. At the end is one extra chair, pushed back from the table, with no name at all.
 vault status: Tap around the room. Memories stirring: 2 of 3
 vault tap boxes: Three gift boxes, each wrapped with suspicious care. They can wait a minute.
 vault status: Tap around the room. Memories stirring: 2 of 3
-vault tap recipe: A recipe card for Friendsmas pie, with notes in the margins. You know this handwriting. It is yours.
+vault tap recipe: A cue card from last Friendsmas. It says "And the grand prize goes to..." The rest is scorched.
 vault status: All three memories are stirring. The mirror is waiting under its sheet.
-vault tap mirror: You pull the sheet away. Regis looks back at you, gold tie and all. You wave. So does Regis. The pigeon coughs. "I did say you had his walk."
+vault tap mirror: You pull the sheet away. The man in the mirror is thinner than you remember, a little see-through at the edges, like smoke. The pigeon coughs. "You look like you've seen a ghost."
 vault remember: Remember
-flash title: Earlier Tonight
-flash say: Earlier tonight. The windows are warm and yellow, and everyone you know is inside. You are outside in the snow, where you always are.
+flash title: Last Friendsmas
+flash say: Last Friendsmas. The studio lights are hot, and you are where you always are: behind the host's desk.
 flash controls: Keep rememberingMemory 1 of 4
-flash title: Earlier Tonight
-flash say: Every year you watch Friendsmas through the glass. Every year you count the chairs. There is never one for you.
+flash title: Last Friendsmas
+flash say: Every year you ask the questions while the friends laugh together between rounds. Every year you count the chairs at their table. There is never one for you.
 flash controls: Keep rememberingMemory 2 of 4
-flash title: Earlier Tonight
-flash say: So tonight you took the pie. You did not want to eat it. You wanted somebody to come looking.
+flash title: Last Friendsmas
+flash say: Then they beat you anyway. The confetti came down, and the money went to them.
 flash controls: Keep rememberingMemory 3 of 4
-flash title: Earlier Tonight
-flash say: You carried it through the portal to hide it. The fog took the plan right out of your head, and then it took your name. You walked back out and joined the search.
+flash title: Last Friendsmas
+flash say: The lights went out, and you faded into smoke right there at the desk.
 flash controls: Come back to nowMemory 4 of 4
-vault after: It was you. You are Regis, the host in the gold tie, and you have been chasing yourself all night. So who are you, really?
-vault choices: 1"The one who wanted a seat at the table."2"The one with the plan. I hid that pie well."3"A bandit. The grin stays on."
-vault answer: You straighten your tie. It suits you. Bandits bounce back, so you pull a lucky mitten out of your own pocket.
+vault after: All those years at the podium. What were you, really?
+vault choices: 1"The one who wanted a seat at the table."2"The one who always had to win."3"A showman. The grin stays on."
+vault answer: You straighten your tie. The show must go on, so you pull a lucky mitten out of your own pocket.
 vault answer hud: The pigeon | Lucky mitten
 stash title: The Stash
 stash eyebrow: Pick a box

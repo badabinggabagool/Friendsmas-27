@@ -2904,33 +2904,37 @@ const FLASHBACK = [
       [[16, '#e5546a'], [42, '#52b788'], [106, '#5b8def'], [132, '#a66bd4']].forEach(([x, c]) => {
         s += svgRect(x - 2, 26, 16, 44, '#5a4130') + svgRect(x, 34, 12, 12, '#e9c9a0') + svgRect(x - 2, 46, 16, 14, c);
       });
-      s += svgRect(8, 58, 144, 6, '#e9c9a0') + svgRect(8, 64, 144, 2, '#c98e4f') + svgRect(14, 66, 4, 20, '#a9793f') + svgRect(142, 66, 4, 20, '#a9793f') + svgSprite(62, 37, 3, PIE);
+      s += svgRect(8, 58, 144, 6, '#e9c9a0') + svgRect(8, 64, 144, 2, '#c98e4f') + svgRect(14, 66, 4, 20, '#a9793f') + svgRect(142, 66, 4, 20, '#a9793f');
       s += svgRect(0, 0, 5, 100, '#4a2f1c') + svgRect(155, 0, 5, 100, '#4a2f1c') + svgRect(5, 9, 8, 3, '#f3efe2') + svgRect(5, 12, 4, 3, '#f3efe2') + svgRect(147, 9, 8, 3, '#f3efe2');
-      return svgScene('Through the window: four friends at a long table with a pie, and no chair to spare', s);
+      return svgScene('Four friends laughing at a long table, and no chair to spare', s);
     }
   },
   {
     text: words('flashback.panel3'),
     svg: () => {
-      let s = svgRect(0, 0, 160, 100, '#3a2a3f');
-      for (let y = 10; y < 100; y += 10) s += svgRect(0, y, 160, 1, '#2f2233');
-      s += svgRect(16, 0, 128, 60, '#4a2f1c') + svgRect(20, 0, 120, 58, '#ffd166') + svgRect(79, 0, 2, 58, '#4a2f1c');
-      s += svgRect(10, 58, 140, 8, '#7d5528') + svgRect(10, 58, 140, 2, '#a9793f') + svgSprite(70, 37, 3, PIE);
-      s += svgRect(46, 66, 11, 34, '#7a4cc2') + svgRect(54, 66, 3, 34, '#583394') + svgRect(45, 61, 13, 6, '#f3efe2') + svgRect(50, 63, 2, 2, '#ffd166')
-        + svgRect(45, 50, 12, 11, '#f0c3a0') + svgRect(45, 45, 3, 6, '#f0c3a0') + svgRect(49, 44, 3, 7, '#f0c3a0') + svgRect(53, 45, 3, 6, '#f0c3a0') + svgRect(57, 52, 3, 5, '#f0c3a0');
-      return svgScene('A hand in a purple sleeve reaches for a pie cooling on a windowsill', s);
+      let s = svgRect(0, 0, 160, 100, '#3a2a3f') + svgRect(0, 84, 160, 16, '#2f2233');
+      [[16, '#e5546a'], [52, '#52b788'], [96, '#5b8def'], [132, '#a66bd4']].forEach(([x, c]) => {   // the four friends, arms up
+        s += svgRect(x, 30, 12, 12, '#e9c9a0') + svgRect(x - 2, 42, 16, 42, c) + svgRect(x - 4, 22, 3, 22, c) + svgRect(x + 13, 22, 3, 22, c);
+      });
+      s += svgRect(8, 14, 144, 30, '#f3efe2') + svgRect(8, 14, 144, 2, '#d7f2ff') + svgRect(8, 42, 144, 2, '#c9cfdf');   // the giant check
+      s += svgRect(16, 20, 40, 2, '#8d93ad') + svgRect(16, 34, 70, 2, '#8d93ad') + svgRect(110, 34, 34, 2, '#8d93ad');
+      s += svgRect(116, 20, 4, 10, '#52b788') + svgRect(122, 20, 4, 10, '#52b788') + svgRect(128, 20, 4, 10, '#52b788') + svgRect(134, 20, 4, 10, '#52b788');
+      [[6, 6, '#ffd166'], [30, 50, '#e5546a'], [70, 4, '#5b8def'], [84, 56, '#ffd166'], [120, 50, '#52b788'], [150, 8, '#e5546a'], [44, 70, '#ffd166'], [108, 72, '#a66bd4'], [148, 66, '#ffd166']]
+        .forEach(([x, y, c]) => { s += svgRect(x, y, 2, 2, c); });                                                       // confetti
+      return svgScene('The four friends hold up a giant check as confetti falls', s);
     }
   },
   {
     text: words('flashback.panel4'),
     svg: () => {
-      let s = svgRect(0, 0, 160, 66, '#262b45') + svgRect(0, 66, 160, 34, '#3a3f5c') + svgRect(0, 66, 160, 1, '#1e2238');
-      for (let y = 11; y < 66; y += 11) s += svgRect(0, y, 160, 1, '#1e2238');
-      s += svgDisc(100, 40, 27, '#8d93ad') + svgDisc(100, 40, 23, '#1b1e33') + svgDisc(100, 40, 22, '#3f396b') + svgDisc(100, 40, 15, '#5a5390') + svgDisc(100, 40, 8, '#8d86c9');
-      s += svgRect(76, 67, 48, 5, '#6b728a');
-      [[62, 30, 14], [54, 44, 18], [66, 58, 12], [122, 26, 12], [128, 50, 16]].forEach(([x, y, w]) => { s += svgRect(x, y, w, 2, '#8d86c9'); });
-      s += svgSprite(22, 30, 2, HOST, HOST_PAL) + svgSprite(48, 62, 1, PIE);
-      return svgScene('The host carries a pie toward a stone ring full of fog', s);
+      let s = svgRect(0, 0, 160, 100, '#1b1e33');
+      s += svgRect(58, 0, 44, 100, '#262b45', 0.6);                                                       // the last of the spotlight
+      s += svgSprite(64, 22, 2, HOST.slice(0, 15), HOST_PAL);                                             // the host, behind his desk
+      s += svgRect(64, 22, 32, 30, '#1b1e33', 0.45);                                                      // ...going see-through
+      s += svgSprite(62, 2, 3, SMOKE);                                                                    // ...and up in smoke
+      s += svgRect(40, 52, 80, 30, '#4a2f1c') + svgRect(40, 52, 80, 3, '#7d5528') + svgRect(72, 62, 16, 10, '#ffd166');   // the desk, with its gold panel
+      s += svgRect(0, 82, 160, 18, '#141a38');
+      return svgScene('The host fades into smoke behind his desk', s);
     }
   }
 ];
@@ -3039,10 +3043,8 @@ GAMES.vault = (t, ui) => {
     ], k => {
       S.self = k;
       if (k === 'guest'){
-        let line = words('vault.guest.after');
-        if (S.hearts < MAX_HEARTS){ S.hearts++; line += (' ' + words('vault.guest.heal')); }
         renderHud();
-        return ui.finish(line);
+        return ui.finish(words('vault.guest.after'));   // no heart back: there are no hearts to lose now
       }
       if (k === 'planner'){
         S.items.push('memory'); renderHud();

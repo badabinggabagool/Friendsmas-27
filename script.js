@@ -591,33 +591,32 @@ title: The Vault
 story: Both shards click in and the vault swings open. No treasure. Just a small, tidy room that smells like cinnamon. Somebody lives here.
 status: Tap around the room. Memories stirring: {n} of 3
 status.done: All three memories are stirring. The mirror is waiting under its sheet.
-tie: A spare tie on a hook. Gold, and a little loud. You look down. You are wearing the same one. Have you always been?
+tie: A spare gold tie on a hook, still in its dry-cleaning bag from the studio.
 drawing: A crayon drawing of the Friendsmas table. Every chair has a name on it. At the end is one extra chair, pushed back from the table, with no name at all.
-recipe: A recipe card for Friendsmas pie, with notes in the margins. You know this handwriting. It is yours.
+recipe: A cue card from last Friendsmas. It says "And the grand prize goes to..." The rest is scorched.
 boxes: Three gift boxes, each wrapped with suspicious care. They can wait a minute.
 mirror.wait: A tall mirror under a dust sheet. Your hand stops halfway. Not yet. Look around first.
-mirror: You pull the sheet away. Regis looks back at you, gold tie and all. You wave. So does Regis.
+mirror: You pull the sheet away. The man in the mirror is thinner than you remember, a little see-through at the edges, like smoke.
 # Added to the mirror line when that companion is with you.
-mirror.cat: The cat is not surprised. The cat has known all night.
-mirror.pigeon: The pigeon coughs. "I did say you had his walk."
+mirror.cat: The cat presses against your leg and stays close.
+mirror.pigeon: The pigeon coughs. "You look like you've seen a ghost."
 remember: Remember
-# After the flashback: who is he, really? The answer also changes the ending.
-who: It was you. You are Regis, the host in the gold tie, and you have been chasing yourself all night. So who are you, really?
+# After the flashback: what was he, really? The answer also changes the ending.
+who: All those years at the podium. What were you, really?
 guest: "The one who wanted a seat at the table."
-planner: "The one with the plan. I hid that pie well."
-bandit: "A bandit. The grin stays on."
+planner: "The one who always had to win."
+bandit: "A showman. The grin stays on."
 guest.after: You say it out loud. It feels like setting down something heavy.
-guest.heal: A heart returns.
-planner.after: It starts coming back. Three boxes. Two traps. You can almost remember which is which, and you hold on to that faint memory.
-bandit.after: You straighten your tie. It suits you. Bandits bounce back, so you pull a lucky mitten out of your own pocket.
+planner.after: It starts coming back. Three boxes. Two traps. You set those traps yourself, years ago, so nobody could beat you. You can almost remember which is which, and you hold on to that faint memory.
+bandit.after: You straighten your tie. The show must go on, so you pull a lucky mitten out of your own pocket.
 
 [flashback]
-# The memory behind the mirror: four sepia pictures, one line each, one tap each.
-title: Earlier Tonight
-panel1: Earlier tonight. The windows are warm and yellow, and everyone you know is inside. You are outside in the snow, where you always are.
-panel2: Every year you watch Friendsmas through the glass. Every year you count the chairs. There is never one for you.
-panel3: So tonight you took the pie. You did not want to eat it. You wanted somebody to come looking.
-panel4: You carried it through the portal to hide it. The fog took the plan right out of your head, and then it took your name. You walked back out and joined the search.
+# The memory behind the mirror: last Friendsmas, in four sepia pictures, one line each, one tap each.
+title: Last Friendsmas
+panel1: Last Friendsmas. The studio lights are hot, and you are where you always are: behind the host's desk.
+panel2: Every year you ask the questions while the friends laugh together between rounds. Every year you count the chairs at their table. There is never one for you.
+panel3: Then they beat you anyway. The confetti came down, and the money went to them.
+panel4: The lights went out, and you faded into smoke right there at the desk.
 more: Keep remembering
 done: Come back to now
 count: Memory {n} of {total}
