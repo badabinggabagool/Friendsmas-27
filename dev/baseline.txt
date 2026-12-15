@@ -143,7 +143,7 @@ kitchen tap oven: A gingerbread star is baking with the shard inside. The oven b
 cookie game: Your turn. Repeat the pattern.
 cookie game pads: 1 | 2 | 3 | 4
 memory press: Continue
-memory result: Wrong beep. Smoke pours out. You grab the shard with singed fingers. You lose a heart. You carry a star shard back through the portal.
+memory result: Wrong beep. Smoke pours out. You grab the shard with singed fingers. You carry a star shard back through the portal.
 kitchen cat tap jar: The cat knocks the jar off the counter while looking you dead in the eye. One last cookie rolls out. You eat it.
 kitchen cat tap jar: Crumbs and broken pottery. The cat regrets nothing.
 kitchen cat full tap jar: The cat knocks the jar off the counter while looking you dead in the eye. One last cookie rolls out. You eat it.
@@ -151,7 +151,7 @@ kitchen full tap mug: Hot cocoa, still steaming. You drink it, and you are warm 
 kitchen pigeon tap oven: A gingerbread star is baking with the shard inside. The oven beeps a pattern. Repeat it to open the door.
 memory encore: Your turn. Repeat the pattern.Ask the pigeon to tap it again
 memory encore2: The pigeon taps it out on the counter. Watch.
-memory result2: Wrong beep. Smoke pours out. You grab the shard with singed fingers. You lose a heart. You carry a star shard back through the portal.
+memory result2: Wrong beep. Smoke pours out. You grab the shard with singed fingers. You carry a star shard back through the portal.
 cave title: The Ice Cave
 cave eyebrow: Portal
 cave say: Blue ice in every direction, and no shard in sight. A tunnel at the back leaks warm air and loud snoring.
