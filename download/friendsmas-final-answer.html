@@ -2975,14 +2975,16 @@ function warmupSvg(st){
   // a spotlight on Monty at his desk
   for (let i = 0; i < 8; i++) s += svgRect(116 - i * 2, 18 + i * 5, 14 + i * 4, 5, '#fff3c4', .1 - i * .008);
   s += svgSprite(112, 28, 1, HOST, MONTY_PAL);
+  if (react && !st.ok) [5, 10].forEach(c => { s += svgRect(112 + c, 33, 1, 2, MONTY_PAL.s) + svgRect(113 + c, 33, 1, 2, MONTY_PAL.k); });   // wrong sign: his smile stays, his eyes find you
   s += svgRect(102, 46, 36, 14, '#2e3a66') + svgRect(102, 46, 36, 1, '#c9cfdf') + svgRect(104, 49, 32, 8, '#24305a') + svgRect(102, 60, 36, 2, '#c9cfdf');
   // the bleachers, and four hundred people (or about thirty of them) doing what the sign says
   s += svgRect(0, 58, 100, 42, '#0c0918') + [62, 72, 82, 92].map(y => svgRect(0, y + 6, 100, 1, '#1a1433')).join('');
-  const quiet = react && sign === 'quiet', tone = quiet ? '#1d1734' : react ? '#4a3f78' : '#2e2650';
+  const quiet = react && sign === 'quiet', tone = quiet ? '#1d1734' : react && sign === 'aww' ? '#5e4478' : react ? '#4a3f78' : '#2e2650';
   for (let row = 0; row < 4; row++) for (let i = 0; i < 9; i++){
     const x = 6 + i * 11 + (row % 2) * 5, y = 63 + row * 10;
     const up = react && sign === 'laugh' && (i + row) % 2 ? -1 : 0, tilt = react && sign === 'aww' ? 1 : 0;
     s += svgDisc(x + tilt, y + up, 3, tone) + svgRect(x - 4, y + 3, 9, 4, tone);
+    if (up) s += svgRect(x - 5, y - 1, 1, 1, '#8f84c4') + svgRect(x + 5, y - 2, 1, 1, '#8f84c4');   // shaking with laughter
     if (react && sign === 'applause' && (i + row) % 3 !== 1) s += svgRect(x - 4, y - 5, 1, 3, '#d39a7c') + svgRect(x + 4, y - 5, 1, 3, '#d39a7c');
   }
   // Regis at nineteen, crouched out of shot in the corner, with the sign he's holding up
@@ -2995,7 +2997,7 @@ function warmupSvg(st){
 }
 GAMES.cue = (t, ui) => {
   const lines = wordList('warmup.line'), cues = wordList('warmup.cue'), labels = wordList('warmup.sign');
-  const st = { sign: null, react: false };
+  const st = { sign: null, react: false, ok: true };
   let at = 0, right = 0;
   const draw = () => drawScene(ui, warmupSvg(st), [], () => {});
   const ask = () => {
@@ -3007,7 +3009,7 @@ GAMES.cue = (t, ui) => {
       onKey = null;
       const ok = k === cues[at];
       if (ok) right++;
-      st.sign = k; st.react = true; draw();
+      st.sign = k; st.react = true; st.ok = ok; draw();
       sayMore($('#dialog'), ok ? words('warmup.right.' + k) : words('warmup.wrong.' + k));
       at++;
       if (at >= lines.length) return wrap();

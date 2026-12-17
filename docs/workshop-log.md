@@ -818,3 +818,14 @@ audience; The Pilot is the first night he has to do it with nobody's help.
 
 **How to change it.** `signs.read` and `signs.learn` in `[pilot]`, and `monty` in `[credits]`, in
 script.js. `S.warmup` is set in `GAMES.cue` and read in `GAMES.wheel` and `screenCredits()`.
+
+## Round 53: Monty's eyes find you
+
+**What changed.** In The Warm-Up, hold up the wrong sign and Monty's smile stays put while his eyes
+slide over to you in the corner, just like the line says. The audience's laughter now shows too
+(little shakes beside the heads that bob), and an "aww" warms the whole crowd's colour.
+
+**Why.** The laugh and the aww barely changed the picture, and the wrong-sign line promised a look
+the picture didn't give.
+
+**How to change it.** `warmupSvg()` in index.html. No words changed.
