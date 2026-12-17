@@ -2421,7 +2421,7 @@ function backRoom(ui){
     if (you === 2 || house === 2) S.truck = 'door';           // either way, he climbs into the truck
     if (you === 2){
       S.items.push('coin'); S.buddy = 'pigeon'; renderHud();
-      return ui.finish(text + (' ' + words('backroom.won')) + WAY_BACK);
+      return ui.finish(text + (' ' + words('backroom.won')) + (house === 0 ? ' ' + words('backroom.read') : '') + WAY_BACK);
     }
     if (house === 2){
       S.buddy = 'pigeon';

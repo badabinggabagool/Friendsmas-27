@@ -100,6 +100,13 @@ module.exports = async function harvest(browser, file) {
     for (let i = 0; i < 4 && !(await p.$('#next')); i++) { await p.click('[data-g=higher]'); rec('backroom higher', await dlg()); rec('backroom controls', await ctl()); }
     await hud('backroom');
     await jump('backroom'); for (let i = 0; i < 4 && !(await p.$('#next')); i++) { await p.click('[data-g=lower]'); rec('backroom lower', await dlg()); }
+    // played by the pigeon's tell, it's two in a row, and he knows how
+    await jump('backroom');
+    for (let i = 0; i < 4 && !(await p.$('#next')); i++){
+      const up = await p.evaluate(() => document.querySelector('svg.room').getAttribute('aria-label').includes('tipped back'));
+      await p.click(up ? '[data-g=higher]' : '[data-g=lower]');
+    }
+    rec('backroom, reading the hat', await dlg());
     await jump('alley'); await p.keyboard.press('3'); await snap('club'); await hud('club');
     for (const id of ['bar', 'bills', 'king']) await tap(id, 'club');
     await p.keyboard.press('1'); rec('club king', await dlg()); rec('club king controls', await ctl());

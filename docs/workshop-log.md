@@ -747,3 +747,14 @@ set it up, without adding a new ending to keep track of.
 
 **How to change it.** `climb` and `vined` in the jungle's code in index.html, and `climb` and
 `climbed` in `[jungle]` in script.js.
+
+## Round 48: nobody reads the hat
+
+**What changed.** If you beat the pigeon in the Back Room without losing a hand, he takes his
+fedora off and looks into it, like it let him down: "Nobody reads the hat. Thirty years, nobody
+reads the hat." Lose one hand along the way and he doesn't say it.
+
+**Why.** Round 45 gave the pigeon a tell. A player who spots it should get a nod for it.
+
+**How to change it.** `read` in `[backroom]` in script.js; it's added after `won` in `backRoom()`
+in index.html when the house has nothing.

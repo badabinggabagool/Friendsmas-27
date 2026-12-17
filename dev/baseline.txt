@@ -140,6 +140,7 @@ backroom hud: The pigeon
 backroom lower: He flips a five. You called it. Higher or lower than that?
 backroom lower: He flips a queen. Wrong way. Higher or lower than that?
 backroom lower: He flips an eight. You called it. That makes two. He slides a lucky coin across the felt. "Funny thing. I watched your show once. You never let anybody win." He nods at the loading door, where a truck is backing in with its engine running. "Your ride. I am coming with you. I want to see how this ends." You climb into the back.
+backroom, reading the hat: He flips an ace. You called it. That makes two. He slides a lucky coin across the felt. "Funny thing. I watched your show once. You never let anybody win." He takes the fedora off and looks into it, like it let him down. "Nobody reads the hat. Thirty years, nobody reads the hat." He nods at the loading door, where a truck is backing in with its engine running. "Your ride. I am coming with you. I want to see how this ends." You climb into the back.
 club title: Club Jackpot
 club eyebrow: Noir
 club say: The door swings open and the bass hits you in the chest. Club Jackpot is the size of an aircraft hangar, and it is raining dollar bills. A man in a gold suit waves you toward the VIP room. At the bar, a dancer holds out a drink with your name on it.

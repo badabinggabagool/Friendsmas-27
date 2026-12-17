@@ -273,6 +273,8 @@ right: He flips {card}. You called it.
 wrong: He flips {card}. Wrong way.
 again: Higher or lower than that?
 won: That makes two. He slides a lucky coin across the felt. "Funny thing. I watched your show once. You never let anybody win."
+# Added after "won" if you never lost a hand: he knows you read his hat.
+read: He takes the fedora off and looks into it, like it let him down. "Nobody reads the hat. Thirty years, nobody reads the hat."
 lost: That makes two for the house. "Tough town," says the pigeon, and rakes in the pot.
 # Added at the end, win or lose.
 out: He nods at the loading door, where a truck is backing in with its engine running. "Your ride. I am coming with you. I want to see how this ends." You climb into the back.
