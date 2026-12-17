@@ -678,3 +678,15 @@ of little white teeth with gold light coming out between them.
 **Why.** The picture should show the joke the words tell.
 
 **How to change it.** In `roofSvg()` in index.html. No words changed.
+
+## Round 43: a kitchen made of gingerbread
+
+**What changed.** The Gingerbread Kitchen was drawn as a plain brown kitchen. Now the walls are
+gingerbread dough with spice dots, the rail is a line of white icing with drips and gumdrops on
+top, there's an icing zigzag over the window, and the star in the oven is a gingerbread star with
+the shard's gold showing through. The cookie jar's lid has the "smudged fingerprints" the words
+mention: small ones.
+
+**Why.** The words promise all of it, and the picture should match them.
+
+**How to change it.** In `kitchenSvg()` in index.html. No words changed.

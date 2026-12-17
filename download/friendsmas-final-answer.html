@@ -4149,16 +4149,21 @@ function leave(ui, text){
 
 /* --- Place 1: the kitchen, with a star shard baking in the oven. --- */
 function kitchenSvg(){
-  let s = svgRect(0, 0, 160, 62, '#5c3b33') + svgRect(0, 26, 160, 2, '#e9b872') + svgRect(0, 30, 160, 1, '#7a4d2c');
+  // gingerbread walls, with a line of white icing dripping along the rail and gumdrops on top
+  let s = svgRect(0, 0, 160, 62, '#9a5a32') + svgRect(0, 31, 160, 31, '#8a4f2c') + svgRect(0, 26, 160, 2, '#f3efe2') + svgRect(0, 30, 160, 1, '#6b3d22');
+  for (let x = 2; x < 160; x += 7) s += svgRect(x, 28, 3, 1, '#f3efe2') + svgRect(x + 1, 29, 1, (x * 7) % 3 + 1, '#f3efe2');
+  [[6, '#e5546a'], [40, '#52b788'], [66, '#ffd166'], [96, '#e5546a'], [150, '#52b788']].forEach(([x, c]) => { s += svgRect(x, 24, 4, 2, c) + svgRect(x + 1, 23, 2, 1, c); });
+  for (let x = 4; x < 160; x += 12) for (let y = 6; y < 22; y += 8) s += svgRect(x + (y % 16 ? 6 : 0), y, 1, 1, '#b8743f');   // dots of spice in the dough
   for (let y = 62, r = 0; y < 100; y += 10, r++) for (let x = 0, c = 0; x < 160; x += 10, c++) s += svgRect(x, y, 10, 10, (r + c) % 2 ? '#c98e4f' : '#e9c9a0');
   s += svgRect(0, 61, 160, 2, '#3a2218');
   // window
   s += svgRect(110, 6, 34, 18, '#3a2218') + svgRect(112, 8, 30, 14, '#1b2d5c') + svgRect(126, 8, 2, 14, '#3a2218');
+  for (let x = 110; x < 142; x += 4) s += svgRect(x, 5, 2, 1, '#f3efe2') + svgRect(x + 2, 6, 2, 1, '#f3efe2');   // icing zigzag over the window
   s += svgRect(116, 12, 1, 1, '#f3efe2') + svgRect(121, 18, 1, 1, '#f3efe2') + svgRect(133, 11, 1, 1, '#f3efe2') + svgRect(138, 17, 1, 1, '#f3efe2');
   // oven, with the shard baking inside
   s += svgRect(12, 32, 44, 4, '#565c75') + svgRect(14, 36, 40, 36, '#8d93ad') + svgRect(14, 70, 40, 2, '#565c75');
   s += svgRect(20, 38, 3, 3, '#e5546a') + svgRect(26, 38, 3, 3, '#e5546a') + svgRect(32, 38, 3, 3, '#e5546a') + svgRect(20, 44, 28, 1, '#f3efe2');
-  s += svgRect(20, 47, 28, 20, '#1b1e33') + svgRect(22, 49, 24, 16, '#b8551e') + svgRect(24, 51, 20, 12, '#5a2414') + svgSprite(31, 54, 1, STAR);
+  s += svgRect(20, 47, 28, 20, '#1b1e33') + svgRect(22, 49, 24, 16, '#b8551e') + svgRect(24, 51, 20, 12, '#5a2414') + svgSprite(31, 54, 1, STAR, { y: '#c98e4f' }) + svgRect(34, 56, 1, 2, '#ffd166');   // a gingerbread star, with the shard inside
   // counter
   s += svgRect(64, 54, 84, 5, '#a9793f') + svgRect(66, 59, 80, 13, '#7d5528') + svgRect(66, 59, 80, 1, '#5a4130') + svgRect(104, 60, 1, 12, '#5a4130');
   // cocoa mug, still steaming
@@ -4166,7 +4171,8 @@ function kitchenSvg(){
   s += svgRect(77, 45, 8, 2, '#7a4d2c') + `<g class="steam">${svgRect(78, 38, 1, 3, '#a9bfe6') + svgRect(81, 36, 1, 4, '#a9bfe6') + svgRect(84, 39, 1, 3, '#a9bfe6')}</g>`;
   // cookie jar
   s += svgRect(117, 38, 16, 16, '#a9bfe6') + svgRect(119, 40, 2, 10, '#d7f2ff') + svgRect(116, 35, 18, 3, '#e5546a') + svgRect(122, 33, 6, 2, '#e5546a') + svgRect(121, 50, 3, 2, '#c98e4f') + svgRect(127, 51, 2, 1, '#c98e4f');
-  return svgScene('A kitchen: an oven, a mug of cocoa and a cookie jar', s);
+  s += svgRect(118, 36, 1, 1, '#a33a4c') + svgRect(120, 37, 1, 1, '#a33a4c') + svgRect(129, 35, 2, 1, '#a33a4c') + svgRect(123, 33, 1, 1, '#a33a4c');   // small, smudged fingerprints on the lid
+  return svgScene('A gingerbread kitchen with icing along the walls: an oven with a gingerbread star baking inside, a mug of cocoa, and an empty cookie jar with small fingerprints on the lid', s);
 }
 DEST.kitchen.svg = kitchenSvg;
 
