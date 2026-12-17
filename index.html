@@ -724,7 +724,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, detours: 0, route: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, detours: 0, route: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -771,7 +771,7 @@ function show(){
   screenFor(S.phase)();
 }
 function newRun(){
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, detours: 0, route: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, detours: 0, route: null, debug: !!S.debug };
   show();
 }
 
@@ -880,7 +880,7 @@ function screenWin(){
     <p class="eyebrow">${words('ending.top')}</p>
     <h1>${words('ending.heading')}</h1>
     <div class="endart pixel">${endingSvg()}</div>
-    <p class="lede">${words('ending.story')} ${WHO[S.self] || ''}${{ cat: ' ' + words('ending.with.cat'), pigeon: ' ' + words('ending.with.pigeon') }[S.buddy] || ''}${S.hatBack ? ' ' + words('ending.hat') : ''}${S.monkeyBack ? ' ' + words('ending.monkey') : ''} ${words('ending.drawing')}</p>
+    <p class="lede">${words('ending.story')} ${WHO[S.self] || ''}${{ cat: ' ' + words('ending.with.cat'), pigeon: ' ' + words('ending.with.pigeon') }[S.buddy] || ''}${S.hatBack ? ' ' + words('ending.hat') : ''}${S.monkeyBack ? ' ' + words('ending.monkey') : ''}${S.tape ? ' ' + words('ending.tape.' + S.tape) : ''} ${words('ending.drawing')}</p>
     ${tally ? `<p class="muted">${words('ending.finished', { list: tally })}</p>` : ''}
     <div class="controls"><button class="btn" id="again">${words('ending.again')}</button><button class="btn btn--alt" id="credits">${words('ending.credits')}</button></div>`;
   $('#again').onclick = () => newRun();
@@ -2069,7 +2069,12 @@ GAMES.diff = (t, ui) => {
     draw(); ui.say(words('rerun.found.' + id) + (id === 'audience' && (S.pilot || []).length === 3 ? ' ' + words('rerun.found.audience.fan', { name: wordList('pilot.name')[0] }) : ''));   // after The Pilot, one face you can make out
     if (found.length < RERUN.diffs.length) return status();
     ui.controls(`<button class="btn" id="rmore" type="button">${words('rerun.more')}</button>`);
-    $('#rmore').onclick = () => ui.finish(words('rerun.end'));
+    $('#rmore').onclick = () => {
+      // both tapes pop out, and there's room in his pocket for one: S.tape, for the ending
+      ui.say(words('rerun.end') + ' ' + words('rerun.choose'));
+      choiceButtons(ui, [{ k: 'first', label: words('rerun.keep.first') }, { k: 'last', label: words('rerun.keep.last') }], k => { S.tape = k; ui.finish(words('rerun.kept.' + k)); }, 'choices--two');
+      focus($('.choices .btn'));
+    };
     focus($('#rmore'));
   };
   draw();

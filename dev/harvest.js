@@ -245,6 +245,10 @@ module.exports = async function harvest(browser, file) {
       rec('rerun found ' + id, await dlg()); rec('rerun status after ' + id, await ctl());
     }
     await p.click('#rmore'); rec('rerun end', await dlg()); rec('rerun end controls', await ctl());
+    await p.click('.choices [data-k=first]'); rec('rerun kept first', await dlg()); rec('rerun kept first, S.tape', await p.evaluate(() => S.tape));
+    await jump('rerun');   // again, quickly, for the other tape
+    for (const id of ids) await p.evaluate(id => document.querySelector(`[data-hot=${id}]`).click(), id);
+    await p.click('#rmore'); await p.keyboard.press('2'); rec('rerun kept last', await dlg());
     // after The Pilot, the audience line finds its first contestant in the crowd
     await jump('rerun'); await p.evaluate(() => { S.pilot = [{}, {}, {}]; });
     await p.evaluate(() => document.querySelector('[data-hot=audience]').click()); await p.waitForTimeout(30);
@@ -426,6 +430,7 @@ module.exports = async function harvest(browser, file) {
     rec('credits, cat, the Jackpot King, newbie kept the hat, 2 peeks, office party and laundromat, two contestants, let go, goose woken, phoned Joy, held up the signs', await txt('#stage'));
     await p.click('#back'); rec('credits back', await txt('#stage h1'));
     await p.evaluate(() => { S.mmo = 'take'; go('win'); }); rec('ending, took the party hat in FriendScape', await txt('#stage .lede'));
+    for (const tape of ['first', 'last']){ await p.evaluate(t => { S.tape = t; go('win'); }, tape); rec('ending, kept the tape of episode ' + (tape === 'first' ? '1' : '1000'), await txt('#stage .lede')); }
   });
   // FriendScape, which comes right after the Playroom; its tour runs here, after the ending
   await section('mmo', async () => {

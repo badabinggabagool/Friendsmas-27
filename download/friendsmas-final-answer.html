@@ -1542,7 +1542,14 @@ same: Same in both. Some things didn't change.
 same: No, that's the same. Look again.
 hint: Something on the right catches the light.
 more: ...
+# After the last one: "end", then "choose" and two buttons. The tape he keeps ("kept.") comes back
+# at the ending ([ending] "tape.").
 end: Both tapes run out at the same moment. In both, you wave at the camera and say, "See you next week!" Only one of you is looking at the people when he says it.
+choose: Both tapes pop out of the machines. There's room in your pocket for one.
+keep.first: Take Episode 1
+keep.last: Take Episode 1000
+kept.first: You take the church basement. The label is in your own handwriting, and the tape is lighter than you remember.
+kept.last: You take the thousandth show. It's heavier than it looks. You leave the basement in the machine.
 
 [portal.again]
 # Back in the portal room. Anything not given here comes from [portal].
@@ -1806,6 +1813,9 @@ with.pigeon: The pigeon deals everyone in.
 hat: Halfway down the table sits the kid from FriendScape. You find the blue party hat in your pocket and put it on his head. He doesn't say anything. He doesn't have to.
 # Then this, if the golden monkey statue from the jungle is in Regis's bag.
 monkey: On your way in, you set the golden monkey statue on the windowsill outside. By the time the pie is cut it's gone, and two yellow eyes blink once in the dark.
+# Then this, for the tape Regis kept in The Rerun ([rerun]).
+tape.first: The tape of your first show goes on the shelf by the door, next to the board games. Somebody says you should all watch it sometime. You say yes, and you mean it.
+tape.last: The tape of your thousandth show stays in your coat pocket all night. Nobody asks about it, and you don't bring it up.
 # Then this, always: the crayon drawing from the Vault and the maze is on the wall here.
 drawing: On the wall by the door hangs a child's crayon drawing of this same table. The empty chair in it isn't empty anymore. Somebody has drawn you in, in purple.
 # The tally at the bottom, shown only if there was a wrong turn. ".one" lines are used when the number is 1.
@@ -2167,7 +2177,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, detours: 0, route: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, detours: 0, route: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -2214,7 +2224,7 @@ function show(){
   screenFor(S.phase)();
 }
 function newRun(){
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, detours: 0, route: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, detours: 0, route: null, debug: !!S.debug };
   show();
 }
 
@@ -2323,7 +2333,7 @@ function screenWin(){
     <p class="eyebrow">${words('ending.top')}</p>
     <h1>${words('ending.heading')}</h1>
     <div class="endart pixel">${endingSvg()}</div>
-    <p class="lede">${words('ending.story')} ${WHO[S.self] || ''}${{ cat: ' ' + words('ending.with.cat'), pigeon: ' ' + words('ending.with.pigeon') }[S.buddy] || ''}${S.hatBack ? ' ' + words('ending.hat') : ''}${S.monkeyBack ? ' ' + words('ending.monkey') : ''} ${words('ending.drawing')}</p>
+    <p class="lede">${words('ending.story')} ${WHO[S.self] || ''}${{ cat: ' ' + words('ending.with.cat'), pigeon: ' ' + words('ending.with.pigeon') }[S.buddy] || ''}${S.hatBack ? ' ' + words('ending.hat') : ''}${S.monkeyBack ? ' ' + words('ending.monkey') : ''}${S.tape ? ' ' + words('ending.tape.' + S.tape) : ''} ${words('ending.drawing')}</p>
     ${tally ? `<p class="muted">${words('ending.finished', { list: tally })}</p>` : ''}
     <div class="controls"><button class="btn" id="again">${words('ending.again')}</button><button class="btn btn--alt" id="credits">${words('ending.credits')}</button></div>`;
   $('#again').onclick = () => newRun();
@@ -3512,7 +3522,12 @@ GAMES.diff = (t, ui) => {
     draw(); ui.say(words('rerun.found.' + id) + (id === 'audience' && (S.pilot || []).length === 3 ? ' ' + words('rerun.found.audience.fan', { name: wordList('pilot.name')[0] }) : ''));   // after The Pilot, one face you can make out
     if (found.length < RERUN.diffs.length) return status();
     ui.controls(`<button class="btn" id="rmore" type="button">${words('rerun.more')}</button>`);
-    $('#rmore').onclick = () => ui.finish(words('rerun.end'));
+    $('#rmore').onclick = () => {
+      // both tapes pop out, and there's room in his pocket for one: S.tape, for the ending
+      ui.say(words('rerun.end') + ' ' + words('rerun.choose'));
+      choiceButtons(ui, [{ k: 'first', label: words('rerun.keep.first') }, { k: 'last', label: words('rerun.keep.last') }], k => { S.tape = k; ui.finish(words('rerun.kept.' + k)); }, 'choices--two');
+      focus($('.choices .btn'));
+    };
     focus($('#rmore'));
   };
   draw();

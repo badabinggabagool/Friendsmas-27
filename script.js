@@ -946,7 +946,14 @@ same: Same in both. Some things didn't change.
 same: No, that's the same. Look again.
 hint: Something on the right catches the light.
 more: ...
+# After the last one: "end", then "choose" and two buttons. The tape he keeps ("kept.") comes back
+# at the ending ([ending] "tape.").
 end: Both tapes run out at the same moment. In both, you wave at the camera and say, "See you next week!" Only one of you is looking at the people when he says it.
+choose: Both tapes pop out of the machines. There's room in your pocket for one.
+keep.first: Take Episode 1
+keep.last: Take Episode 1000
+kept.first: You take the church basement. The label is in your own handwriting, and the tape is lighter than you remember.
+kept.last: You take the thousandth show. It's heavier than it looks. You leave the basement in the machine.
 
 [portal.again]
 # Back in the portal room. Anything not given here comes from [portal].
@@ -1210,6 +1217,9 @@ with.pigeon: The pigeon deals everyone in.
 hat: Halfway down the table sits the kid from FriendScape. You find the blue party hat in your pocket and put it on his head. He doesn't say anything. He doesn't have to.
 # Then this, if the golden monkey statue from the jungle is in Regis's bag.
 monkey: On your way in, you set the golden monkey statue on the windowsill outside. By the time the pie is cut it's gone, and two yellow eyes blink once in the dark.
+# Then this, for the tape Regis kept in The Rerun ([rerun]).
+tape.first: The tape of your first show goes on the shelf by the door, next to the board games. Somebody says you should all watch it sometime. You say yes, and you mean it.
+tape.last: The tape of your thousandth show stays in your coat pocket all night. Nobody asks about it, and you don't bring it up.
 # Then this, always: the crayon drawing from the Vault and the maze is on the wall here.
 drawing: On the wall by the door hangs a child's crayon drawing of this same table. The empty chair in it isn't empty anymore. Somebody has drawn you in, in purple.
 # The tally at the bottom, shown only if there was a wrong turn. ".one" lines are used when the number is 1.

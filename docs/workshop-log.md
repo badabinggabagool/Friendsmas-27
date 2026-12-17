@@ -925,3 +925,16 @@ to Regis in the corner.
 was only ever words.
 
 **How to change it.** The `st.manager` part of `warmupSvg()` in index.html. No words changed.
+
+## Round 61: one tape in your pocket
+
+**What changed.** When both tapes in The Rerun run out, they pop out of the machines and there's
+room in his pocket for one. Take Episode 1 (the church basement, in his own handwriting) or
+Episode 1000 (the thousandth show). The ending remembers which: the first goes on the friends'
+shelf by the board games, the last stays in his coat pocket all night.
+
+**Why.** The Rerun asked what changed between the two shows but never asked which Regis he'd
+rather be. Now it does, and the ending answers back.
+
+**How to change it.** The `choose`, `keep.` and `kept.` lines in `[rerun]` and the `tape.` lines in
+`[ending]` of script.js; `S.tape` and the `#rmore` button in index.html.

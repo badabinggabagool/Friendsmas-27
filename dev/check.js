@@ -104,7 +104,7 @@ async function checkScript(browser){
     BIN.junk.forEach(j => used.add('bin.' + j.id));                                                      // the garbage in the bin
     TRUCK_HOTS.forEach(h => used.add('truck.' + h.id));                                                  // things to tap in the truck
     SHED_HOTS.forEach(h => h.id !== 'door' && used.add('shed.key.on.' + h.id)); used.add('shed.key.on.goose.awake');   // the shed's key, tried on the wrong thing
-    RERUN.diffs.forEach(d => used.add('rerun.found.' + d.id)); used.add('rerun.found.audience.fan');                                         // The Rerun, by what changed
+    RERUN.diffs.forEach(d => used.add('rerun.found.' + d.id)); used.add('rerun.found.audience.fan'); ['first', 'last'].forEach(k => { used.add('rerun.keep.' + k).add('rerun.kept.' + k).add('ending.tape.' + k); });                                         // The Rerun, by what changed
     WARMUP.signs.forEach(k => ['right.', 'wrong.'].forEach(w => used.add('warmup.' + w + k)));          // The Warm-Up, by the sign you held up
     ['read', 'learn'].forEach(k => used.add('pilot.signs.' + k));                                         // The Pilot, after The Warm-Up
     MATCH.prizes.forEach(id => ['', 'name.'].forEach(k => used.add('bigboard.' + k + id)));             // the Big Board's prizes
@@ -216,7 +216,7 @@ const PLAYERS = {
     const p = g.page;
     await p.click('[data-hot=screen]');
     for (const id of await p.evaluate(() => RERUN.diffs.map(d => d.id))) await p.click(`[data-hot=${id}]`);
-    await p.click('#rmore');
+    await p.click('#rmore'); await p.click('.choices [data-k=first]');
   },
   async truck(g){ await g.page.click('#truckwait'); },
   async rescue(g){                                  // Both Hands: reach, one one-handed pull, let go, then pull them up
