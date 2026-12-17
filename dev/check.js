@@ -103,6 +103,7 @@ async function checkScript(browser){
     PILOT.wedges.forEach(id => ['wedge.' + id, id, 'won.' + id].forEach(k => used.add('pilot.' + k)));   // The Pilot's prize wheel
     BIN.junk.forEach(j => used.add('bin.' + j.id));                                                      // the garbage in the bin
     TRUCK_HOTS.forEach(h => used.add('truck.' + h.id));                                                  // things to tap in the truck
+    MATCH.prizes.forEach(id => ['', 'name.'].forEach(k => used.add('bigboard.' + k + id)));             // the Big Board's prizes
     sec('rooftop.scene').forEach(({ key }) => used.add('rooftop.scene.' + key));
     sec('voices').forEach(({ key }) => used.add('voices.' + key));
     VN_CHOICES.forEach(c => sec('rooftop.' + c.k).forEach(({ key }) => { if (['choice', 'route'].includes(key) || key.startsWith('joy')) used.add('rooftop.' + c.k + '.' + key); }));
@@ -198,6 +199,14 @@ const PLAYERS = {
     }
   },
   async truck(g){ await g.page.click('#truckwait'); },
+  async match(g){                                   // the Big Board: one miss, then every pair in turn
+    const p = g.page;
+    const deck = await p.evaluate(() => matchDebug.deck);
+    const other = deck.findIndex((id, i) => i && id !== deck[0]);
+    await p.click('[data-hot=t0]'); await p.click(`[data-hot=t${other}]`);
+    await p.evaluate(() => { MATCH.back = 50; }); await p.waitForTimeout(1100);
+    for (const id of new Set(deck)){ for (const i of deck.map((d, i) => d === id ? i : -1).filter(i => i >= 0)) await p.click(`[data-hot=t${i}]`); }
+  },
   async makeup(g){ for (let i = 0; i < 40 && !(await g.page.$('#next')); i++) await g.page.click('#mpowder'); },   // the Green Room: powder until he's all there   // Regis wakes up in the back, waits out the ride, then Continue
   async jungle(g, t, run){                          // take the statue, then run, or wait and pet the jaguar or leave it
     const p = g.page;

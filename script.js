@@ -35,8 +35,8 @@
 #  club, companions, truck, jungle, jaguar, lake, portal, places, kitchen,
 #  cave, roof, waiting, party, laundro, rooftop, rooftop.scene,
 #  rooftop.festival, rooftop.train, rooftop.pie, triviaroom, commercial,
-#  playroom, mmo, pilot, portal.again, maze, vault, flashback, stash,
-#  greenroom, finale, ending.
+#  playroom, mmo, pilot, bigboard, portal.again, maze, vault, flashback,
+#  stash, greenroom, finale, ending.
 # ===========================================================================
 
 [voices]
@@ -808,6 +808,39 @@ more: ...
 end: regis: That's our show! Thank you for coming out in the snow. You were all wonderful, and you all won. Goodnight!
 end: The red light on the camera clicks off. Nobody got rich tonight. Everybody went home with something.
 end: regis.thinks: I made that wheel out of a pizza box. I gave away my own dinner. I'd forgotten I used to do it like that.
+
+[bigboard]
+# Right after The Pilot: the thousandth show, years later, at the very top. Twelve tiles on the Big
+# Board hide six prizes: turn over two at a time to find the pairs. A miss costs nothing. Each pair
+# found plays its prize's line, which is the prize and then the night it cost. The last pair plays
+# its line and then "done". The prize pictures and the order of things are in MATCH in index.html.
+kind: Match
+title: The Big Board
+story: Years pass, fast this time. It's your thousandth show. The suit is real, the tie is real gold thread, and the whole country is watching. Behind you, the Big Board lights up: twelve tiles, six prizes. Match them all, and they're all yours.
+keys: Turn over two tiles at a time and find the pairs.
+# The tiles, for screen readers: {n} is the tile's number. Then each prize's name, once it shows.
+tile: Tile {n}
+name.car: New car
+name.trip: Trip for two
+name.tv: Big-screen TV
+name.watch: Gold watch
+name.sofa: Living room set
+name.trophy: Trophy
+# What the picture shows, for screen readers: while you play, and once the board is clear.
+picture: A glitzy TV studio: Regis at a gold podium marked 1000, under a spotlight, beside a big board of twelve numbered tiles, with the audience in the dark
+picture.won: The same studio with every prize on the board turned over and the lights round it flashing
+# A miss turns the tiles back over. These take turns.
+miss: No match. The tiles flip back over.
+miss: The audience groans, right on cue.
+miss: Not that one. You know this board by heart. You know it better than most people's birthdays.
+# One line per prize, when its pair is found.
+car: A brand-new car! The audience screams. It taped the night you were supposed to drive everyone up to the lake. They took the bus.
+trip: A trip for two! That one taped on a friend's birthday. You sent a card. Your assistant signed it.
+tv: A big-screen TV! You watched yourself on it that Christmas, alone, in a very nice apartment.
+watch: A solid gold watch! It kept perfect time. You were still late to everything that wasn't on a schedule.
+sofa: A whole new living room set! Eight chairs. Nobody ever came over to sit in them.
+trophy: The trophy! Best Host, five years running. You thanked everyone in the business. You forgot everybody else.
+done: The board is clear, and the lights go wild. You won everything on it. You turn round to tell somebody, and the stage is empty, the way it always was after the show. Every prize on that board was a night you spent here instead.
 
 [portal.again]
 # Back in the portal room. Anything not given here comes from [portal].

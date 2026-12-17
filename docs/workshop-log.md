@@ -457,3 +457,23 @@ off.
 faint it is, is the opacity next to it in `pondSvg()`. The Green Room's words are `story` in
 `[greenroom]`.
 
+## Round 28: a new room, The Big Board (Dec 17, 2026)
+
+**What changed.** A new room right after The Pilot. Years later, it's Regis's thousandth show: a
+real suit, a tie of real gold thread, a gold podium marked 1000, and behind him the Big Board,
+twelve numbered tiles hiding six prizes. Turn over two at a time to find the pairs (a miss costs
+nothing, and the audience groans on cue). Each pair is a prize and then the night it cost him: the
+new car taped the night he was meant to drive everyone to the lake, the trip for two on a friend's
+birthday, eight new chairs nobody ever sat in. When the board is clear the lights flash, he turns
+round to tell somebody, and the stage is empty.
+
+**Why.** The memories ran teens (FriendScape) and twenty-two (The Pilot), then jumped to the maze.
+This is the missing middle: the top of his career, the one the Finale asks him about, and the
+reason the grand prize is a seat at a table. It also answers the Pilot's joke wedge: there's a
+real NEW CAR this time, and it's the saddest prize on the board.
+
+**How to change it.** The words are in `[bigboard]`, right after `[pilot]`. Which prizes are on the
+board and their pictures are `MATCH.prizes` and `MATCH_ICONS` in index.html, and how long a miss
+stays up is `MATCH.back`. The path map whiteboard doesn't have this room yet; it's yours to add
+when you next sync the board.
+

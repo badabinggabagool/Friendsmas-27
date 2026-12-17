@@ -426,6 +426,26 @@ pilot last: Regis (thinking)I made that wheel out of a pizza box. I gave away my
 pilot last controls: Continue
 pilot won: Mrs. Abernathy: a song, Gus: a pie, Tess: a pie
 pilot hint: The floor manager, who is also your roommate, holds up a cardboard sign: SPIN THE WHEEL.
+bigboard title: The Big Board
+bigboard eyebrow: Match
+bigboard say: Years pass, fast this time. It's your thousandth show. The suit is real, the tie is real gold thread, and the whole country is watching. Behind you, the Big Board lights up: twelve tiles, six prizes. Match them all, and they're all yours.
+bigboard controls: Turn over two tiles at a time and find the pairs.
+bigboard scene: 1000THE BIG BOARD123456789101112
+bigboard controls: Turn over two tiles at a time and find the pairs.
+bigboard tiles: Tile 1 | Tile 2 | Tile 3 | Tile 4 | Tile 5 | Tile 6 | Tile 7 | Tile 8 | Tile 9 | Tile 10 | Tile 11 | Tile 12
+bigboard miss 1: No match. The tiles flip back over.
+bigboard miss 2: The audience groans, right on cue.
+bigboard miss 3: Not that one. You know this board by heart. You know it better than most people's birthdays.
+bigboard miss 4: No match. The tiles flip back over.
+bigboard car: A brand-new car! The audience screams. It taped the night you were supposed to drive everyone up to the lake. They took the bus.
+bigboard trip: A trip for two! That one taped on a friend's birthday. You sent a card. Your assistant signed it.
+bigboard tv: A big-screen TV! You watched yourself on it that Christmas, alone, in a very nice apartment.
+bigboard watch: A solid gold watch! It kept perfect time. You were still late to everything that wasn't on a schedule.
+bigboard sofa: A whole new living room set! Eight chairs. Nobody ever came over to sit in them.
+bigboard trophy: The trophy! Best Host, five years running. You thanked everyone in the business. You forgot everybody else. The board is clear, and the lights go wild. You won everything on it. You turn round to tell somebody, and the stage is empty, the way it always was after the show. Every prize on that board was a night you spent here instead.
+bigboard tiles after: New car | Trip for two | Big-screen TV | Gold watch | Living room set | Trophy | New car | Trip for two | Big-screen TV | Gold watch | Living room set | Trophy
+bigboard picture: The same studio with every prize on the board turned over and the lights round it flashing
+bigboard last controls: Continue
 playroom title: The Playroom
 playroom eyebrow: Castle battle
 playroom say: Behind the stage is a playroom from years ago. You are small again, in a clip-on gold tie. Two toy-block castles face off across the rug, and a kid in a paper crown guards the far one. The boy in the red coat sits in the corner, watching. Your shot: knock the kid's treasure chest over, or off its red square.

@@ -233,6 +233,16 @@ module.exports = async function harvest(browser, file) {
     await jump('pilot'); await p.click('#pgo'); await p.evaluate(() => { PILOT.hintAfter = 0.2; }); await p.waitForTimeout(400);
     rec('pilot hint', await dlg()); await p.evaluate(() => { PILOT.hintAfter = 25; PILOT.seconds = [2.2, 4.8]; });
   });
+  await section('bigboard', async () => {
+    await jump('bigboard'); await snap('bigboard'); rec('bigboard controls', await ctl());
+    rec('bigboard tiles', await p.evaluate(() => [...document.querySelectorAll('.hot')].map(b => b.getAttribute('aria-label')).join(' | ')));
+    const deck = await p.evaluate(() => { matchDebug.deck.splice(0, 12, 'car', 'trip', 'tv', 'watch', 'sofa', 'trophy', 'car', 'trip', 'tv', 'watch', 'sofa', 'trophy'); MATCH.back = 50; return matchDebug.deck; });
+    for (let m = 0; m < 4; m++){ await p.click('[data-hot=t0]'); await p.click('[data-hot=t1]'); rec('bigboard miss ' + (m + 1), await dlg()); await p.waitForTimeout(150); }
+    for (let i = 0; i < 6; i++){ await p.click(`[data-hot=t${i}]`); await p.click(`[data-hot=t${i + 6}]`); rec('bigboard ' + deck[i], await dlg()); }
+    rec('bigboard tiles after', await p.evaluate(() => [...document.querySelectorAll('.hot')].map(b => b.getAttribute('aria-label')).join(' | ')));
+    rec('bigboard picture', await p.evaluate(() => document.querySelector('.roomwrap svg').getAttribute('aria-label')));
+    rec('bigboard last controls', await ctl());
+  });
   await section('playroom', async () => {
     await jump('playroom'); await p.waitForTimeout(200); await snap('playroom');
     for (const [how, bag] of [['win', 'empty'], ['win', 'all'], ['lose', 'empty'], ['draw', 'empty']]) {
