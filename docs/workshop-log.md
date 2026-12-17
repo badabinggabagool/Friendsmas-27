@@ -1066,3 +1066,13 @@ Nothing is lost by a wrong pick, so nobody gets stuck.
 
 **How to change it.** The words are in `[cuecards]` in script.js, and The Pilot's `story.cards`.
 The order and where the cards land are in `CUE` in index.html; the picture is `cueSvg()`.
+
+## Round 72: read to the folding chairs
+
+**What changed.** Cue cards read too soon in Five Minutes to Air now show up in the credits'
+bloopers: "Five Minutes to Air | 3 cue cards read to the folding chairs in the wrong order".
+
+**Why.** Every other room where you can slip up already had a blooper. This keeps the new room in
+step.
+
+**How to change it.** `blooper.cue` in `[credits]` of script.js.

@@ -1421,6 +1421,9 @@ blooper.warmup.one: The Warm-Up | one wrong sign, and one very patient floor man
 # The strikes he got in Ask a Hundred.
 blooper.survey: Ask a Hundred | {n} big red X's, shouted at the TV from the carpet
 blooper.survey.one: Ask a Hundred | one big red X, shouted at the TV from the carpet
+# The cue cards he read too soon in Five Minutes to Air.
+blooper.cue: Five Minutes to Air | {n} cue cards read to the folding chairs in the wrong order
+blooper.cue.one: Five Minutes to Air | one cue card read to the folding chairs too soon
 # The snowball traps he opened in the Stash.
 blooper.stash: The Stash | {n} snowballs to the face, from traps you set yourself
 blooper.stash.one: The Stash | one snowball to the face, from a trap you set yourself

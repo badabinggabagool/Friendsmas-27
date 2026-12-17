@@ -971,6 +971,7 @@ function screenCredits(){
     S.goose ? [words('credits.blooper.goose')] : [],
     wrongSigns ? [plural('credits.blooper.warmup', wrongSigns)] : [],
     S.surveyStrikes ? [plural('credits.blooper.survey', S.surveyStrikes)] : [],
+    S.cue ? [plural('credits.blooper.cue', S.cue)] : [],
     S.snowballs ? [plural('credits.blooper.stash', S.snowballs)] : [],
     S.detours ? [plural('credits.blooper.detours', S.detours)] : []);
   const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(S.tape ? [words('credits.tape.' + S.tape)] : [], words('credits.sponsor'), words('credits.makeup'), words('credits.prizes'), words('credits.audience'));
