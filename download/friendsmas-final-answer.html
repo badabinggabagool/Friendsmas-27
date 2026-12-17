@@ -1519,6 +1519,8 @@ tim.take: A newbie | as himself
 thanks: Special thanks
 # Only if you caught the boy in the red coat peeking. {n} is how many times, out of 4.
 peeked: Everyone on the couch who spotted the boy in the red coat | {n} of 4
+# Always: the ad in the Commercial Break.
+sponsor: Jackpot King Moving and Storage | for moving the show along
 audience: The studio audience | everyone you met tonight
 last: See you next Friendsmas.
 back: Back
@@ -1979,7 +1981,7 @@ function screenCredits(){
     .concat(S.items.includes('monkey') ? [words('credits.monkey')] : [])
     .concat(S.items.includes('ticket') ? [words('credits.waiting')] : [])
     .concat({ keep: [words('credits.tim.keep')], take: [words('credits.tim.take')] }[S.mmo] || []);
-  const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(words('credits.audience'));
+  const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(words('credits.sponsor'), words('credits.audience'));
   stage.className = 'stage stage--card';
   stage.innerHTML = `
     <p class="eyebrow">${words('credits.top')}</p>
@@ -4313,6 +4315,7 @@ function stashSvg(b, colors){
       else s += svgRect(x + 17, y + 2, 2, 7, '#c9cfdf') + svgRect(x + 15, y + 4, 6, 1, '#c9cfdf') + svgRect(x + 15, y + 7, 6, 1, '#c9cfdf') + [[11, -1], [16, -4], [22, 0], [19, -7], [13, -6], [24, -5]].map(([dx, dy]) => svgRect(x + dx, y + dy, 2, 2, '#f3efe2')).join('');   // a spent spring, and bits of snowball
     } else s += `<g${b.mark[i] ? ' class="rattlebox"' : ''}>${svgSprite(x, y, 3, GIFT, pal)}</g>`;
   });
+  s += buddySvg({ cat: [4, 48, 2], pigeon: [92, 27, 1] });   // the cat keeping watch by the wall, or the pigeon perched on Regis's hand
   return svgScene('Regis behind three gift boxes on a rug: green, blue and plum'
     + (traps ? `, with snow on his face from ${traps === 1 ? 'one trap' : 'two traps'}` : '') + (b.done ? ', and the gold envelope rising out of one' : ''), s);
 }

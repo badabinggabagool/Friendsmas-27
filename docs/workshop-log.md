@@ -279,3 +279,11 @@ button round the screen is something the whole room can shout at.
 
 **Still to do outside the code.** The path map whiteboard doesn't have this room yet, or the
 Waiting Room's ticket from round 13. The map check lists both. I didn't write to the whiteboard.
+
+## Round 16: two small loose ends (Dec 17, 2026)
+
+**What changed.** Your cat or pigeon now shows up in the Stash too: the cat keeps watch by the wall,
+and the pigeon perches on Regis's hand while he picks a box. And the credits thank tonight's
+sponsor, Jackpot King Moving and Storage, "for moving the show along".
+
+**How to change it.** The `buddySvg({...})` call in `stashSvg()`, and `sponsor` in `[credits]`.

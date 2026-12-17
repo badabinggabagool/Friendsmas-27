@@ -931,6 +931,8 @@ tim.take: A newbie | as himself
 thanks: Special thanks
 # Only if you caught the boy in the red coat peeking. {n} is how many times, out of 4.
 peeked: Everyone on the couch who spotted the boy in the red coat | {n} of 4
+# Always: the ad in the Commercial Break.
+sponsor: Jackpot King Moving and Storage | for moving the show along
 audience: The studio audience | everyone you met tonight
 last: See you next Friendsmas.
 back: Back
