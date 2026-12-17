@@ -1411,6 +1411,8 @@ chat: pker: cyan: shake: sit
 kind: The sign kid
 title: The Warm-Up
 story: A few years on. You're nineteen, in a borrowed blazer, crouched just out of shot at somebody else's game show with an armful of signs. The host is Monty Silver, a legend with silver hair. Your whole job is to tell four hundred people what to feel, and when.
+# Added to the story after Ask a Hundred ([survey]).
+survey: You know his show by heart. You used to answer his questions from the living-room carpet, and say his sign-off into a hairbrush.
 start: Places
 more: ...
 sign: Applause
@@ -1963,6 +1965,9 @@ blooper.goose: The shed | the goose, uncut
 # The wrong signs he held up in The Warm-Up.
 blooper.warmup: The Warm-Up | {n} wrong signs, and one very patient floor manager
 blooper.warmup.one: The Warm-Up | one wrong sign, and one very patient floor manager
+# The strikes he got in Ask a Hundred.
+blooper.survey: Ask a Hundred | {n} big red X's, shouted at the TV from the carpet
+blooper.survey.one: Ask a Hundred | one big red X, shouted at the TV from the carpet
 # The snowball traps he opened in the Stash.
 blooper.stash: The Stash | {n} snowballs to the face, from traps you set yourself
 blooper.stash.one: The Stash | one snowball to the face, from a trap you set yourself
@@ -2268,7 +2273,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, snowballs: 0, detours: 0, route: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, surveyStrikes: 0, snowballs: 0, detours: 0, route: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -2315,7 +2320,7 @@ function show(){
   screenFor(S.phase)();
 }
 function newRun(){
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, snowballs: 0, detours: 0, route: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, surveyStrikes: 0, snowballs: 0, detours: 0, route: null, debug: !!S.debug };
   show();
 }
 
@@ -2509,6 +2514,7 @@ function screenCredits(){
   const bloopers = [].concat(S.soaked ? [words('credits.blooper.pond')] : [],
     S.goose ? [words('credits.blooper.goose')] : [],
     wrongSigns ? [plural('credits.blooper.warmup', wrongSigns)] : [],
+    S.surveyStrikes ? [plural('credits.blooper.survey', S.surveyStrikes)] : [],
     S.snowballs ? [plural('credits.blooper.stash', S.snowballs)] : [],
     S.detours ? [plural('credits.blooper.detours', S.detours)] : []);
   const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(S.tape ? [words('credits.tape.' + S.tape)] : [], words('credits.sponsor'), words('credits.makeup'), words('credits.prizes'), words('credits.audience'));
@@ -3229,7 +3235,7 @@ GAMES.feud = (t, ui) => {
   };
   const end = how => {
     onKey = null;
-    S.survey = score;
+    S.survey = score; S.surveyStrikes = strikes;
     ui.controls(`<button class="btn" id="smore" type="button">${words('survey.more')}</button>`);
     $('#smore').onclick = () => {
       st.open = ids.slice(); st.x = 0; st.done = true; draw();
@@ -3324,7 +3330,7 @@ GAMES.cue = (t, ui) => {
     focus($('#wmore'));
   };
   draw();
-  ui.say(t.story);
+  ui.say(t.story + (S.survey != null ? ' ' + words('warmup.survey') : ''));   // after Ask a Hundred, he knows this show
   ui.controls(`<button class="btn" id="wgo" type="button">${words('warmup.start')}</button>`);
   $('#wgo').onclick = ask;
   focus($('#wgo'));

@@ -1003,3 +1003,15 @@ the sign-off is the one he hears in person ten years later in The Warm-Up.
 
 **How to change it.** The words are in `[survey]` in script.js. The answers' numbers and which
 ones are on the board are in `SURVEY` in index.html; the picture is `surveySvg()`.
+
+## Round 67: he knows this show
+
+**What changed.** After Ask a Hundred, The Warm-Up's story adds that Regis knows Monty Silver's
+show by heart, from answering it on the carpet and saying the sign-off into a hairbrush. The
+strikes he got there show up in the credits' bloopers ("one big red X, shouted at the TV from the
+carpet").
+
+**Why.** The new room and The Warm-Up are ten years apart with the same host. Now the second one
+knows about the first.
+
+**How to change it.** `survey` in `[warmup]` and `blooper.survey` in `[credits]` of script.js.

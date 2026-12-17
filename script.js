@@ -814,6 +814,8 @@ chat: pker: cyan: shake: sit
 kind: The sign kid
 title: The Warm-Up
 story: A few years on. You're nineteen, in a borrowed blazer, crouched just out of shot at somebody else's game show with an armful of signs. The host is Monty Silver, a legend with silver hair. Your whole job is to tell four hundred people what to feel, and when.
+# Added to the story after Ask a Hundred ([survey]).
+survey: You know his show by heart. You used to answer his questions from the living-room carpet, and say his sign-off into a hairbrush.
 start: Places
 more: ...
 sign: Applause
@@ -1366,6 +1368,9 @@ blooper.goose: The shed | the goose, uncut
 # The wrong signs he held up in The Warm-Up.
 blooper.warmup: The Warm-Up | {n} wrong signs, and one very patient floor manager
 blooper.warmup.one: The Warm-Up | one wrong sign, and one very patient floor manager
+# The strikes he got in Ask a Hundred.
+blooper.survey: Ask a Hundred | {n} big red X's, shouted at the TV from the carpet
+blooper.survey.one: Ask a Hundred | one big red X, shouted at the TV from the carpet
 # The snowball traps he opened in the Stash.
 blooper.stash: The Stash | {n} snowballs to the face, from traps you set yourself
 blooper.stash.one: The Stash | one snowball to the face, from a trap you set yourself

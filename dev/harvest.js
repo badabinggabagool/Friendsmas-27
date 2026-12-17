@@ -222,7 +222,7 @@ module.exports = async function harvest(browser, file) {
         if (!(await p.$(`#controls [data-k=${k}]`))) break;
         await p.click(`#controls [data-k=${k}]`); rec(`survey ${name} ${k}`, await dlg());
       }
-      await p.click('#smore'); rec(`survey ${name} ending`, await dlg()); rec(`survey ${name} S.survey`, await p.evaluate(() => S.survey));
+      await p.click('#smore'); rec(`survey ${name} ending`, await dlg()); rec(`survey ${name} S.survey`, await p.evaluate(() => S.survey + ' points, ' + S.surveyStrikes + ' strikes'));
       if (name === 'clean') { await snap('survey end'); rec('survey ending controls', await ctl()); }
     };
     await play('clean', board);
@@ -252,6 +252,7 @@ module.exports = async function harvest(browser, file) {
     await jump('warmup'); await p.click('#wgo');
     for (const k of cues){ await p.click(`#controls [data-k=${k}]`); await p.click('#wmore'); }
     await p.click('#next'); await p.waitForTimeout(120); rec('pilot after the warm-up, six right', await dlg());
+    await jump('warmup'); await p.evaluate(() => { S.survey = 38; go('play'); }); rec('warmup start, after Ask a Hundred', await dlg());
   });
   await section('rerun', async () => {
     // The Rerun: misses until the hint, then every difference, on the left screen or the right
@@ -447,11 +448,11 @@ module.exports = async function harvest(browser, file) {
     await p.evaluate(() => { S.phoned = false; go('credits'); }); rec('credits, no phone call', await txt('#stage .credit'));
     await p.evaluate(() => { Object.assign(S, { buddy: 'cat', truck: 'king', mmo: 'keep', peeked: ['shed', 'vault'], visited: ['party', 'cave', 'laundro', 'kitchen'], pilot: [{ name: 'Gus', prize: 'a pie' }, { name: 'Tess', prize: 'a hug' }], letGo: true, goose: true, phoned: true, warmup: 2, tape: 'first' }); go('credits'); });
     rec('credits, cat, the Jackpot King, newbie kept the hat, 2 peeks, office party and laundromat, two contestants, let go, goose woken, phoned Joy, held up the signs, kept Episode 1', await txt('#stage'));
-    await p.evaluate(() => { Object.assign(S, { tape: null, soaked: true, goose: true, warmup: 5, snowballs: 2, detours: 3 }); go('credits'); });
-    rec('credits bloopers, soaked, goose, one wrong sign, two snowballs, three wrong turns', await p.evaluate(() => { const r = [...document.querySelectorAll('.roll > *')]; const i = r.findIndex(e => e.textContent === words('credits.bloopers')); return r.slice(i, -2).map(e => e.textContent).join(' / '); }));
-    await p.evaluate(() => { Object.assign(S, { soaked: false, goose: false, warmup: 0, snowballs: 1, detours: 1 }); go('credits'); });
-    rec('credits bloopers, six wrong signs, one snowball, one wrong turn', await p.evaluate(() => { const r = [...document.querySelectorAll('.roll > *')]; const i = r.findIndex(e => e.textContent === words('credits.bloopers')); return r.slice(i, -2).map(e => e.textContent).join(' / '); }));
-    await p.evaluate(() => { Object.assign(S, { warmup: null, snowballs: 0, detours: 0 }); go('credits'); });
+    await p.evaluate(() => { Object.assign(S, { tape: null, soaked: true, goose: true, warmup: 5, surveyStrikes: 2, snowballs: 2, detours: 3 }); go('credits'); });
+    rec('credits bloopers, soaked, goose, one wrong sign, two strikes, two snowballs, three wrong turns', await p.evaluate(() => { const r = [...document.querySelectorAll('.roll > *')]; const i = r.findIndex(e => e.textContent === words('credits.bloopers')); return r.slice(i, -2).map(e => e.textContent).join(' / '); }));
+    await p.evaluate(() => { Object.assign(S, { soaked: false, goose: false, warmup: 0, surveyStrikes: 1, snowballs: 1, detours: 1 }); go('credits'); });
+    rec('credits bloopers, six wrong signs, one strike, one snowball, one wrong turn', await p.evaluate(() => { const r = [...document.querySelectorAll('.roll > *')]; const i = r.findIndex(e => e.textContent === words('credits.bloopers')); return r.slice(i, -2).map(e => e.textContent).join(' / '); }));
+    await p.evaluate(() => { Object.assign(S, { warmup: null, surveyStrikes: 0, snowballs: 0, detours: 0 }); go('credits'); });
     rec('credits bloopers, none', await p.evaluate(() => { const r = [...document.querySelectorAll('.roll > *')]; const i = r.findIndex(e => e.textContent === words('credits.bloopers')); return r.slice(i, -2).map(e => e.textContent).join(' / '); }));
     await p.evaluate(() => { S.tape = 'last'; go('credits'); }); rec('credits, kept Episode 1000', await p.evaluate(() => [...document.querySelectorAll('.credit')].map(c => c.textContent).filter(t => t.startsWith('Archive')).join(' / ')));
     await p.evaluate(() => { S.tape = null; });
