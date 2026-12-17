@@ -1098,3 +1098,14 @@ the credits, which it had been missing.
 behind the rooms.
 
 **How to change it.** The comment block at the top of script.js.
+
+## Round 75: the same handwriting
+
+**What changed.** After Five Minutes to Air, the scorched cue card in the Vault adds: "It's the
+same handwriting as the six cards you dropped down the basement stairs, only neater. You never
+dropped a card again."
+
+**Why.** The Vault keeps something from each of his old shows: the wheel, the trophy, the APPLAUSE
+sign. The cue card was already there, so it carries the new room instead of adding more clutter.
+
+**How to change it.** `recipe.cue` in `[vault]` of script.js.

@@ -295,6 +295,8 @@ module.exports = async function harvest(browser, file) {
     // the Green Room, years later: he straightens the tie himself
     await jump('greenroom'); const tie = await p.evaluate(() => { S.cue = 0; return words('greenroom.tie'); });
     for (let i = 0; i < 40 && !(await p.$('#next')); i++){ const was = await dlg(); await p.click('#mpowder'); const now = await dlg(); if (now !== was && now.includes(tie)) rec('greenroom after the cue cards', now); }
+    // the Vault: the scorched cue card is in the same handwriting
+    await jump('vault'); await p.evaluate(() => { S.cue = 0; document.querySelector('[data-hot=recipe]').click(); }); await p.waitForTimeout(30); rec('vault recipe after the cue cards', await dlg());
     await p.evaluate(() => { S.cue = null; });
   });
   await section('pilot', async () => {

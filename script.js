@@ -1084,6 +1084,8 @@ status.done: All three memories are stirring. The mirror is waiting under its sh
 tie: A spare gold tie on a hook, still in its dry-cleaning bag from the studio.
 drawing: A crayon drawing of the Friendsmas table. Every chair has a name on it. At the end is one extra chair, pushed back from the table, with no name at all. You've seen it before, scrawled on a wall in the maze, at about the height of a small boy.
 recipe: A cue card from last Friendsmas. It says "And the grand prize goes to..." The rest is scorched.
+# After Five Minutes to Air, this is added to "recipe".
+recipe.cue: It's the same handwriting as the six cards you dropped down the basement stairs, only neater. You never dropped a card again.
 boxes: Three gift boxes, each wrapped with suspicious care. They can wait a minute.
 # The prize wheel from Regis's first show ([pilot]), in the corner. It isn't one of the three memories.
 wheel: The pizza-box prize wheel from your very first show, leaning in the corner. Somebody kept it all these years. The high five is still painted over BANKRUPT.

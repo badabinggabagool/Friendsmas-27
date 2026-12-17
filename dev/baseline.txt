@@ -551,6 +551,7 @@ cuecards one early ending: Six cards, back in order, back in your hand. You read
 cuecards one early S.cue: 1
 pilot after the cue cards: Thirty seconds later, a camera with a red light is pointed at you, and the basement smells like coffee. It's the first night of your very first show. The prize wheel is a pizza box on a broom handle. You painted it yourself.
 greenroom after the cue cards: The tie. The shoulders. The face looking back is tired. Tired is fine. Tired shows up on camera. You straighten the tie without being told. Somebody told you once, thirty seconds before your first show, and it stuck.
+vault recipe after the cue cards: A cue card from last Friendsmas. It says "And the grand prize goes to..." The rest is scorched. It's the same handwriting as the six cards you dropped down the basement stairs, only neater. You never dropped a card again.
 pilot title: The Pilot
 pilot eyebrow: Prize wheel
 pilot say: Years pass again. You're twenty-two, in a church basement that smells like coffee, and a camera with a red light is pointed at you. It's the first night of your very first show. The prize wheel is a pizza box on a broom handle. You painted it yourself.
