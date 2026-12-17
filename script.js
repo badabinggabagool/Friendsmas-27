@@ -1161,7 +1161,9 @@ audience.tim.take: In the middle of the row sits a kid you only half remember. H
 # Then a line if the golden monkey statue from the jungle is in your bag.
 audience.monkey: Down the row, the jaguar has spotted the golden monkey statue sticking out of your bag. It doesn't vote. It just stares.
 # Then a line for the three contestants from Regis's first show ([pilot]): {first}, {second} and {third} are their names.
-audience.pilot: At the very end of the row sit {first}, {second} and {third}, from the first show you ever hosted. They're clapping before anyone has even answered.
+audience.pilot: At the end of the row sit {first}, {second} and {third}, from the first show you ever hosted. They're clapping before anyone has even answered.
+# Then a line if Regis held up the signs in The Warm-Up ([warmup]).
+audience.monty: In the last seat sits Monty Silver, still silver, the man who said somebody ought to put you on camera. He doesn't vote. He's watching your face.
 audience.room: Room, it's your turn. Shout out your answer!
 # Phone a friend: one number, one call.
 phone: There is only one number saved in your phone. It just says Home. It rings twice.

@@ -901,3 +901,16 @@ finally see it: the one face in the big crowd you can make out is someone from t
 
 **How to change it.** `found.audience.fan` in `[rerun]` in script.js ({name} is the first
 `name` in `[pilot]`). The light and her face are drawn in `rerunScreen()` in index.html.
+
+## Round 59: Monty gets a line in the Finale
+
+**What changed.** Round 55 sat Monty Silver at the end of the Finale's audience row, but Ask the
+audience didn't mention him. Now it does: "In the last seat sits Monty Silver, still silver, the man
+who said somebody ought to put you on camera. He doesn't vote. He's watching your face." The Pilot's
+contestants' line now says "At the end of the row" instead of "At the very end", since Monty is
+past them.
+
+**Why.** The picture and the words should agree about who is in the room.
+
+**How to change it.** `audience.monty` in `[finale]` in script.js; it's added in `GAMES.finale`
+when `S.warmup` is set.
