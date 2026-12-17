@@ -1187,3 +1187,16 @@ the audience of three on the worst night of his career had her in it.
 
 **How to change it.** `fan.storm` in `[bigboard]` of script.js; the hats are `BLIZZ.people` in
 index.html.
+
+## Round 82: a look around the Blizzard Show
+
+**What changed.** In The Blizzard Show, the loading door, the 500 sign, the camera with its
+teleprompter, and the front row can each be tapped for a line. Looking around doesn't stop the
+clock on the teleprompter.
+
+**Why.** Same as the basement in Five Minutes to Air: the picture has things in it worth poking,
+and each line adds a little to the night (the stuck door, the sign ordered before the snow, three
+people who came anyway).
+
+**How to change it.** The `at.` lines in `[blizzard]` of script.js; the tap areas are `BLIZZ.hots`
+in index.html.

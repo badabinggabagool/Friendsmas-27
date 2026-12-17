@@ -344,7 +344,7 @@ module.exports = async function harvest(browser, file) {
     // The Blizzard Show: every right word, then every first fake, every second fake, and every line too late
     const lines = await p.evaluate(() => BLIZZ.lines);
     const play = async (name, choose) => {
-      await jump('blizzard'); if (name === 'right') { await snap('blizzard'); rec('blizzard start', await dlg()); rec('blizzard start controls', await ctl()); }
+      await jump('blizzard'); if (name === 'right') { await snap('blizzard'); rec('blizzard start', await dlg()); rec('blizzard start controls', await ctl()); for (const id of await p.evaluate(() => BLIZZ.hots.map(h => h.id))) { await p.click(`[data-hot=${id}]`); rec('blizzard look ' + id, await dlg()); } }
       await p.click('#bgo');
       for (const id of lines){
         if (name === 'right') rec('blizzard prompter ' + id, await txt('.prompter'));

@@ -1960,7 +1960,12 @@ GAMES.cards = (t, ui) => {
 const BLIZZ = {
   lines: ['open', 'prize', 'drive', 'hand', 'home', 'break'],
   seconds: 9,                                               // how long each line takes to scroll off the prompter
-  people: [[24, '#8a4a3a', '#d83a3a'], [54, '#3a5a8a', '#52b788'], [104, '#5a5a66', '#ffd166']]   // the three in the front row: x, coat, hat
+  people: [[24, '#8a4a3a', '#d83a3a'], [54, '#3a5a8a', '#52b788'], [104, '#5a5a66', '#ffd166']],   // the three in the front row: x, coat, hat
+  hots: [                                                                                  // things to tap, each with its "at." line; a look doesn't stop the clock
+    { id: 'door',     label: 'Loading door',          l: 1.9,  t: 20, w: 20, h: 52 },
+    { id: 'sign',     label: '500 sign',              l: 37.5, t: 3,  w: 25, h: 14 },
+    { id: 'prompter', label: 'Camera and teleprompter', l: 66, t: 31, w: 28, h: 41 },
+    { id: 'row',      label: 'Front row',             l: 10,   t: 73, w: 60, h: 27 }]
 };
 const BLIZZ_FLAKES = Array.from({ length: 46 }, (_, i) => [(i * 37 + 11) % 160, (i * 53 + 7) % 100]);
 function blizzardSvg(st){
@@ -1991,7 +1996,7 @@ function blizzardSvg(st){
 GAMES.prompter = (t, ui) => {
   const st = { at: 0, slips: 0, late: 0, done: false };
   let timer = null, picks = [];
-  const draw = () => drawScene(ui, blizzardSvg(st), [], () => {});
+  const draw = () => drawScene(ui, blizzardSvg(st), BLIZZ.hots, id => ui.say(words('blizzard.at.' + id)));
   const stop = () => { clearInterval(timer); timer = null; };
   const next = () => {
     ui.controls(`<button class="btn" id="bnext" type="button">${words('blizzard.more')}</button>`);

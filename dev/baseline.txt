@@ -614,6 +614,10 @@ blizzard controls: Roll camera
 blizzard scene: 500
 blizzard start: Years pass. You're thirty-four, and tonight is show number five hundred. The blizzard of the decade has shut the whole city down, so the studio audience is three people in their coats. The loading door is stuck open, and the snow is blowing straight onto the teleprompter. The words are icing over as they scroll.
 blizzard start controls: Roll camera
+blizzard look door: The loading door has been stuck open since the first flake. Two stagehands tried. The snow won.
+blizzard look sign: Five hundred, in light bulbs. Somebody ordered it months ago, before anybody knew about the snow.
+blizzard look prompter: The teleprompter glass. Frost creeps in from the edges every time the wind comes through the door.
+blizzard look row: Three people in coats and hats, the whole studio audience. They came anyway.
 blizzard prompter open: Good evening, and welcome to number five hundred!
 blizzard right open: RegisGood evening, and welcome to show number five hundred!Three people in coats clap. One of them has mittens on, so it sounds like two and a half.
 blizzard prompter prize: Tonight, one lucky contestant drives home in a brand-new !

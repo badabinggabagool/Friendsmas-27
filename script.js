@@ -1040,6 +1040,12 @@ good.break: The red light blinks off. The floor manager gives you a thumbs-up wi
 oops.break: The red light blinks off. For once, the timing is perfect.
 oops.break: Somewhere in the building, a dog barks back. You have a co-host now.
 
+# Tap around the studio at any time. A look doesn't stop the clock.
+at.door: The loading door has been stuck open since the first flake. Two stagehands tried. The snow won.
+at.sign: Five hundred, in light bulbs. Somebody ordered it months ago, before anybody knew about the snow.
+at.prompter: The teleprompter glass. Frost creeps in from the edges every time the wind comes through the door.
+at.row: Three people in coats and hats, the whole studio audience. They came anyway.
+
 # Too late: the line scrolls off before you pick. One each time, in order.
 late: The line scrolls off the top before you can read it. You fill the gap with a joke about the weather. Everyone laughs. The weather doesn't.
 late: Gone again. You tell the camera the prompter has frozen solid, which is true, and the front row cheers you on.
