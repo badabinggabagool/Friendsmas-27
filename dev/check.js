@@ -95,8 +95,7 @@ async function checkScript(browser){
     // lines the code finds by a pattern instead of by name
     const used = new Set(named), sec = n => SCRIPT.sections[n] || [], QUIZ = ['question', 'option', 'right', 'wrong'];
     ROOMS.concat(TEST_ROOMS).forEach(t => sec(t.id).forEach(({ key }) => { if (ROOM_KEYS.includes(key) || QUIZ.includes(key)) used.add(t.id + '.' + key); }));
-    Object.entries(DEST).forEach(([id, d]) => ['title', 'tease'].concat(d.dead ? ['intro', 'exit', 'exit.cat', 'exit.pigeon'].concat(d.hots.map(h => h.id)) : [])
-      .forEach(k => used.add(id + '.' + k)));
+    Object.keys(DEST).forEach(id => ['title', 'tease', 'look'].forEach(k => used.add(id + '.' + k)));
     Object.values(MAZE_DEAD_ENDS).forEach(k => used.add('maze.' + k));
     sec('rooftop.scene').forEach(({ key }) => used.add('rooftop.scene.' + key));
     sec('voices').forEach(({ key }) => used.add('voices.' + key));
@@ -168,15 +167,12 @@ const PLAYERS = {
   },
   async portal(g, t, run){
     const p = g.page;
-    if (!run.portals++){                            // first visit: a dead end, then the cave and the yeti
+    if (!run.portals++){                            // first visit: a dead end and back out, then the cave
       await p.click('[data-hot=party]'); await p.click('#enter'); await p.click('#back');
-      await p.click('[data-hot=cave]'); await p.click('#enter'); await p.click('[data-hot=tunnel]'); await p.keyboard.press('1');
+      await p.click('[data-hot=cave]'); await p.click('#enter');
       return;
     }
-    await p.click('[data-hot=kitchen]'); await p.click('#enter'); await p.click('[data-hot=oven]');   // then the pattern game
-    await p.waitForSelector('.pad:not([disabled])');
-    const seq = await p.evaluate(() => Math.floor(Math.random() * 4));   // Math.random is fixed in these runs
-    for (let i = 0; i < 4; i++) await p.click(`.pad--${seq}`);
+    await p.click('[data-hot=kitchen]'); await p.click('#enter');   // second visit: the kitchen
   },
   async dating(g, t, run){
     const p = g.page;
@@ -364,8 +360,10 @@ async function checkEdit(browser){
   const [ci] = find('shed', 'crate.again'), crate = value(ci); lines[ci] = 'crate.again:    ' + crate + '   ';   // sloppy spacing
   const scene = lines.findIndex(l => l.trim() === '[rooftop.scene]');      // capitals, and a new first line
   lines[scene] = '[Rooftop.Scene]\nnarrator: A brand new opening line.';
-  const [pi] = find('waiting', 'plant'), plant = value(pi);                // a capital key, and an extra line
-  lines[pi] = 'Plant: ' + plant + '\nplant: The fern again. Still a fern.';
+  const [li] = find('waiting', 'look'), look = value(li);                  // a capital key
+  lines[li] = 'Look: ' + look;
+  const talk = find('triviaroom', 'talk');                                 // an extra line on the end of a list
+  lines[talk[talk.length - 1]] += '\ntalk: One more line, just for the check.';
   const [ni] = find('voices', 'joy'); lines[ni] = 'joy: Hinata';           // rename the speaker
   const [di] = find('shed', 'door'), door = value(di); lines[di] = 'door: regis.thinks: ' + door;   // say who is talking
   const [vi] = find('voices', 'regis.thinks'), thinking = value(vi);
@@ -385,6 +383,8 @@ async function checkEdit(browser){
   await g.jump('triviaroom');
   expect('edit', "a room's background setting shows its picture", await p.$('#scene img.bgimg[src="trivia-room.png"]'), await p.evaluate(() => document.getElementById('scene').innerHTML.slice(0, 200)));
   for (let n = 0; n < 10 && await p.$('#more'); n++) await p.click('#more');   // through the talk to the question
+  expect('edit', 'a line added to the end of a list plays last, here beside the question',
+    (await g.txt('#dialog .dialog__words')) === 'One more line, just for the check.', await say());
   await p.keyboard.press(String(now + 1));
   expect('edit', 'moving the * changes the right answer', (await g.txt('#dialog .dialog__words')).startsWith(win), await say());
   expect('edit', 'an added question block is asked next', (await say()).includes('What falls in winter?') && (await g.txt('#controls')).includes('Leaves'), await say());
@@ -404,10 +404,8 @@ async function checkEdit(browser){
   expect('edit', 'section names ignore capitals, and a new first line plays first', (await g.txt('#vntext')) === 'A brand new opening line.', await g.txt('#vntext'));
   for (let i = 0; i < 10 && !(await g.txt('#vnname')); i++){ await p.click('#vnbox'); await p.waitForTimeout(80); }
   expect('edit', 'a renamed speaker shows on her name tag', (await g.txt('#vnname')) === 'Hinata', await g.txt('#vnname'));
-  await g.jump('waiting');
-  await p.click('[data-hot="plant"]'); await p.waitForTimeout(50); const first = await say();
-  await p.click('[data-hot="plant"]'); await p.waitForTimeout(50);
-  expect('edit', 'line names ignore capitals, and an added line plays on the next tap', first === plant && (await say()) === 'The fern again. Still a fern.', first + ' / ' + await say());
+  await g.jump('waiting'); await p.waitForTimeout(50);
+  expect('edit', 'line names ignore capitals', (await say()) === look, await say());
   const other = g.problems.filter(w => !w.includes('shed.window') && !w.includes('trivia-room.png'));
   expect('edit', 'no other errors or warnings', !other.length, other.join('\n'));
   await g.ctx.close();

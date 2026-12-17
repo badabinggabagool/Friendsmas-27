@@ -154,7 +154,6 @@ input::placeholder{color:#7482b8}
 
 /* dead ends, once explored */
 .deadlist{color:#ff8fa0;font-size:.9rem}
-.stamp{position:absolute;top:7%;right:4%;z-index:2;padding:.05rem .55rem;font-family:var(--font-display);font-size:1.7rem;line-height:1.1;color:var(--berry);background:rgba(18,22,43,.88);border:3px solid var(--berry);transform:rotate(7deg);pointer-events:none}
 
 /* dating sim: no pixels in here. A painted scene that fills the frame, rounded type, soft panels */
 #app.vn-mode{max-width:60rem;padding:0;gap:0}
@@ -238,21 +237,10 @@ input::placeholder{color:#7482b8}
 .flashin .room{animation:flashin .8s steps(6)}
 @keyframes flashin{0%{filter:sepia(.9) brightness(5)}100%{filter:sepia(.9) saturate(.75) contrast(1.05) brightness(1)}}
 
-/* dialogue choices, memory pads, code lock */
+/* dialogue choices */
 .choices{display:grid;gap:.1rem}
 .choices--two{grid-template-columns:1fr 1fr}
 .choices .btn{font-family:var(--font-body);font-size:1.05rem;line-height:1.25;min-height:2.6rem;padding:.5rem .8rem}
-.pads{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;width:min(100%,18.5rem);padding:.8rem;background:#3a3f5c;box-shadow:inset 0 0 0 4px #565c75,inset 0 0 0 6px #2a2e45}
-.pad{position:relative;aspect-ratio:1;border:0;border-radius:0;padding:.55rem;background:#efe2c6;font-family:var(--font-display);font-size:1.15rem;color:#6b3f1d;cursor:pointer;filter:brightness(.5)}
-.pad .spr{width:100%;height:100%;transition:transform .08s steps(2)}
-.pad__n{position:absolute;left:.3rem;top:.1rem}
-.pad--0{--ice:var(--ember)}.pad--1{--ice:var(--pine)}.pad--2{--ice:#6fc3e8}.pad--3{--ice:var(--berry)}
-.pads.live .pad,.pad.lit{filter:none}
-.pad.lit{background:#fff7e0;box-shadow:0 0 0 4px var(--ice),0 0 1.6rem var(--ice)}
-.pad.lit .spr{transform:scale(1.12)}
-.lock{display:grid;grid-template-columns:repeat(3,1fr);gap:.1rem}
-.lock .btn{flex-direction:column;align-items:center;gap:.3rem;font-size:1.1rem;padding:.5rem .3rem}
-.lock .num{font-size:1.6rem}
 
 /* boxes */
 .boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;width:100%;max-width:30rem;align-items:end}
@@ -587,11 +575,6 @@ const GIFT_OPEN = [
   '.GGGGyyGGGG.','.GGGGyyGGGG.','.GGGGyyGGGG.','.GGGGyyGGGG.'];
 
 const STAR = ['...y...','..yyy..','yyyyyyy','.yyyyy.','..yyy..','.yy.yy.','.y...y.'];
-const YETI = [
-  '....wwwwwwww....','...wwwwwwwwww...','..wwwbbbbbbwww..','..wwbkbbbbkbww..',
-  '..wwbbbbbbbbww..','..wwbbkkkkbbww..','...wwbbbbbbww...','.wwwwwwwwwwwwww.',
-  'wwwwwwwwwwwwwwww','wwwwwwwwwwwwwwww','www.wwwwwwww.www','www.wwwwwwww.www',
-  'bb..wwwwwwww..bb','....wwwwwwww....','....www..www....','...bbbb..bbbb...'];
 
 const SPARK = ['..b..','.bwb.','bwwwb','.bwb.','..b..'];
 const COIN = ['..yyy..','.yyyyy.','yywyyyy','yywyyyy','yyyyyyy','.yyyyy.','..yyy..'];
@@ -1065,7 +1048,6 @@ function debugRooms(){
   const places = [];
   Object.keys(DEST).forEach(id => {
     places.push({ id, from: ROOMS[portals[0]].id, label: DEST[id].title + (DEST[id].dead ? ' (dead end)' : ''), room: portals[0], jump: { place: id } });
-    if (id === 'cave') places.push({ id: 'den', from: 'cave', label: words('den.title'), room: portals[0], jump: { place: 'den' } });
   });
   return [
     { name: 'The main path, in order', rooms: ROOMS.map((t, i) => ({
@@ -1101,7 +1083,7 @@ function debugGo(entry){
   }
   const at = entry.room, vault = ROOMS.findIndex(t => t.type === 'vault');
   const shards = ROOMS.filter((t, i) => t.type === 'portal' && i < at).length;            // shards you would have by now
-  const going = entry.jump && (entry.jump.place === 'den' ? 'cave' : entry.jump.place);
+  const going = entry.jump && entry.jump.place;
   const visited = Object.keys(DEST).filter(id => !DEST[id].dead && id !== going).slice(0, shards);
   S = Object.assign(arrive, { phase: 'play', room: at, shards, visited, known: at > vault, self: at > vault ? 'guest' : null });
   debugJump = entry.jump || null;
@@ -1524,11 +1506,12 @@ const BUDDY = {
 
 /* =========================================================================
    THE PORTAL ROOM. A point-and-click hub that branches. The player tunes the
-   portal with a rune stone and steps through to one of three places. Each
-   place leads on to something different, and each ends with a star shard.
-   The portal room is in ROOMS twice, so the group sees two of the three places.
-   To add a place: add it to DEST with a play(ui) function and a rune stone,
-   and give it a section in the script with at least a title and a tease.
+   portal with a rune stone and steps through. Each place behind it is a quick
+   look: its picture, one line, and the way out, with nothing to tap. Three are
+   real, and each sends you on with a star shard; the other three are dead ends.
+   The portal room is in ROOMS twice, so the group sees two of the three real places.
+   To add a place: add it to DEST with a rune stone and a picture (svg), and give
+   it a section in the script with a title, a tease and its one line, "look".
    ========================================================================= */
 const PORTAL_FOG = ['#2a2648', '#342f58', '#3f396b'];
 const CROSS = ['x...x', '.x.x.', '..x..', '.x.x.', 'x...x'];
@@ -1596,15 +1579,19 @@ GAMES.portal = (t, ui) => {
     const d = DEST[tuned];
     S.visited.push(tuned);
     ui.title(d.title);
-    if (!d.dead) return d.play(ui);
-    // a dead end: look around, come back, and the same player picks again
-    S.detours++;
-    deadEnd(ui, d, () => {
+    drawScene(ui, d.svg(), [], () => {});                 // the place's picture, with nothing in it to tap
+    if (!d.dead) return leave(ui, d.look);                 // a real place: one look, and on with its star shard
+    S.detours++;                                           // a dead end: one look, then back to pick another rune
+    ui.say(d.look);
+    ui.controls(`<button class="btn btn--alt" id="back">${words('places.back')}</button>`);
+    const back = $('#back');
+    back.onclick = () => {
       tuned = null;
       ui.title(t.title);
       draw();
-      ui.say(words('portal.returned', { exit: d.exit + (d.aside[S.buddy] ? ' ' + d.aside[S.buddy] : '') }));
-    });
+      ui.say(words('portal.returned'));
+    };
+    focus(back);
   };
   const draw = () => {
     drawScene(ui, hubSvg(tuned), HUB_HOTS.concat(runeHots()), tap);
@@ -1624,7 +1611,6 @@ GAMES.portal = (t, ui) => {
   draw();
   ui.say(t.story + (S.buddy && S.room === FIRST_PORTAL ? ' ' + BUDDY[S.buddy].arrive : ''));
   if (debugJump && debugJump.place){                                                                    // debug: straight through the portal
-    if (debugJump.place === 'den'){ S.visited.push('cave'); return yetiDen(ui); }
     tuned = debugJump.place;
     enter();
   }
@@ -1632,11 +1618,11 @@ GAMES.portal = (t, ui) => {
 
 /* =========================================================================
    DEAD ENDS. Three more rune stones that look as real as the others. Each
-   leads somewhere with a scene going on, plenty to look at, and nothing of
+   leads somewhere with a scene going on, one line about it, and nothing of
    any use. Stepping back out does not use up the visit: the player lands in
    the portal room again and tunes a different rune.
-   To add one: give it dead: true, a picture and hotspots, then a section in
-   the script with its title, tease, intro, exit lines and a line per hotspot.
+   To add one: give it dead: true, a rune stone and a picture, then a section
+   in the script with its title, tease and look.
    ========================================================================= */
 const svgText = (x, y, size, fill, text) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" fill="${fill}" style="font-family:var(--font-display)">${text}</text>`;
 const PENGUIN = [
@@ -1647,16 +1633,6 @@ Object.assign(DEST, {
   waiting: {
     dead: true, rune: 'Hourglass rune stone', x: 30, y: 80,
     glyph: ['xxxxx', '.xxx.', '..x..', '.xxx.', 'xxxxx'], colors: ['#6b6243', '#d9c98f', '#f3efe2'],
-    hots: [
-      { id: 'machine',  label: 'Ticket machine',   l: 3.5,  t: 29, w: 13,   h: 38 },
-      { id: 'clock',    label: 'Clock',            l: 16,   t: 11, w: 11,   h: 18 },
-      { id: 'sign',     label: 'Now serving sign', l: 33.5, t: 9,  w: 33,   h: 22 },
-      { id: 'snowman',  label: 'Waiting snowman',  l: 20.5, t: 38, w: 11,   h: 26 },
-      { id: 'puddle',   label: 'Puddle on a chair', l: 45.5, t: 47, w: 11,  h: 25 },
-      { id: 'sleeper',  label: 'Sleeping snowman', l: 58,   t: 38, w: 11,   h: 26 },
-      { id: 'window',   label: 'Service window',   l: 72,   t: 11, w: 25,   h: 37 },
-      { id: 'plant',    label: 'Plant',            l: 85.5, t: 54, w: 10.5, h: 32 }
-    ],
     svg: () => {
       let s = svgRect(0, 0, 160, 64, '#cdbf9c') + svgRect(0, 0, 160, 5, '#b3a583') + svgRect(0, 42, 160, 2, '#b3a583') + svgRect(0, 44, 160, 20, '#c2b48f');
       s += svgRect(0, 64, 160, 36, '#7d8a8a') + svgRect(0, 64, 160, 1, '#5f6b6b');
@@ -1687,14 +1663,6 @@ Object.assign(DEST, {
   party: {
     dead: true, rune: 'Party hat rune stone', x: 82, y: 80,
     glyph: ['..x..', '..x..', '.xxx.', '.xxx.', 'xxxxx'], colors: ['#8a2a5c', '#ff5fa2', '#ffd6ea'],
-    hots: [
-      { id: 'banner',   label: 'Banner',       l: 18.5, t: 13, w: 63,   h: 17 },
-      { id: 'cake',     label: 'Cake',         l: 6,    t: 45, w: 15.5, h: 16 },
-      { id: 'punch',    label: 'Punch bowl',   l: 22,   t: 43, w: 13.5, h: 18 },
-      { id: 'singer',   label: 'Singing penguin', l: 42, t: 49, w: 18.5, h: 32 },
-      { id: 'copier',   label: 'Photocopier',  l: 72.5, t: 29, w: 25,   h: 21 },
-      { id: 'accounts', label: 'Two penguins talking', l: 70, t: 56, w: 29.5, h: 28 }
-    ],
     svg: () => {
       const pp = { k: '#1b1e33', w: '#f3efe2', o: '#ff9547', r: '#e5546a' };
       let s = svgRect(0, 0, 160, 62, '#3d4f7a') + svgRect(0, 62, 160, 38, '#4a3f5c') + svgRect(0, 61, 160, 2, '#2a304b');
@@ -1723,15 +1691,6 @@ Object.assign(DEST, {
   laundro: {
     dead: true, rune: 'Ring rune stone', x: 132, y: 70,
     glyph: ['.xxx.', 'x...x', 'x.x.x', 'x...x', '.xxx.'], colors: ['#2f7d68', '#7fe0c0', '#dffaf0'],
-    hots: [
-      { id: 'sign',    label: 'Neon sign',          l: 3,    t: 4,    w: 30,   h: 15 },
-      { id: 'board',   label: 'Lost and found board', l: 16.5, t: 20, w: 17,   h: 16 },
-      { id: 'ghost',   label: 'Someone folding',    l: 8.5,  t: 36.5, w: 23.5, h: 25 },
-      { id: 'washer',  label: 'Washing machine',    l: 35,   t: 23,   w: 16.5, h: 38 },
-      { id: 'dryer',   label: 'Dryer',              l: 52.5, t: 23,   w: 16.5, h: 38 },
-      { id: 'broken',  label: 'Machine with signs on it', l: 70, t: 23, w: 16.5, h: 38 },
-      { id: 'vending', label: 'Vending machine',    l: 88,   t: 17,   w: 11.5, h: 44 }
-    ],
     svg: () => {
       let s = svgRect(0, 0, 160, 60, '#9ed3c0');
       for (let x = 10; x < 160; x += 10) s += svgRect(x, 0, 1, 60, '#8cc4b0');
@@ -1761,56 +1720,23 @@ Object.assign(DEST, {
 });
 
 /* Every place's words are in the script, in a section named after the place: [kitchen], [waiting]
-   and so on. A dead end's lines are listed under the names of the things you can tap. */
+   and so on. Each has its title, the tease the portal shows when its rune stone is picked, and
+   "look", the one line you get when you step inside. */
 Object.keys(DEST).forEach(id => {
   const d = DEST[id];
   d.title = words(id + '.title');
   d.tease = words(id + '.tease');
-  if (!d.dead) return;
-  d.intro = words(id + '.intro');
-  d.exit = words(id + '.exit');
-  d.aside = { cat: words(id + '.exit.cat'), pigeon: words(id + '.exit.pigeon') };
-  d.look = {};
-  d.hots.forEach(h => { d.look[h.id] = wordList(id + '.' + h.id); });
+  d.look = words(id + '.look');
 });
 
-/* Run a dead end: look at things, read the lines, step back out. Nothing here changes the game. */
-function deadEnd(ui, d, back){
-  const taps = {};
-  const status = () => {
-    const seen = Object.keys(taps).length;
-    if (seen < d.hots.length){ $('#deadmsg').textContent = words('places.looked', { seen, total: d.hots.length }); return; }
-    $('#deadmsg').textContent = words('places.done');
-    $('#back').textContent = words('places.back.dead');
-    if (!$('.stamp')) $('.roomwrap').insertAdjacentHTML('beforeend', `<span class="stamp">${words('places.stamp')}</span>`);
-  };
-  const tap = id => {
-    const lines = d.look[id], n = taps[id] || 0;
-    taps[id] = n + 1;
-    ui.say(lines[Math.min(n, lines.length - 1)]);
-    status();
-  };
-  drawScene(ui, d.svg(), d.hots, tap);
-  ui.controls(`<p class="muted" id="deadmsg"></p><button class="btn btn--alt" id="back">${words('places.back')}</button>`);
-  $('#back').onclick = back;
-  status();
-  ui.say(d.intro);
-}
-
-/* Leave a place with its star shard. Every visit ends with one, however it went. */
+/* Leave a real place with its star shard. */
 function leave(ui, text){
   S.shards++; renderHud();
   ui.finish(text + (' ' + words('places.shard')));
 }
-const HINT = `<p class="muted">${words('places.hint')}</p>`;
 
-/* --- Place 1: the kitchen. Exploring pays off (cocoa heals), the oven leads to a memory game. --- */
-const KITCHEN_HOTS = [
-  { id: 'oven', label: 'Oven',          l: 7,    t: 30, w: 29,   h: 43 },
-  { id: 'mug',  label: 'Mug of cocoa',  l: 44,   t: 32, w: 14,   h: 28 },
-  { id: 'jar',  label: 'Cookie jar',    l: 70.5, t: 29, w: 15.5, h: 29 }
-];
-function kitchenSvg(k){
+/* --- Place 1: the kitchen, with a star shard baking in the oven. --- */
+function kitchenSvg(){
   let s = svgRect(0, 0, 160, 62, '#5c3b33') + svgRect(0, 26, 160, 2, '#e9b872') + svgRect(0, 30, 160, 1, '#7a4d2c');
   for (let y = 62, r = 0; y < 100; y += 10, r++) for (let x = 0, c = 0; x < 160; x += 10, c++) s += svgRect(x, y, 10, 10, (r + c) % 2 ? '#c98e4f' : '#e9c9a0');
   s += svgRect(0, 61, 160, 2, '#3a2218');
@@ -1823,99 +1749,18 @@ function kitchenSvg(k){
   s += svgRect(20, 47, 28, 20, '#1b1e33') + svgRect(22, 49, 24, 16, '#b8551e') + svgRect(24, 51, 20, 12, '#5a2414') + svgSprite(31, 54, 1, STAR);
   // counter
   s += svgRect(64, 54, 84, 5, '#a9793f') + svgRect(66, 59, 80, 13, '#7d5528') + svgRect(66, 59, 80, 1, '#5a4130') + svgRect(104, 60, 1, 12, '#5a4130');
-  // cocoa mug
+  // cocoa mug, still steaming
   s += svgRect(76, 44, 10, 10, '#f3efe2') + svgRect(86, 46, 3, 1, '#f3efe2') + svgRect(88, 47, 1, 4, '#f3efe2') + svgRect(86, 51, 3, 1, '#f3efe2');
-  s += k.mug ? svgRect(77, 45, 8, 2, '#a9bfe6')
-             : svgRect(77, 45, 8, 2, '#7a4d2c') + `<g class="steam">${svgRect(78, 38, 1, 3, '#a9bfe6') + svgRect(81, 36, 1, 4, '#a9bfe6') + svgRect(84, 39, 1, 3, '#a9bfe6')}</g>`;
+  s += svgRect(77, 45, 8, 2, '#7a4d2c') + `<g class="steam">${svgRect(78, 38, 1, 3, '#a9bfe6') + svgRect(81, 36, 1, 4, '#a9bfe6') + svgRect(84, 39, 1, 3, '#a9bfe6')}</g>`;
   // cookie jar
   s += svgRect(117, 38, 16, 16, '#a9bfe6') + svgRect(119, 40, 2, 10, '#d7f2ff') + svgRect(116, 35, 18, 3, '#e5546a') + svgRect(122, 33, 6, 2, '#e5546a') + svgRect(121, 50, 3, 2, '#c98e4f') + svgRect(127, 51, 2, 1, '#c98e4f');
   return svgScene('A kitchen: an oven, a mug of cocoa and a cookie jar', s);
 }
-DEST.kitchen.play = ui => {
-  const k = { mug: false };
-  const draw = () => drawScene(ui, kitchenSvg(k), KITCHEN_HOTS, tap);
-  const tap = id => {
-    if (id === 'jar'){
-      if (k.jar) return ui.say(words('kitchen.jar.again'));
-      if (S.buddy !== 'cat') return ui.say(words('kitchen.jar'));
-      k.jar = true;
-      return ui.say(words('kitchen.jar.cat'));
-    }
-    if (id === 'mug'){
-      if (k.mug) return ui.say(words('kitchen.mug.again'));
-      k.mug = true; draw();
-      return ui.say(words('kitchen.mug'));
-    }
-    if (id === 'oven'){
-      ui.say(words('kitchen.oven'));
-      cookieGame(ui, ok => leave(ui, ok
-        ? words('kitchen.win')
-        : words('kitchen.lose')));                    // a wrong beep costs no heart
-    }
-  };
-  draw();
-  ui.controls(HINT);
-  ui.say(words('kitchen.intro'));
-};
+DEST.kitchen.svg = kitchenSvg;
 
-const COOKIES = [   // the oven game's four pads: a star, a tree, a snowflake and a heart, each iced in its pad's colour
-  ['................','................','.......dd.......','.......dd.......','......diid......','......diid......','ddddddiiiidddddd','.diiiiiiiiiiiid.','..ddiiiwwiiidd..','....diiiiiid....','....diiiiiid....','....diiiiiid....','....diiddiid....','....ddd..ddd....','...dd......dd...','................'],   // star
-  ['................','.......dd.......','.......dd.......','......dccd......','......dccd......','.....dcwicd.....','.....dciicd.....','....dciiiicd....','....dciiiwcd....','...dciwiiiicd...','...dciiiiiicd...','..dccciiiicccd..','..ddddciicdddd..','......dccd......','......dccd......','......dddd......'],   // tree
-  ['.......dd.......','....dddccddd....','...dccciicccd...','..dciiiiiiiicd..','.dciiiiwwiiiicd.','.dciiwiwwiwiicd.','.dciiiwwwwiiicd.','dciiwwwwwwwwiicd','dciiwwwwwwwwiicd','.dciiiwwwwiiicd.','.dciiwiwwiwiicd.','.dciiiiwwiiiicd.','..dciiiiiiiicd..','...dccciicccd...','....dddccddd....','.......dd.......'],   // snowflake
-  ['................','..ddddd..ddddd..','.dcccccddcccccd.','.dciiiicciiiicd.','dciiwwiiiiiiiicd','dciiwiiiiiiiiicd','.dciiiiiiiiiicd.','.dciiiiiiiiiicd.','.dciiiiiiiiiicd.','..dciiiiiiiicd..','...dciiiiiicd...','....dcciiccd....','.....ddccdd.....','.......dd.......','................','................']   // heart
-];
-const ICING = ['#ff9547', '#52b788', '#6fc3e8', '#e5546a'];
-/* Memory game: watch four flashes, then repeat them. Calls done(true or false). The pads are four iced
-   cookies on a baking tray, told apart by shape as well as colour. */
-function cookieGame(ui, done){
-  const seq = Array.from({ length: 4 }, () => Math.floor(Math.random() * 4));
-  const label = ['Star cookie', 'Tree cookie', 'Snowflake cookie', 'Heart cookie'];
-  ui.scene(`<div class="pads">${[0, 1, 2, 3].map(i => `<button class="pad pad--${i}" data-p="${i}" aria-label="${label[i]}, ${i + 1}" disabled>${spr(COOKIES[i], { d: '#6b3f1d', c: '#c98e4f', i: ICING[i], w: '#fffbe0' })}<span class="pad__n">${i + 1}</span></button>`).join('')}</div>`);
-  ui.controls(`<p class="muted" id="padmsg">${words('kitchen.watch')}</p>`);
-  const pads = [...document.querySelectorAll('.pad')];
-  const flash = (i, ms) => { pads[i].classList.add('lit'); later(() => pads[i].classList.remove('lit'), ms); };
-  let step = 0, input = false, encore = S.buddy === 'pigeon';
-  const play = () => {
-    input = false; step = 0;
-    pads.forEach(p => { p.disabled = true; });
-    $('.pads').classList.remove('live');
-    seq.forEach((p, n) => later(() => flash(p, 420), 800 + n * 650));
-    later(() => {
-      input = true;
-      pads.forEach(p => { p.disabled = false; });
-      $('.pads').classList.add('live');
-      ui.controls(`<p class="muted" id="padmsg">${words('kitchen.yourturn')}</p>${encore ? `<button class="btn btn--alt" id="encore">${words('kitchen.encore')}</button>` : ''}`);
-      const again = $('#encore');
-      if (again) again.onclick = () => {
-        encore = false;
-        ui.controls(`<p class="muted" id="padmsg">${words('kitchen.encore.go')}</p>`);
-        play();
-      };
-      focus(pads[0]);
-    }, 800 + seq.length * 650);
-  };
-  play();
-  const press = i => {
-    if (!input) return;
-    flash(i, 180);
-    if (i !== seq[step]){ input = false; return done(false); }
-    step++;
-    if (step === seq.length){ input = false; return done(true); }
-    $('#padmsg').textContent = words('kitchen.progress', { n: step, total: seq.length });
-  };
-  pads.forEach(p => { p.onclick = () => press(+p.dataset.p); });
-  onKey = e => { const n = +e.key; if (n >= 1 && n <= 4) press(n - 1); };
-}
-
-/* --- Place 2: the ice cave. Nothing to win here, but the tunnel leads deeper, to a second place. --- */
-const CAVE_HOTS = [
-  { id: 'icicles', label: 'Icicles',     l: 0,    t: 0,  w: 100,  h: 21 },
-  { id: 'tunnel',  label: 'Tunnel',      l: 37.5, t: 36, w: 27.5, h: 34 },
-  { id: 'fish',    label: 'Frozen fish', l: 72.5, t: 37, w: 19,   h: 22 },
-  { id: 'pile',    label: 'Snow pile',   l: 6,    t: 60, w: 23,   h: 18 }
-];
+/* --- Place 2: the ice cave, with a yeti snoring somewhere down the tunnel. --- */
 const ZZZ = ['zzzzz', '...z.', '..z..', '.z...', 'zzzzz'];
-function caveSvg(c = {}){
+function caveSvg(){
   let s = svgRect(0, 0, 160, 100, '#1f3a5f') + svgRect(0, 0, 160, 6, '#18304f');
   s += svgRect(6, 30, 14, 20, '#25456f') + svgRect(40, 44, 10, 14, '#25456f') + svgRect(140, 28, 12, 22, '#25456f');
   // tunnel with a warm glow at the bottom, and the yeti's snores drifting out of it
@@ -1923,90 +1768,24 @@ function caveSvg(c = {}){
   [[77, 51, 0], [82, 46, 1.2], [87, 41, 2.4]].forEach(([x, y, d]) => { s += `<g class="snore" style="animation-delay:-${d}s">${svgSprite(x, y, 1, ZZZ, { z: '#d7f2ff' })}</g>`; });
   // fish frozen in the wall
   s += svgRect(118, 40, 26, 16, '#2b4f7a') + svgRect(118, 40, 26, 1, '#6fc3e8') + svgRect(124, 46, 9, 4, '#ff9547') + svgRect(133, 45, 3, 6, '#ff9547') + svgRect(126, 47, 1, 1, '#1b1e33');
-  // ice floor
+  // ice floor and a snow pile
   s += svgRect(0, 70, 160, 30, '#9db8e0') + svgRect(0, 70, 160, 2, '#d7f2ff') + svgRect(20, 82, 30, 1, '#d7f2ff') + svgRect(96, 88, 40, 1, '#d7f2ff') + svgRect(60, 94, 22, 1, '#d7f2ff');
-  // snow pile: dig into it and you find a second, smaller one, with the snow you threw about
-  s += c.dug ? svgRect(22, 67, 6, 2, '#f3efe2') + svgRect(19, 69, 12, 4, '#f3efe2') + svgRect(19, 73, 12, 1, '#d7f2ff') + svgRect(10, 75, 3, 1, '#f3efe2') + svgRect(36, 73, 3, 2, '#f3efe2') + svgRect(42, 77, 2, 1, '#f3efe2') + svgRect(14, 78, 2, 1, '#f3efe2')
-             : svgRect(18, 64, 20, 4, '#f3efe2') + svgRect(13, 68, 30, 6, '#f3efe2') + svgRect(13, 74, 30, 1, '#d7f2ff');
-  // icicles, which jingle when flicked, and a glint or two
-  s += `<g${c.ring ? ' class="jingle"' : ''}>`;
+  s += svgRect(18, 64, 20, 4, '#f3efe2') + svgRect(13, 68, 30, 6, '#f3efe2') + svgRect(13, 74, 30, 1, '#d7f2ff');
+  // icicles, and a glint or two
   for (const x of [8, 26, 44, 104, 124, 146]) s += svgRect(x, 0, 6, 9, '#d7f2ff') + svgRect(x + 1, 9, 4, 6, '#d7f2ff') + svgRect(x + 2, 15, 2, 5, '#d7f2ff');
-  s += '</g>' + `<g class="twinkle">${svgRect(46, 5, 1, 1, '#ffffff') + svgRect(126, 7, 1, 1, '#ffffff') + svgRect(10, 3, 1, 1, '#ffffff')}</g>`;
+  s += `<g class="twinkle">${svgRect(46, 5, 1, 1, '#ffffff') + svgRect(126, 7, 1, 1, '#ffffff') + svgRect(10, 3, 1, 1, '#ffffff')}</g>`;
   return svgScene('An ice cave: icicles, a snow pile, a frozen fish and a tunnel', s);
 }
-DEST.cave.play = ui => {
-  const c = { dug: false, ring: false };
-  const draw = () => drawScene(ui, caveSvg(c), CAVE_HOTS, tap);
-  const tap = id => {
-    if (id === 'icicles'){ c.ring = true; draw(); c.ring = false; return ui.say(words('cave.icicles')); }
-    if (id === 'pile'){ if (!c.dug){ c.dug = true; draw(); } return ui.say(words('cave.pile')); }
-    if (id === 'fish') return ui.say(words('cave.fish'));
-    if (id === 'tunnel') return yetiDen(ui);
-  };
-  draw();
-  ui.controls(HINT);
-  ui.say(words('cave.intro'));
-};
+DEST.cave.svg = caveSvg;
 
-/* The den behind the cave: a dialogue choice. One option only appears if the team carries an item. */
-function denSvg(d){
-  let s = svgRect(0, 0, 160, 100, '#141a33') + svgRect(0, 72, 160, 28, '#2b3a5e') + svgRect(0, 72, 160, 1, '#3b4a73');
-  for (const x of [12, 36, 112, 140]) s += svgRect(x, 0, 8, 7, '#2b3a5e') + svgRect(x + 2, 7, 4, 5, '#2b3a5e') + svgRect(x + 3, 12, 2, 4, '#2b3a5e');
-  // rug and a framed snowman portrait
-  s += svgRect(10, 80, 34, 10, '#7a4d2c') + svgRect(8, 82, 38, 6, '#7a4d2c');
-  s += svgRect(18, 30, 18, 16, '#7d5528') + svgRect(20, 32, 14, 12, '#a9bfe6') + svgRect(25, 35, 4, 3, '#f3efe2') + svgRect(24, 38, 6, 5, '#f3efe2');
-  s += svgSprite(52, 26, 3, YETI);
-  // night-light pedestal
-  s += svgRect(112, 62, 22, 3, '#8d93ad') + svgRect(114, 65, 18, 9, '#6b728a');
-  if (d.shard) s += svgRect(113, 45, 20, 17, '#2a2f55') + svgSprite(116, 47, 2, STAR);
-  return svgScene("The yeti's den: a large yeti, a rug and a glowing star shard", s);
-}
-function yetiDen(ui){
-  ui.title(words('den.title'));
-  const d = { shard: true };
-  drawScene(ui, denSvg(d), [], () => {});
-  ui.say(words('den.intro'));
-  const trade = S.items[0];
-  const opts = [
-    { k: 'nice', label: words('den.nice') },
-    { k: 'rude', label: words('den.rude') }
-  ];
-  if (S.buddy === 'cat') opts.push({ k: 'buddy', label: words('den.cat') });
-  else if (S.buddy === 'pigeon') opts.push({ k: 'buddy', label: words('den.pigeon') });
-  else if (trade) opts.push({ k: 'trade', label: words('den.trade', { item: ITEMS[trade].name.toLowerCase() }) });
-  ui.controls(`<div class="choices">${opts.map((o, i) =>
-    `<button class="btn btn--alt" data-k="${o.k}"><span class="num">${i + 1}</span>${o.label}</button>`).join('')}</div>`);
-  const choose = k => {
-    onKey = null;
-    d.shard = false; drawScene(ui, denSvg(d), [], () => {});
-    if (k === 'nice') return leave(ui, words('den.nice.after'));
-    if (k === 'rude') return leave(ui, words('den.rude.after'));          // rudeness costs no heart
-    if (k === 'buddy') return leave(ui, S.buddy === 'cat'
-      ? words('den.cat.after')
-      : words('den.pigeon.after'));
-    S.items.splice(S.items.indexOf(trade), 1);
-    renderHud();
-    leave(ui, words('den.trade.after', { item: ITEMS[trade].name.toLowerCase() }) + ' ' + words('den.hug'));
-  };
-  document.querySelectorAll('.choices .btn').forEach(b => { b.onclick = () => choose(b.dataset.k); });
-  onKey = e => { const n = +e.key; if (n >= 1 && n <= opts.length) choose(opts[n - 1].k); };
-}
-
-/* --- Place 3: the roof. A code lock, and the clue is somewhere else in the scene. --- */
-const ROOF_HOTS = [
-  { id: 'chimney',   label: 'Chimney',      l: 11,   t: 27, w: 18,   h: 42 },
-  { id: 'chest',     label: 'Locked chest', l: 39.5, t: 41, w: 21,   h: 30 },
-  { id: 'telescope', label: 'Telescope',    l: 68,   t: 42, w: 16.5, h: 28 },
-  { id: 'moon',      label: 'Moon',         l: 72.5, t: 8,  w: 15,   h: 24 }
-];
-const ROOF_SKY = [[52, 47], [99, 42], [149, 31]];   // where the counted stars hang: over the pond, the shed and the hill
-function roofSvg(o){
+/* --- Place 3: the roof, with a star shard in a chest in the snow. --- */
+function roofSvg(){
   let s = svgRect(0, 0, 160, 100, '#141a38');
-  // faint stars, kept clear of the sky over the pond, the shed and the hill
+  // faint stars and the moon
   for (const [x, y] of [[10, 12], [30, 6], [44, 18], [70, 9], [96, 16], [150, 8], [14, 40], [36, 24], [116, 38], [84, 26], [72, 32]]) s += svgRect(x, y, 1, 1, '#f3efe2');
   s += svgDisc(128, 20, 9, '#f3efe2') + svgRect(124, 16, 3, 3, '#d9d3c0') + svgRect(130, 22, 2, 2, '#d9d3c0');
   s += svgRect(0, 58, 50, 8, '#1f2a55') + svgRect(40, 54, 60, 12, '#1f2a55') + svgRect(96, 60, 64, 6, '#1f2a55');
-  // far off, the three places the lock's dials are named after: the frozen pond, the shed and the hill
+  // far off: the frozen pond, the shed and the hill
   s += svgRect(45, 56, 1, 4, '#3b4a73') + svgRect(47, 55, 1, 5, '#3b4a73') + svgRect(63, 56, 1, 4, '#3b4a73');                                  // the pond, with reeds
   s += svgRect(49, 58, 12, 1, '#d7f2ff') + svgRect(45, 59, 20, 4, '#9db8e0') + svgRect(47, 63, 16, 1, '#6f8fc0') + svgRect(50, 60, 3, 1, '#ffffff') + svgRect(57, 61, 2, 1, '#ffffff');
   [[102, 51, 2], [100, 52, 6], [98, 53, 10], [96, 54, 14]].forEach(([x, y, w]) => { s += svgRect(x, y, w, 1, '#d7f2ff'); });   // the shed: snowy roof,
@@ -2014,69 +1793,20 @@ function roofSvg(o){
   [[141, 46, 8], [138, 47, 14], [136, 48, 18], [134, 50, 22], [132, 52, 26], [131, 54, 29]].forEach(([x, y, w]) => { s += svgRect(x, y, w, 2, '#3b4a73'); });
   s += svgRect(141, 46, 8, 1, '#d7f2ff') + svgRect(138, 47, 3, 1, '#d7f2ff') + svgRect(149, 47, 3, 1, '#d7f2ff') + svgRect(136, 48, 2, 1, '#9db8e0') + svgRect(152, 48, 2, 1, '#9db8e0');   // the hill, snow on top
   s += svgRect(130, 56, 30, 10, '#3b4a73') + svgRect(144, 40, 2, 6, '#1d4a3a') + svgRect(142, 42, 6, 2, '#1d4a3a') + svgRect(143, 40, 4, 1, '#1d4a3a') + svgRect(144, 38, 2, 2, '#1d4a3a');   // and a pine on top
-  // once you have looked through the telescope, the stars you counted keep shining over each place
-  if (o.looked) o.code.forEach((n, i) => [[0, 0], [-6, -5], [6, -6], [-1, -12], [6, -16]].slice(0, n).forEach(([dx, dy], k) => {
-    s += `<g class="twinkle" style="animation-delay:-${((i * 5 + k) * .37 % 1.6).toFixed(2)}s">${svgSprite(ROOF_SKY[i][0] + dx, ROOF_SKY[i][1] + dy, 1, SPARK, { b: '#ffd166', w: '#fffbe0' })}</g>`;
-  }));
   // snowy roof
   s += svgRect(0, 70, 160, 30, '#6b3340') + svgRect(0, 66, 160, 5, '#f3efe2') + svgRect(10, 71, 6, 2, '#f3efe2') + svgRect(52, 71, 8, 2, '#f3efe2') + svgRect(100, 71, 5, 3, '#f3efe2') + svgRect(140, 71, 7, 2, '#f3efe2');
   for (let y = 78; y < 100; y += 7) s += svgRect(0, y, 160, 1, '#57262f');
   // chimney
   s += svgRect(22, 36, 20, 32, '#8a4a3a') + svgRect(22, 44, 20, 1, '#6b3340') + svgRect(22, 52, 20, 1, '#6b3340') + svgRect(22, 60, 20, 1, '#6b3340') + svgRect(20, 33, 24, 4, '#6b728a') + svgRect(20, 30, 24, 3, '#f3efe2');
-  // chest
-  s += o.open ? svgRect(66, 42, 28, 4, '#7482b8') + svgRect(70, 46, 20, 8, '#ffd166') : svgRect(66, 50, 28, 5, '#7482b8');
-  s += svgRect(68, 54, 24, 14, '#5a6594') + svgRect(68, 54, 24, 1, '#46528c') + (o.open ? '' : svgSprite(77, 57, 1, STAR));
+  // the chest, with a star on its lock
+  s += svgRect(66, 50, 28, 5, '#7482b8');
+  s += svgRect(68, 54, 24, 14, '#5a6594') + svgRect(68, 54, 24, 1, '#46528c') + svgSprite(77, 57, 1, STAR);
   // telescope
   s += svgRect(120, 56, 1, 12, '#8d93ad') + svgRect(116, 60, 1, 8, '#8d93ad') + svgRect(124, 60, 1, 8, '#8d93ad');
   s += svgRect(112, 53, 6, 4, '#c98e4f') + svgRect(116, 51, 6, 4, '#c98e4f') + svgRect(120, 49, 6, 4, '#c98e4f') + svgRect(124, 47, 6, 4, '#c98e4f') + svgRect(129, 45, 3, 5, '#ffd166');
   return svgScene('A snowy rooftop: a chimney, a locked chest, a telescope and the moon', s);
 }
-DEST.roof.play = ui => {
-  const code = [0, 1, 2].map(() => 1 + Math.floor(Math.random() * 5));
-  const o = { open: false, lock: false, looked: false, code };
-  const dials = [1, 1, 1], names = wordList('roof.dial');
-  const stars = n => wordAt('roof.stars', n - 1);
-  const draw = () => drawScene(ui, roofSvg(o), ROOF_HOTS, tap);
-  const drawLock = () => {
-    ui.controls(`<div class="lock">${names.map((n, i) =>
-      `<button class="btn btn--alt" data-d="${i}" aria-label="${n} dial, set to ${dials[i]}. Press to change."><span class="num">${dials[i]}</span>${n}</button>`).join('')}</div>
-      <button class="btn" id="try">${words('roof.try')}</button>`);
-    document.querySelectorAll('.lock .btn').forEach(b => { b.onclick = () => {
-      const i = +b.dataset.d;
-      dials[i] = dials[i] % 5 + 1; drawLock();
-      focus($(`.lock .btn[data-d="${i}"]`));
-    }; });
-    $('#try').onclick = () => {
-      const right = dials.every((d, i) => d === code[i]);
-      if (!right && S.buddy && !o.saved){
-        o.saved = true;
-        return ui.say(S.buddy === 'cat'
-          ? words('roof.saved.cat')
-          : words('roof.saved.pigeon'));
-      }
-      o.open = true; draw();
-      leave(ui, right
-        ? words('roof.win')
-        : words('roof.lose'));                     // a wrong code costs no heart
-    };
-  };
-  const tap = id => {
-    if (o.open) return;
-    if (id === 'moon') return ui.say(words('roof.moon'));
-    if (id === 'chimney') return ui.say(words('roof.chimney'));
-    if (id === 'telescope'){
-      if (!o.looked){ o.looked = true; draw(); }
-      return ui.say(words('roof.telescope', { pond: stars(code[0]), shed: stars(code[1]), hill: stars(code[2]) }));
-    }
-    if (id === 'chest'){
-      if (!o.lock){ o.lock = true; drawLock(); }
-      return ui.say(words('roof.chest'));
-    }
-  };
-  draw();
-  ui.controls(HINT);
-  ui.say(words('roof.intro'));
-};
+DEST.roof.svg = roofSvg;
 
 /* =========================================================================
    THE DATING SIM. For one room the pixel art is gone: a painted rooftop at

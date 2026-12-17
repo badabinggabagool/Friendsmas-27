@@ -89,18 +89,18 @@ bin scene:
 bin hud: Alley cat
 backroom title: The Back Room
 backroom eyebrow: Noir
-backroom say: A back room, a green felt table, a pigeon in a fedora. "You want out of this town, you play. Higher or lower, first to two, aces low." The card on the table is a seven.
+backroom say: A back room, a green felt table, a pigeon in a fedora. "You want out of this town, you play. Higher or lower, first to two, aces low." The card on the table is an eight.
 backroom controls: 1Higher 2Lower You 0 · The house 0 · First to two
-backroom scene: 7
-backroom higher: He flips a jack. You called it. Higher or lower than that?
+backroom scene: 8
+backroom higher: He flips a king. You called it. Higher or lower than that?
 backroom controls: 1Higher 2Lower You 1 · The house 0 · First to two
-backroom higher: He flips an ace. Wrong way. Higher or lower than that?
+backroom higher: He flips a nine. Wrong way. Higher or lower than that?
 backroom controls: 1Higher 2Lower You 1 · The house 1 · First to two
-backroom higher: He flips a queen. You called it. That makes two. He slides a lucky coin across the felt. "Funny thing. I watched your show once. You never let anybody win." He nods at the freezer door, which is leaking violet light. "Your ride. I am coming with you. I want to see how this ends."
+backroom higher: He flips a two. Wrong way. That makes two for the house. "Tough town," says the pigeon, and rakes in the pot. He nods at the freezer door, which is leaking violet light. "Your ride. I am coming with you. I want to see how this ends."
 backroom controls: Continue
-backroom hud: The pigeon | Lucky coin
-backroom lower: He flips a two. You called it. Higher or lower than that?
-backroom lower: He flips a two. Same card. The pigeon shrugs. "House rule. Ties go to the stranger." That makes two. He slides a lucky coin across the felt. "Funny thing. I watched your show once. You never let anybody win." He nods at the freezer door, which is leaking violet light. "Your ride. I am coming with you. I want to see how this ends."
+backroom hud: The pigeon
+backroom lower: He flips a ten. You called it. Higher or lower than that?
+backroom lower: He flips a five. You called it. That makes two. He slides a lucky coin across the felt. "Funny thing. I watched your show once. You never let anybody win." He nods at the freezer door, which is leaking violet light. "Your ride. I am coming with you. I want to see how this ends."
 portal title: The Portal Room
 portal eyebrow: Portal
 portal say: You land back in the portal room, dripping. Each rune stone tunes the ring to a different place, and the vault on the far wall needs two star shards.
@@ -117,10 +117,10 @@ portal tap laundro: The portal goes mint green. Warm air, a steady hum, and the 
 portal tuned controls: Step through
 laundro-from-hub title: The Laundromat
 laundro-from-hub eyebrow: Portal
-laundro-from-hub say: A laundromat at three in the morning. Everything hums. Somebody, or something, is folding.
-laundro-from-hub controls: Tap around to explore. Looked at 0 of 7.Step back through the portal
+laundro-from-hub say: A laundromat at three in the morning. A ghost is trying to fold a fitted sheet, and it is not going well. On closer inspection, the ghost may be the fitted sheet. One sock tumbles alone in a dryer.
+laundro-from-hub controls: Step back through the portal
 laundro-from-hub scene: OPEN 24 HRS
-portal back: Dead end. You step back out smelling faintly of lavender. Its rune stone is crossed out now. Try another.
+portal back: Dead end. Its rune stone is crossed out now. Try another.
 portal back controls: Tap a rune stone to tune the portal.Dead end, crossed out: The Laundromat.
 portal crossed tap laundro: Crossed out. The Laundromat was a dead end. There is nothing in there for you.
 portal cat arrive: You land back in the portal room, dripping. Each rune stone tunes the ring to a different place, and the vault on the far wall needs two star shards. The alley cat climbs out of the ring behind you and sits down like it owns the place.
@@ -133,173 +133,41 @@ portal2 tap kitchen: That rune has gone dark. You already have its star shard.
 portal2 tap vault: Your vault. It has two star-shaped sockets, and one is filled.
 kitchen title: The Gingerbread Kitchen
 kitchen eyebrow: Portal
-kitchen say: A cozy kitchen, far too quiet for a game show host. Something gold is glowing inside the oven.
-kitchen controls: Tap around to explore.
+kitchen say: A gingerbread kitchen, far too quiet for a game show host. The cookie jar is empty, with smudged fingerprints on the lid. In the oven, a gingerbread star is baking with the shard inside. Ding. It slides out, slightly warm. You carry a star shard back through the portal.
+kitchen controls: Continue
 kitchen scene: 
-kitchen tap jar: The cookie jar is empty. There are smudged fingerprints on the lid.
-kitchen tap mug: Hot cocoa, still steaming. You drink it, and you are warm all the way through.
-kitchen tap mug: The mug is empty now.
-kitchen tap oven: A gingerbread star is baking with the shard inside. The oven beeps a pattern. Repeat it to open the door.
-cookie game: Your turn. Repeat the pattern.
-cookie game pads: 1 | 2 | 3 | 4
-memory press: Continue
-memory result: Wrong beep. Smoke pours out. You grab the shard with singed fingers. You carry a star shard back through the portal.
-kitchen cat tap jar: The cat knocks the jar off the counter while looking you dead in the eye. One last cookie rolls out. You eat it.
-kitchen cat tap jar: Crumbs and broken pottery. The cat regrets nothing.
-kitchen cat full tap jar: The cat knocks the jar off the counter while looking you dead in the eye. One last cookie rolls out. You eat it.
-kitchen full tap mug: Hot cocoa, still steaming. You drink it, and you are warm all the way through.
-kitchen pigeon tap oven: A gingerbread star is baking with the shard inside. The oven beeps a pattern. Repeat it to open the door.
-memory encore: Your turn. Repeat the pattern.Ask the pigeon to tap it again
-memory encore2: The pigeon taps it out on the counter. Watch.
-memory result2: Wrong beep. Smoke pours out. You grab the shard with singed fingers. You carry a star shard back through the portal.
 cave title: The Ice Cave
 cave eyebrow: Portal
-cave say: Blue ice in every direction, and no shard in sight. A tunnel at the back leaks warm air and loud snoring.
-cave controls: Tap around to explore.
+cave say: Blue ice in every direction, and a fish frozen mid-swim, looking as surprised as you are. Down the tunnel, a yeti is asleep with a star shard for a night light. You borrow it. He doesn't wake up, but he hugs his pillow a little tighter. You carry a star shard back through the portal.
+cave controls: Continue
 cave scene: 
-cave tap icicles: You flick an icicle. It rings like a tiny bell.
-cave tap pile: You dig through the snow pile and find a second, smaller snow pile.
-cave tap fish: A fish, frozen mid-swim. It looks as surprised as you are.
-cave tap tunnel: A yeti lives back here, and he is using a star shard as a night light. He looks you over. "A game show host? In my den?"
-den options: 1"Nice place. Love the stalactites."2"Hand over the star, fuzzball."
-den title: The Yeti's Den
-den nice: He beams. "Nobody ever notices the stalactites." He hands you the shard and a brochure. You carry a star shard back through the portal.
-den rude: "Rude." He flicks you out of the den with one finger. The shard bounces out after you. You carry a star shard back through the portal.
-den options items: 1"Nice place. Love the stalactites."2"Hand over the star, fuzzball."3"Trade you this lucky mitten for it."
-den trade: He holds up the lucky mitten and gasps. Best gift he has ever had. He hands you the shard. Then he hugs you. You don't remember the last time anyone did. You carry a star shard back through the portal.
-den options cat: 1"Nice place. Love the stalactites."2"Hand over the star, fuzzball."3Hold up the alley cat.
-den cat: The yeti gasps. "A tiny yeti!" The cat allows exactly one pat. He hands over the shard without being asked. You carry a star shard back through the portal.
-den options pigeon: 1"Nice place. Love the stalactites."2"Hand over the star, fuzzball."3"My associate will play you for it."
-den pigeon: The pigeon deals. The yeti loses three hands in a row, laughing harder each time, and pays up with the shard. You carry a star shard back through the portal.
 roof title: The Starlit Roof
 roof eyebrow: Portal
-roof say: A snowy rooftop under a huge moon. A locked chest sits in the snow beside a brass telescope.
-roof controls: Tap around to explore.
+roof say: A snowy rooftop under a huge moon, big, round and gold, like a prize coin. You checked. It isn't one. A chest in the snow bites your finger, then pops open anyway. Inside is a star shard, cold as the sky. You carry a star shard back through the portal.
+roof controls: Continue
 roof scene: 
-roof tap moon: The moon. Big, round and gold, like a prize coin. You checked. It isn't one.
-roof tap chimney: You shout down the chimney. Something shouts back. You leave it alone.
-roof tap telescope: Through the telescope you count one star over the pond, one star over the shed and five stars over the hill.
-roof tap chest: The chest has a star-shaped lock with three dials, marked pond, shed and hill. You get one try.
-roof lock: 1Pond1Shed1Hill Try the lock
-roof wrong: Bzzt. The lock bites your finger, then pops open anyway. You carry a star shard back through the portal.
-roof cat tap chest: The chest has a star-shaped lock with three dials, marked pond, shed and hill. You get one try.
-roof cat forgive: Bzzt. The lock snaps at your finger, and the cat snaps back. The lock thinks it over. You get one more try.
-roof cat wrong: Bzzt. The lock bites your finger, then pops open anyway. You carry a star shard back through the portal.
-roof pigeon tap chest: The chest has a star-shaped lock with three dials, marked pond, shed and hill. You get one try.
-roof pigeon forgive: Bzzt. The pigeon catches your wrist before the lock does. "Wrong. Look again, kid." You get one more try.
-roof right tap telescope: Through the telescope you count three stars over the pond, one star over the shed and two stars over the hill.
-roof right tap chest: The chest has a star-shaped lock with three dials, marked pond, shed and hill. You get one try.
-roof dials: 3Pond1Shed2Hill Try the lock
-roof right: Click. The lid lifts. Inside is a star shard, cold as the sky. You carry a star shard back through the portal.
 waiting title: The Waiting Room
 waiting eyebrow: Portal
-waiting say: A waiting room. Beige walls, a humming light and a row of snowmen holding paper tickets. Nobody looks up.
-waiting controls: Tap around to explore. Looked at 0 of 8.Step back through the portal
+waiting say: A beige waiting room full of snowmen holding paper tickets. The sign says NOW SERVING 4. You take a ticket: 9,412. The service window says BACK IN 5 MINUTES, and the note is laminated.
+waiting controls: Step back through the portal
 waiting scene: NOW SERVING4
-waiting tap machine: You take a ticket. Number 9,412.
-waiting tap machine: You take another. 9,413. That feels worse.
-waiting tap machine: The machine is out of tickets. It seems relieved.
-waiting status: Tap around to explore. Looked at 1 of 8.Step back through the portal
-waiting tap clock: The clock has no hands. It ticks anyway.
-waiting tap clock: The clock has no hands. It ticks anyway.
-waiting tap clock: The clock has no hands. It ticks anyway.
-waiting status: Tap around to explore. Looked at 2 of 8.Step back through the portal
-waiting tap sign: NOW SERVING 4. It has said 4 for a long time. Someone drew a small face in the dust on it.
-waiting tap sign: NOW SERVING 4. It has said 4 for a long time. Someone drew a small face in the dust on it.
-waiting tap sign: NOW SERVING 4. It has said 4 for a long time. Someone drew a small face in the dust on it.
-waiting status: Tap around to explore. Looked at 3 of 8.Step back through the portal
-waiting tap snowman: "Been here since the first frost," says the snowman. "Any minute now." He is reading a magazine about gravel.
-waiting tap snowman: "Been here since the first frost," says the snowman. "Any minute now." He is reading a magazine about gravel.
-waiting tap snowman: "Been here since the first frost," says the snowman. "Any minute now." He is reading a magazine about gravel.
-waiting status: Tap around to explore. Looked at 4 of 8.Step back through the portal
-waiting tap puddle: A hat, a carrot and a puddle. A ticket floats in it. Number 5. So close.
-waiting tap puddle: A hat, a carrot and a puddle. A ticket floats in it. Number 5. So close.
-waiting tap puddle: A hat, a carrot and a puddle. A ticket floats in it. Number 5. So close.
-waiting status: Tap around to explore. Looked at 5 of 8.Step back through the portal
-waiting tap sleeper: This one is asleep. His ticket says 7. You think about waking him when they call it. You think about how long that could take.
-waiting tap sleeper: This one is asleep. His ticket says 7. You think about waking him when they call it. You think about how long that could take.
-waiting tap sleeper: This one is asleep. His ticket says 7. You think about waking him when they call it. You think about how long that could take.
-waiting status: Tap around to explore. Looked at 6 of 8.Step back through the portal
-waiting tap window: The shutter is down. A note says BACK IN 5 MINUTES. The note is laminated.
-waiting tap window: The shutter is down. A note says BACK IN 5 MINUTES. The note is laminated.
-waiting tap window: The shutter is down. A note says BACK IN 5 MINUTES. The note is laminated.
-waiting status: Tap around to explore. Looked at 7 of 8.Step back through the portal
-waiting tap plant: A plastic fern. You check behind it anyway. More fern.
-waiting tap plant: A plastic fern. You check behind it anyway. More fern.
-waiting tap plant: A plastic fern. You check behind it anyway. More fern.
-waiting status: That is everything. Nothing here helps. This place is a dead end.Dead end. Step back through the portal
-waiting stamp: Dead end
-waiting back: Dead end. You step back out with nothing but a number. Its rune stone is crossed out now. Try another.
+waiting back: Dead end. Its rune stone is crossed out now. Try another.
 waiting back controls: Tap a rune stone to tune the portal.Dead end, crossed out: The Waiting Room.
 waiting crossed tap waiting: Crossed out. The Waiting Room was a dead end. There is nothing in there for you.
 party title: The Office Party
 party eyebrow: Portal
-party say: An office break room. Penguins in ties, a karaoke machine, string lights. It is a retirement party, and it is going well.
-party controls: Tap around to explore. Looked at 0 of 6.Step back through the portal
+party say: A retirement party in an office break room, full of penguins in ties. The banner says HAPPY RETIREMENT, DOUG. Nobody is sure which one is Doug. A penguin has been singing something slow and heartfelt for four minutes, and the punch has fish in it.
+party controls: Step back through the portal
 party scene: HAPPY RETIREMENT DOUG
-party tap banner: HAPPY RETIREMENT, DOUG. You ask around. Nobody is sure which one is Doug. One of them thinks Doug left in March.
-party tap banner: HAPPY RETIREMENT, DOUG. You ask around. Nobody is sure which one is Doug. One of them thinks Doug left in March.
-party tap banner: HAPPY RETIREMENT, DOUG. You ask around. Nobody is sure which one is Doug. One of them thinks Doug left in March.
-party status: Tap around to explore. Looked at 1 of 6.Step back through the portal
-party tap cake: A sheet cake. Somebody already took the corner piece with the frosting rose. There is no justice in here either.
-party tap cake: A sheet cake. Somebody already took the corner piece with the frosting rose. There is no justice in here either.
-party tap cake: A sheet cake. Somebody already took the corner piece with the frosting rose. There is no justice in here either.
-party status: Tap around to explore. Looked at 2 of 6.Step back through the portal
-party tap punch: Fish punch. You decide you are not thirsty.
-party tap punch: Fish punch. You decide you are not thirsty.
-party tap punch: Fish punch. You decide you are not thirsty.
-party status: Tap around to explore. Looked at 3 of 6.Step back through the portal
-party tap singer: A penguin is singing something slow and heartfelt. It has been four minutes. Everyone is being very supportive.
-party tap singer: Still singing. There is a key change coming. You can feel it.
-party tap singer: Still singing. There is a key change coming. You can feel it.
-party status: Tap around to explore. Looked at 4 of 6.Step back through the portal
-party tap copier: The photocopier is warm. The tray is full of copies of a flipper.
-party tap copier: The photocopier is warm. The tray is full of copies of a flipper.
-party tap copier: The photocopier is warm. The tray is full of copies of a flipper.
-party status: Tap around to explore. Looked at 5 of 6.Step back through the portal
-party tap accounts: Two penguins from Accounts are arguing about ice. You nod along. You are now in the argument.
-party tap accounts: They would like your opinion on ice. You do not have one. This is noted.
-party tap accounts: They would like your opinion on ice. You do not have one. This is noted.
-party status: That is everything. Nothing here helps. This place is a dead end.Dead end. Step back through the portal
-party stamp: Dead end
-party back: Dead end. You slip back out. Nobody noticed you arrive, and nobody notices you leave. The cat has frosting on one ear and no comment. Its rune stone is crossed out now. Try another.
+party back: Dead end. Its rune stone is crossed out now. Try another.
 party back controls: Tap a rune stone to tune the portal.Dead end, crossed out: The Office Party.
 party crossed tap party: Crossed out. The Office Party was a dead end. There is nothing in there for you.
 laundro title: The Laundromat
 laundro eyebrow: Portal
-laundro say: A laundromat at three in the morning. Everything hums. Somebody, or something, is folding.
-laundro controls: Tap around to explore. Looked at 0 of 7.Step back through the portal
+laundro say: A laundromat at three in the morning. A ghost is trying to fold a fitted sheet, and it is not going well. On closer inspection, the ghost may be the fitted sheet. One sock tumbles alone in a dryer.
+laundro controls: Step back through the portal
 laundro scene: OPEN 24 HRS
-laundro tap sign: OPEN 24 HRS. You believe it. This place has the feel of somewhere that has never closed.
-laundro tap sign: OPEN 24 HRS. You believe it. This place has the feel of somewhere that has never closed.
-laundro tap sign: OPEN 24 HRS. You believe it. This place has the feel of somewhere that has never closed.
-laundro status: Tap around to explore. Looked at 1 of 7.Step back through the portal
-laundro tap board: LOST: one mitten. FOUND: a different mitten. The two notices are pinned side by side.
-laundro tap board: LOST: one mitten. FOUND: a different mitten. The two notices are pinned side by side.
-laundro tap board: LOST: one mitten. FOUND: a different mitten. The two notices are pinned side by side.
-laundro status: Tap around to explore. Looked at 2 of 7.Step back through the portal
-laundro tap ghost: A ghost is trying to fold a fitted sheet. It is not going well. You relate, and say nothing.
-laundro tap ghost: On closer inspection, the ghost may be the fitted sheet. You leave them to it.
-laundro tap ghost: On closer inspection, the ghost may be the fitted sheet. You leave them to it.
-laundro status: Tap around to explore. Looked at 3 of 7.Step back through the portal
-laundro tap washer: Suds, going round. Hypnotic. Still only suds.
-laundro tap washer: Suds, going round. Hypnotic. Still only suds.
-laundro tap washer: Suds, going round. Hypnotic. Still only suds.
-laundro status: Tap around to explore. Looked at 4 of 7.Step back through the portal
-laundro tap dryer: One sock, tumbling alone. You watch a full cycle. It is still one sock.
-laundro tap dryer: One sock, tumbling alone. You watch a full cycle. It is still one sock.
-laundro tap dryer: One sock, tumbling alone. You watch a full cycle. It is still one sock.
-laundro status: Tap around to explore. Looked at 5 of 7.Step back through the portal
-laundro tap broken: This one is out of order. It says so on three separate signs.
-laundro tap broken: This one is out of order. It says so on three separate signs.
-laundro tap broken: This one is out of order. It says so on three separate signs.
-laundro status: Tap around to explore. Looked at 6 of 7.Step back through the portal
-laundro tap vending: The vending machine sells one detergent pod, slot B4, exact change only. You have no pockets. You have never had pockets.
-laundro tap vending: The vending machine sells one detergent pod, slot B4, exact change only. You have no pockets. You have never had pockets.
-laundro tap vending: The vending machine sells one detergent pod, slot B4, exact change only. You have no pockets. You have never had pockets.
-laundro status: That is everything. Nothing here helps. This place is a dead end.Dead end. Step back through the portal
-laundro stamp: Dead end
-laundro back: Dead end. You step back out smelling faintly of lavender. The pigeon checks his hat for lint. Its rune stone is crossed out now. Try another.
+laundro back: Dead end. Its rune stone is crossed out now. Try another.
 laundro back controls: Tap a rune stone to tune the portal.Dead end, crossed out: The Laundromat.
 laundro crossed tap laundro: Crossed out. The Laundromat was a dead end. There is nothing in there for you.
 vn pills: Rooftop, sunset | ♥♡♡ Affection

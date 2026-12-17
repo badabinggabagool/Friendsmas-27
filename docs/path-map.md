@@ -17,8 +17,8 @@ Blue: the main path. Green: rooms you branch into. Pink: dead ends. White: not o
 | Jingle bell | The crate in Regis's Shed. | Reveals one trap box in the Stash. |
 | Faint memory | The "always had to win" answer in the Vault. | Reveals one trap box in the Stash. |
 | Star shard | Each real place behind the portal. | Two of them open the Vault. |
-| Alley cat | Follows you out of the Bin. | Kitchen: one last cookie. Den: an extra option. Roof: one wrong code forgiven. Maze: points the way out. |
-| The pigeon | Follows you out of the Back Room. | Kitchen: replays the pattern. Den: an extra option. Roof: one wrong code forgiven. Maze: points the way out. |
+| Alley cat | Follows you out of the Bin. | Maze: points the way out. Also has a line on the rooftop, at the Vault mirror and at the ending. |
+| The pigeon | Follows you out of the Back Room. | Maze: points the way out. Also has a line on the rooftop, at the Vault mirror and at the ending. |
 | Vault answer | Guest, winner or showman, at the Vault mirror. | Changes one line of the ending. |
 | Rooftop route | Your pick in the dating sim. | Saved. Nothing uses it yet. |
 | Golden monkey statue | The altar in the Jungle, not on the path yet. | Carried in the bag. Nothing uses it yet. |

@@ -1,7 +1,7 @@
 {
  "slug": "486e8d32-83f6-46e0-809b-f0240e5a0b5f",
  "meta": {
-  "version": 1,
+  "version": 2,
   "title": "Pie Heist Path Map",
   "order": [
    "e8",
@@ -23,7 +23,6 @@
    "e18",
    "e19",
    "e20",
-   "e21",
    "e22",
    "e23",
    "e24",
@@ -46,7 +45,6 @@
    "e41",
    "e42",
    "e43",
-   "e44",
    "e45",
    "e46",
    "e47",
@@ -56,7 +54,32 @@
    "e51",
    "e52",
    "e53",
-   "e79"
+   "e79",
+   "e54",
+   "e55",
+   "e56",
+   "e57",
+   "e58",
+   "e59",
+   "e60",
+   "e61",
+   "e62",
+   "e63",
+   "e64",
+   "e65",
+   "e66",
+   "e67",
+   "e68",
+   "e69",
+   "e70",
+   "e71",
+   "e72",
+   "e73",
+   "e74",
+   "e75",
+   "e76",
+   "e77",
+   "e78"
   ]
  },
  "table": "e55",
@@ -79,7 +102,6 @@
   "backroom": "e16",
   "kitchen": "e18",
   "cave": "e19",
-  "den": "e21",
   "roof": "e20",
   "waiting": "e24",
   "party": "e25",
@@ -229,13 +251,13 @@
    }
   },
   "e18": {
-   "v": 2,
+   "v": 3,
    "d": {
     "color": "green",
     "h": 88,
     "kind": "rounded",
     "size": "body",
-    "text": "**The Gingerbread Kitchen**\nMemory game",
+    "text": "**The Gingerbread Kitchen**\nA shard in the oven",
     "type": "shape",
     "w": 220,
     "x": 398,
@@ -243,13 +265,13 @@
    }
   },
   "e19": {
-   "v": 2,
+   "v": 3,
    "d": {
     "color": "green",
     "h": 88,
     "kind": "rounded",
     "size": "body",
-    "text": "**The Ice Cave**\nA tunnel leads deeper",
+    "text": "**The Ice Cave**\nA sleeping yeti's shard",
     "type": "shape",
     "w": 220,
     "x": 642,
@@ -267,31 +289,17 @@
    }
   },
   "e20": {
-   "v": 2,
+   "v": 3,
    "d": {
     "color": "green",
     "h": 88,
     "kind": "rounded",
     "size": "body",
-    "text": "**The Starlit Roof**\nCode lock",
+    "text": "**The Starlit Roof**\nA shard in a chest",
     "type": "shape",
     "w": 220,
     "x": 886,
     "y": 584
-   }
-  },
-  "e21": {
-   "v": 2,
-   "d": {
-    "color": "green",
-    "h": 88,
-    "kind": "rounded",
-    "size": "body",
-    "text": "**The Yeti's Den**\nDialogue choice",
-    "type": "shape",
-    "w": 220,
-    "x": 642,
-    "y": 736
    }
   },
   "e22": {
@@ -306,10 +314,10 @@
    }
   },
   "e23": {
-   "v": 2,
+   "v": 3,
    "d": {
     "size": "small",
-    "text": "Dead ends: look around, step back out, pick again. Crossed out once explored.",
+    "text": "Dead ends: one look, step back out, pick again. Crossed out once explored.",
     "type": "text",
     "x": 398,
     "y": 846
@@ -587,16 +595,6 @@
     "type": "arrow"
    }
   },
-  "e44": {
-   "v": 1,
-   "d": {
-    "from": "e19",
-    "fromSide": "bottom",
-    "to": "e21",
-    "toSide": "top",
-    "type": "arrow"
-   }
-  },
   "e45": {
    "v": 1,
    "d": {
@@ -718,7 +716,7 @@
    }
   },
   "e55": {
-   "v": 7,
+   "v": 8,
    "d": {
     "cols": {
      "c1": {
@@ -793,13 +791,13 @@
       "at": 7,
       "c1": "Alley cat",
       "c2": "Follows you out of the Bin.",
-      "c3": "Kitchen: one last cookie. Den: an extra option. Roof: one wrong code forgiven. Maze: points the way out."
+      "c3": "Maze: points the way out. Also has a line on the rooftop, at the Vault mirror and at the ending."
      },
      "r9": {
       "at": 8,
       "c1": "The pigeon",
       "c2": "Follows you out of the Back Room.",
-      "c3": "Kitchen: replays the pattern. Den: an extra option. Roof: one wrong code forgiven. Maze: points the way out."
+      "c3": "Maze: points the way out. Also has a line on the rooftop, at the Vault mirror and at the ending."
      },
      "r14": {
       "at": 12,

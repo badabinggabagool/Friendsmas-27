@@ -98,50 +98,11 @@ module.exports = async function harvest(browser, file) {
     await jump('portal', { buddy: 'cat' }); rec('portal cat arrive', await dlg());
     await jump('portal.again'); await snap('portal2'); await tap('kitchen', 'portal2'); await tap('vault', 'portal2');
   });
-  await section('kitchen', async () => {
-    await jump('kitchen'); await snap('kitchen');
-    for (const id of ['jar', 'mug', 'mug']) await tap(id, 'kitchen');
-    await tap('oven', 'kitchen'); await p.waitForSelector('.pad:not([disabled])'); rec('cookie game', await ctl()); rec('cookie game pads', await all('.pad'));
-    for (let i = 0; i < 4 && !(await p.$('#next')); i++) { await p.click('.pad--0'); rec('memory press', await ctl()); }
-    rec('memory result', await dlg());
-    await jump('kitchen', { buddy: 'cat' }); await tap('jar', 'kitchen cat'); await tap('jar', 'kitchen cat');
-    await jump('kitchen', { buddy: 'cat' }); await tap('jar', 'kitchen cat full'); await tap('mug', 'kitchen full');
-    await jump('kitchen', { buddy: 'pigeon' }); await tap('oven', 'kitchen pigeon'); await p.waitForSelector('#encore'); rec('memory encore', await ctl());
-    await p.click('#encore'); rec('memory encore2', await ctl()); await p.waitForSelector('.pad:not([disabled])');
-    for (let i = 0; i < 4 && !(await p.$('#next')); i++) await p.click('.pad--3');
-    rec('memory result2', await dlg());
-  });
-  await section('cave', async () => {
-    await jump('cave'); await snap('cave');
-    for (const id of ['icicles', 'pile', 'fish']) await tap(id, 'cave');
-    await tap('tunnel', 'cave'); rec('den options', await ctl()); rec('den title', await txt('#roomtitle'));
-    await p.keyboard.press('1'); rec('den nice', await dlg());
-    await jump('den'); await p.keyboard.press('2'); rec('den rude', await dlg());
-    await jump('den', { bag: 'all' }); rec('den options items', await ctl()); await p.keyboard.press('3'); rec('den trade', await dlg());
-    await jump('den', { buddy: 'cat' }); rec('den options cat', await ctl()); await p.keyboard.press('3'); rec('den cat', await dlg());
-    await jump('den', { buddy: 'pigeon' }); rec('den options pigeon', await ctl()); await p.keyboard.press('3'); rec('den pigeon', await dlg());
-  });
-  await section('roof', async () => {
-    await jump('roof'); await snap('roof');
-    for (const id of ['moon', 'chimney', 'telescope', 'chest']) await tap(id, 'roof');
-    rec('roof lock', await ctl()); await p.click('#try'); rec('roof wrong', await dlg());
-    await jump('roof', { buddy: 'cat' }); await tap('chest', 'roof cat'); await p.click('#try'); rec('roof cat forgive', await dlg()); await p.click('#try'); rec('roof cat wrong', await dlg());
-    await jump('roof', { buddy: 'pigeon' }); await tap('chest', 'roof pigeon'); await p.click('#try'); rec('roof pigeon forgive', await dlg());
-    await jump('roof'); await tap('telescope', 'roof right');
-    const words = { one: 1, two: 2, three: 3, four: 4, five: 5 };
-    const code = (await dlg()).match(/count (\w+) star.*?, (\w+) star.*? and (\w+) star/).slice(1).map(w => words[w]);
-    await tap('chest', 'roof right');
-    for (let d = 0; d < 3; d++) for (let i = 1; i < code[d]; i++) await p.click(`.lock .btn[data-d="${d}"]`);
-    rec('roof dials', await ctl()); await p.click('#try'); rec('roof right', await dlg());
-  });
-  for (const id of ['waiting', 'party', 'laundro']) {
+  // the places behind the portal: one look each; a dead end then leads back out, its rune crossed out
+  for (const id of ['kitchen', 'cave', 'roof', 'waiting', 'party', 'laundro']) {
     await section(id, async () => {
-      await jump(id, { buddy: id === 'party' ? 'cat' : id === 'laundro' ? 'pigeon' : '' }); await snap(id);
-      const hots = await p.evaluate(() => [...document.querySelectorAll('.hot')].map(b => b.dataset.hot));
-      for (const h of hots) { await tap(h, id); await tap(h, id); await tap(h, id); rec(id + ' status', await ctl()); }
-      rec(id + ' stamp', await txt('.stamp'));
-      await p.click('#back'); rec(id + ' back', await dlg()); rec(id + ' back controls', await ctl());
-      await tap(id, id + ' crossed');
+      await jump(id); await snap(id);
+      if (await p.$('#back')) { await p.click('#back'); rec(id + ' back', await dlg()); rec(id + ' back controls', await ctl()); await tap(id, id + ' crossed'); }
     });
   }
   for (const [n, buddy] of [[0, ''], [1, 'cat'], [2, 'pigeon']]) {

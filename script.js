@@ -32,7 +32,7 @@
 #
 #  Sections: voices (who can talk), then in play order: title, room, items,
 #  previously, void, snowman, pond, snowfort, shed, alley, bin, backroom,
-#  companions, portal, places, kitchen, cave, den, roof, waiting, party,
+#  companions, portal, places, kitchen, cave, roof, waiting, party,
 #  laundro, rooftop, rooftop.scene, rooftop.festival, rooftop.train,
 #  rooftop.pie, triviaroom, playroom, portal.again, maze, vault, flashback,
 #  stash, finale, ending, jungle (not on the path yet), jaguar, lake,
@@ -260,156 +260,56 @@ vault: Your vault. It has two star-shaped sockets, and neither is filled.
 vault.one: Your vault. It has two star-shaped sockets, and one is filled.
 dark: That rune has gone dark. You already have its star shard.
 crossed: Crossed out. {place} was a dead end. There is nothing in there for you.
-# Coming back out of a dead end. {exit} is that place's own exit line.
-returned: Dead end. {exit} Its rune stone is crossed out now. Try another.
+# Coming back out of a dead end.
+returned: Dead end. Its rune stone is crossed out now. Try another.
 deadlist.one: Dead end, crossed out: {list}.
 deadlist: Dead ends, crossed out: {list}.
 
 [places]
-# Shared by all the places behind the portal.
-hint: Tap around to explore.
+# Shared by all the places behind the portal. Each place is one quick look: its picture and its
+# "look" line, then the way out.
+# Added to a real place's look, as you leave with its star shard.
 shard: You carry a star shard back through the portal.
-# In a dead end.
-looked: Tap around to explore. Looked at {seen} of {total}.
-done: That is everything. Nothing here helps. This place is a dead end.
+# The button out of a dead end.
 back: Step back through the portal
-back.dead: Dead end. Step back through the portal
-stamp: Dead end
 
 [kitchen]
-# Behind the cookie rune stone. Cocoa warms you up, and the oven hides a pattern game.
-# "tease" is what the portal shows when this rune stone is picked.
+# Behind the cookie rune stone: a real place, so you leave with its star shard.
+# "tease" is what the portal shows when this rune stone is picked, and "look" is the one line
+# you get when you step inside.
 title: The Gingerbread Kitchen
 tease: The portal glows amber. You smell gingerbread, and something starting to burn.
-intro: A cozy kitchen, far too quiet for a game show host. Something gold is glowing inside the oven.
-mug: Hot cocoa, still steaming. You drink it, and you are warm all the way through.
-mug.again: The mug is empty now.
-jar: The cookie jar is empty. There are smudged fingerprints on the lid.
-# The jar with the alley cat along.
-jar.cat: The cat knocks the jar off the counter while looking you dead in the eye. One last cookie rolls out. You eat it.
-jar.again: Crumbs and broken pottery. The cat regrets nothing.
-oven: A gingerbread star is baking with the shard inside. The oven beeps a pattern. Repeat it to open the door.
-# The pattern game in the oven.
-watch: Watch the pattern.
-yourturn: Your turn. Repeat the pattern.
-encore: Ask the pigeon to tap it again
-encore.go: The pigeon taps it out on the counter. Watch.
-progress: {n} of {total} right. Keep going.
-win: Ding. The oven door swings open and the shard slides out, slightly warm.
-lose: Wrong beep. Smoke pours out. You grab the shard with singed fingers.
+look: A gingerbread kitchen, far too quiet for a game show host. The cookie jar is empty, with smudged fingerprints on the lid. In the oven, a gingerbread star is baking with the shard inside. Ding. It slides out, slightly warm.
 
 [cave]
-# Behind the snowflake rune stone. Nothing to win in here, but the tunnel leads on to the yeti.
+# Behind the snowflake rune stone: a real place, so you leave with its star shard.
 title: The Ice Cave
 tease: The portal turns pale blue. Cold air pours out. Far away, something is snoring.
-intro: Blue ice in every direction, and no shard in sight. A tunnel at the back leaks warm air and loud snoring.
-icicles: You flick an icicle. It rings like a tiny bell.
-pile: You dig through the snow pile and find a second, smaller snow pile.
-fish: A fish, frozen mid-swim. It looks as surprised as you are.
-
-[den]
-# Through the cave's tunnel. Talk the yeti out of his star shard.
-title: The Yeti's Den
-intro: A yeti lives back here, and he is using a star shard as a night light. He looks you over. "A game show host? In my den?"
-# What you can say. The third answer depends on who, or what, is with you.
-nice: "Nice place. Love the stalactites."
-rude: "Hand over the star, fuzzball."
-cat: Hold up the alley cat.
-pigeon: "My associate will play you for it."
-trade: "Trade you this {item} for it."
-# What happens next.
-nice.after: He beams. "Nobody ever notices the stalactites." He hands you the shard and a brochure.
-rude.after: "Rude." He flicks you out of the den with one finger. The shard bounces out after you.
-cat.after: The yeti gasps. "A tiny yeti!" The cat allows exactly one pat. He hands over the shard without being asked.
-pigeon.after: The pigeon deals. The yeti loses three hands in a row, laughing harder each time, and pays up with the shard.
-trade.after: He holds up the {item} and gasps. Best gift he has ever had. He hands you the shard.
-# Added after a trade.
-hug: Then he hugs you. You don't remember the last time anyone did.
+look: Blue ice in every direction, and a fish frozen mid-swim, looking as surprised as you are. Down the tunnel, a yeti is asleep with a star shard for a night light. You borrow it. He doesn't wake up, but he hugs his pillow a little tighter.
 
 [roof]
-# Behind the moon rune stone. The telescope gives away the code for the chest.
+# Behind the moon rune stone: a real place, so you leave with its star shard.
 title: The Starlit Roof
 tease: The portal goes deep violet. You see stars, and a long way down.
-intro: A snowy rooftop under a huge moon. A locked chest sits in the snow beside a brass telescope.
-moon: The moon. Big, round and gold, like a prize coin. You checked. It isn't one.
-chimney: You shout down the chimney. Something shouts back. You leave it alone.
-telescope: Through the telescope you count {pond} over the pond, {shed} over the shed and {hill} over the hill.
-# How the telescope counts, from one star up to five.
-stars: one star
-stars: two stars
-stars: three stars
-stars: four stars
-stars: five stars
-chest: The chest has a star-shaped lock with three dials, marked pond, shed and hill. You get one try.
-# The names on the three dials, in order.
-dial: Pond
-dial: Shed
-dial: Hill
-try: Try the lock
-# A wrong code with a companion along. They buy you one more try.
-saved.cat: Bzzt. The lock snaps at your finger, and the cat snaps back. The lock thinks it over. You get one more try.
-saved.pigeon: Bzzt. The pigeon catches your wrist before the lock does. "Wrong. Look again, kid." You get one more try.
-win: Click. The lid lifts. Inside is a star shard, cold as the sky.
-lose: Bzzt. The lock bites your finger, then pops open anyway.
+look: A snowy rooftop under a huge moon, big, round and gold, like a prize coin. You checked. It isn't one. A chest in the snow bites your finger, then pops open anyway. Inside is a star shard, cold as the sky.
 
 [waiting]
-# Dead end, behind the hourglass rune stone. Plenty to look at, nothing to find.
+# Dead end, behind the hourglass rune stone: one look, then back out to pick another rune.
 title: The Waiting Room
 tease: The portal turns the color of old paper. You hear a number being called. It is not yours.
-intro: A waiting room. Beige walls, a humming light and a row of snowmen holding paper tickets. Nobody looks up.
-# Each thing you can tap, by name. When a name has several lines, later taps show the next one.
-machine: You take a ticket. Number 9,412.
-machine: You take another. 9,413. That feels worse.
-machine: The machine is out of tickets. It seems relieved.
-clock: The clock has no hands. It ticks anyway.
-sign: NOW SERVING 4. It has said 4 for a long time. Someone drew a small face in the dust on it.
-snowman: "Been here since the first frost," says the snowman. "Any minute now." He is reading a magazine about gravel.
-puddle: A hat, a carrot and a puddle. A ticket floats in it. Number 5. So close.
-sleeper: This one is asleep. His ticket says 7. You think about waking him when they call it. You think about how long that could take.
-window: The shutter is down. A note says BACK IN 5 MINUTES. The note is laminated.
-plant: A plastic fern. You check behind it anyway. More fern.
-# Leaving. The companion line is added when that companion is with you.
-exit: You step back out with nothing but a number.
-exit.cat: The cat took a ticket too. It will never use it.
-exit.pigeon: The pigeon is still annoyed. "I know a guy who could have got us seen."
+look: A beige waiting room full of snowmen holding paper tickets. The sign says NOW SERVING 4. You take a ticket: 9,412. The service window says BACK IN 5 MINUTES, and the note is laminated.
 
 [party]
-# Dead end, behind the party hat rune stone. Plenty to look at, nothing to find.
+# Dead end, behind the party hat rune stone: one look, then back out to pick another rune.
 title: The Office Party
 tease: The portal flashes pink. Music, laughter, and somebody tapping a microphone.
-intro: An office break room. Penguins in ties, a karaoke machine, string lights. It is a retirement party, and it is going well.
-# Each thing you can tap, by name. When a name has several lines, later taps show the next one.
-banner: HAPPY RETIREMENT, DOUG. You ask around. Nobody is sure which one is Doug. One of them thinks Doug left in March.
-cake: A sheet cake. Somebody already took the corner piece with the frosting rose. There is no justice in here either.
-punch: Fish punch. You decide you are not thirsty.
-singer: A penguin is singing something slow and heartfelt. It has been four minutes. Everyone is being very supportive.
-singer: Still singing. There is a key change coming. You can feel it.
-copier: The photocopier is warm. The tray is full of copies of a flipper.
-accounts: Two penguins from Accounts are arguing about ice. You nod along. You are now in the argument.
-accounts: They would like your opinion on ice. You do not have one. This is noted.
-# Leaving. The companion line is added when that companion is with you.
-exit: You slip back out. Nobody noticed you arrive, and nobody notices you leave.
-exit.cat: The cat has frosting on one ear and no comment.
-exit.pigeon: The pigeon left a business card on the snack table.
+look: A retirement party in an office break room, full of penguins in ties. The banner says HAPPY RETIREMENT, DOUG. Nobody is sure which one is Doug. A penguin has been singing something slow and heartfelt for four minutes, and the punch has fish in it.
 
 [laundro]
-# Dead end, behind the ring rune stone: the laundromat. Plenty to look at, nothing to find.
+# Dead end, behind the ring rune stone: the laundromat. One look, then back out to pick another rune.
 title: The Laundromat
 tease: The portal goes mint green. Warm air, a steady hum, and the smell of lavender.
-intro: A laundromat at three in the morning. Everything hums. Somebody, or something, is folding.
-# Each thing you can tap, by name. When a name has several lines, later taps show the next one.
-sign: OPEN 24 HRS. You believe it. This place has the feel of somewhere that has never closed.
-board: LOST: one mitten. FOUND: a different mitten. The two notices are pinned side by side.
-ghost: A ghost is trying to fold a fitted sheet. It is not going well. You relate, and say nothing.
-ghost: On closer inspection, the ghost may be the fitted sheet. You leave them to it.
-washer: Suds, going round. Hypnotic. Still only suds.
-dryer: One sock, tumbling alone. You watch a full cycle. It is still one sock.
-broken: This one is out of order. It says so on three separate signs.
-vending: The vending machine sells one detergent pod, slot B4, exact change only. You have no pockets. You have never had pockets.
-# Leaving. The companion line is added when that companion is with you.
-exit: You step back out smelling faintly of lavender.
-exit.cat: The cat is warm from the top of the dryer and deeply unbothered.
-exit.pigeon: The pigeon checks his hat for lint.
+look: A laundromat at three in the morning. A ghost is trying to fold a fitted sheet, and it is not going well. On closer inspection, the ghost may be the fitted sheet. One sock tumbles alone in a dryer.
 
 [rooftop]
 # The anime dating sim on a rooftop at sunset. The scene itself is in
