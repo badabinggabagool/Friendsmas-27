@@ -615,3 +615,14 @@ yeti keeps his seat at the ending's table either way.
 taken. Leaning into it makes the audience feel like a party that grew, not a recap that got it wrong.
 
 **How to change it.** `yeti.met` and `yeti.stranger` in `[finale]` and in `[credits]`.
+
+## Round 38: Joy's credit and the phone call
+
+**What changed.** The credits always billed Joy "on the rooftop, and on the phone", but Phone a
+friend is one of three lifelines and nobody has to use it. Now the Finale remembers whether Regis
+called home (`S.phoned`). If he did, the credit is as before; if not, it's just "on the rooftop".
+
+**Why.** Same slip as the goose and the yeti: a credit for a scene the player may not have seen.
+Joy's own lines and faces are untouched.
+
+**How to change it.** `joy` and `joy.rooftop` in `[credits]`.

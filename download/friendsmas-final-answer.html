@@ -1710,7 +1710,9 @@ heading: Final Answer
 starring: Starring
 regis: Regis | as the contestant
 spirit: The Christmas Spirit | as the host
+# Joy's credit: the first if Regis used Phone a friend at the Finale, the second if not.
 joy: Joy | on the rooftop, and on the phone
+joy.rooftop: Joy | on the rooftop
 with: With
 # Always in the credits, in this order.
 cast: The Snowman Bouncer | at the rope
@@ -2048,7 +2050,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, detours: 0, route: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, detours: 0, route: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -2095,7 +2097,7 @@ function show(){
   screenFor(S.phase)();
 }
 function newRun(){
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, detours: 0, route: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, detours: 0, route: null, debug: !!S.debug };
   show();
 }
 
@@ -2245,7 +2247,7 @@ function screenCredits(){
     <p class="eyebrow">${words('credits.top')}</p>
     <div class="credits"><div class="roll">
       <h2>${words('credits.heading')}</h2>
-      <p class="eyebrow">${words('credits.starring')}</p>${[words('credits.regis'), words('credits.spirit'), words('credits.joy')].map(row).join('')}
+      <p class="eyebrow">${words('credits.starring')}</p>${[words('credits.regis'), words('credits.spirit'), S.phoned ? words('credits.joy') : words('credits.joy.rooftop')].map(row).join('')}
       <p class="eyebrow">${words('credits.with')}</p>${cast.map(row).join('')}
       <p class="eyebrow">${words('credits.thanks')}</p>${thanks.map(row).join('')}
       <p class="credits__last">${words('credits.last')}</p>
@@ -5446,6 +5448,7 @@ GAMES.finale = (t, ui) => {
 
   const lifeline = k => {
     f.used[k] = true; draw();
+    if (k === 'phone') S.phoned = true;   // for Joy's credit
     if (k === 'fifty'){
       f.gone = q.options.map((o, i) => i).filter(i => i !== 0 && i !== q.answer);
       return ask(words('finale.fifty'));

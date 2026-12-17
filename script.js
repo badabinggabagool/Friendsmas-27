@@ -1114,7 +1114,9 @@ heading: Final Answer
 starring: Starring
 regis: Regis | as the contestant
 spirit: The Christmas Spirit | as the host
+# Joy's credit: the first if Regis used Phone a friend at the Finale, the second if not.
 joy: Joy | on the rooftop, and on the phone
+joy.rooftop: Joy | on the rooftop
 with: With
 # Always in the credits, in this order.
 cast: The Snowman Bouncer | at the rope

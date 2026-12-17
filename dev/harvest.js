@@ -358,8 +358,9 @@ module.exports = async function harvest(browser, file) {
     await jump('ending', { bag: 'all' }); await hud('ending'); rec('ending', await txt('#stage'));
     await p.click('#credits'); rec('credits, bag all', await txt('#stage'));
     await p.evaluate(() => { S.visited = ['kitchen', 'roof']; go('credits'); }); rec('credits, never went to the Ice Cave', await txt('#stage'));
-    await p.evaluate(() => { Object.assign(S, { buddy: 'cat', truck: 'king', mmo: 'keep', peeked: ['shed', 'vault'], visited: ['party', 'cave', 'laundro', 'kitchen'], pilot: [{ name: 'Gus', prize: 'a pie' }, { name: 'Tess', prize: 'a hug' }], letGo: true, goose: true }); go('credits'); });
-    rec('credits, cat, the Jackpot King, newbie kept the hat, 2 peeks, office party and laundromat, two contestants, let go, goose woken', await txt('#stage'));
+    await p.evaluate(() => { S.phoned = false; go('credits'); }); rec('credits, no phone call', await txt('#stage .credit'));
+    await p.evaluate(() => { Object.assign(S, { buddy: 'cat', truck: 'king', mmo: 'keep', peeked: ['shed', 'vault'], visited: ['party', 'cave', 'laundro', 'kitchen'], pilot: [{ name: 'Gus', prize: 'a pie' }, { name: 'Tess', prize: 'a hug' }], letGo: true, goose: true, phoned: true }); go('credits'); });
+    rec('credits, cat, the Jackpot King, newbie kept the hat, 2 peeks, office party and laundromat, two contestants, let go, goose woken, phoned Joy', await txt('#stage'));
     await p.click('#back'); rec('credits back', await txt('#stage h1'));
   });
   // FriendScape, which comes right after the Playroom; its tour runs here, after the ending
