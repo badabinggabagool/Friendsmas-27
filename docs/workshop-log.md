@@ -784,3 +784,24 @@ sunglasses lowered and his eyes showing.
 
 **How to change it.** `snowmanNod` in `finaleHead()` and the `nod` check in `finaleSvg()`, in
 index.html. No words changed.
+
+## Round 51: a new room, The Warm-Up
+
+**What changed.** A new room between FriendScape and The Pilot. Regis is nineteen, in a borrowed
+blazer, crouched just out of shot at a game show hosted by a silver-haired legend named Monty
+Silver. His job is the signs: Applause, Laugh, Aww and Quiet. Monty says six lines (a welcome, a
+joke about his wife, a contestant's grandmother turning ninety-one, the last question, a correct
+answer, goodnight), and for each one you hold up a sign. The audience in the picture does what
+the sign says, right or wrong: they clap, they bob with laughter, they tilt their heads, they go
+dark. Hold up the wrong one and the room does it anyway, and Monty's eyes find you. At the end the
+floor manager takes the signs back and tells you what she saw, and on his way out Monty says you've
+got a face for this and somebody ought to put it on camera. Three years later, Regis hosts The
+Pilot.
+
+**Why.** The game jumped from Regis the gamer to Regis the host with nothing between. This is the
+night he learned the one trick that made him good at it: watch the audience, not the host.
+
+**How to change it.** `[warmup]` in script.js has every word: the lines and their right signs
+(`line` and `cue`, in pairs), what the room does for each sign (`right.` and `wrong.`), the three
+endings and the farewell. Monty's name tag is `monty` in `[voices]`. The picture is `warmupSvg()`
+and the play is `GAMES.cue` in index.html; `WARMUP` sets how many right signs each ending needs.

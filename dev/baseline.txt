@@ -387,6 +387,44 @@ commercial skip button: Really? | skipad skipad--tr
 commercial skip button: Fine. | skipad skipad--bl
 commercial skipped: The ad cuts off mid-sentence and the TV goes dark. Somewhere behind you, a door creaks open.
 commercial skipped controls: Continue
+warmup title: The Warm-Up
+warmup eyebrow: The sign kid
+warmup say: A few years on. You're nineteen, in a borrowed blazer, crouched just out of shot at somebody else's game show with an armful of signs. The host is Monty Silver, a legend with silver hair. Your whole job is to tell four hundred people what to feel, and when.
+warmup controls: Places
+warmup scene: MONTY SILVERON AIR
+warmup start: A few years on. You're nineteen, in a borrowed blazer, crouched just out of shot at somebody else's game show with an armful of signs. The host is Monty Silver, a legend with silver hair. Your whole job is to tell four hundred people what to feel, and when.
+warmup start controls: Places
+warmup line 1: Monty SilverGood evening, and welcome to the show!
+warmup sign buttons: 1Applause2Laugh3Aww4QuietHold up a sign: tap it, or press 1 to 4.
+warmup right 1: Monty SilverGood evening, and welcome to the show!The room roars right on cue.
+warmup line 2: Monty SilverMy wife says I should get a real job. I told her, honey, I ask questions for a living. She said, then ask yourself why you're still here.
+warmup right 2: Monty SilverMy wife says I should get a real job. I told her, honey, I ask questions for a living. She said, then ask yourself why you're still here.Four hundred people laugh at exactly the same moment. It sounds like a wave hitting a pier.
+warmup line 3: Monty SilverOur first contestant drove nine hours to be with us tonight, with her grandmother in the passenger seat. Grandma turns ninety-one today.
+warmup right 3: Monty SilverOur first contestant drove nine hours to be with us tonight, with her grandmother in the passenger seat. Grandma turns ninety-one today.Four hundred people say "aww" together, softly, like one very large grandmother.
+warmup line 4: Monty SilverSixty seconds on the clock. One question left. Here it comes.
+warmup right 4: Monty SilverSixty seconds on the clock. One question left. Here it comes.The room goes so still you can hear the lights hum.
+warmup line 5: Monty SilverThat is... correct!
+warmup right 5: Monty SilverThat is... correct!The room roars right on cue.
+warmup line 6: Monty SilverAnd that's all the time we have. Drive home safe, and be kind to somebody.
+warmup right 6: Monty SilverAnd that's all the time we have. Drive home safe, and be kind to somebody.The room roars right on cue.
+warmup right ending: The floor manager takes the signs out of your hands. "Kid, you weren't watching Monty. You were watching them." She points at the audience. "That's a host's trick, not a sign kid's." On his way past, Monty claps you on the shoulder. "You've got a face for this, kid. Somebody ought to put it on camera."
+warmup right ending controls: Continue
+warmup wrong 1: Monty SilverGood evening, and welcome to the show!The room laughs. Nothing funny was said. Monty waits it out like weather.
+warmup wrong 2: Monty SilverMy wife says I should get a real job. I told her, honey, I ask questions for a living. She said, then ask yourself why you're still here.The room goes "aww". Nobody is sure why, least of all Monty.
+warmup wrong 3: Monty SilverOur first contestant drove nine hours to be with us tonight, with her grandmother in the passenger seat. Grandma turns ninety-one today.The room goes dead silent. Monty's line hangs in the air with nobody to catch it.
+warmup wrong 4: Monty SilverSixty seconds on the clock. One question left. Here it comes.The room bursts into applause. Monty's smile doesn't move, but his eyes find you.
+warmup wrong 5: Monty SilverThat is... correct!The room laughs. Nothing funny was said. Monty waits it out like weather.
+warmup wrong 6: Monty SilverAnd that's all the time we have. Drive home safe, and be kind to somebody.The room laughs. Nothing funny was said. Monty waits it out like weather.
+warmup wrong ending: The floor manager takes the signs back, one at a time. "Never mind Monty. Watch the people. They'll tell you what they need." On his way past, Monty claps you on the shoulder. "You've got a face for this, kid. Somebody ought to put it on camera."
+warmup wrong ending controls: Continue
+warmup mixed 1: Monty SilverGood evening, and welcome to the show!The room roars right on cue.
+warmup mixed 2: Monty SilverMy wife says I should get a real job. I told her, honey, I ask questions for a living. She said, then ask yourself why you're still here.Four hundred people laugh at exactly the same moment. It sounds like a wave hitting a pier.
+warmup mixed 3: Monty SilverOur first contestant drove nine hours to be with us tonight, with her grandmother in the passenger seat. Grandma turns ninety-one today.Four hundred people say "aww" together, softly, like one very large grandmother.
+warmup mixed 4: Monty SilverSixty seconds on the clock. One question left. Here it comes.The room goes so still you can hear the lights hum.
+warmup mixed 5: Monty SilverThat is... correct!The room laughs. Nothing funny was said. Monty waits it out like weather.
+warmup mixed 6: Monty SilverAnd that's all the time we have. Drive home safe, and be kind to somebody.The room laughs. Nothing funny was said. Monty waits it out like weather.
+warmup mixed ending: The floor manager takes the signs back. "Not bad. You keep watching the wrong face. Watch theirs." On his way past, Monty claps you on the shoulder. "You've got a face for this, kid. Somebody ought to put it on camera."
+warmup mixed ending controls: Continue
 pilot title: The Pilot
 pilot eyebrow: Prize wheel
 pilot say: Years pass again. You're twenty-two, in a church basement that smells like coffee, and a camera with a red light is pointed at you. It's the first night of your very first show. The prize wheel is a pizza box on a broom handle. You painted it yourself.

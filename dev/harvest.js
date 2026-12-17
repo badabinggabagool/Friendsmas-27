@@ -209,6 +209,24 @@ module.exports = async function harvest(browser, file) {
     rec('commercial skipped', await dlg()); rec('commercial skipped controls', await ctl());
     await p.evaluate(() => { COMMERCIAL.skipAfter = 5; });
   });
+  await section('warmup', async () => {
+    // The Warm-Up: every sign right, then every sign wrong, then a mixed show for the middle ending
+    const cues = await p.evaluate(() => wordList('warmup.cue')), signs = await p.evaluate(() => WARMUP.signs);
+    const play = async (name, pick) => {
+      await jump('warmup'); if (name === 'right') { await snap('warmup'); rec('warmup start', await dlg()); rec('warmup start controls', await ctl()); }
+      await p.click('#wgo');
+      for (let i = 0; i < cues.length; i++){
+        if (name === 'right') { rec('warmup line ' + (i + 1), await dlg()); if (!i) rec('warmup sign buttons', await ctl()); }
+        await p.click(`#controls [data-k=${pick(i)}]`);
+        rec(`warmup ${name} ${i + 1}`, await dlg());
+        await p.click('#wmore');
+      }
+      rec(`warmup ${name} ending`, await dlg()); rec(`warmup ${name} ending controls`, await ctl());
+    };
+    await play('right', i => cues[i]);
+    await play('wrong', i => signs[(signs.indexOf(cues[i]) + 1) % signs.length]);
+    await play('mixed', i => i < 4 ? cues[i] : signs[(signs.indexOf(cues[i]) + 1) % signs.length]);
+  });
   await section('pilot', async () => {
     // The Pilot: each spin is aimed at one wedge by working out the power that stops it there
     await p.evaluate(() => { PILOT.seconds = [0.05, 0.05]; });

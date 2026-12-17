@@ -63,6 +63,8 @@ bot: Xq7vbz2k
 fisher: Afk Andy
 # The Jackpot King, in his own TV commercial ([commercial]).
 king: The Jackpot King
+# The legend who hosts the show in The Warm-Up ([warmup]).
+monty: Monty Silver
 
 [title]
 # The title screen. "top" is always the small line at the top of a screen.
@@ -754,6 +756,50 @@ chat: doubler: wave2: TRUST ME!! 100% LEGIT
 chat: bot: purple: scroll: BEST PRICES! TRUST US!
 chat: rich: red: selling nothing. buying friends
 chat: pker: cyan: shake: sit
+
+[warmup]
+# Between FriendScape and The Pilot: Regis at nineteen, the kid with the signs at somebody else's
+# game show. Monty Silver says a line, and you hold up the sign that tells the audience what to do:
+# Applause, Laugh, Aww or Quiet. Each "line" goes with the "cue" in the same place, which is the
+# right sign for it (applause, laugh, aww or quiet). "right." and "wrong." lines are what the room
+# does when you hold up that sign at the right or the wrong moment. The picture is drawn by
+# warmupSvg() in index.html.
+kind: The sign kid
+title: The Warm-Up
+story: A few years on. You're nineteen, in a borrowed blazer, crouched just out of shot at somebody else's game show with an armful of signs. The host is Monty Silver, a legend with silver hair. Your whole job is to tell four hundred people what to feel, and when.
+start: Places
+more: ...
+sign: Applause
+sign: Laugh
+sign: Aww
+sign: Quiet
+keys: Hold up a sign: tap it, or press 1 to 4.
+line: monty: Good evening, and welcome to the show!
+cue: applause
+line: monty: My wife says I should get a real job. I told her, honey, I ask questions for a living. She said, then ask yourself why you're still here.
+cue: laugh
+line: monty: Our first contestant drove nine hours to be with us tonight, with her grandmother in the passenger seat. Grandma turns ninety-one today.
+cue: aww
+line: monty: Sixty seconds on the clock. One question left. Here it comes.
+cue: quiet
+line: monty: That is... correct!
+cue: applause
+line: monty: And that's all the time we have. Drive home safe, and be kind to somebody.
+cue: applause
+right.applause: The room roars right on cue.
+right.laugh: Four hundred people laugh at exactly the same moment. It sounds like a wave hitting a pier.
+right.aww: Four hundred people say "aww" together, softly, like one very large grandmother.
+right.quiet: The room goes so still you can hear the lights hum.
+wrong.applause: The room bursts into applause. Monty's smile doesn't move, but his eyes find you.
+wrong.laugh: The room laughs. Nothing funny was said. Monty waits it out like weather.
+wrong.aww: The room goes "aww". Nobody is sure why, least of all Monty.
+wrong.quiet: The room goes dead silent. Monty's line hangs in the air with nobody to catch it.
+# After the last line, by how many signs were right: five or six, three or four, or fewer.
+end.great: The floor manager takes the signs out of your hands. "Kid, you weren't watching Monty. You were watching them." She points at the audience. "That's a host's trick, not a sign kid's."
+end.ok: The floor manager takes the signs back. "Not bad. You keep watching the wrong face. Watch theirs."
+end.bad: The floor manager takes the signs back, one at a time. "Never mind Monty. Watch the people. They'll tell you what they need."
+# Always last.
+farewell: On his way past, Monty claps you on the shoulder. "You've got a face for this, kid. Somebody ought to put it on camera."
 
 [pilot]
 # Right after FriendScape: Regis at twenty-two, hosting the first night of his very first show on a

@@ -659,6 +659,8 @@ bot: Xq7vbz2k
 fisher: Afk Andy
 # The Jackpot King, in his own TV commercial ([commercial]).
 king: The Jackpot King
+# The legend who hosts the show in The Warm-Up ([warmup]).
+monty: Monty Silver
 
 [title]
 # The title screen. "top" is always the small line at the top of a screen.
@@ -1351,6 +1353,50 @@ chat: bot: purple: scroll: BEST PRICES! TRUST US!
 chat: rich: red: selling nothing. buying friends
 chat: pker: cyan: shake: sit
 
+[warmup]
+# Between FriendScape and The Pilot: Regis at nineteen, the kid with the signs at somebody else's
+# game show. Monty Silver says a line, and you hold up the sign that tells the audience what to do:
+# Applause, Laugh, Aww or Quiet. Each "line" goes with the "cue" in the same place, which is the
+# right sign for it (applause, laugh, aww or quiet). "right." and "wrong." lines are what the room
+# does when you hold up that sign at the right or the wrong moment. The picture is drawn by
+# warmupSvg() in index.html.
+kind: The sign kid
+title: The Warm-Up
+story: A few years on. You're nineteen, in a borrowed blazer, crouched just out of shot at somebody else's game show with an armful of signs. The host is Monty Silver, a legend with silver hair. Your whole job is to tell four hundred people what to feel, and when.
+start: Places
+more: ...
+sign: Applause
+sign: Laugh
+sign: Aww
+sign: Quiet
+keys: Hold up a sign: tap it, or press 1 to 4.
+line: monty: Good evening, and welcome to the show!
+cue: applause
+line: monty: My wife says I should get a real job. I told her, honey, I ask questions for a living. She said, then ask yourself why you're still here.
+cue: laugh
+line: monty: Our first contestant drove nine hours to be with us tonight, with her grandmother in the passenger seat. Grandma turns ninety-one today.
+cue: aww
+line: monty: Sixty seconds on the clock. One question left. Here it comes.
+cue: quiet
+line: monty: That is... correct!
+cue: applause
+line: monty: And that's all the time we have. Drive home safe, and be kind to somebody.
+cue: applause
+right.applause: The room roars right on cue.
+right.laugh: Four hundred people laugh at exactly the same moment. It sounds like a wave hitting a pier.
+right.aww: Four hundred people say "aww" together, softly, like one very large grandmother.
+right.quiet: The room goes so still you can hear the lights hum.
+wrong.applause: The room bursts into applause. Monty's smile doesn't move, but his eyes find you.
+wrong.laugh: The room laughs. Nothing funny was said. Monty waits it out like weather.
+wrong.aww: The room goes "aww". Nobody is sure why, least of all Monty.
+wrong.quiet: The room goes dead silent. Monty's line hangs in the air with nobody to catch it.
+# After the last line, by how many signs were right: five or six, three or four, or fewer.
+end.great: The floor manager takes the signs out of your hands. "Kid, you weren't watching Monty. You were watching them." She points at the audience. "That's a host's trick, not a sign kid's."
+end.ok: The floor manager takes the signs back. "Not bad. You keep watching the wrong face. Watch theirs."
+end.bad: The floor manager takes the signs back, one at a time. "Never mind Monty. Watch the people. They'll tell you what they need."
+# Always last.
+farewell: On his way past, Monty claps you on the shoulder. "You've got a face for this, kid. Somebody ought to put it on camera."
+
 [pilot]
 # Right after FriendScape: Regis at twenty-two, hosting the first night of his very first show on a
 # local cable channel, in a church basement. It's the storybook's mirror: who he was before the
@@ -1922,6 +1968,7 @@ const ROOMS = [
   { id: 'commercial',   type: 'commercial' },    // the show cuts to an ad: the Jackpot King wants his monkey statue back
   { id: 'playroom',     type: 'castle' },
   { id: 'mmo',          type: 'mmo' },           // FriendScape: a memory from his teens, one cracker and one newbie
+  { id: 'warmup',       type: 'cue' },           // at nineteen, the kid with the signs at Monty Silver's show
   { id: 'pilot',        type: 'wheel' },         // the first night of his first show, at twenty-two: a pizza-box prize wheel
   { id: 'bigboard',     type: 'match' },         // the thousandth show: six prizes on a board, and what each one cost
   { id: 'portal.again', type: 'portal' },
@@ -2903,6 +2950,83 @@ GAMES.commercial = (t, ui) => {
     focus($('#more'));
   };
   next();
+};
+
+/* --- The Warm-Up: between FriendScape and The Pilot, Regis at nineteen is the kid with the signs at
+   Monty Silver's game show. Monty says a line ("line" in [warmup]); you hold up the sign that tells
+   the audience what to do, and the room does it, at the right moment or not ("cue" says which sign
+   was right). WARMUP.signs are the four signs, in the order of their buttons and of the "sign"
+   lines. S.warmup keeps how many were right. --- */
+const WARMUP = { signs: ['applause', 'laugh', 'aww', 'quiet'], great: 5, ok: 3 };
+const MONTY_PAL = Object.assign({}, HOST_PAL, { h: '#c9cfdf', H: '#f3efe2', u: '#2e3a66', U: '#1f2850', l: '#46568f', y: '#c9cfdf', p: '#1b1e33' });   // silver hair, a navy suit, a silver tie
+function warmupSvg(st){
+  const sign = st.sign, react = st.react;
+  let s = svgRect(0, 0, 160, 100, '#100c20') + svgRect(0, 0, 160, 58, '#1a1433');
+  for (let x = 6; x < 160; x += 12) s += svgRect(x, 0, 1, 58, '#221a40');
+  // the show's sign over the stage, and the ON AIR light
+  s += svgRect(96, 6, 56, 12, '#2a1f4f') + '<rect x="96.5" y="6.5" width="55" height="11" fill="none" stroke="#c9cfdf" stroke-width="1"/>' + svgText(124, 14.5, 6, '#f3efe2', 'MONTY SILVER');
+  s += svgRect(8, 6, 22, 7, '#3a1220') + svgText(19, 11.5, 4.5, sign ? '#ff5f6d' : '#6b3040', 'ON AIR');
+  // a spotlight on Monty at his desk
+  for (let i = 0; i < 8; i++) s += svgRect(116 - i * 2, 18 + i * 5, 14 + i * 4, 5, '#fff3c4', .1 - i * .008);
+  s += svgSprite(112, 28, 1, HOST, MONTY_PAL);
+  s += svgRect(102, 46, 36, 14, '#2e3a66') + svgRect(102, 46, 36, 1, '#c9cfdf') + svgRect(104, 49, 32, 8, '#24305a') + svgRect(102, 60, 36, 2, '#c9cfdf');
+  // the bleachers, and four hundred people (or about thirty of them) doing what the sign says
+  s += svgRect(0, 58, 100, 42, '#0c0918') + [62, 72, 82, 92].map(y => svgRect(0, y + 6, 100, 1, '#1a1433')).join('');
+  const quiet = react && sign === 'quiet', tone = quiet ? '#1d1734' : react ? '#4a3f78' : '#2e2650';
+  for (let row = 0; row < 4; row++) for (let i = 0; i < 9; i++){
+    const x = 6 + i * 11 + (row % 2) * 5, y = 63 + row * 10;
+    const up = react && sign === 'laugh' && (i + row) % 2 ? -1 : 0, tilt = react && sign === 'aww' ? 1 : 0;
+    s += svgDisc(x + tilt, y + up, 3, tone) + svgRect(x - 4, y + 3, 9, 4, tone);
+    if (react && sign === 'applause' && (i + row) % 3 !== 1) s += svgRect(x - 4, y - 5, 1, 3, '#d39a7c') + svgRect(x + 4, y - 5, 1, 3, '#d39a7c');
+  }
+  // Regis at nineteen, crouched out of shot in the corner, with the sign he's holding up
+  s += svgSprite(138, 70, 1, HOST, PILOT_REGIS);
+  if (sign){
+    const label = { applause: 'APPLAUSE', laugh: 'LAUGH', aww: 'AWW', quiet: 'QUIET' }[sign];
+    s += svgRect(146, 66, 2, 8, '#8a6a4a') + svgRect(124, 54, 34, 13, '#f3efe2') + svgRect(124, 54, 34, 1, '#ffd166') + svgText(141, 63, 6, '#9e2f45', label);
+  } else s += svgRect(140, 88, 18, 10, '#f3efe2') + svgRect(140, 90, 18, 1, '#c9cfdf');   // the stack of signs on his knees
+  return svgScene(`Monty Silver's game show, from the side: a silver-haired host at his desk under a spotlight, the audience on the bleachers, and Regis at nineteen crouched in the corner${sign ? `, holding up a sign that says ${sign.toUpperCase()}` : ' with a stack of signs'}`, s);
+}
+GAMES.cue = (t, ui) => {
+  const lines = wordList('warmup.line'), cues = wordList('warmup.cue'), labels = wordList('warmup.sign');
+  const st = { sign: null, react: false };
+  let at = 0, right = 0;
+  const draw = () => drawScene(ui, warmupSvg(st), [], () => {});
+  const ask = () => {
+    st.sign = null; st.react = false; draw();
+    ui.say(lines[at]);
+    ui.controls(`<div class="choices choices--two">${WARMUP.signs.map((k, i) =>
+      `<button class="btn btn--alt" type="button" data-k="${k}"><span class="num">${i + 1}</span>${esc(labels[i])}</button>`).join('')}</div><p class="muted">${words('warmup.keys')}</p>`);
+    const pick = k => {
+      onKey = null;
+      const ok = k === cues[at];
+      if (ok) right++;
+      st.sign = k; st.react = true; draw();
+      sayMore($('#dialog'), ok ? words('warmup.right.' + k) : words('warmup.wrong.' + k));
+      at++;
+      if (at >= lines.length) return wrap();
+      ui.controls(`<button class="btn" id="wmore" type="button">${words('warmup.more')}</button>`);
+      $('#wmore').onclick = ask;
+      focus($('#wmore'));
+    };
+    document.querySelectorAll('#controls [data-k]').forEach(b => { b.onclick = () => pick(b.dataset.k); });
+    onKey = e => { const n = +e.key; if (n >= 1 && n <= WARMUP.signs.length) pick(WARMUP.signs[n - 1]); };
+    focus($('#controls [data-k]'));
+  };
+  const wrap = () => {
+    S.warmup = right;
+    ui.controls(`<button class="btn" id="wmore" type="button">${words('warmup.more')}</button>`);
+    $('#wmore').onclick = () => {
+      st.sign = null; st.react = false; draw();
+      ui.finish((right >= WARMUP.great ? words('warmup.end.great') : right >= WARMUP.ok ? words('warmup.end.ok') : words('warmup.end.bad')) + ' ' + words('warmup.farewell'));
+    };
+    focus($('#wmore'));
+  };
+  draw();
+  ui.say(t.story);
+  ui.controls(`<button class="btn" id="wgo" type="button">${words('warmup.start')}</button>`);
+  $('#wgo').onclick = ask;
+  focus($('#wgo'));
 };
 
 /* --- The Pilot: after FriendScape, Regis at twenty-two hosts the first night of his very first show

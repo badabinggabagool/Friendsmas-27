@@ -103,6 +103,7 @@ async function checkScript(browser){
     PILOT.wedges.forEach(id => ['wedge.' + id, id, 'won.' + id].forEach(k => used.add('pilot.' + k)));   // The Pilot's prize wheel
     BIN.junk.forEach(j => used.add('bin.' + j.id));                                                      // the garbage in the bin
     TRUCK_HOTS.forEach(h => used.add('truck.' + h.id));                                                  // things to tap in the truck
+    WARMUP.signs.forEach(k => ['right.', 'wrong.'].forEach(w => used.add('warmup.' + w + k)));          // The Warm-Up, by the sign you held up
     MATCH.prizes.forEach(id => ['', 'name.'].forEach(k => used.add('bigboard.' + k + id)));             // the Big Board's prizes
     ['cat', 'pigeon', 'boy'].forEach(w => { ['fall.', 'picture.', 'saved.'].forEach(k => used.add('ledge.' + k + w)); used.add('credits.stunts.' + w); });   // Both Hands, by who fell
     sec('rooftop.scene').forEach(({ key }) => used.add('rooftop.scene.' + key));
@@ -197,6 +198,15 @@ const PLAYERS = {
     for (let n = 0; n < 40 && !(await p.$('#next')); n++){
       const id = await p.evaluate(() => { const e = document.querySelector('#pspin, #pnext, #pmore'); return e && e.id; });
       if (id) await p.click('#' + id); else await p.waitForTimeout(100);
+    }
+  },
+  async cue(g){                                     // The Warm-Up: places, then the right sign for every line, and wrap
+    const p = g.page;
+    await p.click('#wgo');
+    const cues = await p.evaluate(() => wordList('warmup.cue'));
+    for (let n = 0, at = 0; n < 20 && !(await p.$('#next')); n++){
+      if (await p.$('#wmore')) await p.click('#wmore');
+      else await p.click(`#controls [data-k=${cues[at++]}]`);
     }
   },
   async truck(g){ await g.page.click('#truckwait'); },
