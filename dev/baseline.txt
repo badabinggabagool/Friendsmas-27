@@ -317,6 +317,39 @@ triviaroom talk: The Christmas SpiritNot tonight. Tonight, you answer. One quest
 triviaroom options: 1Green2Red3Blue4Purple
 triviaroom right: The Christmas SpiritRed! Correct! Not bad, for someone on the wrong side of the podium.The spotlight clicks off, and the stage folds away behind you.
 triviaroom wrong: The Christmas SpiritOoh, so close. It's red. I thought a game show host would know that.The spotlight clicks off, and the stage folds away behind you.
+commercial, bag all title: Commercial Break
+commercial, bag all eyebrow: A word from our sponsor
+commercial, bag all say: In the dark, a TV you didn't notice flickers on by itself. A cheerful voice says, "We'll be right back after these messages."
+commercial, bag all controls: ...
+commercial, bag all scene: JACKPOT KINGMOVING & STORAGEWE MOVEANYTHINGREWARDHAVE YOU SEEN ME?NO QUESTIONS ASKED*NOT RESPONSIBLE FOR JAGUARSSkip ad in 5
+commercial skip: Skip ad in 5
+commercial ad: The Jackpot KingHi there! I'm the Jackpot King.
+commercial ad: The Jackpot KingAt Jackpot King Moving and Storage, we move anything. Pianos. Safes. Grown men in gold ties. No questions asked.
+commercial ad: The Jackpot KingAnd if you've seen this golden monkey statue, give me a call. There's a reward. There's also a jaguar. Don't ask about the jaguar.
+commercial ad: Regis (thinking)It's in my bag. It's right here in my bag.
+commercial ad: The Jackpot KingJackpot King Moving and Storage. We'll find you.
+commercial ad: The screen goes gold, then black, and the TV clicks off. Somewhere behind you, a door creaks open.
+commercial end controls: Continue
+commercial skip gone: true
+commercial, bag empty title: Commercial Break
+commercial, bag empty eyebrow: A word from our sponsor
+commercial, bag empty say: In the dark, a TV you didn't notice flickers on by itself. A cheerful voice says, "We'll be right back after these messages."
+commercial, bag empty controls: ...
+commercial, bag empty scene: JACKPOT KINGMOVING & STORAGEWE MOVEANYTHINGREWARDHAVE YOU SEEN ME?NO QUESTIONS ASKED*NOT RESPONSIBLE FOR JAGUARSSkip ad in 5
+commercial skip: Skip ad in 5
+commercial ad: The Jackpot KingHi there! I'm the Jackpot King.
+commercial ad: The Jackpot KingAt Jackpot King Moving and Storage, we move anything. Pianos. Safes. Grown men in gold ties. No questions asked.
+commercial ad: The Jackpot KingAnd if you've seen this golden monkey statue, give me a call. There's a reward. There's also a jaguar. Don't ask about the jaguar.
+commercial ad: The Jackpot KingJackpot King Moving and Storage. We'll find you.
+commercial ad: The screen goes gold, then black, and the TV clicks off. Somewhere behind you, a door creaks open.
+commercial end controls: Continue
+commercial skip gone: true
+commercial skip button: Skip ad | skipad skipad--br
+commercial skip button: Skip ad? | skipad skipad--tl
+commercial skip button: Really? | skipad skipad--tr
+commercial skip button: Fine. | skipad skipad--bl
+commercial skipped: The ad cuts off mid-sentence and the TV goes dark. Somewhere behind you, a door creaks open.
+commercial skipped controls: Continue
 playroom title: The Playroom
 playroom eyebrow: Castle battle
 playroom say: Behind the stage is a playroom from years ago. You are small again, in a clip-on gold tie. Two toy-block castles face off across the rug, and a kid in a paper crown guards the far one. The boy in the red coat sits in the corner, watching. Your shot: knock the kid's treasure chest over, or off its red square.

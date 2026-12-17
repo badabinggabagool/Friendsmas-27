@@ -194,6 +194,10 @@ input::placeholder{color:#7482b8}
 
 /* dead ends, once explored */
 .deadlist{color:#ff8fa0;font-size:.9rem}
+.skipad{position:absolute;z-index:2;font:inherit;font-size:.8rem;line-height:1.2;padding:.3rem .6rem;border:1px solid rgba(255,255,255,.55);background:rgba(11,13,26,.78);color:#fff;cursor:pointer}
+.skipad:disabled{cursor:default;opacity:.85}
+.skipad:not(:disabled):hover,.skipad:focus-visible{background:#1b1e33;outline:2px solid var(--gold)}
+.skipad--br{right:3%;bottom:20%}.skipad--tl{left:3%;top:30%}.skipad--tr{right:3%;top:30%}.skipad--bl{left:3%;bottom:20%}
 
 /* dating sim: no pixels in here. A painted scene that fills the frame, rounded type, soft panels */
 #app.vn-mode{max-width:60rem;padding:0;gap:0}
@@ -556,6 +560,7 @@ const ROOMS = [
        A 16:10 picture fits the frame exactly. Its questions are in the script under [triviaroom]. */
     id: 'triviaroom',   type: 'triviaroom', background: ''
   },
+  { id: 'commercial',   type: 'commercial' },    // the show cuts to an ad: the Jackpot King wants his monkey statue back
   { id: 'playroom',     type: 'castle' },
   { id: 'mmo',          type: 'mmo' },           // FriendScape: a memory from his teens, one cracker and one newbie
   { id: 'portal.again', type: 'portal' },
@@ -1435,6 +1440,80 @@ GAMES.triviaroom = (t, ui) => {
     focus($('#more'));
   };
   if (talk.length) next(); else ask(t.story);
+};
+
+/* =========================================================================
+   COMMERCIAL BREAK. Between the Trivia Room and the Playroom, the show cuts
+   to an ad: the Jackpot King, selling his moving company and offering a
+   reward for the golden monkey statue that Regis has in his bag. The ad's
+   lines play one tap at a time. A Skip ad button counts down in the corner
+   of the picture; once it's ready it slips away from you once per "dodge"
+   line, then gives up. Watch to the end or skip: either way, on you go.
+   ========================================================================= */
+const COMMERCIAL = { skipAfter: 5 };   // seconds before Skip ad can be pressed
+const KING_PAL = { k: '#1b1e33', s: '#f0c3a0', S: '#d39a7c', e: '#1b1e33', w: '#f3efe2', r: '#e5546a', y: '#ffd166', Y: '#c9962e' };
+const KING = [
+  '....y.yy.y....', '....yyyyyy....', '...kkkkkkkk...', '...kssssssk...', '...sesssses...', '...ssssssss...',
+  '...skwwwwks...', '....ssssss....', '....SwrrwS....', '..yyywrrwyyy..', '.yyyywrrwyyyy.', '.yyyyYrrYyyyy.',
+  '.yyyyyrryyyy.s', '.yy.yyyyyy.yss', '.yy.yyyyyy.yss', '.ss.yyyyyy....', '....yyyyyy....', '....yyy.yyy...',
+  '....yyy.yyy...', '....yyy.yyy...', '....kkk.kkk...'];
+function commercialSvg(){
+  let s = '';
+  for (let x = 0; x < 160; x += 8) s += svgRect(x, 0, 8, 100, (x / 8) % 2 ? '#ffcf4a' : '#ffdc73');   // loud gold stripes
+  s += svgRect(0, 72, 160, 28, '#c9962e') + svgRect(0, 72, 160, 1, '#a8781e');                       // the showroom floor
+  // the banner across the top
+  s += svgRect(0, 3, 160, 17, '#e5546a') + svgRect(0, 19, 160, 1, '#9e2f45') + svgText(80, 15, 10, '#ffd166', 'JACKPOT KING');
+  s += svgRect(0, 21, 160, 6, '#1b1e33') + svgText(80, 25.5, 4, '#f3efe2', 'MOVING &amp; STORAGE');
+  // sparkles
+  s += `<g class="twinkle">${[[8, 32], [150, 34], [74, 34], [114, 70], [40, 30]].map(([x, y]) => svgRect(x, y, 1, 3, '#ffffff') + svgRect(x - 1, y + 1, 3, 1, '#ffffff')).join('')}</g>`;
+  // the truck, side on: a gold box with his crown on it, and a red cab
+  s += svgRect(4, 42, 52, 32, '#f3efe2') + svgRect(5, 43, 50, 30, '#ffd166') + svgRect(5, 43, 50, 2, '#fff0b8');
+  s += svgSprite(23, 46, 2, ['y.yy.y', 'yyyyyy'], { y: '#c9962e' }) + svgText(30, 59, 5, '#9e2f45', 'WE MOVE') + svgText(30, 66, 5, '#9e2f45', 'ANYTHING');
+  s += svgRect(56, 54, 18, 20, '#e5546a') + svgRect(56, 54, 18, 2, '#f08a9a') + svgRect(60, 57, 10, 7, '#a9bfe6') + svgRect(66, 66, 3, 1, '#9e2f45') + svgRect(72, 69, 3, 3, '#ffd166');
+  s += svgRect(4, 74, 71, 3, '#3a3f5c');
+  for (const x of [17, 63]) s += svgDisc(x, 77, 5, '#1b1e33') + svgDisc(x, 77, 2, '#8d93ad');
+  // the Jackpot King himself, thumbs up
+  s += svgDisc(96, 50, 21, '#fff3c4') + svgDisc(96, 50, 17, '#fffbe6') + svgRect(82, 72, 30, 2, '#a8781e', .6) + outlined(82, 30, 2, KING, KING_PAL, '#7a4d2c');
+  // the reward poster: the golden monkey statue
+  s += svgRect(117, 30, 38, 40, '#f3efe2') + svgRect(117, 30, 38, 1, '#ffffff') + svgRect(118, 69, 37, 1, '#bdb6a0');
+  s += svgText(136, 39, 7, '#e5546a', 'REWARD') + svgSprite(129, 43, 2, MONKEY) + svgText(136, 66, 3.4, '#1b1e33', 'HAVE YOU SEEN ME?');
+  // the ribbon along the bottom, and the small print
+  s += svgRect(0, 84, 160, 11, '#e5546a') + svgRect(0, 84, 160, 1, '#f08a9a') + svgText(80, 92, 6, '#f3efe2', 'NO QUESTIONS ASKED');
+  s += svgText(80, 98.5, 2.6, '#7a4d2c', '*NOT RESPONSIBLE FOR JAGUARS');
+  return svgScene('A TV commercial: the Jackpot King in a gold suit gives a thumbs up between his gold moving truck and a reward poster for the golden monkey statue, under a banner that says JACKPOT KING MOVING AND STORAGE', s);
+}
+GAMES.commercial = (t, ui) => {
+  const lines = wordList('commercial.ad');
+  if (S.items.includes('monkey')) lines.splice(Math.max(0, lines.length - 1), 0, words('commercial.monkey'));   // Regis, with the statue in his bag
+  const dodges = wordList('commercial.dodge');
+  const spots = ['br', 'tl', 'tr', 'bl'];
+  let said = 0, dodged = 0, left = COMMERCIAL.skipAfter;
+  drawScene(ui, commercialSvg(), [], () => {},
+    `<button class="skipad skipad--br" id="skip" type="button" disabled>${words('commercial.wait', { n: left })}</button>`);
+  const skip = $('#skip');
+  const tick = () => {
+    if (left > 0){ skip.textContent = words('commercial.wait', { n: left }); left--; return later(tick, 1000); }
+    skip.disabled = false; skip.textContent = words('commercial.skip');
+  };
+  tick();
+  skip.onclick = () => {
+    if (dodged < dodges.length){                      // it slips out from under your finger
+      skip.className = 'skipad skipad--' + spots[(dodged + 1) % spots.length];
+      skip.textContent = dodges[dodged++];
+      return focus(skip);
+    }
+    skip.remove();
+    ui.finish(words('commercial.skipped'));
+  };
+  const next = () => {
+    if (said > lines.length){ skip.remove(); return ui.finish(words('commercial.end')); }
+    ui.say(said ? lines[said - 1] : t.story);
+    said++;
+    ui.controls(`<button class="btn" id="more">${words('commercial.more')}</button>`);
+    $('#more').onclick = next;
+    focus($('#more'));
+  };
+  next();
 };
 
 /* --- Timing: stop the marker on the thick ice. The gold strip earns an item. --- */

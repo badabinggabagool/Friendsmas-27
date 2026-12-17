@@ -167,6 +167,20 @@ module.exports = async function harvest(browser, file) {
     await jump('triviaroom'); for (let i = 0; i < 10 && await p.$('#more'); i++) await p.click('#more');
     await p.keyboard.press('1'); rec('triviaroom wrong', await dlg());
   });
+  await section('commercial', async () => {
+    // the ad, one tap at a time, with the golden monkey statue in the bag and then without
+    for (const bag of ['all', 'empty']){
+      await jump('commercial', { bag }); await snap('commercial, bag ' + bag); rec('commercial skip', await txt('#skip'));
+      for (let n = 0; n < 8 && await p.$('#more'); n++){ await p.click('#more'); rec('commercial ad', await dlg()); }
+      rec('commercial end controls', await ctl()); rec('commercial skip gone', String(!(await p.$('#skip'))));
+    }
+    // no countdown: chase Skip ad round the corners until it gives up
+    await p.evaluate(() => { COMMERCIAL.skipAfter = 0; });
+    await jump('commercial');
+    for (let n = 0; n < 6 && await p.$('#skip'); n++){ rec('commercial skip button', (await txt('#skip')) + ' | ' + await p.evaluate(() => $('#skip').className)); await p.click('#skip'); }
+    rec('commercial skipped', await dlg()); rec('commercial skipped controls', await ctl());
+    await p.evaluate(() => { COMMERCIAL.skipAfter = 5; });
+  });
   await section('playroom', async () => {
     await jump('playroom'); await p.waitForTimeout(200); await snap('playroom');
     for (const [how, bag] of [['win', 'empty'], ['win', 'all'], ['lose', 'empty'], ['draw', 'empty']]) {

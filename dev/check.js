@@ -175,6 +175,12 @@ const PLAYERS = {
     await p.keyboard.press('2');
     for (let i = 0; i < 4 && !(await p.$('#next')); i++){ await p.click('[data-g=higher]'); }
   },
+  async commercial(g, t, run){                     // one run sits through the ad, the others wait out the countdown and chase Skip ad
+    const p = g.page;
+    if (run.right){ for (let n = 0; n < 10 && await p.$('#more'); n++) await p.click('#more'); return; }
+    await p.waitForSelector('#skip:not([disabled])', { timeout: 9000 });
+    for (let n = 0; n < 6 && await p.$('#skip'); n++) await p.click('#skip');
+  },
   async truck(){},                                   // Regis wakes up in the back, then Continue
   async jungle(g, t, run){                          // take the statue, then run, or wait and pet the jaguar or leave it
     const p = g.page;

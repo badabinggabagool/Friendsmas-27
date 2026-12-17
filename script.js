@@ -60,6 +60,8 @@ doubler: Trust Me 99
 pker: Pk3r Pure
 bot: Xq7vbz2k
 fisher: Afk Andy
+# The Jackpot King, in his own TV commercial ([commercial]).
+king: The Jackpot King
 
 [title]
 # The title screen. "top" is always the small line at the top of a screen.
@@ -474,6 +476,33 @@ option: Purple
 right: spirit: Red! Correct! Not bad, for someone on the wrong side of the podium.
 wrong: spirit: Ooh, so close. It's red. I thought a game show host would know that.
 outro: The spotlight clicks off, and the stage folds away behind you.
+
+[commercial]
+# A commercial break, between the Trivia Room and the Playroom: an ad for the Jackpot King's moving
+# company, and a reward for the golden monkey statue that Regis took in the jungle. The picture is
+# drawn by commercialSvg() in index.html. The story shows first, then each "ad" line, one tap at a
+# time, then "end".
+# A Skip ad button counts down in the corner of the picture ("wait"; {n} is the seconds left, set in
+# COMMERCIAL in index.html). Once it's ready it reads "skip", and each time it's pressed it slips
+# to another corner with the next "dodge" line as its label. After the last one, a press skips
+# the rest of the ad and says "skipped".
+kind: A word from our sponsor
+title: Commercial Break
+story: In the dark, a TV you didn't notice flickers on by itself. A cheerful voice says, "We'll be right back after these messages."
+more: ...
+ad: king: Hi there! I'm the Jackpot King.
+ad: king: At Jackpot King Moving and Storage, we move anything. Pianos. Safes. Grown men in gold ties. No questions asked.
+ad: king: And if you've seen this golden monkey statue, give me a call. There's a reward. There's also a jaguar. Don't ask about the jaguar.
+ad: king: Jackpot King Moving and Storage. We'll find you.
+# Only if the golden monkey statue is in your bag: just before the last "ad" line.
+monkey: regis.thinks: It's in my bag. It's right here in my bag.
+end: The screen goes gold, then black, and the TV clicks off. Somewhere behind you, a door creaks open.
+wait: Skip ad in {n}
+skip: Skip ad
+dodge: Skip ad?
+dodge: Really?
+dodge: Fine.
+skipped: The ad cuts off mid-sentence and the TV goes dark. Somewhere behind you, a door creaks open.
 
 [playroom]
 # Regis's childhood memory, played as a castle battle with toy blocks, after Neopets'

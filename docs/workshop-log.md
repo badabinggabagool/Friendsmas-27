@@ -254,3 +254,28 @@ that it turns its back on you.
 poking at things, and it reminds everyone where this night is heading.
 
 **How to change it.** The `parrot.` lines in `[jungle]`.
+
+## Round 15: a new room, Commercial Break (Dec 17, 2026)
+
+**What changed.** A new room on the main path, between the Trivia Room and the Playroom. When the
+Christmas Spirit's stage goes dark, a TV flickers on: "We'll be right back after these messages."
+It's an ad for Jackpot King Moving and Storage ("We move anything. Pianos. Safes. Grown men in gold
+ties. No questions asked."), with the Jackpot King in his gold suit giving a thumbs up beside his
+truck, and a reward poster for the golden monkey statue. If the statue is in Regis's bag, he
+thinks "It's in my bag. It's right here in my bag." The small print says the King is not
+responsible for jaguars.
+
+A Skip ad button counts down in the corner. When it's ready and you press it, it jumps to another
+corner ("Skip ad?", "Really?", "Fine.") before it finally lets you skip. Watch the ad to the end
+or skip it: both go on to the Playroom.
+
+**Why.** It's a game show, so it gets a commercial break. It also ties up a loose end: the truck's
+crates had a photo of the monkey statue circled in red, and now we know why. And chasing a Skip
+button round the screen is something the whole room can shout at.
+
+**How to change it.** The `[commercial]` section in script.js (the King's voice tag is `king` in
+`[voices]`). The countdown is `COMMERCIAL.skipAfter` in index.html, and the picture is
+`commercialSvg()`.
+
+**Still to do outside the code.** The path map whiteboard doesn't have this room yet, or the
+Waiting Room's ticket from round 13. The map check lists both. I didn't write to the whiteboard.

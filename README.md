@@ -2,7 +2,8 @@
 
 A homemade party game for the Friendsmas get-together. You play Regis, last year's money-hungry
 game show host, through one continuous run of rooms: trivia, a frozen pond, a snow fort slingshot,
-a point-and-click shed, a portal to other places, a dating sim, a castle battle, an old online game,
+a point-and-click shed, a portal to other places, a dating sim, a commercial break, a castle battle,
+an old online game,
 a 3D maze, a vault full of memories, and a game show finale where Regis is the contestant. Nobody
 can really lose, and the whole room plays along.
 
