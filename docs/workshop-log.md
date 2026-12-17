@@ -1087,3 +1087,14 @@ stuck."
 before his last show, he fixes it himself.
 
 **How to change it.** `tie` in `[greenroom]` of script.js.
+
+## Round 74: the list at the top of script.js
+
+**What changed.** The list of sections at the top of script.js now names every section in the
+order you'll find them, including Ask a Hundred, The Warm-Up, Five Minutes to Air, The Rerun and
+the credits, which it had been missing.
+
+**Why.** That list is how you find your way around the file when you write lines. It had fallen
+behind the rooms.
+
+**How to change it.** The comment block at the top of script.js.
