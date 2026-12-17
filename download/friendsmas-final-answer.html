@@ -206,6 +206,8 @@ p{margin:0}
 .art .host{width:4.6rem}
 .art .prize{width:4.5rem}
 .art .smoke{width:5rem}
+.endart{width:100%;max-width:34rem}
+.endart svg{display:block;width:100%;height:auto}
 
 .stage>*{flex-shrink:0}
 .scene{flex:1 0 auto;min-height:7rem;display:grid;place-items:center}
@@ -1784,13 +1786,55 @@ function screenPlay(){
   GAMES[t.type](t, ui);
 }
 
+/* The ending's picture: the friends' table, with everybody from tonight squeezed in round it and one
+   chair pulled out at the near end, where Regis stands with his place card. Who else is there
+   follows the run: the cat or the pigeon if one came along, and the newbie from FriendScape. */
+function endingSvg(){
+  const K = '#1b1e33';
+  let s = svgRect(0, 0, 160, 100, '#3a2230');
+  for (let x = 0; x < 160; x += 10) s += svgRect(x, 0, 5, 80, '#41283a');   // striped wallpaper
+  // the window, with snow outside
+  s += svgRect(8, 8, 26, 24, '#ffd166') + svgRect(10, 10, 22, 20, '#1d2a52');
+  [[13, 13], [20, 16], [27, 12], [15, 22], [24, 25], [29, 20], [12, 27], [19, 28]].forEach(([x, y]) => { s += svgRect(x, y, 1, 1, '#f3efe2'); });
+  s += svgRect(10, 19, 22, 1, '#ffd166') + svgRect(20, 10, 1, 20, '#ffd166');
+  // a wreath, and a string of lights across the top
+  s += svgDisc(80, 16, 7, '#2f6b45') + svgDisc(80, 16, 4, '#3a2230') + svgRect(77, 22, 6, 2, '#e5546a');
+  for (let x = 4, i = 0; x < 160; x += 9, i++) s += svgRect(x, 3 + (i % 2), 2, 2, ['#e5546a', '#ffd166', '#5b8def', '#52b788'][i % 4]);
+  // a door ajar on the right, light from the hall
+  s += svgRect(132, 8, 22, 40, '#5a3424') + svgRect(134, 10, 8, 38, 'rgba(255,233,170,.35)');
+  // the guests, behind the table: friends, and everyone from tonight
+  const friend = (x, hair, skin, top) => svgRect(x + 1, 43, 8, 10, top) + svgRect(x + 2, 35, 6, 7, skin) + svgRect(x + 2, 34, 6, 2, hair) + svgRect(x + 3, 38, 1, 1, K) + svgRect(x + 6, 38, 1, 1, K) + svgRect(x + 4, 40, 2, 1, '#a05a3c');
+  const seats = ['snowman', 'f1', 'f2', 'yeti', 'f3', 'f4', S.mmo ? 'tim' : 'f5', 'f6', 'goose'];
+  const looks = { f1: ['#2a1a12', '#e0b089', '#5b8def'], f2: ['#c98b3a', '#f0c3a0', '#52b788'], f3: ['#1b1e33', '#9a6a48', '#e5546a'],
+    f4: ['#7a4d2c', '#f0c3a0', '#ffd166'], f5: ['#4a2a1a', '#c58a62', '#a9bfe6'], f6: ['#e9d6a8', '#f0c3a0', '#b28dff'] };
+  seats.forEach((who, i) => {
+    const x = 34 + i * 12;
+    if (looks[who]) s += friend(x, ...looks[who]);
+    else s += finaleHead(who, x, who === 'goose' ? 40 : 41) + ({ snowman: svgRect(x + 1, 50, 7, 3, '#f3efe2'), yeti: svgRect(x, 50, 10, 3, '#d7f2ff'), tim: svgRect(x + 1, 50, 8, 3, '#7a8fbf') }[who] || '');
+  });
+  // the Christmas Spirit, in the doorway
+  s += svgSprite(140, 37, .8, SPIRIT, SPIRIT_PAL);
+  // the table: a white cloth, a plate for everyone and a pie in the middle
+  s += svgRect(26, 53, 122, 3, '#f3efe2') + svgRect(26, 56, 122, 6, '#e6dcc8') + svgRect(30, 62, 4, 18, '#6b4a2e') + svgRect(140, 62, 4, 18, '#6b4a2e');
+  seats.forEach((w, i) => { s += svgRect(36 + i * 12, 52, 6, 2, '#ffffff'); });
+  s += svgRect(86, 49, 9, 4, '#e9b872') + svgRect(87, 48, 7, 1, '#c98b3a') + svgRect(89, 49, 1, 1, '#a0522d') + svgRect(92, 50, 1, 1, '#a0522d');   // the pie
+  if (S.buddy === 'cat') s += svgSprite(27, 48, 1, ['k...k', 'kkkkk', 'kgkgk', 'kkkkk', '.kkk.'], { k: '#3a3550', g: '#9be36b' });
+  if (S.buddy === 'pigeon') s += svgSprite(27, 48, 1, ['.ggg.', 'gwgg.', 'ggggo', '.ggg.', '..g..'], { g: '#8d93ad', w: '#f3efe2', o: '#ff9547' });
+  // the floor, the pulled-out chair at the near end with the place card on its seat, and Regis beside it
+  s += svgRect(0, 80, 160, 20, '#2a1a22') + svgRect(0, 80, 160, 1, '#4a2e3a');
+  s += svgRect(14, 50, 2, 30, '#6b4a2e') + svgRect(14, 63, 12, 3, '#8a5f3a') + svgRect(24, 66, 2, 14, '#6b4a2e') + svgRect(16, 66, 2, 14, '#6b4a2e');
+  s += svgSprite(16, 59, .6, PLACE_CARD, PALETTE);
+  s += svgSprite(0, 56, 1, HOST, HOST_PAL);
+  return svgScene('A long table set for Christmas in a warm room, with friends, a snowman, a yeti and a goose squeezed in round it, and one chair pulled out at the near end with a place card on it', s);
+}
+
 function screenWin(){
   const tally = S.detours ? plural('ending.detours', S.detours) : '';   // only wrong turns now: there are no hearts to lose
   stage.className = 'stage stage--card';
   stage.innerHTML = `
     <p class="eyebrow">${words('ending.top')}</p>
     <h1>${words('ending.heading')}</h1>
-    <div class="art">${spr(HOST, HOST_PAL, 'host')}${spr(PLACE_CARD, PALETTE, 'prize')}</div>
+    <div class="endart pixel">${endingSvg()}</div>
     <p class="lede">${words('ending.story')} ${WHO[S.self] || ''}${{ cat: ' ' + words('ending.with.cat'), pigeon: ' ' + words('ending.with.pigeon') }[S.buddy] || ''}</p>
     ${tally ? `<p class="muted">${words('ending.finished', { list: tally })}</p>` : ''}
     <div class="controls"><button class="btn" id="again">${words('ending.again')}</button></div>`;

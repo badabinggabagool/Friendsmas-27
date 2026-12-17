@@ -101,3 +101,20 @@ The picture slot still works: write a path in the room's `background` in `index.
 picture takes the place of the drawn stage, as before.
 
 **Why.** It was the one room on the path with no picture at all, right in the middle of the run.
+
+## Round 5: the ending gets its table (Dec 17, 2026)
+
+**What changed.** The ending card showed Regis and the envelope side by side. It now shows the
+table the whole story points at: a warm room with snow at the window, a wreath and a string of
+lights, the friends round a long table with a pie in the middle, and everyone from tonight
+squeezed in with them (the snowman bouncer, the yeti, the goose). The Christmas Spirit watches
+from the doorway. At the near end a chair is pulled out with the place card on its seat, and
+Regis stands beside it. The cat or the pigeon sits on the table if one came along (the script
+already says the cat takes the chair next to his and the pigeon deals everyone in), and the
+newbie from FriendScape has a seat, in the party hat if Regis let him keep it.
+
+**Why.** The storybook's last beat is Regis in a room full of his friends. The words got there; the
+picture didn't. The friends are drawn as plain, generic people so nobody's real face is guessed at.
+
+**Still open for M.** Joy isn't at the table, since her look is M's to set (the storybook says she
+is there at the end). There's a gap-free row, so she would replace one of the generic friends.
