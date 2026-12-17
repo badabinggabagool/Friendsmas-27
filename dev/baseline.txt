@@ -40,6 +40,8 @@ snowman next: Continue
 snowman hud: 
 after snowman: The Frozen Pond
 snowman love: He lowers his sunglasses and looks at you for a long moment. "We'll see." He lifts the rope.
+snowman guest list: You lean over to read the guest list. There's only one line on it, and it's your name. Next to it, somebody has crossed out HOST and written CONTESTANT, in red crayon.
+snowman list label: Guest list
 pond title: The Frozen Pond
 pond eyebrow: Timing
 pond say: Past the rope, a frozen pond lies between you and the lights on the far side. Stop the marker on the thick ice to cross safely.

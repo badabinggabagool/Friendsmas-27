@@ -737,6 +737,9 @@ option: The money
 option: The love
 reply: He snorts. "Honest, at least." He lifts the rope and waves you through.
 reply: He lowers his sunglasses and looks at you for a long moment. "We'll see." He lifts the rope.
+# The guest list on his clipboard, which you can tap in the picture: its name for screen readers, then what it says.
+list.label: Guest list
+list: You lean over to read the guest list. There's only one line on it, and it's your name. Next to it, somebody has crossed out HOST and written CONTESTANT, in red crayon.
 
 [pond]
 # Stop the marker on the thick ice. The gold strip in the middle earns a lucky mitten.
@@ -2638,7 +2641,8 @@ function snowmanSvg(b){
 
 GAMES.bouncer = (t, ui) => {
   const b = { open: false, look: false };
-  const draw = () => ui.scene(`<div class="roombox"><div class="roomwrap pixel">${snowmanSvg(b)}</div></div>`);
+  // the guest list on his stick arm can be read at any time
+  const draw = () => drawScene(ui, snowmanSvg(b), [{ id: 'list', label: words('snowman.list.label'), l: 57.5, t: 57, w: 10, h: 18 }], () => ui.say(words('snowman.list')));
   draw();
   ui.say(t.story);
   ui.controls(`<button class="btn" id="more">${words('snowman.more')}</button>`);

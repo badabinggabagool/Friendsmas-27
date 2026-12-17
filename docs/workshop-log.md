@@ -492,3 +492,15 @@ question on it.
 **How to change it.** `trophy` in `[vault]` and `prizes` in `[credits]`. The shelf is drawn in
 `vaultSvg()`, and its tap area is the `trophy` entry in `VAULT_HOTS`.
 
+## Round 30: the Snowman Bouncer's guest list (Dec 17, 2026)
+
+**What changed.** The clipboard on the snowman's stick arm can be tapped. "You lean over to read
+the guest list. There's only one line on it, and it's your name. Next to it, somebody has crossed
+out HOST and written CONTESTANT, in red crayon."
+
+**Why.** It's the first room after the Void, and the Finale is the night's last turn of the screw:
+Regis at the contestant's podium. This hints at it right at the door, in the boy's red crayon,
+the same as the Green Room's note and the Vault's trophy.
+
+**How to change it.** `list` and `list.label` in `[snowman]`. Its tap area is in `GAMES.bouncer`.
+

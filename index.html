@@ -1372,7 +1372,8 @@ function snowmanSvg(b){
 
 GAMES.bouncer = (t, ui) => {
   const b = { open: false, look: false };
-  const draw = () => ui.scene(`<div class="roombox"><div class="roomwrap pixel">${snowmanSvg(b)}</div></div>`);
+  // the guest list on his stick arm can be read at any time
+  const draw = () => drawScene(ui, snowmanSvg(b), [{ id: 'list', label: words('snowman.list.label'), l: 57.5, t: 57, w: 10, h: 18 }], () => ui.say(words('snowman.list')));
   draw();
   ui.say(t.story);
   ui.controls(`<button class="btn" id="more">${words('snowman.more')}</button>`);

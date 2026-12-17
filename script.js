@@ -141,6 +141,9 @@ option: The money
 option: The love
 reply: He snorts. "Honest, at least." He lifts the rope and waves you through.
 reply: He lowers his sunglasses and looks at you for a long moment. "We'll see." He lifts the rope.
+# The guest list on his clipboard, which you can tap in the picture: its name for screen readers, then what it says.
+list.label: Guest list
+list: You lean over to read the guest list. There's only one line on it, and it's your name. Next to it, somebody has crossed out HOST and written CONTESTANT, in red crayon.
 
 [pond]
 # Stop the marker on the thick ice. The gold strip in the middle earns a lucky mitten.

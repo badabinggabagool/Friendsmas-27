@@ -53,6 +53,7 @@ module.exports = async function harvest(browser, file) {
     await p.keyboard.press('1'); rec('snowman money', await dlg()); rec('snowman next', await ctl()); await hud('snowman');
     await p.click('#next'); rec('after snowman', await txt('#roomtitle'));
     await jump('snowman'); await p.click('#more'); await p.keyboard.press('2'); rec('snowman love', await dlg());
+    await jump('snowman'); await p.click('[data-hot=list]'); rec('snowman guest list', await dlg()); rec('snowman list label', await p.evaluate(() => document.querySelector('[data-hot=list]').getAttribute('aria-label')));
   });
   await section('pond', async () => {
     await jump('pond'); await snap('pond'); await p.click('#stop'); rec('~pond result', await dlg());
