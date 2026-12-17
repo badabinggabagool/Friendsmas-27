@@ -1295,3 +1295,12 @@ himself in The Wings: its story adds a line about them, and its picture has the 
 nine lights along the top of the stage.
 
 **How to change it.** `lights` in `[finale]` of script.js; the row is drawn at the top of `finaleSvg()`.
+
+## Round 92: The Wings in the credits
+
+**Why.** Every room that leaves a mark gets one in the credits. After The Wings, the thanks list
+the lighting ("nine lights on one board, wired in a hurry"), and if Regis flipped switches he didn't
+need to, the bloopers count them.
+
+**How to change it.** `lighting`, `blooper.wings` and `blooper.wings.one` in `[credits]` of
+script.js. `S.lights` now keeps the extra flips, not the total.

@@ -1547,6 +1547,8 @@ tape.first: Archive footage | Episode 1, on loan from the friends' shelf
 tape.last: Archive footage | Episode 1000, on loan from a coat pocket
 # Always: the Green Room.
 makeup: Hair and makeup | one powder puff, worked very hard
+# Only after The Wings.
+lighting: Lighting | nine lights on one board, wired in a hurry
 # Always: the prizes on the Big Board.
 prizes: Prizes on the Big Board | paid for in full
 audience: The studio audience | everyone you met tonight
@@ -1569,6 +1571,9 @@ blooper.cue.one: Five Minutes to Air | one cue card read to the folding chairs t
 # The lines the ice got at The Blizzard Show.
 blooper.storm: The Blizzard Show | {n} lines lost to the ice, live, to a snowed-in city
 blooper.storm.one: The Blizzard Show | one line lost to the ice, live, to a snowed-in city
+# If Regis flipped more switches than he needed in The Wings.
+blooper.wings: The Wings | {n} switches flipped in the dark that didn't need flipping
+blooper.wings.one: The Wings | one switch flipped in the dark that didn't need flipping
 # The snowball traps he opened in the Stash.
 blooper.stash: The Stash | {n} snowballs to the face, from traps you set yourself
 blooper.stash.one: The Stash | one snowball to the face, from a trap you set yourself

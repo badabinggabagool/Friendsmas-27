@@ -2156,6 +2156,8 @@ tape.first: Archive footage | Episode 1, on loan from the friends' shelf
 tape.last: Archive footage | Episode 1000, on loan from a coat pocket
 # Always: the Green Room.
 makeup: Hair and makeup | one powder puff, worked very hard
+# Only after The Wings.
+lighting: Lighting | nine lights on one board, wired in a hurry
 # Always: the prizes on the Big Board.
 prizes: Prizes on the Big Board | paid for in full
 audience: The studio audience | everyone you met tonight
@@ -2178,6 +2180,9 @@ blooper.cue.one: Five Minutes to Air | one cue card read to the folding chairs t
 # The lines the ice got at The Blizzard Show.
 blooper.storm: The Blizzard Show | {n} lines lost to the ice, live, to a snowed-in city
 blooper.storm.one: The Blizzard Show | one line lost to the ice, live, to a snowed-in city
+# If Regis flipped more switches than he needed in The Wings.
+blooper.wings: The Wings | {n} switches flipped in the dark that didn't need flipping
+blooper.wings.one: The Wings | one switch flipped in the dark that didn't need flipping
 # The snowball traps he opened in the Stash.
 blooper.stash: The Stash | {n} snowballs to the face, from traps you set yourself
 blooper.stash.one: The Stash | one snowball to the face, from a trap you set yourself
@@ -2734,9 +2739,10 @@ function screenCredits(){
     S.surveyStrikes ? [plural('credits.blooper.survey', S.surveyStrikes)] : [],
     S.cue ? [plural('credits.blooper.cue', S.cue)] : [],
     S.storm ? [plural('credits.blooper.storm', S.storm)] : [],
+    S.lights ? [plural('credits.blooper.wings', S.lights)] : [],
     S.snowballs ? [plural('credits.blooper.stash', S.snowballs)] : [],
     S.detours ? [plural('credits.blooper.detours', S.detours)] : []);
-  const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(S.tape ? [words('credits.tape.' + S.tape)] : [], words('credits.sponsor'), S.cue != null ? [words('credits.urn')] : [], words('credits.makeup'), words('credits.prizes'), words('credits.audience'));
+  const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(S.tape ? [words('credits.tape.' + S.tape)] : [], words('credits.sponsor'), S.cue != null ? [words('credits.urn')] : [], words('credits.makeup'), S.lights != null ? [words('credits.lighting')] : [], words('credits.prizes'), words('credits.audience'));
   stage.className = 'stage stage--card';
   stage.innerHTML = `
     <p class="eyebrow">${words('credits.top')}</p>
@@ -4054,7 +4060,7 @@ GAMES.makeup = (t, ui) => {
    hurry: each switch flips its own light and the two beside it. Turn all nine on. The start is the
    whole row with WINGS.scramble switches flipped at random, so it can always be solved; after
    WINGS.hintAfter flips, a red-crayon note on the board names a switch that helps. S.lights keeps
-   how many flips it took. The words are in [wings]; the picture is wingsSvg(). --- */
+   how many flips more than it needed, for the bloopers. The words are in [wings]; the picture is wingsSvg(). --- */
 const WINGS = { n: 9, scramble: 4, hintAfter: 10 };
 function wingsFlip(on, i){ for (const j of [i - 1, i, i + 1]) if (j >= 0 && j < on.length) on[j] = !on[j]; }
 function wingsSolve(on){                                   // the one set of switches that lights the whole row
@@ -4108,7 +4114,7 @@ GAMES.lights = (t, ui) => {
     flips++; wingsFlip(on, i);
     const lit = on.filter(Boolean).length;
     if (lit === on.length){
-      done = true; onKey = null; S.lights = flips; draw();
+      done = true; onKey = null; S.lights = flips - best; draw();   // S.lights: how many flips more than it needed
       return ui.finish(words('wings.done') + (flips <= best ? ' ' + words('wings.clean') : ''));
     }
     if (flips >= WINGS.hintAfter) note = true;
