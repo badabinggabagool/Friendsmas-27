@@ -1240,8 +1240,14 @@ clear: The whole board, turned over, and you got every one. You throw both arms 
 out: Three strikes. Monty turns the rest of the board over himself, and there it is, what the hundred people said.
 score: {n} points. In the living room, nobody is keeping score but you.
 signoff: Then you stand up on the carpet, hold your hairbrush like a microphone, and say his sign-off with him, word for word: "Drive home safe, and be kind to somebody."
-picture: A living room at night. A kid in striped pajamas sits on the carpet much too close to a wooden TV set, where Monty Silver stands beside a board of five answers
-picture.done: A living room at night. A kid in striped pajamas stands in front of a wooden TV set, holding up a hairbrush like a microphone
+picture: A living room at night. A kid in striped pajamas sits on the carpet much too close to a wooden TV set, where Monty Silver stands beside a board of five answers. A crayon drawing lies beside him
+picture.done: A living room at night. A kid in striped pajamas stands in front of a wooden TV set, holding up a hairbrush like a microphone. A crayon drawing lies on the carpet
+# A look around the living room: tap the lamp, the picture, the TV's knobs or the drawing (SURVEY.hots
+# in index.html). A look doesn't count as a guess.
+at.lamp: The lamp is turned down low, so the TV looks brighter. That's the deal on Saturday nights: the lamp stays on, and you get to stay up for Monty.
+at.photo: A picture of a little white house in a green field. It came with the frame. Nobody ever took it out.
+at.knobs: Two knobs, one for the channel and one for the volume. Nobody touches the channel knob during Ask a Hundred. That's a rule. You made it.
+at.drawing: Your drawing, half done, in red crayon: a man in a tie behind a desk, and a long table of people all looking at him. You haven't decided yet which one is you.
 
 [mmo]
 # Right after the Playroom: a memory from Regis's teens, up too late on an old online game, the
@@ -3342,7 +3348,12 @@ GAMES.commercial = (t, ui) => {
    are the three nobody said. The eight go on buttons in a new order each time (1 to 8 on the
    keyboard). A wrong guess is a strike, and after SURVEY.strikes Monty turns the rest over himself.
    S.survey keeps the points. The words are in [survey]; the picture is surveySvg(). --- */
-const SURVEY = { board: [['friends', 38], ['food', 24], ['music', 15], ['games', 11], ['decorations', 7]], decoys: ['winning', 'prize', 'money'], strikes: 3 };
+const SURVEY = { board: [['friends', 38], ['food', 24], ['music', 15], ['games', 11], ['decorations', 7]], decoys: ['winning', 'prize', 'money'], strikes: 3,
+  hots: [   // a look around the living room; the words are the "at." lines in [survey]
+    { id: 'lamp', label: 'Floor lamp', l: 7.5, t: 18, w: 8, h: 50 },
+    { id: 'photo', label: 'Picture on the wall', l: 21, t: 13, w: 11, h: 15 },
+    { id: 'knobs', label: 'TV knobs', l: 86, t: 68, w: 6, h: 13 },
+    { id: 'drawing', label: 'Drawing on the carpet', l: 8, t: 82, w: 15, h: 13 }] };
 const KID_PAL = { h: '#2b2238', s: '#f0c3a0', p: '#5b8def', P: '#3f6fb5', w: '#f3efe2' };
 const KID_HEAD = ['...hhhhhh...', '..hhhhhhhh..', '.hhhhhhhhhh.', '.hhhhhhhhhh.', 'shhhhhhhhhhs', '.hhhhhhhhhh.', '..hhhhhhhh..', '....ssss....'];
 const KID_SIT = KID_HEAD.concat(['..pppppppp..', '.pPPPPPPPPp.', '.pppppppppp.', '.pPPPPPPPPp.', 'pppppppppppp', 'wwppppppppww']);   // from behind, cross-legged
@@ -3359,6 +3370,11 @@ function surveySvg(st){
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   for (let i = 0; i < 70; i++) s += svgRect(Math.floor(rnd() * 160), 74 + Math.floor(rnd() * 26), 1, 1, rnd() < .5 ? '#c97a3c' : '#9a5226');
   s += svgRect(36, 73, 100, 27, 'rgba(150,180,255,.07)');
+  // his drawing on the carpet, half done in red crayon: a man behind a desk, and a long table of people looking at him
+  s += svgRect(14, 84, 16, 9, '#f3efe2') + svgRect(14, 92, 16, 1, '#d8d2c0');
+  s += svgRect(17, 86, 2, 2, '#e5546a') + svgRect(16, 89, 5, 2, '#e5546a') + svgRect(22, 90, 7, 1, '#e5546a');
+  for (let x = 22; x < 29; x += 2) s += svgRect(x, 88, 1, 1, '#e5546a');
+  s += svgRect(31, 89, 4, 1, '#e5546a') + svgRect(34, 89, 1, 1, '#f3efe2') + svgRect(29, 94, 4, 1, '#5b8def');   // the crayons
   // the TV: a wooden console with rabbit ears, a speaker grille and two knobs
   for (let i = 0; i < 9; i++) s += svgRect(97 - i, 15 - i, 1, 1, '#c9cfdf') + svgRect(104 + i, 15 - i, 1, 1, '#c9cfdf');
   s += svgRect(97, 15, 8, 5, '#3a3550');
@@ -3395,7 +3411,7 @@ GAMES.feud = (t, ui) => {
   for (let i = order.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
   const st = { open: [], got: [], tried: [], x: 0, done: false };
   let strikes = 0, score = 0;
-  const draw = () => drawScene(ui, surveySvg(st), [], () => {});
+  const draw = () => drawScene(ui, surveySvg(st), SURVEY.hots, id => ui.say(words('survey.at.' + id)));
   const buttons = () => {
     ui.controls(`<div class="choices choices--two">${order.map((k, i) =>
       `<button class="btn btn--alt" type="button" data-k="${k}"${st.tried.includes(k) ? ' disabled' : ''}><span class="num">${i + 1}</span>${esc(words('survey.answer.' + k))}</button>`).join('')}</div><p class="muted">${words('survey.keys')}</p>`);

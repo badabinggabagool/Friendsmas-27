@@ -400,6 +400,10 @@ survey controls: Turn it up
 survey scene: ASK A HUNDRED12345
 survey start: The toy castles fold away, and the rug turns into the living-room carpet. You're nine, sitting much too close to the TV. It's Saturday night, so Monty Silver is on: the show where they ask a hundred people a question, and you guess what they said.
 survey start controls: Turn it up
+survey look lamp: The lamp is turned down low, so the TV looks brighter. That's the deal on Saturday nights: the lamp stays on, and you get to stay up for Monty.
+survey look photo: A picture of a little white house in a green field. It came with the frame. Nobody ever took it out.
+survey look knobs: Two knobs, one for the channel and one for the volume. Nobody touches the channel knob during Ask a Hundred. That's a rule. You made it.
+survey look drawing: Your drawing, half done, in red crayon: a man in a tie behind a desk, and a long table of people all looking at him. You haven't decided yet which one is you.
 survey question: Monty SilverWe asked a hundred people: what makes a good party?
 survey clean friends: Monty SilverWe asked a hundred people: what makes a good party?Monty SilverFriends! The number one answer. 38 people said it, and I bet the rest were thinking it.
 survey clean food: Monty SilverWe asked a hundred people: what makes a good party?Monty SilverFood! 24 people. I'd have said it first, and I've seen my waistline.

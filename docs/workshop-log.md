@@ -1231,3 +1231,13 @@ hangs by the trophy shelf, with a note on the back.
 
 **How to change it.** `vault.photo` in `[vault]` of script.js; the picture is drawn in
 `vaultSvg()`, and its hotspot is the `photo` entry in `VAULT_HOTS`.
+
+## Round 86: a look around the living room
+
+**Why.** Ask a Hundred had nothing to tap but the answers. Now the living room can be looked
+around like the other rooms: the lamp, the picture on the wall, the TV's knobs, and a new
+crayon drawing on the carpet beside Regis. The drawing is a man behind a desk and a long
+table of people looking at him, which sets up the drawing of the table in the Vault, years later.
+
+**How to change it.** The `at.` lines in `[survey]` of script.js; the spots are `SURVEY.hots`, and
+the drawing is drawn in `surveySvg()`.

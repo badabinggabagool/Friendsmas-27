@@ -636,8 +636,14 @@ clear: The whole board, turned over, and you got every one. You throw both arms 
 out: Three strikes. Monty turns the rest of the board over himself, and there it is, what the hundred people said.
 score: {n} points. In the living room, nobody is keeping score but you.
 signoff: Then you stand up on the carpet, hold your hairbrush like a microphone, and say his sign-off with him, word for word: "Drive home safe, and be kind to somebody."
-picture: A living room at night. A kid in striped pajamas sits on the carpet much too close to a wooden TV set, where Monty Silver stands beside a board of five answers
-picture.done: A living room at night. A kid in striped pajamas stands in front of a wooden TV set, holding up a hairbrush like a microphone
+picture: A living room at night. A kid in striped pajamas sits on the carpet much too close to a wooden TV set, where Monty Silver stands beside a board of five answers. A crayon drawing lies beside him
+picture.done: A living room at night. A kid in striped pajamas stands in front of a wooden TV set, holding up a hairbrush like a microphone. A crayon drawing lies on the carpet
+# A look around the living room: tap the lamp, the picture, the TV's knobs or the drawing (SURVEY.hots
+# in index.html). A look doesn't count as a guess.
+at.lamp: The lamp is turned down low, so the TV looks brighter. That's the deal on Saturday nights: the lamp stays on, and you get to stay up for Monty.
+at.photo: A picture of a little white house in a green field. It came with the frame. Nobody ever took it out.
+at.knobs: Two knobs, one for the channel and one for the volume. Nobody touches the channel knob during Ask a Hundred. That's a rule. You made it.
+at.drawing: Your drawing, half done, in red crayon: a man in a tie behind a desk, and a long table of people all looking at him. You haven't decided yet which one is you.
 
 [mmo]
 # Right after the Playroom: a memory from Regis's teens, up too late on an old online game, the
