@@ -107,7 +107,7 @@ async function checkScript(browser){
     RERUN.diffs.forEach(d => used.add('rerun.found.' + d.id)); used.add('rerun.found.audience.fan'); ['first', 'last'].forEach(k => { used.add('rerun.keep.' + k).add('rerun.kept.' + k).add('ending.tape.' + k).add('credits.tape.' + k); }); ['yeti.met', 'yeti.stranger', 'goose.bit', 'goose.slept', 'tim.keep', 'tim.take', 'window', 'window.jaguar', 'shelf', 'shelf.tape', 'shelf.brush', 'cat', 'pigeon', 'snowman', 'spirit', 'drawing', 'pie', 'chair'].forEach(k => used.add('ending.at.' + k)); ['warmup', 'survey', 'cue', 'storm', 'stash', 'detours'].forEach(k => used.add('credits.blooper.' + k).add('credits.blooper.' + k + '.one'));                                         // The Rerun, by what changed
     WARMUP.signs.forEach(k => ['right.', 'wrong.'].forEach(w => used.add('warmup.' + w + k)));
     SURVEY.board.forEach(([k]) => used.add('survey.answer.' + k).add('survey.found.' + k)); SURVEY.decoys.forEach(k => used.add('survey.answer.' + k).add('survey.wrong.' + k)); ['clear', 'out', 'picture', 'picture.done'].forEach(k => used.add('survey.' + k));   // Ask a Hundred
-    CUE.cards.forEach((k, i) => { used.add('cuecards.card.' + k).add('cuecards.read.' + k); if (i) used.add('cuecards.early.' + k); }); ['mixed', 'mixed.one', 'picture', 'picture.done'].forEach(k => used.add('cuecards.' + k)); CUE.hots.forEach(h => used.add('cuecards.at.' + h.id)); SURVEY.hots.forEach(h => used.add('survey.at.' + h.id)); used.add('vault.drawing.kid'); BLIZZ.hots.forEach(h => used.add('blizzard.at.' + h.id)); BLIZZ.lines.forEach(k => ['line', 'word', 'fake', 'good', 'oops'].forEach(w => used.add(`blizzard.${w}.${k}`))); ['mixed', 'mixed.one', 'picture', 'picture.done'].forEach(k => used.add('blizzard.' + k));   // Five Minutes to Air          // The Warm-Up, by the sign you held up
+    CUE.cards.forEach((k, i) => { used.add('cuecards.card.' + k).add('cuecards.read.' + k); if (i) used.add('cuecards.early.' + k); }); ['mixed', 'mixed.one', 'picture', 'picture.done'].forEach(k => used.add('cuecards.' + k)); CUE.hots.forEach(h => used.add('cuecards.at.' + h.id)); SURVEY.hots.forEach(h => used.add('survey.at.' + h.id)); used.add('survey.at.knobs.again').add('survey.at.knobs.done'); used.add('vault.drawing.kid'); BLIZZ.hots.forEach(h => used.add('blizzard.at.' + h.id)); BLIZZ.lines.forEach(k => ['line', 'word', 'fake', 'good', 'oops'].forEach(w => used.add(`blizzard.${w}.${k}`))); ['mixed', 'mixed.one', 'picture', 'picture.done'].forEach(k => used.add('blizzard.' + k));   // Five Minutes to Air          // The Warm-Up, by the sign you held up
     ['read', 'learn'].forEach(k => used.add('pilot.signs.' + k));                                         // The Pilot, after The Warm-Up
     MATCH.prizes.forEach(id => ['', 'name.'].forEach(k => used.add('bigboard.' + k + id)));             // the Big Board's prizes
     ['cat', 'pigeon', 'boy'].forEach(w => { ['fall.', 'picture.', 'saved.'].forEach(k => used.add('ledge.' + k + w)); used.add('credits.stunts.' + w); });   // Both Hands, by who fell
@@ -365,9 +365,11 @@ async function checkPlay(browser){
         const moved = await p.evaluate(was => S.phase !== 'play' || S.room !== was, here);   // some rooms, like the dating sim, move on by themselves
         if (!moved){
           await p.waitForSelector('#next');
-          // once a room has ended, tapping its picture mustn't wipe out how it ended
+          // once a room has ended, tapping its picture or pressing a number key mustn't wipe out how it ended
           const end = await p.evaluate(() => $('#dialog').textContent), hots = await p.evaluate(() => [...document.querySelectorAll('[data-hot]')].map(b => b.dataset.hot));
           for (const id of hots){ await p.click(`[data-hot=${id}]`); if (await p.evaluate(() => $('#dialog').textContent) !== end){ wiped.push(`${t.id} (${id})`); break; } }
+          const end2 = await p.evaluate(() => $('#dialog').textContent + '|' + S.room);
+          for (const k of ['1', '2', '3']){ await p.keyboard.press(k); if (await p.evaluate(() => $('#dialog').textContent + '|' + S.room) !== end2){ wiped.push(`${t.id} (key ${k})`); break; } }
           await p.click('#next');
         }
       }
@@ -375,7 +377,7 @@ async function checkPlay(browser){
     const phase = await g.phase();
     expect('play', `${run.name}: a full game reaches the ending (${rooms.length} rooms)`, !stuck && phase === 'win', stuck || 'ended in phase ' + phase);
     expect('play', `${run.name}: no room makes the page scroll sideways`, !wide.length, 'too wide during: ' + wide.join(', '));
-    expect('play', `${run.name}: a tap on the picture after a room ends leaves its ending in place`, !wiped.length, 'wiped by a tap in: ' + wiped.join(', '));
+    expect('play', `${run.name}: a tap on the picture or a number key after a room ends leaves its ending in place`, !wiped.length, 'wiped in: ' + wiped.join(', '));
     expect('play', `${run.name}: no errors or warnings on the way`, !g.problems.length, g.problems.join('\n'));
     await g.ctx.close();
   }

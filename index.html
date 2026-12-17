@@ -1679,6 +1679,13 @@ function surveySvg(st){
     }
   });
   for (let k = 0; k < st.x; k++) s += svgSprite(102 - st.x * 8.5 + k * 17 + 1, 40, 3, CROSS, { x: '#e5546a' });   // the strikes
+  if (st.flip && !st.done){   // the channel knob, turned for one second: the Jackpot King's ad, even back then
+    s += svgRect(74, 27, 56, 40, '#fff0b8') + svgRect(74, 27, 56, 6, '#e5546a') + svgText(102, 31.6, 3.4, '#ffd166', 'JACKPOT KING');
+    s += svgRect(97, 38, 10, 3, '#e0a630') + svgRect(97, 36, 2, 2, '#e0a630') + svgRect(101, 36, 2, 2, '#e0a630') + svgRect(105, 36, 2, 2, '#e0a630');   // his crown
+    s += svgRect(98, 41, 8, 6, '#f0c3a0') + svgRect(99, 43, 1, 1, '#1b1e33') + svgRect(104, 43, 1, 1, '#1b1e33') + svgRect(100, 45, 4, 1, '#f3efe2');
+    s += svgRect(95, 47, 14, 14, '#e0a630') + svgRect(95, 47, 1, 14, '#b9841c') + svgRect(108, 47, 1, 14, '#b9841c') + svgRect(101, 47, 2, 9, '#e5546a') + svgRect(110, 46, 2, 4, '#f0c3a0');   // the gold suit, the thumb up
+    s += svgRect(74, 61, 56, 6, '#e5546a') + svgText(102, 65.4, 3.2, '#ffd166', 'WE MOVE ANYTHING');
+  }
   for (let y = 27; y < 67; y += 2) s += svgRect(74, y, 56, 1, 'rgba(0,0,0,.14)');   // scan lines
   s += svgRect(74, 27, 56, 40, 'rgba(140,170,255,.06)');
   // Regis, nine years old, from behind: sitting on the carpet, or up on his feet with a hairbrush for a microphone
@@ -1693,7 +1700,14 @@ GAMES.feud = (t, ui) => {
   for (let i = order.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
   const st = { open: [], got: [], tried: [], x: 0, done: false };
   let strikes = 0, score = 0;
-  const draw = () => drawScene(ui, surveySvg(st), st.done ? [] : SURVEY.hots, id => ui.say(words('survey.at.' + id)));
+  let knob = 0;
+  const look = id => {
+    if (id !== 'knobs' || !knob++) return ui.say(words('survey.at.' + id));
+    if (knob > 2) return ui.say(words('survey.at.knobs.done'));
+    st.flip = true; draw(); ui.say(words('survey.at.knobs.again'));   // he breaks his own rule, for one second
+    later(() => { st.flip = false; draw(); }, 1200);
+  };
+  const draw = () => drawScene(ui, surveySvg(st), st.done ? [] : SURVEY.hots, look);
   const buttons = () => {
     ui.controls(`<div class="choices choices--two">${order.map((k, i) =>
       `<button class="btn btn--alt" type="button" data-k="${k}"${st.tried.includes(k) ? ' disabled' : ''}><span class="num">${i + 1}</span>${esc(words('survey.answer.' + k))}</button>`).join('')}</div><p class="muted">${words('survey.keys')}</p>`);

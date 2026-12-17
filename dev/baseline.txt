@@ -404,6 +404,8 @@ survey look lamp: The lamp is turned down low, so the TV looks brighter. That's 
 survey look photo: A picture of a little white house in a green field. It came with the frame. Nobody ever took it out.
 survey look knobs: Two knobs, one for the channel and one for the volume. Nobody touches the channel knob during Ask a Hundred. That's a rule. You made it.
 survey look drawing: Your drawing, half done, in red crayon: a man in a tie behind a desk, and a long table of people all looking at him. You haven't decided yet which one is you.
+survey look knobs again: Click. A man in a gold suit and a crown: "Jackpot King Moving and Storage! We move anything!" Click. Back to Monty, fast. Nobody saw.
+survey look knobs done: You leave the knob alone. A rule is a rule.
 survey question: Monty SilverWe asked a hundred people: what makes a good party?
 survey clean friends: Monty SilverWe asked a hundred people: what makes a good party?Monty SilverFriends! The number one answer. 38 people said it, and I bet the rest were thinking it.
 survey clean food: Monty SilverWe asked a hundred people: what makes a good party?Monty SilverFood! 24 people. I'd have said it first, and I've seen my waistline.

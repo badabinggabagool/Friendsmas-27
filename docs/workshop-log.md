@@ -1262,3 +1262,14 @@ at the end of each room and fails if the ending text changes.
 
 **How to change it.** Each room's `draw()` in index.html picks its spots; the jungle's taps are in
 `GAMES.jungle`.
+
+## Round 89: he touches the channel knob
+
+**Why.** A small surprise in Ask a Hundred. Tap the TV's knobs a second time and nine-year-old
+Regis breaks his own rule: the screen flips for a second to the Jackpot King's ad, crown and gold
+suit, the same ad that cuts in a few rooms earlier, still running all those years ago. Then it's
+back to Monty, and a third tap leaves the knob alone. The `play` check also presses 1 to 3 at
+the end of every room now, to make sure no leftover key can change how a room ended.
+
+**How to change it.** `at.knobs.again` and `at.knobs.done` in `[survey]` of script.js; the ad on the
+screen is drawn in `surveySvg()` when `st.flip` is set.

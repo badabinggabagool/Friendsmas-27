@@ -643,6 +643,9 @@ picture.done: A living room at night. A kid in striped pajamas stands in front o
 at.lamp: The lamp is turned down low, so the TV looks brighter. That's the deal on Saturday nights: the lamp stays on, and you get to stay up for Monty.
 at.photo: A picture of a little white house in a green field. It came with the frame. Nobody ever took it out.
 at.knobs: Two knobs, one for the channel and one for the volume. Nobody touches the channel knob during Ask a Hundred. That's a rule. You made it.
+# Tap the knobs a second time, then a third.
+at.knobs.again: Click. A man in a gold suit and a crown: "Jackpot King Moving and Storage! We move anything!" Click. Back to Monty, fast. Nobody saw.
+at.knobs.done: You leave the knob alone. A rule is a rule.
 at.drawing: Your drawing, half done, in red crayon: a man in a tie behind a desk, and a long table of people all looking at him. You haven't decided yet which one is you.
 
 [mmo]

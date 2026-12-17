@@ -215,7 +215,7 @@ module.exports = async function harvest(browser, file) {
     // Ask a Hundred: the whole board in order, then three strikes first, then one strike and the rest
     const board = await p.evaluate(() => SURVEY.board.map(b => b[0])), decoys = await p.evaluate(() => SURVEY.decoys);
     const play = async (name, picks) => {
-      await jump('survey'); if (name === 'clean') { await snap('survey'); rec('survey start', await dlg()); rec('survey start controls', await ctl()); for (const id of await p.evaluate(() => SURVEY.hots.map(h => h.id))) { await p.click(`[data-hot=${id}]`); rec('survey look ' + id, await dlg()); } }
+      await jump('survey'); if (name === 'clean') { await snap('survey'); rec('survey start', await dlg()); rec('survey start controls', await ctl()); for (const id of await p.evaluate(() => SURVEY.hots.map(h => h.id))) { await p.click(`[data-hot=${id}]`); rec('survey look ' + id, await dlg()); } for (const n of ['again', 'done']) { await p.click('[data-hot=knobs]'); rec('survey look knobs ' + n, await dlg()); } }
       await p.click('#sgo');
       if (name === 'clean') rec('survey question', await dlg());
       for (const k of picks){
