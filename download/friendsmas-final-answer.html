@@ -4219,13 +4219,18 @@ function roofSvg(){
   for (let y = 78; y < 100; y += 7) s += svgRect(0, y, 160, 1, '#57262f');
   // chimney
   s += svgRect(22, 36, 20, 32, '#8a4a3a') + svgRect(22, 44, 20, 1, '#6b3340') + svgRect(22, 52, 20, 1, '#6b3340') + svgRect(22, 60, 20, 1, '#6b3340') + svgRect(20, 33, 24, 4, '#6b728a') + svgRect(20, 30, 24, 3, '#f3efe2');
-  // the chest, with a star on its lock
-  s += svgRect(66, 50, 28, 5, '#7482b8');
-  s += svgRect(68, 54, 24, 14, '#5a6594') + svgRect(68, 54, 24, 1, '#46528c') + svgSprite(77, 57, 1, STAR);
+  // the chest in the snow: wood and gold bands, its lid open a crack on a row of teeth, with the
+  // star shard's light coming out between them (it bites)
+  s += svgRect(67, 60, 24, 10, '#8a5a32') + svgRect(67, 64, 24, 1, '#6b4426') + svgRect(67, 69, 24, 1, '#5a3a20');
+  s += svgRect(71, 60, 2, 10, '#e0a630') + svgRect(85, 60, 2, 10, '#e0a630') + svgRect(78, 61, 2, 3, '#ffd166') + svgRect(78, 63, 2, 1, '#8a5a32');
+  s += svgRect(67, 57, 24, 3, '#2a1a12') + svgRect(73, 58, 12, 1, '#ffd166') + svgRect(69, 58, 4, 1, 'rgba(255,209,102,.5)') + svgRect(85, 58, 4, 1, 'rgba(255,209,102,.5)');
+  for (let x = 68; x < 90; x += 3) s += svgRect(x, 57, 1, 1, '#f3efe2') + svgRect(x + 1, 59, 1, 1, '#f3efe2');   // teeth, top and bottom
+  s += svgRect(66, 52, 26, 5, '#9a6a3c') + svgRect(66, 52, 26, 1, '#b07a48') + svgRect(71, 52, 2, 5, '#e0a630') + svgRect(85, 52, 2, 5, '#e0a630');
+  s += svgRect(67, 51, 22, 1, '#f3efe2') + svgRect(69, 50, 8, 1, '#f3efe2');   // snow on the lid
   // telescope
   s += svgRect(120, 56, 1, 12, '#8d93ad') + svgRect(116, 60, 1, 8, '#8d93ad') + svgRect(124, 60, 1, 8, '#8d93ad');
   s += svgRect(112, 53, 6, 4, '#c98e4f') + svgRect(116, 51, 6, 4, '#c98e4f') + svgRect(120, 49, 6, 4, '#c98e4f') + svgRect(124, 47, 6, 4, '#c98e4f') + svgRect(129, 45, 3, 5, '#ffd166');
-  return svgScene('A snowy rooftop: a chimney, a locked chest, a telescope and the moon', s);
+  return svgScene('A snowy rooftop: a chimney, a telescope, the moon, and a treasure chest in the snow, its lid open a crack on a row of teeth, with gold light coming out', s);
 }
 DEST.roof.svg = roofSvg;
 

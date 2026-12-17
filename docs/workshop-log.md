@@ -666,3 +666,15 @@ wants it back in his ad. The ending is about Regis letting go of things, so the 
 grabbed in the jungle goes home too, and he's the one who sets it down.
 
 **How to change it.** The line is `monkey` in `[ending]`.
+
+## Round 42: the chest that bites
+
+**What changed.** The Starlit Roof's words say a chest in the snow "bites your finger, then pops
+open anyway", but the picture had a flat blue box with a star on it, the same size as the shed in
+the distance, so it read like another building. Now it's a proper treasure chest sitting on the
+roof in front: wood, gold bands and a lock, snow on its lid, and the lid open a crack on two rows
+of little white teeth with gold light coming out between them.
+
+**Why.** The picture should show the joke the words tell.
+
+**How to change it.** In `roofSvg()` in index.html. No words changed.
