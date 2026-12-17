@@ -8,7 +8,7 @@ Friendsmas 2027 stars last year's villain: Regis, the money-hungry demon game sh
 
 M's outline from Nov 19, the story the game is moving to. The pie heist and all its lines go. The five-beat draft below came first and stays as a pool of ideas.
 
-1. **The void.** Regis floats in the abyss, wondering where he is. Thinking back, he remembers losing to that game show contestant. Now he has to work out where he is.
+1. **The void.** Regis floats in the abyss, wondering where he is. Thinking back, he remembers losing to that game show contestant. Now he has to work out where he is. First draft in the game: The Void, where he is smoke and catches the drifting wisps of himself, each one a memory of losing, until a voice in the dark (the Christmas Spirit) offers him one more shot at a grand prize, and he is sure it means money. The Finale pays that off.
 2. **The rooms.** He lands in the first location, and the game begins. Then come puzzle rooms, flashbacks to moments of his life, random encounters that make him reflect, and challenges and battles.
 3. **The realization.** It all builds to him realizing that his friends and love matter more than money.
 4. **The ending.** He ends up in a room full of his friends and his wife, Joy, who takes him back, or is glad he's nicer to her.

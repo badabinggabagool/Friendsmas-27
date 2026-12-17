@@ -157,6 +157,12 @@ async function checkText(browser){
 /* How a full game plays each type of room. A new type of room needs an entry here. */
 const PLAYERS = {
   async placeholder(){},                             // a stand-in room: nothing to do but move on
+  async void(g){                                    // catch every wisp, by click and by number key, then tap through the voice
+    const p = g.page;
+    await p.click('.void__wisp:not(.is-caught)'); await p.keyboard.press('1');
+    for (let n = 0; n < 12 && await p.$('.void__wisp:not(.is-caught):not([disabled])'); n++) await p.click('.void__wisp:not(.is-caught):not([disabled])');
+    for (let n = 0; n < 10 && await p.$('#more'); n++) await p.click('#more');
+  },
   async bouncer(g, t, run){ await g.page.click('#more'); await g.page.keyboard.press(run.right ? '2' : '1'); },   // either answer lets you through
   async trivia(g, t, run){ await g.page.keyboard.press(String((run.right ? t.answers[0] : (t.answers[0] + 1) % 4) + 1)); },
   async timing(g){ await g.page.click('#stop'); },
@@ -299,7 +305,9 @@ async function checkOrder(browser){
   await p.keyboard.press('Enter'); await p.waitForTimeout(80);   // the Start button has focus
   const a = await look();
   await p.click('#next'); await p.waitForTimeout(80);
-  const b = await look();
+  const b0 = await look();
+  await PLAYERS.void(g);                                              // The Void is played first: catch the wisps, hear the voice
+  const b = Object.assign(await look(), { top: b0.top, title: b0.title, id: b0.id });
   await p.click('#next'); await p.waitForTimeout(80);
   const c = await look();
   const first = await p.evaluate(() => ROOMS[2]);

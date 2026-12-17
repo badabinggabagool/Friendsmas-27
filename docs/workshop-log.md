@@ -65,3 +65,26 @@ sees who he was.
 **Still open for M.** The path map whiteboard needs two arrows, Playroom to FriendScape and
 FriendScape to the portal room, so the map check fails on this branch until the map is synced.
 I didn't write to the whiteboard, since it describes main and this is still off main.
+
+## Round 3: The Void becomes the opening scene (Dec 17, 2026)
+
+**What changed.** The Void was a placeholder with one line. It is now a short playable opening:
+Regis is smoke in the dark, and five wisps of him drift round the screen. Catch one (click, tap,
+or Tab and Enter, or a number key) and he gets back a piece of his memory of losing last year
+(the buzzer, his tie going grey, the prize money still on the board, the friends not looking at
+the money, then smoke), and a little more of him shows in the middle. With all of him back, a
+voice in the dark, the Christmas Spirit, says "There you are" and offers him one more shot at a
+grand prize. Regis is sure that means money, and falls toward the glow where the Snowman Bouncer
+waits. M's opening line ("Where am I? The last thing I remember is losing to that contestant.")
+is kept as the first line.
+
+If nobody catches anything for 30 seconds, the wisps slow down and drift closer, with a line
+saying so. With reduced motion they stay still. The number of wisps follows the number of
+`memory` lines in the script.
+
+**Why.** The storybook's first beat is the void, and the game opened on two placeholders in a
+row. This gives the party a first thing to do together in the first minute (everyone can point
+at a wisp), and it plants the grand prize the Finale pays off: the Spirit's offer in the dark is
+the same envelope Regis opens at the end, and it holds a place card, not money.
+
+**Still open for M.** Previously on Friendsmas, the recap video, is untouched.

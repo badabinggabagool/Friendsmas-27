@@ -112,6 +112,16 @@ input::placeholder{color:#7482b8}
 .locked__a.gone{opacity:.35}
 #open .spr{width:2rem;display:inline-block;vertical-align:middle;margin-right:.5rem}
 
+/* the void: wisps of smoke to catch, drifting over the dark */
+.void{overflow:hidden}
+.void__wisp{position:absolute;width:9%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(216,210,240,.35),transparent 70%);border:0;padding:12%;margin:0;cursor:pointer;border-radius:50%;transition:opacity .5s,transform .5s;animation:wisp 2.4s ease-in-out infinite alternate}
+.void__wisp .spr{width:100%;display:block}
+.void__wisp:hover,.void__wisp:focus-visible{outline:3px dashed var(--gold);outline-offset:2px}
+.void__wisp.is-caught{opacity:0;transform:translate(-50%,-50%) scale(.3);transition:left .5s,top .5s,opacity .6s,transform .6s}
+@keyframes wisp{from{filter:brightness(.8)}to{filter:brightness(1.3)}}
+@media (prefers-reduced-motion:reduce){.void__wisp{animation:none}}
+.void__count{margin:0;color:var(--frost)}
+
 /* timing */
 .pond{width:100%;max-width:32rem;display:grid;gap:1.2rem;padding:0 4px}
 .ice{position:relative;height:4.5rem;background:#2e3d6b;background-image:repeating-linear-gradient(115deg,transparent 0 22px,rgba(169,191,230,.16) 22px 24px)}
@@ -510,7 +520,7 @@ function roomWords(id){
    that is still to come. */
 const ROOMS = [
   { id: 'previously',   type: 'placeholder' },   // the recap of last year
-  { id: 'void',         type: 'placeholder' },   // where the game begins
+  { id: 'void',         type: 'void' },          // where the game begins: catch the wisps of smoke that are Regis
   { id: 'snowman',      type: 'bouncer' },
   { id: 'pond',         type: 'timing' },
   { id: 'snowfort',     type: 'fling' },
@@ -2882,6 +2892,112 @@ GAMES.stash = (t, ui) => {
   };
   draw();
   ui.say(t.story);
+};
+
+/* =========================================================================
+   THE VOID. Where the game begins: Regis is smoke, drifting in the dark
+   where last year's game left him. Wisps of him float around the screen.
+   Catch each one (click, tap, or Tab and Enter) and he gets a piece of his
+   memory back, and a little more of him shows in the middle. With all of
+   them back, a voice in the dark (the Christmas Spirit) offers him one more
+   shot at a grand prize, which he is sure means money, and he falls toward
+   the snow where the Snowman Bouncer waits. The wisps drift unless reduced
+   motion is on, and after VOID.helpAfter seconds they slow down and gather
+   in closer. The "memory" lines in the script set how many wisps there are.
+   ========================================================================= */
+const VOID = { helpAfter: 30, speed: 7 };   // seconds before the help line; how fast the wisps drift, in % of the screen a second
+const WISP = ['..ww..', '.wwww.', 'wwbbww', '.wbbw.', '..ww..', '...w..'];
+function voidSvg(back, total){
+  const solid = back / total;
+  let s = svgRect(0, 0, 160, 100, '#07060f');
+  // faint far lights, always in the same places
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 46; i++) s += svgRect(Math.floor(rnd() * 160), Math.floor(rnd() * 100), 1, 1, rnd() < .25 ? '#4a4470' : '#1e1a38');
+  // slow bands of fog
+  s += `<g opacity=".5">${svgRect(0, 30, 160, 3, '#120f24') + svgRect(0, 58, 160, 4, '#120f24') + svgRect(0, 78, 160, 2, '#100d20')}</g>`;
+  // Regis in the middle: smoke at first, more of him with every wisp caught
+  s += `<g opacity="${(.15 + solid * .85).toFixed(2)}">${svgSprite(72, 36, 1, HOST, HOST_PAL)}</g>`;
+  s += `<g opacity="${(.9 - solid * .9).toFixed(2)}" class="flicker">${svgSprite(68, 52, 2, SMOKE, PALETTE)}</g>`;
+  if (back === total) s += `<g class="twinkle">${svgRect(30, 94, 100, 6, 'rgba(230,240,255,.06)') + svgRect(50, 96, 60, 4, 'rgba(230,240,255,.1)') + svgRect(66, 98, 28, 2, 'rgba(230,240,255,.18)')}</g>`;   // a faint white glow far below
+  return svgScene('Darkness, with a few far lights. In the middle, a faint shape of smoke in the outline of a man in a gold tie', s);
+}
+
+GAMES.void = (t, ui) => {
+  const memories = wordList('void.memory'), total = memories.length;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let back = 0, helped = false;
+  // where each wisp starts, spread round the edges, and which way it drifts
+  const wisps = memories.map((m, i) => {
+    const a = i / total * Math.PI * 2 + .4;
+    return { x: 50 + Math.cos(a) * 36, y: 48 + Math.sin(a) * 32, dx: Math.cos(a + 1.9), dy: Math.sin(a + 1.9), on: true };
+  });
+  ui.scene(`<div class="roombox"><div class="roomwrap pixel void" id="void"><div id="voidart"></div>${wisps.map((w, i) =>
+    `<button class="void__wisp" type="button" data-w="${i}" aria-label="${esc(words('void.wisp'))}">${spr(WISP, { w: '#d8d2f0', b: '#ffffff' })}</button>`).join('')}</div></div>`);
+  const draw = () => { $('#voidart').innerHTML = voidSvg(back, total); };
+  const place = () => wisps.forEach((w, i) => {
+    const b = $(`.void__wisp[data-w="${i}"]`);
+    if (b) { b.style.left = w.x + '%'; b.style.top = w.y + '%'; }
+  });
+  draw(); place();
+  ui.say(t.story);
+  sayMore($('#dialog'), words('void.goal'));
+  const count = () => ui.controls(`<p class="void__count" aria-live="polite">${esc(words('void.count', { n: back, total }))}</p>`);
+  count();
+
+  const catchWisp = i => {
+    const w = wisps[i], b = $(`.void__wisp[data-w="${i}"]`);
+    if (!w.on || !b) return;
+    w.on = false; back++;
+    b.classList.add('is-caught'); b.disabled = true;
+    b.style.left = '50%'; b.style.top = '52%';
+    later(() => b.remove(), 600);
+    draw();
+    ui.say(memories[back - 1]);
+    if (back < total){
+      count();
+      const next = wisps.findIndex(x => x.on);
+      focus($(`.void__wisp[data-w="${next}"]`));
+      return;
+    }
+    cancelAnimationFrame(raf);
+    talkOn();
+  };
+  document.querySelectorAll('.void__wisp').forEach(b => { b.onclick = () => catchWisp(+b.dataset.w); });
+  onKey = e => { const n = +e.key; if (n >= 1){ const i = wisps.map((w, k) => w.on ? k : -1).filter(k => k >= 0)[n - 1]; if (i !== undefined) catchWisp(i); } };
+
+  // all of him is back: the voice in the dark, one tap at a time, then the fall
+  const talk = wordList('void.talk');
+  let said = 0;
+  const talkOn = () => {
+    onKey = null;
+    ui.controls(`<button class="btn" id="more">${esc(words('void.more'))}</button>`);
+    $('#more').onclick = () => {
+      if (said < talk.length){ ui.say(talk[said++]); focus($('#more')); return; }
+      ui.finish(t.win);
+    };
+    focus($('#more'));
+  };
+
+  // the drift: each wisp wanders and turns back at the edges
+  let last = performance.now();
+  const frame = now => {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    const pace = (helped ? .35 : 1) * VOID.speed;
+    wisps.forEach(w => {
+      if (!w.on) return;
+      if (helped){ w.x += (50 - w.x) * dt * .25; w.y += (48 - w.y) * dt * .25; }
+      w.x += w.dx * pace * dt; w.y += w.dy * pace * dt;
+      if (w.x < 8 || w.x > 92) w.dx = -w.dx;
+      if (w.y < 10 || w.y > 86) w.dy = -w.dy;
+      w.x = Math.max(8, Math.min(92, w.x)); w.y = Math.max(10, Math.min(86, w.y));
+    });
+    place();
+    raf = requestAnimationFrame(frame);
+  };
+  if (!still) raf = requestAnimationFrame(frame);
+  later(() => { if (back < total){ helped = true; sayMore($('#dialog'), words('void.help')); if (still){ wisps.forEach(w => { w.x = 50 + (w.x - 50) * .5; w.y = 48 + (w.y - 48) * .5; }); place(); } } }, VOID.helpAfter * 1000);
+  focus($('.void__wisp'));
 };
 
 /* =========================================================================

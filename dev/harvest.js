@@ -43,7 +43,10 @@ module.exports = async function harvest(browser, file) {
     rec('title buttons', await all('#startform button'));
     await p.click('button[type=submit]');
     await snap('previously'); await p.click('#next');               // each room leads straight into the next
-    await snap('void'); await p.click('#next');
+    await snap('void');
+    for (let i = 0; i < 12 && await p.$('.void__wisp:not([disabled])'); i++) { await p.click('.void__wisp:not([disabled])'); rec('void memory', await dlg()); rec('void count', await ctl()); }
+    for (let i = 0; i < 10 && await p.$('#more'); i++) { await p.click('#more'); rec('void talk', await dlg()); }
+    rec('void controls', await ctl()); await p.click('#next');
   });
   await section('snowman', async () => {
     await snap('snowman'); await p.click('#more'); rec('snowman think', await dlg()); rec('snowman options', await ctl());

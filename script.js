@@ -97,11 +97,30 @@ title: Previously on Friendsmas
 story: A quick recap of last year's Friendsmas plays here.
 
 [void]
-# PLACEHOLDER. Right after the recap: where the game begins. Regis drifts in the dark
-# where last year's game left him. For now it leads into the first room below.
-kind: Opening scene, placeholder
+# Right after the recap: where the game begins. Regis drifts as smoke in the dark where last
+# year's game left him. Wisps of him float around the screen, and catching one gives him back a
+# "memory", in order. There is one wisp for each "memory" line. Once he is all back, a voice in
+# the dark talks, one "talk" line at a time, and "win" drops him toward the first room.
+kind: Opening scene
 title: The Void
 story: regis.thinks: Where am I? The last thing I remember is losing to that contestant.
+goal: You are smoke, drifting in the dark, and bits of you are floating away. Catch them to pull yourself back together.
+wisp: Wisp of smoke
+# The line under the picture. {n} is how many wisps you have caught, {total} how many there are.
+count: {n} of {total} pieces back
+memory: regis.thinks: The buzzer. Loud, and sure of itself. I hated that buzzer.
+memory: regis.thinks: My tie. My beautiful gold tie, going grey at the edges.
+memory: regis.thinks: The prize money, still on the board. Still mine, nearly.
+memory: regis.thinks: Their faces when the last answer went up. Not one of them was looking at the money.
+memory: regis.thinks: And then smoke. Nothing but smoke, and the dark, and the dark.
+# After about 30 seconds: the wisps slow down and drift in closer.
+help: The smoke slows down and drifts closer, as if it wants to be caught.
+more: ...
+talk: spirit: There you are.
+talk: regis: Who said that? Show yourself! Do you know who I am?
+talk: spirit: Better than you do. One more game, Regis. One more shot at a grand prize.
+talk: regis.thinks: A grand prize. Money. It has to be money.
+win: You snap back together all at once, gold tie and all, and fall. Down and down, toward a faint white glow far below.
 
 [snowman]
 # A question with no wrong answer. The snowman asks, "more" is the button that moves on,

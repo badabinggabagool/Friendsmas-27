@@ -8,10 +8,26 @@ previously say: A quick recap of last year's Friendsmas plays here.
 previously controls: Continue
 previously scene: Previously on Friendsmas
 void title: The Void
-void eyebrow: Opening scene, placeholder
-void say: Regis (thinking)Where am I? The last thing I remember is losing to that contestant.
+void eyebrow: Opening scene
+void say: Regis (thinking)Where am I? The last thing I remember is losing to that contestant.You are smoke, drifting in the dark, and bits of you are floating away. Catch them to pull yourself back together.
+void controls: 0 of 5 pieces back
+void scene: 
+void memory: Regis (thinking)The buzzer. Loud, and sure of itself. I hated that buzzer.
+void count: 1 of 5 pieces back
+void memory: Regis (thinking)My tie. My beautiful gold tie, going grey at the edges.
+void count: 2 of 5 pieces back
+void memory: Regis (thinking)The prize money, still on the board. Still mine, nearly.
+void count: 3 of 5 pieces back
+void memory: Regis (thinking)Their faces when the last answer went up. Not one of them was looking at the money.
+void count: 4 of 5 pieces back
+void memory: Regis (thinking)And then smoke. Nothing but smoke, and the dark, and the dark.
+void count: ...
+void talk: The Christmas SpiritThere you are.
+void talk: RegisWho said that? Show yourself! Do you know who I am?
+void talk: The Christmas SpiritBetter than you do. One more game, Regis. One more shot at a grand prize.
+void talk: Regis (thinking)A grand prize. Money. It has to be money.
+void talk: You snap back together all at once, gold tie and all, and fall. Down and down, toward a faint white glow far below.
 void controls: Continue
-void scene: The Void
 snowman title: The Snowman Bouncer
 snowman eyebrow: A question
 snowman say: You drop out of the dark into deep snow. A snowman in sunglasses guards a velvet rope. He looks you up and down. "Before you go in. Are you here for the money, or for the love?"
