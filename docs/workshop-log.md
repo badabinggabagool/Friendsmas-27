@@ -652,3 +652,17 @@ FriendScape line about a cold head. Everything else Regis grabbed tonight he has
 the end, so this one should be too, and it should be his own hands that do it.
 
 **How to change it.** The line is `hat` in `[ending]`. The hat is drawn by `timHat()`.
+
+## Round 41: the statue goes back to the jungle
+
+**What changed.** If Regis still has the golden monkey statue from the jungle at the end, he no
+longer keeps it as a centrepiece. The ending now says: "On your way in, you set the golden monkey
+statue on the windowsill outside. By the time the pie is cut it's gone, and two yellow eyes blink
+once in the dark." The picture has the jaguar's eyes in the window instead of the statue on the
+table, and the statue leaves his bag. The credits still list it, "as itself".
+
+**Why.** The jaguar stares at the statue all through the Finale's audience, and the Jackpot King
+wants it back in his ad. The ending is about Regis letting go of things, so the last thing he
+grabbed in the jungle goes home too, and he's the one who sets it down.
+
+**How to change it.** The line is `monkey` in `[ending]`.

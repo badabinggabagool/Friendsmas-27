@@ -1697,6 +1697,8 @@ with.cat: The cat takes the chair next to yours without asking.
 with.pigeon: The pigeon deals everyone in.
 # Then this, if Regis took the newbie's party hat in FriendScape: he gives it back.
 hat: Halfway down the table sits the kid from FriendScape. You find the blue party hat in your pocket and put it on his head. He doesn't say anything. He doesn't have to.
+# Then this, if the golden monkey statue from the jungle is in Regis's bag.
+monkey: On your way in, you set the golden monkey statue on the windowsill outside. By the time the pie is cut it's gone, and two yellow eyes blink once in the dark.
 # Then this, always: the crayon drawing from the Vault and the maze is on the wall here.
 drawing: On the wall by the door hangs a child's crayon drawing of this same table. The empty chair in it isn't empty anymore. Somebody has drawn you in, in purple.
 # The tally at the bottom, shown only if there was a wrong turn. ".one" lines are used when the number is 1.
@@ -2189,7 +2191,7 @@ function endingSvg(){
   s += svgRect(26, 53, 122, 3, '#f3efe2') + svgRect(26, 56, 122, 6, '#e6dcc8') + svgRect(30, 62, 4, 18, '#6b4a2e') + svgRect(140, 62, 4, 18, '#6b4a2e');
   seats.forEach((w, i) => { s += svgRect(36 + i * 12, 52, 6, 2, '#ffffff'); });
   s += svgRect(86, 49, 9, 4, '#e9b872') + svgRect(87, 48, 7, 1, '#c98b3a') + svgRect(89, 49, 1, 1, '#a0522d') + svgRect(92, 50, 1, 1, '#a0522d');   // the pie
-  if (S.items.includes('monkey')) s += svgSprite(60, 54, 1, MONKEY);   // the golden monkey statue from the jungle, as a centrepiece
+  if (S.monkeyBack) s += svgRect(13, 24, 2, 1, '#e8d84a') + svgRect(17, 24, 2, 1, '#e8d84a');   // the jaguar, outside the window, come for its statue
   if (S.buddy === 'cat') s += svgSprite(27, 48, 1, ['k...k', 'kkkkk', 'kgkgk', 'kkkkk', '.kkk.'], { k: '#3a3550', g: '#9be36b' });
   if (S.buddy === 'pigeon') s += svgSprite(27, 48, 1, ['.ggg.', 'gwgg.', 'ggggo', '.ggg.', '..g..'], { g: '#8d93ad', w: '#f3efe2', o: '#ff9547' });
   // the floor, the pulled-out chair at the near end with the place card on its seat, and Regis beside it
@@ -2202,14 +2204,15 @@ function endingSvg(){
 
 function screenWin(){
   S.hatBack = S.mmo === 'take';   // the party hat Regis took in FriendScape goes back to the kid at the table
-  if (S.hatBack && S.items.includes('partyhat')){ S.items = S.items.filter(i => i !== 'partyhat'); renderHud(); }
+  S.monkeyBack = S.monkeyBack || S.items.includes('monkey');   // and the golden monkey statue goes back to the jungle, by way of the windowsill
+  if ((S.hatBack && S.items.includes('partyhat')) || S.items.includes('monkey')){ S.items = S.items.filter(i => i !== 'monkey' && !(S.hatBack && i === 'partyhat')); renderHud(); }
   const tally = S.detours ? plural('ending.detours', S.detours) : '';   // only wrong turns now: there are no hearts to lose
   stage.className = 'stage stage--card';
   stage.innerHTML = `
     <p class="eyebrow">${words('ending.top')}</p>
     <h1>${words('ending.heading')}</h1>
     <div class="endart pixel">${endingSvg()}</div>
-    <p class="lede">${words('ending.story')} ${WHO[S.self] || ''}${{ cat: ' ' + words('ending.with.cat'), pigeon: ' ' + words('ending.with.pigeon') }[S.buddy] || ''}${S.hatBack ? ' ' + words('ending.hat') : ''} ${words('ending.drawing')}</p>
+    <p class="lede">${words('ending.story')} ${WHO[S.self] || ''}${{ cat: ' ' + words('ending.with.cat'), pigeon: ' ' + words('ending.with.pigeon') }[S.buddy] || ''}${S.hatBack ? ' ' + words('ending.hat') : ''}${S.monkeyBack ? ' ' + words('ending.monkey') : ''} ${words('ending.drawing')}</p>
     ${tally ? `<p class="muted">${words('ending.finished', { list: tally })}</p>` : ''}
     <div class="controls"><button class="btn" id="again">${words('ending.again')}</button><button class="btn btn--alt" id="credits">${words('ending.credits')}</button></div>`;
   $('#again').onclick = () => newRun();
@@ -2240,7 +2243,7 @@ function screenCredits(){
     .concat({ cat: [words('credits.cat')], pigeon: [words('credits.pigeon')] }[S.buddy] || [])
     .concat({ king: [words('credits.king')], drink: [words('credits.drink')] }[S.truck] || [])
     .concat(words('credits.jaguar'))
-    .concat(S.items.includes('monkey') ? [words('credits.monkey')] : [])
+    .concat(S.monkeyBack || S.items.includes('monkey') ? [words('credits.monkey')] : [])
     .concat(S.items.includes('ticket') ? [words('credits.waiting')] : [])
     .concat(S.letGo ? [words('credits.stunts.' + rescueWho())] : [])   // whoever went over the edge in Both Hands
     .concat(S.visited.includes('party') ? [words('credits.party')] : [])
