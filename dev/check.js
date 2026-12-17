@@ -31,7 +31,7 @@
            running fades to the lake, and Continue goes on to the portal room. Both also open from
            the room select. A phone pans to a spot
            off the edge and turns to face the jaguar, and reduced motion skips the fade and the wait.
-   mmo     FriendScape, the old online game, not on the path yet: its window fits a laptop and a phone
+   mmo     FriendScape, the old online game right after the Playroom: its window fits a laptop and a phone
            and keeps moving. Pointing at someone names the first option in the corner, a right-click
            lists them all, and the whole quest plays by mouse and keyboard: the newbie asks for a fire,
            a tree gives logs, the logs light, the cracker pulls, and keeping or taking the hat both
@@ -210,6 +210,18 @@ const PLAYERS = {
     } else await p.keyboard.press('1');
     await p.click('.choices [data-k=yes]');
     await p.click('#open');
+  },
+  async mmo(g, t, run){                           // FriendScape by keyboard: the newbie, a tree, the logs, the cracker
+    const p = g.page;
+    const hot = async sel => { await p.focus(sel); await p.keyboard.press('Enter'); };
+    await p.evaluate(() => { mmoDebug.speed = 8; });
+    await hot('[data-hot="tim"]'); await p.waitForFunction(() => mmoDebug.state.asked, null, { timeout: 12000 });
+    await hot('[data-hot="tree1"]'); await p.waitForFunction(() => mmoDebug.state.bag.includes('logs'), null, { timeout: 12000 });
+    await hot('#mmoinv button[data-i="3"]'); await p.waitForFunction(() => mmoDebug.state.warm, null, { timeout: 15000 });
+    await hot('#mmoinv button[data-i="0"]'); await hot('[data-hot="tim"]');
+    await p.waitForFunction(() => document.querySelectorAll('#controls .mmo__opt').length === 2, null, { timeout: 15000 });
+    await p.keyboard.press(run.right ? '1' : '2');                  // let him keep the hat, or take it
+    await p.waitForSelector('#next', { timeout: 15000 });
   },
   async maze(g){
     const p = g.page;
@@ -647,7 +659,7 @@ async function checkMmo(browser){
     const top = await g.txt('.stage--mmo .eyebrow'), sx = await p.evaluate(() => document.documentElement.scrollWidth);
     const fits = await p.evaluate(() => [document.getElementById('mmo'), ...document.querySelectorAll('#mmoinv button')]
       .every(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.left >= -1 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1; }));
-    expect('mmo', `${kind}: the game's window and the bag fit the screen, with no sideways scrolling, marked as not on the path yet`, fits && sx <= viewport.width && /not on the path yet/i.test(top), JSON.stringify({ fits, sx, top }));
+    expect('mmo', `${kind}: the game's window and the bag fit the screen, with no sideways scrolling, with its kind above its title`, fits && sx <= viewport.width && top === await p.evaluate(() => words('mmo.kind')), JSON.stringify({ fits, sx, top }));
     const a = await picture(p); await p.waitForTimeout(300);
     expect('mmo', `${kind}: the town keeps moving`, a !== await picture(p), 'two frames 300 ms apart were the same');
     if (kind === 'laptop'){
@@ -695,7 +707,8 @@ async function checkMmo(browser){
       expect('mmo', 'pressing 1 lets him keep it: he goes on your friends list, the quest scroll shows, and a Continue button',
         st.friend && st.friends.includes(tim) && st.scroll.includes(await say('mmo.quest.done')) && st.said.startsWith(await say('mmo.kept.end')), JSON.stringify(st));
       await p.click('#next'); await p.waitForTimeout(100);
-      expect('mmo', 'Continue goes back to the room select, since the game is not on the path yet', await g.phase() === 'debug', await g.phase());
+      const on = await p.evaluate(() => S.phase + ' ' + (ROOMS[S.room] || {}).id + ' ' + S.mmo);
+      expect('mmo', 'Continue goes on to the portal room, and the game remembers he let the newbie keep the hat', on === 'play portal.again keep', on);
     }
     expect('mmo', `${kind}: no errors or warnings`, !g.problems.length, g.problems.join('\n'));
     await g.ctx.close();

@@ -2,8 +2,9 @@
 
 A homemade party game for the Friendsmas get-together. You play Regis, last year's money-hungry
 game show host, through one continuous run of rooms: trivia, a frozen pond, a snow fort slingshot,
-a point-and-click shed, a portal to other places, a dating sim, a 3D maze, a castle battle, a vault
-full of memories, and more. Nobody can really lose, and the whole room plays along.
+a point-and-click shed, a portal to other places, a dating sim, a castle battle, an old online game,
+a 3D maze, a vault full of memories, and a game show finale where Regis is the contestant. Nobody
+can really lose, and the whole room plays along.
 
 It runs in any web browser, fully offline. Nothing to install.
 
@@ -32,8 +33,7 @@ It runs in any web browser, fully offline. Nothing to install.
 | `docs/room-rulebook.md` | The eleven rules every room follows, a new-room checklist and a room card. |
 | `docs/path-map.md` | The path map as a picture: every room and how they connect, then what carries between rooms. |
 
-The one room that is built but not on the main path yet, FriendScape, opens from the **Rooms**
-select in the game.
+Any room can be opened on its own from the **Rooms** select in the game: press the key left of 1.
 
 ## Changing it
 

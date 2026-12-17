@@ -34,9 +34,8 @@
 #  previously, void, snowman, pond, snowfort, shed, alley, bin, backroom,
 #  club, companions, truck, jungle, jaguar, lake, portal, places, kitchen,
 #  cave, roof, waiting, party, laundro, rooftop, rooftop.scene,
-#  rooftop.festival, rooftop.train, rooftop.pie, triviaroom, playroom,
-#  portal.again, maze, vault, flashback, stash, finale, ending,
-#  mmo (not on the path yet).
+#  rooftop.festival, rooftop.train, rooftop.pie, triviaroom, playroom, mmo,
+#  portal.again, maze, vault, flashback, stash, finale, ending.
 # ===========================================================================
 
 [voices]
@@ -54,7 +53,7 @@ regis.thinks: Regis (thinking)
 joy: Joy
 # The Christmas Spirit hosts the Trivia Room. His name tag is a placeholder.
 spirit: The Christmas Spirit
-# The players in FriendScape, the old online game (not on the path yet). Each tag is a username.
+# The players in FriendScape, the old online game. Each tag is a username.
 tim: Tiny Tim 07
 rich: Mr Moneybags
 doubler: Trust Me 99
@@ -476,181 +475,8 @@ nogl: This room needs 3D graphics, and this browser has them turned off.
 skip: Skip ahead
 skipped: You skip the castle battle. The kid looks relieved.
 
-[portal.again]
-# Back in the portal room. Anything not given here comes from [portal].
-story: Back in the portal room, with one socket left to fill. Pick a rune you have not tried yet.
-
-[maze]
-# A first-person maze in the style of a 90s PC game. The words painted on the walls
-# and on the panel under the view are part of the pictures, so they stay in the code.
-kind: 3D maze
-title: The Maze
-story: The floor tilts. Torch-lit dungeon corridors, a low ceiling, and everything looks a bit 1996. Somewhere down here is a portal out.
-map: Map
-keys: Arrow keys or W A S D: walk and turn. Q, E: sidestep. M: map. A controller stick works too.
-# A help button appears after a while. Who helps depends on who is with you.
-hint: Listen for the portal
-hint.cat: Ask the alley cat
-hint.pigeon: Ask the pigeon
-heard: You hold still. The hum is coming from {where}.
-heard.cat: The cat's ears swivel {where}.
-heard.pigeon: The pigeon tips his hat {where}. "That way. Probably."
-# {where} in the lines above is one of these.
-way.ahead: straight ahead
-way.behind: back the way you came
-way.left: to the left
-way.right: to the right
-# The five dead ends. Each one is a spot in the maze.
-snowman: Dead end. A snowman is standing here. He is also lost.
-goose: Dead end. The guard goose is in the way. You decide not to argue.
-sign: Dead end. The sign is very clear about it.
-painting: A painting of you, gold tie, perfect hair, under studio lights. You don't remember sitting for it. Dead end.
-cruel: Dead end, one corridor away from the way out. Cruel.
-win: You walk into the swirl. The corridors fold away like a screensaver switching off, and you are standing in front of the vault with both shards.
-
-[vault]
-# A small, tidy room behind the vault door. Three things to remember, then the mirror.
-kind: Story
-title: The Vault
-story: Both shards click in and the vault swings open. No treasure. Just a small, tidy room that smells like cinnamon. Somebody lives here.
-status: Tap around the room. Memories stirring: {n} of 3
-status.done: All three memories are stirring. The mirror is waiting under its sheet.
-tie: A spare gold tie on a hook, still in its dry-cleaning bag from the studio.
-drawing: A crayon drawing of the Friendsmas table. Every chair has a name on it. At the end is one extra chair, pushed back from the table, with no name at all.
-recipe: A cue card from last Friendsmas. It says "And the grand prize goes to..." The rest is scorched.
-boxes: Three gift boxes, each wrapped with suspicious care. They can wait a minute.
-mirror.wait: A tall mirror under a dust sheet. Your hand stops halfway. Not yet. Look around first.
-mirror: You pull the sheet away. The man in the mirror is thinner than you remember, a little see-through at the edges, like smoke.
-# Added to the mirror line when that companion is with you.
-mirror.cat: The cat presses against your leg and stays close.
-mirror.pigeon: The pigeon coughs. "You look like you've seen a ghost."
-remember: Remember
-# After the flashback: what was he, really? The answer also changes the ending.
-who: All those years at the podium. What were you, really?
-guest: "The one who wanted a seat at the table."
-planner: "The one who always had to win."
-bandit: "A showman. The grin stays on."
-guest.after: You say it out loud. It feels like setting down something heavy.
-planner.after: It starts coming back. Three boxes. Two traps. You set those traps yourself, years ago, so nobody could beat you. You can almost remember which is which, and you hold on to that faint memory.
-bandit.after: You straighten your tie. The show must go on, so you pull a lucky mitten out of your own pocket.
-
-[flashback]
-# The memory behind the mirror: last Friendsmas, in four sepia pictures, one line each, one tap each.
-title: Last Friendsmas
-panel1: Last Friendsmas. The studio lights are hot, and you are where you always are: behind the host's desk.
-panel2: Every year you ask the questions while the friends laugh together between rounds. Every year you count the chairs at their table. There is never one for you.
-panel3: Then they beat you anyway. The confetti came down, and the money went to them.
-panel4: The lights went out, and you faded into smoke right there at the desk.
-more: Keep remembering
-done: Come back to now
-count: Memory {n} of {total}
-
-[stash]
-# The grand prize is in one of three gift boxes. The other two are snowball traps.
-kind: Pick a box
-title: The Stash
-story: Three gift boxes, each wrapped with suspicious care. One holds the grand prize from last Friendsmas. You rigged the other two with snowballs so nobody could beat you, and you do not remember which is which.
-green: Green
-blue: Blue
-plum: Plum
-box: {color} box
-pie: The prize!
-trap: Snowball trap
-nothing: Nothing in the bag helps here. Trust your gut.
-# Something in the bag can give away one trap: the button, the label on that box, then what happens.
-bell: Ring the jingle bell
-bell.mark: It rattles. Trap!
-bell.after: You ring the bell. The {box} box rattles back. Something in there is spring-loaded.
-memory: Try to remember
-memory.mark: You rigged this one.
-memory.after: You close your eyes. The {box} box. You remember wiring that one yourself, and feeling clever about it.
-# Opening a trap.
-face: Snowball to the face.
-again: Pick again.
-win: There it is: a gold envelope marked GRAND PRIZE. Your money, at last.
-
-[finale]
-# The last stop before the ending: Regis's own game show, with the chairs turned around. He stands
-# at the contestant's podium, and the Christmas Spirit hosts from his desk. The story shows first,
-# then each "talk" line, one tap at a time, then the one question.
-# The question works like a trivia block (a * marks the answer the board lights up at the end), but
-# every answer is allowed: pick one, and the Spirit asks "final" before it counts.
-# Each "reveal" goes with the "option" in the same place, and is what the Spirit says once you lock it in.
-# The three lifelines can each be used once, in any order, or not at all.
-kind: The final question
-title: The Finale
-story: The lights come up on a studio you know by heart. Your music. Your floor. Your audience, out there in the dark. But somebody has turned the chairs around. You are standing at the contestant's podium, and the boy in the red coat is sitting at your desk.
-more: ...
-talk: spirit: Ladies and gentlemen, welcome back to the show! Tonight's contestant has come a very long way to be here.
-talk: regis: That's my line. That's my desk. That's my...
-talk: regis.thinks: That's my audience. Why are they all so quiet?
-talk: spirit: One question for the grand prize. All three lifelines are still on the board. Take as long as you like.
-question: What do you want?
-option: The money
-option: To win, for once
-option: My show back
-option: *A seat at the table
-# The lifeline buttons, and the mark on one that has been used.
-life.fifty: 50:50
-life.audience: Ask the audience
-life.phone: Phone a friend
-# 50:50 always leaves the first answer and the starred one.
-fifty: The board hums, and two answers blink out. Two are left. A snowman asked you the same thing tonight.
-# Ask the audience: the house lights come up on everyone you met tonight. "poll" lines are their
-# votes in percent, one per option, in order. Then a line for whoever came with you, and a job for
-# the people in the real room.
-audience: The house lights come up. The audience is everyone you met tonight: the snowman bouncer, a yeti in pajamas, three snowmen from the fort, and the goose, who is still mad at you. They vote.
-poll: 6
-poll: 3
-poll: 4
-poll: 87
-audience.cat: The alley cat votes by sitting on the answer it likes.
-audience.pigeon: The pigeon votes twice. Nobody stops him.
-audience.room: Room, it's your turn. Shout out your answer!
-# Phone a friend: one number, one call.
-phone: There is only one number saved in your phone. It just says Home. It rings twice.
-phone.joy: joy.neutral: ...Regis? You never call. Is this the show? Then pick the answer you would pick if nobody was watching.
-phone.end: She hangs up before you can say thank you. You were going to, this time.
-# After about 30 seconds with no answer.
-help: spirit: No rush. That is what the lifelines are for.
-# Locking it in.
-final: spirit: Is that your final answer?
-final.yes: Final answer
-final.no: Let me think
-think: spirit: Take your time. Nobody's clock is running but yours.
-reveal: spirit: The money. You said that last year, too. Go on, then. Open your envelope.
-reveal: spirit: To win. You did win, you know. Most years. Go on, open your envelope.
-reveal: spirit: Your show. I don't think it was ever the show you missed. Go on, open your envelope.
-reveal: spirit: Final answer. Go on. Open your envelope.
-open: Open the envelope
-# What is inside, for every answer. Then "card.right" for the starred answer, or "card.other".
-card: You tear open the gold envelope marked GRAND PRIZE. There is no money inside. Just a folded place card, the kind that sits on a plate at a long table, with your name on it in crayon.
-card.right: For once, the answer and the prize are the same thing.
-card.other: You turn it over twice, looking for a number. There isn't one.
-outro: spirit: Congratulations. You're going home with a seat at the table. The studio lights go down one by one, until all that is left is the light under a door you know.
-
-[ending]
-# The last screen, at the end of every path. "title" is its name on the path map and in
-# the room select; the screen itself shows "top" and "heading".
-title: The Ending
-top: The end
-heading: Final answer
-story: You carry the place card to the friends' door and knock. Somebody reads your name on it, and pulls up a chair for you.
-# Then one of these, from his answer in the vault to "What were you, really?"
-self.guest: You are the one who wanted a seat at the table, and now you have it.
-self.planner: You are the one who always had to win. Next year, maybe just ask to play.
-self.bandit: You are still a showman. The grin stays on, and so does the gold tie.
-# Then this, if a companion came along.
-with.cat: The cat takes the chair next to yours without asking.
-with.pigeon: The pigeon deals everyone in.
-# The tally at the bottom, shown only if there was a wrong turn. ".one" lines are used when the number is 1.
-finished: Finished with {list}.
-detours: {n} wrong turns
-detours.one: {n} wrong turn
-again: Play again
-
 [mmo]
-# Not on the path yet: it opens from the room select (the Rooms tab). An old online game, the
+# Right after the Playroom: a memory from Regis's teens, up too late on an old online game, the
 # way they looked around 2005: blocky people, a black sky and yellow words over everybody's
 # heads. Click the ground to walk there, click a person or a thing to do the first thing on its
 # list, and right-click (or press and hold on a phone) for the whole list. The arrow keys turn
@@ -664,7 +490,7 @@ again: Play again
 # {you} is your username, just below. {tim} is the newbie's username, from [voices].
 kind: Old online game
 title: FriendScape
-story: The world goes blocky. You're in a little polygon town under a black sky, where strangers shout in yellow letters. Your bag holds an axe, a tinderbox and a Christmas cracker, but not one coin. A yellow arrow bobs over a newbie by the trees.
+story: Years pass in a blink. You're fourteen, it's two in the morning, and the family computer glows in the dark. The world on it goes blocky: a little polygon town under a black sky, where strangers shout in yellow letters. Your bag holds an axe, a tinderbox and a Christmas cracker, but not one coin. A yellow arrow bobs over a newbie by the trees.
 username: Final Answer
 welcome: Welcome to FriendScape.
 
@@ -814,4 +640,182 @@ chat: doubler: wave2: TRUST ME!! 100% LEGIT
 chat: bot: purple: scroll: BEST PRICES! TRUST US!
 chat: rich: red: selling nothing. buying friends
 chat: pker: cyan: shake: sit
+
+[portal.again]
+# Back in the portal room. Anything not given here comes from [portal].
+story: Back in the portal room, with one socket left to fill. Pick a rune you have not tried yet.
+
+[maze]
+# A first-person maze in the style of a 90s PC game. The words painted on the walls
+# and on the panel under the view are part of the pictures, so they stay in the code.
+kind: 3D maze
+title: The Maze
+story: The floor tilts. Torch-lit dungeon corridors, a low ceiling, and everything looks a bit 1996. Somewhere down here is a portal out.
+map: Map
+keys: Arrow keys or W A S D: walk and turn. Q, E: sidestep. M: map. A controller stick works too.
+# A help button appears after a while. Who helps depends on who is with you.
+hint: Listen for the portal
+hint.cat: Ask the alley cat
+hint.pigeon: Ask the pigeon
+heard: You hold still. The hum is coming from {where}.
+heard.cat: The cat's ears swivel {where}.
+heard.pigeon: The pigeon tips his hat {where}. "That way. Probably."
+# {where} in the lines above is one of these.
+way.ahead: straight ahead
+way.behind: back the way you came
+way.left: to the left
+way.right: to the right
+# The five dead ends. Each one is a spot in the maze.
+snowman: Dead end. A snowman is standing here. He is also lost.
+goose: Dead end. The guard goose is in the way. You decide not to argue.
+sign: Dead end. The sign is very clear about it.
+painting: A painting of you, gold tie, perfect hair, under studio lights. You don't remember sitting for it. Dead end.
+cruel: Dead end, one corridor away from the way out. Cruel.
+win: You walk into the swirl. The corridors fold away like a screensaver switching off, and you are standing in front of the vault with both shards.
+
+[vault]
+# A small, tidy room behind the vault door. Three things to remember, then the mirror.
+kind: Story
+title: The Vault
+story: Both shards click in and the vault swings open. No treasure. Just a small, tidy room that smells like cinnamon. Somebody lives here.
+status: Tap around the room. Memories stirring: {n} of 3
+status.done: All three memories are stirring. The mirror is waiting under its sheet.
+tie: A spare gold tie on a hook, still in its dry-cleaning bag from the studio.
+drawing: A crayon drawing of the Friendsmas table. Every chair has a name on it. At the end is one extra chair, pushed back from the table, with no name at all.
+recipe: A cue card from last Friendsmas. It says "And the grand prize goes to..." The rest is scorched.
+boxes: Three gift boxes, each wrapped with suspicious care. They can wait a minute.
+mirror.wait: A tall mirror under a dust sheet. Your hand stops halfway. Not yet. Look around first.
+mirror: You pull the sheet away. The man in the mirror is thinner than you remember, a little see-through at the edges, like smoke.
+# Added to the mirror line when that companion is with you.
+mirror.cat: The cat presses against your leg and stays close.
+mirror.pigeon: The pigeon coughs. "You look like you've seen a ghost."
+remember: Remember
+# After the flashback: what was he, really? The answer also changes the ending.
+who: All those years at the podium. What were you, really?
+guest: "The one who wanted a seat at the table."
+planner: "The one who always had to win."
+bandit: "A showman. The grin stays on."
+guest.after: You say it out loud. It feels like setting down something heavy.
+planner.after: It starts coming back. Three boxes. Two traps. You set those traps yourself, years ago, so nobody could beat you. You can almost remember which is which, and you hold on to that faint memory.
+bandit.after: You straighten your tie. The show must go on, so you pull a lucky mitten out of your own pocket.
+
+[flashback]
+# The memory behind the mirror: last Friendsmas, in four sepia pictures, one line each, one tap each.
+title: Last Friendsmas
+panel1: Last Friendsmas. The studio lights are hot, and you are where you always are: behind the host's desk.
+panel2: Every year you ask the questions while the friends laugh together between rounds. Every year you count the chairs at their table. There is never one for you.
+panel3: Then they beat you anyway. The confetti came down, and the money went to them.
+panel4: The lights went out, and you faded into smoke right there at the desk.
+more: Keep remembering
+done: Come back to now
+count: Memory {n} of {total}
+
+[stash]
+# The grand prize is in one of three gift boxes. The other two are snowball traps.
+kind: Pick a box
+title: The Stash
+story: Three gift boxes, each wrapped with suspicious care. One holds the grand prize from last Friendsmas. You rigged the other two with snowballs so nobody could beat you, and you do not remember which is which.
+green: Green
+blue: Blue
+plum: Plum
+box: {color} box
+pie: The prize!
+trap: Snowball trap
+nothing: Nothing in the bag helps here. Trust your gut.
+# Something in the bag can give away one trap: the button, the label on that box, then what happens.
+bell: Ring the jingle bell
+bell.mark: It rattles. Trap!
+bell.after: You ring the bell. The {box} box rattles back. Something in there is spring-loaded.
+memory: Try to remember
+memory.mark: You rigged this one.
+memory.after: You close your eyes. The {box} box. You remember wiring that one yourself, and feeling clever about it.
+# Opening a trap.
+face: Snowball to the face.
+again: Pick again.
+win: There it is: a gold envelope marked GRAND PRIZE. Your money, at last.
+
+[finale]
+# The last stop before the ending: Regis's own game show, with the chairs turned around. He stands
+# at the contestant's podium, and the Christmas Spirit hosts from his desk. The story shows first,
+# then each "talk" line, one tap at a time, then the one question.
+# The question works like a trivia block (a * marks the answer the board lights up at the end), but
+# every answer is allowed: pick one, and the Spirit asks "final" before it counts.
+# Each "reveal" goes with the "option" in the same place, and is what the Spirit says once you lock it in.
+# The three lifelines can each be used once, in any order, or not at all.
+kind: The final question
+title: The Finale
+story: The lights come up on a studio you know by heart. Your music. Your floor. Your audience, out there in the dark. But somebody has turned the chairs around. You are standing at the contestant's podium, and the boy in the red coat is sitting at your desk.
+more: ...
+talk: spirit: Ladies and gentlemen, welcome back to the show! Tonight's contestant has come a very long way to be here.
+talk: regis: That's my line. That's my desk. That's my...
+talk: regis.thinks: That's my audience. Why are they all so quiet?
+talk: spirit: One question for the grand prize. All three lifelines are still on the board. Take as long as you like.
+question: What do you want?
+option: The money
+option: To win, for once
+option: My show back
+option: *A seat at the table
+# The lifeline buttons, and the mark on one that has been used.
+life.fifty: 50:50
+life.audience: Ask the audience
+life.phone: Phone a friend
+# 50:50 always leaves the first answer and the starred one.
+fifty: The board hums, and two answers blink out. Two are left. A snowman asked you the same thing tonight.
+# Ask the audience: the house lights come up on everyone you met tonight. "poll" lines are their
+# votes in percent, one per option, in order. Then a line for whoever came with you, and a job for
+# the people in the real room.
+audience: The house lights come up. The audience is everyone you met tonight: the snowman bouncer, a yeti in pajamas, three snowmen from the fort, and the goose, who is still mad at you. They vote.
+poll: 6
+poll: 3
+poll: 4
+poll: 87
+audience.cat: The alley cat votes by sitting on the answer it likes.
+audience.pigeon: The pigeon votes twice. Nobody stops him.
+# Then a line for the newbie from FriendScape, by whether you let him keep the party hat.
+# {you} is your FriendScape username.
+audience.tim.keep: In the middle of the row, a kid in a blue paper party hat holds up a sign in wobbly yellow letters: GL {you}!!!
+audience.tim.take: In the middle of the row sits a kid you only half remember. He votes, and waves at you anyway.
+audience.room: Room, it's your turn. Shout out your answer!
+# Phone a friend: one number, one call.
+phone: There is only one number saved in your phone. It just says Home. It rings twice.
+phone.joy: joy.neutral: ...Regis? You never call. Is this the show? Then pick the answer you would pick if nobody was watching.
+phone.end: She hangs up before you can say thank you. You were going to, this time.
+# After about 30 seconds with no answer.
+help: spirit: No rush. That is what the lifelines are for.
+# Locking it in.
+final: spirit: Is that your final answer?
+final.yes: Final answer
+final.no: Let me think
+think: spirit: Take your time. Nobody's clock is running but yours.
+reveal: spirit: The money. You said that last year, too. Go on, then. Open your envelope.
+reveal: spirit: To win. You did win, you know. Most years. Go on, open your envelope.
+reveal: spirit: Your show. I don't think it was ever the show you missed. Go on, open your envelope.
+reveal: spirit: Final answer. Go on. Open your envelope.
+open: Open the envelope
+# What is inside, for every answer. Then "card.right" for the starred answer, or "card.other".
+card: You tear open the gold envelope marked GRAND PRIZE. There is no money inside. Just a folded place card, the kind that sits on a plate at a long table, with your name on it in crayon.
+card.right: For once, the answer and the prize are the same thing.
+card.other: You turn it over twice, looking for a number. There isn't one.
+outro: spirit: Congratulations. You're going home with a seat at the table. The studio lights go down one by one, until all that is left is the light under a door you know.
+
+[ending]
+# The last screen, at the end of every path. "title" is its name on the path map and in
+# the room select; the screen itself shows "top" and "heading".
+title: The Ending
+top: The end
+heading: Final answer
+story: You carry the place card to the friends' door and knock. Somebody reads your name on it, and pulls up a chair for you.
+# Then one of these, from his answer in the vault to "What were you, really?"
+self.guest: You are the one who wanted a seat at the table, and now you have it.
+self.planner: You are the one who always had to win. Next year, maybe just ask to play.
+self.bandit: You are still a showman. The grin stays on, and so does the gold tie.
+# Then this, if a companion came along.
+with.cat: The cat takes the chair next to yours without asking.
+with.pigeon: The pigeon deals everyone in.
+# The tally at the bottom, shown only if there was a wrong turn. ".one" lines are used when the number is 1.
+finished: Finished with {list}.
+detours: {n} wrong turns
+detours.one: {n} wrong turn
+again: Play again
+
 `;

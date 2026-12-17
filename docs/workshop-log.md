@@ -37,3 +37,31 @@ Room, all words in `script.js` under `[finale]`.
 **Still open for M.** The rooftop and Joy's faces are untouched; Joy's phone line uses her neutral
 face. The path map whiteboard still labels The Finale "Finale with music, placeholder"; its title
 is unchanged, so the map check is fine, and the label can change at the next map sync.
+
+## Round 2: FriendScape joins the path (Dec 17, 2026)
+
+**What changed.** FriendScape, the old online game, was built but only opened from the room
+select. It now comes right after the Playroom, as the next memory: the Playroom is Regis as a
+small kid being told "Be nice", and FriendScape is Regis at fourteen, up at two in the morning on
+the family computer, where a cold newbie called Tiny Tim 07 needs a fire and someone to pull a
+cracker with. Its opening line now says so. When it ends, Continue goes on to the portal room.
+
+The choice carries forward. Whether Regis lets the newbie keep the blue party hat or takes it is
+kept in `S.mmo`, and in the Finale, when the house lights come up for Ask the audience, the
+newbie is in the seats: holding up a GL Final Answer!!! sign in the party hat if he kept it, or
+just waving if he didn't. The audience row closes up to make room for him and for the cat or the
+pigeon.
+
+The `[mmo]` section moved in `script.js` to sit after `[playroom]`, so the script stays in play
+order. The room select's "Not on the path yet" group is hidden while it has no rooms. The checks
+now play FriendScape by keyboard in every full game (letting him keep the hat in the phone and
+tablet runs, taking it in the laptop run), and Continue is checked to lead on to the portal room.
+
+**Why.** It was the one room not attached to anything. It is the clearest "small kindness" beat in
+the game, which is the storybook's ladder idea, and it sits between "nice is for people who lose"
+and the mirror in the vault, so the order now reads: told to be nice, gets a chance to be, then
+sees who he was.
+
+**Still open for M.** The path map whiteboard needs two arrows, Playroom to FriendScape and
+FriendScape to the portal room, so the map check fails on this branch until the map is synced.
+I didn't write to the whiteboard, since it describes main and this is still off main.

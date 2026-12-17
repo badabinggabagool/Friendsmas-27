@@ -212,8 +212,8 @@ module.exports = async function harvest(browser, file) {
     await p.keyboard.press('4'); await p.click('.choices [data-k=yes]'); rec('finale reveal', await dlg());
     await p.click('#open'); rec('finale card', await dlg());
     for (const [n, buddy] of [[2, 'pigeon'], [3, '']]) {
-      await jump('finale', { buddy }); await talked();
-      if (buddy) { await p.click('[data-life=audience]'); rec('finale audience ' + buddy, await dlg()); }
+      await jump('finale', { buddy }); await p.evaluate(m => { S.mmo = m; }, buddy ? 'take' : 'keep'); await talked();
+      await p.click('[data-life=audience]'); rec('finale audience ' + (buddy || 'none') + ', FriendScape ' + (buddy ? 'take' : 'keep'), await dlg());
       await p.keyboard.press(String(n)); await p.click('.choices [data-k=yes]'); rec('finale reveal', await dlg());
       await p.click('#open'); rec('finale card', await dlg());
     }
@@ -222,7 +222,7 @@ module.exports = async function harvest(browser, file) {
     await jump('ending', { buddy: 'pigeon' }); rec('ending pigeon', await txt('#stage'));
     await jump('ending', { bag: 'all' }); await hud('ending'); rec('ending', await txt('#stage'));
   });
-  // rooms not on the path yet
+  // FriendScape, which comes right after the Playroom; its tour runs here, after the ending
   await section('mmo', async () => {
     // the tour runs with reduced motion, so walking, chopping and lighting happen at once
     const hot = async id => { await p.focus(`[data-hot="${id}"]`); await p.keyboard.press('Enter'); await p.waitForTimeout(40); };

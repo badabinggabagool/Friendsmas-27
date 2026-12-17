@@ -527,6 +527,7 @@ const ROOMS = [
     id: 'triviaroom',   type: 'triviaroom', background: ''
   },
   { id: 'playroom',     type: 'castle' },
+  { id: 'mmo',          type: 'mmo' },           // FriendScape: a memory from his teens, one cracker and one newbie
   { id: 'portal.again', type: 'portal' },
   { id: 'maze',         type: 'maze' },
   { id: 'vault',        type: 'vault' },
@@ -538,9 +539,7 @@ ROOMS.forEach(t => Object.assign(t, roomWords(t.id)));
 /* Rooms that are built but not in the running order yet. Each one opens from the room select,
    plays like any room, and goes back to the room select when it finishes. Its words come from the
    script the same way. To put one on the path, move it into ROOMS. */
-const TEST_ROOMS = [
-  { id: 'mmo',    type: 'mmo' }
-];
+const TEST_ROOMS = [];
 TEST_ROOMS.forEach(t => Object.assign(t, roomWords(t.id)));
 
 const FIRST_PORTAL = ROOMS.findIndex(t => t.type === 'portal');
@@ -675,7 +674,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, detours: 0, route: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, detours: 0, route: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -1110,7 +1109,7 @@ function debugRooms(){
         { id: 'jaguar', from: 'jungle', label: words('jaguar.title'), room: whereIs('jungle'), jump: { branch: 'jaguar' }, edge: words('jungle.wait') },
         ...places,
         { id: 'flashback', from: 'vault', label: 'The flashback', room: whereIs('vault'), jump: { flashback: true } } ] },
-    { name: 'Not on the path yet', rooms: TEST_ROOMS.map(t => ({ id: t.id, label: t.title, test: t.id })) },
+    ...(TEST_ROOMS.length ? [{ name: 'Not on the path yet', rooms: TEST_ROOMS.map(t => ({ id: t.id, label: t.title, test: t.id })) }] : []),
     { name: 'Everything else', rooms: [
         { id: 'arena', label: 'Controller Room', go: 'arena' },
         { id: 'ending', label: words('ending.title'), go: 'win' }, { id: 'title', label: 'Title screen', go: 'title' } ] }
@@ -2900,7 +2899,7 @@ GAMES.stash = (t, ui) => {
 const FINALE = { helpAfter: 30 };   // seconds with no answer before the Spirit says the help line
 
 /* The people in the seats, left to right, once the house lights come up: who they are, and their colours. */
-const FINALE_CROWD = [
+const FINALE_CROWD = [   // the aisle in the middle is where the cat, the pigeon or the newbie sit
   { who: 'snowman', at: 6 },  { who: 'yeti', at: 20 }, { who: 'goose', at: 34 }, { who: 'fort', at: 48 }, { who: 'penguin', at: 62 },
   { who: 'macaw', at: 90 }, { who: 'fort', at: 104 }, { who: 'jaguar', at: 118 }, { who: 'snowman2', at: 132 }, { who: 'ghost', at: 146 }];
 function finaleHead(who, x, y){
@@ -2915,6 +2914,8 @@ function finaleHead(who, x, y){
     case 'macaw': return svgRect(x + 2, y + 1, 6, 9, '#e5546a') + svgRect(x + 3, y + 3, 2, 2, W) + svgRect(x + 4, y + 4, 1, 1, K) + svgRect(x + 6, y + 3, 3, 2, '#ffd166') + svgRect(x + 2, y + 7, 6, 3, '#5b8def');
     case 'jaguar': return svgRect(x, y + 3, 10, 7, '#e9b872') + svgRect(x, y + 1, 3, 3, '#e9b872') + svgRect(x + 7, y + 1, 3, 3, '#e9b872') + svgRect(x + 2, y + 5, 2, 1, '#52b788') + svgRect(x + 6, y + 5, 2, 1, '#52b788') + svgRect(x + 4, y + 7, 2, 1, K) + svgRect(x + 1, y + 8, 1, 1, '#7a4d2c') + svgRect(x + 8, y + 4, 1, 1, '#7a4d2c');
     case 'ghost': return svgRect(x + 1, y + 1, 8, 9, '#e8e4f4') + svgRect(x + 3, y + 4, 1, 2, K) + svgRect(x + 6, y + 4, 1, 2, K) + svgRect(x + 1, y + 1, 8, 1, '#c8c2dc') + svgRect(x + 1, y + 6, 8, 1, '#c8c2dc');
+    case 'tim': return svgRect(x + 2, y + 4, 6, 6, '#e0b089') + svgRect(x + 2, y + 3, 6, 2, '#6b4a2e') + svgRect(x + 3, y + 6, 1, 1, K) + svgRect(x + 6, y + 6, 1, 1, K) + svgRect(x + 4, y + 8, 2, 1, '#a05a3c')
+      + (S.mmo === 'keep' ? svgRect(x + 2, y + 2, 6, 1, '#3d6cf0') + svgRect(x + 2, y + 1, 1, 1, '#3d6cf0') + svgRect(x + 4, y + 1, 2, 1, '#3d6cf0') + svgRect(x + 7, y + 1, 1, 1, '#3d6cf0') + svgRect(x + 3, y, 1, 1, '#3d6cf0') + svgRect(x + 6, y, 1, 1, '#3d6cf0') : '');
     case 'cat': return svgRect(x + 1, y + 3, 8, 7, '#3a3550') + svgRect(x + 1, y + 1, 2, 2, '#3a3550') + svgRect(x + 7, y + 1, 2, 2, '#3a3550') + svgRect(x + 3, y + 5, 1, 1, '#9be36b') + svgRect(x + 6, y + 5, 1, 1, '#9be36b');
     case 'pigeon': return svgRect(x + 2, y + 3, 6, 7, '#8d93ad') + svgRect(x + 1, y + 2, 8, 1, '#3a2b20') + svgRect(x + 3, y, 4, 2, '#3a2b20') + svgRect(x + 4, y + 5, 1, 1, '#ff9547') + svgRect(x + 6, y + 5, 2, 1, '#e9b872');
   }
@@ -2960,8 +2961,10 @@ function finaleSvg(f){
   else if (f.board) s += svgSprite(114, 52, 1, PRIZE.slice(0, 7), PALETTE);
   // the audience, in the dark until the house lights come up
   s += svgRect(0, 86, 160, 14, lit ? '#2a2350' : '#0c0a1c');
-  const crowd = FINALE_CROWD.slice();
-  if (S.buddy) crowd.splice(5, 0, { who: S.buddy, at: 76 });
+  const crowd = FINALE_CROWD.map(c => Object.assign({}, c));
+  if (S.mmo) crowd.splice(5, 0, { who: 'tim' });      // the newbie from FriendScape, in the party hat if he kept it
+  if (S.buddy) crowd.splice(5, 0, { who: S.buddy });  // the cat or the pigeon, if one came along
+  if (crowd.length > FINALE_CROWD.length) crowd.forEach((c, i) => { c.at = Math.round(4 + i * 142 / (crowd.length - 1)); });   // a fuller row closes up
   crowd.forEach(({ who, at }) => {
     s += lit ? finaleHead(who, at, 88) : svgDisc(at + 5, 94, 4, '#1b1733') + svgRect(at + 1, 94, 8, 6, '#1b1733');
   });
@@ -3006,7 +3009,8 @@ GAMES.finale = (t, ui) => {
       const sum = keep.reduce((a, b) => a + b, 0) || 1, pct = keep.map(v => Math.round(v * 100 / sum));
       const poll = `<div class="poll" role="img" aria-label="${esc(q.options.map((o, i) => `${o}: ${pct[i]}%`).join(', '))}">${pct.map((p, i) =>
         `<div class="poll__bar${f.gone.includes(i) ? ' gone' : ''}"><i style="height:${Math.max(p, 2)}%"></i><b>${i + 1}</b><span>${p}%</span></div>`).join('')}</div>`;
-      const buddy = { cat: ' ' + words('finale.audience.cat'), pigeon: ' ' + words('finale.audience.pigeon') }[S.buddy] || '';
+      const buddy = ({ cat: ' ' + words('finale.audience.cat'), pigeon: ' ' + words('finale.audience.pigeon') }[S.buddy] || '')
+        + ({ keep: ' ' + words('finale.audience.tim.keep', { you: words('mmo.username') }), take: ' ' + words('finale.audience.tim.take') }[S.mmo] || '');
       ask(words('finale.audience') + buddy, poll);
       return sayMore(box(), words('finale.audience.room'));
     }
@@ -5414,7 +5418,7 @@ GAMES.jungle = (t, ui) => {
 };
 
 /* =========================================================================
-   FRIENDSCAPE (not on the path yet). An old online game, the way they looked
+   FRIENDSCAPE, right after the Playroom: a memory from Regis's teens. An old online game, the way they looked
    around 2005: a town of polygons under a black sky, blocky players with
    yellow words over their heads, a chat box, a minimap and a bag of 28
    squares. The town is drawn by a small renderer of its own, a pixel at a
@@ -6345,6 +6349,7 @@ GAMES.mmo = (t, ui) => {
   };
   const end = (how, line) => {
     done = true; lock = true; asking = null;
+    S.mmo = how;                                   // 'keep' or 'take': the Finale's audience remembers which
     const sc = $('#mmoscroll'), rewards = how === 'keep' ? wordList('mmo.reward.keep') : wordList('mmo.reward.take');
     sc.innerHTML = `<p class="mmo__done">${esc(words('mmo.quest.done'))}</p><p>${esc(words('mmo.quest.name'))}</p>
       <div class="mmo__prize">${how === 'keep' ? spr(HEART, PALETTE) : spr(PARTY_HAT, PALETTE)}</div>
