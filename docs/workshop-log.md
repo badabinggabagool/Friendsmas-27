@@ -428,3 +428,16 @@ doesn't have this room yet; it's yours to add when you next sync the board.
 puff, worked very hard", for the Green Room.
 
 **How to change it.** `makeup` in `[credits]`.
+
+## Round 26: one more thing after the credits (Dec 17, 2026)
+
+**What changed.** After "See you next Friendsmas." the credits keep rolling a little further, to a
+picture of the pizza-box prize wheel from The Pilot. Just as the roll stops, it spins round by
+itself and lands on AGAIN!: "Later, in the empty vault, the pizza-box wheel ticks round once, all by
+itself, and stops on AGAIN!" (With reduced motion it's already stopped.) The bin's pizza box now
+says AGAIN! too, to match the wheel's own label.
+
+**Why.** A small after-credits sting that says "next year" without saying it.
+
+**How to change it.** `sting` in `[credits]`. When it spins is the 30s delay on `.sting__spin` in
+index.html, to go with the 34s roll.

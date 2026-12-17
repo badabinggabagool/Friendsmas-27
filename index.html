@@ -70,8 +70,12 @@ p{margin:0}
 .credit b{color:var(--gold);font-weight:normal}
 .credit span{color:var(--frost);font-size:.9rem}
 .credits__last{margin-top:2rem;font-size:1.2rem}
-@keyframes roll{from{transform:translateY(min(24rem,55vh))}to{transform:translateY(calc(-100% + 4rem))}}
-@media (prefers-reduced-motion:reduce){.credits{overflow:auto}.roll{animation:none}}
+@keyframes roll{from{transform:translateY(min(24rem,55vh))}to{transform:translateY(calc(-100% + 13rem))}}
+.sting{display:grid;gap:.4rem;justify-items:center;margin-top:2.5rem}
+.sting__pic{width:7rem;height:auto}
+.sting__spin{transform-box:view-box;animation:stingspin 3.2s cubic-bezier(.15,.75,.25,1) 30s both}
+@keyframes stingspin{from{transform:rotate(-520deg)}to{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){.credits{overflow:auto}.roll,.sting__spin{animation:none}}
 
 .stage>*{flex-shrink:0}
 .scene{flex:1 0 auto;min-height:7rem;display:grid;place-items:center}
@@ -874,6 +878,15 @@ function screenWin(){
    golden monkey statue, the three contestants from Regis's first show and what each won, and how
    many times the couch spotted the boy in the red coat. The lines
    are in [credits], a name and a part split by " | ". With reduced motion it doesn't roll. */
+/* After the last credit, one more picture: the pizza-box wheel from The Pilot, alone in the Vault,
+   ticks round by itself and stops on SPIN AGAIN. It spins as it comes into view at the end of the
+   roll (the delay in .sting__spin), and with reduced motion it is already stopped. */
+function creditsSting(){
+  const { x, y, r } = PILOT.wheel, again = PILOT.wedges.indexOf('again') * 360 / PILOT.wedges.length;
+  return `<svg class="sting__pic" viewBox="${x - r - 4} ${y - r - 6} ${2 * r + 8} ${2 * r + 10}" shape-rendering="crispEdges" role="img" aria-label="The pizza-box prize wheel, stopped on AGAIN!">`
+    + `<g class="sting__spin" style="transform-origin:${x}px ${y}px">${pilotWheel(-again).replace('id="pilotwheel"', '')}</g>`
+    + `<polygon points="${x - 3},${y - r - 5} ${x + 3},${y - r - 5} ${x},${y - r + 3}" fill="#f3efe2" stroke="#1b1e33" stroke-width=".7"/></svg>`;
+}
 function screenCredits(){
   const row = text => { const [name, part = ''] = text.split(' | '); return `<p class="credit"><b>${esc(name)}</b><span>${esc(part)}</span></p>`; };
   const peeks = (S.peeked || []).length;
@@ -897,6 +910,7 @@ function screenCredits(){
       <p class="eyebrow">${words('credits.with')}</p>${cast.map(row).join('')}
       <p class="eyebrow">${words('credits.thanks')}</p>${thanks.map(row).join('')}
       <p class="credits__last">${words('credits.last')}</p>
+      <div class="sting">${creditsSting()}<p class="muted">${words('credits.sting')}</p></div>
     </div></div>
     <div class="controls"><button class="btn btn--alt" id="back">${words('credits.back')}</button><button class="btn" id="again">${words('ending.again')}</button></div>`;
   $('#back').onclick = () => go('win');

@@ -241,7 +241,7 @@ story: You lift the lid. Garbage, wet and deep. Two green eyes look up at you fr
 headline: HOST MISSING
 # One line for each piece of garbage you lift off the pile.
 paper: Yesterday's paper. HOST STILL MISSING, it says, over a photo of a man in a very good gold tie. You read it twice. It's about you, and they used the good picture.
-box: A pizza box. Someone has drawn a wheel on the lid in marker, eight slices, one of them marked SPIN AGAIN. You don't know why that makes your chest hurt.
+box: A pizza box. Someone has drawn a wheel on the lid in marker, eight slices, one of them marked AGAIN! You don't know why that makes your chest hurt.
 carton: Takeout. The fortune cookie is still in the carton, unopened. You crack it. "You will make a friend tonight. You will not get a say."
 ticket: A scratch ticket. JACKPOT, JACKPOT, and a lemon. Somebody in this town came very close.
 fish: A fish skeleton, picked clean with real care. Whatever lives in here eats well.
@@ -1061,6 +1061,8 @@ sponsor: Jackpot King Moving and Storage | for moving the show along
 makeup: Hair and makeup | one powder puff, worked very hard
 audience: The studio audience | everyone you met tonight
 last: See you next Friendsmas.
+# After the last line, under a picture of the pizza-box wheel from The Pilot.
+sting: Later, in the empty vault, the pizza-box wheel ticks round once, all by itself, and stops on AGAIN!
 back: Back
 
 `;
