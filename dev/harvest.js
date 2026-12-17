@@ -281,6 +281,7 @@ module.exports = async function harvest(browser, file) {
     const cards = await p.evaluate(() => CUE.cards);
     const play = async (name, picks) => {
       await jump('cuecards'); if (name === 'clean') { await snap('cuecards'); rec('cuecards start', await dlg()); rec('cuecards start controls', await ctl()); }
+      if (name === 'clean') for (const id of await p.evaluate(() => CUE.hots.map(h => h.id))) { await p.click(`[data-hot=${id}]`); rec('cuecards look ' + id, await dlg()); }
       await p.click('#cgo'); if (name === 'clean') { rec('cuecards ask', await dlg()); rec('cuecards controls', await ctl()); }
       for (const k of picks){ await p.click(`#controls [data-k=${k}]`); rec(`cuecards ${name} ${k}`, await dlg()); }
       await p.click('#cmore'); rec(`cuecards ${name} ending`, await dlg()); rec(`cuecards ${name} S.cue`, await p.evaluate(() => S.cue));

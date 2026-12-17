@@ -501,6 +501,11 @@ cuecards controls: Pick them up
 cuecards scene: ON AIR
 cuecards start: Years pass again. You're twenty-two, at the top of the stairs down to a church basement, five minutes before your very first show goes on the air. Your opening is written on six index cards. You miss the bottom step, and the cards go everywhere.
 cuecards start controls: Pick them up
+cuecards look door: Up the stairs, people are stamping snow off their boots in the hall. Your first audience.
+cuecards look clock: The basement clock. It runs a little fast. You hope it runs a little fast.
+cuecards look onair: ON AIR. Your roommate wired it to a light switch by the door. It isn't on yet.
+cuecards look chairs: Folding chairs, set out in a row by hand. The bedsheet banner is rolled up under them, the paint still a little wet.
+cuecards look urn: The coffee urn gurgles in the corner. Tonight's sponsor, and it has no idea.
 cuecards ask: Which card comes first?
 cuecards controls: 1WHO I AM2MEET THEM3WHERE WE ARE4THE WHEEL5HELLO!6THE PRIZESTap the card that comes next, or press 1 to 6.
 cuecards clean hello: RegisGood evening, and welcome to the very first show!

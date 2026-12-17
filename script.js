@@ -884,6 +884,12 @@ early.prizes: You read it to the folding chairs: "Fabulous prizes tonight!" Nobo
 early.wheel: You read it to the folding chairs: "It all comes down to the wheel!" Down to the wheel for what? You haven't said a word about the prizes.
 early.meet: You read it to the folding chairs: "Let's meet tonight's contestants!" Then what are they playing on? The wheel comes first.
 after: The card that says {card} comes right before it.
+# Tap around the basement at any time.
+at.door: Up the stairs, people are stamping snow off their boots in the hall. Your first audience.
+at.clock: The basement clock. It runs a little fast. You hope it runs a little fast.
+at.onair: ON AIR. Your roommate wired it to a light switch by the door. It isn't on yet.
+at.chairs: Folding chairs, set out in a row by hand. The bedsheet banner is rolled up under them, the paint still a little wet.
+at.urn: The coffee urn gurgles in the corner. Tonight's sponsor, and it has no idea.
 # The ending: "done", then "clean" if nothing was read too soon, or "mixed" with how many were.
 # Then "call", from the top of the stairs.
 done: Six cards, back in order, back in your hand.

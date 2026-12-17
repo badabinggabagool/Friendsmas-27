@@ -1120,3 +1120,17 @@ show" to the special thanks.
 credits thank everyone else who was there that night.
 
 **How to change it.** `roommate` and `urn` in `[credits]` of script.js.
+
+## Round 77: a look around the basement
+
+**What changed.** In Five Minutes to Air, the doorway at the top of the stairs, the wall clock, the
+ON AIR sign, the folding chairs and the coffee urn can each be tapped for a line, before or while
+the cards are picked up. Looking around doesn't count as picking a card.
+
+**Why.** The other point-and-click rooms (the shed, Club Jackpot, the truck) let you poke at
+what's drawn. This room had a detailed picture and nothing to touch in it; now each thing in it
+says a little about that first night (the first audience in the hall, the fast clock, the sign
+the roommate wired up).
+
+**How to change it.** The `at.` lines in `[cuecards]` of script.js; the tap areas are `CUE.hots`
+in index.html.

@@ -1848,7 +1848,13 @@ function pilotWheel(angle){
    card picked up, and reaches eight o'clock with the last one. S.cue keeps how many were read too soon. */
 const CUE = {
   cards: ['hello', 'name', 'place', 'prizes', 'wheel', 'meet'],                       // the right order
-  spots: { hello: [104, 91, -8], name: [36, 86, 6], place: [129, 78, 4], prizes: [84, 82, -5], wheel: [146, 92, 9], meet: [22, 61, -4] }   // where each lands: x, y, tilt
+  spots: { hello: [104, 91, -8], name: [36, 86, 6], place: [129, 78, 4], prizes: [84, 82, -5], wheel: [146, 92, 9], meet: [22, 61, -4] },   // where each lands: x, y, tilt
+  hots: [                                                                              // things to tap in the basement, each with its "at." line
+    { id: 'door',   label: 'Doorway at the top of the stairs', l: 1.25, t: 2,  w: 11.25, h: 30 },
+    { id: 'clock',  label: 'Clock',                            l: 36.9, t: 7,  w: 8.75,  h: 14 },
+    { id: 'onair',  label: 'ON AIR sign',                      l: 88,   t: 5,  w: 10,    h: 8 },
+    { id: 'chairs', label: 'Folding chairs',                   l: 50,   t: 42, w: 32.5,  h: 24 },
+    { id: 'urn',    label: 'Coffee urn',                       l: 86,   t: 32, w: 11.25, h: 34 }]
 };
 function cueSvg(st){
   let s = svgRect(0, 0, 160, 68, '#6b4a2e');                                        // the same wood panelling as The Pilot
@@ -1894,7 +1900,7 @@ GAMES.cards = (t, ui) => {
   for (let i = order.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
   const st = { got: [], done: false };
   let early = 0;
-  const draw = () => drawScene(ui, cueSvg(st), [], () => {});
+  const draw = () => drawScene(ui, cueSvg(st), CUE.hots, id => ui.say(words('cuecards.at.' + id)));   // a look around doesn't use up a card
   const buttons = () => {
     ui.controls(`<div class="choices choices--two">${order.map((k, i) =>
       `<button class="btn btn--alt" type="button" data-k="${k}"${st.got.includes(k) ? ' disabled' : ''}><span class="num">${i + 1}</span>${esc(words('cuecards.card.' + k))}</button>`).join('')}</div><p class="muted">${words('cuecards.keys')}</p>`);
