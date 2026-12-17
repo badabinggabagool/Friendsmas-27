@@ -722,7 +722,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, detours: 0, route: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, detours: 0, route: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -769,7 +769,7 @@ function show(){
   screenFor(S.phase)();
 }
 function newRun(){
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, detours: 0, route: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, detours: 0, route: null, debug: !!S.debug };
   show();
 }
 
@@ -1394,7 +1394,7 @@ GAMES.bouncer = (t, ui) => {
     ui.say(words('snowman.think'));
     ui.controls(`<div class="options">${options.map((o, i) =>
       `<button class="btn btn--alt" data-i="${i}"><span class="num">${i + 1}</span>${esc(o)}</button>`).join('')}</div>`);
-    const pick = i => { onKey = null; b.open = true; b.look = i === 1; draw(); ui.finish(replies[Math.min(i, replies.length - 1)]); };   // the rope drops; for the love, the sunglasses come down too
+    const pick = i => { onKey = null; b.open = true; b.look = i === 1; S.rope = i === 1 ? 'love' : 'money'; draw(); ui.finish(replies[Math.min(i, replies.length - 1)]); };   // the rope drops; for the love, the sunglasses come down too. S.rope: the Finale remembers
     document.querySelectorAll('.options .btn').forEach(b => { b.onclick = () => pick(+b.dataset.i); });
     onKey = e => { const n = +e.key; if (n >= 1 && n <= options.length) pick(n - 1); };
     focus($('.options .btn'));
@@ -4204,10 +4204,12 @@ GAMES.finale = (t, ui) => {
     S.final = i === q.answer ? 'right' : 'other';
     sayIn(box(), wordAt('finale.reveal', i), `<div class="locked">${q.options.map((o, j) =>
       `<span class="locked__a${j === q.answer ? ' is-right' : ''}${j === i ? ' is-mine' : ''}${f.gone.includes(j) ? ' gone' : ''}"><span class="num">${j + 1}</span>${esc(o)}</span>`).join('')}</div>`);
+    if (S.rope === 'money' && i === 0) sayMore(box(), words('finale.rope.money'));   // the money, at the rope and again here
     ui.controls(`<button class="btn" id="open">${spr(PRIZE, PALETTE)}${esc(words('finale.open'))}</button>`);
     $('#open').onclick = () => {
       f.card = true; draw();
-      ui.finish(words('finale.card') + ' ' + (i === q.answer ? words('finale.card.right') : words('finale.card.other')));
+      ui.finish(words('finale.card') + ' ' + (i === q.answer ? words('finale.card.right') : words('finale.card.other'))
+        + (S.rope === 'love' && i === q.answer ? ' ' + words('finale.rope.love') : ''));   // "We'll see," said the snowman at the rope
       if (t.outro) sayMore(box(), t.outro);
     };
     focus($('#open'));

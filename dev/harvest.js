@@ -344,6 +344,11 @@ module.exports = async function harvest(browser, file) {
     // after The Pilot, its three contestants sit at the end of the row
     await jump('finale'); await p.evaluate(() => { S.pilot = wordList('pilot.name').map(name => ({ name, prize: 'a hug' })); show(); });
     await talked(); await p.click('[data-life=audience]'); rec('finale audience, after The Pilot', await dlg());
+    // the Snowman Bouncer's question comes back: the money twice, or the love and the starred answer
+    await jump('finale'); await p.evaluate(() => { S.rope = 'money'; show(); });
+    await talked(); await p.keyboard.press('1'); await p.click('.choices [data-k=yes]'); rec('finale reveal, the money at the rope too', await dlg());
+    await jump('finale'); await p.evaluate(() => { S.rope = 'love'; show(); });
+    await talked(); await p.keyboard.press('4'); await p.click('.choices [data-k=yes]'); await p.click('#open'); rec('finale card, the love at the rope', await dlg());
     await jump('finale'); await p.evaluate(() => { S.goose = true; show(); });
     await talked(); await p.click('[data-life=audience]'); rec('finale audience, the goose woken in the shed', await dlg());
     await jump('finale'); await p.evaluate(() => { S.visited = ['kitchen', 'roof']; show(); });

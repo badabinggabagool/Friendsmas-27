@@ -1687,6 +1687,11 @@ reveal: spirit: To win. You did win, you know. Most years. Go on, open your enve
 reveal: spirit: Your show. I don't think it was ever the show you missed. Go on, open your envelope.
 reveal: spirit: Final answer. Go on. Open your envelope.
 open: Open the envelope
+# The Snowman Bouncer asked the money or the love, back at his rope ([snowman]). If Regis said the
+# money there and picks the first answer here, "rope.money" comes after its reveal. If he said the
+# love and picks the starred answer, "rope.love" comes after card.right: the snowman said "We'll see."
+rope.money: Down the row, the snowman bouncer snorts. "Honest, at least."
+rope.love: Down the row, the snowman bouncer lowers his sunglasses and gives you one slow nod. Seen.
 # What is inside, for every answer. Then "card.right" for the starred answer, or "card.other".
 card: You tear open the gold envelope marked GRAND PRIZE. There is no money inside. Just a folded place card, the kind that sits on a plate at a long table, with your name on it in crayon.
 card.right: For once, the answer and the prize are the same thing.
@@ -2068,7 +2073,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, detours: 0, route: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, detours: 0, route: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -2115,7 +2120,7 @@ function show(){
   screenFor(S.phase)();
 }
 function newRun(){
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, detours: 0, route: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, detours: 0, route: null, debug: !!S.debug };
   show();
 }
 
@@ -2740,7 +2745,7 @@ GAMES.bouncer = (t, ui) => {
     ui.say(words('snowman.think'));
     ui.controls(`<div class="options">${options.map((o, i) =>
       `<button class="btn btn--alt" data-i="${i}"><span class="num">${i + 1}</span>${esc(o)}</button>`).join('')}</div>`);
-    const pick = i => { onKey = null; b.open = true; b.look = i === 1; draw(); ui.finish(replies[Math.min(i, replies.length - 1)]); };   // the rope drops; for the love, the sunglasses come down too
+    const pick = i => { onKey = null; b.open = true; b.look = i === 1; S.rope = i === 1 ? 'love' : 'money'; draw(); ui.finish(replies[Math.min(i, replies.length - 1)]); };   // the rope drops; for the love, the sunglasses come down too. S.rope: the Finale remembers
     document.querySelectorAll('.options .btn').forEach(b => { b.onclick = () => pick(+b.dataset.i); });
     onKey = e => { const n = +e.key; if (n >= 1 && n <= options.length) pick(n - 1); };
     focus($('.options .btn'));
@@ -5550,10 +5555,12 @@ GAMES.finale = (t, ui) => {
     S.final = i === q.answer ? 'right' : 'other';
     sayIn(box(), wordAt('finale.reveal', i), `<div class="locked">${q.options.map((o, j) =>
       `<span class="locked__a${j === q.answer ? ' is-right' : ''}${j === i ? ' is-mine' : ''}${f.gone.includes(j) ? ' gone' : ''}"><span class="num">${j + 1}</span>${esc(o)}</span>`).join('')}</div>`);
+    if (S.rope === 'money' && i === 0) sayMore(box(), words('finale.rope.money'));   // the money, at the rope and again here
     ui.controls(`<button class="btn" id="open">${spr(PRIZE, PALETTE)}${esc(words('finale.open'))}</button>`);
     $('#open').onclick = () => {
       f.card = true; draw();
-      ui.finish(words('finale.card') + ' ' + (i === q.answer ? words('finale.card.right') : words('finale.card.other')));
+      ui.finish(words('finale.card') + ' ' + (i === q.answer ? words('finale.card.right') : words('finale.card.other'))
+        + (S.rope === 'love' && i === q.answer ? ' ' + words('finale.rope.love') : ''));   // "We'll see," said the snowman at the rope
       if (t.outro) sayMore(box(), t.outro);
     };
     focus($('#open'));

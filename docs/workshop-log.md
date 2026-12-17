@@ -758,3 +758,18 @@ reads the hat." Lose one hand along the way and he doesn't say it.
 
 **How to change it.** `read` in `[backroom]` in script.js; it's added after `won` in `backRoom()`
 in index.html when the house has nothing.
+
+## Round 49: "We'll see"
+
+**What changed.** The Snowman Bouncer's question, the money or the love, used to be forgotten as
+soon as the rope dropped, though he answers the love with "We'll see." Now the Finale remembers.
+Say the love at the rope and pick the starred answer at the Finale, and after the envelope the
+snowman bouncer, down the row, lowers his sunglasses and gives one slow nod: seen. Say the money at
+the rope and the money again at the Finale, and he snorts "Honest, at least." just like he did at
+the rope. Anything else, and he keeps quiet.
+
+**Why.** The first question in the game and the last one are the same question. Now they know
+about each other.
+
+**How to change it.** `S.rope` is set in `GAMES.bouncer` and read in `GAMES.finale`, in
+index.html. The lines are `rope.money` and `rope.love` in `[finale]` in script.js.

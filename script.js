@@ -1091,6 +1091,11 @@ reveal: spirit: To win. You did win, you know. Most years. Go on, open your enve
 reveal: spirit: Your show. I don't think it was ever the show you missed. Go on, open your envelope.
 reveal: spirit: Final answer. Go on. Open your envelope.
 open: Open the envelope
+# The Snowman Bouncer asked the money or the love, back at his rope ([snowman]). If Regis said the
+# money there and picks the first answer here, "rope.money" comes after its reveal. If he said the
+# love and picks the starred answer, "rope.love" comes after card.right: the snowman said "We'll see."
+rope.money: Down the row, the snowman bouncer snorts. "Honest, at least."
+rope.love: Down the row, the snowman bouncer lowers his sunglasses and gives you one slow nod. Seen.
 # What is inside, for every answer. Then "card.right" for the starred answer, or "card.other".
 card: You tear open the gold envelope marked GRAND PRIZE. There is no money inside. Just a folded place card, the kind that sits on a plate at a long table, with your name on it in crayon.
 card.right: For once, the answer and the prize are the same thing.
