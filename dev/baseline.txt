@@ -756,6 +756,8 @@ vault eyebrow: Story
 vault say: Both shards click in and the vault swings open. No treasure. Just a small, tidy room that smells like cinnamon. Somebody lives here.
 vault controls: Tap around the room. Memories stirring: 0 of 3
 vault scene: APPLAUSE
+vault picture after the blizzard: A small tidy room: a homemade prize wheel in the corner, an APPLAUSE sign against the wall, a tie on a hook, a drawing, a tall mirror, a trophy on a shelf, a desk and three gift boxes, and a snapshot pinned to the wall
+vault tap photo: A snapshot from show five hundred: three people in coats and hats, waving under the 500 sign. On the back, in your old roommate's writing: SAME TIME NEXT WEEK. You never went back to that studio.
 vault tap peek: The boy in the red coat is crouched behind the gift boxes, shaking one next to his ear. He sees you, puts it back very carefully, and is gone.
 vault tap wheel: The pizza-box prize wheel from your very first show, leaning in the corner. Somebody kept it all these years. The high five is still painted over BANKRUPT.
 vault tap trophy: Your Best Host trophy, on a shelf by itself. Somebody keeps it polished. Taped under it, in red crayon: BEST AT WHAT?

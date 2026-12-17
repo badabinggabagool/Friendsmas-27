@@ -1187,6 +1187,8 @@ wheel: The pizza-box prize wheel from your very first show, leaning in the corne
 trophy: Your Best Host trophy, on a shelf by itself. Somebody keeps it polished. Taped under it, in red crayon: BEST AT WHAT?
 # The APPLAUSE sign from The Warm-Up ([warmup]), against the wall. Not one of the three memories.
 sign: The APPLAUSE sign from Monty Silver's show, the night you were nineteen. You took it home on your last night as the sign kid. You never once needed it again.
+# Only after The Blizzard Show: a snapshot pinned to the wall by the shelf.
+photo: A snapshot from show five hundred: three people in coats and hats, waving under the 500 sign. On the back, in your old roommate's writing: SAME TIME NEXT WEEK. You never went back to that studio.
 # The boy in the red coat, crouched behind the boxes (only if you tap his face).
 peek: The boy in the red coat is crouched behind the gift boxes, shaking one next to his ear. He sees you, puts it back very carefully, and is gone.
 mirror.wait: A tall mirror under a dust sheet. Your hand stops halfway. Not yet. Look around first.

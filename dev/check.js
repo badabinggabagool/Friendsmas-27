@@ -317,7 +317,7 @@ const PLAYERS = {
   },
   async vault(g, t, run){
     const p = g.page;
-    for (const h of await p.evaluate(() => VAULT_HOTS.map(v => v.id).filter(id => id !== 'mirror' && id !== 'boxes'))) await p.click(`[data-hot=${h}]`);
+    for (const h of await p.evaluate(() => VAULT_HOTS.map(v => v.id).filter(id => id !== 'mirror' && id !== 'boxes' && document.querySelector(`[data-hot=${id}]`)))) await p.click(`[data-hot=${h}]`);
     await p.click('[data-hot=mirror]'); await p.click('#remember');
     for (let i = 0; i < 12 && await p.$('#fwd'); i++) await p.click('#fwd');
     await p.keyboard.press(String(run.self));

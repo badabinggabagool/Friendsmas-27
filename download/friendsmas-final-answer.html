@@ -1791,6 +1791,8 @@ wheel: The pizza-box prize wheel from your very first show, leaning in the corne
 trophy: Your Best Host trophy, on a shelf by itself. Somebody keeps it polished. Taped under it, in red crayon: BEST AT WHAT?
 # The APPLAUSE sign from The Warm-Up ([warmup]), against the wall. Not one of the three memories.
 sign: The APPLAUSE sign from Monty Silver's show, the night you were nineteen. You took it home on your last night as the sign kid. You never once needed it again.
+# Only after The Blizzard Show: a snapshot pinned to the wall by the shelf.
+photo: A snapshot from show five hundred: three people in coats and hats, waving under the 500 sign. On the back, in your old roommate's writing: SAME TIME NEXT WEEK. You never went back to that studio.
 # The boy in the red coat, crouched behind the boxes (only if you tap his face).
 peek: The boy in the red coat is crouched behind the gift boxes, shaking one next to his ear. He sees you, puts it back very carefully, and is gone.
 mirror.wait: A tall mirror under a dust sheet. Your hand stops halfway. Not yet. Look around first.
@@ -5985,7 +5987,8 @@ const VAULT_HOTS = [
   { id: 'boxes',   label: 'Gift boxes',          l: 72, t: 70, w: 24,   h: 20 },
   { id: 'wheel',   label: 'Prize wheel',         l: 1,  t: 61, w: 16,   h: 30 },
   { id: 'trophy',  label: 'Trophy on a shelf',   l: 72.5, t: 16, w: 15,   h: 20 },
-  { id: 'sign',    label: 'Sign against the wall', l: 18.5, t: 55, w: 13, h: 14 }
+  { id: 'sign',    label: 'Sign against the wall', l: 18.5, t: 55, w: 13, h: 14 },
+  { id: 'photo',   label: 'Snapshot on the wall', l: 90.5, t: 6, w: 9,  h: 20 }   // only after The Blizzard Show
 ];
 function vaultSvg(v){
   let s = svgRect(0, 0, 160, 68, '#33294d');
@@ -6029,14 +6032,19 @@ function vaultSvg(v){
   [['scarf', 27, 22], ['drawing', 35, 19], ['recipe', 111, 40]].forEach(([id, x, y], k) => {
     if (v.seen[id]) s += `<g class="twinkle" style="animation-delay:-${k * .5}s">${svgSprite(x, y, 1, SPARK, { b: '#ffd166', w: '#fffbe0' })}</g>`;
   });
+  // after The Blizzard Show: a snapshot pinned up by the shelf, of three people in coats under the 500 sign
+  if (S.storm != null){
+    s += svgRect(146, 8, 12, 15, '#f3efe2') + svgRect(147, 9, 10, 10, '#1b2038') + svgRect(148, 10, 8, 2, '#0e0920') + svgRect(149, 10, 1, 1, '#ffd166') + svgRect(152, 10, 1, 1, '#ffd166') + svgRect(155, 10, 1, 1, '#ffd166') + svgRect(151, 7, 2, 2, '#e5546a');
+    BLIZZ.people.forEach(([, coat, hat], i) => { const x = 148 + i * 3; s += svgRect(x, 14, 2, 1, hat) + svgRect(x, 15, 2, 1, '#f0c3a0') + svgRect(x, 16, 2, 3, coat); });
+  }
   s += buddySvg({ cat: [58, 74, 1], pigeon: [46, 12, 1] });   // the cat on the rug, or the pigeon on top of the drawing
-  return svgScene('A small tidy room: a homemade prize wheel in the corner, an APPLAUSE sign against the wall, a tie on a hook, a drawing, a tall mirror, a trophy on a shelf, a desk and three gift boxes', s);
+  return svgScene('A small tidy room: a homemade prize wheel in the corner, an APPLAUSE sign against the wall, a tie on a hook, a drawing, a tall mirror, a trophy on a shelf, a desk and three gift boxes' + (S.storm != null ? ', and a snapshot pinned to the wall' : ''), s);
 }
 
 GAMES.vault = (t, ui) => {
   const v = { seen: {}, mirror: false, stage: 'look' };
   const count = () => Object.keys(v.seen).length;
-  const draw = () => drawScene(ui, vaultSvg(v), VAULT_HOTS.concat(peekHots('vault')), tap);
+  const draw = () => drawScene(ui, vaultSvg(v), VAULT_HOTS.filter(h => h.id !== 'photo' || S.storm != null).concat(peekHots('vault')), tap);
   const status = () => ui.controls(`<p class="muted">${count() === 3 ? words('vault.status.done') : words('vault.status', { n: count() })}</p>`);
   const note = (id, text) => { v.seen[id] = true; draw(); status(); ui.say(text); };
 
@@ -6050,6 +6058,7 @@ GAMES.vault = (t, ui) => {
     if (id === 'wheel') return ui.say(words('vault.wheel'));     // from The Pilot; not one of the three memories
     if (id === 'trophy') return ui.say(words('vault.trophy'));   // from The Big Board; not one of them either
     if (id === 'sign') return ui.say(words('vault.sign'));       // from The Warm-Up; not one of them either
+    if (id === 'photo') return ui.say(words('vault.photo'));     // from The Blizzard Show; not one of them either
     if (id === 'mirror'){
       if (count() < 3) return ui.say(words('vault.mirror.wait'));
       v.mirror = true; v.stage = 'mirror'; draw();

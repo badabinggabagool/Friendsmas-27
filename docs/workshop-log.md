@@ -1222,3 +1222,12 @@ live, to a snowed-in city" instead of "read through the ice".
 sounded like a success. "Lost to the ice" covers both a wrong word and a line that scrolled away.
 
 **How to change it.** `blooper.storm` (and `.one`) in `[credits]` of script.js.
+
+## Round 85: a snapshot in the Vault
+
+**Why.** The Blizzard Show had echoes in the credits, the Big Board and the finale crowd, but
+none in Regis's own room. Now, after that show, a small snapshot of the three people in coats
+hangs by the trophy shelf, with a note on the back.
+
+**How to change it.** `vault.photo` in `[vault]` of script.js; the picture is drawn in
+`vaultSvg()`, and its hotspot is the `photo` entry in `VAULT_HOTS`.
