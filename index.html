@@ -824,6 +824,7 @@ function endingSvg(){
   s += svgRect(26, 53, 122, 3, '#f3efe2') + svgRect(26, 56, 122, 6, '#e6dcc8') + svgRect(30, 62, 4, 18, '#6b4a2e') + svgRect(140, 62, 4, 18, '#6b4a2e');
   seats.forEach((w, i) => { s += svgRect(36 + i * 12, 52, 6, 2, '#ffffff'); });
   s += svgRect(86, 49, 9, 4, '#e9b872') + svgRect(87, 48, 7, 1, '#c98b3a') + svgRect(89, 49, 1, 1, '#a0522d') + svgRect(92, 50, 1, 1, '#a0522d');   // the pie
+  if (S.items.includes('monkey')) s += svgSprite(60, 54, 1, MONKEY);   // the golden monkey statue from the jungle, as a centrepiece
   if (S.buddy === 'cat') s += svgSprite(27, 48, 1, ['k...k', 'kkkkk', 'kgkgk', 'kkkkk', '.kkk.'], { k: '#3a3550', g: '#9be36b' });
   if (S.buddy === 'pigeon') s += svgSprite(27, 48, 1, ['.ggg.', 'gwgg.', 'ggggo', '.ggg.', '..g..'], { g: '#8d93ad', w: '#f3efe2', o: '#ff9547' });
   // the floor, the pulled-out chair at the near end with the place card on its seat, and Regis beside it
@@ -3373,7 +3374,8 @@ GAMES.finale = (t, ui) => {
       const poll = `<div class="poll" role="img" aria-label="${esc(q.options.map((o, i) => `${o}: ${pct[i]}%`).join(', '))}">${pct.map((p, i) =>
         `<div class="poll__bar${f.gone.includes(i) ? ' gone' : ''}"><i style="height:${Math.max(p, 2)}%"></i><b>${i + 1}</b><span>${p}%</span></div>`).join('')}</div>`;
       const buddy = ({ cat: ' ' + words('finale.audience.cat'), pigeon: ' ' + words('finale.audience.pigeon') }[S.buddy] || '')
-        + ({ keep: ' ' + words('finale.audience.tim.keep', { you: words('mmo.username') }), take: ' ' + words('finale.audience.tim.take') }[S.mmo] || '');
+        + ({ keep: ' ' + words('finale.audience.tim.keep', { you: words('mmo.username') }), take: ' ' + words('finale.audience.tim.take') }[S.mmo] || '')
+        + (S.items.includes('monkey') ? ' ' + words('finale.audience.monkey') : '');   // the jaguar remembers what you took from its jungle
       ask(words('finale.audience') + buddy, poll);
       return sayMore(box(), words('finale.audience.room'));
     }

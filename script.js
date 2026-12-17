@@ -809,6 +809,8 @@ audience.pigeon: The pigeon votes twice. Nobody stops him.
 # {you} is your FriendScape username.
 audience.tim.keep: In the middle of the row, a kid in a blue paper party hat holds up a sign in wobbly yellow letters: GL {you}!!!
 audience.tim.take: In the middle of the row sits a kid you only half remember. He votes, and waves at you anyway.
+# Then a line if the golden monkey statue from the jungle is in your bag.
+audience.monkey: Down the row, the jaguar has spotted the golden monkey statue sticking out of your bag. It doesn't vote. It just stares.
 audience.room: Room, it's your turn. Shout out your answer!
 # Phone a friend: one number, one call.
 phone: There is only one number saved in your phone. It just says Home. It rings twice.

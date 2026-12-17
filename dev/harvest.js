@@ -216,6 +216,7 @@ module.exports = async function harvest(browser, file) {
     await p.keyboard.press('4'); await p.click('.choices [data-k=no]'); rec('finale think', await dlg());
     await p.keyboard.press('4'); await p.click('.choices [data-k=yes]'); rec('finale reveal', await dlg());
     await p.click('#open'); rec('finale card', await dlg());
+    await jump('finale', { bag: 'all' }); await talked(); await p.click('[data-life=audience]'); rec('finale audience, golden monkey in the bag', await dlg());
     // the host mentions how many times you caught him peeking, just before the question
     for (let n = 1; n <= 4; n++) {
       await jump('finale'); await p.evaluate(n => { S.peeked = Object.keys(PEEK).slice(0, n); show(); }, n);

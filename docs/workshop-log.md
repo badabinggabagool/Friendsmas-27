@@ -182,3 +182,17 @@ same way as before (tap, or keys 1 to 3).
 
 **How to change it.** `stashSvg()` and `SPLATS` (where the snow lands) in index.html. Nothing in
 the script changed.
+
+## Round 10: the golden monkey statue comes back (Dec 17, 2026)
+
+**What changed.** The statue Regis takes from the jungle altar was never seen again after the
+truck's photo pointed at it. Now, if it's in the bag at the Finale, Ask the audience adds one line:
+the jaguar down the row has spotted it sticking out of the bag, and doesn't vote, just stares. And
+at the ending it sits on the table as a centrepiece, in front of the snowmen.
+
+**Why.** Small payoffs like this make the night feel like one story: what you did in the jungle is
+still with you in the studio and at the table.
+
+**Not touched.** The lucky mitten and the lucky coin still have no job, since M is deciding theirs.
+
+**How to change it.** `audience.monkey` in `[finale]`; the statue's place in `endingSvg()`.
