@@ -1591,8 +1591,15 @@ function warmupSvg(st){
   if (sign){
     const label = { applause: 'APPLAUSE', laugh: 'LAUGH', aww: 'AWW', quiet: 'QUIET' }[sign];
     s += svgRect(146, 66, 2, 8, '#8a6a4a') + svgRect(124, 54, 34, 13, '#f3efe2') + svgRect(124, 54, 34, 1, '#ffd166') + svgText(141, 63, 6, '#9e2f45', label);
+  } else if (st.manager){
+    // the floor manager, in her headset, with the signs back under her arm
+    const K = '#1b1e33';
+    s += svgRect(118, 63, 8, 2, '#3a2a20') + svgRect(126, 64, 3, 3, '#3a2a20') + svgRect(118, 65, 8, 7, '#d39a7c') + svgRect(120, 67, 1, 1, K) + svgRect(123, 67, 1, 1, K) + svgRect(120, 70, 3, 1, '#9e2f45');
+    s += svgRect(117, 64, 1, 5, '#8d93ad') + svgRect(117, 64, 10, 1, '#8d93ad') + svgRect(126, 64, 1, 4, '#8d93ad') + svgRect(118, 69, 3, 1, '#8d93ad');   // the headset and its little mic
+    s += svgRect(116, 72, 12, 16, K) + svgRect(114, 73, 2, 11, K) + svgRect(128, 73, 2, 11, K) + svgRect(117, 88, 4, 10, '#2e2650') + svgRect(123, 88, 4, 10, '#2e2650');
+    s += svgRect(128, 76, 10, 8, '#f3efe2') + svgRect(128, 78, 10, 1, '#c9cfdf') + svgRect(128, 81, 10, 1, '#c9cfdf');   // the signs, under her arm
   } else s += svgRect(140, 88, 18, 10, '#f3efe2') + svgRect(140, 90, 18, 1, '#c9cfdf');   // the stack of signs on his knees
-  return svgScene(`Monty Silver's game show, from the side: a silver-haired host at his desk under a spotlight, the audience on the bleachers, and Regis at nineteen crouched in the corner${sign ? `, holding up a sign that says ${sign.toUpperCase()}` : ' with a stack of signs'}`, s);
+  return svgScene(`Monty Silver's game show, from the side: a silver-haired host at his desk under a spotlight, the audience on the bleachers, and Regis at nineteen crouched in the corner${sign ? `, holding up a sign that says ${sign.toUpperCase()}` : st.manager ? ', and the floor manager in a headset beside him with the signs under her arm' : ' with a stack of signs'}`, s);
 }
 GAMES.cue = (t, ui) => {
   const lines = wordList('warmup.line'), cues = wordList('warmup.cue'), labels = wordList('warmup.sign');
@@ -1624,7 +1631,7 @@ GAMES.cue = (t, ui) => {
     S.warmup = right;
     ui.controls(`<button class="btn" id="wmore" type="button">${words('warmup.more')}</button>`);
     $('#wmore').onclick = () => {
-      st.sign = null; st.react = false; draw();
+      st.sign = null; st.react = false; st.manager = true; draw();
       ui.finish((right >= WARMUP.great ? words('warmup.end.great') : right >= WARMUP.ok ? words('warmup.end.ok') : words('warmup.end.bad')) + ' ' + words('warmup.farewell'));
     };
     focus($('#wmore'));

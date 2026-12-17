@@ -914,3 +914,14 @@ past them.
 
 **How to change it.** `audience.monty` in `[finale]` in script.js; it's added in `GAMES.finale`
 when `S.warmup` is set.
+
+## Round 60: the floor manager shows up
+
+**What changed.** At the end of The Warm-Up, the floor manager who takes the signs back is in the
+picture now: headset, little mic, black crew shirt, the stack of signs under her arm, standing next
+to Regis in the corner.
+
+**Why.** She's the one who tells him the trick that makes his career ("Watch the people"), and she
+was only ever words.
+
+**How to change it.** The `st.manager` part of `warmupSvg()` in index.html. No words changed.
