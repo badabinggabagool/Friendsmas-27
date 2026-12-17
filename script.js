@@ -1057,6 +1057,8 @@ thanks: Special thanks
 peeked: Everyone on the couch who spotted the boy in the red coat | {n} of 4
 # Always: the ad in the Commercial Break.
 sponsor: Jackpot King Moving and Storage | for moving the show along
+# Always: the Green Room.
+makeup: Hair and makeup | one powder puff, worked very hard
 audience: The studio audience | everyone you met tonight
 last: See you next Friendsmas.
 back: Back

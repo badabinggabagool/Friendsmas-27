@@ -887,7 +887,7 @@ function screenCredits(){
     .concat(S.visited.includes('laundro') ? [words('credits.laundro')] : [])
     .concat({ keep: [words('credits.tim.keep')], take: [words('credits.tim.take')] }[S.mmo] || [])
     .concat((S.pilot || []).map(c => words('credits.pilot', c)));
-  const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(words('credits.sponsor'), words('credits.audience'));
+  const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(words('credits.sponsor'), words('credits.makeup'), words('credits.audience'));
   stage.className = 'stage stage--card';
   stage.innerHTML = `
     <p class="eyebrow">${words('credits.top')}</p>

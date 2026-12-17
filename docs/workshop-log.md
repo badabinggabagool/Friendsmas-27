@@ -421,3 +421,10 @@ before he hosts the Finale. The cat sits by the tie rack, or the pigeon perches 
 **How to change it.** The words are in `[greenroom]`. How far a rub reaches, how big a dab is, and
 when the two lines and the end come in are in `MAKEUP` in index.html. The path map whiteboard
 doesn't have this room yet; it's yours to add when you next sync the board.
+
+## Round 25: hair and makeup in the credits (Dec 17, 2026)
+
+**What changed.** The credits' Special thanks now always include "Hair and makeup | one powder
+puff, worked very hard", for the Green Room.
+
+**How to change it.** `makeup` in `[credits]`.
