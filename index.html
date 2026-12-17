@@ -4058,6 +4058,7 @@ function finaleHead(who, x, y){
   const W = '#f3efe2', K = '#1b1e33';
   switch (who){
     case 'snowman': return svgRect(x + 1, y + 3, 7, 7, W) + svgRect(x + 2, y, 5, 3, K) + svgRect(x, y + 3, 9, 1, K) + svgRect(x + 2, y + 5, 5, 1, K) + svgRect(x + 4, y + 7, 3, 1, '#ff9547');
+    case 'snowmanNod': return svgRect(x + 1, y + 3, 7, 7, W) + svgRect(x + 2, y, 5, 3, K) + svgRect(x, y + 3, 9, 1, K) + svgRect(x + 3, y + 5, 1, 1, K) + svgRect(x + 5, y + 5, 1, 1, K) + svgRect(x + 2, y + 6, 5, 1, K) + svgRect(x + 4, y + 7, 3, 1, '#ff9547');   // sunglasses lowered
     case 'snowman2': return svgRect(x + 1, y + 3, 7, 7, W) + svgRect(x + 3, y + 5, 1, 1, K) + svgRect(x + 6, y + 5, 1, 1, K) + svgRect(x + 4, y + 7, 3, 1, '#ff9547') + svgRect(x + 1, y + 2, 7, 1, '#e5546a') + svgRect(x + 3, y, 3, 2, '#e5546a');
     case 'fort': return svgRect(x + 1, y + 3, 7, 7, W) + svgRect(x + 3, y + 5, 1, 1, K) + svgRect(x + 5, y + 5, 1, 1, K) + svgRect(x + 3, y + 7, 3, 1, K);
     case 'yeti': return svgRect(x, y + 1, 10, 9, '#d7f2ff') + svgRect(x + 2, y + 4, 6, 4, '#a9bfe6') + svgRect(x + 3, y + 5, 1, 1, K) + svgRect(x + 6, y + 5, 1, 1, K) + svgRect(x + 4, y + 7, 2, 1, K) + svgRect(x + 6, y - 1, 4, 3, '#5b8def');
@@ -4121,8 +4122,10 @@ function finaleSvg(f){
   if (S.buddy) crowd.splice(5, 0, { who: S.buddy });  // the cat or the pigeon, if one came along
   if ((S.pilot || []).length === 3) crowd.push({ who: 'abernathy' }, { who: 'gus' }, { who: 'tess' });   // the first show's contestants, at the end of the row
   if (crowd.length > FINALE_CROWD.length) crowd.forEach((c, i) => { c.at = Math.round(4 + i * 142 / (crowd.length - 1)); });   // a fuller row closes up
+  const nod = f.card && S.rope === 'love' && S.final === 'right';   // "We'll see," he said at the rope: now he has
   crowd.forEach(({ who, at }) => {
-    s += lit ? finaleHead(who, at, 88) : svgDisc(at + 5, 94, 4, '#1b1733') + svgRect(at + 1, 94, 8, 6, '#1b1733');
+    if (nod && who === 'snowman') s += svgRect(at - 3, 84, 15, 16, '#fff3c4', .14) + finaleHead('snowmanNod', at, 88);
+    else s += lit ? finaleHead(who, at, 88) : svgDisc(at + 5, 94, 4, '#1b1733') + svgRect(at + 1, 94, 8, 6, '#1b1733');
   });
   if (lit) s += svgRect(0, 98, 160, 2, '#3b2f7a');
   return svgScene('A game show studio. A small boy in a glowing red coat sits at the host\'s desk, and Regis stands at the contestant\'s podium under a big round board', s);

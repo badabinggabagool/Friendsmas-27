@@ -773,3 +773,14 @@ about each other.
 
 **How to change it.** `S.rope` is set in `GAMES.bouncer` and read in `GAMES.finale`, in
 index.html. The lines are `rope.money` and `rope.love` in `[finale]` in script.js.
+
+## Round 50: you can see him nod
+
+**What changed.** When the snowman bouncer's "Seen." line plays at the end of the Finale (Round
+49), the picture shows it too: a little light comes up on him in the dark audience, with his
+sunglasses lowered and his eyes showing.
+
+**Why.** The line says he lowers his sunglasses, so the picture should show it.
+
+**How to change it.** `snowmanNod` in `finaleHead()` and the `nod` check in `finaleSvg()`, in
+index.html. No words changed.
