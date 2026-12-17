@@ -1022,6 +1022,9 @@ seen: spirit: Before we begin. The window, the fire escape, the ring, the boxes.
 ticket: spirit: Oh, and one more thing. Now serving ticket number 9,412.
 ticket: regis: That's me. I've been holding this all night.
 ticket: spirit: Thank you for waiting.
+# Said just before the last talk line, only if you let go of the envelope in Both Hands ([ledge]).
+letgo: spirit: One more thing, folks. Earlier tonight, with the grand prize in his hand, our contestant opened it and let it go.
+letgo: spirit: That has never once happened on this show.
 question: What do you want?
 option: The money
 option: To win, for once
@@ -1120,6 +1123,10 @@ jaguar: The jaguar | who saw everything
 monkey: The golden monkey statue | as itself
 # Only if you took a ticket in the Waiting Room.
 waiting: The snowmen in the waiting room | still waiting
+# Only if you let go of the envelope in Both Hands ([ledge]): whoever went over the edge.
+stunts.cat: The alley cat | stunts
+stunts.pigeon: The pigeon | stunts, and no flying
+stunts.boy: The boy in the red coat | stunts
 # Only if you looked in on the office party, or the laundromat, behind the portal.
 party: Doug | whichever one he was
 laundro: A ghost | as a fitted sheet

@@ -543,3 +543,17 @@ player can refuse is yours to decide; right now nobody can lose and the only way
 **How to change it.** The words are in `[ledge]`. How far they slip and how many pulls it takes are
 in `RESCUE` in index.html. The path map whiteboard doesn't have this room yet.
 
+
+## Round 33: the Finale remembers Both Hands
+
+**What changed.** Letting go of the envelope in Both Hands now carries on. At the Finale, just
+before the question, the Christmas Spirit tells the audience: "Earlier tonight, with the grand
+prize in his hand, our contestant opened it and let it go. That has never once happened on this
+show." And in the credits, whoever Regis pulled up gets a stunt credit: "The alley cat, stunts",
+"The pigeon, stunts, and no flying", or "The boy in the red coat, stunts".
+
+**Why.** The new room was the turn of the whole story, but nothing after it knew it had happened.
+Now the host, who has watched Regis grab at every prize all night, is the one who notices.
+
+**How to change it.** The host's lines are `letgo` in `[finale]`; the credits are `stunts.cat`,
+`stunts.pigeon` and `stunts.boy` in `[credits]`. `S.letGo` is set when the rescue ends.

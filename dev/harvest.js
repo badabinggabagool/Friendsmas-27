@@ -339,6 +339,9 @@ module.exports = async function harvest(browser, file) {
     await jump('finale'); await p.evaluate(() => { S.items = ['ticket']; show(); });
     for (let i = 0; i < 4; i++) await p.click('#more');   // the story, then three talk lines
     for (let k = 1; k <= 3; k++) { rec('finale ticket called ' + k, await dlg()); await p.click('#more'); }
+    // after Both Hands, if the contestant let the envelope go, the host brings it up before the question
+    await jump('finale'); await p.evaluate(() => { S.letGo = true; show(); });
+    for (let i = 0; i < 10 && await p.$('#more'); i++) { rec('finale talk, let go ' + i, await dlg()); await p.click('#more'); }
     for (const [n, buddy] of [[2, 'pigeon'], [3, '']]) {
       await jump('finale', { buddy }); await p.evaluate(m => { S.mmo = m; }, buddy ? 'take' : 'keep'); await talked();
       await p.click('[data-life=audience]'); rec('finale audience ' + (buddy || 'none') + ', FriendScape ' + (buddy ? 'take' : 'keep'), await dlg());
@@ -350,8 +353,8 @@ module.exports = async function harvest(browser, file) {
     await jump('ending', { buddy: 'pigeon' }); rec('ending pigeon', await txt('#stage'));
     await jump('ending', { bag: 'all' }); await hud('ending'); rec('ending', await txt('#stage'));
     await p.click('#credits'); rec('credits, bag all', await txt('#stage'));
-    await p.evaluate(() => { Object.assign(S, { buddy: 'cat', truck: 'king', mmo: 'keep', peeked: ['shed', 'vault'], visited: ['party', 'cave', 'laundro', 'kitchen'], pilot: [{ name: 'Gus', prize: 'a pie' }, { name: 'Tess', prize: 'a hug' }] }); go('credits'); });
-    rec('credits, cat, the Jackpot King, newbie kept the hat, 2 peeks, office party and laundromat, two contestants', await txt('#stage'));
+    await p.evaluate(() => { Object.assign(S, { buddy: 'cat', truck: 'king', mmo: 'keep', peeked: ['shed', 'vault'], visited: ['party', 'cave', 'laundro', 'kitchen'], pilot: [{ name: 'Gus', prize: 'a pie' }, { name: 'Tess', prize: 'a hug' }], letGo: true }); go('credits'); });
+    rec('credits, cat, the Jackpot King, newbie kept the hat, 2 peeks, office party and laundromat, two contestants, let go', await txt('#stage'));
     await p.click('#back'); rec('credits back', await txt('#stage h1'));
   });
   // FriendScape, which comes right after the Playroom; its tour runs here, after the ending

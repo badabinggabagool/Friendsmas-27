@@ -722,7 +722,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], detours: 0, route: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, detours: 0, route: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -769,7 +769,7 @@ function show(){
   screenFor(S.phase)();
 }
 function newRun(){
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], detours: 0, route: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, detours: 0, route: null, debug: !!S.debug };
   show();
 }
 
@@ -901,6 +901,7 @@ function screenCredits(){
     .concat(words('credits.jaguar'))
     .concat(S.items.includes('monkey') ? [words('credits.monkey')] : [])
     .concat(S.items.includes('ticket') ? [words('credits.waiting')] : [])
+    .concat(S.letGo ? [words('credits.stunts.' + rescueWho())] : [])   // whoever went over the edge in Both Hands
     .concat(S.visited.includes('party') ? [words('credits.party')] : [])
     .concat(S.visited.includes('laundro') ? [words('credits.laundro')] : [])
     .concat({ keep: [words('credits.tim.keep')], take: [words('credits.tim.take')] }[S.mmo] || [])
@@ -1882,7 +1883,7 @@ GAMES.rescue = (t, ui) => {
     if (k === 'pull'){
       r.heave++;
       if (r.heave < RESCUE.heaves){ draw(); ui.say(words('ledge.heave')); return ask([{ k: 'pull', label: words('ledge.pull') }]); }
-      r.stage = 'up'; draw();
+      r.stage = 'up'; S.letGo = true; draw();   // the Finale's host has heard about it
       ui.finish(words('ledge.saved.' + who) + ' ' + words('ledge.after'));
     }
   };
@@ -4080,6 +4081,7 @@ GAMES.finale = (t, ui) => {
   const peeks = (S.peeked || []).length;   // how many times you caught the boy peeking tonight
   if (peeks && talk.length) talk.splice(talk.length - 1, 0, wordAt('finale.seen', peeks - 1));
   if (S.items.includes('ticket') && talk.length) talk.splice(talk.length - 1, 0, ...wordList('finale.ticket'));   // your number, called at last
+  if (S.letGo && talk.length) talk.splice(talk.length - 1, 0, ...wordList('finale.letgo'));   // he let go of the envelope in Both Hands
   let said = 0, waiting = null;
   const box = () => $('#dialog');
 
