@@ -376,3 +376,18 @@ who drew it before the Vault says so.
 
 **How to change it.** The drawing is `crayon()` in `buildMazeArt()`, and where it hangs is the
 `'3,6,N'` entry in the maze's `faces`. The Vault line is `drawing` in `[vault]`.
+
+## Round 22: a look around the truck (Dec 17, 2026)
+
+**What changed.** The back of the truck used to be one page and Continue. Now the truck is moving:
+the crates (and the cat or pigeon) rock with the road, and you can look around before you press
+Wait it out. The roll-up door, the swinging bulb, the monkey photo ("STILL MISSING. BRING IT HOME."),
+a clipboard with the job sheet ("Pick up: one man in a gold tie, Chicago... Paid in full. The line
+for who paid is blank.") and the crates, which are all empty, each have a line. The cat or the
+pigeon gets one too.
+
+**Why.** It ties the alley to the Commercial Break: the Jackpot King's moving company really did
+move "grown men in gold ties, no questions asked", and somebody paid for it. Who paid is left open
+on purpose, for you to decide or leave a mystery.
+
+**How to change it.** The lines are in `[truck]`: `story` while it drives, `arrive` at the end.

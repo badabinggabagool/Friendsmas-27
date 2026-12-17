@@ -455,6 +455,9 @@ input::placeholder{color:#7482b8}
 .stir{animation:stir 1.3s steps(2) infinite;transform-box:fill-box;transform-origin:50% 0}
 @keyframes stir{50%{transform:skewX(2.5deg)}}
 .flicker{animation:flicker 2.3s steps(1) infinite}
+.truckrock{animation:truckrock 1.9s steps(1) infinite}
+@keyframes truckrock{0%,100%{transform:translate(0,0)}31%{transform:translate(0,1px)}35%{transform:translate(0,0)}72%{transform:translate(1px,0)}75%{transform:translate(0,0)}}
+@media (prefers-reduced-motion:reduce){.truckrock{animation:none}}
 @keyframes flicker{0%,100%{opacity:1}23%{opacity:.55}27%{opacity:1}58%{opacity:.75}61%{opacity:1}83%{opacity:.6}86%{opacity:1}}
 .snore{opacity:0;animation:snore 3.6s steps(9) infinite}
 @keyframes snore{0%{opacity:0;transform:translate(0,0)}15%,80%{opacity:1}100%{opacity:0;transform:translate(9px,-20px)}}
@@ -892,13 +895,26 @@ pigeon.arrive: The pigeon steps out of the ring behind you and straightens his f
 # Every way out of the Chicago alley ends in the back of the same truck, bound for the jungle.
 # Regis talks first, and what he says depends on how he got in: loaded in with the bin, climbing
 # in after the card game, knocked out by the Jackpot King, or the dancer's drink. Then the story.
+# While the truck drives you can tap around; "wait" ends the ride and "arrive" plays.
 kind: Story
 title: The Back of a Truck
 woke.bin: regis: Something in here smells like a dumpster. Oh. It's me.
 woke.door: regis.thinks: I climbed in here because a pigeon told me to. That one's on me.
 woke.king: regis: Ow. The back of my head. That was some handshake.
 woke.drink: regis: What did she put in that drink?
-story: You're in the back of a truck, wedged between crates stamped PROPERTY OF THE JACKPOT KING. It drives for hours, and it gets hotter and hotter. When it finally stops, the door rolls up on blinding green light and birdsong. Somebody shoves you out, and the truck roars away.
+story: You're in the back of a moving truck, wedged between crates stamped PROPERTY OF THE JACKPOT KING. Every pothole rattles your teeth.
+# What each thing says when tapped.
+door: Daylight leaks in around the roll-up door, and the road goes by underneath it, fast. Too fast to jump.
+bulb: The bulb swings with every pothole, and your shadow swings with it, a beat behind.
+photo: A photo of a golden monkey statue, circled in red. On the back, in gold pen: STILL MISSING. BRING IT HOME.
+clipboard: A job sheet from Jackpot King Moving and Storage. Pick up: one man in a gold tie, Chicago. Drop off: the jungle, near the monkey. Paid in full. The line for who paid is blank.
+crates: You knock on a crate. Hollow. You knock on the next one. Hollow too.
+crates.again: Every crate in here is empty. The Jackpot King isn't delivering anything on this trip. He's collecting.
+# The cat or the pigeon, whichever came along.
+cat: The cat has found the one strip of daylight in the truck and is not sharing it.
+pigeon: The pigeon is up on a crate with his hat pulled down over his eyes. "Wake me when we're somewhere."
+wait: Wait it out
+arrive: It drives for hours, and it gets hotter and hotter. When it finally stops, the door rolls up on blinding green light and birdsong. Somebody shoves you out, and the truck roars away.
 
 [jungle]
 # Where the truck drops you: a full-screen jungle with three things to click. "name" is the
@@ -3423,8 +3439,19 @@ const buddySvg = at => S.buddy && at[S.buddy] ? svgSprite(at[S.buddy][0], at[S.b
    bound for the jungle. Regis wakes up first, and his first line says how he
    got in, from S.truck: 'bin' (loaded in with the bin), 'door' (he climbed
    in after the card game), 'king' (knocked out in Club Jackpot's VIP room) or
-   'drink' (the dancer's drink). Then the narrator takes him to the jungle.
+   'drink' (the dancer's drink). The narrator says where he is, and while the
+   truck drives he can tap around (TRUCK_HOTS, a line each in [truck]); the
+   cat or the pigeon has a line too. "Wait it out" ends the ride in the jungle.
    ========================================================================= */
+const TRUCK_HOTS = [
+  { id: 'door',      label: 'Roll-up door, daylight around the edges', l: 25, t: 30, w: 50, h: 52 },
+  { id: 'bulb',      label: 'A bare bulb on a wire',                    l: 43, t: 7,  w: 13, h: 20 },
+  { id: 'photo',     label: 'A photo pinned to a crate',                l: 8,  t: 29, w: 10, h: 16 },
+  { id: 'clipboard', label: 'A clipboard on a nail',                    l: 15, t: 7,  w: 10, h: 18 },
+  { id: 'crates',    label: 'Crates stamped JACKPOT',                   l: 1,  t: 52, w: 22, h: 32 },
+  { id: 'crates',    label: 'Crates stamped JACKPOT',                   l: 77, t: 56, w: 22, h: 28 }
+];
+const TRUCK_BUDDY = { cat: { l: 38, t: 68, w: 13, h: 18 }, pigeon: { l: 83, t: 20, w: 10, h: 15 } };
 function truckSvg(){
   let s = svgRect(0, 0, 160, 100, '#101219');
   // the roll-up door at the back, with daylight leaking in around it
@@ -3436,25 +3463,41 @@ function truckSvg(){
   for (const x of [4, 11, 18, 25, 32, 125, 132, 139, 146, 153]) s += svgRect(x, 0, 2, 84, '#20242f');
   s += svgRect(0, 0, 160, 8, '#0c0e14') + svgRect(0, 84, 160, 16, '#1a1510');
   for (let x = 6; x < 160; x += 12) s += svgRect(x, 84, 1, 16, '#120e0a');
+  // a clipboard on a nail, the job sheet on it
+  s += svgRect(30, 8, 1, 2, '#8d93ad') + svgRect(25, 10, 12, 15, '#6b4a2a') + svgRect(26, 12, 10, 12, '#e8e4da') + svgRect(28, 9, 6, 3, '#9aa3bd')
+    + [14, 16, 18, 20].map(y => svgRect(27, y, y === 20 ? 4 : 8, 1, '#8d8676')).join('') + svgRect(32, 21, 3, 1, '#d8a23a');
   // a bare bulb on a wire
   s += svgRect(79, 8, 1, 10, '#3a3f4f') + `<g class="flicker">${svgRect(77, 18, 5, 5, '#ffd98a') + svgRect(70, 16, 19, 12, '#ffd98a', .12)}</g>`;
   // crates stamped with the Jackpot King's name, and a photo pinned to one: the golden monkey statue, marked in red
   const crate = (x, y, w, h) => svgRect(x, y, w, h, '#7a5230') + svgRect(x, y, w, 1, '#a9793f') + svgRect(x, y + h - 1, w, 1, '#4a2f1c')
     + svgRect(x + 2, y + 2, w - 4, h - 4, '#8a5f38') + svgRect(x + 2, y + Math.round(h / 2), w - 4, 1, '#5a3a20');
-  s += crate(2, 52, 34, 32) + crate(8, 26, 26, 26) + crate(124, 56, 34, 28) + crate(128, 34, 28, 22);
+  s += '<g class="truckrock">' + crate(2, 52, 34, 32) + crate(8, 26, 26, 26) + crate(124, 56, 34, 28) + crate(128, 34, 28, 22);
   s += svgText(19, 72, 6, '#3a2412', 'JACKPOT') + svgText(141, 74, 6, '#3a2412', 'JACKPOT');
   s += svgRect(13, 29, 16, 16, '#f3efe2') + svgSprite(17, 33, 1, MONKEY);
   s += svgRect(15, 31, 12, 1, '#e5546a') + svgRect(15, 42, 12, 1, '#e5546a') + svgRect(15, 31, 1, 12, '#e5546a') + svgRect(26, 31, 1, 12, '#e5546a');
-  s += buddySvg({ cat: [62, 70, 2], pigeon: [135, 22, 1] });   // the cat in the light by the door, or the pigeon up on a crate
-  return svgScene('The back of a truck: a roll-up door with daylight around it, a bare bulb, and crates stamped JACKPOT, one with a photo of a golden monkey statue pinned to it', s);
+  s += buddySvg({ cat: [62, 70, 2], pigeon: [135, 22, 1] }) + '</g>';   // the cat in the light by the door, or the pigeon up on a crate; everything loose rocks with the road
+  return svgScene('The back of a truck: a roll-up door with daylight around it, a bare bulb, a clipboard on a nail, and crates stamped JACKPOT, one with a photo of a golden monkey statue pinned to it', s);
 }
 GAMES.truck = (t, ui) => {
-  drawScene(ui, truckSvg(), [], () => {});
+  const hots = TRUCK_HOTS.concat(S.buddy && TRUCK_BUDDY[S.buddy] ? [Object.assign({ id: 'buddy', label: BUDDY[S.buddy].name }, TRUCK_BUDDY[S.buddy])] : []);
+  const looked = new Set();
+  const tap = id => {
+    const line = id === 'buddy' ? (S.buddy === 'cat' ? words('truck.cat') : words('truck.pigeon'))
+      : looked.has(id) && id === 'crates' ? words('truck.crates.again') : words('truck.' + id);
+    looked.add(id);
+    ui.say(line);
+  };
+  drawScene(ui, truckSvg(), hots, tap);
   const woke = { bin: words('truck.woke.bin'), door: words('truck.woke.door'), king: words('truck.woke.king'), drink: words('truck.woke.drink') };
   const how = S.truck || { cat: 'bin', pigeon: 'door' }[S.buddy] || 'king';   // from the room select, a guess from the companion
-  ui.finish(woke[how]);                     // his first words, then the narrator under them
+  ui.say(woke[how]);                        // his first words, then the narrator under them
   sayMore($('#dialog'), t.story);
-  stage.scrollTop = stage.scrollHeight;     // so the Continue button is still in view
+  ui.controls(`<button class="btn" id="truckwait" type="button">${words('truck.wait')}</button>`);
+  $('#truckwait').onclick = () => {
+    drawScene(ui, truckSvg(), [], () => {});
+    ui.finish(words('truck.arrive'));
+    stage.scrollTop = stage.scrollHeight;   // so the Continue button is still in view
+  };
 };
 
 /* =========================================================================

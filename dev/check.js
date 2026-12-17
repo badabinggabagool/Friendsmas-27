@@ -102,6 +102,7 @@ async function checkScript(browser){
     Object.values(MAZE_DEAD_ENDS).forEach(k => used.add('maze.' + k));
     PILOT.wedges.forEach(id => ['wedge.' + id, id, 'won.' + id].forEach(k => used.add('pilot.' + k)));   // The Pilot's prize wheel
     BIN.junk.forEach(j => used.add('bin.' + j.id));                                                      // the garbage in the bin
+    TRUCK_HOTS.forEach(h => used.add('truck.' + h.id));                                                  // things to tap in the truck
     sec('rooftop.scene').forEach(({ key }) => used.add('rooftop.scene.' + key));
     sec('voices').forEach(({ key }) => used.add('voices.' + key));
     VN_CHOICES.forEach(c => sec('rooftop.' + c.k).forEach(({ key }) => { if (['choice', 'route'].includes(key) || key.startsWith('joy')) used.add('rooftop.' + c.k + '.' + key); }));
@@ -196,7 +197,7 @@ const PLAYERS = {
       if (id) await p.click('#' + id); else await p.waitForTimeout(100);
     }
   },
-  async truck(){},                                   // Regis wakes up in the back, then Continue
+  async truck(g){ await g.page.click('#truckwait'); },   // Regis wakes up in the back, waits out the ride, then Continue
   async jungle(g, t, run){                          // take the statue, then run, or wait and pet the jaguar or leave it
     const p = g.page;
     await p.focus('.jungle__hot[data-hot="idol"]'); await p.keyboard.press('Enter');

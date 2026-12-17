@@ -306,13 +306,26 @@ pigeon.arrive: The pigeon steps out of the ring behind you and straightens his f
 # Every way out of the Chicago alley ends in the back of the same truck, bound for the jungle.
 # Regis talks first, and what he says depends on how he got in: loaded in with the bin, climbing
 # in after the card game, knocked out by the Jackpot King, or the dancer's drink. Then the story.
+# While the truck drives you can tap around; "wait" ends the ride and "arrive" plays.
 kind: Story
 title: The Back of a Truck
 woke.bin: regis: Something in here smells like a dumpster. Oh. It's me.
 woke.door: regis.thinks: I climbed in here because a pigeon told me to. That one's on me.
 woke.king: regis: Ow. The back of my head. That was some handshake.
 woke.drink: regis: What did she put in that drink?
-story: You're in the back of a truck, wedged between crates stamped PROPERTY OF THE JACKPOT KING. It drives for hours, and it gets hotter and hotter. When it finally stops, the door rolls up on blinding green light and birdsong. Somebody shoves you out, and the truck roars away.
+story: You're in the back of a moving truck, wedged between crates stamped PROPERTY OF THE JACKPOT KING. Every pothole rattles your teeth.
+# What each thing says when tapped.
+door: Daylight leaks in around the roll-up door, and the road goes by underneath it, fast. Too fast to jump.
+bulb: The bulb swings with every pothole, and your shadow swings with it, a beat behind.
+photo: A photo of a golden monkey statue, circled in red. On the back, in gold pen: STILL MISSING. BRING IT HOME.
+clipboard: A job sheet from Jackpot King Moving and Storage. Pick up: one man in a gold tie, Chicago. Drop off: the jungle, near the monkey. Paid in full. The line for who paid is blank.
+crates: You knock on a crate. Hollow. You knock on the next one. Hollow too.
+crates.again: Every crate in here is empty. The Jackpot King isn't delivering anything on this trip. He's collecting.
+# The cat or the pigeon, whichever came along.
+cat: The cat has found the one strip of daylight in the truck and is not sharing it.
+pigeon: The pigeon is up on a crate with his hat pulled down over his eyes. "Wake me when we're somewhere."
+wait: Wait it out
+arrive: It drives for hours, and it gets hotter and hotter. When it finally stops, the door rolls up on blinding green light and birdsong. Somebody shoves you out, and the truck roars away.
 
 [jungle]
 # Where the truck drops you: a full-screen jungle with three things to click. "name" is the

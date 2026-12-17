@@ -103,11 +103,15 @@ module.exports = async function harvest(browser, file) {
   await section('truck', async () => {
     // every way out of the alley ends in the back of the truck, and Regis's first line says how he got in
     await jump('bin'); for (let i = 0; i < 6 && !(await p.$('#next')); i++) await p.click('.hot:not([data-hot=eyes])');
-    await p.click('#next'); await snap('truck'); await hud('truck');
+    await p.click('#next'); await snap('truck'); await hud('truck'); rec('truck controls', await ctl());
     await jump('backroom'); for (let i = 0; i < 4 && !(await p.$('#next')); i++) await p.click('[data-g=higher]');
     await p.click('#next'); rec('truck after the back room', await dlg());
     for (const [k, n] of [['king', '1'], ['drink', '2']]) { await jump('club'); await p.keyboard.press(n); await p.click('#next'); rec(`truck after the ${k}`, await dlg()); }
     await jump('truck', { buddy: 'cat' }); rec('truck from the room select, with the cat', await dlg());
+    // tapping around while it drives, the crates twice, and the cat
+    for (const id of ['door', 'bulb', 'photo', 'clipboard', 'crates', 'crates', 'buddy']) await tap(id, 'truck');
+    await jump('truck', { buddy: 'pigeon' }); await tap('buddy', 'truck, with the pigeon');
+    await p.click('#truckwait'); rec('truck arrive', await dlg()); rec('truck arrive controls', await ctl());
     await p.click('#next'); rec('after truck', await txt('#roomtitle')); rec('after truck eyebrow', await txt('#stage .eyebrow'));
   });
   await section('jungle', async () => {
