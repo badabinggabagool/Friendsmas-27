@@ -343,3 +343,20 @@ at the very end of the row, "clapping before anyone has even answered."
 crowd three faces who cheered for Regis back when he was still nice.
 
 **How to change it.** `wheel` in `[vault]` and `audience.pilot` in `[finale]`.
+
+## Round 20: something lives in the bin (Dec 17, 2026)
+
+**What changed.** Digging in the alley's garbage bin used to be one tap and done. Now you look
+straight down into it: two green eyes blink up out of the pile and sink back down, and you tap
+pieces of garbage off the top to get to them. There are five things to find, each with a line:
+yesterday's paper ("HOST STILL MISSING... they used the good picture"), a pizza box with a prize
+wheel drawn on the lid in marker, a takeout carton with an unopened fortune cookie, a scratch ticket
+with two jackpots and a lemon, and a fish skeleton. After three, the pile slides and the alley cat
+is sitting on what's left like it's a throne. Then the bin goes into the truck as before.
+
+**Why.** The bin was the one way out of the alley with nothing to do in it. Now it plants things
+from later in the night: the newspaper says how long Regis has been gone, the pizza box comes before
+The Pilot, and the ticket before the Jackpot King.
+
+**How to change it.** The lines are in `[bin]`, and `headline` is the newspaper's big print. How
+many pieces come off before the cat does is `BIN.lift` in index.html.

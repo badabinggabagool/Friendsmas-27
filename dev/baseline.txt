@@ -103,9 +103,23 @@ alley tap club: A steel door behind a velvet rope, under a neon sign that says J
 alley tap peek: A kid in a red coat stands up on the fire escape, out in the rain with no umbrella. He gives you a little wave. The L thunders past, and when it's gone, so is he.
 bin title: Inside the Bin
 bin eyebrow: Noir
-bin say: You lift the lid and dig in. Two green eyes look up at you from the garbage. The alley cat climbs out, sniffs your gold tie, and decides you belong to it now. Then the whole bin lifts off the ground. Two big men in gold jackets heave it into the back of a truck, with you and the cat still inside.
-bin controls: Continue
-bin scene: 
+bin say: You lift the lid. Garbage, wet and deep. Two green eyes look up at you from somewhere in the middle of it, blink once, and sink out of sight. Tap the garbage to dig.
+bin controls: 
+bin scene: HOST MISSING
+bin tap eyes: The eyes blink, slowly, and sink a little deeper. You'll have to dig.
+bin tap paper: Yesterday's paper. HOST STILL MISSING, it says, over a photo of a man in a very good gold tie. You read it twice. It's about you, and they used the good picture. Something shifts underneath.
+bin tap box: A pizza box. Someone has drawn a wheel on the lid in marker, eight slices, one of them marked SPIN AGAIN. You don't know why that makes your chest hurt. Something shifts underneath.
+bin tap eyes: The eyes are right there now. Something down there is purring, and it isn't a friendly purr yet.
+bin, still digging hud: 
+bin tap carton: Takeout. The fortune cookie is still in the carton, unopened. You crack it. "You will make a friend tonight. You will not get a say." Something shifts underneath.
+bin tap ticket: A scratch ticket. JACKPOT, JACKPOT, and a lemon. Somebody in this town came very close. Something shifts underneath.
+bin tap fish: A fish skeleton, picked clean with real care. Whatever lives in here eats well. The pile slides, and there's the cat: an alley cat, thin and grey, sitting on the last of the garbage like it's a throne. It climbs out, sniffs your gold tie, and decides you belong to it now. Then the whole bin lifts off the ground. Two big men in gold jackets heave it into the back of a truck, with you and the cat still inside.
+bin end: Continue
+bin, the cat title: Inside the Bin
+bin, the cat eyebrow: Noir
+bin, the cat say: A fish skeleton, picked clean with real care. Whatever lives in here eats well. The pile slides, and there's the cat: an alley cat, thin and grey, sitting on the last of the garbage like it's a throne. It climbs out, sniffs your gold tie, and decides you belong to it now. Then the whole bin lifts off the ground. Two big men in gold jackets heave it into the back of a truck, with you and the cat still inside.
+bin, the cat controls: Continue
+bin, the cat scene: HOST MISSING
 bin hud: Alley cat
 backroom title: The Back Room
 backroom eyebrow: Noir

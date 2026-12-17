@@ -230,10 +230,24 @@ choice.door: Enter the back door
 choice.club: Enter the club
 
 [bin]
-# Inside the bin: you dig in, and the alley cat climbs out and decides you belong to it.
-# It follows you for the rest of the night.
+# Inside the bin: you dig through the garbage, one piece at a time, until the alley cat sits up,
+# climbs out and decides you belong to it. It follows you for the rest of the night.
 title: Inside the Bin
-story: You lift the lid and dig in. Two green eyes look up at you from the garbage. The alley cat climbs out, sniffs your gold tie, and decides you belong to it now.
+story: You lift the lid. Garbage, wet and deep. Two green eyes look up at you from somewhere in the middle of it, blink once, and sink out of sight. Tap the garbage to dig.
+# Printed across the top of the newspaper in the bin. Keep it short.
+headline: HOST MISSING
+# One line for each piece of garbage you lift off the pile.
+paper: Yesterday's paper. HOST STILL MISSING, it says, over a photo of a man in a very good gold tie. You read it twice. It's about you, and they used the good picture.
+box: A pizza box. Someone has drawn a wheel on the lid in marker, eight slices, one of them marked SPIN AGAIN. You don't know why that makes your chest hurt.
+carton: Takeout. The fortune cookie is still in the carton, unopened. You crack it. "You will make a friend tonight. You will not get a say."
+ticket: A scratch ticket. JACKPOT, JACKPOT, and a lemon. Somebody in this town came very close.
+fish: A fish skeleton, picked clean with real care. Whatever lives in here eats well.
+# Added after a piece of garbage, until the cat comes out.
+dig: Something shifts underneath.
+eyes: The eyes blink, slowly, and sink a little deeper. You'll have to dig.
+eyes.near: The eyes are right there now. Something down there is purring, and it isn't a friendly purr yet.
+# When enough has come off the pile.
+found: The pile slides, and there's the cat: an alley cat, thin and grey, sitting on the last of the garbage like it's a throne. It climbs out, sniffs your gold tie, and decides you belong to it now.
 # Added at the end: how you end up in the truck.
 out: Then the whole bin lifts off the ground. Two big men in gold jackets heave it into the back of a truck, with you and the cat still inside.
 

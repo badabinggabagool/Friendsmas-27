@@ -85,6 +85,12 @@ module.exports = async function harvest(browser, file) {
     await jump('alley'); await snap('alley');
     for (const id of ['train', 'escape', 'sign', 'bin', 'door', 'club', 'peek']) await tap(id, 'alley');
     await p.keyboard.press('1'); await snap('bin');
+    // the bin: the eyes before and after digging, every piece of garbage, and the cat coming out
+    await tap('eyes', 'bin');
+    for (const id of ['paper', 'box']) await tap(id, 'bin');
+    await tap('eyes', 'bin'); await hud('bin, still digging');
+    await jump('bin'); for (const id of ['carton', 'ticket', 'fish']) await tap(id, 'bin');
+    rec('bin end', await ctl()); await snap('bin, the cat');
     await hud('bin');
     await jump('alley'); await p.keyboard.press('2'); await snap('backroom');
     for (let i = 0; i < 4 && !(await p.$('#next')); i++) { await p.click('[data-g=higher]'); rec('backroom higher', await dlg()); rec('backroom controls', await ctl()); }
@@ -96,7 +102,8 @@ module.exports = async function harvest(browser, file) {
   });
   await section('truck', async () => {
     // every way out of the alley ends in the back of the truck, and Regis's first line says how he got in
-    await jump('bin'); await p.click('#next'); await snap('truck'); await hud('truck');
+    await jump('bin'); for (let i = 0; i < 6 && !(await p.$('#next')); i++) await p.click('.hot:not([data-hot=eyes])');
+    await p.click('#next'); await snap('truck'); await hud('truck');
     await jump('backroom'); for (let i = 0; i < 4 && !(await p.$('#next')); i++) await p.click('[data-g=higher]');
     await p.click('#next'); rec('truck after the back room', await dlg());
     for (const [k, n] of [['king', '1'], ['drink', '2']]) { await jump('club'); await p.keyboard.press(n); await p.click('#next'); rec(`truck after the ${k}`, await dlg()); }

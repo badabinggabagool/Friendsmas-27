@@ -101,6 +101,7 @@ async function checkScript(browser){
     Object.keys(DEST).forEach(id => ['title', 'tease', 'look'].forEach(k => used.add(id + '.' + k)));
     Object.values(MAZE_DEAD_ENDS).forEach(k => used.add('maze.' + k));
     PILOT.wedges.forEach(id => ['wedge.' + id, id, 'won.' + id].forEach(k => used.add('pilot.' + k)));   // The Pilot's prize wheel
+    BIN.junk.forEach(j => used.add('bin.' + j.id));                                                      // the garbage in the bin
     sec('rooftop.scene').forEach(({ key }) => used.add('rooftop.scene.' + key));
     sec('voices').forEach(({ key }) => used.add('voices.' + key));
     VN_CHOICES.forEach(c => sec('rooftop.' + c.k).forEach(({ key }) => { if (['choice', 'route'].includes(key) || key.startsWith('joy')) used.add('rooftop.' + c.k + '.' + key); }));
@@ -171,7 +172,11 @@ const PLAYERS = {
   async shed(g){ for (const s of ['[data-hot=rug]', '#keybtn', '[data-hot=door]']) await g.page.click(s); },
   async alley(g, t, run){
     const p = g.page;
-    if (run.branch === 'bin'){ await p.keyboard.press('1'); return; }   // the cat joins straight away
+    if (run.branch === 'bin'){                     // dig until the cat climbs out and joins you
+      await p.keyboard.press('1');
+      for (let i = 0; i < 6 && !(await p.$('#next')); i++) await p.click('.hot:not([data-hot=eyes])');
+      return;
+    }
     if (run.branch === 'club'){ await p.keyboard.press('3'); await p.keyboard.press(run.club === 'king' ? '1' : '2'); return; }   // Club Jackpot, and no companion
     await p.keyboard.press('2');
     for (let i = 0; i < 4 && !(await p.$('#next')); i++){ await p.click('[data-g=higher]'); }
