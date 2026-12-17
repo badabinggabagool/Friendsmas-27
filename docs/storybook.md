@@ -48,7 +48,7 @@ Five beats from the void to the Friendsmas table. All of them stay as a draft wh
 2. **The ladder.** Each room is a rung on a prize ladder, worth more money than the last. He grabs every coin and refuses help, but small kindnesses creep in, like a companion who won't leave him.
 3. **The mirror.** Halfway through, a flashback shows who he was before the greed: someone who hosted because he loved the room, not the money.
 4. **The test.** At the top he must choose between the grand prize and a friend in trouble. He picks the friend, and this time the money turns to smoke instead of him.
-5. **The finale.** One lifeline is left: phone a friend. The whole room plays the last round together, and he ends up solid again at the Friendsmas table.
+5. **The finale.** One lifeline is left: phone a friend. The whole room plays the last round together, and he ends up solid again at the Friendsmas table. First draft in the game: The Finale, where the Christmas Spirit hosts Regis's own show from his desk and asks him "What do you want?", with all three lifelines, and the grand prize turns out to be a place card with his name on it.
 
 ## Scenes to place
 

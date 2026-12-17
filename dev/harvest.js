@@ -192,10 +192,31 @@ module.exports = async function harvest(browser, file) {
     await jump('stash'); await snap('stash');
     for (let i = 0; i < 3 && !(await p.$('#next')); i++) { await p.locator('.giftbtn[data-i]').first().click(); await p.waitForTimeout(40); rec('stash open', await dlg()); rec('stash boxes', await all('.giftbtn span')); }
     rec('stash controls', await ctl()); await p.click('#next');
-    await snap('finale'); await p.click('#next'); rec('win', await txt('#stage'));
+    await snap('finale');
+    for (let i = 0; i < 10 && await p.$('#more'); i++) { await p.click('#more'); rec('finale talk', await dlg()); }
+    await p.keyboard.press('1'); rec('finale final', await dlg()); rec('finale final controls', await ctl());
+    await p.click('.choices [data-k=yes]'); rec('finale reveal', await dlg()); rec('finale reveal controls', await ctl());
+    await p.click('#open'); rec('finale card', await dlg());
+    await p.click('#next'); rec('win', await txt('#stage'));
     await jump('stash', { bag: 'all' }); rec('stash tools', await ctl());
     for (let i = 0; i < 3 && await p.$('#tool'); i++) { rec('stash tool', await txt('#tool')); await p.click('#tool'); rec('stash reveal', await dlg()); rec('stash boxes', await all('.giftbtn span')); }
     rec('stash after tools', await ctl());
+  });
+  await section('finale', async () => {
+    const talked = async () => { for (let i = 0; i < 10 && await p.$('#more'); i++) await p.click('#more'); };
+    await jump('finale', { buddy: 'cat' }); await talked(); rec('finale options', await ctl());
+    await p.click('[data-life=fifty]'); rec('finale fifty', await dlg()); rec('finale fifty controls', await ctl());
+    await p.click('[data-life=audience]'); rec('finale audience', await dlg());
+    await p.click('[data-life=phone]'); rec('finale phone', await dlg()); await p.click('#more'); rec('finale phone end', await dlg());
+    await p.keyboard.press('4'); await p.click('.choices [data-k=no]'); rec('finale think', await dlg());
+    await p.keyboard.press('4'); await p.click('.choices [data-k=yes]'); rec('finale reveal', await dlg());
+    await p.click('#open'); rec('finale card', await dlg());
+    for (const [n, buddy] of [[2, 'pigeon'], [3, '']]) {
+      await jump('finale', { buddy }); await talked();
+      if (buddy) { await p.click('[data-life=audience]'); rec('finale audience ' + buddy, await dlg()); }
+      await p.keyboard.press(String(n)); await p.click('.choices [data-k=yes]'); rec('finale reveal', await dlg());
+      await p.click('#open'); rec('finale card', await dlg());
+    }
   });
   await section('ending', async () => {
     await jump('ending', { buddy: 'pigeon' }); rec('ending pigeon', await txt('#stage'));

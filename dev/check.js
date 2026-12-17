@@ -198,6 +198,19 @@ const PLAYERS = {
     for (let n = 0; n < 10 && await g.page.$('#more'); n++) await g.page.click('#more');   // the host and Regis talk first
     for (const a of t.answers){ await g.page.keyboard.press(String((run.right ? a : (a + 1) % 4) + 1)); await g.page.waitForTimeout(60); }
   },
+  async finale(g, t, run){                        // the talk, then one run tries every lifeline and the other answers straight
+    const p = g.page;
+    for (let n = 0; n < 10 && await p.$('#more'); n++) await p.click('#more');
+    if (run.right){
+      await p.click('[data-life=fifty]'); await p.click('[data-life=audience]');
+      await p.click('[data-life=phone]'); await p.click('#more');
+      const star = String(t.answers[0] + 1);
+      await p.keyboard.press(star); await p.click('.choices [data-k=no]');   // Let me think, then the same answer again
+      await p.keyboard.press(star);
+    } else await p.keyboard.press('1');
+    await p.click('.choices [data-k=yes]');
+    await p.click('#open');
+  },
   async maze(g){
     const p = g.page;
     await p.evaluate(() => Object.assign(mazeDebug.me, { x: MAZE_PORTAL.x, y: MAZE_PORTAL.y - 1.9, a: Math.PI / 2 }));   // facing the portal's corridor
@@ -289,7 +302,9 @@ async function checkOrder(browser){
   for (let i = 0; i < 3 && !(await p.$('#next')); i++){ const box = await p.$('.giftbtn[data-i]'); if (box) await box.click(); await p.waitForTimeout(60); }
   const d = await look();
   await p.click('#next'); await p.waitForTimeout(80);
-  const e = await look();
+  const e0 = await look();
+  await PLAYERS.finale(g, {}, {});                                   // The Finale has one question to answer first
+  const e = Object.assign(await look(), { top: e0.top, title: e0.title, id: e0.id });
   await p.click('#next'); await p.waitForTimeout(80);
   const end = await g.phase();
   expect('order', 'the last room leads into The Finale, and The Finale into the ending',

@@ -570,10 +570,64 @@ again: Pick again.
 win: There it is: a gold envelope marked GRAND PRIZE. Your money, at last.
 
 [finale]
-# PLACEHOLDER. The last stop before the ending, with music. Still to come.
-kind: Finale with music, placeholder
+# The last stop before the ending: Regis's own game show, with the chairs turned around. He stands
+# at the contestant's podium, and the Christmas Spirit hosts from his desk. The story shows first,
+# then each "talk" line, one tap at a time, then the one question.
+# The question works like a trivia block (a * marks the answer the board lights up at the end), but
+# every answer is allowed: pick one, and the Spirit asks "final" before it counts.
+# Each "reveal" goes with the "option" in the same place, and is what the Spirit says once you lock it in.
+# The three lifelines can each be used once, in any order, or not at all.
+kind: The final question
 title: The Finale
-story: The big finale plays here, with music.
+story: The lights come up on a studio you know by heart. Your music. Your floor. Your audience, out there in the dark. But somebody has turned the chairs around. You are standing at the contestant's podium, and the boy in the red coat is sitting at your desk.
+more: ...
+talk: spirit: Ladies and gentlemen, welcome back to the show! Tonight's contestant has come a very long way to be here.
+talk: regis: That's my line. That's my desk. That's my...
+talk: regis.thinks: That's my audience. Why are they all so quiet?
+talk: spirit: One question for the grand prize. All three lifelines are still on the board. Take as long as you like.
+question: What do you want?
+option: The money
+option: To win, for once
+option: My show back
+option: *A seat at the table
+# The lifeline buttons, and the mark on one that has been used.
+life.fifty: 50:50
+life.audience: Ask the audience
+life.phone: Phone a friend
+# 50:50 always leaves the first answer and the starred one.
+fifty: The board hums, and two answers blink out. Two are left. A snowman asked you the same thing tonight.
+# Ask the audience: the house lights come up on everyone you met tonight. "poll" lines are their
+# votes in percent, one per option, in order. Then a line for whoever came with you, and a job for
+# the people in the real room.
+audience: The house lights come up. The audience is everyone you met tonight: the snowman bouncer, a yeti in pajamas, three snowmen from the fort, and the goose, who is still mad at you. They vote.
+poll: 6
+poll: 3
+poll: 4
+poll: 87
+audience.cat: The alley cat votes by sitting on the answer it likes.
+audience.pigeon: The pigeon votes twice. Nobody stops him.
+audience.room: Room, it's your turn. Shout out your answer!
+# Phone a friend: one number, one call.
+phone: There is only one number saved in your phone. It just says Home. It rings twice.
+phone.joy: joy.neutral: ...Regis? You never call. Is this the show? Then pick the answer you would pick if nobody was watching.
+phone.end: She hangs up before you can say thank you. You were going to, this time.
+# After about 30 seconds with no answer.
+help: spirit: No rush. That is what the lifelines are for.
+# Locking it in.
+final: spirit: Is that your final answer?
+final.yes: Final answer
+final.no: Let me think
+think: spirit: Take your time. Nobody's clock is running but yours.
+reveal: spirit: The money. You said that last year, too. Go on, then. Open your envelope.
+reveal: spirit: To win. You did win, you know. Most years. Go on, open your envelope.
+reveal: spirit: Your show. I don't think it was ever the show you missed. Go on, open your envelope.
+reveal: spirit: Final answer. Go on. Open your envelope.
+open: Open the envelope
+# What is inside, for every answer. Then "card.right" for the starred answer, or "card.other".
+card: You tear open the gold envelope marked GRAND PRIZE. There is no money inside. Just a folded place card, the kind that sits on a plate at a long table, with your name on it in crayon.
+card.right: For once, the answer and the prize are the same thing.
+card.other: You turn it over twice, looking for a number. There isn't one.
+outro: spirit: Congratulations. You're going home with a seat at the table. The studio lights go down one by one, until all that is left is the light under a door you know.
 
 [ending]
 # The last screen, at the end of every path. "title" is its name on the path map and in
@@ -581,7 +635,7 @@ story: The big finale plays here, with music.
 title: The Ending
 top: The end
 heading: Final answer
-story: You carry the gold envelope back to the friends' door and knock. Somebody pulls up a chair for you.
+story: You carry the place card to the friends' door and knock. Somebody reads your name on it, and pulls up a chair for you.
 # Then one of these, from his answer in the vault to "What were you, really?"
 self.guest: You are the one who wanted a seat at the table, and now you have it.
 self.planner: You are the one who always had to win. Next year, maybe just ask to play.
