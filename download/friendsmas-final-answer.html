@@ -2949,6 +2949,9 @@ const BUDDY = {
   cat:    { name: words('companions.cat'),  rows: ALLEY_CAT.rows, pal: ALLEY_CAT.pal, arrive: words('companions.cat.arrive') },
   pigeon: { name: words('companions.pigeon'), rows: PIGEON,         pal: PIGEON_PAL,    arrive: words('companions.pigeon.arrive') }
 };
+/* The cat or the pigeon, drawn into a room's picture once it has come along. at gives each one
+   its spot in that picture: [x, y, scale]. */
+const buddySvg = at => S.buddy && at[S.buddy] ? svgSprite(at[S.buddy][0], at[S.buddy][1], at[S.buddy][2], BUDDY[S.buddy].rows, BUDDY[S.buddy].pal) : '';
 
 /* =========================================================================
    THE TRUCK. Every way out of the alley ends in the back of the same truck,
@@ -2977,6 +2980,7 @@ function truckSvg(){
   s += svgText(19, 72, 6, '#3a2412', 'JACKPOT') + svgText(141, 74, 6, '#3a2412', 'JACKPOT');
   s += svgRect(13, 29, 16, 16, '#f3efe2') + svgSprite(17, 33, 1, MONKEY);
   s += svgRect(15, 31, 12, 1, '#e5546a') + svgRect(15, 42, 12, 1, '#e5546a') + svgRect(15, 31, 1, 12, '#e5546a') + svgRect(26, 31, 1, 12, '#e5546a');
+  s += buddySvg({ cat: [62, 70, 2], pigeon: [135, 22, 1] });   // the cat in the light by the door, or the pigeon up on a crate
   return svgScene('The back of a truck: a roll-up door with daylight around it, a bare bulb, and crates stamped JACKPOT, one with a photo of a golden monkey statue pinned to it', s);
 }
 GAMES.truck = (t, ui) => {
@@ -3053,6 +3057,7 @@ function hubSvg(tuned){
       if (seen) s += svgSprite(d.x + 15, d.y - 3, 1, STAR);   // a real place whose shard is already collected
     }
   }
+  s += buddySvg({ cat: [110, 57, 1], pigeon: [132, 10, 1] });   // the cat by the ring, or the pigeon on top of the vault door
   return svgScene('The portal room: a stone ring, six rune stones and a vault door', s);
 }
 
@@ -4086,6 +4091,7 @@ function vaultSvg(v){
   [['scarf', 27, 22], ['drawing', 35, 19], ['recipe', 111, 40]].forEach(([id, x, y], k) => {
     if (v.seen[id]) s += `<g class="twinkle" style="animation-delay:-${k * .5}s">${svgSprite(x, y, 1, SPARK, { b: '#ffd166', w: '#fffbe0' })}</g>`;
   });
+  s += buddySvg({ cat: [58, 74, 1], pigeon: [46, 12, 1] });   // the cat on the rug, or the pigeon on top of the drawing
   return svgScene('A small tidy room: a tie on a hook, a drawing, a tall mirror, a desk and three gift boxes', s);
 }
 

@@ -212,3 +212,16 @@ little different every time. It gives the room something to cheer at.
 
 **How to change it.** The `[credits]` section in script.js: a name, then ` | `, then the part. Only
 characters from the game are credited, nobody real.
+
+## Round 12: your companion tags along (Dec 17, 2026)
+
+**What changed.** The cat or the pigeon you picked up in the alley now shows up in the pictures of
+the rooms that follow: the cat sits on the truck's loading ramp or the pigeon perches on a crate,
+the pigeon sits on the portal room's locker or the cat waits beside it, and in the vault the pigeon
+roosts on the picture frame or the cat curls up on the rug.
+
+**Why.** The game asks you to choose a companion and then mostly forgot to show them. Seeing them
+next to you makes the choice feel like it counted.
+
+**How to change it.** The `buddySvg({...})` call near the end of `truckSvg()`, `hubSvg()` and
+`vaultSvg()`: each gives the spot and size for the cat and for the pigeon.
