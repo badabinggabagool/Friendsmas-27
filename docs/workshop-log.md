@@ -701,3 +701,18 @@ almost away in another mirror.
 **Why.** The picture should match the words, and the fade is the whole point of that moment.
 
 **How to change it.** In `vaultSvg()` in index.html, the `v.mirror` line. No words changed.
+
+## Round 45: the pigeon has a tell
+
+**What changed.** Higher or lower in the Back Room was pure luck. Now the pigeon peeks at the next
+card before he deals it, and his fedora gives it away: tipped back when the next card beats or ties
+the one on the table, pulled down over his eye when it's lower. The story says he peeks and that
+Regis, after years of reading contestants, knows a tell when he sees one. It doesn't say which way
+the hat means what, so working it out is the game. The lamp over the table also got a bulb and a
+warmer cone of light.
+
+**Why.** A game show host reading a card sharp is a better fight than a coin toss, and it makes
+the pigeon's line about never letting anybody win land differently if you beat him 2–0.
+
+**How to change it.** `PIGEON_TELL` and `backRoomSvg()` in index.html, and `tell` in `[backroom]`
+in script.js. The picture's description also says where his hat is, for screen readers.

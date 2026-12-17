@@ -2372,31 +2372,36 @@ function binMoment(ui){
 const PIGEON = [
   '....kkkkk...', '....kkkkk...', '..kkkkkkkkk.', '....ggggg...', '..ooggegg...', '....ggggg...',
   '....vvvvv...', '...ggggggg..', '..ggggggggg.', '..gggggggggg', '...ggggggg..', '....o...o...'];
+// His tell: he has seen the next card, and his fedora gives it away. Tipped back when it beats
+// the card on the table (or ties it), pulled down over his eye when it doesn't.
+const PIGEON_HAT = PIGEON.slice(0, 3), PIGEON_BARE = ['............', '............', '............'].concat(PIGEON.slice(3));
+const PIGEON_TELL = { up: -1, down: 2 };      // how many rows the hat moves
 const PIGEON_PAL = { k: '#3b4366', g: '#9aa3bd', o: '#ff9547', v: '#7a57c9', e: '#07080f' };
 const CARD_FACE = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
 const CARD_NAME = [''].concat(wordList('backroom.card'));   // 1 is an ace, 13 a king
-function backRoomSvg(card){
+function backRoomSvg(card, tell){
   let s = svgRect(0, 0, 160, 100, '#0d0f1c') + svgRect(0, 0, 160, 70, '#151827');
   for (let x = 20; x < 160; x += 20) s += svgRect(x, 0, 1, 70, '#11131f');
   s += svgRect(0, 70, 160, 30, '#0a0c16');
   // walk-in freezer, with violet light leaking around the door
   s += svgRect(130, 18, 24, 52, '#9a78e8') + svgRect(131, 19, 22, 50, '#2a304b') + svgRect(134, 40, 2, 8, '#8d93ad');
-  // hanging lamp and its cone of light
-  s += svgRect(79, 0, 2, 12, '#3b4366') + svgRect(70, 12, 20, 5, '#3b4366');
-  for (let i = 0; i < 11; i++) s += svgRect(70 - i * 3, 17 + i * 4, 20 + i * 6, 4, '#ffd98a', .09);
-  // the dealer, the table, the card in play and the deck
-  s += svgSprite(62, 24, 3, PIGEON, PIGEON_PAL);
+  // hanging lamp, its bulb and its cone of warm light, brightest near the bulb
+  s += svgRect(79, 0, 2, 12, '#3b4366') + svgRect(70, 12, 20, 5, '#3b4366') + svgRect(70, 16, 20, 1, '#5a6390') + svgRect(77, 17, 6, 2, '#fff3c4');
+  for (let i = 0; i < 11; i++) s += svgRect(70 - i * 3, 17 + i * 4, 20 + i * 6, 4, '#ffd98a', .2 - i * .012);
+  // the dealer (with his hat where the tell puts it), the table, the card in play and the deck
+  s += svgSprite(62, 24, 3, PIGEON_BARE, PIGEON_PAL) + svgSprite(62, 24 + 3 * (PIGEON_TELL[tell] || 0), 3, PIGEON_HAT, PIGEON_PAL);
   s += svgRect(26, 60, 108, 12, '#1f6b4f') + svgRect(26, 60, 108, 1, '#2f8f6b') + svgRect(24, 72, 112, 4, '#4a2f1c') + svgRect(30, 76, 4, 20, '#3a2218') + svgRect(126, 76, 4, 20, '#3a2218');
   s += svgRect(56, 47, 18, 22, '#f3efe2') + `<text x="65" y="63" text-anchor="middle" font-size="13" fill="#b53d52" style="font-family:var(--font-display)">${CARD_FACE[card]}</text>`;
   s += svgRect(88, 50, 14, 18, '#e5546a') + svgRect(90, 52, 10, 14, '#b53d52') + svgRect(89, 49, 14, 1, '#f3efe2');
-  return svgScene(`A back room: a pigeon in a fedora deals cards at a green table. The card in play is ${CARD_NAME[card]}.`, s);
+  const hat = tell === 'up' ? ' His hat is tipped back.' : tell === 'down' ? ' His hat is pulled down over his eye.' : '';
+  return svgScene(`A back room: a pigeon in a fedora deals cards at a green table. The card in play is ${CARD_NAME[card]}.${hat}`, s);
 }
 function backRoom(ui){
   ui.title(words('backroom.title'));
   const deal = () => 1 + Math.floor(Math.random() * 13);
-  let card = deal(), you = 0, house = 0;
+  let card = deal(), next = deal(), you = 0, house = 0;     // he has already peeked at the next card
   const WAY_BACK = (' ' + words('backroom.out'));
-  const table = () => drawScene(ui, backRoomSvg(card), [], () => {});
+  const table = over => drawScene(ui, backRoomSvg(card, over ? '' : next >= card ? 'up' : 'down'), [], () => {});
   const ask = () => {
     ui.controls(`<div class="options">
       <button class="btn btn--alt" data-g="higher"><span class="num">1</span>${words('backroom.higher')}</button>
@@ -2407,12 +2412,12 @@ function backRoom(ui){
   };
   const guess = g => {
     onKey = null;
-    const next = deal(), tie = next === card;
+    const tie = next === card;
     const right = tie || (g === 'higher' ? next > card : next < card);
     if (right) you++; else house++;
     const flip = { card: CARD_NAME[next] };
     let text = tie ? words('backroom.tie', flip) : right ? words('backroom.right', flip) : words('backroom.wrong', flip);
-    card = next; table();
+    card = next; next = deal(); table(you === 2 || house === 2);
     if (you === 2 || house === 2) S.truck = 'door';           // either way, he climbs into the truck
     if (you === 2){
       S.items.push('coin'); S.buddy = 'pigeon'; renderHud();
@@ -2428,7 +2433,7 @@ function backRoom(ui){
     ask();
   };
   table();
-  ui.say(words('backroom.story', { card: CARD_NAME[card] }));
+  ui.say(words('backroom.story', { card: CARD_NAME[card] }) + ' ' + words('backroom.tell'));
   ask();
 }
 

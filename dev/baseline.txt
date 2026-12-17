@@ -127,7 +127,7 @@ bin, the cat scene: HOST MISSING
 bin hud: Alley cat
 backroom title: The Back Room
 backroom eyebrow: Noir
-backroom say: A back room, a green felt table, a pigeon in a fedora. "You want out of this town, you play. Higher or lower, first to two, aces low." The card on the table is an eight.
+backroom say: A back room, a green felt table, a pigeon in a fedora. "You want out of this town, you play. Higher or lower, first to two, aces low." The card on the table is an eight. He peeks at the next card before he deals it. You spent years reading contestants under hot lights. You know a tell when you see one.
 backroom controls: 1Higher 2Lower You 0 · The house 0 · First to two
 backroom scene: 8
 backroom higher: He flips a king. You called it. Higher or lower than that?
@@ -137,8 +137,9 @@ backroom controls: 1Higher 2Lower You 1 · The house 1 · First to two
 backroom higher: He flips a two. Wrong way. That makes two for the house. "Tough town," says the pigeon, and rakes in the pot. He nods at the loading door, where a truck is backing in with its engine running. "Your ride. I am coming with you. I want to see how this ends." You climb into the back.
 backroom controls: Continue
 backroom hud: The pigeon
-backroom lower: He flips a ten. You called it. Higher or lower than that?
-backroom lower: He flips a five. You called it. That makes two. He slides a lucky coin across the felt. "Funny thing. I watched your show once. You never let anybody win." He nods at the loading door, where a truck is backing in with its engine running. "Your ride. I am coming with you. I want to see how this ends." You climb into the back.
+backroom lower: He flips a five. You called it. Higher or lower than that?
+backroom lower: He flips a queen. Wrong way. Higher or lower than that?
+backroom lower: He flips an eight. You called it. That makes two. He slides a lucky coin across the felt. "Funny thing. I watched your show once. You never let anybody win." He nods at the loading door, where a truck is backing in with its engine running. "Your ride. I am coming with you. I want to see how this ends." You climb into the back.
 club title: Club Jackpot
 club eyebrow: Noir
 club say: The door swings open and the bass hits you in the chest. Club Jackpot is the size of an aircraft hangar, and it is raining dollar bills. A man in a gold suit waves you toward the VIP room. At the bar, a dancer holds out a drink with your name on it.

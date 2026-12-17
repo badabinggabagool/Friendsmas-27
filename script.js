@@ -263,6 +263,8 @@ out: Then the whole bin lifts off the ground. Two big men in gold jackets heave 
 # Behind the back door: higher or lower against a pigeon in a fedora. First to two.
 title: The Back Room
 story: A back room, a green felt table, a pigeon in a fedora. "You want out of this town, you play. Higher or lower, first to two, aces low." The card on the table is {card}.
+# Said after the story. The pigeon's fedora gives the next card away (see PIGEON_TELL).
+tell: He peeks at the next card before he deals it. You spent years reading contestants under hot lights. You know a tell when you see one.
 higher: Higher
 lower: Lower
 score: You {you} · The house {house} · First to two
