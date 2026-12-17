@@ -1645,7 +1645,7 @@ function surveySvg(st){
   // on the screen: Monty Silver beside the board
   s += svgRect(75, 36, 15, 31, 'rgba(255,233,170,.1)') + svgRect(77, 30, 11, 6, 'rgba(255,233,170,.06)');   // his spotlight
   s += svgSprite(76, 44, .75, HOST, MONTY_PAL);
-  s += svgRect(91, 28, 38, 4, '#ffd166') + svgRect(93, 29, 34, 2, '#e5546a');
+  s += svgRect(91, 27.5, 38, 5, '#ffd166') + svgRect(92, 28.2, 36, 3.6, '#e5546a') + svgText(110, 31.2, 3.1, '#ffd166', esc(words('survey.title').toUpperCase()));   // the show's name over the board
   SURVEY.board.forEach(([id, n], i) => {
     const y = 33.5 + i * 6.5, open = st.open.includes(id);
     if (!open) s += svgRect(91, y, 38, 5.5, '#2d4fa3') + svgRect(91, y, 38, .6, '#5b8def') + svgText(110, y + 4.5, 4.5, '#f3efe2', i + 1);

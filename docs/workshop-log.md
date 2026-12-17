@@ -1038,3 +1038,13 @@ to the table too, where there's finally a room of people to host.
 
 **How to change it.** `at.shelf.brush` in `[ending]` of script.js; the picture is in
 `endingSvg()`.
+
+## Round 70: the show's name on the board
+
+**What changed.** In Ask a Hundred, the empty red strip over the survey board now reads ASK A
+HUNDRED, in gold on red, like a real game show's board.
+
+**Why.** It was a blank stripe that looked like a missing piece. The name comes from the room's
+title in script.js, so renaming the show renames the board.
+
+**How to change it.** `title` in `[survey]` of script.js; the board is drawn in `surveySvg()`.

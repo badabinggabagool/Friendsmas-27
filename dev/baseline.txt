@@ -397,7 +397,7 @@ survey title: Ask a Hundred
 survey eyebrow: Play along
 survey say: The toy castles fold away, and the rug turns into the living-room carpet. You're nine, sitting much too close to the TV. It's Saturday night, so Monty Silver is on: the show where they ask a hundred people a question, and you guess what they said.
 survey controls: Turn it up
-survey scene: 12345
+survey scene: ASK A HUNDRED12345
 survey start: The toy castles fold away, and the rug turns into the living-room carpet. You're nine, sitting much too close to the TV. It's Saturday night, so Monty Silver is on: the show where they ask a hundred people a question, and you guess what they said.
 survey start controls: Turn it up
 survey question: Monty SilverWe asked a hundred people: what makes a good party?
@@ -412,7 +412,7 @@ survey end title: Ask a Hundred
 survey end eyebrow: Play along
 survey end say: The whole board, turned over, and you got every one. You throw both arms in the air. 95 points. In the living room, nobody is keeping score but you. Then you stand up on the carpet, hold your hairbrush like a microphone, and say his sign-off with him, word for word: "Drive home safe, and be kind to somebody."
 survey end controls: Continue
-survey end scene: FRIENDS38FOOD24MUSIC15GAMES11DECORATIONS7
+survey end scene: ASK A HUNDREDFRIENDS38FOOD24MUSIC15GAMES11DECORATIONS7
 survey ending controls: Continue
 survey out winning: Monty SilverWe asked a hundred people: what makes a good party?A big red X. "Winning?" Monty shakes his head. "Not one person." You frown at the TV. Winning is the whole point of a party.
 survey out prize: Monty SilverWe asked a hundred people: what makes a good party?A big red X. "A big prize, at a party?" Monty chuckles. "What kind of parties do you go to, son?" He's not talking to you. It feels like he is.
