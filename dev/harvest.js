@@ -245,6 +245,10 @@ module.exports = async function harvest(browser, file) {
       rec('rerun found ' + id, await dlg()); rec('rerun status after ' + id, await ctl());
     }
     await p.click('#rmore'); rec('rerun end', await dlg()); rec('rerun end controls', await ctl());
+    // after The Pilot, the audience line finds its first contestant in the crowd
+    await jump('rerun'); await p.evaluate(() => { S.pilot = [{}, {}, {}]; });
+    await p.evaluate(() => document.querySelector('[data-hot=audience]').click()); await p.waitForTimeout(30);
+    rec('rerun found audience after the pilot', await dlg());
   });
   await section('pilot', async () => {
     // The Pilot: each spin is aimed at one wedge by working out the power that stops it there

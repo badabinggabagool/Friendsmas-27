@@ -889,3 +889,15 @@ question in one picture.
 TVs sit, where each difference is on a screen, and how many misses before the hint. The pictures
 are `rerunScreen()` (one screen, early or late) and `rerunSvg()` (the cart, both TVs and the gold
 outlines); the play is `GAMES.diff`.
+
+## Round 58: one face in the crowd
+
+**What changed.** In The Rerun, when you find the audience, a small light comes up at the back of
+the thousandth show's crowd, on Mrs. Abernathy, The Pilot's first contestant, in her good cardigan.
+The line adds: "Except one, way at the back, in her good cardigan. Mrs. Abernathy. She's in both."
+
+**Why.** The Big Board already says she came to all thousand shows. The Rerun is where you can
+finally see it: the one face in the big crowd you can make out is someone from the basement.
+
+**How to change it.** `found.audience.fan` in `[rerun]` in script.js ({name} is the first
+`name` in `[pilot]`). The light and her face are drawn in `rerunScreen()` in index.html.

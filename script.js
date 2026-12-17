@@ -939,6 +939,8 @@ found.host: The brown suit is gone. The gold tie is real gold thread now. The gr
 found.prize: The prize. In the basement it was a pie, your own dinner. By the thousandth show it's a car, and nobody in the second picture looks hungry.
 found.light: In the basement, a bare bulb. By the thousandth show there's a sign that lights up APPLAUSE, so nobody has to watch you to know when.
 found.audience: Five folding chairs in the first one, and everybody in them is leaning in. A whole country in the second, and you can't make out a single face.
+# Added to the audience line after The Pilot. {name} is its first contestant.
+found.audience.fan: Except one, way at the back, in her good cardigan. {name}. She's in both.
 same: That's the same in both.
 same: Same in both. Some things didn't change.
 same: No, that's the same. Look again.

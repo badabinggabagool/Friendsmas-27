@@ -455,6 +455,7 @@ rerun found audience: Five folding chairs in the first one, and everybody in the
 rerun status after audience: ...
 rerun end: Both tapes run out at the same moment. In both, you wave at the camera and say, "See you next week!" Only one of you is looking at the people when he says it.
 rerun end controls: Continue
+rerun found audience after the pilot: Five folding chairs in the first one, and everybody in them is leaning in. A whole country in the second, and you can't make out a single face. Except one, way at the back, in her good cardigan. Mrs. Abernathy. She's in both.
 pilot title: The Pilot
 pilot eyebrow: Prize wheel
 pilot say: Years pass again. You're twenty-two, in a church basement that smells like coffee, and a camera with a red light is pointed at you. It's the first night of your very first show. The prize wheel is a pizza box on a broom handle. You painted it yourself.

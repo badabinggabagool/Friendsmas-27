@@ -1535,6 +1535,8 @@ found.host: The brown suit is gone. The gold tie is real gold thread now. The gr
 found.prize: The prize. In the basement it was a pie, your own dinner. By the thousandth show it's a car, and nobody in the second picture looks hungry.
 found.light: In the basement, a bare bulb. By the thousandth show there's a sign that lights up APPLAUSE, so nobody has to watch you to know when.
 found.audience: Five folding chairs in the first one, and everybody in them is leaning in. A whole country in the second, and you can't make out a single face.
+# Added to the audience line after The Pilot. {name} is its first contestant.
+found.audience.fan: Except one, way at the back, in her good cardigan. {name}. She's in both.
 same: That's the same in both.
 same: Same in both. Some things didn't change.
 same: No, that's the same. Look again.
@@ -3439,7 +3441,7 @@ const RERUN = {
     { id: 'audience', label: 'Audience',     x: 1,  y: 36, w: 68, h: 12 }
   ]
 };
-function rerunScreen(ox, oy, late){
+function rerunScreen(ox, oy, late, fan){
   const W = RERUN.w, H = RERUN.h;
   let s = svgRect(ox, oy, W, H, late ? '#1e1440' : '#3a2c24');
   if (late){ for (let x = 3; x < W; x += 7) s += svgRect(ox + x, oy, 1, 36, '#2a1d55'); }
@@ -3464,6 +3466,7 @@ function rerunScreen(ox, oy, late){
   // the audience
   s += svgRect(ox, oy + 36, W, 12, late ? '#0c0918' : '#2a201b');
   if (late) for (let row = 0; row < 2; row++) for (let x = 2 + row * 3; x < W - 2; x += 6) s += svgDisc(ox + x + 2, oy + 40 + row * 5, 2, '#1d1734') + svgRect(ox + x, oy + 41 + row * 5, 5, 3, '#1d1734');
+  if (late && fan) s += svgRect(ox + 53, oy + 36, 12, 12, '#fff6d8', .14) + finaleHead('abernathy', ox + 54, oy + 37);   // one face you can make out: The Pilot's first contestant, at the back
   else [6, 19, 32, 45, 58].forEach((x, i) => { s += svgDisc(ox + x + 3, oy + 40 - (i % 2), 3, '#6b4a2e') + svgRect(ox + x - 1, oy + 42, 9, 6, ['#8a5a9e', '#3f6fb5', '#52b788', '#c0606a', '#e08a3a'][i]); });
   return s;
 }
@@ -3473,7 +3476,7 @@ function rerunSvg(found, glint){
   s += svgRect(2, 70, 156, 4, '#5a6594') + svgRect(6, 74, 2, 16, '#3a4166') + svgRect(152, 74, 2, 16, '#3a4166') + svgRect(4, 90, 6, 3, '#1b1e33') + svgRect(150, 90, 6, 3, '#1b1e33');
   RERUN.tv.forEach(({ x, y }, i) => {
     s += svgRect(x - 4, y - 4, RERUN.w + 8, RERUN.h + 12, '#3a3348') + svgRect(x - 3, y - 3, RERUN.w + 6, 1, '#5a5070');
-    s += rerunScreen(x, y, i === 1) + svgRect(x, y, RERUN.w, 1, 'rgba(255,255,255,.08)');
+    s += rerunScreen(x, y, i === 1, found.includes('audience') && (S.pilot || []).length === 3) + svgRect(x, y, RERUN.w, 1, 'rgba(255,255,255,.08)');
     for (let l = 2; l < RERUN.h; l += 3) s += svgRect(x, y + l, RERUN.w, 1, 'rgba(0,0,0,.12)');   // scan lines
     s += svgText(x + RERUN.w / 2, y + RERUN.h + 6, 4, '#c9cfdf', words(i ? 'rerun.tv.last' : 'rerun.tv.first'));
     RERUN.diffs.forEach(d => { if (found.includes(d.id)) s += `<rect x="${x + d.x - .5}" y="${y + d.y - .5}" width="${d.w + 1}" height="${d.h + 1}" rx="2" fill="none" stroke="#ffd166" stroke-width="1"/>`; });
@@ -3497,7 +3500,7 @@ GAMES.diff = (t, ui) => {
       return ui.say(same[said++ % same.length]);
     }
     found.push(id); misses = 0; if (glint === id) glint = null;
-    draw(); ui.say(words('rerun.found.' + id));
+    draw(); ui.say(words('rerun.found.' + id) + (id === 'audience' && (S.pilot || []).length === 3 ? ' ' + words('rerun.found.audience.fan', { name: wordList('pilot.name')[0] }) : ''));   // after The Pilot, one face you can make out
     if (found.length < RERUN.diffs.length) return status();
     ui.controls(`<button class="btn" id="rmore" type="button">${words('rerun.more')}</button>`);
     $('#rmore').onclick = () => ui.finish(words('rerun.end'));
