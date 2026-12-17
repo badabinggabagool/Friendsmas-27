@@ -416,6 +416,9 @@ module.exports = async function harvest(browser, file) {
     await talked(); await p.keyboard.press('1'); await p.click('.choices [data-k=yes]'); rec('finale reveal, the money at the rope too', await dlg());
     await jump('finale'); await p.evaluate(() => { S.rope = 'love'; show(); });
     await talked(); await p.keyboard.press('4'); await p.click('.choices [data-k=yes]'); await p.click('#open'); rec('finale card, the love at the rope', await dlg());
+    await jump('finale'); await p.evaluate(() => { S.survey = 3; show(); });
+    await talked(); await p.keyboard.press('4'); await p.click('.choices [data-k=yes]'); await p.click('#open'); rec('finale card, after Ask a Hundred', await dlg());
+    await p.evaluate(() => { S.survey = null; });
     await jump('finale'); await p.evaluate(() => { S.goose = true; show(); });
     await talked(); await p.click('[data-life=audience]'); rec('finale audience, the goose woken in the shed', await dlg());
     await jump('finale'); await p.evaluate(() => { S.visited = ['kitchen', 'roof']; show(); });

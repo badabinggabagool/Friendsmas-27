@@ -1234,6 +1234,9 @@ open: Open the envelope
 # love and picks the starred answer, "rope.love" comes after card.right: the snowman said "We'll see."
 rope.money: Down the row, the snowman bouncer snorts. "Honest, at least."
 rope.love: Down the row, the snowman bouncer lowers his sunglasses and gives you one slow nod. Seen.
+# If Ask a Hundred was played and he picks the starred answer, "survey" comes after card.right (and
+# after rope.love when both happen). The top answer on that board was friends, 38 of a hundred.
+survey: You think of the top answer on that Saturday-night board. Friends, thirty-eight out of a hundred. Make it thirty-nine.
 # What is inside, for every answer. Then "card.right" for the starred answer, or "card.other".
 card: You tear open the gold envelope marked GRAND PRIZE. There is no money inside. Just a folded place card, the kind that sits on a plate at a long table, with your name on it in crayon.
 card.right: For once, the answer and the prize are the same thing.

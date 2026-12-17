@@ -1015,3 +1015,14 @@ carpet").
 knows about the first.
 
 **How to change it.** `survey` in `[warmup]` and `blooper.survey` in `[credits]` of script.js.
+
+## Round 68: thirty-nine
+
+**What changed.** If Ask a Hundred was played and Regis picks the starred answer in The Finale,
+the card adds one more line: he thinks of the top answer on that Saturday-night board, friends,
+thirty-eight out of a hundred, and makes it thirty-nine.
+
+**Why.** The survey room asked what people bring to a party, and most of them said friends. The
+Finale asks Regis the same thing about himself. This joins the two answers.
+
+**How to change it.** `survey` in `[finale]` of script.js.

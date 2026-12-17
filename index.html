@@ -4547,7 +4547,8 @@ GAMES.finale = (t, ui) => {
     $('#open').onclick = () => {
       f.card = true; draw();
       ui.finish(words('finale.card') + ' ' + (i === q.answer ? words('finale.card.right') : words('finale.card.other'))
-        + (S.rope === 'love' && i === q.answer ? ' ' + words('finale.rope.love') : ''));   // "We'll see," said the snowman at the rope
+        + (S.rope === 'love' && i === q.answer ? ' ' + words('finale.rope.love') : '')   // "We'll see," said the snowman at the rope
+        + (S.survey != null && i === q.answer ? ' ' + words('finale.survey') : ''));   // friends, the top answer on the survey board
       if (t.outro) sayMore(box(), t.outro);
     };
     focus($('#open'));
