@@ -85,6 +85,8 @@ shed hand2: In handBrass key (ready)
 shed key down: You put the key away.
 shed tap goose: HONK! The guard goose wakes up and bites.
 shed tap goose: The goose stares at you. It will let this slide. Once.
+shed tap peek: Behind your reflection, for half a second, there is a small face in a glowing red coat, looking in. You blink. Just the moon.
+shed peek gone: true
 shed tap door: The key turns. Behind the door, a stone ring hums with violet light. You lean in for a closer look, and the fog leans back.
 shed end: Continue
 alley title: Chicago. Night.
@@ -98,6 +100,7 @@ alley tap sign: The sign says JAZZ. About half the letters mean it.
 alley tap bin: A garbage bin, lid not quite shut. Something inside shifts its weight.
 alley tap door: A back door, open a crack. Warm light, a walking bass line, the smell of something frying. Doors like that are open for a reason.
 alley tap club: A steel door behind a velvet rope, under a neon sign that says JACKPOT. The bass comes through the wall like a heartbeat. Nobody is checking names tonight.
+alley tap peek: A kid in a red coat stands up on the fire escape, out in the rain with no umbrella. He gives you a little wave. The L thunders past, and when it's gone, so is he.
 bin title: Inside the Bin
 bin eyebrow: Noir
 bin say: You lift the lid and dig in. Two green eyes look up at you from the garbage. The alley cat climbs out, sniffs your gold tie, and decides you belong to it now. Then the whole bin lifts off the ground. Two big men in gold jackets heave it into the back of a truck, with you and the cat still inside.
@@ -183,6 +186,7 @@ portal controls: Tap a rune stone to tune the portal.
 portal scene: 
 portal tap portal: The ring hums but shows only fog. Tap a rune stone to tune it.
 portal tap vault: Your vault. It has two star-shaped sockets, and neither is filled.
+portal tap peek: A small face leans out from behind the stone ring, in a coat as red as a stop light. "Don't mind me," he whispers. "Keep going." Then the fog swallows him.
 portal tap kitchen: The portal glows amber. You smell gingerbread, and something starting to burn.
 portal tap cave: The portal turns pale blue. Cold air pours out. Far away, something is snoring.
 portal tap roof: The portal goes deep violet. You see stars, and a long way down.
@@ -367,6 +371,7 @@ vault eyebrow: Story
 vault say: Both shards click in and the vault swings open. No treasure. Just a small, tidy room that smells like cinnamon. Somebody lives here.
 vault controls: Tap around the room. Memories stirring: 0 of 3
 vault scene: 
+vault tap peek: The boy in the red coat is crouched behind the gift boxes, shaking one next to his ear. He sees you, puts it back very carefully, and is gone.
 vault tap mirror: A tall mirror under a dust sheet. Your hand stops halfway. Not yet. Look around first.
 vault status: Tap around the room. Memories stirring: 0 of 3
 vault tap scarf: A spare gold tie on a hook, still in its dry-cleaning bag from the studio.
@@ -503,6 +508,10 @@ finale phone end: She hangs up before you can say thank you. You were going to, 
 finale think: The Christmas SpiritTake your time. Nobody's clock is running but yours.What do you want?
 finale reveal: The Christmas SpiritFinal answer. Go on. Open your envelope.1The money2To win, for once3My show back4A seat at the table
 finale card: You tear open the gold envelope marked GRAND PRIZE. There is no money inside. Just a folded place card, the kind that sits on a plate at a long table, with your name on it in crayon. For once, the answer and the prize are the same thing.The Christmas SpiritCongratulations. You're going home with a seat at the table. The studio lights go down one by one, until all that is left is the light under a door you know.
+finale caught peeking 1: The Christmas SpiritBefore we begin. You caught me peeking once tonight. Most contestants never look up.
+finale caught peeking 2: The Christmas SpiritBefore we begin. You caught me peeking twice tonight. Most contestants never look up.
+finale caught peeking 3: The Christmas SpiritBefore we begin. You caught me peeking three times tonight. You were looking for me, weren't you?
+finale caught peeking 4: The Christmas SpiritBefore we begin. The window, the fire escape, the ring, the boxes. You found me every single time. Nobody has ever done that.
 finale audience pigeon, FriendScape take: The house lights come up. The audience is everyone you met tonight: the snowman bouncer, a yeti in pajamas, three snowmen from the fort, and the goose, who is still mad at you. They vote. The pigeon votes twice. Nobody stops him. In the middle of the row sits a kid you only half remember. He votes, and waves at you anyway.16%23%34%487%What do you want?Room, it's your turn. Shout out your answer!
 finale reveal: The Christmas SpiritTo win. You did win, you know. Most years. Go on, open your envelope.1The money2To win, for once3My show back4A seat at the table
 finale card: You tear open the gold envelope marked GRAND PRIZE. There is no money inside. Just a folded place card, the kind that sits on a plate at a long table, with your name on it in crayon. You turn it over twice, looking for a number. There isn't one.The Christmas SpiritCongratulations. You're going home with a seat at the table. The studio lights go down one by one, until all that is left is the light under a door you know.

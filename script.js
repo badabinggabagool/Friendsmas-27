@@ -195,6 +195,8 @@ key.up: You hold up the key. Tap what you want to use it on.
 key.down: You put the key away.
 # What each thing says when tapped. ".again" lines are for the second tap.
 window: Your reflection in the glass. Gold tie, perfect hair. Still got it.
+# The boy in the red coat, peeking in at the window (only if you tap his face; see PEEK in index.html).
+peek: Behind your reflection, for half a second, there is a small face in a glowing red coat, looking in. You blink. Just the moon.
 crate: You pry the crate open and find a jingle bell on a faded ribbon. It tugs at something in you. Into the bag it goes.
 crate.again: Only packing straw left.
 rug: You lift the corner of the rug. A brass key, right where you always kept it. You don't remember how you know that.
@@ -212,6 +214,8 @@ title: Chicago. Night.
 story: The fog lets go. A back alley in Chicago, and rain coming down like it is paid by the drop. A garbage bin. A back door, open a crack. A club door thumping behind a velvet rope. A case like this, you only get to pick one.
 train: The L rattles overhead and shakes the rain sideways. Nobody up there is looking down.
 escape: A fire escape, slick with rain. Up is not the way out.
+# The boy in the red coat, up on the fire escape (only if you tap his face).
+peek: A kid in a red coat stands up on the fire escape, out in the rain with no umbrella. He gives you a little wave. The L thunders past, and when it's gone, so is he.
 sign: The sign says JAZZ. About half the letters mean it.
 bin: A garbage bin, lid not quite shut. Something inside shifts its weight.
 door: A back door, open a crack. Warm light, a walking bass line, the smell of something frying. Doors like that are open for a reason.
@@ -330,6 +334,8 @@ kind: Portal
 title: The Portal Room
 story: You land back in the portal room, dripping. Each rune stone tunes the ring to a different place, and the vault on the far wall needs two star shards.
 fog: The ring hums but shows only fog. Tap a rune stone to tune it.
+# The boy in the red coat, peeking around the ring (only if you tap his face).
+peek: A small face leans out from behind the stone ring, in a coat as red as a stop light. "Don't mind me," he whispers. "Keep going." Then the fog swallows him.
 tune: Tap a rune stone to tune the portal.
 step: Step through
 vault: Your vault. It has two star-shaped sockets, and neither is filled.
@@ -704,6 +710,8 @@ tie: A spare gold tie on a hook, still in its dry-cleaning bag from the studio.
 drawing: A crayon drawing of the Friendsmas table. Every chair has a name on it. At the end is one extra chair, pushed back from the table, with no name at all.
 recipe: A cue card from last Friendsmas. It says "And the grand prize goes to..." The rest is scorched.
 boxes: Three gift boxes, each wrapped with suspicious care. They can wait a minute.
+# The boy in the red coat, crouched behind the boxes (only if you tap his face).
+peek: The boy in the red coat is crouched behind the gift boxes, shaking one next to his ear. He sees you, puts it back very carefully, and is gone.
 mirror.wait: A tall mirror under a dust sheet. Your hand stops halfway. Not yet. Look around first.
 mirror: You pull the sheet away. The man in the mirror is thinner than you remember, a little see-through at the edges, like smoke.
 # Added to the mirror line when that companion is with you.
@@ -770,6 +778,12 @@ talk: spirit: Ladies and gentlemen, welcome back to the show! Tonight's contesta
 talk: regis: That's my line. That's my desk. That's my...
 talk: regis.thinks: That's my audience. Why are they all so quiet?
 talk: spirit: One question for the grand prize. All three lifelines are still on the board. Take as long as you like.
+# Said just before the last talk line, only if you caught the boy peeking tonight (see PEEK in
+# index.html): the first line for once, the second for twice, and so on.
+seen: spirit: Before we begin. You caught me peeking once tonight. Most contestants never look up.
+seen: spirit: Before we begin. You caught me peeking twice tonight. Most contestants never look up.
+seen: spirit: Before we begin. You caught me peeking three times tonight. You were looking for me, weren't you?
+seen: spirit: Before we begin. The window, the fire escape, the ring, the boxes. You found me every single time. Nobody has ever done that.
 question: What do you want?
 option: The money
 option: To win, for once

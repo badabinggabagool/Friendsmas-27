@@ -286,6 +286,8 @@ input::placeholder{color:#7482b8}
 @keyframes pulse{50%{opacity:.6}}
 /* small moving touches inside scenes: twinkling stars, a stirring dust sheet, a candle, snores, steam, jingling icicles */
 .twinkle{animation:twinkle 1.6s steps(2) infinite}
+.peek{animation:peek 5s steps(1) infinite}
+@keyframes peek{0%,78%{transform:none}80%,92%{transform:translateY(2px)}}
 @keyframes twinkle{50%{opacity:.4}}
 .stir{animation:stir 1.3s steps(2) infinite;transform-box:fill-box;transform-origin:50% 0}
 @keyframes stir{50%{transform:skewX(2.5deg)}}
@@ -297,7 +299,7 @@ input::placeholder{color:#7482b8}
 @keyframes jingle{50%{transform:translateX(1px)}}
 .steam{animation:steam 1.4s steps(2) infinite}
 @keyframes steam{50%{transform:translateY(-1px);opacity:.55}}
-@media (prefers-reduced-motion:reduce){.giftbtn.rattle .spr,.swirl,.flashin .room,.rain,.train,.neon,.twinkle,.stir,.flicker,.jingle,.steam{animation:none}.snore{animation:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.giftbtn.rattle .spr,.swirl,.flashin .room,.rain,.train,.neon,.twinkle,.peek,.stir,.flicker,.jingle,.steam{animation:none}.snore{animation:none;opacity:1}}
 @media (max-width:26rem){.btn{font-size:1.4rem}.art .host{width:3.8rem}.art .prize{width:3.6rem}.art .smoke{width:4rem}}
 .castleview{image-rendering:pixelated;image-rendering:crisp-edges;background:#2c2a4a}
 .stage--castle .roomwrap{width:min(100cqw - 8px,(100cqh - 8px)*1.78,60rem)}
@@ -686,7 +688,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, detours: 0, route: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], detours: 0, route: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -733,7 +735,7 @@ function show(){
   screenFor(S.phase)();
 }
 function newRun(){
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, detours: 0, route: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], detours: 0, route: null, debug: !!S.debug };
   show();
 }
 
@@ -1172,7 +1174,7 @@ function debugRooms(){
 
 /* Set the game up as if you had played to this room, then open it. */
 function debugGo(entry){
-  const arrive = { items: DEBUG.bag === 'all' ? Object.keys(ITEMS) : [], buddy: DEBUG.buddy || null, detours: 0, route: null, debug: true };
+  const arrive = { items: DEBUG.bag === 'all' ? Object.keys(ITEMS) : [], buddy: DEBUG.buddy || null, peeked: [], detours: 0, route: null, debug: true };
   if (entry.go === 'win'){
     S = Object.assign(arrive, { phase: 'win', room: ROOMS.length - 1, shards: SHARDS_NEEDED, visited: [], known: true, self: 'guest' });
     return show();
@@ -1394,6 +1396,35 @@ function drawScene(ui, svg, hotspots, tap, extra = ''){
   if (was) focus($(`.hot[data-hot="${was}"]`));   // a redrawn scene keeps keyboard focus on the spot you just used
 }
 
+/* --- The boy in the red coat has been following Regis all night. In four rooms his face peeks out
+   from somewhere for a moment. Tap it and that room's "peek" line plays and he's gone for good.
+   Nobody has to find him and nothing is locked behind him; S.peeked lists the rooms you caught
+   him in, and the Finale's host mentions it. Each room draws peekSvg(room) where it wants him
+   (before whatever he hides behind), adds peekHots(room) to its tap areas, and sends a tap on
+   'peek' to peekTap. x, y: where his head goes on the 160 x 100 picture; rows: how much of
+   him shows. --- */
+const PEEK = {
+  shed:   { x: 28, y: 29, rows: 9 },    // looking in at the window
+  alley:  { x: 65, y: 18, rows: 10 },   // up on the fire escape, in the rain
+  portal: { x: 46, y: 38, rows: 11 },   // around the edge of the stone ring
+  vault:  { x: 126, y: 66, rows: 10 }   // behind the gift boxes
+};
+const peekLeft = room => !!PEEK[room] && !(S.peeked || []).includes(room);
+function peekSvg(room){
+  const p = PEEK[room];
+  return peekLeft(room) ? `<g class="peek">${svgSprite(p.x, p.y, 1, SPIRIT.slice(0, p.rows), SPIRIT_PAL)}</g>` : '';
+}
+function peekHots(room){
+  const p = PEEK[room];
+  return peekLeft(room) ? [{ id: 'peek', label: 'A small face, peeking', l: (p.x - 2) / 1.6, t: p.y - 2, w: 16 / 1.6, h: p.rows + 4 }] : [];
+}
+function peekTap(ui, room, redraw){
+  if (!peekLeft(room)) return;
+  S.peeked = (S.peeked || []).concat(room);
+  redraw();
+  ui.say(words(room + '.peek'));
+}
+
 /* --- Point and click: search the shed, find the key, use it on the door. --- */
 const SHED_HOTS = [
   { id: 'window', label: 'Window', l: 7.5,  t: 13, w: 20,   h: 30 },
@@ -1413,6 +1444,7 @@ function shedSvg(r){
   // window with a moon
   s += '<rect x="14" y="16" width="28" height="24" fill="#4a2f1c"/><rect x="16" y="18" width="24" height="20" fill="#1b2d5c"/>';
   s += '<rect x="31" y="20" width="5" height="5" fill="#f3efe2"/><rect x="19" y="22" width="1" height="1" fill="#f3efe2"/><rect x="23" y="33" width="1" height="1" fill="#f3efe2"/><rect x="36" y="32" width="1" height="1" fill="#f3efe2"/>';
+  s += peekSvg('shed') + '<rect x="40" y="18" width="2" height="20" fill="#4a2f1c"/><rect x="16" y="38" width="26" height="2" fill="#4a2f1c"/>';   // the boy, if he's still there, then the frame over him
   s += '<rect x="27" y="18" width="2" height="20" fill="#4a2f1c"/><rect x="16" y="27" width="24" height="2" fill="#4a2f1c"/>';
   // door
   s += '<rect x="64" y="18" width="32" height="48" fill="#4a2f1c"/>';
@@ -1460,11 +1492,12 @@ GAMES.shed = (t, ui) => {
     };
   };
   const draw = () => {
-    drawScene(ui, shedSvg(r), SHED_HOTS, tap);
+    drawScene(ui, shedSvg(r), SHED_HOTS.concat(peekHots('shed')), tap);
     drawHand();
   };
   const tap = id => {
     if (r.done) return;
+    if (id === 'peek') return peekTap(ui, 'shed', draw);
     if (id === 'window') return ui.say(words('shed.window'));
     if (id === 'crate'){
       if (r.crate) return ui.say(words('shed.crate.again'));
@@ -1533,6 +1566,7 @@ function alleySvg(){
   for (const x of [5, 38]) s += svgRect(x, 63, 2, 9, '#ffd166') + svgRect(x - 1, 62, 4, 2, '#ffe08a') + svgRect(x - 1, 71, 4, 1, '#b8941f');
   [[7, 64], [12, 65], [18, 66], [24, 66], [30, 65], [35, 64]].forEach(([x, y], i, a) => { s += svgRect(x, y, (a[i + 1] ? a[i + 1][0] : 38) - x, 1, '#b3123a'); });
   // fire escape, up over the bin
+  s += peekSvg('alley');
   s += svgRect(46, 36, 32, 2, '#07080f') + svgRect(46, 28, 32, 1, '#07080f') + [46, 56, 66, 77].map(x => svgRect(x, 28, 1, 8, '#07080f')).join('');
   s += svgRect(59, 38, 1, 8, '#07080f') + svgRect(64, 38, 1, 8, '#07080f');
   for (let y = 40; y < 46; y += 3) s += svgRect(59, y, 6, 1, '#07080f');
@@ -1557,7 +1591,9 @@ function alleySvg(){
 
 GAMES.alley = (t, ui) => {
   $('#dialog').classList.add('dialog--noir');
+  const draw = () => drawScene(ui, alleySvg(), ALLEY_HOTS.concat(peekHots('alley')), tap, '<div class="rain"></div>');
   const tap = id => {
+    if (id === 'peek') return peekTap(ui, 'alley', draw);
     if (id === 'train') return ui.say(words('alley.train'));
     if (id === 'escape') return ui.say(words('alley.escape'));
     if (id === 'sign') return ui.say(words('alley.sign'));
@@ -1566,7 +1602,7 @@ GAMES.alley = (t, ui) => {
     if (id === 'club') return ui.say(words('alley.club'));
   };
   const branch = { bin: binMoment, door: backRoom, club: clubMoment };
-  drawScene(ui, alleySvg(), ALLEY_HOTS, tap, '<div class="rain"></div>');
+  draw();
   ui.say(t.story);
   if (debugJump && debugJump.branch) return branch[debugJump.branch](ui);   // debug: straight into one branch
   choiceButtons(ui, [
@@ -1809,7 +1845,8 @@ function hubSvg(tuned){
   s += svgRect(124, 22, 28, 44, '#1e2238') + svgRect(126, 24, 24, 42, '#5a6594') + svgRect(126, 24, 24, 2, '#7482b8');
   for (let i = 0; i < 2; i++) s += svgRect(129 + i * 10, 31, 9, 9, '#1b1e33') + (S.shards > i ? svgSprite(130 + i * 10, 32, 1, STAR) : '');
   s += svgRect(135, 48, 6, 6, '#a9bfe6') + svgRect(137, 50, 2, 2, '#1b1e33');
-  // the stone ring
+  // the stone ring, with somebody peeking around it
+  s += peekSvg('portal');
   s += svgDisc(80, 38, 27, '#8d93ad') + svgDisc(80, 38, 23, '#1b1e33');
   s += `<g${tuned ? ' class="swirl"' : ''}>` + svgDisc(80, 38, 22, c[0]) + svgDisc(80, 38, 15, c[1]) + svgDisc(80, 38, 8, c[2]) + '</g>';
   s += svgRect(78, 10, 4, 3, '#f3efe2') + svgRect(52, 36, 3, 4, '#f3efe2') + svgRect(105, 36, 3, 4, '#f3efe2');
@@ -1854,13 +1891,14 @@ GAMES.portal = (t, ui) => {
     focus(back);
   };
   const draw = () => {
-    drawScene(ui, hubSvg(tuned), HUB_HOTS.concat(runeHots()), tap);
+    drawScene(ui, hubSvg(tuned), HUB_HOTS.concat(runeHots(), peekHots('portal')), tap);
     const dead = S.visited.filter(id => DEST[id] && DEST[id].dead).map(id => DEST[id].title);
     const note = dead.length ? `<p class="deadlist">${plural('portal.deadlist', dead.length, { list: dead.join(', ') })}</p>` : '';
     if (tuned){ ui.controls(`<button class="btn" id="enter">${words('portal.step')}</button>` + note); $('#enter').onclick = enter; }
     else ui.controls(`<p class="muted">${words('portal.tune')}</p>` + note);
   };
   const tap = id => {
+    if (id === 'peek') return peekTap(ui, 'portal', draw);
     if (id === 'vault') return ui.say(plural('portal.vault', S.shards));
     if (id === 'portal') return tuned ? enter() : ui.say(words('portal.fog'));
     if (S.visited.includes(id)) return ui.say(DEST[id].dead
@@ -2853,7 +2891,8 @@ function vaultSvg(v){
   s += svgRect(110, 52, 36, 4, '#a9793f') + svgRect(112, 56, 4, 12, '#7d5528') + svgRect(140, 56, 4, 12, '#7d5528');
   s += svgRect(116, 44, 16, 8, '#f3efe2') + svgRect(118, 46, 12, 1, '#8d93ad') + svgRect(118, 48, 9, 1, '#8d93ad') + svgRect(118, 50, 11, 1, '#8d93ad');
   s += svgRect(138, 45, 3, 7, '#f3efe2') + `<g class="flicker">${svgRect(136, 39, 7, 9, 'rgba(255,149,71,.1)') + svgRect(135, 40, 9, 7, 'rgba(255,149,71,.1)') + svgRect(138, 41, 3, 5, 'rgba(255,209,102,.16)') + svgRect(137, 42, 5, 3, 'rgba(255,209,102,.16)') + svgRect(139, 42, 1, 3, '#ff9547') + svgRect(139, 43, 1, 1, '#ffd166')}</g>`;
-  // three gift boxes in the corner
+  // three gift boxes in the corner, and maybe somebody crouched behind them
+  s += peekSvg('vault');
   s += svgRect(118, 76, 10, 10, '#52b788') + svgRect(122, 76, 2, 10, '#ffd166') + svgRect(130, 74, 10, 12, '#5b8def') + svgRect(134, 74, 2, 12, '#ffd166') + svgRect(142, 78, 9, 8, '#a66bd4') + svgRect(146, 78, 2, 8, '#ffd166');
   // a memory you have already found glints, so you can see which are left
   [['scarf', 27, 22], ['drawing', 35, 19], ['recipe', 111, 40]].forEach(([id, x, y], k) => {
@@ -2865,11 +2904,12 @@ function vaultSvg(v){
 GAMES.vault = (t, ui) => {
   const v = { seen: {}, mirror: false, stage: 'look' };
   const count = () => Object.keys(v.seen).length;
-  const draw = () => drawScene(ui, vaultSvg(v), VAULT_HOTS, tap);
+  const draw = () => drawScene(ui, vaultSvg(v), VAULT_HOTS.concat(peekHots('vault')), tap);
   const status = () => ui.controls(`<p class="muted">${count() === 3 ? words('vault.status.done') : words('vault.status', { n: count() })}</p>`);
   const note = (id, text) => { v.seen[id] = true; draw(); status(); ui.say(text); };
 
   const tap = id => {
+    if (id === 'peek') return v.stage === 'look' ? peekTap(ui, 'vault', draw) : null;
     if (v.stage !== 'look') return;
     if (id === 'scarf') return note('scarf', words('vault.tie'));
     if (id === 'drawing') return note('drawing', words('vault.drawing'));
@@ -3172,6 +3212,8 @@ GAMES.finale = (t, ui) => {
   const LIFE = { fifty: words('finale.life.fifty'), audience: words('finale.life.audience'), phone: words('finale.life.phone') };
   const draw = () => ui.scene(`<div class="roombox"><div class="roomwrap pixel">${finaleSvg(f)}</div></div>`);
   const talk = SCRIPT.lines['finale.talk'] ? wordList('finale.talk') : [];
+  const peeks = (S.peeked || []).length;   // how many times you caught the boy peeking tonight
+  if (peeks && talk.length) talk.splice(talk.length - 1, 0, wordAt('finale.seen', peeks - 1));
   let said = 0, waiting = null;
   const box = () => $('#dialog');
 

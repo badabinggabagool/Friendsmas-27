@@ -78,11 +78,12 @@ module.exports = async function harvest(browser, file) {
     await p.click('#keybtn'); rec('shed key up', await dlg()); rec('shed hand2', await ctl());
     await p.click('#keybtn'); rec('shed key down', await dlg());
     await tap('goose', 'shed'); await tap('goose', 'shed');
+    await tap('peek', 'shed'); rec('shed peek gone', String(!(await p.$('[data-hot=peek]'))));
     await p.click('#keybtn'); await tap('door', 'shed'); rec('shed end', await ctl());
   });
   await section('alley', async () => {
     await jump('alley'); await snap('alley');
-    for (const id of ['train', 'escape', 'sign', 'bin', 'door', 'club']) await tap(id, 'alley');
+    for (const id of ['train', 'escape', 'sign', 'bin', 'door', 'club', 'peek']) await tap(id, 'alley');
     await p.keyboard.press('1'); await snap('bin');
     await hud('bin');
     await jump('alley'); await p.keyboard.press('2'); await snap('backroom');
@@ -124,7 +125,7 @@ module.exports = async function harvest(browser, file) {
   });
   await section('portal', async () => {
     await jump('portal'); await snap('portal');
-    await tap('portal', 'portal'); await tap('vault', 'portal');
+    await tap('portal', 'portal'); await tap('vault', 'portal'); await tap('peek', 'portal');
     for (const id of ['kitchen', 'cave', 'roof', 'waiting', 'party', 'laundro']) { await tap(id, 'portal'); }
     rec('portal tuned controls', await ctl());
     await p.click('#enter'); await snap('laundro-from-hub');
@@ -183,6 +184,7 @@ module.exports = async function harvest(browser, file) {
   for (const [n, buddy] of [[1, ''], [2, 'cat'], [3, 'pigeon']]) {
     await section('vault' + n, async () => {
       await jump('vault', { buddy }); await snap('vault');
+      if (n === 1) await tap('peek', 'vault');
       for (const id of ['mirror', 'scarf', 'drawing', 'boxes', 'recipe']) { await tap(id, 'vault'); rec('vault status', await ctl()); }
       await tap('mirror', 'vault'); rec('vault remember', await ctl());
       await p.click('#remember');
@@ -214,6 +216,12 @@ module.exports = async function harvest(browser, file) {
     await p.keyboard.press('4'); await p.click('.choices [data-k=no]'); rec('finale think', await dlg());
     await p.keyboard.press('4'); await p.click('.choices [data-k=yes]'); rec('finale reveal', await dlg());
     await p.click('#open'); rec('finale card', await dlg());
+    // the host mentions how many times you caught him peeking, just before the question
+    for (let n = 1; n <= 4; n++) {
+      await jump('finale'); await p.evaluate(n => { S.peeked = Object.keys(PEEK).slice(0, n); show(); }, n);
+      for (let i = 0; i < 4; i++) await p.click('#more');   // the story, three talk lines, then his line
+      rec('finale caught peeking ' + n, await dlg());
+    }
     for (const [n, buddy] of [[2, 'pigeon'], [3, '']]) {
       await jump('finale', { buddy }); await p.evaluate(m => { S.mmo = m; }, buddy ? 'take' : 'keep'); await talked();
       await p.click('[data-life=audience]'); rec('finale audience ' + (buddy || 'none') + ', FriendScape ' + (buddy ? 'take' : 'keep'), await dlg());

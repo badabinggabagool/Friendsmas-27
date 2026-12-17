@@ -117,4 +117,22 @@ newbie from FriendScape has a seat, in the party hat if Regis let him keep it.
 picture didn't. The friends are drawn as plain, generic people so nobody's real face is guessed at.
 
 **Still open for M.** Joy isn't at the table, since her look is M's to set (the storybook says she
-is there at the end). There's a gap-free row, so she would replace one of the generic friends.
+is there at the end). The row has no gap, so she would take the place of one of the generic friends.
+
+## Round 6: the boy in the red coat has been following you (Dec 17, 2026)
+
+**What changed.** Before the Trivia Room, the Christmas Spirit only talks in the Void, and then
+Regis asks "Why does he look familiar?". Now he has been there all night, if you look. In four
+pictures a small face peeks out for a moment: in at the shed window behind Regis's reflection,
+up on the alley's fire escape in the rain, leaning out from behind the portal ring, and crouched
+behind the gift boxes in the vault, shaking one next to his ear. He ducks now and then. Tap him
+and the narrator gets one line, then he's gone for good. Nothing needs him and nothing is locked
+behind him. At the Finale he says how many times you caught him, just before the question: once,
+twice, three times, or all four ("The window, the fire escape, the ring, the boxes...").
+
+**Why.** It gives watchers on the couch a job ("there! the window!"), it makes "why does he look
+familiar?" pay off, and it's a small reason to look closely at pictures that are already there.
+
+**How to change it.** The four places are in `PEEK` near the top of the point-and-click code; the
+lines are `peek:` in `[shed]`, `[alley]`, `[portal]` and `[vault]`, and the four `seen:` lines in
+`[finale]`. Taking a `peek:` line out doesn't hide him, so move or delete the room in `PEEK` too.

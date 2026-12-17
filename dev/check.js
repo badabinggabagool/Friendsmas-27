@@ -94,6 +94,7 @@ async function checkScript(browser){
     const named = new Set();
     for (const m of code.matchAll(/\b(?:words|wordList|wordAt)\('([a-z0-9_.-]+)'/g)) if (!m[1].endsWith('.')) named.add(m[1]);
     for (const m of code.matchAll(/\bplural\('([a-z0-9_.-]+)'/g)) named.add(m[1]).add(m[1] + '.one');
+    Object.keys(PEEK).forEach(id => named.add(id + '.peek'));   // the boy in the red coat, peeking in a few rooms
     // lines the code finds by a pattern instead of by name
     const used = new Set(named), sec = n => SCRIPT.sections[n] || [], QUIZ = ['question', 'option', 'right', 'wrong'];
     ROOMS.concat(TEST_ROOMS).forEach(t => sec(t.id).forEach(({ key }) => { if (ROOM_KEYS.includes(key) || QUIZ.includes(key)) used.add(t.id + '.' + key); }));
