@@ -1455,7 +1455,7 @@ function snowmanSvg(b){
 GAMES.bouncer = (t, ui) => {
   const b = { open: false, look: false };
   // the guest list on his stick arm can be read at any time
-  const draw = () => drawScene(ui, snowmanSvg(b), [{ id: 'list', label: words('snowman.list.label'), l: 57.5, t: 57, w: 10, h: 18 }], () => ui.say(words('snowman.list')));
+  const draw = () => drawScene(ui, snowmanSvg(b), b.open ? [] : [{ id: 'list', label: words('snowman.list.label'), l: 57.5, t: 57, w: 10, h: 18 }], () => ui.say(words('snowman.list')));
   draw();
   ui.say(t.story);
   ui.controls(`<button class="btn" id="more">${words('snowman.more')}</button>`);
@@ -1693,7 +1693,7 @@ GAMES.feud = (t, ui) => {
   for (let i = order.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
   const st = { open: [], got: [], tried: [], x: 0, done: false };
   let strikes = 0, score = 0;
-  const draw = () => drawScene(ui, surveySvg(st), SURVEY.hots, id => ui.say(words('survey.at.' + id)));
+  const draw = () => drawScene(ui, surveySvg(st), st.done ? [] : SURVEY.hots, id => ui.say(words('survey.at.' + id)));
   const buttons = () => {
     ui.controls(`<div class="choices choices--two">${order.map((k, i) =>
       `<button class="btn btn--alt" type="button" data-k="${k}"${st.tried.includes(k) ? ' disabled' : ''}><span class="num">${i + 1}</span>${esc(words('survey.answer.' + k))}</button>`).join('')}</div><p class="muted">${words('survey.keys')}</p>`);
@@ -1920,7 +1920,7 @@ GAMES.cards = (t, ui) => {
   for (let i = order.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
   const st = { got: [], done: false };
   let early = 0;
-  const draw = () => drawScene(ui, cueSvg(st), CUE.hots, id => ui.say(words('cuecards.at.' + id)));   // a look around doesn't use up a card
+  const draw = () => drawScene(ui, cueSvg(st), st.done ? [] : CUE.hots, id => ui.say(words('cuecards.at.' + id)));   // a look around doesn't use up a card; once the room ends, the spots go, so a look can't wipe out how it ended
   const buttons = () => {
     ui.controls(`<div class="choices choices--two">${order.map((k, i) =>
       `<button class="btn btn--alt" type="button" data-k="${k}"${st.got.includes(k) ? ' disabled' : ''}><span class="num">${i + 1}</span>${esc(words('cuecards.card.' + k))}</button>`).join('')}</div><p class="muted">${words('cuecards.keys')}</p>`);
@@ -2006,7 +2006,7 @@ function blizzardSvg(st){
 GAMES.prompter = (t, ui) => {
   const st = { at: 0, slips: 0, late: 0, done: false };
   let timer = null, picks = [];
-  const draw = () => drawScene(ui, blizzardSvg(st), BLIZZ.hots, id => ui.say(words('blizzard.at.' + id)));
+  const draw = () => drawScene(ui, blizzardSvg(st), st.done ? [] : BLIZZ.hots, id => ui.say(words('blizzard.at.' + id)));
   const stop = () => { clearInterval(timer); timer = null; };
   const next = () => {
     ui.controls(`<button class="btn" id="bnext" type="button">${words('blizzard.more')}</button>`);
@@ -6937,6 +6937,7 @@ GAMES.jungle = (t, ui) => {
     b.onblur = () => point(null);
     b.onclick = () => {
       if (id === 'idol') return take();
+      if (step !== 'look' && step !== 'choice') return;   // once he's running, or at the lake, the bird and the vine have had their say
       poke = { id, at: clock };
       if (id === 'vine') vined = true;
       ui.say(({ macaw: parrot, vine: () => words('jungle.vine') })[id]());

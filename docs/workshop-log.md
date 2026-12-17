@@ -1249,3 +1249,16 @@ long table of people, and a boy who "hasn't decided yet which one is you") now g
 in the Vault: after Ask a Hundred, the drawing of the table there adds that he picked the desk.
 
 **How to change it.** `drawing.kid` in `[vault]` of script.js.
+
+## Round 88: a tap that wiped out the ending
+
+**Why.** In five rooms, a spot in the picture could still be tapped after the room had ended, and
+its line replaced how the room ended: the score and Monty's sign-off in Ask a Hundred, the count
+in Five Minutes to Air and The Blizzard Show, the bouncer's answer at the Snowman Bouncer's rope,
+and the jungle's chase and the lake, where the macaw and the vine kept talking. Now those rooms
+drop their spots when they end (the jungle's bird and vine go quiet once Regis starts running),
+the way the Shed, the Vault and The Rerun already did. The `play` check now taps every spot left
+at the end of each room and fails if the ending text changes.
+
+**How to change it.** Each room's `draw()` in index.html picks its spots; the jungle's taps are in
+`GAMES.jungle`.

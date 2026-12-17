@@ -353,7 +353,7 @@ async function checkPlay(browser){
     run.portals = 0;
     const rooms = await p.evaluate(() => ROOMS.map(t => ({ id: t.id, type: t.type, answers: t.questions.map(q => q.answer) })));
     let stuck = '', at = '';
-    const wide = [];
+    const wide = [], wiped = [];
     try {
       await p.click('button[type=submit]');
       for (const t of rooms){
@@ -363,12 +363,19 @@ async function checkPlay(browser){
         await PLAYERS[t.type](g, t, run);
         if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) wide.push(t.id);
         const moved = await p.evaluate(was => S.phase !== 'play' || S.room !== was, here);   // some rooms, like the dating sim, move on by themselves
-        if (!moved){ await p.waitForSelector('#next'); await p.click('#next'); }
+        if (!moved){
+          await p.waitForSelector('#next');
+          // once a room has ended, tapping its picture mustn't wipe out how it ended
+          const end = await p.evaluate(() => $('#dialog').textContent), hots = await p.evaluate(() => [...document.querySelectorAll('[data-hot]')].map(b => b.dataset.hot));
+          for (const id of hots){ await p.click(`[data-hot=${id}]`); if (await p.evaluate(() => $('#dialog').textContent) !== end){ wiped.push(`${t.id} (${id})`); break; } }
+          await p.click('#next');
+        }
       }
     } catch (e) { stuck = `stopped during ${at}: ${e.message.split('\n')[0]}`; }
     const phase = await g.phase();
     expect('play', `${run.name}: a full game reaches the ending (${rooms.length} rooms)`, !stuck && phase === 'win', stuck || 'ended in phase ' + phase);
     expect('play', `${run.name}: no room makes the page scroll sideways`, !wide.length, 'too wide during: ' + wide.join(', '));
+    expect('play', `${run.name}: a tap on the picture after a room ends leaves its ending in place`, !wiped.length, 'wiped by a tap in: ' + wiped.join(', '));
     expect('play', `${run.name}: no errors or warnings on the way`, !g.problems.length, g.problems.join('\n'));
     await g.ctx.close();
   }
