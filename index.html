@@ -2180,8 +2180,8 @@ function rescueSvg(r){
   for (let x = 16; x < 160; x += 16) s += svgRect(x, 0, 1, fy, '#2a2140');
   s += svgRect(0, fy, 160, 32, '#6b4f3a') + svgRect(0, fy - 1, 160, 2, '#1b1a30');
   for (let y = fy + 9; y < 100; y += 9) s += svgRect(0, y, 160, 1, '#5a4130');
-  // the three gift boxes, opened, and the vault door, round and heavy, at the far end
-  s += svgRect(6, 58, 8, 10, '#52b788') + svgRect(9, 58, 2, 10, '#ffd166') + svgRect(15, 60, 7, 8, '#a66bd4') + svgRect(18, 60, 2, 8, '#ffd166');
+  // the three gift boxes from the Stash, green, blue and plum, lids off, and the vault door, round and heavy, at the far end
+  [[2, 58, '#52b788'], [10, 60, '#5b8def'], [18, 59, '#a66bd4']].forEach(([x, y, c]) => { s += svgRect(x, y, 7, fy - y, c) + svgRect(x + 3, y, 2, fy - y, '#ffd166') + svgRect(x + 1, y, 5, 1, '#1b1a30'); });
   s += svgDisc(140, 40, 18, '#6f6a86') + svgDisc(140, 40, 15, '#4c4766') + svgRect(138, 26, 4, 28, '#8d93ad') + svgRect(126, 38, 28, 4, '#8d93ad');
   if (r.stage === 'up'){
     // the crack has closed to a seam, and the envelope lies flat by the door

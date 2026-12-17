@@ -1134,3 +1134,14 @@ the roommate wired up).
 
 **How to change it.** The `at.` lines in `[cuecards]` of script.js; the tap areas are `CUE.hots`
 in index.html.
+
+## Round 78: the blue box comes back
+
+**What changed.** In Both Hands, the gift boxes by the wall are now the same three as in the Stash
+just before: green, blue and plum, in that order, each with its lid off. Before, only two were
+drawn (green and plum), and they looked shut.
+
+**Why.** It's the same vault a moment later. Opening all three in the Stash and then seeing two
+closed ones was a small continuity slip.
+
+**How to change it.** The box line near the top of `rescueSvg()` in index.html.
