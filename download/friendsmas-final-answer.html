@@ -1447,6 +1447,49 @@ end.bad: The floor manager takes the signs back, one at a time. "Never mind Mont
 # Always last.
 farewell: On his way past, Monty claps you on the shoulder. "You've got a face for this, kid. Somebody ought to put it on camera."
 
+[cuecards]
+# Right before The Pilot: Regis at twenty-two, five minutes before his very first show, drops the
+# six index cards with his opening on them down the church basement's stairs. Put them back in
+# order: the right card is read out with its "read." line. A card picked too soon gets its "early."
+# line (the card just before it is always still on the floor then), and "after" names that card.
+# The order is in CUE in index.html; the picture is drawn by cueSvg().
+kind: Put them in order
+title: Five Minutes to Air
+story: Years pass again. You're twenty-two, at the top of the stairs down to a church basement, five minutes before your very first show goes on the air. Your opening is written on six index cards. You miss the bottom step, and the cards go everywhere.
+start: Pick them up
+ask: Which card comes first?
+keys: Tap the card that comes next, or press 1 to 6.
+more: ...
+# What is written on each card, in the right order. Keep them short.
+card.hello: HELLO!
+card.name: WHO I AM
+card.place: WHERE WE ARE
+card.prizes: THE PRIZES
+card.wheel: THE WHEEL
+card.meet: MEET THEM
+read.hello: regis: Good evening, and welcome to the very first show!
+read.name: regis: I'm your host, Regis. Yes, that's my real name. My mother says it's a strong name for a host.
+read.place: regis: We're coming to you live from a church basement. Tonight's show is brought to you by the coffee urn in the corner.
+read.prizes: regis: We've got some fabulous prizes tonight. I know, because I made them myself.
+read.wheel: regis: And it all comes down to the wheel. Every spin wins something. I checked.
+read.meet: regis: So let's meet tonight's contestants!
+# Read too soon. The first card is never too soon, so it has none.
+early.name: You read it to the folding chairs: "I'm your host, Regis." It sounds like you walked in without saying hello.
+early.place: You read it to the folding chairs: "Live from a church basement!" They don't even know who you are yet.
+early.prizes: You read it to the folding chairs: "Fabulous prizes tonight!" Nobody has told them where they are yet.
+early.wheel: You read it to the folding chairs: "It all comes down to the wheel!" Down to the wheel for what? You haven't said a word about the prizes.
+early.meet: You read it to the folding chairs: "Let's meet tonight's contestants!" Then what are they playing on? The wheel comes first.
+after: The card that says {card} comes right before it.
+# The ending: "done", then "clean" if nothing was read too soon, or "mixed" with how many were.
+# Then "call", from the top of the stairs.
+done: Six cards, back in order, back in your hand.
+clean: You never read one out of order. Your hands are shaking anyway.
+mixed: You read {n} cards out of order to the folding chairs. They won't tell anyone.
+mixed.one: You read one card out of order to the folding chairs. They won't tell anyone.
+call: Your roommate, who is also tonight's floor manager, leans over the stair rail: "Thirty seconds! And your tie's on crooked."
+picture: A church basement before a show: wooden stairs down from a lit doorway, a row of folding chairs, a coffee urn in the corner, a clock at five to eight, and six index cards scattered across the floor around a young host in a brown suit
+picture.done: The same basement at eight o'clock, with every index card picked up and back in the young host's hand
+
 [pilot]
 # Right after FriendScape: Regis at twenty-two, hosting the first night of his very first show on a
 # local cable channel, in a church basement. It's the storybook's mirror: who he was before the
@@ -1459,6 +1502,8 @@ story: Years pass again. You're twenty-two, in a church basement that smells lik
 # After the story, only if Regis held up the signs in The Warm-Up: "read" if five or more were right, "learn" if not.
 signs.read: Nobody down here holds up signs. You don't need them. You watch the folding chairs.
 signs.learn: Nobody down here holds up signs. You'll have to watch the folding chairs yourself, like the floor manager said.
+# After Five Minutes to Air, this comes instead of "story": he's already down the stairs.
+story.cards: Thirty seconds later, a camera with a red light is pointed at you, and the basement smells like coffee. It's the first night of your very first show. The prize wheel is a pizza box on a broom handle. You painted it yourself.
 start: Roll camera
 banner: SPIN TO WIN!
 # What the picture shows, for screen readers: while the camera rolls, and after.
@@ -2126,6 +2171,7 @@ const ROOMS = [
   { id: 'survey',       type: 'feud' },          // at nine, on the carpet, playing along with Monty Silver's survey show
   { id: 'mmo',          type: 'mmo' },           // FriendScape: a memory from his teens, one cracker and one newbie
   { id: 'warmup',       type: 'cue' },           // at nineteen, the kid with the signs at Monty Silver's show
+  { id: 'cuecards',     type: 'cards' },         // five minutes before The Pilot: his opening, dropped down the basement stairs
   { id: 'pilot',        type: 'wheel' },         // the first night of his first show, at twenty-two: a pizza-box prize wheel
   { id: 'bigboard',     type: 'match' },         // the thousandth show: six prizes on a board, and what each one cost
   { id: 'rerun',        type: 'diff' },          // the first show and the thousandth, side by side: what changed
@@ -2278,7 +2324,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, surveyStrikes: 0, snowballs: 0, detours: 0, route: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, surveyStrikes: 0, snowballs: 0, detours: 0, route: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -2325,7 +2371,7 @@ function show(){
   screenFor(S.phase)();
 }
 function newRun(){
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, surveyStrikes: 0, snowballs: 0, detours: 0, route: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, surveyStrikes: 0, snowballs: 0, detours: 0, route: null, debug: !!S.debug };
   show();
 }
 
@@ -3390,6 +3436,97 @@ function pilotWheel(angle){
   for (let i = 0; i < n; i++){ const [px, py] = xy(i * step + step / 2, r - 1.5); s += `<circle cx="${px}" cy="${py}" r=".9" fill="#f3efe2"/>`; }   // the pegs
   return s + `<circle cx="${x}" cy="${y}" r="3.2" fill="#8d93ad"/><circle cx="${x}" cy="${y}" r="1.4" fill="#f3efe2"/></g>`;
 }
+/* --- Cards: Five Minutes to Air, right before The Pilot. Regis at twenty-two drops the six index
+   cards with his opening on them down the church basement's stairs. Tap them back into order: the
+   right card is read out to the folding chairs with its "read." line in [cuecards], and a card picked
+   too soon gets its "early." line and stays on the floor. The wall clock ticks on a minute for each
+   card picked up, and reaches eight o'clock with the last one. S.cue keeps how many were read too soon. */
+const CUE = {
+  cards: ['hello', 'name', 'place', 'prizes', 'wheel', 'meet'],                       // the right order
+  spots: { hello: [104, 91, -8], name: [36, 86, 6], place: [129, 78, 4], prizes: [84, 82, -5], wheel: [146, 92, 9], meet: [22, 61, -4] }   // where each lands: x, y, tilt
+};
+function cueSvg(st){
+  let s = svgRect(0, 0, 160, 68, '#6b4a2e');                                        // the same wood panelling as The Pilot
+  for (let px = 0; px < 160; px += 8) s += svgRect(px, 0, 1, 68, '#5a3d25') + svgRect(px + 1, 0, 1, 68, '#7a5636');
+  s += svgRect(0, 66, 160, 2, '#3e2a19') + svgRect(0, 68, 160, 32, '#bdb6a1');
+  for (let ty = 68; ty < 100; ty += 6) for (let tx = (ty / 6) % 2 ? 0 : 10; tx < 160; tx += 20) s += svgRect(tx, ty, 10, 6, '#a39d8a');
+  // the doorway at the top of the stairs, with the hall light behind it, and the stairs down
+  s += svgRect(2, 2, 18, 30, '#3e2a19') + svgRect(4, 4, 14, 28, '#ffe9a8') + svgRect(4, 4, 14, 28, 'rgba(255,209,102,.4)');
+  for (let i = 0; i < 6; i++){
+    const x = 14 + i * 6, y = 32 + i * 6;
+    s += svgRect(x, y, 6, 68 - y, '#7a5636') + svgRect(x, y, 6, 1.5, '#c9a26b') + svgRect(x, y + 1.5, 1, 68 - y - 1.5, '#5a3d25');
+  }
+  s += svgRect(14, 24, 1.5, 10, '#c9a26b');
+  for (let i = 0; i < 6; i++) s += svgRect(14 + i * 6 + 2.5, 24 + i * 6, 1, 8, '#c9a26b');
+  s += `<line x1="14.7" y1="24" x2="50" y2="60" stroke="#e2c08c" stroke-width="1.2"/>`;                  // the rail
+  // the clock: five to eight and counting, one minute for each card back in order
+  const m = 54 + st.got.length, ma = m / 60 * 2 * Math.PI, ha = (7 + m / 60) / 12 * 2 * Math.PI;
+  s += svgDisc(66, 14, 7, '#3e2a19') + svgDisc(66, 14, 6, '#f3efe2');
+  for (let k = 0; k < 12; k++) s += svgRect(66 + 5 * Math.sin(k * Math.PI / 6) - .4, 14 - 5 * Math.cos(k * Math.PI / 6) - .4, .8, .8, '#8d93ad');
+  s += `<line x1="66" y1="14" x2="${(66 + 3.2 * Math.sin(ha)).toFixed(2)}" y2="${(14 - 3.2 * Math.cos(ha)).toFixed(2)}" stroke="#1b1e33" stroke-width="1"/>`;
+  s += `<line x1="66" y1="14" x2="${(66 + 4.8 * Math.sin(ma)).toFixed(2)}" y2="${(14 - 4.8 * Math.cos(ma)).toFixed(2)}" stroke="#e5546a" stroke-width=".6"/>`;
+  // ON AIR, not yet lit, and the bedsheet banner still rolled up on the floor
+  s += svgRect(141, 5, 16, 8, '#1b1e33') + svgRect(142, 6, 14, 6, '#3a2232') + svgText(149, 11, 4, '#5a3d4a', 'ON AIR');
+  s += svgRect(78, 63, 40, 4, '#efe8d6') + svgRect(78, 63, 40, 1, '#cfc6ae') + svgDisc(118, 65, 2, '#d9d0b8');
+  // the folding chairs, set out in a row
+  for (const x of [80, 94, 108, 122]) s += svgRect(x + 1, 44, 1, 22, '#6b7290') + svgRect(x + 8, 44, 1, 22, '#6b7290') + svgRect(x + 1, 44, 8, 4, '#8d93ad') + svgRect(x, 54, 10, 2, '#8d93ad') + svgRect(x + 2, 56, 1, 10, '#6b7290') + svgRect(x + 7, 56, 1, 10, '#6b7290');
+  // the coffee urn in the corner, on a card table: tonight's sponsor
+  s += svgRect(138, 52, 18, 2, '#5a6a8a') + svgRect(139, 54, 1, 12, '#3a3f5c') + svgRect(154, 54, 1, 12, '#3a3f5c');
+  s += svgRect(142, 36, 10, 16, '#c9cfdf') + svgRect(142, 36, 2, 16, '#e9edf5') + svgRect(141, 35, 12, 2, '#8d93ad') + svgRect(146, 33, 2, 2, '#8d93ad') + svgRect(146, 47, 3, 1.5, '#1b1e33') + svgRect(150, 49, 3, 3, '#f3efe2');
+  // the cards still on the floor: white index cards with a red line along the top
+  CUE.cards.forEach(id => {
+    if (st.got.includes(id)) return;
+    const [x, y, r] = CUE.spots[id];
+    s += `<g transform="rotate(${r} ${x + 4} ${y + 2.5})">` + svgRect(x, y, 8, 5, '#ffffff') + svgRect(x, y + .8, 8, .5, '#e5546a') + svgRect(x + 1, y + 2.2, 6, .3, '#9fb6dc') + svgRect(x + 1, y + 3.4, 5, .3, '#9fb6dc') + '</g>';
+  });
+  // young Regis at the foot of the stairs, and the cards he has back, in his hand
+  s += svgSprite(54, 50, 1.5, HOST, PILOT_REGIS);
+  if (st.got.length) s += svgRect(52, 75, 5, 3.5, '#ffffff') + svgRect(52, 75.6, 5, .4, '#e5546a') + svgRect(52, 75 + 3.5, 5, Math.min(st.got.length, 6) * .25, '#cfc6ae');
+  return svgScene(esc(words(st.done ? 'cuecards.picture.done' : 'cuecards.picture')), s);
+}
+GAMES.cards = (t, ui) => {
+  const order = CUE.cards.slice();
+  for (let i = order.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  const st = { got: [], done: false };
+  let early = 0;
+  const draw = () => drawScene(ui, cueSvg(st), [], () => {});
+  const buttons = () => {
+    ui.controls(`<div class="choices choices--two">${order.map((k, i) =>
+      `<button class="btn btn--alt" type="button" data-k="${k}"${st.got.includes(k) ? ' disabled' : ''}><span class="num">${i + 1}</span>${esc(words('cuecards.card.' + k))}</button>`).join('')}</div><p class="muted">${words('cuecards.keys')}</p>`);
+    document.querySelectorAll('#controls [data-k]').forEach(b => { b.onclick = () => pick(b.dataset.k); });
+    onKey = e => { const n = +e.key; if (n >= 1 && n <= order.length) pick(order[n - 1]); };
+    focus($('#controls [data-k]:not([disabled])'));
+  };
+  const pick = k => {
+    if (st.got.includes(k)) return;
+    const next = CUE.cards[st.got.length];
+    if (k === next){
+      st.got.push(k); draw(); ui.say(words('cuecards.read.' + k));
+      if (st.got.length === CUE.cards.length) return end();
+    } else {
+      early++;
+      ui.say(words('cuecards.early.' + k));
+      sayMore($('#dialog'), words('cuecards.after', { card: words('cuecards.card.' + CUE.cards[CUE.cards.indexOf(k) - 1]) }));
+    }
+    buttons();
+  };
+  const end = () => {
+    onKey = null; S.cue = early;
+    ui.controls(`<button class="btn" id="cmore" type="button">${words('cuecards.more')}</button>`);
+    $('#cmore').onclick = () => {
+      st.done = true; draw();
+      ui.finish(words('cuecards.done') + ' ' + (early ? plural('cuecards.mixed', early) : words('cuecards.clean')));
+      sayMore($('#dialog'), words('cuecards.call'));
+    };
+    focus($('#cmore'));
+  };
+  draw();
+  ui.say(t.story);
+  ui.controls(`<button class="btn" id="cgo" type="button">${words('cuecards.start')}</button>`);
+  $('#cgo').onclick = () => { ui.say(words('cuecards.ask')); buttons(); };
+  focus($('#cgo'));
+};
+
 function pilotSvg(angle, who, on){
   const { x, y, r } = PILOT.wheel;
   let s = svgRect(0, 0, 160, 68, '#6b4a2e');                                        // wood panelling
@@ -3513,7 +3650,7 @@ GAMES.wheel = (t, ui) => {
   cleanup = () => removeEventListener('keyup', onUp);
   state = 'intro';
   draw();
-  ui.say(t.story);
+  ui.say(S.cue != null ? words('pilot.story.cards') : t.story);   // after Five Minutes to Air, he's already down the stairs
   if (S.warmup != null) sayMore($('#dialog'), words(S.warmup >= WARMUP.great ? 'pilot.signs.read' : 'pilot.signs.learn'));   // after The Warm-Up: nobody holds up signs down here
   ui.controls(`<button class="btn" id="pgo">${words('pilot.start')}</button>`);
   $('#pgo').onclick = () => up(0);

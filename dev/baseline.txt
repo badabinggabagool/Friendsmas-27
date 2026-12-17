@@ -465,8 +465,8 @@ warmup mixed 5: Monty SilverThat is... correct!The room laughs. Nothing funny wa
 warmup mixed 6: Monty SilverAnd that's all the time we have. Drive home safe, and be kind to somebody.The room laughs. Nothing funny was said. Monty waits it out like weather.
 warmup mixed ending: The floor manager takes the signs back. "Not bad. You keep watching the wrong face. Watch theirs." On his way past, Monty claps you on the shoulder. "You've got a face for this, kid. Somebody ought to put it on camera."
 warmup mixed ending controls: Continue
-pilot after the warm-up, four right: Years pass again. You're twenty-two, in a church basement that smells like coffee, and a camera with a red light is pointed at you. It's the first night of your very first show. The prize wheel is a pizza box on a broom handle. You painted it yourself.Nobody down here holds up signs. You'll have to watch the folding chairs yourself, like the floor manager said.
-pilot after the warm-up, six right: Years pass again. You're twenty-two, in a church basement that smells like coffee, and a camera with a red light is pointed at you. It's the first night of your very first show. The prize wheel is a pizza box on a broom handle. You painted it yourself.Nobody down here holds up signs. You don't need them. You watch the folding chairs.
+pilot after the warm-up and the cue cards, four right: Thirty seconds later, a camera with a red light is pointed at you, and the basement smells like coffee. It's the first night of your very first show. The prize wheel is a pizza box on a broom handle. You painted it yourself.Nobody down here holds up signs. You'll have to watch the folding chairs yourself, like the floor manager said.
+pilot after the warm-up and the cue cards, six right: Thirty seconds later, a camera with a red light is pointed at you, and the basement smells like coffee. It's the first night of your very first show. The prize wheel is a pizza box on a broom handle. You painted it yourself.Nobody down here holds up signs. You don't need them. You watch the folding chairs.
 warmup start, after Ask a Hundred: A few years on. You're nineteen, in a borrowed blazer, crouched just out of shot at somebody else's game show with an armful of signs. The host is Monty Silver, a legend with silver hair. Your whole job is to tell four hundred people what to feel, and when. You know his show by heart. You used to answer his questions from the living-room carpet, and say his sign-off into a hairbrush.
 rerun title: The Rerun
 rerun eyebrow: Spot the difference
@@ -494,6 +494,62 @@ rerun kept first: You take the church basement. The label is in your own handwri
 rerun kept first, S.tape: first
 rerun kept last: You take the thousandth show. It's heavier than it looks. You leave the basement in the machine.
 rerun found audience after the pilot: Five folding chairs in the first one, and everybody in them is leaning in. A whole country in the second, and you can't make out a single face. Except one, way at the back, in her good cardigan. Mrs. Abernathy. She's in both.
+cuecards title: Five Minutes to Air
+cuecards eyebrow: Put them in order
+cuecards say: Years pass again. You're twenty-two, at the top of the stairs down to a church basement, five minutes before your very first show goes on the air. Your opening is written on six index cards. You miss the bottom step, and the cards go everywhere.
+cuecards controls: Pick them up
+cuecards scene: ON AIR
+cuecards start: Years pass again. You're twenty-two, at the top of the stairs down to a church basement, five minutes before your very first show goes on the air. Your opening is written on six index cards. You miss the bottom step, and the cards go everywhere.
+cuecards start controls: Pick them up
+cuecards ask: Which card comes first?
+cuecards controls: 1WHO I AM2MEET THEM3WHERE WE ARE4THE WHEEL5HELLO!6THE PRIZESTap the card that comes next, or press 1 to 6.
+cuecards clean hello: RegisGood evening, and welcome to the very first show!
+cuecards clean name: RegisI'm your host, Regis. Yes, that's my real name. My mother says it's a strong name for a host.
+cuecards clean place: RegisWe're coming to you live from a church basement. Tonight's show is brought to you by the coffee urn in the corner.
+cuecards clean prizes: RegisWe've got some fabulous prizes tonight. I know, because I made them myself.
+cuecards clean wheel: RegisAnd it all comes down to the wheel. Every spin wins something. I checked.
+cuecards clean meet: RegisSo let's meet tonight's contestants!
+cuecards clean ending: Six cards, back in order, back in your hand. You never read one out of order. Your hands are shaking anyway.Your roommate, who is also tonight's floor manager, leans over the stair rail: "Thirty seconds! And your tie's on crooked."
+cuecards clean S.cue: 0
+cuecards end title: Five Minutes to Air
+cuecards end eyebrow: Put them in order
+cuecards end say: Six cards, back in order, back in your hand. You never read one out of order. Your hands are shaking anyway.Your roommate, who is also tonight's floor manager, leans over the stair rail: "Thirty seconds! And your tie's on crooked."
+cuecards end controls: Continue
+cuecards end scene: ON AIR
+cuecards ending controls: Continue
+cuecards backwards meet: You read it to the folding chairs: "Let's meet tonight's contestants!" Then what are they playing on? The wheel comes first.The card that says THE WHEEL comes right before it.
+cuecards backwards wheel: You read it to the folding chairs: "It all comes down to the wheel!" Down to the wheel for what? You haven't said a word about the prizes.The card that says THE PRIZES comes right before it.
+cuecards backwards prizes: You read it to the folding chairs: "Fabulous prizes tonight!" Nobody has told them where they are yet.The card that says WHERE WE ARE comes right before it.
+cuecards backwards place: You read it to the folding chairs: "Live from a church basement!" They don't even know who you are yet.The card that says WHO I AM comes right before it.
+cuecards backwards name: You read it to the folding chairs: "I'm your host, Regis." It sounds like you walked in without saying hello.The card that says HELLO! comes right before it.
+cuecards backwards hello: RegisGood evening, and welcome to the very first show!
+cuecards backwards meet: You read it to the folding chairs: "Let's meet tonight's contestants!" Then what are they playing on? The wheel comes first.The card that says THE WHEEL comes right before it.
+cuecards backwards wheel: You read it to the folding chairs: "It all comes down to the wheel!" Down to the wheel for what? You haven't said a word about the prizes.The card that says THE PRIZES comes right before it.
+cuecards backwards prizes: You read it to the folding chairs: "Fabulous prizes tonight!" Nobody has told them where they are yet.The card that says WHERE WE ARE comes right before it.
+cuecards backwards place: You read it to the folding chairs: "Live from a church basement!" They don't even know who you are yet.The card that says WHO I AM comes right before it.
+cuecards backwards name: RegisI'm your host, Regis. Yes, that's my real name. My mother says it's a strong name for a host.
+cuecards backwards meet: You read it to the folding chairs: "Let's meet tonight's contestants!" Then what are they playing on? The wheel comes first.The card that says THE WHEEL comes right before it.
+cuecards backwards wheel: You read it to the folding chairs: "It all comes down to the wheel!" Down to the wheel for what? You haven't said a word about the prizes.The card that says THE PRIZES comes right before it.
+cuecards backwards prizes: You read it to the folding chairs: "Fabulous prizes tonight!" Nobody has told them where they are yet.The card that says WHERE WE ARE comes right before it.
+cuecards backwards place: RegisWe're coming to you live from a church basement. Tonight's show is brought to you by the coffee urn in the corner.
+cuecards backwards meet: You read it to the folding chairs: "Let's meet tonight's contestants!" Then what are they playing on? The wheel comes first.The card that says THE WHEEL comes right before it.
+cuecards backwards wheel: You read it to the folding chairs: "It all comes down to the wheel!" Down to the wheel for what? You haven't said a word about the prizes.The card that says THE PRIZES comes right before it.
+cuecards backwards prizes: RegisWe've got some fabulous prizes tonight. I know, because I made them myself.
+cuecards backwards meet: You read it to the folding chairs: "Let's meet tonight's contestants!" Then what are they playing on? The wheel comes first.The card that says THE WHEEL comes right before it.
+cuecards backwards wheel: RegisAnd it all comes down to the wheel. Every spin wins something. I checked.
+cuecards backwards meet: RegisSo let's meet tonight's contestants!
+cuecards backwards ending: Six cards, back in order, back in your hand. You read 15 cards out of order to the folding chairs. They won't tell anyone.Your roommate, who is also tonight's floor manager, leans over the stair rail: "Thirty seconds! And your tie's on crooked."
+cuecards backwards S.cue: 15
+cuecards one early name: You read it to the folding chairs: "I'm your host, Regis." It sounds like you walked in without saying hello.The card that says HELLO! comes right before it.
+cuecards one early hello: RegisGood evening, and welcome to the very first show!
+cuecards one early name: RegisI'm your host, Regis. Yes, that's my real name. My mother says it's a strong name for a host.
+cuecards one early place: RegisWe're coming to you live from a church basement. Tonight's show is brought to you by the coffee urn in the corner.
+cuecards one early prizes: RegisWe've got some fabulous prizes tonight. I know, because I made them myself.
+cuecards one early wheel: RegisAnd it all comes down to the wheel. Every spin wins something. I checked.
+cuecards one early meet: RegisSo let's meet tonight's contestants!
+cuecards one early ending: Six cards, back in order, back in your hand. You read one card out of order to the folding chairs. They won't tell anyone.Your roommate, who is also tonight's floor manager, leans over the stair rail: "Thirty seconds! And your tie's on crooked."
+cuecards one early S.cue: 1
+pilot after the cue cards: Thirty seconds later, a camera with a red light is pointed at you, and the basement smells like coffee. It's the first night of your very first show. The prize wheel is a pizza box on a broom handle. You painted it yourself.
 pilot title: The Pilot
 pilot eyebrow: Prize wheel
 pilot say: Years pass again. You're twenty-two, in a church basement that smells like coffee, and a camera with a red light is pointed at you. It's the first night of your very first show. The prize wheel is a pizza box on a broom handle. You painted it yourself.

@@ -230,6 +230,8 @@ module.exports = async function harvest(browser, file) {
     await play('one strike', [decoys[0]].concat(board));
   });
 
+  // play Five Minutes to Air straight through, from its first screen to The Pilot
+  const cueThrough = async () => { await p.click('#cgo'); for (const k of await p.evaluate(() => CUE.cards)) await p.click(`#controls [data-k=${k}]`); await p.click('#cmore'); await p.click('#next'); };
   await section('warmup', async () => {
     // The Warm-Up: every sign right, then every sign wrong, then a mixed show for the middle ending
     const cues = await p.evaluate(() => wordList('warmup.cue')), signs = await p.evaluate(() => WARMUP.signs);
@@ -248,10 +250,10 @@ module.exports = async function harvest(browser, file) {
     await play('wrong', i => signs[(signs.indexOf(cues[i]) + 1) % signs.length]);
     await play('mixed', i => i < 4 ? cues[i] : signs[(signs.indexOf(cues[i]) + 1) % signs.length]);
     // The Pilot remembers the signs: go on from the mixed show (four right), then from a perfect one
-    await p.click('#next'); await p.waitForTimeout(120); rec('pilot after the warm-up, four right', await dlg());
+    await p.click('#next'); await cueThrough(); await p.waitForTimeout(120); rec('pilot after the warm-up and the cue cards, four right', await dlg());
     await jump('warmup'); await p.click('#wgo');
     for (const k of cues){ await p.click(`#controls [data-k=${k}]`); await p.click('#wmore'); }
-    await p.click('#next'); await p.waitForTimeout(120); rec('pilot after the warm-up, six right', await dlg());
+    await p.click('#next'); await cueThrough(); await p.waitForTimeout(120); rec('pilot after the warm-up and the cue cards, six right', await dlg());
     await jump('warmup'); await p.evaluate(() => { S.survey = 38; go('play'); }); rec('warmup start, after Ask a Hundred', await dlg());
   });
   await section('rerun', async () => {
@@ -273,6 +275,23 @@ module.exports = async function harvest(browser, file) {
     await jump('rerun'); await p.evaluate(() => { S.pilot = [{}, {}, {}]; });
     await p.evaluate(() => document.querySelector('[data-hot=audience]').click()); await p.waitForTimeout(30);
     rec('rerun found audience after the pilot', await dlg());
+  });
+  await section('cuecards', async () => {
+    // Five Minutes to Air: in order, then backwards (every card too soon once), then one card too soon
+    const cards = await p.evaluate(() => CUE.cards);
+    const play = async (name, picks) => {
+      await jump('cuecards'); if (name === 'clean') { await snap('cuecards'); rec('cuecards start', await dlg()); rec('cuecards start controls', await ctl()); }
+      await p.click('#cgo'); if (name === 'clean') { rec('cuecards ask', await dlg()); rec('cuecards controls', await ctl()); }
+      for (const k of picks){ await p.click(`#controls [data-k=${k}]`); rec(`cuecards ${name} ${k}`, await dlg()); }
+      await p.click('#cmore'); rec(`cuecards ${name} ending`, await dlg()); rec(`cuecards ${name} S.cue`, await p.evaluate(() => S.cue));
+      if (name === 'clean') { await snap('cuecards end'); rec('cuecards ending controls', await ctl()); }
+    };
+    await play('clean', cards);
+    const back = []; for (let i = 0; i < cards.length; i++) back.push(...cards.slice(i).reverse());
+    await play('backwards', back);
+    await play('one early', [cards[1]].concat(cards));
+    // The Pilot right after: he's already down the stairs
+    await p.click('#next'); rec('pilot after the cue cards', await dlg());
   });
   await section('pilot', async () => {
     // The Pilot: each spin is aimed at one wedge by working out the power that stops it there

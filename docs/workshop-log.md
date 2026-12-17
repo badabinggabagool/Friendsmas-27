@@ -1048,3 +1048,21 @@ HUNDRED, in gold on red, like a real game show's board.
 title in script.js, so renaming the show renames the board.
 
 **How to change it.** `title` in `[survey]` of script.js; the board is drawn in `surveySvg()`.
+
+## Round 71: new room, Five Minutes to Air
+
+**What changed.** A new room right before The Pilot. Regis is twenty-two, five minutes from his
+very first show, and he drops the six index cards with his opening down the church basement's
+stairs. You put them back in order: hello, who he is, where we are, the prizes, the wheel, then
+meeting the contestants. The right card gets read out loud; a card picked too soon gets read to
+the empty folding chairs, with a hint about which card goes before it. The clock on the wall moves
+from five to eight to eight o'clock as the cards come back, and the coffee urn from his opening joke
+is in the corner. Then his roommate calls "Thirty seconds!", and The Pilot starts thirty seconds
+later instead of "years later".
+
+**Why.** It's a new kind of game for the party (putting things in order, which a whole room can
+argue about), and it makes the Pilot's opening night feel like a real night with nerves in it.
+Nothing is lost by a wrong pick, so nobody gets stuck.
+
+**How to change it.** The words are in `[cuecards]` in script.js, and The Pilot's `story.cards`.
+The order and where the cards land are in `CUE` in index.html; the picture is `cueSvg()`.

@@ -850,6 +850,49 @@ end.bad: The floor manager takes the signs back, one at a time. "Never mind Mont
 # Always last.
 farewell: On his way past, Monty claps you on the shoulder. "You've got a face for this, kid. Somebody ought to put it on camera."
 
+[cuecards]
+# Right before The Pilot: Regis at twenty-two, five minutes before his very first show, drops the
+# six index cards with his opening on them down the church basement's stairs. Put them back in
+# order: the right card is read out with its "read." line. A card picked too soon gets its "early."
+# line (the card just before it is always still on the floor then), and "after" names that card.
+# The order is in CUE in index.html; the picture is drawn by cueSvg().
+kind: Put them in order
+title: Five Minutes to Air
+story: Years pass again. You're twenty-two, at the top of the stairs down to a church basement, five minutes before your very first show goes on the air. Your opening is written on six index cards. You miss the bottom step, and the cards go everywhere.
+start: Pick them up
+ask: Which card comes first?
+keys: Tap the card that comes next, or press 1 to 6.
+more: ...
+# What is written on each card, in the right order. Keep them short.
+card.hello: HELLO!
+card.name: WHO I AM
+card.place: WHERE WE ARE
+card.prizes: THE PRIZES
+card.wheel: THE WHEEL
+card.meet: MEET THEM
+read.hello: regis: Good evening, and welcome to the very first show!
+read.name: regis: I'm your host, Regis. Yes, that's my real name. My mother says it's a strong name for a host.
+read.place: regis: We're coming to you live from a church basement. Tonight's show is brought to you by the coffee urn in the corner.
+read.prizes: regis: We've got some fabulous prizes tonight. I know, because I made them myself.
+read.wheel: regis: And it all comes down to the wheel. Every spin wins something. I checked.
+read.meet: regis: So let's meet tonight's contestants!
+# Read too soon. The first card is never too soon, so it has none.
+early.name: You read it to the folding chairs: "I'm your host, Regis." It sounds like you walked in without saying hello.
+early.place: You read it to the folding chairs: "Live from a church basement!" They don't even know who you are yet.
+early.prizes: You read it to the folding chairs: "Fabulous prizes tonight!" Nobody has told them where they are yet.
+early.wheel: You read it to the folding chairs: "It all comes down to the wheel!" Down to the wheel for what? You haven't said a word about the prizes.
+early.meet: You read it to the folding chairs: "Let's meet tonight's contestants!" Then what are they playing on? The wheel comes first.
+after: The card that says {card} comes right before it.
+# The ending: "done", then "clean" if nothing was read too soon, or "mixed" with how many were.
+# Then "call", from the top of the stairs.
+done: Six cards, back in order, back in your hand.
+clean: You never read one out of order. Your hands are shaking anyway.
+mixed: You read {n} cards out of order to the folding chairs. They won't tell anyone.
+mixed.one: You read one card out of order to the folding chairs. They won't tell anyone.
+call: Your roommate, who is also tonight's floor manager, leans over the stair rail: "Thirty seconds! And your tie's on crooked."
+picture: A church basement before a show: wooden stairs down from a lit doorway, a row of folding chairs, a coffee urn in the corner, a clock at five to eight, and six index cards scattered across the floor around a young host in a brown suit
+picture.done: The same basement at eight o'clock, with every index card picked up and back in the young host's hand
+
 [pilot]
 # Right after FriendScape: Regis at twenty-two, hosting the first night of his very first show on a
 # local cable channel, in a church basement. It's the storybook's mirror: who he was before the
@@ -862,6 +905,8 @@ story: Years pass again. You're twenty-two, in a church basement that smells lik
 # After the story, only if Regis held up the signs in The Warm-Up: "read" if five or more were right, "learn" if not.
 signs.read: Nobody down here holds up signs. You don't need them. You watch the folding chairs.
 signs.learn: Nobody down here holds up signs. You'll have to watch the folding chairs yourself, like the floor manager said.
+# After Five Minutes to Air, this comes instead of "story": he's already down the stairs.
+story.cards: Thirty seconds later, a camera with a red light is pointed at you, and the basement smells like coffee. It's the first night of your very first show. The prize wheel is a pizza box on a broom handle. You painted it yourself.
 start: Roll camera
 banner: SPIN TO WIN!
 # What the picture shows, for screen readers: while the camera rolls, and after.
