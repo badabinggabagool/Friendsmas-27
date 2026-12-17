@@ -287,6 +287,8 @@ input::placeholder{color:#7482b8}
 /* small moving touches inside scenes: twinkling stars, a stirring dust sheet, a candle, snores, steam, jingling icicles */
 .twinkle{animation:twinkle 1.6s steps(2) infinite}
 .peek{animation:peek 5s steps(1) infinite}
+.snowfall{animation:snowfall 14s steps(140) infinite}
+@keyframes snowfall{to{transform:translate(-6px,100px)}}
 @keyframes peek{0%,78%{transform:none}80%,92%{transform:translateY(2px)}}
 @keyframes twinkle{50%{opacity:.4}}
 .stir{animation:stir 1.3s steps(2) infinite;transform-box:fill-box;transform-origin:50% 0}
@@ -299,7 +301,7 @@ input::placeholder{color:#7482b8}
 @keyframes jingle{50%{transform:translateX(1px)}}
 .steam{animation:steam 1.4s steps(2) infinite}
 @keyframes steam{50%{transform:translateY(-1px);opacity:.55}}
-@media (prefers-reduced-motion:reduce){.giftbtn.rattle .spr,.swirl,.flashin .room,.rain,.train,.neon,.twinkle,.peek,.stir,.flicker,.jingle,.steam{animation:none}.snore{animation:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.giftbtn.rattle .spr,.swirl,.flashin .room,.rain,.train,.neon,.twinkle,.peek,.snowfall,.stir,.flicker,.jingle,.steam{animation:none}.snore{animation:none;opacity:1}}
 @media (max-width:26rem){.btn{font-size:1.4rem}.art .host{width:3.8rem}.art .prize{width:3.6rem}.art .smoke{width:4rem}}
 .castleview{image-rendering:pixelated;image-rendering:crisp-edges;background:#2c2a4a}
 .stage--castle .roomwrap{width:min(100cqw - 8px,(100cqh - 8px)*1.78,60rem)}
@@ -1249,8 +1251,51 @@ GAMES.trivia = (t, ui) => {
 /* --- The Snowman Bouncer: a question with no wrong answer. The snowman asks money or love,
    Regis thinks it over, then you pick one and he lets you through. Each "option" line in
    [snowman] has a "reply" line, in the same order. Nothing is saved from the pick yet. --- */
+/* The bouncer's picture: a snowy night, the snowman in sunglasses with his guest list beside a
+   velvet rope, the frozen pond and the lights of the far side behind him, and Regis standing in
+   the hole he made when he landed. b.open drops the rope; b.look is the snowman lowering his
+   sunglasses to look at you. */
+const SNOWMAN_LOOK = SNOWMAN.map((row, i) => i === 5 ? '...wwwwwwww...' : i === 6 ? '...wwkwwkww...' : row);
+const outlined = (x, y, k, rows, pal, edge) => [[-1, 0], [1, 0], [0, -1], [0, 1]].map(([dx, dy]) =>
+  svgSprite(x + dx, y + dy, k, rows, Object.fromEntries(Object.keys(pal).map(c => [c, edge])))).join('') + svgSprite(x, y, k, rows, pal);
+const SNOWFLAKES = [[6, 4], [19, 30], [31, 12], [44, 41], [53, 2], [67, 23], [79, 47], [88, 9], [101, 33], [113, 18], [126, 44], [138, 6], [149, 27], [157, 14], [12, 52], [72, 58], [118, 62], [146, 55]];
+function snowmanSvg(b){
+  let s = svgRect(0, 0, 160, 56, '#0e1233') + svgRect(0, 30, 160, 26, '#121840') + svgRect(0, 44, 160, 12, '#171e4c');
+  [[12, 6], [40, 14], [63, 5], [97, 11], [121, 3], [150, 16], [28, 25], [84, 22], [138, 28]].forEach(([x, y]) => { s += svgRect(x, y, 1, 1, '#a9bfe6'); });
+  // the far side: a little house with every window lit, past the pond
+  const hx = 64;
+  s += svgRect(hx + 2, 44, 22, 11, '#232a5c') + svgRect(hx, 43, 26, 1, '#2e3672') + svgRect(hx + 4, 40, 18, 3, '#2e3672') + svgRect(hx + 8, 37, 10, 3, '#2e3672') + svgRect(hx + 17, 35, 3, 6, '#232a5c');
+  s += svgRect(hx + 5, 47, 4, 3, '#ffd98a') + svgRect(hx + 11, 47, 4, 3, '#ffd98a') + svgRect(hx + 17, 47, 4, 3, '#ffd98a') + svgRect(hx + 12, 51, 3, 4, '#ffb85c');
+  s += svgRect(hx, 46, 26, 8, '#ffd98a', .08) + svgRect(hx + 18, 31, 2, 2, '#8d93ad', .5) + svgRect(hx + 20, 27, 2, 2, '#8d93ad', .35) + svgRect(hx + 19, 23, 2, 2, '#8d93ad', .2);
+  // pines on the skyline
+  for (const [x, h] of [[2, 20], [50, 13], [96, 15], [108, 21], [146, 17]]) for (let i = 0; i < h; i += 3) s += svgRect(x + 4 - Math.floor(i / 3), 56 - h + i, 1 + Math.floor(i / 3) * 2, 3, '#0a2a2c');
+  // deep snow, the frozen pond on the far side, and a path past the rope to it
+  s += svgRect(0, 55, 160, 45, '#c7d3ea') + svgRect(0, 55, 160, 1, '#e3ebf7') + svgRect(54, 57, 46, 4, '#8fb3dc') + svgRect(56, 57, 42, 1, '#c8e2f7');
+  s += svgRect(60, 62, 34, 2, '#b3c2de') + svgRect(56, 66, 40, 2, '#b3c2de');
+  for (const [x, y, w] of [[0, 78, 30], [36, 84, 40], [120, 90, 40], [0, 94, 60], [86, 96, 34]]) s += svgRect(x, y, w, 2, '#e3ebf7') + svgRect(x + 2, y + 2, w - 4, 1, '#aebbd6');
+  // where Regis landed: a hole in the snow, and him standing in it
+  s += svgRect(10, 86, 40, 5, '#9eaecb') + svgRect(13, 85, 34, 1, '#9eaecb') + svgRect(8, 84, 6, 2, '#e3ebf7') + svgRect(46, 84, 6, 2, '#e3ebf7');
+  s += svgSprite(14, 38, 2, HOST, HOST_PAL) + svgRect(14, 87, 32, 3, '#9eaecb');
+  // the velvet rope on two brass posts, hooked up or dropped in the snow
+  for (const x of [60, 90]) s += svgRect(x, 64, 2, 20, '#ffd166') + svgRect(x - 1, 62, 4, 2, '#ffe08a') + svgRect(x - 2, 84, 6, 1, '#b8941f');
+  if (b.open) s += svgRect(62, 65, 1, 2, '#b3123a') + svgRect(63, 67, 1, 3, '#b3123a') + svgRect(64, 70, 1, 4, '#b3123a') + svgRect(65, 74, 1, 5, '#b3123a') + svgRect(66, 79, 1, 4, '#b3123a') + svgRect(67, 83, 9, 1, '#b3123a') + svgRect(76, 83, 2, 1, '#ffd166');
+  else [[62, 65], [67, 66], [72, 67], [78, 67], [83, 66], [88, 65]].forEach(([x, y], i, a) => { s += svgRect(x, y, (a[i + 1] ? a[i + 1][0] : 90) - x, 1, '#b3123a'); });
+  // the bouncer, with his guest list on a stick arm
+  s += svgRect(103, 69, 8, 1, '#6b4a2c') + svgRect(101, 67, 2, 2, '#6b4a2c');
+  s += svgRect(94, 60, 9, 12, '#8a5a2b') + svgRect(95, 62, 7, 9, '#f3efe2') + svgRect(97, 59, 3, 2, '#8d93ad');
+  for (let y = 63; y < 70; y += 2) s += svgRect(96, y, 5, 1, '#8d93ad');
+  s += svgRect(146, 64, 7, 1, '#6b4a2c') + svgRect(152, 61, 1, 3, '#6b4a2c') + svgRect(154, 62, 1, 2, '#6b4a2c');
+  s += outlined(104, 33, 3, b.look ? SNOWMAN_LOOK : SNOWMAN, PALETTE, '#3a4672') + svgRect(102, 87, 46, 3, '#9eaecb', .7);
+  // snow coming down, two copies stacked so it falls without a jump
+  const flakes = y0 => SNOWFLAKES.map(([x, y]) => svgRect(x, y + y0, 1, 1, '#ffffff', .8)).join('');
+  s += `<g class="snowfall">${flakes(0)}${flakes(-100)}</g>`;
+  return svgScene('Deep snow at night. A snowman in sunglasses with a clipboard guards a velvet rope; past it lie a frozen pond and a small house with its windows lit', s);
+}
+
 GAMES.bouncer = (t, ui) => {
-  ui.scene(spr(SNOWMAN, PALETTE, 'snowman'));
+  const b = { open: false, look: false };
+  const draw = () => ui.scene(`<div class="roombox"><div class="roomwrap pixel">${snowmanSvg(b)}</div></div>`);
+  draw();
   ui.say(t.story);
   ui.controls(`<button class="btn" id="more">${words('snowman.more')}</button>`);
   const ask = () => {
@@ -1258,7 +1303,7 @@ GAMES.bouncer = (t, ui) => {
     ui.say(words('snowman.think'));
     ui.controls(`<div class="options">${options.map((o, i) =>
       `<button class="btn btn--alt" data-i="${i}"><span class="num">${i + 1}</span>${esc(o)}</button>`).join('')}</div>`);
-    const pick = i => { onKey = null; ui.finish(replies[Math.min(i, replies.length - 1)]); };
+    const pick = i => { onKey = null; b.open = true; b.look = i === 1; draw(); ui.finish(replies[Math.min(i, replies.length - 1)]); };   // the rope drops; for the love, the sunglasses come down too
     document.querySelectorAll('.options .btn').forEach(b => { b.onclick = () => pick(+b.dataset.i); });
     onKey = e => { const n = +e.key; if (n >= 1 && n <= options.length) pick(n - 1); };
     focus($('.options .btn'));

@@ -136,3 +136,18 @@ familiar?" pay off, and it's a small reason to look closely at pictures that are
 **How to change it.** The four places are in `PEEK` near the top of the point-and-click code; the
 lines are `peek:` in `[shed]`, `[alley]`, `[portal]` and `[vault]`, and the four `seen:` lines in
 `[finale]`. Taking a `peek:` line out doesn't hide him, so move or delete the room in `PEEK` too.
+
+## Round 7: the Snowman Bouncer gets his night (Dec 17, 2026)
+
+**What changed.** The first real room after the Void was one small snowman sprite on an empty
+stage. Now it's a picture: deep snow under a starry sky with snow coming down, Regis standing in
+the hole he made when he landed, a velvet rope on two brass posts, and the snowman in his
+sunglasses beside it with a guest list on a clipboard. Past the rope you can see the frozen pond
+(the next room) and a little house with every window lit, which is where the night is headed.
+When Regis answers, the rope drops into the snow, and if he says "the love" the snowman lowers his
+sunglasses and you see his eyes, as the script already says he does.
+
+**Why.** It's the first room people play, and it sets up the next two: the pond and the lights on
+the far side are in the picture before they are in the story.
+
+**How to change it.** `snowmanSvg()` in index.html. Nothing in the script changed.
