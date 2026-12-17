@@ -361,10 +361,14 @@ parrot.final: The macaw leans down until its beak is almost touching your nose. 
 parrot.done: The macaw turns its back on you. It has said everything it came here to say.
 vine.name: Hanging vine
 vine: A thick vine hangs from the canopy, knotted into a loop at the bottom. It looks strong enough to hold a grown game show host.
-# After taking the statue, and the two buttons.
+# After taking the statue, and the two buttons (three, if you looked at the vine: see climb).
 take: You hear something moving in the leaves nearby. Something is coming. Do you run or wait for it to come?
 run: Run
 wait: Wait
+# A third button, only if you looked at the vine before taking the statue. It doesn't hold, and the
+# jaguar comes out just the same ([jaguar]).
+climb: Climb the vine
+climbed: You grab the knotted vine and climb. Halfway up, the knot comes undone. You slide all the way back down and land on your bottom in the leaves, face to face with whatever was coming.
 
 [jaguar]
 # If you wait: a jaguar bounds out of the leaves. It is drawn like a five-minute job in

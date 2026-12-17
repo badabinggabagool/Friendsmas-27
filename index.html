@@ -6296,8 +6296,8 @@ GAMES.jungle = (t, ui) => {
     tag.style.top = s.y / H * 100 + '%';
   };
   const spotsOff = () => { box.querySelectorAll('.jungle__hot').forEach(b => { b.hidden = true; }); point(null); };
-  const choose = list => {                               // two buttons, and the number keys pick them too
-    ui.controls(`<div class="choices choices--two">${list.map(([k, label], i) => `<button class="btn btn--alt" type="button" data-k="${k}"><span class="num">${i + 1}</span>${label}</button>`).join('')}</div>`);
+  const choose = list => {                               // two or three buttons, and the number keys pick them too
+    ui.controls(`<div class="choices choices--${list.length === 3 ? 'three' : 'two'}">${list.map(([k, label], i) => `<button class="btn btn--alt" type="button" data-k="${k}"><span class="num">${i + 1}</span>${label}</button>`).join('')}</div>`);
     const pick = k => { onKey = null; list.find(x => x[0] === k)[2](); };
     document.querySelectorAll('#controls [data-k]').forEach(b => { b.onclick = () => pick(b.dataset.k); });
     onKey = e => { const n = +e.key; if (n >= 1 && n <= list.length) pick(list[n - 1][0]); };
@@ -6318,17 +6318,25 @@ GAMES.jungle = (t, ui) => {
     if (still){ toLake(); return arrive(); }
     fade = { at: clock, swapped: false };               // dither to black, paint the lake while it is dark, then dither back in
   };
-  const meetJaguar = now => {
+  const meetJaguar = (now, lead) => {                  // lead: a line to say just before it appears
     if (!JAGUAR_ART) JAGUAR_ART = jaguarFrames();
     jag = { at: now || still ? -9 : clock + 0.9, petted: null, left: null };   // the leaves shake a moment longer, then out it comes
     setPan(-(380 / W * fw - fw / 2));                    // on a narrow screen, face it
     const ask = () => {
-      ui.say(words('jaguar.appear'));
+      ui.say((lead ? lead + ' ' : '') + words('jaguar.appear'));
       choose([['pet', words('jaguar.pet'), () => { jag.petted = clock; end(words('jaguar.petted')); }], ['leave', words('jaguar.leave'), () => { jag.left = clock; end(words('jaguar.left')); }]]);
     };
     if (now || still) ask(); else later(ask, 1700);
   };
   const wait = () => { step = 'jaguar'; ui.controls(''); meetJaguar(); };
+  /* If he looked at the vine before he took the statue, he can try to climb it. It doesn't hold:
+     he slides back down, right in front of the jaguar, and it plays on as if he had waited. */
+  let vined = false;
+  const climb = () => {
+    step = 'jaguar'; ui.controls('');
+    const line = words('jungle.climbed');
+    ui.say(line); meetJaguar(false, line);
+  };
   const take = () => {
     if (step !== 'look') return;
     statue = false; step = 'choice';
@@ -6338,7 +6346,7 @@ GAMES.jungle = (t, ui) => {
     poke = { id: 'idol', at: clock };
     rustle = clock;
     ui.say(words('jungle.take'));
-    choose([['run', words('jungle.run'), run], ['wait', words('jungle.wait'), wait]]);
+    choose([['run', words('jungle.run'), run], ['wait', words('jungle.wait'), wait]].concat(vined ? [['climb', words('jungle.climb'), climb]] : []));
   };
   /* The macaw has heard all about you: tap it again and it repeats what Regis said when he woke
      up in the truck, then asks the show's own question, and after that it has nothing more to say. */
@@ -6359,6 +6367,7 @@ GAMES.jungle = (t, ui) => {
     b.onclick = () => {
       if (id === 'idol') return take();
       poke = { id, at: clock };
+      if (id === 'vine') vined = true;
       ui.say(({ macaw: parrot, vine: () => words('jungle.vine') })[id]());
     };
   });

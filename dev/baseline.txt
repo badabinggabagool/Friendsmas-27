@@ -214,6 +214,9 @@ jaguar room controls: 1Pet it2Leave it alone
 jaguar room scene: 
 jaguar leave: You leave the jaguar alone. It stares at you without blinking as you back away, straight through the waterfall and into a stone ring humming with violet light.
 jaguar leave controls: Continue
+jungle take, looked at the vine, controls: 1Run2Wait3Climb the vine
+jungle climb: You grab the knotted vine and climb. Halfway up, the knot comes undone. You slide all the way back down and land on your bottom in the leaves, face to face with whatever was coming. A jaguar steps out of the leaves, the deadliest hunter in the jungle. Do you pet the jaguar or leave it alone?
+jungle climb controls: 1Pet it2Leave it alone
 lake title: Above the Lake
 lake eyebrow: Point and click
 lake say: You run until the trees open up, and skid to a stop at the edge of a cliff. Far below, a wide, still lake glitters in the late sun, and a stone ring glows violet under the water. You jump.

@@ -140,6 +140,11 @@ module.exports = async function harvest(browser, file) {
     await p.keyboard.press('1'); await p.waitForTimeout(60); rec('jaguar pet', await dlg()); rec('jaguar pet controls', await ctl());
     await jump('jaguar'); await p.waitForTimeout(100); await snap('jaguar room');
     await p.keyboard.press('2'); await p.waitForTimeout(60); rec('jaguar leave', await dlg()); rec('jaguar leave controls', await ctl());
+    // looked at the vine first: a third button, and the vine doesn't hold
+    await jump('jungle'); await p.waitForTimeout(100);
+    await p.click('.jungle__hot[data-hot="vine"]'); await p.click('.jungle__hot[data-hot="idol"]'); await p.waitForTimeout(60);
+    rec('jungle take, looked at the vine, controls', await ctl());
+    await p.keyboard.press('3'); await p.waitForTimeout(60); rec('jungle climb', await dlg()); rec('jungle climb controls', await ctl());
     await jump('jungle'); await p.waitForTimeout(100);
     await p.click('.jungle__hot[data-hot="idol"]'); await p.keyboard.press('1'); await p.waitForTimeout(60);
     await snap('lake'); await hud('lake');

@@ -733,3 +733,17 @@ the commercial. The club now sets all of that up instead of only knocking Regis 
 
 **How to change it.** `CLUB_HOTS`, `BAR_DANCER` and `clubSvg()` in index.html, and the `look.`
 lines in `[club]` in script.js.
+
+## Round 47: the vine doesn't hold
+
+**What changed.** In the jungle, the vine has always said it "looks strong enough to hold a grown
+game show host", but nothing ever came of it. Now, if you looked at the vine before taking the
+statue, a third button joins Run and Wait: Climb the vine. Halfway up, the knot comes undone, and
+Regis slides back down onto his bottom, face to face with the jaguar. From there it plays on as if
+he had waited.
+
+**Why.** The vine was a promise the room never kept. Now it pays off, as a joke on the line that
+set it up, without adding a new ending to keep track of.
+
+**How to change it.** `climb` and `vined` in the jungle's code in index.html, and `climb` and
+`climbed` in `[jungle]` in script.js.
