@@ -832,6 +832,7 @@ name.trophy: Trophy
 # What the picture shows, for screen readers: while you play, and once the board is clear.
 picture: A glitzy TV studio: Regis at a gold podium marked 1000, under a spotlight, beside a big board of twelve numbered tiles, with the audience in the dark
 picture.won: The same studio with every prize on the board turned over and the lights round it flashing
+picture.fan: The same studio with every prize turned over, the lights flashing, and one old woman in a cardigan lit up at the back of the audience
 # A miss turns the tiles back over. These take turns.
 miss: No match. The tiles flip back over.
 miss: The audience groans, right on cue.
@@ -843,6 +844,8 @@ tv: A big-screen TV! You watched yourself on it that Christmas, alone, in a very
 watch: A solid gold watch! It kept perfect time. You were still late to everything that wasn't on a schedule.
 sofa: A whole new living room set! Eight chairs. Nobody ever came over to sit in them.
 trophy: The trophy! Best Host, five years running. You thanked everyone in the business. You forgot everybody else.
+# Then this, if you played The Pilot tonight: {name} is its first contestant.
+fan: Then a light finds one person, way at the back, still clapping. It's {name}, from your very first show, in her good cardigan. She came to all thousand. You never once looked up.
 done: The board is clear, and the lights go wild. You won everything on it. You turn round to tell somebody, and the stage is empty, the way it always was after the show. Every prize on that board was a night you spent here instead.
 
 [portal.again]

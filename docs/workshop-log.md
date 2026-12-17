@@ -504,3 +504,16 @@ the same as the Green Room's note and the Vault's trophy.
 
 **How to change it.** `list` and `list.label` in `[snowman]`. Its tap area is in `GAMES.bouncer`.
 
+## Round 31: one fan at the thousandth show (Dec 17, 2026)
+
+**What changed.** When the Big Board is clear and the stage is empty, a light now finds one person
+at the very back of the audience, still clapping: Mrs. Abernathy, the first contestant from The
+Pilot, in her good cardigan. "She came to all thousand. You never once looked up." She's drawn in
+the audience row, lit, and her name comes from The Pilot's first contestant.
+
+**Why.** It joins the two show rooms into one story, first night to thousandth, and gives the
+Big Board's empty stage a small answer: somebody was there all along, and he never looked.
+
+**How to change it.** `fan` in `[bigboard]` ({name} is The Pilot's first `name`). It only shows if
+The Pilot was played this run. Her picture is the end of `matchSvg()`.
+

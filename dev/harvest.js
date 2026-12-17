@@ -243,6 +243,12 @@ module.exports = async function harvest(browser, file) {
     rec('bigboard tiles after', await p.evaluate(() => [...document.querySelectorAll('.hot')].map(b => b.getAttribute('aria-label')).join(' | ')));
     rec('bigboard picture', await p.evaluate(() => document.querySelector('.roomwrap svg').getAttribute('aria-label')));
     rec('bigboard last controls', await ctl());
+    // after The Pilot, a light finds its first contestant in the audience
+    await jump('bigboard'); await p.evaluate(() => { S.pilot = wordList('pilot.name').map(name => ({ name, prize: 'a hug' })); MATCH.back = 50; });
+    const deck2 = await p.evaluate(() => matchDebug.deck);
+    for (const id of new Set(deck2)) for (let i = 0; i < 12; i++) if (deck2[i] === id) await p.click(`[data-hot=t${i}]`);
+    rec('bigboard after the pilot', await dlg());
+    rec('bigboard picture after the pilot', await p.evaluate(() => document.querySelector('.roomwrap svg').getAttribute('aria-label')));
   });
   await section('playroom', async () => {
     await jump('playroom'); await p.waitForTimeout(200); await snap('playroom');

@@ -1854,7 +1854,11 @@ function matchSvg(deck, up, done, won){
   });
   // the audience, out there in the dark
   for (let x = 2; x < 160; x += 9) s += svgDisc(x + 4, 96, 3, '#0b0718') + svgRect(x + 1, 97, 7, 3, '#0b0718');
-  return svgScene(won ? words('bigboard.picture.won') : words('bigboard.picture'), s);
+  // once the board is clear, a light finds the first contestant from The Pilot, still in her seat
+  const fan = won && (S.pilot || []).length === 3;
+  if (fan) s += svgRect(96, 84, 20, 16, '#fff6d8', .06) + svgRect(98, 86, 16, 14, '#fff6d8', .12) + svgRect(99, 88, 14, 12, '#170e2e')
+    + svgSprite(100, 89, 1, PILOT_PEOPLE[0].slice(0, 11), PILOT_PAL);
+  return svgScene(fan ? words('bigboard.picture.fan') : won ? words('bigboard.picture.won') : words('bigboard.picture'), s);
 }
 GAMES.match = (t, ui) => {
   const deck = MATCH.prizes.concat(MATCH.prizes);
@@ -1873,7 +1877,8 @@ GAMES.match = (t, ui) => {
     const [a, b] = [...up];
     if (deck[a] === deck[b]){
       up.clear(); done.add(a); done.add(b); draw();
-      if (done.size === deck.length) return ui.finish(words('bigboard.' + deck[a]) + ' ' + words('bigboard.done'));
+      if (done.size === deck.length) return ui.finish(words('bigboard.' + deck[a]) + ' ' + words('bigboard.done')
+        + ((S.pilot || []).length === 3 ? ' ' + words('bigboard.fan', { name: S.pilot[0].name }) : ''));   // only after The Pilot
       return ui.say(words('bigboard.' + deck[a]));
     }
     busy = true;
