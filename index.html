@@ -901,6 +901,7 @@ function screenCredits(){
   const row = text => { const [name, part = ''] = text.split(' | '); return `<p class="credit"><b>${esc(name)}</b><span>${esc(part)}</span></p>`; };
   const peeks = (S.peeked || []).length;
   const cast = wordList('credits.cast')
+    .concat(S.visited.includes('cave') ? words('credits.yeti.met') : words('credits.yeti.stranger'))
     .concat(S.goose ? words('credits.goose.bit') : words('credits.goose.slept'))
     .concat({ cat: [words('credits.cat')], pigeon: [words('credits.pigeon')] }[S.buddy] || [])
     .concat({ king: [words('credits.king')], drink: [words('credits.drink')] }[S.truck] || [])
@@ -4132,7 +4133,9 @@ GAMES.finale = (t, ui) => {
         + ({ keep: ' ' + words('finale.audience.tim.keep', { you: words('mmo.username') }), take: ' ' + words('finale.audience.tim.take') }[S.mmo] || '')
         + (S.items.includes('monkey') ? ' ' + words('finale.audience.monkey') : '')   // the jaguar remembers what you took from its jungle
         + ((S.pilot || []).length === 3 ? ' ' + words('finale.audience.pilot', { first: S.pilot[0].name, second: S.pilot[1].name, third: S.pilot[2].name }) : '');   // the first show's contestants
-      ask(words('finale.audience', { goose: S.goose ? words('finale.goose.bit') : words('finale.goose.slept') }) + buddy, poll);   // whether Regis woke it in the shed
+      const met = S.visited.includes('cave');   // the yeti only if the portal took Regis to the Ice Cave
+      ask(words('finale.audience', { yeti: met ? words('finale.yeti.met') : words('finale.yeti.stranger'),
+        goose: S.goose ? words('finale.goose.bit') : words('finale.goose.slept') }) + buddy, poll);   // and the goose, by whether Regis woke it in the shed
       return sayMore(box(), words('finale.audience.room'));
     }
     // phone a friend: one number, one call, then back to the question

@@ -1635,11 +1635,14 @@ fifty: The board hums, and two answers blink out. Two are left. A snowman asked 
 # Ask the audience: the house lights come up on everyone you met tonight. "poll" lines are their
 # votes in percent, one per option, in order. Then a line for whoever came with you, and a job for
 # the people in the real room.
-audience: The house lights come up. The audience is everyone you met tonight: the snowman bouncer, a yeti in pajamas, three snowmen from the fort, and the goose, {goose}. They vote.
+audience: The house lights come up. The audience is everyone you met tonight: the snowman bouncer, {yeti}, three snowmen from the fort, and the goose, {goose}. They vote.
 poll: 6
 poll: 3
 poll: 4
 poll: 87
+# {yeti} in that line: whether the portal took Regis to the Ice Cave, where the yeti was asleep.
+yeti.met: a yeti in pajamas
+yeti.stranger: a yeti in pajamas you have never met
 # {goose} in the line above: whether Regis woke the goose in the shed or let it sleep.
 goose.bit: who is still mad at you
 goose.slept: who slept through your whole visit to the shed and is somehow mad at you anyway
@@ -1712,7 +1715,9 @@ with: With
 # Always in the credits, in this order.
 cast: The Snowman Bouncer | at the rope
 cast: Three snowmen | at the fort
-cast: A yeti | in pajamas
+# Then the yeti, by whether the portal took Regis to the Ice Cave.
+yeti.met: A yeti | in pajamas
+yeti.stranger: A yeti | in pajamas, never met you, came anyway
 # Then the goose, by whether Regis woke it in the shed.
 goose.bit: The goose | still mad at you
 goose.slept: The goose | slept through it, mad anyway
@@ -2222,6 +2227,7 @@ function screenCredits(){
   const row = text => { const [name, part = ''] = text.split(' | '); return `<p class="credit"><b>${esc(name)}</b><span>${esc(part)}</span></p>`; };
   const peeks = (S.peeked || []).length;
   const cast = wordList('credits.cast')
+    .concat(S.visited.includes('cave') ? words('credits.yeti.met') : words('credits.yeti.stranger'))
     .concat(S.goose ? words('credits.goose.bit') : words('credits.goose.slept'))
     .concat({ cat: [words('credits.cat')], pigeon: [words('credits.pigeon')] }[S.buddy] || [])
     .concat({ king: [words('credits.king')], drink: [words('credits.drink')] }[S.truck] || [])
@@ -5453,7 +5459,9 @@ GAMES.finale = (t, ui) => {
         + ({ keep: ' ' + words('finale.audience.tim.keep', { you: words('mmo.username') }), take: ' ' + words('finale.audience.tim.take') }[S.mmo] || '')
         + (S.items.includes('monkey') ? ' ' + words('finale.audience.monkey') : '')   // the jaguar remembers what you took from its jungle
         + ((S.pilot || []).length === 3 ? ' ' + words('finale.audience.pilot', { first: S.pilot[0].name, second: S.pilot[1].name, third: S.pilot[2].name }) : '');   // the first show's contestants
-      ask(words('finale.audience', { goose: S.goose ? words('finale.goose.bit') : words('finale.goose.slept') }) + buddy, poll);   // whether Regis woke it in the shed
+      const met = S.visited.includes('cave');   // the yeti only if the portal took Regis to the Ice Cave
+      ask(words('finale.audience', { yeti: met ? words('finale.yeti.met') : words('finale.yeti.stranger'),
+        goose: S.goose ? words('finale.goose.bit') : words('finale.goose.slept') }) + buddy, poll);   // and the goose, by whether Regis woke it in the shed
       return sayMore(box(), words('finale.audience.room'));
     }
     // phone a friend: one number, one call, then back to the question

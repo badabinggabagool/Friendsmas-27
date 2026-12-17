@@ -602,3 +602,16 @@ it land either way.
 
 **How to change it.** `goose.bit` and `goose.slept` in `[finale]` and in `[credits]`. The goose's
 credit now comes after the yeti's.
+
+## Round 37: the yeti you may never have met
+
+**What changed.** The portal takes Regis to two of its three real places, so in some runs he never
+sees the Ice Cave. The Finale's audience and the credits still named "a yeti in pajamas" as if he
+had. Now, if he skipped the cave, the audience has "a yeti in pajamas you have never met", and the
+credit reads "A yeti, in pajamas, never met you, came anyway". If he did go, nothing changes. The
+yeti keeps his seat at the ending's table either way.
+
+**Why.** Same kind of slip as the goose: the cast list assumed a path the player might not have
+taken. Leaning into it makes the audience feel like a party that grew, not a recap that got it wrong.
+
+**How to change it.** `yeti.met` and `yeti.stranger` in `[finale]` and in `[credits]`.

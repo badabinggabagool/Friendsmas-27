@@ -1039,11 +1039,14 @@ fifty: The board hums, and two answers blink out. Two are left. A snowman asked 
 # Ask the audience: the house lights come up on everyone you met tonight. "poll" lines are their
 # votes in percent, one per option, in order. Then a line for whoever came with you, and a job for
 # the people in the real room.
-audience: The house lights come up. The audience is everyone you met tonight: the snowman bouncer, a yeti in pajamas, three snowmen from the fort, and the goose, {goose}. They vote.
+audience: The house lights come up. The audience is everyone you met tonight: the snowman bouncer, {yeti}, three snowmen from the fort, and the goose, {goose}. They vote.
 poll: 6
 poll: 3
 poll: 4
 poll: 87
+# {yeti} in that line: whether the portal took Regis to the Ice Cave, where the yeti was asleep.
+yeti.met: a yeti in pajamas
+yeti.stranger: a yeti in pajamas you have never met
 # {goose} in the line above: whether Regis woke the goose in the shed or let it sleep.
 goose.bit: who is still mad at you
 goose.slept: who slept through your whole visit to the shed and is somehow mad at you anyway
@@ -1116,7 +1119,9 @@ with: With
 # Always in the credits, in this order.
 cast: The Snowman Bouncer | at the rope
 cast: Three snowmen | at the fort
-cast: A yeti | in pajamas
+# Then the yeti, by whether the portal took Regis to the Ice Cave.
+yeti.met: A yeti | in pajamas
+yeti.stranger: A yeti | in pajamas, never met you, came anyway
 # Then the goose, by whether Regis woke it in the shed.
 goose.bit: The goose | still mad at you
 goose.slept: The goose | slept through it, mad anyway
