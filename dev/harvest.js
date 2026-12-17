@@ -181,6 +181,46 @@ module.exports = async function harvest(browser, file) {
     rec('commercial skipped', await dlg()); rec('commercial skipped controls', await ctl());
     await p.evaluate(() => { COMMERCIAL.skipAfter = 5; });
   });
+  await section('pilot', async () => {
+    // The Pilot: each spin is aimed at one wedge by working out the power that stops it there
+    await p.evaluate(() => { PILOT.seconds = [0.05, 0.05]; });
+    const land = async (w, tag) => {
+      await p.evaluate(w => {
+        const step = 360 / PILOT.wedges.length, a = +/rotate\(([-\d.]+)/.exec($('#pilotwheel').getAttribute('transform'))[1];
+        let F = -step * w; while (F < a + 360 * (PILOT.turns[0] + 0.2 * (PILOT.turns[1] - PILOT.turns[0]))) F += 360;
+        const pw = ((F - a) / 360 - PILOT.turns[0]) / (PILOT.turns[1] - PILOT.turns[0]);
+        const charge = Math.acos(1 - 2 * (pw - 0.12) / 0.88) * PILOT.chargeTime / (2 * Math.PI);
+        const was = Math.random; Math.random = () => charge / (PILOT.chargeTime / 2);
+        $('#pspin').click(); Math.random = was;
+      }, w);
+      await p.waitForSelector('#pnext, #pspin', { timeout: 5000 });
+      rec(tag, await dlg());
+    };
+    const wedge = id => p.evaluate(id => PILOT.wedges.indexOf(id), id);
+    await jump('pilot'); await snap('pilot'); rec('pilot start', await ctl());
+    await p.click('#pgo'); rec('pilot intro 1', await dlg()); rec('pilot controls', await ctl());
+    // every prize twice in one show (its first line, then its second), then the wedge after it
+    for (const id of ['pie', 'five', 'hug', 'song', 'car', 'box', 'high5']){
+      const w = await wedge(id);
+      if (id !== 'pie'){ await jump('pilot'); await p.click('#pgo'); }
+      await land(w, `pilot ${id} first`); await p.click('#pnext'); if (id === 'pie') rec('pilot intro 2', await dlg());
+      await land(w, `pilot ${id} again`); await p.click('#pnext'); if (id === 'pie') rec('pilot intro 3', await dlg());
+      await land((w + 1) % 8, `pilot ${id}, then the next wedge`); rec(`pilot ${id} wrap button`, await ctl());
+    }
+    // SPIN AGAIN twice, and the third time the pointer tips it on to the next wedge
+    await jump('pilot'); await p.click('#pgo');
+    const again = await wedge('again');
+    for (let i = 1; i <= 3; i++) await land(again, 'pilot spin again ' + i);
+    rec('pilot after spin again', await ctl());
+    await p.click('#pnext'); await land(0, 'pilot second contestant'); await p.click('#pnext'); await land(0, 'pilot third contestant');
+    await p.click('#pnext');
+    for (let n = 0; n < 6 && await p.$('#pmore'); n++){ rec('pilot end', await dlg()); await p.click('#pmore'); }
+    rec('pilot last', await dlg()); rec('pilot last controls', await ctl());
+    rec('pilot won', await p.evaluate(() => S.pilot.map(c => c.name + ': ' + c.prize).join(', ')));
+    // the floor manager steps in after a long wait
+    await jump('pilot'); await p.click('#pgo'); await p.evaluate(() => { PILOT.hintAfter = 0.2; }); await p.waitForTimeout(400);
+    rec('pilot hint', await dlg()); await p.evaluate(() => { PILOT.hintAfter = 25; PILOT.seconds = [2.2, 4.8]; });
+  });
   await section('playroom', async () => {
     await jump('playroom'); await p.waitForTimeout(200); await snap('playroom');
     for (const [how, bag] of [['win', 'empty'], ['win', 'all'], ['lose', 'empty'], ['draw', 'empty']]) {
@@ -260,8 +300,8 @@ module.exports = async function harvest(browser, file) {
     await jump('ending', { buddy: 'pigeon' }); rec('ending pigeon', await txt('#stage'));
     await jump('ending', { bag: 'all' }); await hud('ending'); rec('ending', await txt('#stage'));
     await p.click('#credits'); rec('credits, bag all', await txt('#stage'));
-    await p.evaluate(() => { Object.assign(S, { buddy: 'cat', truck: 'king', mmo: 'keep', peeked: ['shed', 'vault'], visited: ['party', 'cave', 'laundro', 'kitchen'] }); go('credits'); });
-    rec('credits, cat, the Jackpot King, newbie kept the hat, 2 peeks, office party and laundromat', await txt('#stage'));
+    await p.evaluate(() => { Object.assign(S, { buddy: 'cat', truck: 'king', mmo: 'keep', peeked: ['shed', 'vault'], visited: ['party', 'cave', 'laundro', 'kitchen'], pilot: [{ name: 'Gus', prize: 'a pie' }, { name: 'Tess', prize: 'a hug' }] }); go('credits'); });
+    rec('credits, cat, the Jackpot King, newbie kept the hat, 2 peeks, office party and laundromat, two contestants', await txt('#stage'));
     await p.click('#back'); rec('credits back', await txt('#stage h1'));
   });
   // FriendScape, which comes right after the Playroom; its tour runs here, after the ending

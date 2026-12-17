@@ -622,8 +622,9 @@ span.mmo__slot{cursor:default}
 #  previously, void, snowman, pond, snowfort, shed, alley, bin, backroom,
 #  club, companions, truck, jungle, jaguar, lake, portal, places, kitchen,
 #  cave, roof, waiting, party, laundro, rooftop, rooftop.scene,
-#  rooftop.festival, rooftop.train, rooftop.pie, triviaroom, playroom, mmo,
-#  portal.again, maze, vault, flashback, stash, finale, ending.
+#  rooftop.festival, rooftop.train, rooftop.pie, triviaroom, commercial,
+#  playroom, mmo, pilot, portal.again, maze, vault, flashback, stash, finale,
+#  ending.
 # ===========================================================================
 
 [voices]
@@ -1295,6 +1296,77 @@ chat: bot: purple: scroll: BEST PRICES! TRUST US!
 chat: rich: red: selling nothing. buying friends
 chat: pker: cyan: shake: sit
 
+[pilot]
+# Right after FriendScape: Regis at twenty-two, hosting the first night of his very first show on a
+# local cable channel, in a church basement. It's the storybook's mirror: who he was before the
+# money, when he hosted because he loved the room. The picture is drawn by pilotSvg() in index.html.
+# Three contestants get one spin each: hold Spin (or Space) while the power bar rises and falls, and
+# let go. More power spins it further. The story shows first, then "start".
+kind: Prize wheel
+title: The Pilot
+story: Years pass again. You're twenty-two, in a church basement that smells like coffee, and a camera with a red light is pointed at you. It's the first night of your very first show. The prize wheel is a pizza box on a broom handle. You painted it yourself.
+start: Roll camera
+banner: SPIN TO WIN!
+# What the picture shows, for screen readers: while the camera rolls, and after.
+picture: A church basement made up as a TV studio: a hand-painted prize wheel on a broom handle, a young host in a brown suit and a gold tie, a cardboard podium, a camera with a red light, and five people watching
+picture.off: The same basement after the show: the camera's red light is off, and the podium is empty
+# The wedges, as painted on the wheel. Keep them short. Their order round the wheel is in PILOT in
+# index.html. SPIN AGAIN gives the same contestant another go.
+wedge.pie: PIE
+wedge.five: $5
+wedge.hug: HUG
+wedge.again: AGAIN!
+wedge.song: SONG
+wedge.car: NEW CAR
+wedge.box: BOX?
+wedge.high5: HIGH 5
+# The three contestants, in order: "name" goes on the podium's name card and in the lines below as
+# {name}, and "intro" is how you bring each one on.
+name: Mrs. Abernathy
+name: Gus
+name: Tess
+intro: regis: Our first contestant drove here through the snow with her hazard lights on the whole way. Give it up for Mrs. Abernathy!
+intro: regis: Our second contestant didn't show, so please welcome the church janitor, who had a minute. Gus, everybody!
+intro: regis: And our last contestant is eight years old and standing on a phone book. Tess, step right up!
+spin: Spin
+keys: Hold Spin (or Space), and let go when the bar looks right.
+spinning: Round and round it goes...
+# After about 25 seconds with no spin (PILOT.hintAfter in index.html).
+hint: The floor manager, who is also your roommate, holds up a cardboard sign: SPIN THE WHEEL.
+# Where the wheel stops. The first line plays the first time a wedge comes up, and the second line
+# any time after that.
+pie: The pie! It's your dinner. You hand it over anyway, and {name} holds it up like a trophy.
+pie: You don't have a second pie. You promise {name} one by Tuesday, and write it on your hand so you won't forget.
+five: Five dollars! You take it out of your own wallet. It's the last bill in there. {name} folds it away like it's a hundred.
+five: Your wallet is empty now, so {name} gets an IOU on a napkin, signed with a flourish.
+hug: {name} wins a hug, and you give a good one. Somewhere behind the camera, somebody sniffles.
+hug: Another hug. Nobody has ever complained about a second hug.
+again: Spin again! The wheel says so, and you painted the wheel, so it's the law.
+again: Spin again, again. The audience counts it down with you.
+song: {name} wins a song. You sing one, badly and all the way through, and {name} joins in on the last line.
+song: Another song. You only rehearsed the one, so you sing it again, slower.
+car: A new car! You hand {name} a toy car with a bow on it. The audience laughs, and {name} drives it right across the podium.
+car: Another new car! It's the same toy car. {name} doesn't mind.
+box: The mystery box! {name} opens it. Inside is a note in your handwriting: YOU WERE GREAT.
+box: The mystery box again. You were ready for this. The second note says YOU WERE GREAT TOO.
+high5: {name} wins a high five. Under the paint it used to say BANKRUPT. You painted over it last night, because nobody should go home with nothing.
+high5: Another high five. This time the whole audience gets in on it.
+# What each contestant takes home, for the credits.
+won.pie: a pie
+won.five: five dollars
+won.hug: a hug
+won.car: a toy car
+won.song: a song
+won.box: a note in a box
+won.high5: a high five
+next: Next contestant
+wrap: Wrap the show
+more: ...
+# The end of the show. Each line plays with one tap, and the last one ends the room.
+end: regis: That's our show! Thank you for coming out in the snow. You were all wonderful, and you all won. Goodnight!
+end: The red light on the camera clicks off. Nobody got rich tonight. Everybody went home with something.
+end: regis.thinks: I made that wheel out of a pizza box. I gave away my own dinner. I'd forgotten I used to do it like that.
+
 [portal.again]
 # Back in the portal room. Anything not given here comes from [portal].
 story: Back in the portal room, with one socket left to fill. Pick a rune you have not tried yet.
@@ -1519,6 +1591,8 @@ laundro: A ghost | as a fitted sheet
 # Only for how FriendScape ended.
 tim.keep: A newbie in a blue party hat | as your biggest fan
 tim.take: A newbie | as himself
+# One line for each contestant on Regis's first show ([pilot]): {name}, and {prize}, what the wheel gave them.
+pilot: {name} | won {prize}
 thanks: Special thanks
 # Only if you caught the boy in the red coat peeking. {n} is how many times, out of 4.
 peeked: Everyone on the couch who spotted the boy in the red coat | {n} of 4
@@ -1667,6 +1741,7 @@ const ROOMS = [
   { id: 'commercial',   type: 'commercial' },    // the show cuts to an ad: the Jackpot King wants his monkey statue back
   { id: 'playroom',     type: 'castle' },
   { id: 'mmo',          type: 'mmo' },           // FriendScape: a memory from his teens, one cracker and one newbie
+  { id: 'pilot',        type: 'wheel' },         // the first night of his first show, at twenty-two: a pizza-box prize wheel
   { id: 'portal.again', type: 'portal' },
   { id: 'maze',         type: 'maze' },
   { id: 'vault',        type: 'vault' },
@@ -1972,7 +2047,8 @@ function screenWin(){
 
 /* The credits, after the ending: tonight's cast rolls up the screen like the end of a show, with
    a line for whoever came along, how Regis got into the truck, the newbie from FriendScape, the
-   golden monkey statue, and how many times the couch spotted the boy in the red coat. The lines
+   golden monkey statue, the three contestants from Regis's first show and what each won, and how
+   many times the couch spotted the boy in the red coat. The lines
    are in [credits], a name and a part split by " | ". With reduced motion it doesn't roll. */
 function screenCredits(){
   const row = text => { const [name, part = ''] = text.split(' | '); return `<p class="credit"><b>${esc(name)}</b><span>${esc(part)}</span></p>`; };
@@ -1985,7 +2061,8 @@ function screenCredits(){
     .concat(S.items.includes('ticket') ? [words('credits.waiting')] : [])
     .concat(S.visited.includes('party') ? [words('credits.party')] : [])
     .concat(S.visited.includes('laundro') ? [words('credits.laundro')] : [])
-    .concat({ keep: [words('credits.tim.keep')], take: [words('credits.tim.take')] }[S.mmo] || []);
+    .concat({ keep: [words('credits.tim.keep')], take: [words('credits.tim.take')] }[S.mmo] || [])
+    .concat((S.pilot || []).map(c => words('credits.pilot', c)));
   const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(words('credits.sponsor'), words('credits.audience'));
   stage.className = 'stage stage--card';
   stage.innerHTML = `
@@ -2620,6 +2697,183 @@ GAMES.commercial = (t, ui) => {
     focus($('#more'));
   };
   next();
+};
+
+/* --- The Pilot: after FriendScape, Regis at twenty-two hosts the first night of his very first show
+   on a local cable channel, in a church basement. The prize wheel is a pizza box on a broom handle.
+   Three contestants get one spin each: hold Spin (or Space) while the power bar rises and falls, and
+   let go. More power spins it further, so a steady hand can aim. A SPIN AGAIN wedge gives that
+   contestant another go, up to PILOT.agains times. The wedges, clockwise from the top, are in
+   PILOT.wedges, and their words (the label painted on the wheel, what happens, and what the
+   credits say was won) are in the script under [pilot]. S.pilot keeps what each contestant won. --- */
+const PILOT = {
+  wedges: ['pie', 'five', 'hug', 'again', 'song', 'car', 'box', 'high5'],
+  colors: ['#e5546a', '#ffd166', '#6fa8dc', '#52b788'],    // painted round the wheel in this order
+  wheel: { x: 40, y: 45, r: 27 },                           // the wheel's middle and size on the picture
+  chargeTime: 1.6,                                          // seconds for the power bar to rise and fall again
+  turns: [1.5, 4],                                          // how many times round, at the lowest and the highest power
+  seconds: [2.2, 4.8],                                      // how long it spins, at the lowest and the highest power
+  agains: 2,                                                // how many times one contestant can land on SPIN AGAIN
+  hintAfter: 25                                             // seconds without a spin before the floor manager steps in
+};
+const PILOT_PAL = { g: '#c9cfdf', G: '#9aa1b8', s: '#f0c3a0', S: '#d39a7c', k: '#1b1e33', m: '#c0606a', w: '#f3efe2',
+  p: '#8a5a9e', b: '#3f6fb5', h: '#e08a3a', r: '#c8553d', o: '#2e3d6b', v: '#52b788', y: '#ffd166' };
+const PILOT_PEOPLE = [
+  [ // Mrs. Abernathy: a grey bun, reading glasses, her good cardigan
+    '....GGGG....', '...GggggG...', '..gggggggg..', '..gssssssg..', '.gskksskksg.', '..ssssssss..', '..ssSmmSss..', '...ssssss...',
+    '...wywwyw...', '..pppwwppp..', '.pppppppppp.', '.pppypppppp.', '.pppppppppp.', '.pppypppppp.', '.pppppppppp.', '.pppppppppp.'],
+  [ // Gus, the church janitor: cap, moustache, overalls
+    '..bbbbbbbb..', '..bbbbbbbb..', '..bbbbbbbbbb', '..ssssssss..', '..skssssks..', '..ssssssss..', '..shhhhhhs..', '...ssssss...',
+    '..rrrrrrrr..', '.rroorroorr.', '.rroooooorr.', '.rrooyyoorr.', '.rroooooorr.', '..oooooooo..', '..oooooooo..', '..oooooooo..'],
+  [ // Tess, eight, standing on a phone book
+    '...hhhhhh...', '..hhhhhhhh..', 'h.hhhhhhhh.h', 'hhhsssssshhh', 'h..skssks..h', '...ssssss...', '...ssmmss...', '....ssss....',
+    '..vvvvvvvv..', '.vvvvwwvvvv.', '.vvvvvvvvvv.', '.svvvvvvvvs.', '..vvvvvvvv..']
+];
+/* Young Regis: the host's own sprite, in a thrift-store brown suit and the gold tie he already had */
+const PILOT_REGIS = Object.assign({}, HOST_PAL, { h: '#3a2a20', H: '#6b4a2e', u: '#8a6a4a', U: '#6b4f36', l: '#b08a62', p: '#4a3a30' });
+function pilotWheel(angle){
+  const { x, y, r } = PILOT.wheel, n = PILOT.wedges.length, step = 360 / n;
+  const xy = (deg, rad) => { const a = (deg - 90) * Math.PI / 180; return [(x + rad * Math.cos(a)).toFixed(2), (y + rad * Math.sin(a)).toFixed(2)]; };
+  const at = (deg, rad) => xy(deg, rad).join(',');
+  let s = `<g id="pilotwheel" transform="rotate(${angle.toFixed(2)} ${x} ${y})">`;
+  s += `<circle cx="${x}" cy="${y}" r="${r + 2}" fill="#b58a52"/><circle cx="${x}" cy="${y}" r="${r + 1}" fill="#8a6234"/>`;   // the pizza box's edge
+  PILOT.wedges.forEach((id, i) => {
+    const pts = [x + ',' + y];
+    for (let d = -step / 2; d <= step / 2 + .01; d += step / 6) pts.push(at(i * step + d, r));
+    s += `<polygon points="${pts.join(' ')}" fill="${PILOT.colors[i % PILOT.colors.length]}" stroke="#1b1e33" stroke-width=".6"/>`;
+    s += `<g transform="rotate(${i * step - 90} ${x} ${y})">${svgText(x + 16, y + 1.6, 4.4, '#1b1e33', esc(words('pilot.wedge.' + id)))}</g>`;
+  });
+  for (let i = 0; i < n; i++){ const [px, py] = xy(i * step + step / 2, r - 1.5); s += `<circle cx="${px}" cy="${py}" r=".9" fill="#f3efe2"/>`; }   // the pegs
+  return s + `<circle cx="${x}" cy="${y}" r="3.2" fill="#8d93ad"/><circle cx="${x}" cy="${y}" r="1.4" fill="#f3efe2"/></g>`;
+}
+function pilotSvg(angle, who, on){
+  const { x, y, r } = PILOT.wheel;
+  let s = svgRect(0, 0, 160, 68, '#6b4a2e');                                        // wood panelling
+  for (let px = 0; px < 160; px += 8) s += svgRect(px, 0, 1, 68, '#5a3d25') + svgRect(px + 1, 0, 1, 68, '#7a5636');
+  s += svgRect(0, 66, 160, 2, '#3e2a19') + svgRect(0, 68, 160, 32, '#bdb6a1');      // the basement's lino floor
+  for (let ty = 68; ty < 100; ty += 6) for (let tx = (ty / 6) % 2 ? 0 : 10; tx < 160; tx += 20) s += svgRect(tx, ty, 10, 6, '#a39d8a');
+  // the banner: a bedsheet, painted by hand
+  s += svgRect(70, 4, 66, 15, '#efe8d6') + svgRect(70, 18, 66, 1, '#cfc6ae') + svgRect(70, 4, 1, 15, '#d9d0b8') + svgRect(135, 4, 1, 15, '#d9d0b8');
+  s += svgRect(72, 3, 2, 2, '#8d93ad') + svgRect(132, 3, 2, 2, '#8d93ad') + svgText(103, 15, 9, '#e5546a', esc(words('pilot.banner')));
+  // ON AIR, lit while the camera rolls
+  s += svgRect(141, 5, 16, 8, '#1b1e33') + svgRect(142, 6, 14, 6, on ? '#e5546a' : '#3a2232') + svgText(149, 11, 4, on ? '#ffe9a8' : '#5a3d4a', 'ON AIR');
+  // the wheel on its broom handle, and the pointer at the top
+  s += svgRect(x - 1, y + r, 3, 90 - y - r, '#c9a26b') + svgRect(x - 1, y + r, 1, 90 - y - r, '#e2c08c') + svgRect(x - 9, 89, 19, 3, '#5a3d25') + svgRect(x - 11, 91, 23, 2, '#3e2a19');
+  s += pilotWheel(angle);
+  s += `<g id="pilotpointer"><polygon points="${x - 3},${y - r - 5} ${x + 3},${y - r - 5} ${x},${y - r + 3}" fill="#f3efe2" stroke="#1b1e33" stroke-width=".7"/></g>`;
+  // young Regis, with the microphone
+  s += svgSprite(72, 41, 2, HOST, PILOT_REGIS);
+  // the contestant's podium: a cardboard box with a name card, and whoever's up
+  if (who != null){
+    const top = who === 2 ? 40 : 34;                       // Tess is shorter, even on her phone book
+    s += svgSprite(109, top, 2, PILOT_PEOPLE[who], PILOT_PAL);
+  }
+  s += svgRect(106, 64, 30, 26, '#c9a26b') + svgRect(106, 64, 30, 2, '#e2c08c') + svgRect(106, 70, 30, 3, '#d9c08c', .7) + svgRect(135, 64, 1, 26, '#9a7a4a');
+  if (who != null) s += svgRect(109, 75, 24, 9, '#f3efe2') + svgText(121, 81.6, 4, '#1b1e33', esc(wordAt('pilot.name', who)));
+  // the camera on its tripod, and its red light
+  s += svgRect(142, 60, 2, 30, '#3a3f5c') + svgRect(138, 88, 10, 2, '#3a3f5c') + svgRect(140, 42, 16, 12, '#2b2238') + svgRect(136, 45, 5, 6, '#1b1e33') + svgRect(137, 46, 2, 4, '#6fa8dc');
+  s += svgRect(152, 40, 3, 2, on ? '#ff4b4b' : '#3a2232') + svgRect(142, 54, 12, 6, '#3a3f5c');
+  // the studio audience of five, from the back
+  for (const [hx, c] of [[8, '#1b1e33'], [62, '#22263d'], [96, '#1b1e33'], [128, '#22263d'], [156, '#1b1e33']]) s += svgDisc(hx, 101, 7, c);
+  return svgScene(esc(on ? words('pilot.picture') : words('pilot.picture.off')), s);
+}
+GAMES.wheel = (t, ui) => {
+  const names = wordList('pilot.name'), intros = wordList('pilot.intro');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const n = PILOT.wedges.length, step = 360 / n;
+  const landed = {};                                           // how many times each wedge has come up
+  S.pilot = [];
+  let who = 0, angle = 0, agains = 0, state = 'wait', charging = false, charge = 0, idle = 0;
+  const draw = () => drawScene(ui, pilotSvg(angle, who < names.length ? who : null, state !== 'done'), [], () => {});
+  const powerNow = () => 0.12 + 0.88 * (0.5 - 0.5 * Math.cos(2 * Math.PI * charge / PILOT.chargeTime));
+  const lerp = (a, p) => a[0] + p * (a[1] - a[0]);
+  const spinPad = () => {
+    ui.controls(`<div class="aimpad">
+      <button class="btn aimfire" id="pspin" type="button"><i id="ppow"></i><span>${words('pilot.spin')}</span></button>
+      <p class="muted aimkeys">${words('pilot.keys')}</p></div>`);
+    const b = $('#pspin');
+    b.onpointerdown = e => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (x) {} startCharge(); };
+    b.onpointerup = () => letGo();
+    b.onpointercancel = () => { charging = false; $('#ppow').style.width = '0'; };
+    b.onclick = e => { if (e.detail === 0){ startCharge(); charge = PILOT.chargeTime / 2 * Math.random(); letGo(); } };   // a keyboard click without holding
+    focus(b);
+  };
+  const startCharge = () => { if (state === 'aim' && !charging){ charging = true; charge = 0; idle = 0; } };
+  const letGo = () => {
+    if (!charging || state !== 'aim') return;
+    charging = false; state = 'spin';
+    const p = powerNow(), from = angle, by = 360 * lerp(PILOT.turns, p);
+    const ms = (still ? 0.6 : lerp(PILOT.seconds, p)) * 1000, t0 = performance.now();
+    ui.controls(`<p class="muted aimkeys">${words('pilot.spinning')}</p>`);
+    const wheel = $('#pilotwheel'), pointer = $('#pilotpointer'), { x, y, r } = PILOT.wheel;
+    const frame = now => {
+      const u = Math.min(1, (now - t0) / ms);
+      angle = from + by * (1 - Math.pow(1 - u, 3));
+      if (wheel) wheel.setAttribute('transform', `rotate(${angle.toFixed(2)} ${x} ${y})`);
+      const frac = (((angle + step / 2) % step) + step) % step / step;   // the pointer flicks as each peg goes by
+      if (pointer) pointer.setAttribute('transform', `rotate(${(-22 * Math.max(0, 1 - frac * 5) * (1 - u)).toFixed(2)} ${x} ${y - r - 4})`);
+      if (u < 1) raf = requestAnimationFrame(frame); else land();
+    };
+    raf = requestAnimationFrame(frame);
+  };
+  const land = () => {
+    let i = ((Math.round(-angle / step) % n) + n) % n;
+    if (PILOT.wedges[i] === 'again' && agains >= PILOT.agains){   // the pointer catches on a peg and tips one more wedge
+      angle -= step; i = (i + 1) % n; draw();
+    }
+    const id = PILOT.wedges[i];
+    const line = wordAt('pilot.' + id, landed[id] || 0, { name: names[who] });
+    landed[id] = (landed[id] || 0) + 1;
+    if (id === 'again'){ agains++; ui.say(line); state = 'aim'; return spinPad(); }
+    S.pilot.push({ name: names[who], prize: words('pilot.won.' + id) });
+    ui.say(line);
+    state = 'between';
+    const last = who === names.length - 1;
+    ui.controls(`<button class="btn" id="pnext">${last ? words('pilot.wrap') : words('pilot.next')}</button>`);
+    $('#pnext').onclick = () => last ? wrap() : up(who + 1);
+    focus($('#pnext'));
+  };
+  const up = i => {
+    who = i; agains = 0; state = 'aim'; idle = 0;
+    draw();
+    ui.say(intros[i]);
+    spinPad();
+  };
+  const wrap = () => {
+    state = 'done'; who = names.length; draw();
+    const ends = wordList('pilot.end');
+    let said = 0;
+    const more = () => {
+      if (said === ends.length - 1) return ui.finish(ends[said]);
+      ui.say(ends[said++]);
+      ui.controls(`<button class="btn" id="pmore">${words('pilot.more')}</button>`);
+      $('#pmore').onclick = more;
+      focus($('#pmore'));
+    };
+    more();
+  };
+  // the power bar fills while Spin or Space is held, and the floor manager nudges anyone who waits too long
+  const tick = () => {
+    if (charging){ charge += 0.05; const el = $('#ppow'); if (el) el.style.width = (powerNow() * 100) + '%'; }
+    if (state === 'aim' && !charging && (idle += 0.05) > PILOT.hintAfter){ idle = -1e9; ui.say(words('pilot.hint')); }
+    later(tick, 50);
+  };
+  onKey = e => {
+    if (e.key === ' ' || e.key === 'Enter'){
+      if (state !== 'aim' || e.target.id === 'pnext' || e.target.id === 'pmore') return;
+      e.preventDefault(); if (!e.repeat) startCharge();
+    }
+  };
+  const onUp = e => { if ((e.key === ' ' || e.key === 'Enter') && charging){ e.preventDefault(); letGo(); } };
+  addEventListener('keyup', onUp);
+  cleanup = () => removeEventListener('keyup', onUp);
+  state = 'intro';
+  draw();
+  ui.say(t.story);
+  ui.controls(`<button class="btn" id="pgo">${words('pilot.start')}</button>`);
+  $('#pgo').onclick = () => up(0);
+  focus($('#pgo'));
+  tick();
 };
 
 /* --- Timing: stop the marker on the thick ice. The gold strip earns an item. --- */

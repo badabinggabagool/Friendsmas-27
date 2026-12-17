@@ -100,6 +100,7 @@ async function checkScript(browser){
     ROOMS.concat(TEST_ROOMS).forEach(t => sec(t.id).forEach(({ key }) => { if (ROOM_KEYS.includes(key) || QUIZ.includes(key)) used.add(t.id + '.' + key); }));
     Object.keys(DEST).forEach(id => ['title', 'tease', 'look'].forEach(k => used.add(id + '.' + k)));
     Object.values(MAZE_DEAD_ENDS).forEach(k => used.add('maze.' + k));
+    PILOT.wedges.forEach(id => ['wedge.' + id, id, 'won.' + id].forEach(k => used.add('pilot.' + k)));   // The Pilot's prize wheel
     sec('rooftop.scene').forEach(({ key }) => used.add('rooftop.scene.' + key));
     sec('voices').forEach(({ key }) => used.add('voices.' + key));
     VN_CHOICES.forEach(c => sec('rooftop.' + c.k).forEach(({ key }) => { if (['choice', 'route'].includes(key) || key.startsWith('joy')) used.add('rooftop.' + c.k + '.' + key); }));
@@ -180,6 +181,15 @@ const PLAYERS = {
     if (run.right){ for (let n = 0; n < 10 && await p.$('#more'); n++) await p.click('#more'); return; }
     await p.waitForSelector('#skip:not([disabled])', { timeout: 9000 });
     for (let n = 0; n < 6 && await p.$('#skip'); n++) await p.click('#skip');
+  },
+  async wheel(g){                                   // The Pilot: roll camera, then spin for each contestant (short spins) and wrap the show
+    const p = g.page;
+    await p.evaluate(() => { PILOT.seconds = [0.1, 0.2]; });
+    await p.click('#pgo');
+    for (let n = 0; n < 40 && !(await p.$('#next')); n++){
+      const id = await p.evaluate(() => { const e = document.querySelector('#pspin, #pnext, #pmore'); return e && e.id; });
+      if (id) await p.click('#' + id); else await p.waitForTimeout(100);
+    }
   },
   async truck(){},                                   // Regis wakes up in the back, then Continue
   async jungle(g, t, run){                          // take the statue, then run, or wait and pet the jaguar or leave it

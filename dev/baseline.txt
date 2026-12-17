@@ -350,6 +350,56 @@ commercial skip button: Really? | skipad skipad--tr
 commercial skip button: Fine. | skipad skipad--bl
 commercial skipped: The ad cuts off mid-sentence and the TV goes dark. Somewhere behind you, a door creaks open.
 commercial skipped controls: Continue
+pilot title: The Pilot
+pilot eyebrow: Prize wheel
+pilot say: Years pass again. You're twenty-two, in a church basement that smells like coffee, and a camera with a red light is pointed at you. It's the first night of your very first show. The prize wheel is a pizza box on a broom handle. You painted it yourself.
+pilot controls: Roll camera
+pilot scene: SPIN TO WIN!ON AIRPIE$5HUGAGAIN!SONGNEW CARBOX?HIGH 5Mrs. Abernathy
+pilot start: Roll camera
+pilot intro 1: RegisOur first contestant drove here through the snow with her hazard lights on the whole way. Give it up for Mrs. Abernathy!
+pilot controls: Spin Hold Spin (or Space), and let go when the bar looks right.
+pilot pie first: The pie! It's your dinner. You hand it over anyway, and Mrs. Abernathy holds it up like a trophy.
+pilot intro 2: RegisOur second contestant didn't show, so please welcome the church janitor, who had a minute. Gus, everybody!
+pilot pie again: You don't have a second pie. You promise Gus one by Tuesday, and write it on your hand so you won't forget.
+pilot intro 3: RegisAnd our last contestant is eight years old and standing on a phone book. Tess, step right up!
+pilot pie, then the next wedge: Five dollars! You take it out of your own wallet. It's the last bill in there. Tess folds it away like it's a hundred.
+pilot pie wrap button: Wrap the show
+pilot five first: Five dollars! You take it out of your own wallet. It's the last bill in there. Mrs. Abernathy folds it away like it's a hundred.
+pilot five again: Your wallet is empty now, so Gus gets an IOU on a napkin, signed with a flourish.
+pilot five, then the next wedge: Tess wins a hug, and you give a good one. Somewhere behind the camera, somebody sniffles.
+pilot five wrap button: Wrap the show
+pilot hug first: Mrs. Abernathy wins a hug, and you give a good one. Somewhere behind the camera, somebody sniffles.
+pilot hug again: Another hug. Nobody has ever complained about a second hug.
+pilot hug, then the next wedge: Spin again! The wheel says so, and you painted the wheel, so it's the law.
+pilot hug wrap button: Spin Hold Spin (or Space), and let go when the bar looks right.
+pilot song first: Mrs. Abernathy wins a song. You sing one, badly and all the way through, and Mrs. Abernathy joins in on the last line.
+pilot song again: Another song. You only rehearsed the one, so you sing it again, slower.
+pilot song, then the next wedge: A new car! You hand Tess a toy car with a bow on it. The audience laughs, and Tess drives it right across the podium.
+pilot song wrap button: Wrap the show
+pilot car first: A new car! You hand Mrs. Abernathy a toy car with a bow on it. The audience laughs, and Mrs. Abernathy drives it right across the podium.
+pilot car again: Another new car! It's the same toy car. Gus doesn't mind.
+pilot car, then the next wedge: The mystery box! Tess opens it. Inside is a note in your handwriting: YOU WERE GREAT.
+pilot car wrap button: Wrap the show
+pilot box first: The mystery box! Mrs. Abernathy opens it. Inside is a note in your handwriting: YOU WERE GREAT.
+pilot box again: The mystery box again. You were ready for this. The second note says YOU WERE GREAT TOO.
+pilot box, then the next wedge: Tess wins a high five. Under the paint it used to say BANKRUPT. You painted over it last night, because nobody should go home with nothing.
+pilot box wrap button: Wrap the show
+pilot high5 first: Mrs. Abernathy wins a high five. Under the paint it used to say BANKRUPT. You painted over it last night, because nobody should go home with nothing.
+pilot high5 again: Another high five. This time the whole audience gets in on it.
+pilot high5, then the next wedge: The pie! It's your dinner. You hand it over anyway, and Tess holds it up like a trophy.
+pilot high5 wrap button: Wrap the show
+pilot spin again 1: Spin again! The wheel says so, and you painted the wheel, so it's the law.
+pilot spin again 2: Spin again, again. The audience counts it down with you.
+pilot spin again 3: Mrs. Abernathy wins a song. You sing one, badly and all the way through, and Mrs. Abernathy joins in on the last line.
+pilot after spin again: Next contestant
+pilot second contestant: The pie! It's your dinner. You hand it over anyway, and Gus holds it up like a trophy.
+pilot third contestant: You don't have a second pie. You promise Tess one by Tuesday, and write it on your hand so you won't forget.
+pilot end: RegisThat's our show! Thank you for coming out in the snow. You were all wonderful, and you all won. Goodnight!
+pilot end: The red light on the camera clicks off. Nobody got rich tonight. Everybody went home with something.
+pilot last: Regis (thinking)I made that wheel out of a pizza box. I gave away my own dinner. I'd forgotten I used to do it like that.
+pilot last controls: Continue
+pilot won: Mrs. Abernathy: a song, Gus: a pie, Tess: a pie
+pilot hint: The floor manager, who is also your roommate, holds up a cardboard sign: SPIN THE WHEEL.
 playroom title: The Playroom
 playroom eyebrow: Castle battle
 playroom say: Behind the stage is a playroom from years ago. You are small again, in a clip-on gold tie. Two toy-block castles face off across the rug, and a kid in a paper crown guards the far one. The boy in the red coat sits in the corner, watching. Your shot: knock the kid's treasure chest over, or off its red square.
@@ -574,7 +624,7 @@ ending pigeon: The end Final answer You carry the place card to the friends' doo
 ending hud: Lucky mitten | Lucky coin | Jingle bell | Faint memory | Golden monkey statue | Blue party hat | Ticket 9,412
 ending: The end Final answer You carry the place card to the friends' door and knock. Somebody reads your name on it, and pulls up a chair for you. You are the one who wanted a seat at the table, and now you have it. Play againRoll the credits
 credits, bag all: Tonight's show Final Answer StarringRegisas the contestantThe Christmas Spiritas the hostJoyon the rooftop, and on the phone WithThe Snowman Bouncerat the ropeThree snowmenat the fortThe goosestill mad at youA yetiin pajamasThe jaguarwho saw everythingThe golden monkey statueas itselfThe snowmen in the waiting roomstill waiting Special thanksJackpot King Moving and Storagefor moving the show alongThe studio audienceeveryone you met tonight See you next Friendsmas. BackPlay again
-credits, cat, the Jackpot King, newbie kept the hat, 2 peeks, office party and laundromat: Tonight's show Final Answer StarringRegisas the contestantThe Christmas Spiritas the hostJoyon the rooftop, and on the phone WithThe Snowman Bouncerat the ropeThree snowmenat the fortThe goosestill mad at youA yetiin pajamasThe alley catas your plus-oneThe Jackpot Kingand his very firm handshakeThe jaguarwho saw everythingThe golden monkey statueas itselfThe snowmen in the waiting roomstill waitingDougwhichever one he wasA ghostas a fitted sheetA newbie in a blue party hatas your biggest fan Special thanksEveryone on the couch who spotted the boy in the red coat2 of 4Jackpot King Moving and Storagefor moving the show alongThe studio audienceeveryone you met tonight See you next Friendsmas. BackPlay again
+credits, cat, the Jackpot King, newbie kept the hat, 2 peeks, office party and laundromat, two contestants: Tonight's show Final Answer StarringRegisas the contestantThe Christmas Spiritas the hostJoyon the rooftop, and on the phone WithThe Snowman Bouncerat the ropeThree snowmenat the fortThe goosestill mad at youA yetiin pajamasThe alley catas your plus-oneThe Jackpot Kingand his very firm handshakeThe jaguarwho saw everythingThe golden monkey statueas itselfThe snowmen in the waiting roomstill waitingDougwhichever one he wasA ghostas a fitted sheetA newbie in a blue party hatas your biggest fanGuswon a pieTesswon a hug Special thanksEveryone on the couch who spotted the boy in the red coat2 of 4Jackpot King Moving and Storagefor moving the show alongThe studio audienceeveryone you met tonight See you next Friendsmas. BackPlay again
 credits back: Final answer
 mmo title: FriendScape
 mmo eyebrow: Old online game

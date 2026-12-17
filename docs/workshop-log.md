@@ -299,3 +299,34 @@ monkey everywhere.
 
 **How to change it.** `party` and `laundro` in `[credits]`. The poster is `poster()` in
 `buildMazeArt()`, and the wall it hangs on is `'7,8,N': 7` in `faces`.
+
+## Round 18: a new room, The Pilot (Dec 17, 2026)
+
+**What changed.** A new room right after FriendScape. Years pass again: Regis is twenty-two, in a
+church basement that smells like coffee, hosting the first night of his very first show on a local
+cable channel. The prize wheel is a pizza box on a broom handle, painted by hand, under a bedsheet
+banner that says SPIN TO WIN!
+
+Three contestants come up one at a time: Mrs. Abernathy, who drove through the snow with her hazard
+lights on; Gus, the church janitor, filling in for a no-show; and Tess, eight, standing on a phone
+book. Each gets one spin. Hold Spin (or Space) while the power bar rises and falls, then let go.
+More power spins it further, so a steady hand can aim, and the couch can yell "now!".
+
+The prizes are a pie (his dinner), five dollars (the last bill in his wallet), a hug, a song, a
+toy "new car", a mystery box with a note that says YOU WERE GREAT, and a high five, painted over
+the wedge that used to say BANKRUPT, "because nobody should go home with nothing." SPIN AGAIN gives
+the same person another go. If a prize comes up twice, the second time has its own line (no second
+pie, so Regis promises one by Tuesday). At the end the camera's light clicks off, and Regis thinks,
+"I'd forgotten I used to do it like that." The credits list each contestant and what they won.
+
+**Why.** It's the storybook's "mirror" beat: who Regis was before the greed, when he hosted because
+he loved the room. It sits in the run of memories after the Playroom (a kid) and FriendScape (a
+teenager), and it's the opposite of the Stash, where grown-up Regis rigged his own boxes so nobody
+could beat him.
+
+**How to change it.** The `[pilot]` section in script.js: the names, intros, wedge labels, every
+prize line and the ending. The wedges' order and the spin's feel are in `PILOT` in index.html, and
+the picture is `pilotSvg()`.
+
+**Still to do outside the code.** The path map whiteboard doesn't have this room yet. The map check
+lists it with the Commercial Break and the ticket.
