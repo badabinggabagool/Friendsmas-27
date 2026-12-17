@@ -1333,6 +1333,8 @@ picture.done: The wings of a studio: a red curtain, an old lighting board, and a
 kind: The final question
 title: The Finale
 story: The lights come up on a studio you know by heart. Your music. Your floor. Your audience, out there in the dark. But somebody has turned the chairs around. You are standing at the contestant's podium, and the boy in the red coat is sitting at your desk.
+# Only after The Wings, added to the end of "story".
+lights: Up in the rig hangs a row of nine lights, the ones you turned on yourself.
 more: ...
 talk: spirit: Ladies and gentlemen, welcome back to the show! Tonight's contestant has come a very long way to be here.
 talk: regis: That's my line. That's my desk. That's my...

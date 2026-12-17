@@ -1942,6 +1942,8 @@ picture.done: The wings of a studio: a red curtain, an old lighting board, and a
 kind: The final question
 title: The Finale
 story: The lights come up on a studio you know by heart. Your music. Your floor. Your audience, out there in the dark. But somebody has turned the chairs around. You are standing at the contestant's podium, and the boy in the red coat is sitting at your desk.
+# Only after The Wings, added to the end of "story".
+lights: Up in the rig hangs a row of nine lights, the ones you turned on yourself.
 more: ...
 talk: spirit: Ladies and gentlemen, welcome back to the show! Tonight's contestant has come a very long way to be here.
 talk: regis: That's my line. That's my desk. That's my...
@@ -6484,6 +6486,10 @@ function finaleSvg(f){
   let s = svgRect(0, 0, 160, 100, '#100c24');
   // the back wall: tall panels with light running up them
   for (let x = 0; x < 160; x += 12) s += svgRect(x, 0, 11, 64, '#1d1740') + svgRect(x + 5, 0, 1, 64, '#2c2560');
+  if (S.lights != null){   // after The Wings: the row of nine lights he turned on, along the top
+    s += svgRect(10, 0, 128, 1, '#2a2a3a');
+    for (let i = 0; i < 9; i++){ const x = 13 + i * 15; s += svgRect(x, 1, 5, 3, '#1b1b26') + svgRect(x + 1, 4, 3, 1, '#ffd166') + svgRect(x, 5, 5, 2, 'rgba(255,209,102,.18)'); }
+  }
   // the big round board, centre back: orange once an answer is locked in, green once it is shown
   const ring = f.board === 'shown' ? '#52b788' : f.board === 'locked' ? '#ff9547' : '#ffd166';
   s += svgDisc(80, 26, 19, ring) + svgDisc(80, 26, 17, '#15123a') + svgDisc(80, 26, 13, '#221c55');
@@ -6538,6 +6544,7 @@ GAMES.finale = (t, ui) => {
   const f = { used: {}, gone: [], board: '', card: false };
   const LIFE = { fifty: words('finale.life.fifty'), audience: words('finale.life.audience'), phone: words('finale.life.phone') };
   const draw = () => ui.scene(`<div class="roombox"><div class="roomwrap pixel">${finaleSvg(f)}</div></div>`);
+  const story = t.story + (S.lights != null ? ' ' + words('finale.lights') : '');   // after The Wings: his nine lights
   const talk = SCRIPT.lines['finale.talk'] ? wordList('finale.talk') : [];
   const peeks = (S.peeked || []).length;   // how many times you caught the boy peeking tonight
   if (peeks && talk.length) talk.splice(talk.length - 1, 0, wordAt('finale.seen', peeks - 1));
@@ -6624,15 +6631,15 @@ GAMES.finale = (t, ui) => {
   };
 
   const next = () => {
-    if (said >= talk.length) return ask(talk.length ? talk[talk.length - 1] : t.story);
-    ui.say(said ? talk[said - 1] : t.story);
+    if (said >= talk.length) return ask(talk.length ? talk[talk.length - 1] : story);
+    ui.say(said ? talk[said - 1] : story);
     said++;
     ui.controls(`<button class="btn" id="more">${esc(words('finale.more'))}</button>`);
     $('#more').onclick = next;
     focus($('#more'));
   };
   draw();
-  if (talk.length) next(); else ask(t.story);
+  if (talk.length) next(); else ask(story);
 };
 
 /* =========================================================================

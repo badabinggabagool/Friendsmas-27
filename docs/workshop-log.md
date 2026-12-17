@@ -1287,3 +1287,11 @@ went out and he faded into smoke.
 
 **How to change it.** The words are in `[wings]` in script.js. In index.html, `WINGS` sets how many
 switches start wrong and when the note appears; the picture is `wingsSvg()`.
+
+## Round 91: his lights, still on
+
+**Why.** The Finale opens with "The lights come up", and now they're the ones Regis turned on
+himself in The Wings: its story adds a line about them, and its picture has the same row of
+nine lights along the top of the stage.
+
+**How to change it.** `lights` in `[finale]` of script.js; the row is drawn at the top of `finaleSvg()`.

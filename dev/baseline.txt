@@ -929,7 +929,7 @@ wings ending: The last light comes on, and the row is full: nine bright circles 
 wings ending controls: Continue
 finale title: The Finale
 finale eyebrow: The final question
-finale say: The lights come up on a studio you know by heart. Your music. Your floor. Your audience, out there in the dark. But somebody has turned the chairs around. You are standing at the contestant's podium, and the boy in the red coat is sitting at your desk.
+finale say: The lights come up on a studio you know by heart. Your music. Your floor. Your audience, out there in the dark. But somebody has turned the chairs around. You are standing at the contestant's podium, and the boy in the red coat is sitting at your desk. Up in the rig hangs a row of nine lights, the ones you turned on yourself.
 finale controls: ...
 finale scene: 
 finale talk: The Christmas SpiritLadies and gentlemen, welcome back to the show! Tonight's contestant has come a very long way to be here.
