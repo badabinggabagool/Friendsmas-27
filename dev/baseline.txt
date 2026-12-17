@@ -470,6 +470,8 @@ vault say: Both shards click in and the vault swings open. No treasure. Just a s
 vault controls: Tap around the room. Memories stirring: 0 of 3
 vault scene: 
 vault tap peek: The boy in the red coat is crouched behind the gift boxes, shaking one next to his ear. He sees you, puts it back very carefully, and is gone.
+vault tap wheel: The pizza-box prize wheel from your very first show, leaning in the corner. Somebody kept it all these years. The high five is still painted over BANKRUPT.
+vault status after the wheel: Tap around the room. Memories stirring: 0 of 3
 vault tap mirror: A tall mirror under a dust sheet. Your hand stops halfway. Not yet. Look around first.
 vault status: Tap around the room. Memories stirring: 0 of 3
 vault tap scarf: A spare gold tie on a hook, still in its dry-cleaning bag from the studio.
@@ -607,6 +609,7 @@ finale think: The Christmas SpiritTake your time. Nobody's clock is running but 
 finale reveal: The Christmas SpiritFinal answer. Go on. Open your envelope.1The money2To win, for once3My show back4A seat at the table
 finale card: You tear open the gold envelope marked GRAND PRIZE. There is no money inside. Just a folded place card, the kind that sits on a plate at a long table, with your name on it in crayon. For once, the answer and the prize are the same thing.The Christmas SpiritCongratulations. You're going home with a seat at the table. The studio lights go down one by one, until all that is left is the light under a door you know.
 finale audience, golden monkey in the bag: The house lights come up. The audience is everyone you met tonight: the snowman bouncer, a yeti in pajamas, three snowmen from the fort, and the goose, who is still mad at you. They vote. Down the row, the jaguar has spotted the golden monkey statue sticking out of your bag. It doesn't vote. It just stares.16%23%34%487%What do you want?Room, it's your turn. Shout out your answer!
+finale audience, after The Pilot: The house lights come up. The audience is everyone you met tonight: the snowman bouncer, a yeti in pajamas, three snowmen from the fort, and the goose, who is still mad at you. They vote. At the very end of the row sit Mrs. Abernathy, Gus and Tess, from the first show you ever hosted. They're clapping before anyone has even answered.16%23%34%487%What do you want?Room, it's your turn. Shout out your answer!
 finale caught peeking 1: The Christmas SpiritBefore we begin. You caught me peeking once tonight. Most contestants never look up.
 finale caught peeking 2: The Christmas SpiritBefore we begin. You caught me peeking twice tonight. Most contestants never look up.
 finale caught peeking 3: The Christmas SpiritBefore we begin. You caught me peeking three times tonight. You were looking for me, weren't you?

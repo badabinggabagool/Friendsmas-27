@@ -822,6 +822,8 @@ tie: A spare gold tie on a hook, still in its dry-cleaning bag from the studio.
 drawing: A crayon drawing of the Friendsmas table. Every chair has a name on it. At the end is one extra chair, pushed back from the table, with no name at all.
 recipe: A cue card from last Friendsmas. It says "And the grand prize goes to..." The rest is scorched.
 boxes: Three gift boxes, each wrapped with suspicious care. They can wait a minute.
+# The prize wheel from Regis's first show ([pilot]), in the corner. It isn't one of the three memories.
+wheel: The pizza-box prize wheel from your very first show, leaning in the corner. Somebody kept it all these years. The high five is still painted over BANKRUPT.
 # The boy in the red coat, crouched behind the boxes (only if you tap his face).
 peek: The boy in the red coat is crouched behind the gift boxes, shaking one next to his ear. He sees you, puts it back very carefully, and is gone.
 mirror.wait: A tall mirror under a dust sheet. Your hand stops halfway. Not yet. Look around first.
@@ -928,6 +930,8 @@ audience.tim.keep: In the middle of the row, a kid in a blue paper party hat hol
 audience.tim.take: In the middle of the row sits a kid you only half remember. He votes, and waves at you anyway.
 # Then a line if the golden monkey statue from the jungle is in your bag.
 audience.monkey: Down the row, the jaguar has spotted the golden monkey statue sticking out of your bag. It doesn't vote. It just stares.
+# Then a line for the three contestants from Regis's first show ([pilot]): {first}, {second} and {third} are their names.
+audience.pilot: At the very end of the row sit {first}, {second} and {third}, from the first show you ever hosted. They're clapping before anyone has even answered.
 audience.room: Room, it's your turn. Shout out your answer!
 # Phone a friend: one number, one call.
 phone: There is only one number saved in your phone. It just says Home. It rings twice.

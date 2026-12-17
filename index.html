@@ -3287,7 +3287,8 @@ const VAULT_HOTS = [
   { id: 'drawing', label: 'Drawing on the wall', l: 23, t: 19, w: 17.5, h: 27 },
   { id: 'mirror',  label: 'Tall mirror',         l: 41, t: 10, w: 23,   h: 60 },
   { id: 'recipe',  label: 'Card on the desk',    l: 67, t: 38, w: 26,   h: 22 },
-  { id: 'boxes',   label: 'Gift boxes',          l: 72, t: 70, w: 24,   h: 20 }
+  { id: 'boxes',   label: 'Gift boxes',          l: 72, t: 70, w: 24,   h: 20 },
+  { id: 'wheel',   label: 'Prize wheel',         l: 1,  t: 61, w: 16,   h: 30 }
 ];
 function vaultSvg(v){
   let s = svgRect(0, 0, 160, 68, '#33294d');
@@ -3315,12 +3316,17 @@ function vaultSvg(v){
   // three gift boxes in the corner, and maybe somebody crouched behind them
   s += peekSvg('vault');
   s += svgRect(118, 76, 10, 10, '#52b788') + svgRect(122, 76, 2, 10, '#ffd166') + svgRect(130, 74, 10, 12, '#5b8def') + svgRect(134, 74, 2, 12, '#ffd166') + svgRect(142, 78, 9, 8, '#a66bd4') + svgRect(146, 78, 2, 8, '#ffd166');
+  // the prize wheel from Regis's first show, leaning in the corner on its broom handle
+  s += svgRect(26, 66, 2, 26, '#c9a26b') + svgRect(26, 66, 1, 26, '#e2c08c');
+  s += svgDisc(15, 76, 11, '#8a6234') + svgDisc(15, 76, 10, '#ffd166');
+  s += svgRect(8, 70, 6, 5, '#e5546a') + svgRect(17, 70, 6, 5, '#6fa8dc') + svgRect(8, 78, 6, 5, '#52b788') + svgRect(17, 78, 6, 5, '#e5546a');
+  s += svgRect(5, 76, 21, 1, '#1b1e33') + svgRect(15, 66, 1, 21, '#1b1e33') + svgRect(14, 75, 3, 3, '#8d93ad') + svgRect(14, 63, 3, 3, '#f3efe2');
   // a memory you have already found glints, so you can see which are left
   [['scarf', 27, 22], ['drawing', 35, 19], ['recipe', 111, 40]].forEach(([id, x, y], k) => {
     if (v.seen[id]) s += `<g class="twinkle" style="animation-delay:-${k * .5}s">${svgSprite(x, y, 1, SPARK, { b: '#ffd166', w: '#fffbe0' })}</g>`;
   });
   s += buddySvg({ cat: [58, 74, 1], pigeon: [46, 12, 1] });   // the cat on the rug, or the pigeon on top of the drawing
-  return svgScene('A small tidy room: a tie on a hook, a drawing, a tall mirror, a desk and three gift boxes', s);
+  return svgScene('A small tidy room: a homemade prize wheel in the corner, a tie on a hook, a drawing, a tall mirror, a desk and three gift boxes', s);
 }
 
 GAMES.vault = (t, ui) => {
@@ -3337,6 +3343,7 @@ GAMES.vault = (t, ui) => {
     if (id === 'drawing') return note('drawing', words('vault.drawing'));
     if (id === 'recipe') return note('recipe', words('vault.recipe'));
     if (id === 'boxes') return ui.say(words('vault.boxes'));
+    if (id === 'wheel') return ui.say(words('vault.wheel'));     // from The Pilot; not one of the three memories
     if (id === 'mirror'){
       if (count() < 3) return ui.say(words('vault.mirror.wait'));
       v.mirror = true; v.stage = 'mirror'; draw();
@@ -3605,6 +3612,9 @@ function finaleHead(who, x, y){
     case 'ghost': return svgRect(x + 1, y + 1, 8, 9, '#e8e4f4') + svgRect(x + 3, y + 4, 1, 2, K) + svgRect(x + 6, y + 4, 1, 2, K) + svgRect(x + 1, y + 1, 8, 1, '#c8c2dc') + svgRect(x + 1, y + 6, 8, 1, '#c8c2dc');
     case 'tim': return svgRect(x + 2, y + 4, 6, 6, '#e0b089') + svgRect(x + 2, y + 3, 6, 2, '#6b4a2e') + svgRect(x + 3, y + 6, 1, 1, K) + svgRect(x + 6, y + 6, 1, 1, K) + svgRect(x + 4, y + 8, 2, 1, '#a05a3c')
       + (S.mmo === 'keep' ? svgRect(x + 2, y + 2, 6, 1, '#3d6cf0') + svgRect(x + 2, y + 1, 1, 1, '#3d6cf0') + svgRect(x + 4, y + 1, 2, 1, '#3d6cf0') + svgRect(x + 7, y + 1, 1, 1, '#3d6cf0') + svgRect(x + 3, y, 1, 1, '#3d6cf0') + svgRect(x + 6, y, 1, 1, '#3d6cf0') : '');
+    case 'abernathy': return svgRect(x + 2, y + 2, 6, 8, '#f0c3a0') + svgRect(x + 2, y + 1, 6, 2, '#c9cfdf') + svgRect(x + 3, y - 1, 4, 2, '#9aa1b8') + svgRect(x + 3, y + 5, 1, 1, K) + svgRect(x + 6, y + 5, 1, 1, K) + svgRect(x + 2, y + 4, 6, 1, '#8d93ad') + svgRect(x + 1, y + 9, 8, 1, '#8a5a9e');
+    case 'gus': return svgRect(x + 2, y + 3, 6, 7, '#e0b089') + svgRect(x + 1, y + 1, 7, 2, '#3f6fb5') + svgRect(x + 7, y + 2, 2, 1, '#3f6fb5') + svgRect(x + 3, y + 5, 1, 1, K) + svgRect(x + 6, y + 5, 1, 1, K) + svgRect(x + 3, y + 7, 4, 1, '#6b4a2e') + svgRect(x + 1, y + 9, 8, 1, '#2e3d6b');
+    case 'tess': return svgRect(x + 2, y + 3, 6, 7, '#f0c3a0') + svgRect(x + 2, y + 2, 6, 2, '#e08a3a') + svgRect(x, y + 3, 2, 3, '#e08a3a') + svgRect(x + 8, y + 3, 2, 3, '#e08a3a') + svgRect(x + 3, y + 5, 1, 1, K) + svgRect(x + 6, y + 5, 1, 1, K) + svgRect(x + 4, y + 7, 2, 1, '#c0606a') + svgRect(x + 1, y + 9, 8, 1, '#52b788');
     case 'cat': return svgRect(x + 1, y + 3, 8, 7, '#3a3550') + svgRect(x + 1, y + 1, 2, 2, '#3a3550') + svgRect(x + 7, y + 1, 2, 2, '#3a3550') + svgRect(x + 3, y + 5, 1, 1, '#9be36b') + svgRect(x + 6, y + 5, 1, 1, '#9be36b');
     case 'pigeon': return svgRect(x + 2, y + 3, 6, 7, '#8d93ad') + svgRect(x + 1, y + 2, 8, 1, '#3a2b20') + svgRect(x + 3, y, 4, 2, '#3a2b20') + svgRect(x + 4, y + 5, 1, 1, '#ff9547') + svgRect(x + 6, y + 5, 2, 1, '#e9b872');
   }
@@ -3653,6 +3663,7 @@ function finaleSvg(f){
   const crowd = FINALE_CROWD.map(c => Object.assign({}, c));
   if (S.mmo) crowd.splice(5, 0, { who: 'tim' });      // the newbie from FriendScape, in the party hat if he kept it
   if (S.buddy) crowd.splice(5, 0, { who: S.buddy });  // the cat or the pigeon, if one came along
+  if ((S.pilot || []).length === 3) crowd.push({ who: 'abernathy' }, { who: 'gus' }, { who: 'tess' });   // the first show's contestants, at the end of the row
   if (crowd.length > FINALE_CROWD.length) crowd.forEach((c, i) => { c.at = Math.round(4 + i * 142 / (crowd.length - 1)); });   // a fuller row closes up
   crowd.forEach(({ who, at }) => {
     s += lit ? finaleHead(who, at, 88) : svgDisc(at + 5, 94, 4, '#1b1733') + svgRect(at + 1, 94, 8, 6, '#1b1733');
@@ -3703,7 +3714,8 @@ GAMES.finale = (t, ui) => {
         `<div class="poll__bar${f.gone.includes(i) ? ' gone' : ''}"><i style="height:${Math.max(p, 2)}%"></i><b>${i + 1}</b><span>${p}%</span></div>`).join('')}</div>`;
       const buddy = ({ cat: ' ' + words('finale.audience.cat'), pigeon: ' ' + words('finale.audience.pigeon') }[S.buddy] || '')
         + ({ keep: ' ' + words('finale.audience.tim.keep', { you: words('mmo.username') }), take: ' ' + words('finale.audience.tim.take') }[S.mmo] || '')
-        + (S.items.includes('monkey') ? ' ' + words('finale.audience.monkey') : '');   // the jaguar remembers what you took from its jungle
+        + (S.items.includes('monkey') ? ' ' + words('finale.audience.monkey') : '')   // the jaguar remembers what you took from its jungle
+        + ((S.pilot || []).length === 3 ? ' ' + words('finale.audience.pilot', { first: S.pilot[0].name, second: S.pilot[1].name, third: S.pilot[2].name }) : '');   // the first show's contestants
       ask(words('finale.audience') + buddy, poll);
       return sayMore(box(), words('finale.audience.room'));
     }

@@ -330,3 +330,16 @@ the picture is `pilotSvg()`.
 
 **Still to do outside the code.** The path map whiteboard doesn't have this room yet. The map check
 lists it with the Commercial Break and the ticket.
+
+## Round 19: The Pilot comes back later (Dec 17, 2026)
+
+**What changed.** The first show doesn't stay in the past. In the Vault, the pizza-box prize wheel
+leans in the corner on its broom handle: "Somebody kept it all these years. The high five is still
+painted over BANKRUPT." (It's an extra thing to tap, not one of the three memories.) And in the
+Finale, when the house lights come up for Ask the audience, Mrs. Abernathy, Gus and Tess are sitting
+at the very end of the row, "clapping before anyone has even answered."
+
+**Why.** It makes "somebody lives here" in the Vault a little warmer, and it gives the Finale's
+crowd three faces who cheered for Regis back when he was still nice.
+
+**How to change it.** `wheel` in `[vault]` and `audience.pilot` in `[finale]`.

@@ -246,7 +246,7 @@ module.exports = async function harvest(browser, file) {
   for (const [n, buddy] of [[1, ''], [2, 'cat'], [3, 'pigeon']]) {
     await section('vault' + n, async () => {
       await jump('vault', { buddy }); await snap('vault');
-      if (n === 1) await tap('peek', 'vault');
+      if (n === 1) { await tap('peek', 'vault'); await tap('wheel', 'vault'); rec('vault status after the wheel', await ctl()); }
       for (const id of ['mirror', 'scarf', 'drawing', 'boxes', 'recipe']) { await tap(id, 'vault'); rec('vault status', await ctl()); }
       await tap('mirror', 'vault'); rec('vault remember', await ctl());
       await p.click('#remember');
@@ -279,6 +279,9 @@ module.exports = async function harvest(browser, file) {
     await p.keyboard.press('4'); await p.click('.choices [data-k=yes]'); rec('finale reveal', await dlg());
     await p.click('#open'); rec('finale card', await dlg());
     await jump('finale', { bag: 'all' }); await talked(); await p.click('[data-life=audience]'); rec('finale audience, golden monkey in the bag', await dlg());
+    // after The Pilot, its three contestants sit at the end of the row
+    await jump('finale'); await p.evaluate(() => { S.pilot = wordList('pilot.name').map(name => ({ name, prize: 'a hug' })); show(); });
+    await talked(); await p.click('[data-life=audience]'); rec('finale audience, after The Pilot', await dlg());
     // the host mentions how many times you caught him peeking, just before the question
     for (let n = 1; n <= 4; n++) {
       await jump('finale'); await p.evaluate(n => { S.peeked = Object.keys(PEEK).slice(0, n); show(); }, n);
