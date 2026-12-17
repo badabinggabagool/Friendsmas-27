@@ -61,7 +61,8 @@ p{margin:0}
 .art .host{width:4.6rem}
 .art .prize{width:4.5rem}
 .art .smoke{width:5rem}
-.endart{width:100%;max-width:34rem}
+.endart{position:relative;width:100%;max-width:34rem}
+.tablesay{max-width:40ch;min-height:3em;margin:0}
 .endart svg{display:block;width:100%;height:auto}
 .credits{width:100%;max-width:30rem;height:min(24rem,55vh);overflow:hidden;position:relative;mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
 .roll{display:grid;gap:.55rem;justify-items:center;text-align:center;animation:roll 34s linear forwards}
@@ -825,6 +826,39 @@ function screenPlay(){
 /* The ending's picture: the friends' table, with everybody from tonight squeezed in round it and one
    chair pulled out at the near end, where Regis stands with his place card. Who else is there
    follows the run: the cat or the pigeon if one came along, and the newbie from FriendScape. */
+/* Who sits where at the friends' table, left to right: everyone from tonight, with the friends in
+   between. The newbie from FriendScape takes the fifth friend's seat if he came. */
+const endingSeats = () => ['snowman', 'f1', 'f2', 'yeti', 'f3', 'f4', S.mmo ? 'tim' : 'f5', 'f6', 'goose'];
+
+/* The ending's picture can be tapped: each guest, the Spirit in the door, the drawing, the window,
+   the shelf, the pie and the empty chair has an `at.` line in [ending], said under the picture.
+   The friends share the `at.friends` lines, one per tap, in order. Places are in % of the picture. */
+function endingHots(){
+  const seat = (id, i, label) => ({ id, label, l: (34 + i * 12) / 1.6, t: 33, w: 6.25, h: 20 });
+  const names = { snowman: 'The Snowman Bouncer', yeti: 'The yeti', tim: 'The kid from FriendScape', goose: 'The goose' };
+  return endingSeats().map((who, i) => seat(names[who] ? who : 'friend', i, names[who] || 'A friend'))
+    .concat([
+      { id: 'window',  label: 'Window',                 l: 5,     t: 8,  w: 16.25, h: 24 },
+      { id: 'drawing', label: 'Crayon drawing',         l: 26.25, t: 11, w: 15,    h: 19 },
+      { id: 'shelf',   label: 'Shelf by the door',      l: 65,    t: 16, w: 15,    h: 15 },
+      { id: 'spirit',  label: 'The Christmas Spirit',   l: 85,    t: 55, w: 14,    h: 25 },
+      { id: 'pie',     label: 'Pie',                    l: 52.5,  t: 46, w: 8,     h: 8 },
+      { id: 'chair',   label: 'Your chair, with the place card', l: 8.5, t: 56, w: 8.5, h: 12 }])
+    .concat(S.buddy ? [{ id: 'buddy', label: S.buddy === 'cat' ? 'The cat' : 'The pigeon', l: 16, t: 46, w: 5, h: 8 }] : []);
+}
+function endingLine(id, n){
+  const key = {
+    yeti: S.visited.includes('cave') ? 'yeti.met' : 'yeti.stranger',
+    goose: S.goose ? 'goose.bit' : 'goose.slept',
+    tim: 'tim.' + (S.mmo === 'take' ? 'take' : 'keep'),
+    window: S.monkeyBack ? 'window.jaguar' : 'window',
+    shelf: S.tape === 'first' ? 'shelf.tape' : 'shelf',
+    buddy: S.buddy
+  }[id] || id;
+  if (id === 'friend'){ const list = wordList('ending.at.friends'); return list[n % list.length]; }
+  return words('ending.at.' + key);
+}
+
 function endingSvg(){
   const K = '#1b1e33';
   let s = svgRect(0, 0, 160, 100, '#3a2230');
@@ -845,7 +879,7 @@ function endingSvg(){
   s += svgRect(136, 8, 22, 72, '#5a3424') + svgRect(138, 10, 8, 70, 'rgba(255,233,170,.35)');
   // the guests, behind the table: friends, and everyone from tonight
   const friend = (x, hair, skin, top) => svgRect(x + 1, 43, 8, 10, top) + svgRect(x + 2, 35, 6, 7, skin) + svgRect(x + 2, 34, 6, 2, hair) + svgRect(x + 3, 38, 1, 1, K) + svgRect(x + 6, 38, 1, 1, K) + svgRect(x + 4, 40, 2, 1, '#a05a3c');
-  const seats = ['snowman', 'f1', 'f2', 'yeti', 'f3', 'f4', S.mmo ? 'tim' : 'f5', 'f6', 'goose'];
+  const seats = endingSeats();
   const looks = { f1: ['#2a1a12', '#e0b089', '#5b8def'], f2: ['#c98b3a', '#f0c3a0', '#52b788'], f3: ['#1b1e33', '#9a6a48', '#e5546a'],
     f4: ['#7a4d2c', '#f0c3a0', '#ffd166'], f5: ['#4a2a1a', '#c58a62', '#a9bfe6'], f6: ['#e9d6a8', '#f0c3a0', '#b28dff'] };
   seats.forEach((who, i) => {
@@ -884,12 +918,15 @@ function screenWin(){
   stage.innerHTML = `
     <p class="eyebrow">${words('ending.top')}</p>
     <h1>${words('ending.heading')}</h1>
-    <div class="endart pixel">${endingSvg()}</div>
+    <div class="endart pixel">${endingSvg()}${endingHots().map(h => `<button class="hot" data-hot="${h.id}" aria-label="${h.label}" style="left:${h.l}%;top:${h.t}%;width:${h.w}%;height:${h.h}%"></button>`).join('')}</div>
+    <p class="muted tablesay" aria-live="polite">${words('ending.at.hint')}</p>
     <p class="lede">${words('ending.story')} ${WHO[S.self] || ''}${{ cat: ' ' + words('ending.with.cat'), pigeon: ' ' + words('ending.with.pigeon') }[S.buddy] || ''}${S.hatBack ? ' ' + words('ending.hat') : ''}${S.monkeyBack ? ' ' + words('ending.monkey') : ''}${S.tape ? ' ' + words('ending.tape.' + S.tape) : ''} ${words('ending.drawing')}</p>
     ${tally ? `<p class="muted">${words('ending.finished', { list: tally })}</p>` : ''}
     <div class="controls"><button class="btn" id="again">${words('ending.again')}</button><button class="btn btn--alt" id="credits">${words('ending.credits')}</button></div>`;
   $('#again').onclick = () => newRun();
   $('#credits').onclick = () => go('credits');
+  let friends = 0;
+  document.querySelectorAll('.endart .hot').forEach(b => { b.onclick = () => { $('.tablesay').textContent = endingLine(b.dataset.hot, b.dataset.hot === 'friend' ? friends++ : 0); }; });
   focus($('#again'));
 }
 

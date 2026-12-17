@@ -104,7 +104,7 @@ async function checkScript(browser){
     BIN.junk.forEach(j => used.add('bin.' + j.id));                                                      // the garbage in the bin
     TRUCK_HOTS.forEach(h => used.add('truck.' + h.id));                                                  // things to tap in the truck
     SHED_HOTS.forEach(h => h.id !== 'door' && used.add('shed.key.on.' + h.id)); used.add('shed.key.on.goose.awake');   // the shed's key, tried on the wrong thing
-    RERUN.diffs.forEach(d => used.add('rerun.found.' + d.id)); used.add('rerun.found.audience.fan'); ['first', 'last'].forEach(k => { used.add('rerun.keep.' + k).add('rerun.kept.' + k).add('ending.tape.' + k).add('credits.tape.' + k); });                                         // The Rerun, by what changed
+    RERUN.diffs.forEach(d => used.add('rerun.found.' + d.id)); used.add('rerun.found.audience.fan'); ['first', 'last'].forEach(k => { used.add('rerun.keep.' + k).add('rerun.kept.' + k).add('ending.tape.' + k).add('credits.tape.' + k); }); ['yeti.met', 'yeti.stranger', 'goose.bit', 'goose.slept', 'tim.keep', 'tim.take', 'window', 'window.jaguar', 'shelf', 'shelf.tape', 'cat', 'pigeon', 'snowman', 'spirit', 'drawing', 'pie', 'chair'].forEach(k => used.add('ending.at.' + k));                                         // The Rerun, by what changed
     WARMUP.signs.forEach(k => ['right.', 'wrong.'].forEach(w => used.add('warmup.' + w + k)));          // The Warm-Up, by the sign you held up
     ['read', 'learn'].forEach(k => used.add('pilot.signs.' + k));                                         // The Pilot, after The Warm-Up
     MATCH.prizes.forEach(id => ['', 'name.'].forEach(k => used.add('bigboard.' + k + id)));             // the Big Board's prizes

@@ -958,3 +958,18 @@ pocket.
 **Why.** Every other choice tonight gets a credit; the tape was the one that didn't.
 
 **How to change it.** `tape.first` and `tape.last` in `[credits]` of script.js.
+
+## Round 64: around the table
+
+**What changed.** The ending's picture can be tapped. Everyone at the friends' table has a last
+line: the Snowman Bouncer with his sunglasses up, the yeti (who either met you in the Ice Cave or
+didn't), the goose (mad at you either way), the kid from FriendScape, the cat or the pigeon, and
+the Christmas Spirit in the doorway. The friends take turns with their own lines, and the window,
+the crayon drawing, the shelf, the pie and your empty chair each have one too. What they say
+follows what happened tonight.
+
+**Why.** The ending gathers everyone Regis met and then only described them. Now you can go round
+the table and hear from each of them before rolling the credits.
+
+**How to change it.** The `at.` lines in `[ending]` of script.js. The tap spots are in
+`endingHots()` in index.html.

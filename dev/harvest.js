@@ -433,6 +433,12 @@ module.exports = async function harvest(browser, file) {
     await p.click('#back'); rec('credits back', await txt('#stage h1'));
     await p.evaluate(() => { S.mmo = 'take'; go('win'); }); rec('ending, took the party hat in FriendScape', await txt('#stage .lede'));
     for (const tape of ['first', 'last']){ await p.evaluate(t => { S.tape = t; go('win'); }, tape); rec('ending, kept the tape of episode ' + (tape === 'first' ? '1' : '1000'), await txt('#stage .lede')); }
+    // around the table: tap everyone in the picture
+    const table = async tag => { rec('ending table, ' + tag, await p.evaluate(() => { const out = [$('.tablesay').textContent]; document.querySelectorAll('.endart .hot').forEach(b => { b.click(); out.push(b.getAttribute('aria-label') + ': ' + $('.tablesay').textContent); }); return out.join(' / '); })); };
+    await p.evaluate(() => { Object.assign(S, { tape: 'first', mmo: 'keep', buddy: 'cat', goose: true, visited: ['cave'], monkeyBack: true }); go('win'); }); await table('kept Episode 1, newbie kept the hat, cat, goose woken, Ice Cave, statue back');
+    await p.evaluate(() => { Object.assign(S, { tape: null, mmo: 'take', buddy: 'pigeon', goose: false, visited: [], monkeyBack: false, items: [] }); go('win'); }); await table('no tape, took the hat, pigeon, goose asleep, no Ice Cave');
+    await p.evaluate(() => { Object.assign(S, { mmo: null, buddy: null }); go('win'); }); await table('nobody along');
+    await p.evaluate(() => { S.tape = null; });
   });
   // FriendScape, which comes right after the Playroom; its tour runs here, after the ending
   await section('mmo', async () => {
