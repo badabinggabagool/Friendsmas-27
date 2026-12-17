@@ -1313,3 +1313,11 @@ board.
 
 **How to change it.** The spots are made in `GAMES.lights` (`spots()`), one over each light's
 column.
+
+## Round 94: Regis at the board
+
+**Why.** The Wings had nobody in it. Now Regis stands in the dark by the curtain at the old
+lighting board, dim at first and brighter as each light comes on, so the picture shows him
+coming out of the dark, not just the stage.
+
+**How to change it.** `wingsSvg()` in index.html; `picture` and `picture.done` in `[wings]`.

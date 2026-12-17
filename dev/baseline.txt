@@ -670,13 +670,13 @@ blizzard late ending: Show five hundred is over, and the snow has finally stoppe
 blizzard late S.storm: 6
 blizzard one wrong ending: Show five hundred is over, and the snow has finally stopped at the door. The ice got the better of one line, and the three people in coats will tell the story for years. It's the one show of yours people still ask about.Your old roommate, still your floor manager after five hundred shows, sweeps the ice off the prompter with one sleeve. "Same time next week."
 blizzard ran out: The line scrolls off the top before you can read it. You fill the gap with a joke about the weather. Everyone laughs. The weather doesn't.
-wings picture: The dark wings of a studio: the edge of a red curtain, an old lighting board, and a row of nine stage lights over an empty podium, 6 of them on
+wings picture: The dark wings of a studio: Regis by the edge of a red curtain at an old lighting board, and a row of nine stage lights over an empty podium, 6 of them on
 wings first flip: The light flips, and so do the two beside it. Whoever wired this board was in a hurry.
 wings second flip: 5 lights on, out of nine.
 wings hint: 5 lights on, out of nine.There's a note taped to the board, in red crayon: TRY 1.
 wings ending, the long way: The last light comes on, and the row is full: nine bright circles on the floor, all the way out to the podium. Last Friendsmas, the lights went out on you. This time you turned them on yourself.
 wings S.lights: 12
-wings picture at the end: The wings of a studio: a red curtain, an old lighting board, and all nine stage lights on, lighting a path to the podium
+wings picture at the end: The wings of a studio: Regis by a red curtain at an old lighting board, and all nine stage lights on, lighting a path to the podium
 wings ending, one flip: The last light comes on, and the row is full: nine bright circles on the floor, all the way out to the podium. Last Friendsmas, the lights went out on you. This time you turned them on yourself. You didn't waste a single flip.
 wings one light on: One light on, out of nine.
 wings ending, a tap on the fifth light in the picture: The last light comes on, and the row is full: nine bright circles on the floor, all the way out to the podium. Last Friendsmas, the lights went out on you. This time you turned them on yourself. You didn't waste a single flip.

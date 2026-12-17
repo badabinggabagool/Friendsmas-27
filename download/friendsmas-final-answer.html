@@ -1928,8 +1928,8 @@ lit.one: One light on, out of nine.
 hint: There's a note taped to the board, in red crayon: TRY {n}.
 done: The last light comes on, and the row is full: nine bright circles on the floor, all the way out to the podium. Last Friendsmas, the lights went out on you. This time you turned them on yourself.
 clean: You didn't waste a single flip.
-picture: The dark wings of a studio: the edge of a red curtain, an old lighting board, and a row of nine stage lights over an empty podium, {n} of them on
-picture.done: The wings of a studio: a red curtain, an old lighting board, and all nine stage lights on, lighting a path to the podium
+picture: The dark wings of a studio: Regis by the edge of a red curtain at an old lighting board, and a row of nine stage lights over an empty podium, {n} of them on
+picture.done: The wings of a studio: Regis by a red curtain at an old lighting board, and all nine stage lights on, lighting a path to the podium
 
 [finale]
 # The last stop before the ending: Regis's own game show, with the chairs turned around. He stands
@@ -4094,7 +4094,8 @@ function wingsSvg(on, note, done){
   s += svgRect(26, 0, 2, 100, '#5e1a28') + svgRect(29, 0, 1, 72, '#8a7a5a') + svgRect(28, 72, 3, 4, '#8a7a5a');
   s += svgRect(3, 84, 25, 14, '#2a2a3a') + svgRect(3, 84, 25, 1, '#4a4a5e') + svgRect(5, 98, 2, 2, '#1b1b26') + svgRect(24, 98, 2, 2, '#1b1b26');
   on.forEach((v, i) => { s += svgRect(5 + i * 2.6, 87, 1.6, 1.6, v ? '#ffd166' : '#3a3550') + svgRect(5 + i * 2.6, 91, 1.6, 4, '#8d93ad'); });
-  if (note) s += svgRect(16, 77, 10, 7, '#f3efe2') + svgRect(18, 79, 5, 1, '#e5546a') + svgRect(18, 81, 3, 1, '#e5546a');   // the note, in red crayon
+  s += `<g opacity="${(.5 + .5 * lit / on.length).toFixed(2)}">${svgSprite(4, 58, 1, HOST, HOST_PAL)}</g>`;   // Regis at the board, lit more as the row fills
+  if (note) s += svgRect(19, 77, 9, 7, '#f3efe2') + svgRect(21, 79, 5, 1, '#e5546a') + svgRect(21, 81, 3, 1, '#e5546a');   // the note, in red crayon
   return svgScene(done ? words('wings.picture.done') : words('wings.picture', { n: lit }), s);
 }
 GAMES.lights = (t, ui) => {

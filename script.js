@@ -1319,8 +1319,8 @@ lit.one: One light on, out of nine.
 hint: There's a note taped to the board, in red crayon: TRY {n}.
 done: The last light comes on, and the row is full: nine bright circles on the floor, all the way out to the podium. Last Friendsmas, the lights went out on you. This time you turned them on yourself.
 clean: You didn't waste a single flip.
-picture: The dark wings of a studio: the edge of a red curtain, an old lighting board, and a row of nine stage lights over an empty podium, {n} of them on
-picture.done: The wings of a studio: a red curtain, an old lighting board, and all nine stage lights on, lighting a path to the podium
+picture: The dark wings of a studio: Regis by the edge of a red curtain at an old lighting board, and a row of nine stage lights over an empty podium, {n} of them on
+picture.done: The wings of a studio: Regis by a red curtain at an old lighting board, and all nine stage lights on, lighting a path to the podium
 
 [finale]
 # The last stop before the ending: Regis's own game show, with the chairs turned around. He stands
