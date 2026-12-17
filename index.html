@@ -3732,7 +3732,9 @@ function vaultSvg(v){
   s += svgRect(61, 33, 1, 2, '#8d93ad');
   // mirror, under a dust sheet until the mementos are found
   s += svgRect(66, 12, 36, 56, '#c98e4f');
-  if (v.mirror) s += svgRect(68, 14, 32, 52, '#9db8e0') + svgRect(70, 16, 3, 12, '#d7f2ff') + svgSprite(68, 17, 2, HOST, HOST_PAL);
+  // the man in the mirror: thinner than he remembers, see-through, his edges drifting off like smoke
+  if (v.mirror) s += svgRect(68, 14, 32, 52, '#9db8e0') + svgRect(70, 16, 3, 12, '#d7f2ff') + `<g opacity=".5">${svgSprite(68, 17, 2, HOST, HOST_PAL)}</g>`
+    + [[70, 30], [69, 44], [96, 26], [97, 40], [72, 58], [95, 54], [68, 36], [98, 48]].map(([x, y], i) => svgRect(x, y, 2, 2, `rgba(243,239,226,${.25 + (i % 3) * .1})`)).join('');
   else s += `<g${Object.keys(v.seen).length === 3 ? ' class="stir"' : ''}>`   // with all three memories found, the sheet stirs
     + svgRect(64, 10, 40, 58, '#d9d3c0') + svgRect(72, 10, 1, 58, '#bdb6a0') + svgRect(83, 10, 1, 58, '#bdb6a0') + svgRect(95, 10, 1, 58, '#bdb6a0') + svgRect(64, 68, 12, 2, '#d9d3c0') + svgRect(90, 68, 14, 1, '#d9d3c0') + '</g>';
   // desk with a recipe card and a candle

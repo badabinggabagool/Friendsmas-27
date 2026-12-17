@@ -690,3 +690,14 @@ mention: small ones.
 **Why.** The words promise all of it, and the picture should match them.
 
 **How to change it.** In `kitchenSvg()` in index.html. No words changed.
+
+## Round 44: the man in the mirror looks like smoke
+
+**What changed.** In the Vault, the mirror's words say the man in it is "a little see-through at
+the edges, like smoke", but the picture drew Regis solid and bright. Now his reflection is half
+see-through, and specks of smoke drift off his edges. It sets up the Green Room, where he's faded
+almost away in another mirror.
+
+**Why.** The picture should match the words, and the fade is the whole point of that moment.
+
+**How to change it.** In `vaultSvg()` in index.html, the `v.mirror` line. No words changed.
