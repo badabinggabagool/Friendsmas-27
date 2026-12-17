@@ -679,6 +679,7 @@ wings S.lights: 12
 wings picture at the end: The wings of a studio: a red curtain, an old lighting board, and all nine stage lights on, lighting a path to the podium
 wings ending, one flip: The last light comes on, and the row is full: nine bright circles on the floor, all the way out to the podium. Last Friendsmas, the lights went out on you. This time you turned them on yourself. You didn't waste a single flip.
 wings one light on: One light on, out of nine.
+wings ending, a tap on the fifth light in the picture: The last light comes on, and the row is full: nine bright circles on the floor, all the way out to the podium. Last Friendsmas, the lights went out on you. This time you turned them on yourself. You didn't waste a single flip.
 bigboard title: The Big Board
 bigboard eyebrow: Match
 bigboard say: Years pass, fast this time. It's your thousandth show. The suit is real, the tie is real gold thread, and the whole country is watching. Behind you, the Big Board lights up: twelve tiles, six prizes. Match them all, and they're all yours.

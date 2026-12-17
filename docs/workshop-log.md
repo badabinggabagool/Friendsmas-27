@@ -1304,3 +1304,12 @@ need to, the bloopers count them.
 
 **How to change it.** `lighting`, `blooper.wings` and `blooper.wings.one` in `[credits]` of
 script.js. `S.lights` now keeps the extra flips, not the total.
+
+## Round 93: tap the lights themselves
+
+**Why.** In The Wings, the obvious thing to tap is a light, not a button under the picture. Now
+each of the nine lights in the rig can be tapped too, and it flips its switch, just like the
+board.
+
+**How to change it.** The spots are made in `GAMES.lights` (`spots()`), one over each light's
+column.

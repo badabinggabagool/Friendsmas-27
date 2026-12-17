@@ -4102,7 +4102,8 @@ GAMES.lights = (t, ui) => {
   for (let i = order.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
   order.slice(0, WINGS.scramble).forEach(i => wingsFlip(on, i));
   let flips = 0, best = wingsSolve(on).length, note = false, done = false;
-  const draw = () => drawScene(ui, wingsSvg(on, note, done), [], () => {});
+  const spots = () => done ? [] : on.map((v, i) => ({ id: 'l' + i, label: 'Light ' + (i + 1), l: +((34 + i * 13.5) / 1.6).toFixed(2), t: 4, w: 6.25, h: 40 }));   // each light in the rig flips its own switch
+  const draw = () => drawScene(ui, wingsSvg(on, note, done), spots(), id => flip(+id.slice(1)));
   const board = () => {
     ui.controls(`<div class="switches">${on.map((v, i) =>
       `<button class="btn btn--alt switch${v ? ' is-on' : ''}" type="button" data-i="${i}" aria-pressed="${v}"><span class="switch__lamp"></span>${i + 1}</button>`).join('')}</div><p class="muted">${words('wings.keys')}</p>`);

@@ -386,6 +386,8 @@ module.exports = async function harvest(browser, file) {
     rec('wings ending, one flip', await dlg());
     await jump('wings'); await p.evaluate(() => wingsDebug.set([0, 1, 0, 0, 0, 0, 0, 1, 1])); await p.click('#controls [data-i="8"]'); await p.click('#controls [data-i="0"]');
     rec('wings one light on', await dlg());
+    await jump('wings'); await p.evaluate(() => wingsDebug.set([1, 1, 1, 0, 0, 0, 1, 1, 1])); await p.click('[data-hot=l4]');
+    rec('wings ending, a tap on the fifth light in the picture', await dlg());
   });
   await section('bigboard', async () => {
     await jump('bigboard'); await snap('bigboard'); rec('bigboard controls', await ctl());
