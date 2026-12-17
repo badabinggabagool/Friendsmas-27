@@ -87,7 +87,37 @@ module.exports = async function harvest(browser, file) {
     await hud('backroom');
     await jump('backroom'); for (let i = 0; i < 4 && !(await p.$('#next')); i++) { await p.click('[data-g=lower]'); rec('backroom lower', await dlg()); }
     await jump('alley'); await p.keyboard.press('3'); await snap('club'); await hud('club');
-    await p.click('#next'); rec('after club', await txt('#roomtitle')); rec('after club say', await dlg());
+    await p.keyboard.press('1'); rec('club king', await dlg()); rec('club king controls', await ctl());
+    await jump('club'); await p.keyboard.press('2'); rec('club drink', await dlg());
+  });
+  await section('truck', async () => {
+    // every way out of the alley ends in the back of the truck, and Regis's first line says how he got in
+    await jump('bin'); await p.click('#next'); await snap('truck'); await hud('truck');
+    await jump('backroom'); for (let i = 0; i < 4 && !(await p.$('#next')); i++) await p.click('[data-g=higher]');
+    await p.click('#next'); rec('truck after the back room', await dlg());
+    for (const [k, n] of [['king', '1'], ['drink', '2']]) { await jump('club'); await p.keyboard.press(n); await p.click('#next'); rec(`truck after the ${k}`, await dlg()); }
+    await jump('truck', { buddy: 'cat' }); rec('truck from the room select, with the cat', await dlg());
+    await p.click('#next'); rec('after truck', await txt('#roomtitle')); rec('after truck eyebrow', await txt('#stage .eyebrow'));
+  });
+  await section('jungle', async () => {
+    // the tour runs with reduced motion, so the jaguar shows up at once and Run goes straight to the lake
+    await jump('jungle'); await p.waitForTimeout(150); await snap('jungle');
+    for (const id of ['macaw', 'vine']){
+      await p.focus(`.jungle__hot[data-hot="${id}"]`); await p.keyboard.press('Enter'); await p.waitForTimeout(60);
+      rec(`jungle ${id}`, (await txt('#jtag')) + ' | ' + (await dlg()));
+    }
+    await p.focus('.jungle__hot[data-hot="idol"]'); rec('jungle idol', await txt('#jtag'));
+    await p.keyboard.press('Enter'); await p.waitForTimeout(60);
+    rec('jungle take', await dlg()); rec('jungle take controls', await ctl()); await hud('jungle take');
+    await p.keyboard.press('2'); await p.waitForTimeout(60); await snap('jaguar');
+    await p.keyboard.press('1'); await p.waitForTimeout(60); rec('jaguar pet', await dlg()); rec('jaguar pet controls', await ctl());
+    await jump('jaguar'); await p.waitForTimeout(100); await snap('jaguar room');
+    await p.keyboard.press('2'); await p.waitForTimeout(60); rec('jaguar leave', await dlg()); rec('jaguar leave controls', await ctl());
+    await jump('jungle'); await p.waitForTimeout(100);
+    await p.click('.jungle__hot[data-hot="idol"]'); await p.keyboard.press('1'); await p.waitForTimeout(60);
+    await snap('lake'); await hud('lake');
+    await jump('lake'); await p.waitForTimeout(100); await snap('lake room');
+    await p.click('#next'); rec('after jungle', await txt('#roomtitle'));   // each ending's stone ring leads on to the portal room
   });
   await section('portal', async () => {
     await jump('portal'); await snap('portal');
@@ -172,25 +202,6 @@ module.exports = async function harvest(browser, file) {
     await jump('ending', { bag: 'all' }); await hud('ending'); rec('ending', await txt('#stage'));
   });
   // rooms not on the path yet
-  await section('jungle', async () => {
-    // the tour runs with reduced motion, so the jaguar shows up at once and Run goes straight to the lake
-    await jump('jungle'); await p.waitForTimeout(150); await snap('jungle');
-    for (const id of ['macaw', 'vine']){
-      await p.focus(`.jungle__hot[data-hot="${id}"]`); await p.keyboard.press('Enter'); await p.waitForTimeout(60);
-      rec(`jungle ${id}`, (await txt('#jtag')) + ' | ' + (await dlg()));
-    }
-    await p.focus('.jungle__hot[data-hot="idol"]'); rec('jungle idol', await txt('#jtag'));
-    await p.keyboard.press('Enter'); await p.waitForTimeout(60);
-    rec('jungle take', await dlg()); rec('jungle take controls', await ctl()); await hud('jungle take');
-    await p.keyboard.press('2'); await p.waitForTimeout(60); await snap('jaguar');
-    await p.keyboard.press('1'); await p.waitForTimeout(60); rec('jaguar pet', await dlg()); rec('jaguar pet controls', await ctl());
-    await jump('jaguar'); await p.waitForTimeout(100); await snap('jaguar room');
-    await p.keyboard.press('2'); await p.waitForTimeout(60); rec('jaguar leave', await dlg()); rec('jaguar leave controls', await ctl());
-    await jump('jungle'); await p.waitForTimeout(100);
-    await p.click('.jungle__hot[data-hot="idol"]'); await p.keyboard.press('1'); await p.waitForTimeout(60);
-    await snap('lake'); await hud('lake');
-    await jump('lake'); await p.waitForTimeout(100); await snap('lake room');
-  });
   await section('mmo', async () => {
     // the tour runs with reduced motion, so walking, chopping and lighting happen at once
     const hot = async id => { await p.focus(`[data-hot="${id}"]`); await p.keyboard.press('Enter'); await p.waitForTimeout(40); };

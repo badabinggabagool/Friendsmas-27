@@ -32,8 +32,8 @@ It runs in any web browser, fully offline. Nothing to install.
 | `docs/room-rulebook.md` | The eleven rules every room follows, a new-room checklist and a room card. |
 | `docs/path-map.md` | The path map as a picture: every room and how they connect, then what carries between rooms. |
 
-Rooms that are built but not on the main path yet (the jungle, the jaguar, the lake and the
-FriendScape room) open from the **Rooms** select in the game.
+The one room that is built but not on the main path yet, FriendScape, opens from the **Rooms**
+select in the game.
 
 ## Changing it
 

@@ -19,9 +19,10 @@ Blue: the main path. Green: rooms you branch into. Pink: dead ends. White: not o
 | Star shard | Each real place behind the portal. | Two of them open the Vault. |
 | Alley cat | Follows you out of the Bin. | Maze: points the way out. Also has a line on the rooftop, at the Vault mirror and at the ending. |
 | The pigeon | Follows you out of the Back Room. | Maze: points the way out. Also has a line on the rooftop, at the Vault mirror and at the ending. |
+| Way out of the alley | The Bin, the Back Room, or the club: the VIP room or the drink. | Changes Regis's first line in the back of the truck. |
 | Vault answer | Guest, winner or showman, at the Vault mirror. | Changes one line of the ending. |
 | Rooftop route | Your pick in the dating sim. | Saved. Nothing uses it yet. |
-| Golden monkey statue | The altar in the Jungle, not on the path yet. | Carried in the bag. Nothing uses it yet. |
+| Golden monkey statue | The altar in the Jungle. | Carried in the bag. Nothing uses it yet. |
 | Blue party hat |  | The rarest hat in an old online game. |
 
 To redraw this page after the whiteboard changes, sync the board (see `dev/README.md`), then

@@ -68,11 +68,12 @@ p{margin:0}
 .dialog .q{color:var(--gold);font-weight:600}
 /* who is talking: a name tag over the words for any voice with one in the script's [voices]. The box
    carries data-voice (narrator, regis, joy...) and data-how (thinks, smile...), so each voice and way
-   of talking can get its own look here. For now, thinking is in italics. */
+   of talking can get its own look here. A line added under another one (sayMore) carries its own
+   data-voice and data-how, so it keeps its own look. For now, thinking is in italics. */
 .dialog__who{font-family:var(--font-display);font-size:1rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:-.3rem}
 .dialog__who--more{margin-top:.7rem}
 .dialog__words--more{margin-top:.7rem}
-.dialog[data-how="thinks"] .dialog__words{font-style:italic;color:var(--frost)}
+.dialog[data-how="thinks"] .dialog__words:not([data-how]),.dialog__words[data-how="thinks"]{font-style:italic;color:var(--frost)}
 .controls{display:grid;gap:.9rem}
 
 /* buttons */
@@ -455,6 +456,14 @@ function sayIn(box, text, more = ''){
   box.dataset.voice = v.who; box.dataset.how = v.how;
   box.innerHTML = (v.tag ? `<p class="dialog__who">${esc(v.tag)}</p>` : '') + `<p class="dialog__words">${v.text}</p>` + more;
 }
+/* A second line under the one already in a box, for when one voice follows another: its own name tag,
+   and its own data-voice and data-how, so it keeps its own look. The gap above it goes on its name
+   tag, or on its words if it has none. */
+function sayMore(box, text){
+  const v = voiceOf(String(text));
+  box.insertAdjacentHTML('beforeend', (v.tag ? `<p class="dialog__who dialog__who--more">${esc(v.tag)}</p>` : '')
+    + `<p class="dialog__words${v.tag ? '' : ' dialog__words--more'}" data-voice="${v.who}" data-how="${v.how}">${v.text}</p>`);
+}
 
 /* A room's words come from the script section with the room's id. A section like
    [portal.again] borrows any of these it leaves out from [portal]. Trivia questions are
@@ -491,6 +500,8 @@ const ROOMS = [
   { id: 'snowfort',     type: 'fling' },
   { id: 'shed',         type: 'shed' },
   { id: 'alley',        type: 'alley' },
+  { id: 'truck',        type: 'truck' },         // every way out of the alley ends in the back of this truck
+  { id: 'jungle',       type: 'jungle' },        // where the truck drops Regis
   { id: 'portal',       type: 'portal' },
   { id: 'rooftop',      type: 'dating' },
   {
@@ -512,7 +523,6 @@ ROOMS.forEach(t => Object.assign(t, roomWords(t.id)));
    plays like any room, and goes back to the room select when it finishes. Its words come from the
    script the same way. To put one on the path, move it into ROOMS. */
 const TEST_ROOMS = [
-  { id: 'jungle', type: 'jungle' },
   { id: 'mmo',    type: 'mmo' }
 ];
 TEST_ROOMS.forEach(t => Object.assign(t, roomWords(t.id)));
@@ -626,7 +636,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, detours: 0, route: null };
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, detours: 0, route: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -673,7 +683,7 @@ function show(){
   screenFor(S.phase)();
 }
 function newRun(){
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, detours: 0, route: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, detours: 0, route: null, debug: !!S.debug };
   show();
 }
 
@@ -1057,11 +1067,11 @@ function debugRooms(){
         { id: 'bin', from: 'alley', label: words('bin.title'), room: whereIs('alley'), jump: { branch: 'bin' } },
         { id: 'backroom', from: 'alley', label: words('backroom.title'), room: whereIs('alley'), jump: { branch: 'door' } },
         { id: 'club', from: 'alley', label: words('club.title'), room: whereIs('alley'), jump: { branch: 'club' } },
+        { id: 'lake', from: 'jungle', label: words('lake.title'), room: whereIs('jungle'), jump: { branch: 'lake' }, edge: words('jungle.run') },
+        { id: 'jaguar', from: 'jungle', label: words('jaguar.title'), room: whereIs('jungle'), jump: { branch: 'jaguar' }, edge: words('jungle.wait') },
         ...places,
         { id: 'flashback', from: 'vault', label: 'The flashback', room: whereIs('vault'), jump: { flashback: true } } ] },
-    { name: 'Not on the path yet', rooms: TEST_ROOMS.map(t => ({ id: t.id, label: t.title, test: t.id })).concat([
-        { id: 'lake', from: 'jungle', label: words('lake.title'), test: 'jungle', jump: { branch: 'lake' }, edge: words('jungle.run') },
-        { id: 'jaguar', from: 'jungle', label: words('jaguar.title'), test: 'jungle', jump: { branch: 'jaguar' }, edge: words('jungle.wait') } ]) },
+    { name: 'Not on the path yet', rooms: TEST_ROOMS.map(t => ({ id: t.id, label: t.title, test: t.id })) },
     { name: 'Everything else', rooms: [
         { id: 'arena', label: 'Controller Room', go: 'arena' },
         { id: 'ending', label: words('ending.title'), go: 'win' }, { id: 'title', label: 'Title screen', go: 'title' } ] }
@@ -1193,10 +1203,7 @@ GAMES.triviaroom = (t, ui) => {
     n++;
     if (n < t.questions.length) return ask(result);
     ui.finish(result);
-    if (t.outro){                                               // then the narrator's last line, under the answer
-      const v = voiceOf(t.outro);
-      $('#dialog').insertAdjacentHTML('beforeend', (v.tag ? `<p class="dialog__who dialog__who--more">${esc(v.tag)}</p>` : '') + `<p class="dialog__words dialog__words--more">${v.text}</p>`);
-    }
+    if (t.outro) sayMore($('#dialog'), t.outro);               // then the narrator's last line, under the answer
   };
   const next = () => {
     if (said >= talk.length) return ask(talk.length ? talk[talk.length - 1] : t.story);
@@ -1364,8 +1371,9 @@ GAMES.shed = (t, ui) => {
    alley in Chicago. Look around, then choose one of three ways forward.
    Digging in the garbage bin brings out the alley cat. The back door leads
    to a higher-or-lower card game. The club door opens on Club Jackpot, a
-   huge hall with a strip club feel: one look for now, since what happens in
-   there is still to be decided. Every way ends back at the portal.
+   huge hall with a strip club feel, where the man in the gold suit or the
+   dancer's drink knocks Regis out. Every way ends in the back of the same
+   truck, bound for the jungle (THE TRUCK, below).
    ========================================================================= */
 function shuffle(list){
   for (let i = list.length - 1; i > 0; i--){
@@ -1447,7 +1455,7 @@ const ALLEY_CAT = { rows: ['k.......k', 'kk.....kk', 'kkkkkkkkk', 'kkekkkekk', '
 function binMoment(ui){
   ui.title(words('bin.title'));
   ui.scene(`<div class="bin bin--cat pixel">${spr(ALLEY_CAT.rows, ALLEY_CAT.pal, 'bincat')}<div class="rain"></div></div>`);
-  S.buddy = 'cat'; renderHud();
+  S.buddy = 'cat'; S.truck = 'bin'; renderHud();
   ui.finish(words('bin.story') + ' ' + words('bin.out'));
 }
 
@@ -1496,6 +1504,7 @@ function backRoom(ui){
     const flip = { card: CARD_NAME[next] };
     let text = tie ? words('backroom.tie', flip) : right ? words('backroom.right', flip) : words('backroom.wrong', flip);
     card = next; table();
+    if (you === 2 || house === 2) S.truck = 'door';           // either way, he climbs into the truck
     if (you === 2){
       S.items.push('coin'); S.buddy = 'pigeon'; renderHud();
       return ui.finish(text + (' ' + words('backroom.won')) + WAY_BACK);
@@ -1515,7 +1524,7 @@ function backRoom(ui){
 }
 
 /* --- Branch 3, the club door: Club Jackpot, a hall the size of a hangar with a strip club feel.
-       One look for now, since what happens in here is still to be decided; then on to the portal. --- */
+       Follow the man in the gold suit, or have a drink with the dancer: either way the lights go out. --- */
 const DANCER = [                     // a dancer in silhouette, one hand high on the pole at her right
   '.......k',
   '......k.',
@@ -1578,13 +1587,55 @@ function clubSvg(){
 function clubMoment(ui){
   ui.title(words('club.title'));
   drawScene(ui, clubSvg(), [], () => {});
-  ui.finish(words('club.story') + ' ' + words('club.out'));
+  ui.say(words('club.story'));
+  choiceButtons(ui, [                       // either way, the lights go out and he wakes up in the truck
+    { k: 'king',  label: words('club.choice.king') },
+    { k: 'drink', label: words('club.choice.drink') }
+  ], k => { S.truck = k; ui.finish(k === 'king' ? words('club.king') : words('club.drink')); }, 'choices--two');
 }
 
 /* Whoever you met in the alley follows you for the rest of the night and changes what happens next. */
 const BUDDY = {
   cat:    { name: words('companions.cat'),  rows: ALLEY_CAT.rows, pal: ALLEY_CAT.pal, arrive: words('companions.cat.arrive') },
   pigeon: { name: words('companions.pigeon'), rows: PIGEON,         pal: PIGEON_PAL,    arrive: words('companions.pigeon.arrive') }
+};
+
+/* =========================================================================
+   THE TRUCK. Every way out of the alley ends in the back of the same truck,
+   bound for the jungle. Regis wakes up first, and his first line says how he
+   got in, from S.truck: 'bin' (loaded in with the bin), 'door' (he climbed
+   in after the card game), 'king' (knocked out in Club Jackpot's VIP room) or
+   'drink' (the dancer's drink). Then the narrator takes him to the jungle.
+   ========================================================================= */
+function truckSvg(){
+  let s = svgRect(0, 0, 160, 100, '#101219');
+  // the roll-up door at the back, with daylight leaking in around it
+  s += svgRect(40, 14, 80, 66, '#2a2f3d');
+  for (let y = 18; y < 80; y += 6) s += svgRect(40, y, 80, 1, '#1d212c');
+  s += svgRect(39, 14, 1, 67, '#ffe9a0', .45) + svgRect(120, 14, 1, 67, '#ffe9a0', .45) + svgRect(40, 79, 80, 2, '#ffe9a0') + svgRect(34, 81, 92, 3, '#ffe9a0', .3);
+  // ribbed side walls, a dark ceiling and a plank floor
+  s += svgRect(0, 0, 40, 100, '#181b25') + svgRect(120, 0, 40, 100, '#181b25');
+  for (const x of [4, 11, 18, 25, 32, 125, 132, 139, 146, 153]) s += svgRect(x, 0, 2, 84, '#20242f');
+  s += svgRect(0, 0, 160, 8, '#0c0e14') + svgRect(0, 84, 160, 16, '#1a1510');
+  for (let x = 6; x < 160; x += 12) s += svgRect(x, 84, 1, 16, '#120e0a');
+  // a bare bulb on a wire
+  s += svgRect(79, 8, 1, 10, '#3a3f4f') + `<g class="flicker">${svgRect(77, 18, 5, 5, '#ffd98a') + svgRect(70, 16, 19, 12, '#ffd98a', .12)}</g>`;
+  // crates stamped with the Jackpot King's name, and a photo pinned to one: the golden monkey statue, marked in red
+  const crate = (x, y, w, h) => svgRect(x, y, w, h, '#7a5230') + svgRect(x, y, w, 1, '#a9793f') + svgRect(x, y + h - 1, w, 1, '#4a2f1c')
+    + svgRect(x + 2, y + 2, w - 4, h - 4, '#8a5f38') + svgRect(x + 2, y + Math.round(h / 2), w - 4, 1, '#5a3a20');
+  s += crate(2, 52, 34, 32) + crate(8, 26, 26, 26) + crate(124, 56, 34, 28) + crate(128, 34, 28, 22);
+  s += svgText(19, 72, 6, '#3a2412', 'JACKPOT') + svgText(141, 74, 6, '#3a2412', 'JACKPOT');
+  s += svgRect(13, 29, 16, 16, '#f3efe2') + svgSprite(17, 33, 1, MONKEY);
+  s += svgRect(15, 31, 12, 1, '#e5546a') + svgRect(15, 42, 12, 1, '#e5546a') + svgRect(15, 31, 1, 12, '#e5546a') + svgRect(26, 31, 1, 12, '#e5546a');
+  return svgScene('The back of a truck: a roll-up door with daylight around it, a bare bulb, and crates stamped JACKPOT, one with a photo of a golden monkey statue pinned to it', s);
+}
+GAMES.truck = (t, ui) => {
+  drawScene(ui, truckSvg(), [], () => {});
+  const woke = { bin: words('truck.woke.bin'), door: words('truck.woke.door'), king: words('truck.woke.king'), drink: words('truck.woke.drink') };
+  const how = S.truck || { cat: 'bin', pigeon: 'door' }[S.buddy] || 'king';   // from the room select, a guess from the companion
+  ui.finish(woke[how]);                     // his first words, then the narrator under them
+  sayMore($('#dialog'), t.story);
+  stage.scrollTop = stage.scrollHeight;     // so the Continue button is still in view
 };
 
 /* =========================================================================
@@ -3465,8 +3516,7 @@ GAMES.fling = (t, ui) => {
     } else line = words('snowfort.lose');            // losing costs no heart
     later(() => {                                     // a moment to watch the last snowman go
       ui.finish(line);
-      const v = voiceOf(words('snowfort.after'));     // then Regis has the last word, under the outcome
-      $('#dialog').insertAdjacentHTML('beforeend', (v.tag ? `<p class="dialog__who dialog__who--more">${esc(v.tag)}</p>` : '') + `<p class="dialog__words">${v.text}</p>`);
+      sayMore($('#dialog'), words('snowfort.after'));   // then Regis has the last word, under the outcome
     }, 1300);
   };
   // everything has stopped moving: how the shot went, and what happens next
@@ -4804,9 +4854,9 @@ function jaguarFrames(){
    golden monkey statue, the scarlet macaw and the hanging vine. The macaw and
    the vine only describe themselves for now. Taking the statue puts it in the
    bag, and then something moves in the leaves: run, and you come out above a
-   lake (to be continued); wait, and a jaguar turns up, drawn as badly as
-   possible on purpose, and you choose to pet it or leave it alone (also to be
-   continued). It is not on the path yet: it opens from the room select.
+   lake; wait, and a jaguar turns up, drawn as badly as possible on purpose,
+   and you choose to pet it or leave it alone. Every ending finds a stone ring
+   that leads on to the portal room. It comes right after the truck from Chicago.
    The pictures come from jungleArt(), lakeArt() and jaguarFrames() above.
    The spots to click are in JUNGLE_SPOTS, in picture pixels (480 by 270).
    ========================================================================= */

@@ -84,7 +84,7 @@ alley tap door: A back door, open a crack. Warm light, a walking bass line, the 
 alley tap club: A steel door behind a velvet rope, under a neon sign that says JACKPOT. The bass comes through the wall like a heartbeat. Nobody is checking names tonight.
 bin title: Inside the Bin
 bin eyebrow: Noir
-bin say: You lift the lid and dig in. Two green eyes look up at you from the garbage. The alley cat climbs out, sniffs your gold tie, and decides you belong to it now. At the bottom of the bin, a seam of violet light. Of course the way back is through the garbage. The alley cat follows you in.
+bin say: You lift the lid and dig in. Two green eyes look up at you from the garbage. The alley cat climbs out, sniffs your gold tie, and decides you belong to it now. Then the whole bin lifts off the ground. Two big men in gold jackets heave it into the back of a truck, with you and the cat still inside.
 bin controls: Continue
 bin scene: 
 bin hud: Alley cat
@@ -97,19 +97,69 @@ backroom higher: He flips a king. You called it. Higher or lower than that?
 backroom controls: 1Higher 2Lower You 1 · The house 0 · First to two
 backroom higher: He flips a nine. Wrong way. Higher or lower than that?
 backroom controls: 1Higher 2Lower You 1 · The house 1 · First to two
-backroom higher: He flips a two. Wrong way. That makes two for the house. "Tough town," says the pigeon, and rakes in the pot. He nods at the freezer door, which is leaking violet light. "Your ride. I am coming with you. I want to see how this ends."
+backroom higher: He flips a two. Wrong way. That makes two for the house. "Tough town," says the pigeon, and rakes in the pot. He nods at the loading door, where a truck is backing in with its engine running. "Your ride. I am coming with you. I want to see how this ends." You climb into the back.
 backroom controls: Continue
 backroom hud: The pigeon
 backroom lower: He flips a ten. You called it. Higher or lower than that?
-backroom lower: He flips a five. You called it. That makes two. He slides a lucky coin across the felt. "Funny thing. I watched your show once. You never let anybody win." He nods at the freezer door, which is leaking violet light. "Your ride. I am coming with you. I want to see how this ends."
+backroom lower: He flips a five. You called it. That makes two. He slides a lucky coin across the felt. "Funny thing. I watched your show once. You never let anybody win." He nods at the loading door, where a truck is backing in with its engine running. "Your ride. I am coming with you. I want to see how this ends." You climb into the back.
 club title: Club Jackpot
 club eyebrow: Noir
-club say: The door swings open and the bass hits you in the chest. Club Jackpot is the size of an aircraft hangar, and it is raining dollar bills. A dancer winks at your gold tie. You have never felt more at home. At the back, a door marked STAFF ONLY leaks violet light.
-club controls: Continue
+club say: The door swings open and the bass hits you in the chest. Club Jackpot is the size of an aircraft hangar, and it is raining dollar bills. A man in a gold suit waves you toward the VIP room. At the bar, a dancer holds out a drink with your name on it.
+club controls: 1Follow the man in the gold suit2Have a drink with the dancer
 club scene: JACKPOT
 club hud: 
-after club: The Portal Room
-after club say: You land back in the portal room, dripping. Each rune stone tunes the ring to a different place, and the vault on the far wall needs two star shards.
+club king: The VIP room is gold from floor to ceiling. "They call me the Jackpot King," he says, shaking your hand a little too long. Something heavy meets the back of your head, and the lights go out.
+club king controls: Continue
+club drink: She clinks her glass against yours. "To game show hosts." The room tilts, slowly, then all at once. The last thing you see is her wink.
+truck title: The Back of a Truck
+truck eyebrow: Story
+truck say: RegisSomething in here smells like a dumpster. Oh. It's me.You're in the back of a truck, wedged between crates stamped PROPERTY OF THE JACKPOT KING. It drives for hours, and it gets hotter and hotter. When it finally stops, the door rolls up on blinding green light and birdsong. Somebody shoves you out, and the truck roars away.
+truck controls: Continue
+truck scene: JACKPOTJACKPOT
+truck hud: Alley cat
+truck after the back room: Regis (thinking)I climbed in here because a pigeon told me to. That one's on me.You're in the back of a truck, wedged between crates stamped PROPERTY OF THE JACKPOT KING. It drives for hours, and it gets hotter and hotter. When it finally stops, the door rolls up on blinding green light and birdsong. Somebody shoves you out, and the truck roars away.
+truck after the king: RegisOw. The back of my head. That was some handshake.You're in the back of a truck, wedged between crates stamped PROPERTY OF THE JACKPOT KING. It drives for hours, and it gets hotter and hotter. When it finally stops, the door rolls up on blinding green light and birdsong. Somebody shoves you out, and the truck roars away.
+truck after the drink: RegisWhat did she put in that drink?You're in the back of a truck, wedged between crates stamped PROPERTY OF THE JACKPOT KING. It drives for hours, and it gets hotter and hotter. When it finally stops, the door rolls up on blinding green light and birdsong. Somebody shoves you out, and the truck roars away.
+truck from the room select, with the cat: RegisSomething in here smells like a dumpster. Oh. It's me.You're in the back of a truck, wedged between crates stamped PROPERTY OF THE JACKPOT KING. It drives for hours, and it gets hotter and hotter. When it finally stops, the door rolls up on blinding green light and birdsong. Somebody shoves you out, and the truck roars away.
+after truck: The Jungle
+after truck eyebrow: Point and click
+jungle title: The Jungle
+jungle eyebrow: Point and click
+jungle say: The air turns warm and heavy. Sunlight spills through a gap in the canopy onto old stone steps, and somewhere behind the trees a waterfall roars. A few things here catch your eye.
+jungle controls: 
+jungle scene: 
+jungle macaw: Scarlet macaw | A scarlet macaw watches you from its branch with its head tilted, like it has heard all about you.
+jungle vine: Hanging vine | A thick vine hangs from the canopy, knotted into a loop at the bottom. It looks strong enough to hold a grown game show host.
+jungle idol: Monkey statue
+jungle take: You hear something moving in the leaves nearby. Something is coming. Do you run or wait for it to come?
+jungle take controls: 1Run2Wait
+jungle take hud: Golden monkey statue
+jaguar title: The Jungle
+jaguar eyebrow: Point and click
+jaguar say: A jaguar steps out of the leaves, the deadliest hunter in the jungle. Do you pet the jaguar or leave it alone?
+jaguar controls: 1Pet it2Leave it alone
+jaguar scene: 
+jaguar pet: You reach out and pet the jaguar. It purrs like a truck engine and walks you to the waterfall, where a stone ring hums with violet light. You step through.
+jaguar pet controls: Continue
+jaguar room title: The Jungle
+jaguar room eyebrow: Point and click
+jaguar room say: A jaguar steps out of the leaves, the deadliest hunter in the jungle. Do you pet the jaguar or leave it alone?
+jaguar room controls: 1Pet it2Leave it alone
+jaguar room scene: 
+jaguar leave: You leave the jaguar alone. It stares at you without blinking as you back away, straight through the waterfall and into a stone ring humming with violet light.
+jaguar leave controls: Continue
+lake title: Above the Lake
+lake eyebrow: Point and click
+lake say: You run until the trees open up, and skid to a stop at the edge of a cliff. Far below, a wide, still lake glitters in the late sun, and a stone ring glows violet under the water. You jump.
+lake controls: Continue
+lake scene: 
+lake hud: Golden monkey statue
+lake room title: Above the Lake
+lake room eyebrow: Point and click
+lake room say: You run until the trees open up, and skid to a stop at the edge of a cliff. Far below, a wide, still lake glitters in the late sun, and a stone ring glows violet under the water. You jump.
+lake room controls: Continue
+lake room scene: 
+after jungle: The Portal Room
 portal title: The Portal Room
 portal eyebrow: Portal
 portal say: You land back in the portal room, dripping. Each rune stone tunes the ring to a different place, and the vault on the far wall needs two star shards.
@@ -422,42 +472,6 @@ stash after tools:
 ending pigeon: The end Final answer You carry the gold envelope back to the friends' door and knock. Somebody pulls up a chair for you. You are the one who wanted a seat at the table, and now you have it. The pigeon deals everyone in. Play again
 ending hud: Lucky mitten | Lucky coin | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
 ending: The end Final answer You carry the gold envelope back to the friends' door and knock. Somebody pulls up a chair for you. You are the one who wanted a seat at the table, and now you have it. Play again
-jungle title: The Jungle
-jungle eyebrow: Not on the path yet
-jungle say: The air turns warm and heavy. Sunlight spills through a gap in the canopy onto old stone steps, and somewhere behind the trees a waterfall roars. A few things here catch your eye.
-jungle controls: 
-jungle scene: 
-jungle macaw: Scarlet macaw | A scarlet macaw watches you from its branch with its head tilted, like it has heard all about you.
-jungle vine: Hanging vine | A thick vine hangs from the canopy, knotted into a loop at the bottom. It looks strong enough to hold a grown game show host.
-jungle idol: Monkey statue
-jungle take: You hear something moving in the leaves nearby. Something is coming. Do you run or wait for it to come?
-jungle take controls: 1Run2Wait
-jungle take hud: Golden monkey statue
-jaguar title: The Jungle
-jaguar eyebrow: Not on the path yet
-jaguar say: A jaguar steps out of the leaves, the deadliest hunter in the jungle. Do you pet the jaguar or leave it alone?
-jaguar controls: 1Pet it2Leave it alone
-jaguar scene: 
-jaguar pet: You reach out and pet the jaguar. To be continued.
-jaguar pet controls: Continue
-jaguar room title: The Jungle
-jaguar room eyebrow: Not on the path yet
-jaguar room say: A jaguar steps out of the leaves, the deadliest hunter in the jungle. Do you pet the jaguar or leave it alone?
-jaguar room controls: 1Pet it2Leave it alone
-jaguar room scene: 
-jaguar leave: You leave the jaguar alone. To be continued.
-jaguar leave controls: Continue
-lake title: Above the Lake
-lake eyebrow: Not on the path yet
-lake say: You run until the trees open up, and skid to a stop at the edge of a cliff. Far below, a wide, still lake glitters in the late sun. To be continued.
-lake controls: Continue
-lake scene: 
-lake hud: Golden monkey statue
-lake room title: Above the Lake
-lake room eyebrow: Not on the path yet
-lake room say: You run until the trees open up, and skid to a stop at the edge of a cliff. Far below, a wide, still lake glitters in the late sun. To be continued.
-lake room controls: Continue
-lake room scene: 
 mmo title: FriendScape
 mmo eyebrow: Not on the path yet
 mmo say: The world goes blocky. You're in a little polygon town under a black sky, where strangers shout in yellow letters. Your bag holds an axe, a tinderbox and a Christmas cracker, but not one coin. A yellow arrow bobs over a newbie by the trees.

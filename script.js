@@ -32,10 +32,10 @@
 #
 #  Sections: voices (who can talk), then in play order: title, room, items,
 #  previously, void, snowman, pond, snowfort, shed, alley, bin, backroom,
-#  club, companions, portal, places, kitchen, cave, roof, waiting, party,
-#  laundro, rooftop, rooftop.scene, rooftop.festival, rooftop.train,
-#  rooftop.pie, triviaroom, playroom, portal.again, maze, vault, flashback,
-#  stash, finale, ending, jungle (not on the path yet), jaguar, lake,
+#  club, companions, truck, jungle, jaguar, lake, portal, places, kitchen,
+#  cave, roof, waiting, party, laundro, rooftop, rooftop.scene,
+#  rooftop.festival, rooftop.train, rooftop.pie, triviaroom, playroom,
+#  portal.again, maze, vault, flashback, stash, finale, ending,
 #  mmo (not on the path yet).
 # ===========================================================================
 
@@ -207,7 +207,8 @@ choice.club: Enter the club
 # It follows you for the rest of the night.
 title: Inside the Bin
 story: You lift the lid and dig in. Two green eyes look up at you from the garbage. The alley cat climbs out, sniffs your gold tie, and decides you belong to it now.
-out: At the bottom of the bin, a seam of violet light. Of course the way back is through the garbage. The alley cat follows you in.
+# Added at the end: how you end up in the truck.
+out: Then the whole bin lifts off the ground. Two big men in gold jackets heave it into the back of a truck, with you and the cat still inside.
 
 [backroom]
 # Behind the back door: higher or lower against a pigeon in a fedora. First to two.
@@ -223,7 +224,7 @@ again: Higher or lower than that?
 won: That makes two. He slides a lucky coin across the felt. "Funny thing. I watched your show once. You never let anybody win."
 lost: That makes two for the house. "Tough town," says the pigeon, and rakes in the pot.
 # Added at the end, win or lose.
-out: He nods at the freezer door, which is leaking violet light. "Your ride. I am coming with you. I want to see how this ends."
+out: He nods at the loading door, where a truck is backing in with its engine running. "Your ride. I am coming with you. I want to see how this ends." You climb into the back.
 # The cards from ace to king, the way the pigeon says them.
 card: an ace
 card: a two
@@ -241,12 +242,14 @@ card: a king
 
 [club]
 # Behind the alley's club door: Club Jackpot, a hall the size of a hangar with a strip club feel.
-# One look for now. What happens in here is still to be decided; until then, like the other ways
-# out of the alley, it ends at the portal.
+# Its owner is the man in the gold suit, the Jackpot King. Both choices knock Regis out, and he
+# wakes up in the back of a truck ([truck], below).
 title: Club Jackpot
-story: The door swings open and the bass hits you in the chest. Club Jackpot is the size of an aircraft hangar, and it is raining dollar bills. A dancer winks at your gold tie. You have never felt more at home.
-# Added at the end: the way on, for now.
-out: At the back, a door marked STAFF ONLY leaks violet light.
+story: The door swings open and the bass hits you in the chest. Club Jackpot is the size of an aircraft hangar, and it is raining dollar bills. A man in a gold suit waves you toward the VIP room. At the bar, a dancer holds out a drink with your name on it.
+choice.king: Follow the man in the gold suit
+choice.drink: Have a drink with the dancer
+king: The VIP room is gold from floor to ceiling. "They call me the Jackpot King," he says, shaking your hand a little too long. Something heavy meets the back of your head, and the lights go out.
+drink: She clinks her glass against yours. "To game show hosts." The room tilts, slowly, then all at once. The last thing you see is her wink.
 
 [companions]
 # Whoever you meet in Chicago follows you for the rest of the night.
@@ -257,6 +260,50 @@ hint: With you since Chicago
 # When they first come through the portal with you.
 cat.arrive: The alley cat climbs out of the ring behind you and sits down like it owns the place.
 pigeon.arrive: The pigeon steps out of the ring behind you and straightens his fedora.
+
+[truck]
+# Every way out of the Chicago alley ends in the back of the same truck, bound for the jungle.
+# Regis talks first, and what he says depends on how he got in: loaded in with the bin, climbing
+# in after the card game, knocked out by the Jackpot King, or the dancer's drink. Then the story.
+kind: Story
+title: The Back of a Truck
+woke.bin: regis: Something in here smells like a dumpster. Oh. It's me.
+woke.door: regis.thinks: I climbed in here because a pigeon told me to. That one's on me.
+woke.king: regis: Ow. The back of my head. That was some handshake.
+woke.drink: regis: What did she put in that drink?
+story: You're in the back of a truck, wedged between crates stamped PROPERTY OF THE JACKPOT KING. It drives for hours, and it gets hotter and hotter. When it finally stops, the door rolls up on blinding green light and birdsong. Somebody shoves you out, and the truck roars away.
+
+[jungle]
+# Where the truck drops you: a full-screen jungle with three things to click. "name" is the
+# label that shows when you point at one. Clicking the monkey statue takes it; then something
+# comes through the leaves. Every ending finds a stone ring that leads on to the portal room.
+kind: Point and click
+title: The Jungle
+story: The air turns warm and heavy. Sunlight spills through a gap in the canopy onto old stone steps, and somewhere behind the trees a waterfall roars. A few things here catch your eye.
+idol.name: Monkey statue
+macaw.name: Scarlet macaw
+macaw: A scarlet macaw watches you from its branch with its head tilted, like it has heard all about you.
+vine.name: Hanging vine
+vine: A thick vine hangs from the canopy, knotted into a loop at the bottom. It looks strong enough to hold a grown game show host.
+# After taking the statue, and the two buttons.
+take: You hear something moving in the leaves nearby. Something is coming. Do you run or wait for it to come?
+run: Run
+wait: Wait
+
+[jaguar]
+# If you wait: a jaguar bounds out of the leaves. It is drawn like a five-minute job in
+# Paint on purpose. Pet it or leave it alone: either way, the waterfall leads on.
+title: The Jaguar
+appear: A jaguar steps out of the leaves, the deadliest hunter in the jungle. Do you pet the jaguar or leave it alone?
+pet: Pet it
+leave: Leave it alone
+petted: You reach out and pet the jaguar. It purrs like a truck engine and walks you to the waterfall, where a stone ring hums with violet light. You step through.
+left: You leave the jaguar alone. It stares at you without blinking as you back away, straight through the waterfall and into a stone ring humming with violet light.
+
+[lake]
+# If you run: a lookout high above a lake, and the only way down.
+title: Above the Lake
+story: You run until the trees open up, and skid to a stop at the edge of a cliff. Far below, a wide, still lake glitters in the late sun, and a stone ring glows violet under the water. You jump.
 
 [portal]
 # The portal room. Each rune stone tunes the ring to a different place.
@@ -547,38 +594,6 @@ finished: Finished with {list}.
 detours: {n} wrong turns
 detours.one: {n} wrong turn
 again: Play again
-
-[jungle]
-# Not on the path yet: it opens from the room select (the Rooms tab). A full-screen jungle
-# with three things to click. "name" is the label that shows when you point at one.
-# Clicking the monkey statue takes it; then something comes through the leaves.
-kind: Point and click
-title: The Jungle
-story: The air turns warm and heavy. Sunlight spills through a gap in the canopy onto old stone steps, and somewhere behind the trees a waterfall roars. A few things here catch your eye.
-idol.name: Monkey statue
-macaw.name: Scarlet macaw
-macaw: A scarlet macaw watches you from its branch with its head tilted, like it has heard all about you.
-vine.name: Hanging vine
-vine: A thick vine hangs from the canopy, knotted into a loop at the bottom. It looks strong enough to hold a grown game show host.
-# After taking the statue, and the two buttons.
-take: You hear something moving in the leaves nearby. Something is coming. Do you run or wait for it to come?
-run: Run
-wait: Wait
-
-[jaguar]
-# If you wait: a jaguar bounds out of the leaves. It is drawn like a five-minute job in
-# Paint on purpose. What petting it or leaving it does is still to come.
-title: The Jaguar
-appear: A jaguar steps out of the leaves, the deadliest hunter in the jungle. Do you pet the jaguar or leave it alone?
-pet: Pet it
-leave: Leave it alone
-petted: You reach out and pet the jaguar. To be continued.
-left: You leave the jaguar alone. To be continued.
-
-[lake]
-# If you run: a lookout high above a lake. The story picks up here later.
-title: Above the Lake
-story: You run until the trees open up, and skid to a stop at the edge of a cliff. Far below, a wide, still lake glitters in the late sun. To be continued.
 
 [mmo]
 # Not on the path yet: it opens from the room select (the Rooms tab). An old online game, the

@@ -7,6 +7,7 @@
    "e8",
    "e9",
    "e10",
+   "e86",
    "e1",
    "e2",
    "e4",
@@ -81,7 +82,10 @@
    "e77",
    "e78",
    "e80",
-   "e81"
+   "e81",
+   "e82",
+   "e84",
+   "e87"
   ]
  },
  "table": "e55",
@@ -121,7 +125,8 @@
   "void": "e75",
   "finale": "e77",
   "mmo": "e79",
-  "club": "e80"
+  "club": "e80",
+  "truck": "e82"
  },
  "items": {
   "item:mitten": "r2",
@@ -135,7 +140,7 @@
  },
  "elements": {
   "e1": {
-   "v": 2,
+   "v": 4,
    "d": {
     "size": "title",
     "text": "Final Answer path map",
@@ -145,14 +150,14 @@
    }
   },
   "e10": {
-   "v": 1,
+   "v": 2,
    "d": {
     "h": 136,
     "text": "Routes picked on the rooftop: saved, rooms not built yet",
     "type": "container",
     "w": 756,
     "x": 374,
-    "y": 1200
+    "y": 1580
    }
   },
   "e11": {
@@ -240,7 +245,7 @@
    }
   },
   "e17": {
-   "v": 3,
+   "v": 4,
    "d": {
     "color": "blue",
     "h": 100,
@@ -250,11 +255,11 @@
     "type": "shape",
     "w": 230,
     "x": 0,
-    "y": 726
+    "y": 1106
    }
   },
   "e18": {
-   "v": 3,
+   "v": 4,
    "d": {
     "color": "green",
     "h": 88,
@@ -264,11 +269,11 @@
     "type": "shape",
     "w": 220,
     "x": 398,
-    "y": 584
+    "y": 964
    }
   },
   "e19": {
-   "v": 3,
+   "v": 4,
    "d": {
     "color": "green",
     "h": 88,
@@ -278,7 +283,7 @@
     "type": "shape",
     "w": 220,
     "x": 642,
-    "y": 584
+    "y": 964
    }
   },
   "e2": {
@@ -292,7 +297,7 @@
    }
   },
   "e20": {
-   "v": 3,
+   "v": 4,
    "d": {
     "color": "green",
     "h": 88,
@@ -302,32 +307,32 @@
     "type": "shape",
     "w": 220,
     "x": 886,
-    "y": 584
+    "y": 964
    }
   },
   "e22": {
-   "v": 1,
+   "v": 2,
    "d": {
     "size": "small",
     "text": "Real places: each one ends with a star shard.",
     "type": "text",
     "wrap": 220,
     "x": 398,
-    "y": 756
+    "y": 1136
    }
   },
   "e23": {
-   "v": 3,
+   "v": 4,
    "d": {
     "size": "small",
     "text": "Dead ends: one look, step back out, pick again. Crossed out once explored.",
     "type": "text",
     "x": 398,
-    "y": 846
+    "y": 1226
    }
   },
   "e24": {
-   "v": 1,
+   "v": 2,
    "d": {
     "color": "pink",
     "h": 88,
@@ -337,11 +342,11 @@
     "type": "shape",
     "w": 220,
     "x": 398,
-    "y": 880
+    "y": 1260
    }
   },
   "e25": {
-   "v": 1,
+   "v": 2,
    "d": {
     "color": "pink",
     "h": 88,
@@ -351,11 +356,11 @@
     "type": "shape",
     "w": 220,
     "x": 642,
-    "y": 880
+    "y": 1260
    }
   },
   "e26": {
-   "v": 1,
+   "v": 2,
    "d": {
     "color": "pink",
     "h": 88,
@@ -365,11 +370,11 @@
     "type": "shape",
     "w": 220,
     "x": 886,
-    "y": 880
+    "y": 1260
    }
   },
   "e27": {
-   "v": 3,
+   "v": 4,
    "d": {
     "color": "blue",
     "h": 88,
@@ -379,11 +384,11 @@
     "type": "shape",
     "w": 230,
     "x": 0,
-    "y": 1224
+    "y": 1604
    }
   },
   "e28": {
-   "v": 1,
+   "v": 2,
    "d": {
     "color": "white",
     "h": 88,
@@ -393,11 +398,11 @@
     "type": "shape",
     "w": 220,
     "x": 398,
-    "y": 1224
+    "y": 1604
    }
   },
   "e29": {
-   "v": 1,
+   "v": 2,
    "d": {
     "color": "white",
     "h": 88,
@@ -407,11 +412,11 @@
     "type": "shape",
     "w": 220,
     "x": 642,
-    "y": 1224
+    "y": 1604
    }
   },
   "e30": {
-   "v": 1,
+   "v": 2,
    "d": {
     "color": "white",
     "h": 88,
@@ -421,11 +426,11 @@
     "type": "shape",
     "w": 220,
     "x": 886,
-    "y": 1224
+    "y": 1604
    }
   },
   "e31": {
-   "v": 6,
+   "v": 7,
    "d": {
     "color": "blue",
     "h": 88,
@@ -435,11 +440,11 @@
     "type": "shape",
     "w": 230,
     "x": 1862,
-    "y": 1224
+    "y": 1604
    }
   },
   "e32": {
-   "v": 6,
+   "v": 7,
    "d": {
     "color": "blue",
     "h": 100,
@@ -449,11 +454,11 @@
     "type": "shape",
     "w": 230,
     "x": 294,
-    "y": 1470
+    "y": 1850
    }
   },
   "e33": {
-   "v": 3,
+   "v": 4,
    "d": {
     "color": "blue",
     "h": 100,
@@ -463,11 +468,11 @@
     "type": "shape",
     "w": 230,
     "x": 588,
-    "y": 1470
+    "y": 1850
    }
   },
   "e34": {
-   "v": 3,
+   "v": 4,
    "d": {
     "color": "blue",
     "h": 100,
@@ -477,11 +482,11 @@
     "type": "shape",
     "w": 230,
     "x": 882,
-    "y": 1470
+    "y": 1850
    }
   },
   "e35": {
-   "v": 7,
+   "v": 8,
    "d": {
     "color": "blue",
     "h": 100,
@@ -491,11 +496,11 @@
     "type": "shape",
     "w": 230,
     "x": 1176,
-    "y": 1470
+    "y": 1850
    }
   },
   "e36": {
-   "v": 3,
+   "v": 4,
    "d": {
     "color": "blue",
     "h": 100,
@@ -506,7 +511,7 @@
     "type": "shape",
     "w": 250,
     "x": 1764,
-    "y": 1470
+    "y": 1850
    }
   },
   "e37": {
@@ -540,7 +545,7 @@
    }
   },
   "e4": {
-   "v": 2,
+   "v": 4,
    "d": {
     "color": "blue",
     "h": 44,
@@ -576,14 +581,14 @@
    }
   },
   "e42": {
-   "v": 1,
+   "v": 2,
    "d": {
     "bends": [
      "v",
      176
     ],
     "from": "e8",
-    "to": "e17",
+    "to": "e82",
     "type": "arrow"
    }
   },
@@ -655,7 +660,7 @@
    }
   },
   "e5": {
-   "v": 1,
+   "v": 3,
    "d": {
     "color": "green",
     "h": 44,
@@ -709,17 +714,17 @@
    }
   },
   "e54": {
-   "v": 1,
+   "v": 2,
    "d": {
     "size": "large",
     "text": "What carries between rooms",
     "type": "text",
     "x": 0,
-    "y": 1660
+    "y": 2040
    }
   },
   "e55": {
-   "v": 8,
+   "v": 10,
    "d": {
     "cols": {
      "c1": {
@@ -743,21 +748,21 @@
       "c3": "What it does later"
      },
      "r11": {
-      "at": 9,
+      "at": 10,
       "c1": "Vault answer",
       "c2": "Guest, winner or showman, at the Vault mirror.",
       "c3": "Changes one line of the ending."
      },
      "r12": {
-      "at": 10,
+      "at": 11,
       "c1": "Rooftop route",
       "c2": "Your pick in the dating sim.",
       "c3": "Saved. Nothing uses it yet."
      },
      "r13": {
-      "at": 11,
+      "at": 12,
       "c1": "Golden monkey statue",
-      "c2": "The altar in the Jungle, not on the path yet.",
+      "c2": "The altar in the Jungle.",
       "c3": "Carried in the bag. Nothing uses it yet."
      },
      "r2": {
@@ -803,19 +808,25 @@
       "c3": "Maze: points the way out. Also has a line on the rooftop, at the Vault mirror and at the ending."
      },
      "r14": {
-      "at": 12,
+      "at": 13,
       "c1": "Blue party hat",
       "c2": "",
       "c3": "The rarest hat in an old online game."
+     },
+     "r15": {
+      "at": 9,
+      "c1": "Way out of the alley",
+      "c2": "The Bin, the Back Room, or the club: the VIP room or the drink.",
+      "c3": "Changes Regis's first line in the back of the truck."
      }
     },
     "type": "table",
     "x": 0,
-    "y": 1724
+    "y": 2104
    }
   },
   "e56": {
-   "v": 4,
+   "v": 5,
    "d": {
     "color": "blue",
     "h": 88,
@@ -825,7 +836,7 @@
     "type": "shape",
     "w": 230,
     "x": 1274,
-    "y": 1224
+    "y": 1604
    }
   },
   "e57": {
@@ -867,7 +878,7 @@
    }
   },
   "e6": {
-   "v": 1,
+   "v": 3,
    "d": {
     "color": "pink",
     "h": 44,
@@ -901,7 +912,7 @@
    }
   },
   "e62": {
-   "v": 4,
+   "v": 5,
    "d": {
     "color": "blue",
     "h": 100,
@@ -911,7 +922,7 @@
     "type": "shape",
     "w": 230,
     "x": 0,
-    "y": 1470
+    "y": 1850
    }
   },
   "e63": {
@@ -925,7 +936,7 @@
    }
   },
   "e64": {
-   "v": 3,
+   "v": 4,
    "d": {
     "color": "blue",
     "h": 88,
@@ -935,7 +946,7 @@
     "type": "shape",
     "w": 230,
     "x": 1568,
-    "y": 1224
+    "y": 1604
    }
   },
   "e65": {
@@ -973,35 +984,35 @@
    }
   },
   "e68": {
-   "v": 1,
+   "v": 3,
    "d": {
-    "color": "white",
+    "color": "blue",
     "h": 88,
     "kind": "rounded",
     "size": "body",
-    "text": "**The Jungle**\nNot on the path yet",
+    "text": "**The Jungle**\nTake the statue, run or wait",
     "type": "shape",
     "w": 230,
-    "x": -294,
-    "y": -12
+    "x": 294,
+    "y": 680
    }
   },
   "e69": {
-   "v": 1,
+   "v": 2,
    "d": {
-    "color": "white",
+    "color": "green",
     "h": 88,
     "kind": "rounded",
     "size": "body",
-    "text": "**Above the Lake**\nNot on the path yet",
+    "text": "**Above the Lake**\nRun, then jump in",
     "type": "shape",
     "w": 230,
-    "x": -588,
-    "y": -12
+    "x": 668,
+    "y": 630
    }
   },
   "e7": {
-   "v": 2,
+   "v": 4,
    "d": {
     "color": "white",
     "h": 44,
@@ -1015,38 +1026,38 @@
    }
   },
   "e70": {
-   "v": 1,
+   "v": 2,
    "d": {
-    "color": "white",
+    "color": "green",
     "h": 88,
     "kind": "rounded",
     "size": "body",
-    "text": "**The Jaguar**\nNot on the path yet",
+    "text": "**The Jaguar**\nWait: pet it or leave it",
     "type": "shape",
     "w": 230,
-    "x": -588,
-    "y": 108
+    "x": 668,
+    "y": 730
    }
   },
   "e71": {
-   "v": 1,
+   "v": 2,
    "d": {
     "from": "e68",
-    "fromSide": "left",
+    "fromSide": "right",
     "label": "run",
     "to": "e69",
-    "toSide": "right",
+    "toSide": "left",
     "type": "arrow"
    }
   },
   "e72": {
-   "v": 1,
+   "v": 2,
    "d": {
     "from": "e68",
-    "fromSide": "left",
+    "fromSide": "right",
     "label": "wait",
     "to": "e70",
-    "toSide": "right",
+    "toSide": "left",
     "type": "arrow"
    }
   },
@@ -1099,7 +1110,7 @@
    }
   },
   "e77": {
-   "v": 1,
+   "v": 2,
    "d": {
     "color": "blue",
     "h": 100,
@@ -1109,7 +1120,7 @@
     "type": "shape",
     "w": 230,
     "x": 1470,
-    "y": 1470
+    "y": 1850
    }
   },
   "e78": {
@@ -1134,32 +1145,32 @@
    }
   },
   "e9": {
-   "v": 1,
+   "v": 2,
    "d": {
     "h": 432,
     "text": "Six rune stones: three real places, three dead ends",
     "type": "container",
     "w": 756,
     "x": 374,
-    "y": 560
+    "y": 940
    }
   },
   "e79": {
-   "v": 1,
+   "v": 2,
    "d": {
     "type": "shape",
     "kind": "rounded",
     "color": "white",
     "size": "body",
     "x": -294,
-    "y": -132,
+    "y": -12,
     "w": 230,
     "h": 88,
     "text": "**FriendScape**\nNot on the path yet"
    }
   },
   "e80": {
-   "v": 3,
+   "v": 4,
    "d": {
     "type": "shape",
     "kind": "rounded",
@@ -1169,7 +1180,7 @@
     "y": 396,
     "w": 230,
     "h": 88,
-    "text": "**Club Jackpot**\nOne look, route to come"
+    "text": "**Club Jackpot**\nVIP room or a drink"
    }
   },
   "e81": {
@@ -1181,6 +1192,49 @@
     "fromSide": "right",
     "toSide": "left",
     "label": "club door"
+   }
+  },
+  "e82": {
+   "v": 2,
+   "d": {
+    "type": "shape",
+    "kind": "rounded",
+    "color": "blue",
+    "size": "body",
+    "x": 0,
+    "y": 680,
+    "w": 230,
+    "h": 88,
+    "text": "**The Back of a Truck**\nStory: how Regis got in"
+   }
+  },
+  "e84": {
+   "v": 1,
+   "d": {
+    "type": "arrow",
+    "from": "e82",
+    "to": "e68",
+    "fromSide": "right",
+    "toSide": "left"
+   }
+  },
+  "e86": {
+   "v": 1,
+   "d": {
+    "type": "container",
+    "text": "Two ways out of the jungle",
+    "x": 644,
+    "y": 610,
+    "w": 278,
+    "h": 232
+   }
+  },
+  "e87": {
+   "v": 1,
+   "d": {
+    "type": "arrow",
+    "from": "e86",
+    "to": "e17"
    }
   }
  }

@@ -11,8 +11,8 @@
    text    Every line the game shows, room by room, compared with dev/baseline.txt.
            After a planned wording change, read the differences, then run again with --accept.
    play    Three full games from the title screen to the ending, on a phone, a laptop and a tablet,
-           each through a different way out of the Chicago alley, checking that no room makes the
-           page scroll sideways. Each room is played by its type's entry in PLAYERS below, so a new
+           each through a different way out of the Chicago alley and a different way out of the
+           jungle, checking that no room makes the page scroll sideways. Each room is played by its type's entry in PLAYERS below, so a new
            kind of room needs one.
    order   The running order: Start, with no names to type, opens on the recap, then The Void, then
            the first room, each room flowing straight into the next with no turns or pass screens;
@@ -25,10 +25,11 @@
            a battle ends, and the room hands its 3D context back each time it closes.
    fling   The snow fort: the fort stands until hit, the Space key and a drag on the picture both
            fire, four fruitcakes end the room with the right prize or cost, and leaving lets go.
-   jungle  The jungle, not on the path yet: it fills the window on a laptop and a phone, keeps
+   jungle  The jungle, where the truck drops Regis: it fills the window on a laptop and a phone, keeps
            moving, and its spots light up and say their lines by mouse and by keyboard. Taking the
            monkey statue asks run or wait: waiting brings the jaguar and its pet-or-leave question,
-           running fades to the lake. Both also open from the room select. A phone pans to a spot
+           running fades to the lake, and Continue goes on to the portal room. Both also open from
+           the room select. A phone pans to a spot
            off the edge and turns to face the jaguar, and reduced motion skips the fade and the wait.
    mmo     FriendScape, the old online game, not on the path yet: its window fits a laptop and a phone
            and keeps moving. Pointing at someone names the first option in the corner, a right-click
@@ -163,9 +164,18 @@ const PLAYERS = {
   async alley(g, t, run){
     const p = g.page;
     if (run.branch === 'bin'){ await p.keyboard.press('1'); return; }   // the cat joins straight away
-    if (run.branch === 'club'){ await p.keyboard.press('3'); return; }  // one look at Club Jackpot, and no companion
+    if (run.branch === 'club'){ await p.keyboard.press('3'); await p.keyboard.press(run.club === 'king' ? '1' : '2'); return; }   // Club Jackpot, and no companion
     await p.keyboard.press('2');
     for (let i = 0; i < 4 && !(await p.$('#next')); i++){ await p.click('[data-g=higher]'); }
+  },
+  async truck(){},                                   // Regis wakes up in the back, then Continue
+  async jungle(g, t, run){                          // take the statue, then run, or wait and pet the jaguar or leave it
+    const p = g.page;
+    await p.focus('.jungle__hot[data-hot="idol"]'); await p.keyboard.press('Enter');
+    if (run.jungle === 'run'){ await p.keyboard.press('1'); return; }
+    await p.keyboard.press('2');
+    await p.waitForSelector('#controls [data-k="pet"]');
+    await p.keyboard.press(run.jungle === 'pet' ? '1' : '2');
   },
   async portal(g, t, run){
     const p = g.page;
@@ -224,9 +234,9 @@ const PLAYERS = {
 };
 async function checkPlay(browser){
   for (const run of [
-    { name: 'phone', viewport: { width: 390, height: 760 }, branch: 'bin', route: 2, right: true, self: 2 },
-    { name: 'laptop', viewport: { width: 1280, height: 720 }, branch: 'door', route: 1, right: false, self: 1 },
-    { name: 'tablet', viewport: { width: 820, height: 1180 }, branch: 'club', route: 0, right: true, self: 3 }]){
+    { name: 'phone', viewport: { width: 390, height: 760 }, branch: 'bin', jungle: 'run', route: 2, right: true, self: 2 },
+    { name: 'laptop', viewport: { width: 1280, height: 720 }, branch: 'door', jungle: 'pet', route: 1, right: false, self: 1 },
+    { name: 'tablet', viewport: { width: 820, height: 1180 }, branch: 'club', club: 'drink', jungle: 'leave', route: 0, right: true, self: 3 }]){
     const g = await open(browser, { viewport: run.viewport, random: 0.5 }), p = g.page;
     run.portals = 0;
     const rooms = await p.evaluate(() => ROOMS.map(t => ({ id: t.id, type: t.type, answers: t.questions.map(q => q.answer) })));
@@ -508,7 +518,7 @@ async function checkJungle(browser){
     await g.jump('jungle'); await p.waitForTimeout(400);
     const top = await g.txt('.stage--jungle .eyebrow');
     const cover = await p.evaluate(() => { const r = document.getElementById('jframe').getBoundingClientRect(); return r.left <= 0.5 && r.top <= 0.5 && r.right >= innerWidth - 0.5 && r.bottom >= innerHeight - 0.5; });
-    expect('jungle', `${kind}: the picture fills the window, marked as not on the path yet`, cover && /not on the path yet/i.test(top), top);
+    expect('jungle', `${kind}: the picture fills the window, with the room's kind above its title`, cover && top === await say('jungle.kind'), top);
     if (kind === 'laptop'){
       const a = await p.evaluate(() => document.getElementById('jart').toDataURL()); await p.waitForTimeout(300);
       expect('jungle', 'the jungle keeps moving', a !== await p.evaluate(() => document.getElementById('jart').toDataURL()), 'two frames 300 ms apart were the same');
@@ -546,9 +556,10 @@ async function checkJungle(browser){
       expect('jungle', 'the jaguar keeps wobbling', j1 !== await p.evaluate(() => document.getElementById('jover').toDataURL()), 'two frames 400 ms apart were the same');
       await p.click('#controls [data-k="pet"]'); await p.waitForTimeout(80);
       s = await state(p);
-      expect('jungle', 'petting it says so and ends with a Next button', s.said === await say('jaguar.petted') && !!(await p.$('#next')), JSON.stringify(s));
+      expect('jungle', 'petting it says so and ends with a Continue button', s.said === await say('jaguar.petted') && !!(await p.$('#next')), JSON.stringify(s));
       await p.click('#next'); await p.waitForTimeout(150);
-      expect('jungle', 'Next goes back to the room select, since the jungle is not on the path yet', await g.phase() === 'debug', await g.phase());
+      const on = await p.evaluate(() => ({ phase: S.phase, id: (ROOMS[S.room] || {}).id, before: (ROOMS[S.room - 1] || {}).id, title: document.getElementById('roomtitle').textContent }));
+      expect('jungle', 'Continue goes on to the next room on the path, the portal room', on.phase === 'play' && on.before === 'jungle' && on.id === 'portal', JSON.stringify(on));
 
       // the other way: run
       await g.jump('jungle'); await p.waitForTimeout(150);
@@ -557,7 +568,7 @@ async function checkJungle(browser){
       const mid = await p.evaluate(() => new Promise(r => setTimeout(() => r(jungleDebug.step), 250)));
       await p.waitForFunction(() => jungleDebug.step === 'end', null, { timeout: 5000 }).catch(() => {});
       s = await state(p);
-      expect('jungle', 'Run fades to the lake: its title, its story and a Next button',
+      expect('jungle', 'Run fades to the lake: its title, its story and a Continue button',
         mid === 'run' && s.scene === 'lake' && s.title === await say('lake.title') && s.said === await say('lake.story') && !!(await p.$('#next')) && !(await drawn(p)), JSON.stringify(Object.assign(s, { mid })));
       const l1 = await p.evaluate(() => document.getElementById('jart').toDataURL()); await p.waitForTimeout(300);
       expect('jungle', 'the lake keeps moving after the story', l1 !== await p.evaluate(() => document.getElementById('jart').toDataURL()), 'two frames 300 ms apart were the same');
