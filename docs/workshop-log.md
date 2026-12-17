@@ -638,3 +638,17 @@ nothing.
 dignity, which is the right price in a game about a man who can't stand being laughed at.
 
 **How to change it.** `soaked` in `[snowfort]`. The pond sets `S.soaked` on thin ice.
+
+## Round 40: the party hat goes back
+
+**What changed.** If Regis took the blue party hat from the newbie in FriendScape, the ending now
+gives it back. The kid is at the table, and the ending says: "Halfway down the table sits the kid
+from FriendScape. You find the blue party hat in your pocket and put it on his head. He doesn't say
+anything. He doesn't have to." The picture shows the hat on his head, and it leaves Regis's bag. If
+Regis let him keep it, nothing changes: he's already wearing it.
+
+**Why.** Taking the hat was the one unkind choice in the game with nothing after it but the
+FriendScape line about a cold head. Everything else Regis grabbed tonight he has to let go of in
+the end, so this one should be too, and it should be his own hands that do it.
+
+**How to change it.** The line is `hat` in `[ending]`. The hat is drawn by `timHat()`.

@@ -1695,6 +1695,8 @@ self.bandit: You are still a showman. The grin stays on, and so does the gold ti
 # Then this, if a companion came along.
 with.cat: The cat takes the chair next to yours without asking.
 with.pigeon: The pigeon deals everyone in.
+# Then this, if Regis took the newbie's party hat in FriendScape: he gives it back.
+hat: Halfway down the table sits the kid from FriendScape. You find the blue party hat in your pocket and put it on his head. He doesn't say anything. He doesn't have to.
 # Then this, always: the crayon drawing from the Vault and the maze is on the wall here.
 drawing: On the wall by the door hangs a child's crayon drawing of this same table. The empty chair in it isn't empty anymore. Somebody has drawn you in, in purple.
 # The tally at the bottom, shown only if there was a wrong turn. ".one" lines are used when the number is 1.
@@ -2199,13 +2201,15 @@ function endingSvg(){
 }
 
 function screenWin(){
+  S.hatBack = S.mmo === 'take';   // the party hat Regis took in FriendScape goes back to the kid at the table
+  if (S.hatBack && S.items.includes('partyhat')){ S.items = S.items.filter(i => i !== 'partyhat'); renderHud(); }
   const tally = S.detours ? plural('ending.detours', S.detours) : '';   // only wrong turns now: there are no hearts to lose
   stage.className = 'stage stage--card';
   stage.innerHTML = `
     <p class="eyebrow">${words('ending.top')}</p>
     <h1>${words('ending.heading')}</h1>
     <div class="endart pixel">${endingSvg()}</div>
-    <p class="lede">${words('ending.story')} ${WHO[S.self] || ''}${{ cat: ' ' + words('ending.with.cat'), pigeon: ' ' + words('ending.with.pigeon') }[S.buddy] || ''} ${words('ending.drawing')}</p>
+    <p class="lede">${words('ending.story')} ${WHO[S.self] || ''}${{ cat: ' ' + words('ending.with.cat'), pigeon: ' ' + words('ending.with.pigeon') }[S.buddy] || ''}${S.hatBack ? ' ' + words('ending.hat') : ''} ${words('ending.drawing')}</p>
     ${tally ? `<p class="muted">${words('ending.finished', { list: tally })}</p>` : ''}
     <div class="controls"><button class="btn" id="again">${words('ending.again')}</button><button class="btn btn--alt" id="credits">${words('ending.credits')}</button></div>`;
   $('#again').onclick = () => newRun();
@@ -5344,6 +5348,8 @@ const FINALE = { helpAfter: 30 };   // seconds with no answer before the Spirit 
 const FINALE_CROWD = [   // the aisle in the middle is where the cat, the pigeon or the newbie sit
   { who: 'snowman', at: 6 },  { who: 'yeti', at: 20 }, { who: 'goose', at: 34 }, { who: 'fort', at: 48 }, { who: 'penguin', at: 62 },
   { who: 'macaw', at: 90 }, { who: 'fort', at: 104 }, { who: 'jaguar', at: 118 }, { who: 'snowman2', at: 132 }, { who: 'ghost', at: 146 }];
+/* The newbie's blue paper party hat from FriendScape, on his head in the crowd or at the table. */
+const timHat = (x, y) => svgRect(x + 2, y + 2, 6, 1, '#3d6cf0') + svgRect(x + 2, y + 1, 1, 1, '#3d6cf0') + svgRect(x + 4, y + 1, 2, 1, '#3d6cf0') + svgRect(x + 7, y + 1, 1, 1, '#3d6cf0') + svgRect(x + 3, y, 1, 1, '#3d6cf0') + svgRect(x + 6, y, 1, 1, '#3d6cf0');
 function finaleHead(who, x, y){
   const W = '#f3efe2', K = '#1b1e33';
   switch (who){
@@ -5357,7 +5363,7 @@ function finaleHead(who, x, y){
     case 'jaguar': return svgRect(x, y + 3, 10, 7, '#e9b872') + svgRect(x, y + 1, 3, 3, '#e9b872') + svgRect(x + 7, y + 1, 3, 3, '#e9b872') + svgRect(x + 2, y + 5, 2, 1, '#52b788') + svgRect(x + 6, y + 5, 2, 1, '#52b788') + svgRect(x + 4, y + 7, 2, 1, K) + svgRect(x + 1, y + 8, 1, 1, '#7a4d2c') + svgRect(x + 8, y + 4, 1, 1, '#7a4d2c');
     case 'ghost': return svgRect(x + 1, y + 1, 8, 9, '#e8e4f4') + svgRect(x + 3, y + 4, 1, 2, K) + svgRect(x + 6, y + 4, 1, 2, K) + svgRect(x + 1, y + 1, 8, 1, '#c8c2dc') + svgRect(x + 1, y + 6, 8, 1, '#c8c2dc');
     case 'tim': return svgRect(x + 2, y + 4, 6, 6, '#e0b089') + svgRect(x + 2, y + 3, 6, 2, '#6b4a2e') + svgRect(x + 3, y + 6, 1, 1, K) + svgRect(x + 6, y + 6, 1, 1, K) + svgRect(x + 4, y + 8, 2, 1, '#a05a3c')
-      + (S.mmo === 'keep' ? svgRect(x + 2, y + 2, 6, 1, '#3d6cf0') + svgRect(x + 2, y + 1, 1, 1, '#3d6cf0') + svgRect(x + 4, y + 1, 2, 1, '#3d6cf0') + svgRect(x + 7, y + 1, 1, 1, '#3d6cf0') + svgRect(x + 3, y, 1, 1, '#3d6cf0') + svgRect(x + 6, y, 1, 1, '#3d6cf0') : '');
+      + (S.mmo === 'keep' || S.hatBack ? timHat(x, y) : '');   // his blue party hat, if he kept it or Regis gave it back at the ending
     case 'abernathy': return svgRect(x + 2, y + 2, 6, 8, '#f0c3a0') + svgRect(x + 2, y + 1, 6, 2, '#c9cfdf') + svgRect(x + 3, y - 1, 4, 2, '#9aa1b8') + svgRect(x + 3, y + 5, 1, 1, K) + svgRect(x + 6, y + 5, 1, 1, K) + svgRect(x + 2, y + 4, 6, 1, '#8d93ad') + svgRect(x + 1, y + 9, 8, 1, '#8a5a9e');
     case 'gus': return svgRect(x + 2, y + 3, 6, 7, '#e0b089') + svgRect(x + 1, y + 1, 7, 2, '#3f6fb5') + svgRect(x + 7, y + 2, 2, 1, '#3f6fb5') + svgRect(x + 3, y + 5, 1, 1, K) + svgRect(x + 6, y + 5, 1, 1, K) + svgRect(x + 3, y + 7, 4, 1, '#6b4a2e') + svgRect(x + 1, y + 9, 8, 1, '#2e3d6b');
     case 'tess': return svgRect(x + 2, y + 3, 6, 7, '#f0c3a0') + svgRect(x + 2, y + 2, 6, 2, '#e08a3a') + svgRect(x, y + 3, 2, 3, '#e08a3a') + svgRect(x + 8, y + 3, 2, 3, '#e08a3a') + svgRect(x + 3, y + 5, 1, 1, K) + svgRect(x + 6, y + 5, 1, 1, K) + svgRect(x + 4, y + 7, 2, 1, '#c0606a') + svgRect(x + 1, y + 9, 8, 1, '#52b788');

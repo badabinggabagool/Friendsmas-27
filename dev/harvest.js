@@ -364,6 +364,7 @@ module.exports = async function harvest(browser, file) {
     await p.evaluate(() => { Object.assign(S, { buddy: 'cat', truck: 'king', mmo: 'keep', peeked: ['shed', 'vault'], visited: ['party', 'cave', 'laundro', 'kitchen'], pilot: [{ name: 'Gus', prize: 'a pie' }, { name: 'Tess', prize: 'a hug' }], letGo: true, goose: true, phoned: true }); go('credits'); });
     rec('credits, cat, the Jackpot King, newbie kept the hat, 2 peeks, office party and laundromat, two contestants, let go, goose woken, phoned Joy', await txt('#stage'));
     await p.click('#back'); rec('credits back', await txt('#stage h1'));
+    await p.evaluate(() => { S.mmo = 'take'; go('win'); }); rec('ending, took the party hat in FriendScape', await txt('#stage .lede'));
   });
   // FriendScape, which comes right after the Playroom; its tour runs here, after the ending
   await section('mmo', async () => {

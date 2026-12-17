@@ -1099,6 +1099,8 @@ self.bandit: You are still a showman. The grin stays on, and so does the gold ti
 # Then this, if a companion came along.
 with.cat: The cat takes the chair next to yours without asking.
 with.pigeon: The pigeon deals everyone in.
+# Then this, if Regis took the newbie's party hat in FriendScape: he gives it back.
+hat: Halfway down the table sits the kid from FriendScape. You find the blue party hat in your pocket and put it on his head. He doesn't say anything. He doesn't have to.
 # Then this, always: the crayon drawing from the Vault and the maze is on the wall here.
 drawing: On the wall by the door hangs a child's crayon drawing of this same table. The empty chair in it isn't empty anymore. Somebody has drawn you in, in purple.
 # The tally at the bottom, shown only if there was a wrong turn. ".one" lines are used when the number is 1.
