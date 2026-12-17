@@ -517,3 +517,29 @@ Big Board's empty stage a small answer: somebody was there all along, and he nev
 **How to change it.** `fan` in `[bigboard]` ({name} is The Pilot's first `name`). It only shows if
 The Pilot was played this run. Her picture is the end of `matchSvg()`.
 
+## Round 32: a new room, Both Hands (Dec 17, 2026)
+
+**What changed.** A new room between the Stash and the Green Room, built from the storybook's
+fourth beat ("The test"). Regis has the GRAND PRIZE envelope at last, and the vault floor cracks
+open on the dark of the Void. Whoever has been with him goes over the edge: the alley cat hangs on
+by its claws, the pigeon turns out never to have been able to fly ("That's why he took up cards"),
+and if nobody came along, it's the boy in the red coat, who doesn't call for help, just looks at
+him. Reach down, and one hand isn't enough, because the other won't open. Pull one-handed and they
+slip a little further (they never fall). Let go of the envelope, and it tumbles into the dark and
+the money in it goes up in smoke: "This time, it isn't you." Then two pulls with both hands bring
+them up. The cat sits on his foot, the pigeon says "We never speak of this", and the boy smiles
+for the first time tonight: "You let go of it." The envelope turns up by the door, flat and light,
+which is why there's no money in it at the Finale.
+
+**Why.** The storybook's outline has five beats, and this was the one not in the game yet: "At the
+top he must choose between the grand prize and a friend in trouble. He picks the friend, and this
+time the money turns to smoke instead of him." Here the choice is made with the controls, not a
+menu: the only way forward is to open your hand.
+
+**Still open for M.** It's a first draft of a beat the storybook still calls a draft. The friend in
+trouble could be someone else (the storybook's open questions include his wife), and whether the
+player can refuse is yours to decide; right now nobody can lose and the only way on is to let go.
+
+**How to change it.** The words are in `[ledge]`. How far they slip and how many pulls it takes are
+in `RESCUE` in index.html. The path map whiteboard doesn't have this room yet.
+

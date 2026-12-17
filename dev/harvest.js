@@ -284,10 +284,24 @@ module.exports = async function harvest(browser, file) {
       await p.keyboard.press(String(n)); rec('vault answer', await dlg()); await hud('vault answer');
     });
   }
+  await section('ledge', async () => {                 // Both Hands, with the cat and with the pigeon
+    for (const buddy of ['cat', 'pigeon']) {
+      await jump('ledge', { buddy }); rec('ledge ' + buddy, await dlg()); rec('ledge picture ' + buddy, await p.evaluate(() => document.querySelector('.roomwrap svg').getAttribute('aria-label')));
+      for (const k of ['reach', 'drop', 'pull', 'pull']) await p.click(`.choices [data-k=${k}]`);
+      rec('ledge saved ' + buddy, await dlg());
+    }
+  });
   await section('stash', async () => {
     await jump('stash'); await snap('stash');
     for (let i = 0; i < 3 && !(await p.$('#next')); i++) { await p.locator('.giftbtn[data-i]').first().click(); await p.waitForTimeout(40); rec('stash open', await dlg()); rec('stash boxes', await all('.giftbtn span')); }
     rec('stash controls', await ctl()); await p.click('#next');
+    // Both Hands: whoever fell (the boy, with nobody along), every one-handed slip, letting go, pulling up
+    await snap('ledge'); rec('ledge controls', await ctl());
+    for (const k of ['reach', 'one', 'one', 'one']) { await p.click(`.choices [data-k=${k}]`); rec('ledge ' + k, await dlg()); rec('ledge choices', await ctl()); }
+    await p.click('.choices [data-k=drop]'); rec('ledge drop', await dlg()); rec('ledge choices', await ctl());
+    for (let i = 0; i < 4 && !(await p.$('#next')); i++) { await p.click('.choices [data-k=pull]'); rec('ledge pull', await dlg()); }
+    rec('ledge picture', await p.evaluate(() => document.querySelector('.roomwrap svg').getAttribute('aria-label')));
+    rec('ledge last controls', await ctl()); await p.click('#next');
     // the Green Room: powder him back in, a line at each step, then on to the show
     await snap('greenroom');
     for (let i = 0; i < 40 && !(await p.$('#next')); i++){ const was = await dlg(); await p.click('#mpowder'); const now = await dlg(); if (now !== was) rec('greenroom powder', now); }

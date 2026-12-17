@@ -617,6 +617,12 @@ vault after: All those years at the podium. What were you, really?
 vault choices: 1"The one who wanted a seat at the table."2"The one who always had to win."3"A showman. The grin stays on."
 vault answer: You straighten your tie. The show must go on, so you pull a lucky mitten out of your own pocket.
 vault answer hud: The pigeon | Lucky mitten
+ledge cat: The envelope is heavy in your hand. Heavier than money should be. Then the vault floor cracks open between you and the door, and under it is the dark you woke up in, full of smoke. The cat goes over the edge and hangs on by its claws, yowling.
+ledge picture cat: The vault floor split open over a dark full of smoke. The alley cat hangs from the edge by its claws, and Regis stands over it holding the gold envelope
+ledge saved cat: Up comes the cat, all claws and outrage. It sits on your foot and won't look at you, which from a cat is a thank-you. The crack closes up as if it was never there. Your envelope is lying by the door, flat and light, as if it fell the long way round.
+ledge pigeon: The envelope is heavy in your hand. Heavier than money should be. Then the vault floor cracks open between you and the door, and under it is the dark you woke up in, full of smoke. The pigeon goes over the edge, flapping hard and getting nowhere. It turns out he can't fly. He never could. That's why he took up cards.
+ledge picture pigeon: The vault floor split open over a dark full of smoke. The pigeon hangs from the edge, and Regis stands over him holding the gold envelope
+ledge saved pigeon: Up comes the pigeon in a cloud of feathers. He straightens his hat. "We never speak of this." The crack closes up as if it was never there. Your envelope is lying by the door, flat and light, as if it fell the long way round.
 stash title: The Stash
 stash eyebrow: Pick a box
 stash say: Three gift boxes, each wrapped with suspicious care. One holds the grand prize from last Friendsmas. You rigged the other two with snowballs so nobody could beat you, and you do not remember which is which.
@@ -627,6 +633,26 @@ stash boxes: Snowball trap | Blue box | Plum box
 stash open: There it is: a gold envelope marked GRAND PRIZE. Your money, at last.
 stash boxes: Snowball trap | The prize! | Plum box
 stash controls: Continue
+ledge title: Both Hands
+ledge eyebrow: The test
+ledge say: The envelope is heavy in your hand. Heavier than money should be. Then the vault floor cracks open between you and the door, and under it is the dark you woke up in, full of smoke. The boy in the red coat is standing right where it opens. He goes over and catches the edge with both hands. He doesn't call for help. He just looks at you.
+ledge controls: 1Reach down
+ledge scene: 
+ledge controls: 1Reach down
+ledge reach: You grab hold with your free hand. Your other hand won't open. It's holding the envelope.
+ledge choices: 1Pull with one hand2Let go of the envelope
+ledge one: One hand isn't enough. They slip a little further.
+ledge choices: 1Pull with one hand2Let go of the envelope
+ledge one: You pull again, one-handed. The envelope weighs almost nothing now, and you still can't put it down.
+ledge choices: 1Pull with one hand2Let go of the envelope
+ledge one: You pull again, one-handed. The envelope weighs almost nothing now, and you still can't put it down.
+ledge choices: 1Pull with one hand2Let go of the envelope
+ledge drop: You open your hand. The gold envelope tumbles into the dark, and whatever was inside it goes up in a little curl of smoke. This time, it isn't you.
+ledge choices: 1Pull
+ledge pull: Both hands. You pull, and they come up a little.
+ledge pull: Up comes the boy. He dusts off his red coat, and for the first time tonight he smiles at you. "You let go of it," he says, as if he's waited years to say it. Then he's gone. The crack closes up as if it was never there. Your envelope is lying by the door, flat and light, as if it fell the long way round.
+ledge picture: The vault floor closed up again, with a seam where the crack was and a gold envelope lying by the door
+ledge last controls: Continue
 greenroom title: The Green Room
 greenroom eyebrow: Makeup
 greenroom say: Behind the boxes, a door with a gold star on it. Your dressing room: bulbs round the mirror, a rack of gold ties, a powder puff on the counter. Out on the pond, the ice only showed half of you. In the mirror you are barely there at all. A note is taped to the glass, in red crayon: YOU'RE ON IN FIVE. THEY WILL WANT TO SEE YOU.

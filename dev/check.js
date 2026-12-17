@@ -104,6 +104,7 @@ async function checkScript(browser){
     BIN.junk.forEach(j => used.add('bin.' + j.id));                                                      // the garbage in the bin
     TRUCK_HOTS.forEach(h => used.add('truck.' + h.id));                                                  // things to tap in the truck
     MATCH.prizes.forEach(id => ['', 'name.'].forEach(k => used.add('bigboard.' + k + id)));             // the Big Board's prizes
+    ['cat', 'pigeon', 'boy'].forEach(w => ['fall.', 'picture.', 'saved.'].forEach(k => used.add('ledge.' + k + w)));   // Both Hands, by who fell
     sec('rooftop.scene').forEach(({ key }) => used.add('rooftop.scene.' + key));
     sec('voices').forEach(({ key }) => used.add('voices.' + key));
     VN_CHOICES.forEach(c => sec('rooftop.' + c.k).forEach(({ key }) => { if (['choice', 'route'].includes(key) || key.startsWith('joy')) used.add('rooftop.' + c.k + '.' + key); }));
@@ -199,6 +200,11 @@ const PLAYERS = {
     }
   },
   async truck(g){ await g.page.click('#truckwait'); },
+  async rescue(g){                                  // Both Hands: reach, one one-handed pull, let go, then pull them up
+    const p = g.page;
+    for (const k of ['reach', 'one', 'drop']) await p.click(`.choices [data-k=${k}]`);
+    for (let i = 0; i < 4 && !(await p.$('#next')); i++) await p.click('.choices [data-k=pull]');
+  },
   async match(g){                                   // the Big Board: one miss, then every pair in turn
     const p = g.page;
     const deck = await p.evaluate(() => matchDebug.deck);
@@ -355,6 +361,10 @@ async function checkOrder(browser){
   for (let i = 0; i < 3 && !(await p.$('#next')); i++){ const box = await p.$('.giftbtn[data-i]'); if (box) await box.click(); await p.waitForTimeout(60); }
   const d = await look();
   await p.click('#next'); await p.waitForTimeout(80);
+  const le0 = await look();
+  await PLAYERS.rescue(g);                                            // Both Hands: let go of the envelope and pull them up
+  const le = Object.assign(await look(), { top: le0.top, title: le0.title, id: le0.id });
+  await p.click('#next'); await p.waitForTimeout(80);
   const gr0 = await look();
   await PLAYERS.makeup(g);                                            // the Green Room: powder him back in
   const gr = Object.assign(await look(), { top: gr0.top, title: gr0.title, id: gr0.id });
@@ -364,9 +374,9 @@ async function checkOrder(browser){
   const e = Object.assign(await look(), { top: e0.top, title: e0.title, id: e0.id });
   await p.click('#next'); await p.waitForTimeout(80);
   const end = await g.phase();
-  expect('order', 'the Stash leads into the Green Room, the Green Room into The Finale, and The Finale into the ending',
-    d.id === 'stash' && d.button === await w('room.next') && gr.id === 'greenroom' && gr.title === await w('greenroom.title') && gr.button === await w('room.next') && e.id === 'finale' && e.top === await w('finale.kind') && e.title === await w('finale.title')
-    && e.button === await w('room.last') && end === 'win', JSON.stringify({ d, gr, e, end }));
+  expect('order', 'the Stash leads into Both Hands, then the Green Room, the Green Room into The Finale, and The Finale into the ending',
+    d.id === 'stash' && d.button === await w('room.next') && le.id === 'ledge' && le.title === await w('ledge.title') && le.button === await w('room.next') && gr.id === 'greenroom' && gr.title === await w('greenroom.title') && gr.button === await w('room.next') && e.id === 'finale' && e.top === await w('finale.kind') && e.title === await w('finale.title')
+    && e.button === await w('room.last') && end === 'win', JSON.stringify({ d, le, gr, e, end }));
   await p.click('#again'); await p.waitForTimeout(80);
   const f = await look();
   expect('order', 'Play again starts over at Previously on Friendsmas', f.phase === 'play' && f.id === 'previously', JSON.stringify(f));

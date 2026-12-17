@@ -632,7 +632,7 @@ span.mmo__slot{cursor:default}
 #  cave, roof, waiting, party, laundro, rooftop, rooftop.scene,
 #  rooftop.festival, rooftop.train, rooftop.pie, triviaroom, commercial,
 #  playroom, mmo, pilot, bigboard, portal.again, maze, vault, flashback,
-#  stash, greenroom, finale, ending.
+#  stash, ledge, greenroom, finale, ending.
 # ===========================================================================
 
 [voices]
@@ -1543,6 +1543,41 @@ face: Snowball to the face.
 again: Pick again.
 win: There it is: a gold envelope marked GRAND PRIZE. Your money, at last.
 
+[ledge]
+# The test, between the Stash and the Green Room. The vault floor cracks open on the dark of the
+# Void, and whoever has been with Regis goes over the edge: the cat, the pigeon, or, with nobody
+# along, the boy in the red coat. One hand isn't enough while the other still holds the GRAND PRIZE
+# envelope. Pulling one-handed only lets them slip (they never fall), and the only way on is to
+# let go. The story shows first, with the "fall" line for whoever fell; then "reach".
+kind: The test
+title: Both Hands
+story: The envelope is heavy in your hand. Heavier than money should be. Then the vault floor cracks open between you and the door, and under it is the dark you woke up in, full of smoke.
+fall.cat: The cat goes over the edge and hangs on by its claws, yowling.
+fall.pigeon: The pigeon goes over the edge, flapping hard and getting nowhere. It turns out he can't fly. He never could. That's why he took up cards.
+fall.boy: The boy in the red coat is standing right where it opens. He goes over and catches the edge with both hands. He doesn't call for help. He just looks at you.
+# What the picture shows, for screen readers: who is hanging on, and afterwards.
+picture.cat: The vault floor split open over a dark full of smoke. The alley cat hangs from the edge by its claws, and Regis stands over it holding the gold envelope
+picture.pigeon: The vault floor split open over a dark full of smoke. The pigeon hangs from the edge, and Regis stands over him holding the gold envelope
+picture.boy: The vault floor split open over a dark full of smoke. The boy in the red coat hangs from the edge, and Regis stands over him holding the gold envelope
+picture.after: The vault floor closed up again, with a seam where the crack was and a gold envelope lying by the door
+# The buttons.
+reach: Reach down
+one: Pull with one hand
+drop: Let go of the envelope
+pull: Pull
+# After each one-handed try, in order (the last one repeats). Nobody falls.
+slip: You grab hold with your free hand. Your other hand won't open. It's holding the envelope.
+slip: One hand isn't enough. They slip a little further.
+slip: You pull again, one-handed. The envelope weighs almost nothing now, and you still can't put it down.
+# Letting go, then pulling with both hands. "heave" is said after each pull but the last.
+dropped: You open your hand. The gold envelope tumbles into the dark, and whatever was inside it goes up in a little curl of smoke. This time, it isn't you.
+heave: Both hands. You pull, and they come up a little.
+# Safe, by who it was. Then "after".
+saved.cat: Up comes the cat, all claws and outrage. It sits on your foot and won't look at you, which from a cat is a thank-you.
+saved.pigeon: Up comes the pigeon in a cloud of feathers. He straightens his hat. "We never speak of this."
+saved.boy: Up comes the boy. He dusts off his red coat, and for the first time tonight he smiles at you. "You let go of it," he says, as if he's waited years to say it. Then he's gone.
+after: The crack closes up as if it was never there. Your envelope is lying by the door, flat and light, as if it fell the long way round.
+
 [greenroom]
 # Regis's dressing room, between the Stash and the Finale. In the mirror he has almost faded away.
 # Rub the powder puff over his reflection (or press Powder) to bring him back before the show.
@@ -1849,6 +1884,7 @@ const ROOMS = [
   { id: 'maze',         type: 'maze' },
   { id: 'vault',        type: 'vault' },
   { id: 'stash',        type: 'stash' },
+  { id: 'ledge',        type: 'rescue' },        // the test: the floor cracks, a friend goes over, and he has to let go of the envelope
   { id: 'greenroom',    type: 'makeup' },        // his dressing room: powder himself back into view before the show
   { id: 'finale',       type: 'finale' }         // the Christmas Spirit asks the final question
 ];
@@ -3085,6 +3121,81 @@ GAMES.makeup = (t, ui) => {
     if (c != null) powder(c % 16 + .5, Math.floor(c / 16) + .5 + MAKEUP.dab * .6, MAKEUP.dab);
   };
   ui.say(t.story);
+};
+
+/* --- Both Hands: the test, between the Stash and the Green Room. The vault floor cracks open on the
+   dark of the Void, and whoever has been with Regis goes over the edge: the cat or the pigeon,
+   or, with nobody along, the boy in the red coat. Regis reaches down with one hand, because the
+   other won't let go of the GRAND PRIZE envelope. Pulling one-handed only lets them slip (they
+   never fall); letting go of the envelope frees both hands, and RESCUE.heaves pulls bring them
+   up. Nobody can lose here, and the only way on is to let go. The words are in [ledge]: the parts
+   that depend on who fell end in .cat, .pigeon or .boy. --- */
+const RESCUE = { floor: 68, crack: [72, 108], heaves: 2, slips: [0, 3, 6, 8] };
+const rescueWho = () => S.buddy === 'cat' || S.buddy === 'pigeon' ? S.buddy : 'boy';
+function rescueSvg(r){
+  const { floor: fy, crack: [cx0, cx1] } = RESCUE, who = rescueWho();
+  let s = svgRect(0, 0, 160, fy, '#33294d');
+  for (let x = 16; x < 160; x += 16) s += svgRect(x, 0, 1, fy, '#2a2140');
+  s += svgRect(0, fy, 160, 32, '#6b4f3a') + svgRect(0, fy - 1, 160, 2, '#1b1a30');
+  for (let y = fy + 9; y < 100; y += 9) s += svgRect(0, y, 160, 1, '#5a4130');
+  // the three gift boxes, opened, and the vault door, round and heavy, at the far end
+  s += svgRect(6, 58, 8, 10, '#52b788') + svgRect(9, 58, 2, 10, '#ffd166') + svgRect(15, 60, 7, 8, '#a66bd4') + svgRect(18, 60, 2, 8, '#ffd166');
+  s += svgDisc(140, 40, 18, '#6f6a86') + svgDisc(140, 40, 15, '#4c4766') + svgRect(138, 26, 4, 28, '#8d93ad') + svgRect(126, 38, 28, 4, '#8d93ad');
+  if (r.stage === 'up'){
+    // the crack has closed to a seam, and the envelope lies flat by the door
+    s += svgRect(cx0, fy + 1, cx1 - cx0, 1, '#3e2c20') + svgRect(cx0 + 9, fy + 2, 12, 1, '#3e2c20');
+    s += svgSprite(118, fy + 4, 1, PRIZE, PALETTE);
+  } else {
+    // the crack, and the dark of the Void under it, with wisps of smoke
+    s += svgRect(cx0 - 6, 20, cx1 - cx0 + 12, fy - 20, '#8c7fb8', .05) + svgRect(cx0 - 2, 40, cx1 - cx0 + 4, fy - 40, '#8c7fb8', .06);   // a cold glow off the dark
+    s += svgRect(cx0, fy - 1, cx1 - cx0, 101 - fy, '#0b0818');
+    [[fy + 4, 3], [fy + 11, 5], [fy + 20, 2], [fy + 26, 4]].forEach(([y, d]) => { s += svgRect(cx0, y, d, 4, '#6b4f3a') + svgRect(cx1 - 5 + d % 3, y + 3, 5 - d % 3, 4, '#6b4f3a'); });   // ragged sides
+    s += `<g class="twinkle">${svgRect(cx0 + 6, 86, 3, 1, '#8c7fb8', .7) + svgRect(cx0 + 18, 80, 4, 1, '#8c7fb8', .6) + svgRect(cx0 + 24, 93, 3, 1, '#8c7fb8', .5)}</g>`;
+    if (r.stage === 'free') s += svgSprite(cx0 + 12, 88, 1, PRIZE, PALETTE).replace('<g ', '<g opacity=".45" ') + svgRect(cx0 + 15, 82, 2, 4, '#c9cfdf', .35) + svgRect(cx0 + 17, 78, 2, 4, '#c9cfdf', .25);   // the envelope, falling, going up in smoke
+  }
+  // whoever fell: hanging on by the edge while there's a crack, then safe beside Regis
+  const look = who === 'boy' ? { rows: SPIRIT, pal: SPIRIT_PAL, k: 1, w: 12 } : { rows: BUDDY[who].rows, pal: BUDDY[who].pal, k: who === 'cat' ? 2 : 1, w: who === 'cat' ? 18 : 12 };
+  if (r.stage === 'up'){ if (who !== 'boy') s += svgSprite(28, fy - look.rows.length * look.k, look.k, look.rows, look.pal); }   // the boy is gone again
+  else {
+    const top = fy + 3 + RESCUE.slips[Math.min(r.slips, 3)] - r.heave * 4, x = cx0 + 3;
+    const arm = who === 'boy' ? '#f0c3a0' : who === 'cat' ? '#6b728a' : '#9aa3bd';
+    s += svgSprite(x, top, look.k, look.rows, look.pal);
+    for (const ax of [x + 1, x + look.w - 3]) s += svgRect(ax, fy - 1, 2, Math.max(2, top + 4 - fy + 1), arm) + svgRect(ax - (ax === x + 1 ? 1 : 0), fy - 2, 3, 2, arm);   // arms up to the edge, holding on
+  }
+  // Regis at the edge, the envelope in his fist until he lets it go; once he reaches, an arm goes down
+  s += svgSprite(48, fy - 24, 1, HOST, HOST_PAL);
+  if (r.stage === 'hang' || r.stage === 'one') s += svgSprite(60, fy - 15, 1, PRIZE, PALETTE);
+  if (r.stage !== 'hang' && r.stage !== 'up') for (let i = 0; i < 11; i++) s += svgRect(64 + Math.round(i * 1.2), fy - 12 + i, 2, 2, '#f0c3a0');   // his free arm, reaching down
+  const label = r.stage === 'up' ? words('ledge.picture.after') : words('ledge.picture.' + who);
+  return svgScene(label, s);
+}
+GAMES.rescue = (t, ui) => {
+  const who = rescueWho();
+  const r = { stage: 'hang', slips: 0, heave: 0 };
+  const draw = () => ui.scene(`<div class="roombox"><div class="roomwrap pixel">${rescueSvg(r)}</div></div>`);
+  const ask = opts => { choiceButtons(ui, opts, choose); focus($('.choices .btn')); };
+  const slipLines = wordList('ledge.slip');
+  const choose = k => {
+    if (k === 'reach' || k === 'one'){
+      r.stage = 'one'; r.slips++; draw();
+      ui.say(slipLines[Math.min(r.slips - 1, slipLines.length - 1)]);
+      return ask([{ k: 'one', label: words('ledge.one') }, { k: 'drop', label: words('ledge.drop') }]);
+    }
+    if (k === 'drop'){
+      r.stage = 'free'; r.slips = 0; draw();
+      ui.say(words('ledge.dropped'));
+      return ask([{ k: 'pull', label: words('ledge.pull') }]);
+    }
+    if (k === 'pull'){
+      r.heave++;
+      if (r.heave < RESCUE.heaves){ draw(); ui.say(words('ledge.heave')); return ask([{ k: 'pull', label: words('ledge.pull') }]); }
+      r.stage = 'up'; draw();
+      ui.finish(words('ledge.saved.' + who) + ' ' + words('ledge.after'));
+    }
+  };
+  draw();
+  ui.say(t.story + ' ' + words('ledge.fall.' + who));
+  ask([{ k: 'reach', label: words('ledge.reach') }]);
 };
 
 /* --- The Big Board: the thousandth show. Twelve tiles, six prizes: turn over two at a time and
