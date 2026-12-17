@@ -912,7 +912,7 @@ win: There it is: a gold envelope marked GRAND PRIZE. Your money, at last.
 # "step1" and "step2" come in as he fills in, and "done" when he's all there.
 kind: Makeup
 title: The Green Room
-story: Behind the boxes, a door with a gold star on it. Your dressing room: bulbs round the mirror, a rack of gold ties, a powder puff on the counter. In the mirror you are barely there. A note is taped to the glass, in red crayon: YOU'RE ON IN FIVE. THEY WILL WANT TO SEE YOU.
+story: Behind the boxes, a door with a gold star on it. Your dressing room: bulbs round the mirror, a rack of gold ties, a powder puff on the counter. Out on the pond, the ice only showed half of you. In the mirror you are barely there at all. A note is taped to the glass, in red crayon: YOU'RE ON IN FIVE. THEY WILL WANT TO SEE YOU.
 powder: Powder
 keys: Rub the puff over your reflection, or press Powder.
 step1: Bit by bit, you come back. Some hair. Some grin. Not the whole grin yet.

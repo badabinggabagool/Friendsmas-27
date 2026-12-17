@@ -441,3 +441,19 @@ says AGAIN! too, to match the wheel's own label.
 
 **How to change it.** `sting` in `[credits]`. When it spins is the 30s delay on `.sting__spin` in
 index.html, to go with the 34s roll.
+
+## Round 27: half a reflection on the pond (Dec 17, 2026)
+
+**What changed.** While Regis skates across the Frozen Pond, his reflection skates along under him,
+upside down in the ice, faint and patchy, with a pixel missing here and there. The Green Room's
+story now remembers it: "Out on the pond, the ice only showed half of you. In the mirror you are
+barely there at all."
+
+**Why.** Regis starts the night as smoke in the Void and ends it powdering himself back into view.
+The pond is the first quiet hint, early on, that he isn't all there yet, and the Green Room pays it
+off.
+
+**How to change it.** Which pixels are missing is the sum in `pondReflection()` in index.html; how
+faint it is, is the opacity next to it in `pondSvg()`. The Green Room's words are `story` in
+`[greenroom]`.
+

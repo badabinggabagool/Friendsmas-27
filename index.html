@@ -1818,6 +1818,11 @@ GAMES.makeup = (t, ui) => {
    the mitten is gone from the post if he took it, and thin ice leaves a hole where he went in. */
 const POND = { x: 20, w: 110, y: 52, h: 30 };          // where the ice is on the 160 x 100 picture
 const pondX = p => POND.x + p * POND.w;                 // a place on the bar (0 to 1) on the picture
+/* His reflection in the ice, upside down under his skates and cut off where the ice ends. Every
+   third pixel or so is missing: he is only half there tonight, which the Green Room's mirror
+   picks up again at the end. */
+const pondReflection = rows => HOST.slice().reverse().slice(0, rows)
+  .map((row, r) => row.split('').map((ch, c) => (r * 31 + c * 17 + r * c * 7) % 11 < 4 ? '.' : ch).join(''));
 function pondSvg(z, end, at){
   let s = svgRect(0, 0, 160, 46, '#0e1233') + svgRect(0, 26, 160, 20, '#121840');
   [[9, 5], [33, 12], [58, 4], [82, 15], [104, 7], [129, 13], [151, 4], [70, 24], [20, 22]].forEach(([x, y]) => { s += svgRect(x, y, 1, 1, '#a9bfe6'); });
@@ -1838,8 +1843,8 @@ function pondSvg(z, end, at){
   // a post at the far edge, with the lucky mitten on it until somebody takes it
   s += svgRect(135, 56, 2, 20, '#7d5528') + svgRect(134, 55, 4, 1, '#a9793f');
   if (end !== 'perfect') s += svgRect(136, 57, 1, 3, '#f3efe2') + svgSprite(133, 60, 1, MITTEN, PALETTE);
-  if (!end) return svgScene('A frozen pond at night: thin cracked ice, a stretch of thick ice with a gold strip, and a lit house on the far side', s
-    + `<g id="skater">${svgSprite(-8, y - 7, 1, HOST, HOST_PAL)}</g>`);
+  if (!end) return svgScene('A frozen pond at night: thin cracked ice, a stretch of thick ice with a gold strip, a lit house on the far side, and Regis skating, his reflection faint and patchy in the ice', s
+    + `<g id="skater">${svgSprite(-8, y - 7, 1, HOST, HOST_PAL)}<g opacity=".35">${svgSprite(-8, y + 17, 1, pondReflection(y + h - (y + 17)), HOST_PAL)}</g></g>`);
   // after the stop: skate marks to where he stopped, a hole if it was thin ice, and Regis on the far bank
   const stop = pondX(at);
   s += svgRect(x, y + 17, stop - x, 1, '#e4f3ff', .5);
