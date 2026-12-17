@@ -948,3 +948,13 @@ label. If he kept Episode 1000, it pokes out of his coat pocket.
 **Why.** Round 61's ending line says where the tape went; now you can see it.
 
 **How to change it.** The shelf and tape lines in `endingSvg()` in index.html. No words changed.
+
+## Round 63: archive footage, courtesy of
+
+**What changed.** The credits' special thanks open with an "Archive footage" line when Regis kept a
+tape in The Rerun: Episode 1 on loan from the friends' shelf, or Episode 1000 on loan from a coat
+pocket.
+
+**Why.** Every other choice tonight gets a credit; the tape was the one that didn't.
+
+**How to change it.** `tape.first` and `tape.last` in `[credits]` of script.js.

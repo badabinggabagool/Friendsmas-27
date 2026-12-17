@@ -426,8 +426,10 @@ module.exports = async function harvest(browser, file) {
     await p.click('#credits'); rec('credits, bag all', await txt('#stage'));
     await p.evaluate(() => { S.visited = ['kitchen', 'roof']; go('credits'); }); rec('credits, never went to the Ice Cave', await txt('#stage'));
     await p.evaluate(() => { S.phoned = false; go('credits'); }); rec('credits, no phone call', await txt('#stage .credit'));
-    await p.evaluate(() => { Object.assign(S, { buddy: 'cat', truck: 'king', mmo: 'keep', peeked: ['shed', 'vault'], visited: ['party', 'cave', 'laundro', 'kitchen'], pilot: [{ name: 'Gus', prize: 'a pie' }, { name: 'Tess', prize: 'a hug' }], letGo: true, goose: true, phoned: true, warmup: 2 }); go('credits'); });
-    rec('credits, cat, the Jackpot King, newbie kept the hat, 2 peeks, office party and laundromat, two contestants, let go, goose woken, phoned Joy, held up the signs', await txt('#stage'));
+    await p.evaluate(() => { Object.assign(S, { buddy: 'cat', truck: 'king', mmo: 'keep', peeked: ['shed', 'vault'], visited: ['party', 'cave', 'laundro', 'kitchen'], pilot: [{ name: 'Gus', prize: 'a pie' }, { name: 'Tess', prize: 'a hug' }], letGo: true, goose: true, phoned: true, warmup: 2, tape: 'first' }); go('credits'); });
+    rec('credits, cat, the Jackpot King, newbie kept the hat, 2 peeks, office party and laundromat, two contestants, let go, goose woken, phoned Joy, held up the signs, kept Episode 1', await txt('#stage'));
+    await p.evaluate(() => { S.tape = 'last'; go('credits'); }); rec('credits, kept Episode 1000', await p.evaluate(() => [...document.querySelectorAll('.credit')].map(c => c.textContent).filter(t => t.startsWith('Archive')).join(' / ')));
+    await p.evaluate(() => { S.tape = null; });
     await p.click('#back'); rec('credits back', await txt('#stage h1'));
     await p.evaluate(() => { S.mmo = 'take'; go('win'); }); rec('ending, took the party hat in FriendScape', await txt('#stage .lede'));
     for (const tape of ['first', 'last']){ await p.evaluate(t => { S.tape = t; go('win'); }, tape); rec('ending, kept the tape of episode ' + (tape === 'first' ? '1' : '1000'), await txt('#stage .lede')); }

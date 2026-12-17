@@ -1279,6 +1279,9 @@ thanks: Special thanks
 peeked: Everyone on the couch who spotted the boy in the red coat | {n} of 4
 # Always: the ad in the Commercial Break.
 sponsor: Jackpot King Moving and Storage | for moving the show along
+# Only if Regis kept a tape at the end of The Rerun: the one he took.
+tape.first: Archive footage | Episode 1, on loan from the friends' shelf
+tape.last: Archive footage | Episode 1000, on loan from a coat pocket
 # Always: the Green Room.
 makeup: Hair and makeup | one powder puff, worked very hard
 # Always: the prizes on the Big Board.

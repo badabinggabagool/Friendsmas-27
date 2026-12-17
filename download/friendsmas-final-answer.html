@@ -1875,6 +1875,9 @@ thanks: Special thanks
 peeked: Everyone on the couch who spotted the boy in the red coat | {n} of 4
 # Always: the ad in the Commercial Break.
 sponsor: Jackpot King Moving and Storage | for moving the show along
+# Only if Regis kept a tape at the end of The Rerun: the one he took.
+tape.first: Archive footage | Episode 1, on loan from the friends' shelf
+tape.last: Archive footage | Episode 1000, on loan from a coat pocket
 # Always: the Green Room.
 makeup: Hair and makeup | one powder puff, worked very hard
 # Always: the prizes on the Big Board.
@@ -2377,7 +2380,7 @@ function screenCredits(){
     .concat({ keep: [words('credits.tim.keep')], take: [words('credits.tim.take')] }[S.mmo] || [])
     .concat(S.warmup != null ? [words('credits.monty')] : [])
     .concat((S.pilot || []).map(c => words('credits.pilot', c)));
-  const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(words('credits.sponsor'), words('credits.makeup'), words('credits.prizes'), words('credits.audience'));
+  const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(S.tape ? [words('credits.tape.' + S.tape)] : [], words('credits.sponsor'), words('credits.makeup'), words('credits.prizes'), words('credits.audience'));
   stage.className = 'stage stage--card';
   stage.innerHTML = `
     <p class="eyebrow">${words('credits.top')}</p>
