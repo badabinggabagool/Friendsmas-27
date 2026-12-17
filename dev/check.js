@@ -104,6 +104,7 @@ async function checkScript(browser){
     BIN.junk.forEach(j => used.add('bin.' + j.id));                                                      // the garbage in the bin
     TRUCK_HOTS.forEach(h => used.add('truck.' + h.id));                                                  // things to tap in the truck
     WARMUP.signs.forEach(k => ['right.', 'wrong.'].forEach(w => used.add('warmup.' + w + k)));          // The Warm-Up, by the sign you held up
+    ['read', 'learn'].forEach(k => used.add('pilot.signs.' + k));                                         // The Pilot, after The Warm-Up
     MATCH.prizes.forEach(id => ['', 'name.'].forEach(k => used.add('bigboard.' + k + id)));             // the Big Board's prizes
     ['cat', 'pigeon', 'boy'].forEach(w => { ['fall.', 'picture.', 'saved.'].forEach(k => used.add('ledge.' + k + w)); used.add('credits.stunts.' + w); });   // Both Hands, by who fell
     sec('rooftop.scene').forEach(({ key }) => used.add('rooftop.scene.' + key));

@@ -226,6 +226,11 @@ module.exports = async function harvest(browser, file) {
     await play('right', i => cues[i]);
     await play('wrong', i => signs[(signs.indexOf(cues[i]) + 1) % signs.length]);
     await play('mixed', i => i < 4 ? cues[i] : signs[(signs.indexOf(cues[i]) + 1) % signs.length]);
+    // The Pilot remembers the signs: go on from the mixed show (four right), then from a perfect one
+    await p.click('#next'); await p.waitForTimeout(120); rec('pilot after the warm-up, four right', await dlg());
+    await jump('warmup'); await p.click('#wgo');
+    for (const k of cues){ await p.click(`#controls [data-k=${k}]`); await p.click('#wmore'); }
+    await p.click('#next'); await p.waitForTimeout(120); rec('pilot after the warm-up, six right', await dlg());
   });
   await section('pilot', async () => {
     // The Pilot: each spin is aimed at one wedge by working out the power that stops it there
@@ -397,8 +402,8 @@ module.exports = async function harvest(browser, file) {
     await p.click('#credits'); rec('credits, bag all', await txt('#stage'));
     await p.evaluate(() => { S.visited = ['kitchen', 'roof']; go('credits'); }); rec('credits, never went to the Ice Cave', await txt('#stage'));
     await p.evaluate(() => { S.phoned = false; go('credits'); }); rec('credits, no phone call', await txt('#stage .credit'));
-    await p.evaluate(() => { Object.assign(S, { buddy: 'cat', truck: 'king', mmo: 'keep', peeked: ['shed', 'vault'], visited: ['party', 'cave', 'laundro', 'kitchen'], pilot: [{ name: 'Gus', prize: 'a pie' }, { name: 'Tess', prize: 'a hug' }], letGo: true, goose: true, phoned: true }); go('credits'); });
-    rec('credits, cat, the Jackpot King, newbie kept the hat, 2 peeks, office party and laundromat, two contestants, let go, goose woken, phoned Joy', await txt('#stage'));
+    await p.evaluate(() => { Object.assign(S, { buddy: 'cat', truck: 'king', mmo: 'keep', peeked: ['shed', 'vault'], visited: ['party', 'cave', 'laundro', 'kitchen'], pilot: [{ name: 'Gus', prize: 'a pie' }, { name: 'Tess', prize: 'a hug' }], letGo: true, goose: true, phoned: true, warmup: 2 }); go('credits'); });
+    rec('credits, cat, the Jackpot King, newbie kept the hat, 2 peeks, office party and laundromat, two contestants, let go, goose woken, phoned Joy, held up the signs', await txt('#stage'));
     await p.click('#back'); rec('credits back', await txt('#stage h1'));
     await p.evaluate(() => { S.mmo = 'take'; go('win'); }); rec('ending, took the party hat in FriendScape', await txt('#stage .lede'));
   });

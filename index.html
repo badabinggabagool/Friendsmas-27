@@ -723,7 +723,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, detours: 0, route: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, detours: 0, route: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -770,7 +770,7 @@ function show(){
   screenFor(S.phase)();
 }
 function newRun(){
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, detours: 0, route: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, detours: 0, route: null, debug: !!S.debug };
   show();
 }
 
@@ -916,6 +916,7 @@ function screenCredits(){
     .concat(S.visited.includes('party') ? [words('credits.party')] : [])
     .concat(S.visited.includes('laundro') ? [words('credits.laundro')] : [])
     .concat({ keep: [words('credits.tim.keep')], take: [words('credits.tim.take')] }[S.mmo] || [])
+    .concat(S.warmup != null ? [words('credits.monty')] : [])
     .concat((S.pilot || []).map(c => words('credits.pilot', c)));
   const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(words('credits.sponsor'), words('credits.makeup'), words('credits.prizes'), words('credits.audience'));
   stage.className = 'stage stage--card';
@@ -1803,6 +1804,7 @@ GAMES.wheel = (t, ui) => {
   state = 'intro';
   draw();
   ui.say(t.story);
+  if (S.warmup != null) sayMore($('#dialog'), words(S.warmup >= WARMUP.great ? 'pilot.signs.read' : 'pilot.signs.learn'));   // after The Warm-Up: nobody holds up signs down here
   ui.controls(`<button class="btn" id="pgo">${words('pilot.start')}</button>`);
   $('#pgo').onclick = () => up(0);
   focus($('#pgo'));

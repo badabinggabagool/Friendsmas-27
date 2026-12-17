@@ -805,3 +805,16 @@ night he learned the one trick that made him good at it: watch the audience, not
 (`line` and `cue`, in pairs), what the room does for each sign (`right.` and `wrong.`), the three
 endings and the farewell. Monty's name tag is `monty` in `[voices]`. The picture is `warmupSvg()`
 and the play is `GAMES.cue` in index.html; `WARMUP` sets how many right signs each ending needs.
+
+## Round 52: the next rooms remember the signs
+
+**What changed.** After The Warm-Up, The Pilot's opening adds one line about the signs. If you got
+five or six right: "Nobody down here holds up signs. You don't need them. You watch the folding
+chairs." If not, you'll have to watch the folding chairs yourself, like the floor manager said.
+And Monty Silver now gets a credit at the end, "who said somebody ought to put you on camera".
+
+**Why.** A new room shouldn't sit on its own. The Warm-Up is where Regis learns to watch the
+audience; The Pilot is the first night he has to do it with nobody's help.
+
+**How to change it.** `signs.read` and `signs.learn` in `[pilot]`, and `monty` in `[credits]`, in
+script.js. `S.warmup` is set in `GAMES.cue` and read in `GAMES.wheel` and `screenCredits()`.

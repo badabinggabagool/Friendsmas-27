@@ -810,6 +810,9 @@ farewell: On his way past, Monty claps you on the shoulder. "You've got a face f
 kind: Prize wheel
 title: The Pilot
 story: Years pass again. You're twenty-two, in a church basement that smells like coffee, and a camera with a red light is pointed at you. It's the first night of your very first show. The prize wheel is a pizza box on a broom handle. You painted it yourself.
+# After the story, only if Regis held up the signs in The Warm-Up: "read" if five or more were right, "learn" if not.
+signs.read: Nobody down here holds up signs. You don't need them. You watch the folding chairs.
+signs.learn: Nobody down here holds up signs. You'll have to watch the folding chairs yourself, like the floor manager said.
 start: Roll camera
 banner: SPIN TO WIN!
 # What the picture shows, for screen readers: while the camera rolls, and after.
@@ -1216,6 +1219,8 @@ laundro: A ghost | as a fitted sheet
 # Only for how FriendScape ended.
 tim.keep: A newbie in a blue party hat | as your biggest fan
 tim.take: A newbie | as himself
+# Only if Regis held up the signs in The Warm-Up.
+monty: Monty Silver | who said somebody ought to put you on camera
 # One line for each contestant on Regis's first show ([pilot]): {name}, and {prize}, what the wheel gave them.
 pilot: {name} | won {prize}
 thanks: Special thanks

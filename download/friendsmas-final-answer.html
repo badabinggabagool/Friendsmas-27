@@ -1406,6 +1406,9 @@ farewell: On his way past, Monty claps you on the shoulder. "You've got a face f
 kind: Prize wheel
 title: The Pilot
 story: Years pass again. You're twenty-two, in a church basement that smells like coffee, and a camera with a red light is pointed at you. It's the first night of your very first show. The prize wheel is a pizza box on a broom handle. You painted it yourself.
+# After the story, only if Regis held up the signs in The Warm-Up: "read" if five or more were right, "learn" if not.
+signs.read: Nobody down here holds up signs. You don't need them. You watch the folding chairs.
+signs.learn: Nobody down here holds up signs. You'll have to watch the folding chairs yourself, like the floor manager said.
 start: Roll camera
 banner: SPIN TO WIN!
 # What the picture shows, for screen readers: while the camera rolls, and after.
@@ -1812,6 +1815,8 @@ laundro: A ghost | as a fitted sheet
 # Only for how FriendScape ended.
 tim.keep: A newbie in a blue party hat | as your biggest fan
 tim.take: A newbie | as himself
+# Only if Regis held up the signs in The Warm-Up.
+monty: Monty Silver | who said somebody ought to put you on camera
 # One line for each contestant on Regis's first show ([pilot]): {name}, and {prize}, what the wheel gave them.
 pilot: {name} | won {prize}
 thanks: Special thanks
@@ -2120,7 +2125,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, detours: 0, route: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, detours: 0, route: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -2167,7 +2172,7 @@ function show(){
   screenFor(S.phase)();
 }
 function newRun(){
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, detours: 0, route: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, detours: 0, route: null, debug: !!S.debug };
   show();
 }
 
@@ -2313,6 +2318,7 @@ function screenCredits(){
     .concat(S.visited.includes('party') ? [words('credits.party')] : [])
     .concat(S.visited.includes('laundro') ? [words('credits.laundro')] : [])
     .concat({ keep: [words('credits.tim.keep')], take: [words('credits.tim.take')] }[S.mmo] || [])
+    .concat(S.warmup != null ? [words('credits.monty')] : [])
     .concat((S.pilot || []).map(c => words('credits.pilot', c)));
   const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(words('credits.sponsor'), words('credits.makeup'), words('credits.prizes'), words('credits.audience'));
   stage.className = 'stage stage--card';
@@ -3200,6 +3206,7 @@ GAMES.wheel = (t, ui) => {
   state = 'intro';
   draw();
   ui.say(t.story);
+  if (S.warmup != null) sayMore($('#dialog'), words(S.warmup >= WARMUP.great ? 'pilot.signs.read' : 'pilot.signs.learn'));   // after The Warm-Up: nobody holds up signs down here
   ui.controls(`<button class="btn" id="pgo">${words('pilot.start')}</button>`);
   $('#pgo').onclick = () => up(0);
   focus($('#pgo'));
