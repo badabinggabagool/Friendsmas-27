@@ -4612,6 +4612,7 @@ function finaleHead(who, x, y){
     case 'ghost': return svgRect(x + 1, y + 1, 8, 9, '#e8e4f4') + svgRect(x + 3, y + 4, 1, 2, K) + svgRect(x + 6, y + 4, 1, 2, K) + svgRect(x + 1, y + 1, 8, 1, '#c8c2dc') + svgRect(x + 1, y + 6, 8, 1, '#c8c2dc');
     case 'tim': return svgRect(x + 2, y + 4, 6, 6, '#e0b089') + svgRect(x + 2, y + 3, 6, 2, '#6b4a2e') + svgRect(x + 3, y + 6, 1, 1, K) + svgRect(x + 6, y + 6, 1, 1, K) + svgRect(x + 4, y + 8, 2, 1, '#a05a3c')
       + (S.mmo === 'keep' || S.hatBack ? timHat(x, y) : '');   // his blue party hat, if he kept it or Regis gave it back at the ending
+    case 'abernathyHat': return finaleHead('abernathy', x, y) + svgRect(x + 1, y - 1, 8, 3, '#d83a3a') + svgRect(x + 1, y + 1, 8, 1, '#b0354f') + svgRect(x + 4, y - 3, 2, 2, '#d83a3a');   // the red hat from The Blizzard Show
     case 'abernathy': return svgRect(x + 2, y + 2, 6, 8, '#f0c3a0') + svgRect(x + 2, y + 1, 6, 2, '#c9cfdf') + svgRect(x + 3, y - 1, 4, 2, '#9aa1b8') + svgRect(x + 3, y + 5, 1, 1, K) + svgRect(x + 6, y + 5, 1, 1, K) + svgRect(x + 2, y + 4, 6, 1, '#8d93ad') + svgRect(x + 1, y + 9, 8, 1, '#8a5a9e');
     case 'gus': return svgRect(x + 2, y + 3, 6, 7, '#e0b089') + svgRect(x + 1, y + 1, 7, 2, '#3f6fb5') + svgRect(x + 7, y + 2, 2, 1, '#3f6fb5') + svgRect(x + 3, y + 5, 1, 1, K) + svgRect(x + 6, y + 5, 1, 1, K) + svgRect(x + 3, y + 7, 4, 1, '#6b4a2e') + svgRect(x + 1, y + 9, 8, 1, '#2e3d6b');
     case 'monty': return svgRect(x + 2, y + 3, 6, 7, '#f0c3a0') + svgRect(x + 1, y + 1, 8, 3, '#c9cfdf') + svgRect(x + 3, y + 1, 3, 1, '#f3efe2') + svgRect(x + 1, y + 4, 1, 2, '#c9cfdf') + svgRect(x + 8, y + 4, 1, 2, '#c9cfdf') + svgRect(x + 3, y + 5, 1, 1, K) + svgRect(x + 6, y + 5, 1, 1, K) + svgRect(x + 3, y + 7, 4, 1, '#9e2f45') + svgRect(x + 1, y + 9, 8, 1, '#2e3a66');   // Monty Silver from The Warm-Up, still silver
@@ -4664,7 +4665,7 @@ function finaleSvg(f){
   const crowd = FINALE_CROWD.map(c => Object.assign({}, c));
   if (S.mmo) crowd.splice(5, 0, { who: 'tim' });      // the newbie from FriendScape, in the party hat if he kept it
   if (S.buddy) crowd.splice(5, 0, { who: S.buddy });  // the cat or the pigeon, if one came along
-  if ((S.pilot || []).length === 3) crowd.push({ who: 'abernathy' }, { who: 'gus' }, { who: 'tess' });   // the first show's contestants, at the end of the row
+  if ((S.pilot || []).length === 3) crowd.push({ who: S.storm != null ? 'abernathyHat' : 'abernathy' }, { who: 'gus' }, { who: 'tess' });   // the first show's contestants, at the end of the row
   if (S.warmup != null) crowd.push({ who: 'monty' });   // Monty Silver from The Warm-Up, last in the row
   if (crowd.length > FINALE_CROWD.length) crowd.forEach((c, i) => { c.at = Math.round(4 + i * 142 / (crowd.length - 1)); });   // a fuller row closes up
   const nod = f.card && S.rope === 'love' && S.final === 'right';   // "We'll see," he said at the rope: now he has
@@ -4721,7 +4722,8 @@ GAMES.finale = (t, ui) => {
       const buddy = ({ cat: ' ' + words('finale.audience.cat'), pigeon: ' ' + words('finale.audience.pigeon') }[S.buddy] || '')
         + ({ keep: ' ' + words('finale.audience.tim.keep', { you: words('mmo.username') }), take: ' ' + words('finale.audience.tim.take') }[S.mmo] || '')
         + (S.items.includes('monkey') ? ' ' + words('finale.audience.monkey') : '')   // the jaguar remembers what you took from its jungle
-        + ((S.pilot || []).length === 3 ? ' ' + words('finale.audience.pilot', { first: S.pilot[0].name, second: S.pilot[1].name, third: S.pilot[2].name }) : '')   // the first show's contestants
+        + ((S.pilot || []).length === 3 ? ' ' + words('finale.audience.pilot', { first: S.pilot[0].name, second: S.pilot[1].name, third: S.pilot[2].name })
+          + (S.storm != null ? ' ' + words('finale.audience.hat', { first: S.pilot[0].name }) : '') : '')   // the first show's contestants, and the red hat from The Blizzard Show
         + (S.warmup != null ? ' ' + words('finale.audience.monty') : '');   // Monty Silver from The Warm-Up, in the last seat
       const met = S.visited.includes('cave');   // the yeti only if the portal took Regis to the Ice Cave
       ask(words('finale.audience', { yeti: met ? words('finale.yeti.met') : words('finale.yeti.stranger'),

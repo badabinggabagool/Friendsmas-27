@@ -1200,3 +1200,15 @@ people who came anyway).
 
 **How to change it.** The `at.` lines in `[blizzard]` of script.js; the tap areas are `BLIZZ.hots`
 in index.html.
+
+## Round 83: the red hat in the Finale's audience
+
+**What changed.** When the house lights come up in the Finale and The Pilot's three contestants are
+at the end of the row, the first of them now wears the red knit hat from the front row of The
+Blizzard Show, and the audience line adds that she has kept it on.
+
+**Why.** It follows the Big Board's reveal (she was the one in the red hat) through to the last
+room, as a picture as well as a line.
+
+**How to change it.** `audience.hat` in `[finale]` of script.js; the hat is `abernathyHat` in
+`finaleHead()` in index.html.
