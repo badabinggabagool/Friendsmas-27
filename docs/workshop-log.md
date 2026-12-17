@@ -938,3 +938,13 @@ rather be. Now it does, and the ending answers back.
 
 **How to change it.** The `choose`, `keep.` and `kept.` lines in `[rerun]` and the `tape.` lines in
 `[ending]` of script.js; `S.tape` and the `#rmore` button in index.html.
+
+## Round 62: the tape is in the picture
+
+**What changed.** The ending's picture now has a shelf by the door with the friends' board games
+on it. If Regis kept Episode 1 in The Rerun, the tape sits on that shelf with its handwritten
+label. If he kept Episode 1000, it pokes out of his coat pocket.
+
+**Why.** Round 61's ending line says where the tape went; now you can see it.
+
+**How to change it.** The shelf and tape lines in `endingSvg()` in index.html. No words changed.
