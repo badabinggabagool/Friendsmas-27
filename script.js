@@ -1398,6 +1398,8 @@ tim.keep: A newbie in a blue party hat | as your biggest fan
 tim.take: A newbie | as himself
 # Only if Regis held up the signs in The Warm-Up.
 monty: Monty Silver | who said somebody ought to put you on camera
+# Only after Five Minutes to Air ([cuecards]).
+roommate: Your roommate | as the floor manager, thirty seconds to air
 # One line for each contestant on Regis's first show ([pilot]): {name}, and {prize}, what the wheel gave them.
 pilot: {name} | won {prize}
 thanks: Special thanks
@@ -1405,6 +1407,8 @@ thanks: Special thanks
 peeked: Everyone on the couch who spotted the boy in the red coat | {n} of 4
 # Always: the ad in the Commercial Break.
 sponsor: Jackpot King Moving and Storage | for moving the show along
+# Only after Five Minutes to Air: the sponsor of his very first show.
+urn: The coffee urn in the corner | for sponsoring the first show
 # Only if Regis kept a tape at the end of The Rerun: the one he took.
 tape.first: Archive footage | Episode 1, on loan from the friends' shelf
 tape.last: Archive footage | Episode 1000, on loan from a coat pocket

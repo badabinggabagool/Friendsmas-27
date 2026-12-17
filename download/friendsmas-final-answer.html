@@ -1995,6 +1995,8 @@ tim.keep: A newbie in a blue party hat | as your biggest fan
 tim.take: A newbie | as himself
 # Only if Regis held up the signs in The Warm-Up.
 monty: Monty Silver | who said somebody ought to put you on camera
+# Only after Five Minutes to Air ([cuecards]).
+roommate: Your roommate | as the floor manager, thirty seconds to air
 # One line for each contestant on Regis's first show ([pilot]): {name}, and {prize}, what the wheel gave them.
 pilot: {name} | won {prize}
 thanks: Special thanks
@@ -2002,6 +2004,8 @@ thanks: Special thanks
 peeked: Everyone on the couch who spotted the boy in the red coat | {n} of 4
 # Always: the ad in the Commercial Break.
 sponsor: Jackpot King Moving and Storage | for moving the show along
+# Only after Five Minutes to Air: the sponsor of his very first show.
+urn: The coffee urn in the corner | for sponsoring the first show
 # Only if Regis kept a tape at the end of The Rerun: the one he took.
 tape.first: Archive footage | Episode 1, on loan from the friends' shelf
 tape.last: Archive footage | Episode 1000, on loan from a coat pocket
@@ -2569,6 +2573,7 @@ function screenCredits(){
     .concat(S.visited.includes('laundro') ? [words('credits.laundro')] : [])
     .concat({ keep: [words('credits.tim.keep')], take: [words('credits.tim.take')] }[S.mmo] || [])
     .concat(S.warmup != null ? [words('credits.monty')] : [])
+    .concat(S.cue != null ? [words('credits.roommate')] : [])   // after Five Minutes to Air
     .concat((S.pilot || []).map(c => words('credits.pilot', c)));
   // the bloopers: tonight's mistakes, kept for the end of the roll
   const wrongSigns = S.warmup == null ? 0 : wordList('warmup.line').length - S.warmup;
@@ -2579,7 +2584,7 @@ function screenCredits(){
     S.cue ? [plural('credits.blooper.cue', S.cue)] : [],
     S.snowballs ? [plural('credits.blooper.stash', S.snowballs)] : [],
     S.detours ? [plural('credits.blooper.detours', S.detours)] : []);
-  const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(S.tape ? [words('credits.tape.' + S.tape)] : [], words('credits.sponsor'), words('credits.makeup'), words('credits.prizes'), words('credits.audience'));
+  const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(S.tape ? [words('credits.tape.' + S.tape)] : [], words('credits.sponsor'), S.cue != null ? [words('credits.urn')] : [], words('credits.makeup'), words('credits.prizes'), words('credits.audience'));
   stage.className = 'stage stage--card';
   stage.innerHTML = `
     <p class="eyebrow">${words('credits.top')}</p>

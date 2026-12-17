@@ -1109,3 +1109,14 @@ dropped a card again."
 sign. The cue card was already there, so it carries the new room instead of adding more clutter.
 
 **How to change it.** `recipe.cue` in `[vault]` of script.js.
+
+## Round 76: the roommate and the urn get credits
+
+**What changed.** After Five Minutes to Air, the credits add "Your roommate | as the floor manager,
+thirty seconds to air" to the cast, and "The coffee urn in the corner | for sponsoring the first
+show" to the special thanks.
+
+**Why.** Both turn up in the new room (the urn is the sponsor in Regis's opening joke), and the
+credits thank everyone else who was there that night.
+
+**How to change it.** `roommate` and `urn` in `[credits]` of script.js.
