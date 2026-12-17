@@ -1091,6 +1091,8 @@ self.bandit: You are still a showman. The grin stays on, and so does the gold ti
 # Then this, if a companion came along.
 with.cat: The cat takes the chair next to yours without asking.
 with.pigeon: The pigeon deals everyone in.
+# Then this, always: the crayon drawing from the Vault and the maze is on the wall here.
+drawing: On the wall by the door hangs a child's crayon drawing of this same table. The empty chair in it isn't empty anymore. Somebody has drawn you in, in purple.
 # The tally at the bottom, shown only if there was a wrong turn. ".one" lines are used when the number is 1.
 finished: Finished with {list}.
 detours: {n} wrong turns

@@ -834,8 +834,13 @@ function endingSvg(){
   // a wreath, and a string of lights across the top
   s += svgDisc(80, 16, 7, '#2f6b45') + svgDisc(80, 16, 4, '#3a2230') + svgRect(77, 22, 6, 2, '#e5546a');
   for (let x = 4, i = 0; x < 160; x += 9, i++) s += svgRect(x, 3 + (i % 2), 2, 2, ['#e5546a', '#ffd166', '#5b8def', '#52b788'][i % 4]);
-  // a door ajar on the right, light from the hall
-  s += svgRect(132, 8, 22, 40, '#5a3424') + svgRect(134, 10, 8, 38, 'rgba(255,233,170,.35)');
+  // the crayon drawing from the Vault, taped to the wall: the same table, but the empty chair has
+  // someone in it now, in purple crayon
+  s += svgRect(42, 12, 24, 18, '#f3efe2') + svgRect(53, 11, 2, 2, '#e5546a') + svgRect(45, 23, 16, 2, '#7a4d2c');
+  ['#e5546a', '#52b788', '#5b8def', '#ff9547'].forEach((c, i) => { s += svgRect(46 + i * 4, 19, 2, 4, c); });
+  s += svgRect(63, 21, 1, 2, '#8d93ad') + svgRect(61, 18, 2, 3, '#b28dff') + svgRect(61, 16, 2, 2, '#f0c3a0');
+  // a door ajar on the right, down to the floor, with light from the hall
+  s += svgRect(136, 8, 22, 72, '#5a3424') + svgRect(138, 10, 8, 70, 'rgba(255,233,170,.35)');
   // the guests, behind the table: friends, and everyone from tonight
   const friend = (x, hair, skin, top) => svgRect(x + 1, 43, 8, 10, top) + svgRect(x + 2, 35, 6, 7, skin) + svgRect(x + 2, 34, 6, 2, hair) + svgRect(x + 3, 38, 1, 1, K) + svgRect(x + 6, 38, 1, 1, K) + svgRect(x + 4, 40, 2, 1, '#a05a3c');
   const seats = ['snowman', 'f1', 'f2', 'yeti', 'f3', 'f4', S.mmo ? 'tim' : 'f5', 'f6', 'goose'];
@@ -846,8 +851,8 @@ function endingSvg(){
     if (looks[who]) s += friend(x, ...looks[who]);
     else s += finaleHead(who, x, who === 'goose' ? 40 : 41) + ({ snowman: svgRect(x + 1, 50, 7, 3, '#f3efe2'), yeti: svgRect(x, 50, 10, 3, '#d7f2ff'), tim: svgRect(x + 1, 50, 8, 3, '#7a8fbf') }[who] || '');
   });
-  // the Christmas Spirit, in the doorway
-  s += svgSprite(140, 37, .8, SPIRIT, SPIRIT_PAL);
+  // the Christmas Spirit, standing in the doorway
+  s += svgSprite(146, 62, 1, SPIRIT, SPIRIT_PAL);
   // the table: a white cloth, a plate for everyone and a pie in the middle
   s += svgRect(26, 53, 122, 3, '#f3efe2') + svgRect(26, 56, 122, 6, '#e6dcc8') + svgRect(30, 62, 4, 18, '#6b4a2e') + svgRect(140, 62, 4, 18, '#6b4a2e');
   seats.forEach((w, i) => { s += svgRect(36 + i * 12, 52, 6, 2, '#ffffff'); });
@@ -860,7 +865,7 @@ function endingSvg(){
   s += svgRect(14, 50, 2, 30, '#6b4a2e') + svgRect(14, 63, 12, 3, '#8a5f3a') + svgRect(24, 66, 2, 14, '#6b4a2e') + svgRect(16, 66, 2, 14, '#6b4a2e');
   s += svgSprite(16, 59, .6, PLACE_CARD, PALETTE);
   s += svgSprite(0, 56, 1, HOST, HOST_PAL);
-  return svgScene('A long table set for Christmas in a warm room, with friends, a snowman, a yeti and a goose squeezed in round it, and one chair pulled out at the near end with a place card on it', s);
+  return svgScene("A long table set for Christmas in a warm room, with friends, a snowman, a yeti and a goose squeezed in round it, and one chair pulled out at the near end with a place card on it. A child's crayon drawing of the same table is taped to the wall, and every chair in it is taken", s);
 }
 
 function screenWin(){
@@ -870,7 +875,7 @@ function screenWin(){
     <p class="eyebrow">${words('ending.top')}</p>
     <h1>${words('ending.heading')}</h1>
     <div class="endart pixel">${endingSvg()}</div>
-    <p class="lede">${words('ending.story')} ${WHO[S.self] || ''}${{ cat: ' ' + words('ending.with.cat'), pigeon: ' ' + words('ending.with.pigeon') }[S.buddy] || ''}</p>
+    <p class="lede">${words('ending.story')} ${WHO[S.self] || ''}${{ cat: ' ' + words('ending.with.cat'), pigeon: ' ' + words('ending.with.pigeon') }[S.buddy] || ''} ${words('ending.drawing')}</p>
     ${tally ? `<p class="muted">${words('ending.finished', { list: tally })}</p>` : ''}
     <div class="controls"><button class="btn" id="again">${words('ending.again')}</button><button class="btn btn--alt" id="credits">${words('ending.credits')}</button></div>`;
   $('#again').onclick = () => newRun();

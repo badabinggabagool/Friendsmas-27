@@ -557,3 +557,20 @@ Now the host, who has watched Regis grab at every prize all night, is the one wh
 
 **How to change it.** The host's lines are `letgo` in `[finale]`; the credits are `stunts.cat`,
 `stunts.pigeon` and `stunts.boy` in `[credits]`. `S.letGo` is set when the rescue ends.
+
+## Round 34: the drawing on the wall
+
+**What changed.** The ending's picture now has the child's crayon drawing of the Friendsmas table,
+the one from the maze and the Vault, taped to the wall. In the Vault its empty chair is a grey
+scribble; here somebody has drawn a purple figure in it. The ending's text gets a last line: "On
+the wall by the door hangs a child's crayon drawing of this same table. The empty chair in it isn't
+empty anymore. Somebody has drawn you in, in purple."
+
+**Also fixed.** The door in the ending stopped in mid-air halfway down the wall, and the Christmas
+Spirit floated in it. The door now reaches the floor and he stands in it.
+
+**Why.** The drawing turns up twice on the way (deep in the maze and in the Vault) with one chair
+pushed back, and nothing ever paid it off. Now the last picture answers it.
+
+**How to change it.** The line is `drawing` in `[ending]`. The drawing is near the top of
+`endingSvg()`.
