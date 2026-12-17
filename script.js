@@ -919,6 +919,33 @@ trophy: The trophy! Best Host, five years running. You thanked everyone in the b
 fan: Then a light finds one person, way at the back, still clapping. It's {name}, from your very first show, in her good cardigan. She came to all thousand. You never once looked up.
 done: The board is clear, and the lights go wild. You won everything on it. You turn round to tell somebody, and the stage is empty, the way it always was after the show. Every prize on that board was a night you spent here instead.
 
+[rerun]
+# Right after The Big Board: two old TVs on a cart, one playing The Pilot ([pilot]) and one the
+# thousandth show ([bigboard]), set up the same way. Tap what changed: there are five, and each
+# "found." line plays when you find it, on either screen. Tapping anything else plays the next
+# "same" line. After a few misses in a row, the next one left glints and "hint" plays. The picture
+# is drawn by rerunSvg() in index.html.
+kind: Spot the difference
+title: The Rerun
+story: Past the Big Board, a dark room with two old TVs on a cart, side by side. One is playing your first show. The other is playing your thousandth. Same set-up, same host, same grin. Tap what changed.
+# What the picture shows, for screen readers.
+picture: Two old TVs on a cart. On the left, a church basement: a pizza-box prize wheel, a young host in a brown suit, a cardboard podium with a pie on it, a bare bulb, and five people leaning in. On the right, a big studio: a board of lights, the same host in a dark suit and a gold tie, a shiny podium with a little red car on it, a lit APPLAUSE sign, and a crowd too big to make out
+# The labels under the two TVs.
+tv.first: EPISODE 1
+tv.last: EPISODE 1000
+status: Found {n} of 5
+found.wheel: The wheel. You painted the first one on a pizza box. By the thousandth show it's a board of lights, and a crew of nine runs it from a booth you've never been inside.
+found.host: The brown suit is gone. The gold tie is real gold thread now. The grin is the same grin. You checked.
+found.prize: The prize. In the basement it was a pie, your own dinner. By the thousandth show it's a car, and nobody in the second picture looks hungry.
+found.light: In the basement, a bare bulb. By the thousandth show there's a sign that lights up APPLAUSE, so nobody has to watch you to know when.
+found.audience: Five folding chairs in the first one, and everybody in them is leaning in. A whole country in the second, and you can't make out a single face.
+same: That's the same in both.
+same: Same in both. Some things didn't change.
+same: No, that's the same. Look again.
+hint: Something on the right catches the light.
+more: ...
+end: Both tapes run out at the same moment. In both, you wave at the camera and say, "See you next week!" Only one of you is looking at the people when he says it.
+
 [portal.again]
 # Back in the portal room. Anything not given here comes from [portal].
 story: Back in the portal room, with one socket left to fill. Pick a rune you have not tried yet.

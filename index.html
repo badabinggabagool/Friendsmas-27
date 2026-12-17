@@ -574,6 +574,7 @@ const ROOMS = [
   { id: 'warmup',       type: 'cue' },           // at nineteen, the kid with the signs at Monty Silver's show
   { id: 'pilot',        type: 'wheel' },         // the first night of his first show, at twenty-two: a pizza-box prize wheel
   { id: 'bigboard',     type: 'match' },         // the thousandth show: six prizes on a board, and what each one cost
+  { id: 'rerun',        type: 'diff' },          // the first show and the thousandth, side by side: what changed
   { id: 'portal.again', type: 'portal' },
   { id: 'maze',         type: 'maze' },
   { id: 'vault',        type: 'vault' },
@@ -1982,6 +1983,90 @@ GAMES.rescue = (t, ui) => {
   draw();
   ui.say(t.story + ' ' + words('ledge.fall.' + who));
   ask([{ k: 'reach', label: words('ledge.reach') }]);
+};
+
+/* --- The Rerun: right after The Big Board, two TVs on a cart play The Pilot (left) and the
+   thousandth show (right), staged the same way. RERUN.diffs are the five things that changed, each
+   a box on the screen (x, y, w, h, counted from the screen's top-left corner); a tap on that box on
+   either screen finds it. RERUN.tv is where the two screens sit on the picture, and after
+   RERUN.hint misses in a row the next one left glints. Words are in [rerun]. --- */
+const RERUN = {
+  tv: [{ x: 6, y: 14 }, { x: 84, y: 14 }], w: 70, h: 48, hint: 3,
+  diffs: [
+    { id: 'wheel',    label: 'Prize wheel',  x: 2,  y: 2,  w: 22, h: 22 },
+    { id: 'host',     label: 'Host',         x: 26, y: 9,  w: 18, h: 26 },
+    { id: 'light',    label: 'Light over the podium', x: 50, y: 1, w: 19, h: 9 },
+    { id: 'prize',    label: 'Podium and prize', x: 46, y: 11, w: 16, h: 24 },
+    { id: 'audience', label: 'Audience',     x: 1,  y: 36, w: 68, h: 12 }
+  ]
+};
+function rerunScreen(ox, oy, late){
+  const W = RERUN.w, H = RERUN.h;
+  let s = svgRect(ox, oy, W, H, late ? '#1e1440' : '#3a2c24');
+  if (late){ for (let x = 3; x < W; x += 7) s += svgRect(ox + x, oy, 1, 36, '#2a1d55'); }
+  else { for (let x = 5; x < W; x += 10) s += svgRect(ox + x, oy, 1, 36, '#33261f'); s += svgRect(ox, oy + 30, W, 1, '#4a382c'); }
+  // the wheel, or the board of lights
+  if (late){
+    s += svgRect(ox + 3, oy + 4, 20, 18, '#ffd166') + svgRect(ox + 4, oy + 5, 18, 16, '#0e0920');
+    for (let i = 0; i < 6; i++) s += svgRect(ox + 5 + (i % 3) * 6, oy + 6 + Math.floor(i / 3) * 7, 4, 6, i === 2 ? '#ffe9a8' : '#3550b8');
+  } else {
+    s += svgRect(ox + 22, oy + 13, 2, 22, '#c9a26b') + svgDisc(ox + 13, oy + 13, 9, '#8a6234') + svgDisc(ox + 13, oy + 13, 8, '#ffd166');
+    s += svgRect(ox + 8, oy + 8, 4, 4, '#e5546a') + svgRect(ox + 14, oy + 8, 4, 4, '#6fa8dc') + svgRect(ox + 8, oy + 14, 4, 4, '#52b788') + svgRect(ox + 14, oy + 14, 4, 4, '#e5546a');
+    s += svgRect(ox + 5, oy + 13, 16, 1, '#1b1e33') + svgRect(ox + 13, oy + 5, 1, 16, '#1b1e33');
+  }
+  // the host: the same grin, a different suit
+  s += svgSprite(ox + 27, oy + 10, 1, HOST, late ? HOST_PAL : PILOT_REGIS);
+  // the podium and what's on it
+  if (late) s += svgRect(ox + 47, oy + 20, 14, 15, '#3b2f7a') + svgRect(ox + 47, oy + 20, 14, 1, '#ffd166') + svgRect(ox + 49, oy + 23, 10, 6, '#583394') + svgSprite(ox + 49, oy + 13, 1, MATCH_ICONS.car, MATCH_PAL);
+  else s += svgRect(ox + 47, oy + 20, 14, 15, '#c9a26b') + svgRect(ox + 47, oy + 26, 14, 1, '#a9793f') + svgRect(ox + 50, oy + 17, 8, 3, '#e9b872') + svgRect(ox + 50, oy + 17, 8, 1, '#a9793f') + svgRect(ox + 53, oy + 16, 2, 1, '#e5546a');
+  // the light over the podium
+  if (late) s += svgRect(ox + 52, oy + 2, 16, 6, '#3a1220') + svgRect(ox + 53, oy + 3, 14, 4, '#e5546a') + svgText(ox + 60, oy + 6.2, 2.9, '#fff3c4', 'APPLAUSE');
+  else s += svgRect(ox + 59, oy, 1, 4, '#8d93ad') + svgRect(ox + 58, oy + 4, 3, 3, '#ffd166') + svgRect(ox + 55, oy + 3, 9, 7, '#fff3c4', .12);
+  // the audience
+  s += svgRect(ox, oy + 36, W, 12, late ? '#0c0918' : '#2a201b');
+  if (late) for (let row = 0; row < 2; row++) for (let x = 2 + row * 3; x < W - 2; x += 6) s += svgDisc(ox + x + 2, oy + 40 + row * 5, 2, '#1d1734') + svgRect(ox + x, oy + 41 + row * 5, 5, 3, '#1d1734');
+  else [6, 19, 32, 45, 58].forEach((x, i) => { s += svgDisc(ox + x + 3, oy + 40 - (i % 2), 3, '#6b4a2e') + svgRect(ox + x - 1, oy + 42, 9, 6, ['#8a5a9e', '#3f6fb5', '#52b788', '#c0606a', '#e08a3a'][i]); });
+  return s;
+}
+function rerunSvg(found, glint){
+  let s = svgRect(0, 0, 160, 100, '#0b0d1a') + svgRect(0, 76, 160, 24, '#15122a');
+  // the cart
+  s += svgRect(2, 70, 156, 4, '#5a6594') + svgRect(6, 74, 2, 16, '#3a4166') + svgRect(152, 74, 2, 16, '#3a4166') + svgRect(4, 90, 6, 3, '#1b1e33') + svgRect(150, 90, 6, 3, '#1b1e33');
+  RERUN.tv.forEach(({ x, y }, i) => {
+    s += svgRect(x - 4, y - 4, RERUN.w + 8, RERUN.h + 12, '#3a3348') + svgRect(x - 3, y - 3, RERUN.w + 6, 1, '#5a5070');
+    s += rerunScreen(x, y, i === 1) + svgRect(x, y, RERUN.w, 1, 'rgba(255,255,255,.08)');
+    for (let l = 2; l < RERUN.h; l += 3) s += svgRect(x, y + l, RERUN.w, 1, 'rgba(0,0,0,.12)');   // scan lines
+    s += svgText(x + RERUN.w / 2, y + RERUN.h + 6, 4, '#c9cfdf', words(i ? 'rerun.tv.last' : 'rerun.tv.first'));
+    RERUN.diffs.forEach(d => { if (found.includes(d.id)) s += `<rect x="${x + d.x - .5}" y="${y + d.y - .5}" width="${d.w + 1}" height="${d.h + 1}" rx="2" fill="none" stroke="#ffd166" stroke-width="1"/>`; });
+  });
+  s += svgRect(79, 8, 2, 62, '#0b0d1a');   // two TVs, not one
+  if (glint){ const d = RERUN.diffs.find(d => d.id === glint), { x, y } = RERUN.tv[1]; s += `<g class="twinkle">${svgSprite(x + d.x + d.w / 2 - 2, y + d.y + d.h / 2 - 2, 1, SPARK, { b: '#ffd166', w: '#fffbe0' })}</g>`; }
+  return svgScene(words('rerun.picture'), s);
+}
+GAMES.diff = (t, ui) => {
+  const found = [], same = wordList('rerun.same');
+  let misses = 0, said = 0, glint = null;
+  const pct = (v, of) => +(v / of * 100).toFixed(2);
+  const hots = () => RERUN.tv.flatMap(({ x, y }, i) => [{ id: 'screen', label: i ? words('rerun.tv.last') : words('rerun.tv.first'), l: pct(x, 160), t: pct(y, 100), w: pct(RERUN.w, 160), h: pct(RERUN.h, 100) }]
+    .concat(RERUN.diffs.filter(d => !found.includes(d.id)).map(d => ({ id: d.id, label: d.label + ', ' + (i ? words('rerun.tv.last') : words('rerun.tv.first')), l: pct(x + d.x, 160), t: pct(y + d.y, 100), w: pct(d.w, 160), h: pct(d.h, 100) }))));
+  const status = () => ui.controls(`<p class="muted">${words('rerun.status', { n: found.length })}</p>`);
+  const draw = () => drawScene(ui, rerunSvg(found, glint), found.length < RERUN.diffs.length ? hots() : [], tap);
+  const tap = id => {
+    if (id === 'screen'){
+      misses++;
+      if (misses >= RERUN.hint && !glint){ glint = RERUN.diffs.find(d => !found.includes(d.id)).id; draw(); return ui.say(words('rerun.hint')); }
+      return ui.say(same[said++ % same.length]);
+    }
+    found.push(id); misses = 0; if (glint === id) glint = null;
+    draw(); ui.say(words('rerun.found.' + id));
+    if (found.length < RERUN.diffs.length) return status();
+    ui.controls(`<button class="btn" id="rmore" type="button">${words('rerun.more')}</button>`);
+    $('#rmore').onclick = () => ui.finish(words('rerun.end'));
+    focus($('#rmore'));
+  };
+  draw();
+  ui.say(t.story);
+  status();
 };
 
 /* --- The Big Board: the thousandth show. Twelve tiles, six prizes: turn over two at a time and

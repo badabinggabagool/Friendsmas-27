@@ -433,6 +433,28 @@ warmup mixed ending: The floor manager takes the signs back. "Not bad. You keep 
 warmup mixed ending controls: Continue
 pilot after the warm-up, four right: Years pass again. You're twenty-two, in a church basement that smells like coffee, and a camera with a red light is pointed at you. It's the first night of your very first show. The prize wheel is a pizza box on a broom handle. You painted it yourself.Nobody down here holds up signs. You'll have to watch the folding chairs yourself, like the floor manager said.
 pilot after the warm-up, six right: Years pass again. You're twenty-two, in a church basement that smells like coffee, and a camera with a red light is pointed at you. It's the first night of your very first show. The prize wheel is a pizza box on a broom handle. You painted it yourself.Nobody down here holds up signs. You don't need them. You watch the folding chairs.
+rerun title: The Rerun
+rerun eyebrow: Spot the difference
+rerun say: Past the Big Board, a dark room with two old TVs on a cart, side by side. One is playing your first show. The other is playing your thousandth. Same set-up, same host, same grin. Tap what changed.
+rerun controls: Found 0 of 5
+rerun scene: EPISODE 1APPLAUSEEPISODE 1000
+rerun picture: Two old TVs on a cart. On the left, a church basement: a pizza-box prize wheel, a young host in a brown suit, a cardboard podium with a pie on it, a bare bulb, and five people leaning in. On the right, a big studio: a board of lights, the same host in a dark suit and a gold tie, a shiny podium with a little red car on it, a lit APPLAUSE sign, and a crowd too big to make out
+rerun miss 1: That's the same in both.
+rerun miss 2: Same in both. Some things didn't change.
+rerun miss 3: Something on the right catches the light.
+rerun glint: true
+rerun found wheel: The wheel. You painted the first one on a pizza box. By the thousandth show it's a board of lights, and a crew of nine runs it from a booth you've never been inside.
+rerun status after wheel: Found 1 of 5
+rerun found host: The brown suit is gone. The gold tie is real gold thread now. The grin is the same grin. You checked.
+rerun status after host: Found 2 of 5
+rerun found light: In the basement, a bare bulb. By the thousandth show there's a sign that lights up APPLAUSE, so nobody has to watch you to know when.
+rerun status after light: Found 3 of 5
+rerun found prize: The prize. In the basement it was a pie, your own dinner. By the thousandth show it's a car, and nobody in the second picture looks hungry.
+rerun status after prize: Found 4 of 5
+rerun found audience: Five folding chairs in the first one, and everybody in them is leaning in. A whole country in the second, and you can't make out a single face.
+rerun status after audience: ...
+rerun end: Both tapes run out at the same moment. In both, you wave at the camera and say, "See you next week!" Only one of you is looking at the people when he says it.
+rerun end controls: Continue
 pilot title: The Pilot
 pilot eyebrow: Prize wheel
 pilot say: Years pass again. You're twenty-two, in a church basement that smells like coffee, and a camera with a red light is pointed at you. It's the first night of your very first show. The prize wheel is a pizza box on a broom handle. You painted it yourself.

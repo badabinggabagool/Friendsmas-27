@@ -868,3 +868,24 @@ Before, the game quietly ignored that it was in your hand.
 
 **How to change it.** The `key.on.` lines in `[shed]` in script.js. The check is one line at the
 top of `tap` in `GAMES.shed`, in index.html.
+
+## Round 57: a new room, The Rerun
+
+**What changed.** A new room right after The Big Board. Two old TVs on a cart, side by side: one
+playing The Pilot, one playing the thousandth show, both staged the same way. It's spot the
+difference. There are five, and you can find each on either screen: the pizza-box wheel became a
+board of lights, the brown suit became real gold thread, the pie on the podium became a car, a bare
+bulb became a lit APPLAUSE sign, and five people leaning in became a whole country you can't make
+out. Each one gets a gold outline and a line. Tap something that didn't change and you're told so;
+after three misses in a row, the next one glints. When you've found all five, both tapes end the
+same way, with Regis waving and saying "See you next week!", and only one of him is looking at the
+people.
+
+**Why.** The Pilot and The Big Board are two ends of the same career, played back to back. This
+puts them next to each other and asks the player to notice what changed, which is the whole game's
+question in one picture.
+
+**How to change it.** `[rerun]` in script.js has every word. `RERUN` in index.html says where the
+TVs sit, where each difference is on a screen, and how many misses before the hint. The pictures
+are `rerunScreen()` (one screen, early or late) and `rerunSvg()` (the cart, both TVs and the gold
+outlines); the play is `GAMES.diff`.

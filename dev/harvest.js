@@ -234,6 +234,18 @@ module.exports = async function harvest(browser, file) {
     for (const k of cues){ await p.click(`#controls [data-k=${k}]`); await p.click('#wmore'); }
     await p.click('#next'); await p.waitForTimeout(120); rec('pilot after the warm-up, six right', await dlg());
   });
+  await section('rerun', async () => {
+    // The Rerun: misses until the hint, then every difference, on the left screen or the right
+    await jump('rerun'); await snap('rerun'); rec('rerun picture', await p.evaluate(() => document.querySelector('#scene svg').getAttribute('aria-label')));
+    for (let i = 0; i < 3; i++){ await p.click('[data-hot=screen]'); rec('rerun miss ' + (i + 1), await dlg()); }
+    rec('rerun glint', String(!!(await p.evaluate(() => document.querySelector('#scene .twinkle')))));
+    const ids = await p.evaluate(() => RERUN.diffs.map(d => d.id));
+    for (const [i, id] of ids.entries()){
+      await p.evaluate(([id, n]) => document.querySelectorAll(`[data-hot=${id}]`)[n].click(), [id, i % 2]); await p.waitForTimeout(30);
+      rec('rerun found ' + id, await dlg()); rec('rerun status after ' + id, await ctl());
+    }
+    await p.click('#rmore'); rec('rerun end', await dlg()); rec('rerun end controls', await ctl());
+  });
   await section('pilot', async () => {
     // The Pilot: each spin is aimed at one wedge by working out the power that stops it there
     await p.evaluate(() => { PILOT.seconds = [0.05, 0.05]; });
