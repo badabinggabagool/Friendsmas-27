@@ -574,3 +574,17 @@ pushed back, and nothing ever paid it off. Now the last picture answers it.
 
 **How to change it.** The line is `drawing` in `[ending]`. The drawing is near the top of
 `endingSvg()`.
+
+## Round 35: the yeti is actually there
+
+**What changed.** The Ice Cave's words promise "a yeti asleep with a star shard for a night light"
+who "hugs his pillow a little tighter", but the picture only had a dark tunnel and a brown smudge.
+Now the yeti is in it: asleep on his side in blue striped pajamas and a nightcap with a pompom, one
+arm round his pillow, eyes shut, his snores drifting out of the tunnel, and the star shard glowing
+gold by his head. The frozen fish in the wall also got wide eyes and an open mouth, since the words
+say it looks "as surprised as you are".
+
+**Why.** A picture that leaves out what the words describe reads as a mistake. He's the same yeti
+who turns up in the Finale's audience and at the ending's table in his nightcap.
+
+**How to change it.** All of it is in `caveSvg()` in index.html. No words changed.
