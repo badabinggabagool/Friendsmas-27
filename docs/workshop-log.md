@@ -626,3 +626,15 @@ called home (`S.phoned`). If he did, the credit is as before; if not, it's just 
 Joy's own lines and faces are untouched.
 
 **How to change it.** `joy` and `joy.rooftop` in `[credits]`.
+
+## Round 39: the snowmen saw you fall in
+
+**What changed.** If Regis goes through the thin ice on the Frozen Pond, the Snow Fort right after
+it notices: "The middle snowman points at your dripping trousers. 'Did you fall in the pond? He fell
+in the pond!' The other two laugh so hard one of them loses his nose." Crossing safely changes
+nothing.
+
+**Why.** Losing the pond cost nothing and was forgotten the moment you left. Now it costs a little
+dignity, which is the right price in a game about a man who can't stand being laughed at.
+
+**How to change it.** `soaked` in `[snowfort]`. The pond sets `S.soaked` on thin ice.

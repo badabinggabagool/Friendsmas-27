@@ -764,6 +764,8 @@ lose: Crack. Splash. You wade out soaked and shivering.
 kind: Slingshot
 title: The Snow Fort
 story: Past the pond, three snowmen peer over the walls of a snow fort. "Our cousin says you're a game show host. Let's see you play for once." Someone left a candy-cane slingshot here, and four fruitcakes nobody was ever going to eat.
+# Added to the story if Regis went through the ice on the Frozen Pond.
+soaked: The middle snowman points at your dripping trousers. "Did you fall in the pond? He fell in the pond!" The other two laugh so hard one of them loses his nose.
 first: Knock all three snowmen down.
 again: Next fruitcake.
 keys: Drag back on the picture and let go, or aim with the up and down keys and hold Space.
@@ -2050,7 +2052,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, detours: 0, route: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, detours: 0, route: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -2097,7 +2099,7 @@ function show(){
   screenFor(S.phase)();
 }
 function newRun(){
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, detours: 0, route: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, detours: 0, route: null, debug: !!S.debug };
   show();
 }
 
@@ -3390,7 +3392,7 @@ GAMES.timing = (t, ui) => {
     $('#pondpic').innerHTML = pondSvg(zones, end, pos);
     if (end === 'perfect'){ S.items.push('mitten'); renderHud(); ui.finish(t.perfect); }
     else if (end === 'win') ui.finish(t.win);
-    else ui.finish(t.lose);                             // thin ice costs no heart
+    else { S.soaked = true; ui.finish(t.lose); }        // thin ice costs no heart, but the snowmen at the fort notice
   };
   focus(stop);
 };
@@ -6490,7 +6492,7 @@ GAMES.fling = (t, ui) => {
     render();
     raf = requestAnimationFrame(frame);
   };
-  nextShot(t.story);
+  nextShot(t.story + (S.soaked ? ' ' + words('snowfort.soaked') : ''));   // if Regis went through the ice on the pond
   raf = requestAnimationFrame(frame);
 };
 

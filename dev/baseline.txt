@@ -68,6 +68,7 @@ snowfort lose, 0 spare, bag empty: Out of fruitcakes. The snowmen climb out and 
 snowfort lose hud: 
 snowfort lose, 0 spare, bag all: Out of fruitcakes. The snowmen climb out and pelt you with snowballs until you leave.RegisMotherfuckers, where's my money?
 snowfort lose hud: Lucky mitten | Lucky coin | Jingle bell | Faint memory | Golden monkey statue | Blue party hat | Ticket 9,412
+snowfort story, soaked from the pond: Past the pond, three snowmen peer over the walls of a snow fort. "Our cousin says you're a game show host. Let's see you play for once." Someone left a candy-cane slingshot here, and four fruitcakes nobody was ever going to eat. The middle snowman points at your dripping trousers. "Did you fall in the pond? He fell in the pond!" The other two laugh so hard one of them loses his nose. Knock all three snowmen down.
 shed title: Regis's Shed
 shed eyebrow: Point and click
 shed say: Past the fort stands a shed with your name over the door. You don't remember it. The back door is locked, and something is asleep in the corner. Tap around to search.

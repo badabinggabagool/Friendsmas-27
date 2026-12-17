@@ -71,6 +71,8 @@ module.exports = async function harvest(browser, file) {
       await p.evaluate(([h, n]) => flingDebug.finish(h, n), [how, spare]); await p.waitForSelector('#next', { timeout: 5000 });
       rec(`snowfort ${how}, ${spare} spare, bag ${bag}`, await dlg()); await hud(`snowfort ${how}`);
     }
+    await jump('snowfort'); await p.evaluate(() => { S.soaked = true; show(); }); await p.waitForTimeout(100);   // after falling through the pond
+    rec('snowfort story, soaked from the pond', await dlg());
   });
   await section('shed', async () => {
     await jump('shed'); await snap('shed');

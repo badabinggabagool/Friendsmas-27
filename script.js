@@ -168,6 +168,8 @@ lose: Crack. Splash. You wade out soaked and shivering.
 kind: Slingshot
 title: The Snow Fort
 story: Past the pond, three snowmen peer over the walls of a snow fort. "Our cousin says you're a game show host. Let's see you play for once." Someone left a candy-cane slingshot here, and four fruitcakes nobody was ever going to eat.
+# Added to the story if Regis went through the ice on the Frozen Pond.
+soaked: The middle snowman points at your dripping trousers. "Did you fall in the pond? He fell in the pond!" The other two laugh so hard one of them loses his nose.
 first: Knock all three snowmen down.
 again: Next fruitcake.
 keys: Drag back on the picture and let go, or aim with the up and down keys and hold Space.
