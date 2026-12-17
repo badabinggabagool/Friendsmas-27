@@ -1635,11 +1635,14 @@ fifty: The board hums, and two answers blink out. Two are left. A snowman asked 
 # Ask the audience: the house lights come up on everyone you met tonight. "poll" lines are their
 # votes in percent, one per option, in order. Then a line for whoever came with you, and a job for
 # the people in the real room.
-audience: The house lights come up. The audience is everyone you met tonight: the snowman bouncer, a yeti in pajamas, three snowmen from the fort, and the goose, who is still mad at you. They vote.
+audience: The house lights come up. The audience is everyone you met tonight: the snowman bouncer, a yeti in pajamas, three snowmen from the fort, and the goose, {goose}. They vote.
 poll: 6
 poll: 3
 poll: 4
 poll: 87
+# {goose} in the line above: whether Regis woke the goose in the shed or let it sleep.
+goose.bit: who is still mad at you
+goose.slept: who slept through your whole visit to the shed and is somehow mad at you anyway
 audience.cat: The alley cat votes by sitting on the answer it likes.
 audience.pigeon: The pigeon votes twice. Nobody stops him.
 # Then a line for the newbie from FriendScape, by whether you let him keep the party hat.
@@ -1709,8 +1712,10 @@ with: With
 # Always in the credits, in this order.
 cast: The Snowman Bouncer | at the rope
 cast: Three snowmen | at the fort
-cast: The goose | still mad at you
 cast: A yeti | in pajamas
+# Then the goose, by whether Regis woke it in the shed.
+goose.bit: The goose | still mad at you
+goose.slept: The goose | slept through it, mad anyway
 # Only if they came with you.
 cat: The alley cat | as your plus-one
 pigeon: The pigeon | as the dealer
@@ -2038,7 +2043,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, detours: 0, route: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, detours: 0, route: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -2085,7 +2090,7 @@ function show(){
   screenFor(S.phase)();
 }
 function newRun(){
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, detours: 0, route: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, detours: 0, route: null, debug: !!S.debug };
   show();
 }
 
@@ -2217,6 +2222,7 @@ function screenCredits(){
   const row = text => { const [name, part = ''] = text.split(' | '); return `<p class="credit"><b>${esc(name)}</b><span>${esc(part)}</span></p>`; };
   const peeks = (S.peeked || []).length;
   const cast = wordList('credits.cast')
+    .concat(S.goose ? words('credits.goose.bit') : words('credits.goose.slept'))
     .concat({ cat: [words('credits.cat')], pigeon: [words('credits.pigeon')] }[S.buddy] || [])
     .concat({ king: [words('credits.king')], drink: [words('credits.drink')] }[S.truck] || [])
     .concat(words('credits.jaguar'))
@@ -3510,7 +3516,7 @@ GAMES.shed = (t, ui) => {
     }
     if (id === 'goose'){
       if (r.goose) return ui.say(words('shed.goose.again'));
-      r.goose = true; draw();
+      r.goose = true; S.goose = true; draw();   // the goose remembers, all the way to the Finale
       return ui.say(words('shed.goose'));                    // the bite costs no heart
     }
     if (id === 'door'){
@@ -5447,7 +5453,7 @@ GAMES.finale = (t, ui) => {
         + ({ keep: ' ' + words('finale.audience.tim.keep', { you: words('mmo.username') }), take: ' ' + words('finale.audience.tim.take') }[S.mmo] || '')
         + (S.items.includes('monkey') ? ' ' + words('finale.audience.monkey') : '')   // the jaguar remembers what you took from its jungle
         + ((S.pilot || []).length === 3 ? ' ' + words('finale.audience.pilot', { first: S.pilot[0].name, second: S.pilot[1].name, third: S.pilot[2].name }) : '');   // the first show's contestants
-      ask(words('finale.audience') + buddy, poll);
+      ask(words('finale.audience', { goose: S.goose ? words('finale.goose.bit') : words('finale.goose.slept') }) + buddy, poll);   // whether Regis woke it in the shed
       return sayMore(box(), words('finale.audience.room'));
     }
     // phone a friend: one number, one call, then back to the question

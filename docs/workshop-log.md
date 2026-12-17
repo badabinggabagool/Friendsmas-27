@@ -588,3 +588,17 @@ say it looks "as surprised as you are".
 who turns up in the Finale's audience and at the ending's table in his nightcap.
 
 **How to change it.** All of it is in `caveSvg()` in index.html. No words changed.
+
+## Round 36: the goose only holds a grudge if you earned it
+
+**What changed.** The Finale's audience and the credits always called the goose "still mad at you",
+even in a run where Regis never went near it. Now the shed remembers whether you woke it
+(`S.goose`). If you did, nothing changes. If you let it sleep, the audience line becomes "the goose,
+who slept through your whole visit to the shed and is somehow mad at you anyway", and its credit
+reads "slept through it, mad anyway".
+
+**Why.** "Still" promised a history the player might not have had. The fix keeps the joke and makes
+it land either way.
+
+**How to change it.** `goose.bit` and `goose.slept` in `[finale]` and in `[credits]`. The goose's
+credit now comes after the yeti's.

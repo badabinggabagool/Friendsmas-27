@@ -1039,11 +1039,14 @@ fifty: The board hums, and two answers blink out. Two are left. A snowman asked 
 # Ask the audience: the house lights come up on everyone you met tonight. "poll" lines are their
 # votes in percent, one per option, in order. Then a line for whoever came with you, and a job for
 # the people in the real room.
-audience: The house lights come up. The audience is everyone you met tonight: the snowman bouncer, a yeti in pajamas, three snowmen from the fort, and the goose, who is still mad at you. They vote.
+audience: The house lights come up. The audience is everyone you met tonight: the snowman bouncer, a yeti in pajamas, three snowmen from the fort, and the goose, {goose}. They vote.
 poll: 6
 poll: 3
 poll: 4
 poll: 87
+# {goose} in the line above: whether Regis woke the goose in the shed or let it sleep.
+goose.bit: who is still mad at you
+goose.slept: who slept through your whole visit to the shed and is somehow mad at you anyway
 audience.cat: The alley cat votes by sitting on the answer it likes.
 audience.pigeon: The pigeon votes twice. Nobody stops him.
 # Then a line for the newbie from FriendScape, by whether you let him keep the party hat.
@@ -1113,8 +1116,10 @@ with: With
 # Always in the credits, in this order.
 cast: The Snowman Bouncer | at the rope
 cast: Three snowmen | at the fort
-cast: The goose | still mad at you
 cast: A yeti | in pajamas
+# Then the goose, by whether Regis woke it in the shed.
+goose.bit: The goose | still mad at you
+goose.slept: The goose | slept through it, mad anyway
 # Only if they came with you.
 cat: The alley cat | as your plus-one
 pigeon: The pigeon | as the dealer
