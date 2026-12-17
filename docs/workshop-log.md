@@ -1174,3 +1174,16 @@ whole studio audience, show five hundred", and each line the ice got shows up in
 was there. Three people braved a blizzard to sit in the front row; they get billed.
 
 **How to change it.** `coats` and `blooper.storm` (with `.one`) in `[credits]` of script.js.
+
+## Round 81: she was there the night of the blizzard
+
+**What changed.** At the end of The Big Board, when the light finds the first contestant from The
+Pilot at the back of the audience ("She came to all thousand"), a line now follows if you played
+The Blizzard Show: "Even the night of the blizzard. She was the one in the red hat." The first of
+the three people in coats at show five hundred wears a red hat.
+
+**Why.** It turns a picture detail from the new room into the payoff of the Big Board's best moment:
+the audience of three on the worst night of his career had her in it.
+
+**How to change it.** `fan.storm` in `[bigboard]` of script.js; the hats are `BLIZZ.people` in
+index.html.

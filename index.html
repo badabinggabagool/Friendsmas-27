@@ -2497,7 +2497,7 @@ GAMES.match = (t, ui) => {
     if (deck[a] === deck[b]){
       up.clear(); done.add(a); done.add(b); draw();
       if (done.size === deck.length) return ui.finish(words('bigboard.' + deck[a]) + ' ' + words('bigboard.done')
-        + ((S.pilot || []).length === 3 ? ' ' + words('bigboard.fan', { name: S.pilot[0].name }) : ''));   // only after The Pilot
+        + ((S.pilot || []).length === 3 ? ' ' + words('bigboard.fan', { name: S.pilot[0].name }) + (S.storm != null ? ' ' + words('bigboard.fan.storm') : '') : ''));   // only after The Pilot, and the blizzard too
       return ui.say(words('bigboard.' + deck[a]));
     }
     busy = true;

@@ -1090,6 +1090,8 @@ sofa: A whole new living room set! Eight chairs. Nobody ever came over to sit in
 trophy: The trophy! Best Host, five years running. You thanked everyone in the business. You forgot everybody else.
 # Then this, if you played The Pilot tonight: {name} is its first contestant.
 fan: Then a light finds one person, way at the back, still clapping. It's {name}, from your very first show, in her good cardigan. She came to all thousand. You never once looked up.
+# After The Blizzard Show too, this comes after "fan".
+fan.storm: Even the night of the blizzard. She was the one in the red hat.
 done: The board is clear, and the lights go wild. You won everything on it. You turn round to tell somebody, and the stage is empty, the way it always was after the show. Every prize on that board was a night you spent here instead.
 
 [rerun]

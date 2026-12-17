@@ -387,6 +387,12 @@ module.exports = async function harvest(browser, file) {
     for (const id of new Set(deck2)) for (let i = 0; i < 12; i++) if (deck2[i] === id) await p.click(`[data-hot=t${i}]`);
     rec('bigboard after the pilot', await dlg());
     rec('bigboard picture after the pilot', await p.evaluate(() => document.querySelector('.roomwrap svg').getAttribute('aria-label')));
+    // and after The Blizzard Show, she was in the front row that night too
+    await jump('bigboard'); await p.evaluate(() => { S.pilot = wordList('pilot.name').map(name => ({ name, prize: 'a hug' })); S.storm = 0; MATCH.back = 50; });
+    const deck3 = await p.evaluate(() => matchDebug.deck);
+    for (const id of new Set(deck3)) for (let i = 0; i < 12; i++) if (deck3[i] === id) await p.click(`[data-hot=t${i}]`);
+    rec('bigboard after the pilot and the blizzard', await dlg());
+    await p.evaluate(() => { S.storm = null; });
   });
   await section('playroom', async () => {
     await jump('playroom'); await p.waitForTimeout(200); await snap('playroom');
