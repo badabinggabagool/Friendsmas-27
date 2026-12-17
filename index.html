@@ -2939,7 +2939,9 @@ function buildMazeArt(){
     const t = wall.slice();
     let s2 = 7;
     const wax = () => (s2 = s2 * 16807 % 2147483647) / 2147483647;
+    const low = 10;                                                     // drawn low, where a small boy can reach
     const line = (x0, y0, x1, y1, col, skip = .18) => {
+      y0 += low; y1 += low;
       const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1), c = hex(col);
       for (let i = 0; i <= n; i++) if (wax() > skip) rect(t, Math.round(x0 + (x1 - x0) * i / n), Math.round(y0 + (y1 - y0) * i / n), 1, 1, c);
     };
@@ -2950,7 +2952,7 @@ function buildMazeArt(){
     line(12, 43, 12, 49, '#8a4b22'); line(40, 43, 40, 49, '#8a4b22');
     // four friends behind it, each in a different crayon, with arms up
     [['#d83a3a', 14], ['#3a6fd8', 21], ['#2f9e4a', 28], ['#8a4bd8', 35]].forEach(([col, x]) => {
-      rect(t, x, 26, 3, 3, hex(col)); rect(t, x + 1, 27, 1, 1, wall[27 * 64 + x + 1]); line(x + 1, 29, x + 1, 37, col); line(x - 2, 31, x + 1, 33, col); line(x + 5, 31, x + 2, 33, col);
+      rect(t, x, 26 + low, 3, 3, hex(col)); rect(t, x + 1, 27 + low, 1, 1, wall[(27 + low) * 64 + x + 1]); line(x + 1, 29, x + 1, 37, col); line(x - 2, 31, x + 1, 33, col); line(x + 5, 31, x + 2, 33, col);
     });
     // the extra chair, pushed back from the end, empty, leaning a little
     line(52, 30, 51, 46, '#e6e1d2', .06); line(46, 39, 51, 39, '#e6e1d2', .06); line(46, 39, 46, 46, '#e6e1d2', .06); line(48, 34, 52, 33, '#e6e1d2', .06);

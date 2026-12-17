@@ -364,7 +364,7 @@ many pieces come off before the cat does is `BIN.lift` in index.html.
 ## Round 21: a crayon drawing in the maze (Dec 17, 2026)
 
 **What changed.** Partway through the maze, at the end of a short corridor on the way out, someone
-has drawn on the wall in crayon at about knee height: the Friendsmas table, four friends in four
+has drawn on the wall in crayon, low down where a small boy could reach: the Friendsmas table, four friends in four
 colours with their arms up, and one white chair pushed back on its own at the end, under a yellow
 star. The wax skips on the stone, so the lines have gaps. In the Vault, the crayon drawing on the
 wall now ends "You've seen it before, scrawled on a wall in the maze, at about the height of a
