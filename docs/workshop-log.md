@@ -1212,3 +1212,13 @@ room, as a picture as well as a line.
 
 **How to change it.** `audience.hat` in `[finale]` of script.js; the hat is `abernathyHat` in
 `finaleHead()` in index.html.
+
+## Round 84: the blizzard's blooper, reworded
+
+**What changed.** The Blizzard Show's blooper in the credits now reads "2 lines lost to the ice,
+live, to a snowed-in city" instead of "read through the ice".
+
+**Why.** A line that ran out of time was never read at all, and "read through the ice" also
+sounded like a success. "Lost to the ice" covers both a wrong word and a line that scrolled away.
+
+**How to change it.** `blooper.storm` (and `.one`) in `[credits]` of script.js.

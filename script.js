@@ -1532,8 +1532,8 @@ blooper.survey.one: Ask a Hundred | one big red X, shouted at the TV from the ca
 blooper.cue: Five Minutes to Air | {n} cue cards read to the folding chairs in the wrong order
 blooper.cue.one: Five Minutes to Air | one cue card read to the folding chairs too soon
 # The lines the ice got at The Blizzard Show.
-blooper.storm: The Blizzard Show | {n} lines read through the ice, live, to a snowed-in city
-blooper.storm.one: The Blizzard Show | one line read through the ice, live, to a snowed-in city
+blooper.storm: The Blizzard Show | {n} lines lost to the ice, live, to a snowed-in city
+blooper.storm.one: The Blizzard Show | one line lost to the ice, live, to a snowed-in city
 # The snowball traps he opened in the Stash.
 blooper.stash: The Stash | {n} snowballs to the face, from traps you set yourself
 blooper.stash.one: The Stash | one snowball to the face, from a trap you set yourself
