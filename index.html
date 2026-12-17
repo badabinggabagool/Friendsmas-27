@@ -879,6 +879,8 @@ function screenCredits(){
     .concat(words('credits.jaguar'))
     .concat(S.items.includes('monkey') ? [words('credits.monkey')] : [])
     .concat(S.items.includes('ticket') ? [words('credits.waiting')] : [])
+    .concat(S.visited.includes('party') ? [words('credits.party')] : [])
+    .concat(S.visited.includes('laundro') ? [words('credits.laundro')] : [])
     .concat({ keep: [words('credits.tim.keep')], take: [words('credits.tim.take')] }[S.mmo] || []);
   const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(words('credits.sponsor'), words('credits.audience'));
   stage.className = 'stage stage--card';
@@ -2558,7 +2560,8 @@ let mazeArt = null;   // textures are built once, the first time the maze opens
 /* The maze is a dark dungeon. Its walls come in three looks that change as you get deeper,
    so parts of it are recognisable: rough grey stone near the start, damp mossy stone in the
    middle, and old crumbling brick near the way out. Some wall faces carry something extra on
-   top of their look: a DEAD END board, Regis's portrait, or a torch in an iron bracket.
+   top of their look: a DEAD END board, Regis's portrait, a torch in an iron bracket, or the
+   Jackpot King's REWARD poster for the golden monkey statue.
    Every texture is 64 x 64 pixels, drawn here from a fixed seed, so the dungeon looks the
    same every time. */
 function buildMazeArt(){
@@ -2679,6 +2682,18 @@ function buildMazeArt(){
     rows(t, HOST.slice(0, 15), HOST_PAL, 16, 16, 2);
     return t;
   };
+  // the Jackpot King's REWARD poster for the golden monkey statue, nailed up even down here
+  const poster = wall => {
+    const t = wall.slice();
+    rect(t, 7, 7, 51, 50, hex('#140e0a'));
+    rect(t, 6, 6, 51, 50, hex('#e9dfc4')); rect(t, 6, 6, 51, 1, hex('#fff6dc')); rect(t, 56, 6, 1, 50, hex('#bfb291'));
+    for (let n = 0; n < 60; n++) rect(t, 6 + Math.floor(rnd() * 50), 6 + Math.floor(rnd() * 49), 1 + Math.floor(rnd() * 3), 1, hex(rnd() < .5 ? '#d6c9a6' : '#c7b88f'));   // damp stains
+    rect(t, 49, 48, 8, 8, wall[48 * 64 + 49]); rect(t, 53, 44, 4, 4, wall[44 * 64 + 53]);   // a torn corner
+    [[9, 8], [53, 8]].forEach(([x, y]) => rect(t, x, y, 2, 2, hex('#4a4038')));
+    text(t, 'REWARD', 9, 12, 2, hex('#b3122e'));
+    rows(t, MONKEY, PALETTE, 21, 26, 3);
+    return t;
+  };
   // a torch in an iron bracket, in three flickers; it lights up the stone around it
   const torch = (wall, frame) => {
     const t = wall.slice();
@@ -2728,7 +2743,8 @@ function buildMazeArt(){
   const decor = {
     4: walls.map(w => w && [sign(w[0])]),
     5: walls.map(w => w && [painting(w[0])]),
-    6: walls.map(w => w && [0, 1, 2].map(f => torch(w[0], f)))
+    6: walls.map(w => w && [0, 1, 2].map(f => torch(w[0], f))),
+    7: walls.map(w => w && [poster(w[0])])
   };
   return { walls, decor, floor, ceiling, goose, snowman, crumbs, portal };
 }
@@ -2754,8 +2770,9 @@ GAMES.maze = (t, ui) => {
   });
   // three looks of wall (grey stone, mossy stone, old brick), changing as you get deeper, so parts of the maze are recognisable
   for (let y = 0; y < MAZE_H; y++) for (let x = 0; x < MAZE_W; x++) if (grid[y * MAZE_W + x]) grid[y * MAZE_W + x] = x + y < 9 ? 1 : x + y < 17 ? 2 : 3;
-  // single wall faces that carry something extra: "x,y,side of that wall square" -> 4 a DEAD END board, 5 the portrait, 6 a torch
-  const faces = { '1,8,N': 4, '3,10,N': 4, '13,6,N': 4, '8,11,E': 4, '7,12,N': 5 };
+  // single wall faces that carry something extra: "x,y,side of that wall square" -> 4 a DEAD END board, 5 the portrait, 6 a torch,
+  // 7 the Jackpot King's REWARD poster (facing you at the bottom of a corridor on the way out)
+  const faces = { '1,8,N': 4, '3,10,N': 4, '13,6,N': 4, '8,11,E': 4, '7,12,N': 5, '7,8,N': 7 };
   // torches here and there: some on the way out, some down wrong turns
   ['6,1,W', '2,3,E', '0,6,E', '8,5,W', '14,1,W', '10,6,S', '6,10,E', '14,7,W', '10,9,E', '12,11,E', '14,11,W'].forEach(k => { faces[k] = 6; });
   const things = [

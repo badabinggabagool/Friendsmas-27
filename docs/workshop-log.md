@@ -287,3 +287,15 @@ and the pigeon perches on Regis's hand while he picks a box. And the credits tha
 sponsor, Jackpot King Moving and Storage, "for moving the show along".
 
 **How to change it.** The `buddySvg({...})` call in `stashSvg()`, and `sponsor` in `[credits]`.
+
+## Round 17: two cameos and a wanted poster (Dec 17, 2026)
+
+**What changed.** Two of the portal's quick looks now get a line in the credits, but only if Regis
+went through that door: "Doug | whichever one he was" for the office party, and "A ghost | as a
+fitted sheet" for the laundromat. And down in the maze, at the end of one long corridor on the way
+through, the Jackpot King's REWARD poster for the golden monkey statue is nailed to the wall,
+stained and torn at one corner. It's the same poster as in the ad, so the King is looking for that
+monkey everywhere.
+
+**How to change it.** `party` and `laundro` in `[credits]`. The poster is `poster()` in
+`buildMazeArt()`, and the wall it hangs on is `'7,8,N': 7` in `faces`.

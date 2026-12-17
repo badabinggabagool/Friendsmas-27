@@ -925,6 +925,9 @@ jaguar: The jaguar | who saw everything
 monkey: The golden monkey statue | as itself
 # Only if you took a ticket in the Waiting Room.
 waiting: The snowmen in the waiting room | still waiting
+# Only if you looked in on the office party, or the laundromat, behind the portal.
+party: Doug | whichever one he was
+laundro: A ghost | as a fitted sheet
 # Only for how FriendScape ended.
 tim.keep: A newbie in a blue party hat | as your biggest fan
 tim.take: A newbie | as himself
