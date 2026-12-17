@@ -1317,6 +1317,23 @@ makeup: Hair and makeup | one powder puff, worked very hard
 # Always: the prizes on the Big Board.
 prizes: Prizes on the Big Board | paid for in full
 audience: The studio audience | everyone you met tonight
+# The bloopers, after the thanks: tonight's mistakes, one line each, only for what happened.
+# {n} is how many; ".one" lines are used when it's 1. "none" if nothing went wrong.
+bloopers: Bloopers
+# If Regis went through the ice on the Frozen Pond.
+blooper.pond: The Frozen Pond | take two, in dry socks
+# If he woke the goose in the shed.
+blooper.goose: The shed | the goose, uncut
+# The wrong signs he held up in The Warm-Up.
+blooper.warmup: The Warm-Up | {n} wrong signs, and one very patient floor manager
+blooper.warmup.one: The Warm-Up | one wrong sign, and one very patient floor manager
+# The snowball traps he opened in the Stash.
+blooper.stash: The Stash | {n} snowballs to the face, from traps you set yourself
+blooper.stash.one: The Stash | one snowball to the face, from a trap you set yourself
+# Wrong turns, all night.
+blooper.detours: Every wrong turn | all {n} of them, cut for time
+blooper.detours.one: The wrong turn | cut for time
+blooper.none: No bloopers tonight | the editors find this suspicious
 last: See you next Friendsmas.
 # After the last line, under a picture of the pizza-box wheel from The Pilot.
 sting: Later, in the empty vault, the pizza-box wheel ticks round once, all by itself, and stops on AGAIN!

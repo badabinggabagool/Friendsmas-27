@@ -973,3 +973,16 @@ the table and hear from each of them before rolling the credits.
 
 **How to change it.** The `at.` lines in `[ending]` of script.js. The tap spots are in
 `endingHots()` in index.html.
+
+## Round 65: bloopers
+
+**What changed.** The credits end with a Bloopers section built from your own run: going through
+the ice on the Frozen Pond ("take two, in dry socks"), waking the goose, wrong signs in The Warm-Up,
+snowballs to the face in the Stash, and wrong turns ("cut for time"). A clean run gets "No bloopers
+tonight: the editors find this suspicious." The roll is four seconds longer to make room.
+
+**Why.** It's a TV show, and every TV show ends with the outtakes. The mistakes are part of the
+night too, and this way they get a laugh instead of a scolding.
+
+**How to change it.** The `bloopers` and `blooper.` lines in `[credits]` of script.js. The Stash
+now counts snowballs in `S.snowballs`.

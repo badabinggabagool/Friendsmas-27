@@ -65,7 +65,7 @@ p{margin:0}
 .tablesay{max-width:40ch;min-height:3em;margin:0}
 .endart svg{display:block;width:100%;height:auto}
 .credits{width:100%;max-width:30rem;height:min(24rem,55vh);overflow:hidden;position:relative;mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
-.roll{display:grid;gap:.55rem;justify-items:center;text-align:center;animation:roll 34s linear forwards}
+.roll{display:grid;gap:.55rem;justify-items:center;text-align:center;animation:roll 38s linear forwards}
 .roll .eyebrow{margin-top:1.2rem}
 .credit{display:grid;gap:.1rem;margin:0}
 .credit b{color:var(--gold);font-weight:normal}
@@ -74,7 +74,7 @@ p{margin:0}
 @keyframes roll{from{transform:translateY(min(24rem,55vh))}to{transform:translateY(calc(-100% + 13rem))}}
 .sting{display:grid;gap:.4rem;justify-items:center;margin-top:2.5rem}
 .sting__pic{width:7rem;height:auto}
-.sting__spin{transform-box:view-box;animation:stingspin 3.2s cubic-bezier(.15,.75,.25,1) 30s both}
+.sting__spin{transform-box:view-box;animation:stingspin 3.2s cubic-bezier(.15,.75,.25,1) 34s both}
 @keyframes stingspin{from{transform:rotate(-520deg)}to{transform:rotate(0)}}
 @media (prefers-reduced-motion:reduce){.credits{overflow:auto}.roll,.sting__spin{animation:none}}
 
@@ -725,7 +725,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, detours: 0, route: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, snowballs: 0, detours: 0, route: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -772,7 +772,7 @@ function show(){
   screenFor(S.phase)();
 }
 function newRun(){
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, detours: 0, route: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, snowballs: 0, detours: 0, route: null, debug: !!S.debug };
   show();
 }
 
@@ -961,6 +961,13 @@ function screenCredits(){
     .concat({ keep: [words('credits.tim.keep')], take: [words('credits.tim.take')] }[S.mmo] || [])
     .concat(S.warmup != null ? [words('credits.monty')] : [])
     .concat((S.pilot || []).map(c => words('credits.pilot', c)));
+  // the bloopers: tonight's mistakes, kept for the end of the roll
+  const wrongSigns = S.warmup == null ? 0 : wordList('warmup.line').length - S.warmup;
+  const bloopers = [].concat(S.soaked ? [words('credits.blooper.pond')] : [],
+    S.goose ? [words('credits.blooper.goose')] : [],
+    wrongSigns ? [plural('credits.blooper.warmup', wrongSigns)] : [],
+    S.snowballs ? [plural('credits.blooper.stash', S.snowballs)] : [],
+    S.detours ? [plural('credits.blooper.detours', S.detours)] : []);
   const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(S.tape ? [words('credits.tape.' + S.tape)] : [], words('credits.sponsor'), words('credits.makeup'), words('credits.prizes'), words('credits.audience'));
   stage.className = 'stage stage--card';
   stage.innerHTML = `
@@ -970,6 +977,7 @@ function screenCredits(){
       <p class="eyebrow">${words('credits.starring')}</p>${[words('credits.regis'), words('credits.spirit'), S.phoned ? words('credits.joy') : words('credits.joy.rooftop')].map(row).join('')}
       <p class="eyebrow">${words('credits.with')}</p>${cast.map(row).join('')}
       <p class="eyebrow">${words('credits.thanks')}</p>${thanks.map(row).join('')}
+      <p class="eyebrow">${words('credits.bloopers')}</p>${(bloopers.length ? bloopers : [words('credits.blooper.none')]).map(row).join('')}
       <p class="credits__last">${words('credits.last')}</p>
       <div class="sting">${creditsSting()}<p class="muted">${words('credits.sting')}</p></div>
     </div></div>
@@ -4148,6 +4156,7 @@ GAMES.stash = (t, ui) => {
     if (b.done) return;
     b.open[i] = 1;
     if (i === b.pie){ b.done = true; draw(); return ui.finish(t.win); }
+    S.snowballs++;   // for the bloopers in the credits
     draw();
     ui.say(words('stash.face') + ' ' + words('stash.again'));   // a snowball costs no heart
   };
