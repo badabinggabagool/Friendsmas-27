@@ -422,12 +422,15 @@ input::placeholder{color:#7482b8}
 /* boxes */
 .boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;width:100%;max-width:30rem;align-items:end}
 .giftbtn{display:grid;justify-items:center;gap:.4rem;padding:.4rem .2rem;border:0;background:transparent;color:var(--snow);font:inherit;font-size:.9rem;cursor:pointer}
-.giftbtn .spr{width:min(100%,5.5rem)}
-.giftbtn .content{width:min(60%,3.2rem)}
+.stash{width:100%;display:grid;gap:.6rem;justify-items:center}
+.stashpic{width:100%;max-width:min(32rem,max(14rem,calc((100vh - 29rem)*1.6)))}
+.stashpic svg{display:block;width:100%;height:auto}
+.giftbtn .swatch{width:2.2rem;height:1.4rem;border:3px solid var(--night);box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
+.giftbtn[disabled] .swatch{opacity:.45}
+.stashpic .rattlebox{animation:rattle .35s steps(2) infinite;transform-box:fill-box;transform-origin:50% 100%}
 .giftbtn[disabled]{cursor:default}
 .giftbtn span{min-height:2.7em}
 .giftbtn.rattle{color:var(--gold)}
-.giftbtn.rattle .spr{animation:rattle .35s steps(2) infinite}
 
 @keyframes rattle{50%{transform:translateX(3px) rotate(2deg)}}
 @keyframes pulse{50%{opacity:.6}}
@@ -448,7 +451,7 @@ input::placeholder{color:#7482b8}
 @keyframes jingle{50%{transform:translateX(1px)}}
 .steam{animation:steam 1.4s steps(2) infinite}
 @keyframes steam{50%{transform:translateY(-1px);opacity:.55}}
-@media (prefers-reduced-motion:reduce){.giftbtn.rattle .spr,.swirl,.flashin .room,.rain,.train,.neon,.twinkle,.peek,.snowfall,.stir,.flicker,.jingle,.steam{animation:none}.snore{animation:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.swirl,.flashin .room,.rain,.train,.neon,.twinkle,.peek,.snowfall,.stashpic .rattlebox,.stir,.flicker,.jingle,.steam{animation:none}.snore{animation:none;opacity:1}}
 @media (max-width:26rem){.btn{font-size:1.4rem}.art .host{width:3.8rem}.art .prize{width:3.6rem}.art .smoke{width:4rem}}
 .castleview{image-rendering:pixelated;image-rendering:crisp-edges;background:#2c2a4a}
 .stage--castle .roomwrap{width:min(100cqw - 8px,(100cqh - 8px)*1.78,60rem)}
@@ -1587,7 +1590,6 @@ const HEART = ['.rr.rr.','rrrrrrr','rrrrrrr','.rrrrr.','..rrr..','...r...'];
 const KEY = ['.yyy.....','y...yyyyy','y...y.y.y','.yyy.....'];
 const BELL = ['...k...','..yyy..','.ywyyy.','.ywyyy.','.yyyyy.','yyyyyyy','...o...'];
 const MITTEN = ['..rrrr.','.rrrrrr','.rrrrrr','rrrrrrr','rrrrrrr','.rrrrrr','.wwwwww','.wwwwww'];
-const SNOWBALL = ['.wwww.','wwwwww','wwwwww','wwwwbb','wwbbbb','.bbbb.'];
 const PRIZE = ['yyyyyyyyyyyy','ycyyyyyyyycy','yyccyyyyccyy','yyyyccccyyyy','yyyyyrryyyyy','yyyyyrryyyyy','yyyyyyyyyyyy','cccccccccccc'];   // the gold GRAND PRIZE envelope, with a red seal
 /* A puff of grey smoke: what Regis faded into at the end of last year's game. */
 const SMOKE = ['.....bbb....','...bbwwbb...','..bwwbbwwb..','.bwbbggbbwb.','bwbggttggbwb','.bggttttggb.','..gtt..ttg..','...t....t...'];
@@ -4071,6 +4073,37 @@ GAMES.vault = (t, ui) => {
 };
 
 /* --- Pick a box: pure luck, unless the team carries something that reveals a trap. --- */
+/* The stash's picture, drawn by stashSvg(): the vault's corner close up, Regis behind his three
+   gift boxes on the rug. A box the bell or the memory gave away rattles; an opened trap leaves a
+   spring and a splat of snow on his face (one more for each trap); the prize box lets the gold
+   envelope float up out of it. */
+const SPLATS = [[[6, 10], [9, 8], [8, 12], [12, 11], [5, 13]], [[18, 9], [21, 11], [19, 13], [23, 8], [17, 12]]];   // where each snowball hits his face, in his own pixels
+function stashSvg(b, colors){
+  let s = svgRect(0, 0, 160, 64, '#33294d');
+  for (let x = 16; x < 160; x += 16) s += svgRect(x, 0, 1, 64, '#2a2140');
+  s += svgRect(0, 64, 160, 36, '#6b4f3a') + svgRect(0, 63, 160, 2, '#1b1a30');
+  for (let y = 73; y < 100; y += 9) s += svgRect(0, y, 160, 1, '#5a4130');
+  s += svgRect(12, 82, 136, 14, '#e5546a') + svgRect(12, 84, 136, 1, '#ffd166') + svgRect(12, 93, 136, 1, '#ffd166');
+  // the candle from the desk, out of focus behind him
+  s += svgRect(132, 30, 4, 10, '#f3efe2') + `<g class="flicker">${svgRect(129, 22, 10, 12, 'rgba(255,149,71,.1)') + svgRect(133, 25, 2, 4, '#ff9547') + svgRect(133, 26, 2, 2, '#ffd166')}</g>`;
+  // Regis, standing behind the boxes, with snow on his face for every trap he opened
+  const hx = 64, hy = 16;
+  s += svgSprite(hx, hy, 2, HOST, HOST_PAL);
+  const traps = [0, 1, 2].filter(i => b.open[i] && i !== b.pie).length;
+  for (let n = 0; n < traps; n++) SPLATS[n].forEach(([x, y]) => { s += svgRect(hx + x, hy + y, 4, 3, '#f3efe2') + svgRect(hx + x + 1, hy + y - 1, 2, 5, '#f3efe2') + svgRect(hx + x + 1, hy + y + 4, 1, 2, '#c9d6ee'); });
+  // the three boxes, big, on the rug
+  colors.forEach((c, i) => {
+    const x = 18 + i * 46, y = 58, pal = Object.assign({}, PALETTE, { G: c.c });
+    if (b.open[i]){
+      s += svgSprite(x, y + 9, 3, GIFT_OPEN, pal);
+      if (i === b.pie) s += `<g class="twinkle">${svgSprite(x - 4, y - 8, 1, SPARK, { b: '#ffd166', w: '#fffbe0' }) + svgSprite(x + 34, y - 2, 1, SPARK, { b: '#ffd166', w: '#fffbe0' })}</g>` + svgSprite(x + 6, y - 6, 2, PRIZE, PALETTE);
+      else s += svgRect(x + 17, y + 2, 2, 7, '#c9cfdf') + svgRect(x + 15, y + 4, 6, 1, '#c9cfdf') + svgRect(x + 15, y + 7, 6, 1, '#c9cfdf') + [[11, -1], [16, -4], [22, 0], [19, -7], [13, -6], [24, -5]].map(([dx, dy]) => svgRect(x + dx, y + dy, 2, 2, '#f3efe2')).join('');   // a spent spring, and bits of snowball
+    } else s += `<g${b.mark[i] ? ' class="rattlebox"' : ''}>${svgSprite(x, y, 3, GIFT, pal)}</g>`;
+  });
+  return svgScene('Regis behind three gift boxes on a rug: green, blue and plum'
+    + (traps ? `, with snow on his face from ${traps === 1 ? 'one trap' : 'two traps'}` : '') + (b.done ? ', and the gold envelope rising out of one' : ''), s);
+}
+
 GAMES.stash = (t, ui) => {
   const COLORS = [{ n: words('stash.green'), c: '#52b788' }, { n: words('stash.blue'), c: '#5b8def' }, { n: words('stash.plum'), c: '#a66bd4' }];
   const b = { pie: Math.floor(Math.random() * 3), open: [0, 0, 0], mark: [0, 0, 0], done: false };
@@ -4082,13 +4115,14 @@ GAMES.stash = (t, ui) => {
   const hadTool = !!tool();
 
   const draw = () => {
-    ui.scene(`<div class="boxes">${COLORS.map((c, i) => {
-      const pal = Object.assign({}, PALETTE, { G: c.c });
-      if (b.open[i]) return `<button class="giftbtn" disabled>${spr(i === b.pie ? PRIZE : SNOWBALL, PALETTE, 'content')}${spr(GIFT_OPEN, pal)}<span>${i === b.pie ? words('stash.pie') : words('stash.trap')}</span></button>`;
-      if (b.mark[i]) return `<button class="giftbtn rattle" disabled>${spr(GIFT, pal)}<span>${TOOLS[b.mark[i]].mark}</span></button>`;
-      return `<button class="giftbtn" data-i="${i}">${spr(GIFT, pal)}<span>${words('stash.box', { color: c.n })}</span></button>`;
-    }).join('')}</div>`);
+    const swatch = c => `<i class="swatch" style="background:${c.c}"></i>`;
+    ui.scene(`<div class="stash"><div class="stashpic pixel">${stashSvg(b, COLORS)}</div><div class="boxes">${COLORS.map((c, i) => {
+      if (b.open[i]) return `<button class="giftbtn" disabled>${swatch(c)}<span>${i === b.pie ? words('stash.pie') : words('stash.trap')}</span></button>`;
+      if (b.mark[i]) return `<button class="giftbtn rattle" disabled>${swatch(c)}<span>${TOOLS[b.mark[i]].mark}</span></button>`;
+      return `<button class="giftbtn" data-i="${i}">${swatch(c)}<span>${words('stash.box', { color: c.n })}</span></button>`;
+    }).join('')}</div></div>`);
     document.querySelectorAll('.giftbtn[data-i]').forEach(x => { x.onclick = () => open(+x.dataset.i); });
+    onKey = b.done ? null : e => { const n = +e.key; if (n >= 1 && n <= 3 && !b.open[n - 1] && !b.mark[n - 1]) open(n - 1); };   // keys 1 to 3 open a box
     if (b.done) return ui.controls('');
     const id = [0, 1, 2].some(i => i !== b.pie && !b.open[i] && !b.mark[i]) ? tool() : null;
     if (id){

@@ -167,3 +167,18 @@ thick ice is now pale blue to match the picture, instead of pine green.
 in the words.
 
 **How to change it.** `pondSvg()` and `POND` in index.html. Nothing in the script changed.
+
+## Round 9: the Stash, with snow in Regis's face (Dec 17, 2026)
+
+**What changed.** The three gift boxes were three sprites in a row. Now there's a picture: the
+vault's corner up close, the candle from the desk behind, and Regis standing behind his three
+boxes on the rug. Open a trap and the lid is off, a spent spring sticks up, and he gets a splat of
+snow across his face (a second trap adds a second splat). A box the jingle bell or the faint
+memory gives away rattles in the picture. The prize box lets the gold envelope float up, with a
+couple of sparkles. The buttons under the picture keep each box's colour and label, and work the
+same way as before (tap, or keys 1 to 3).
+
+**Why.** "Snowball to the face" was the funniest line in the room and the only one you didn't see.
+
+**How to change it.** `stashSvg()` and `SPLATS` (where the snow lands) in index.html. Nothing in
+the script changed.
