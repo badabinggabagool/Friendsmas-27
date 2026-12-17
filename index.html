@@ -2458,6 +2458,15 @@ const DANCER = [                     // a dancer in silhouette, one hand high on
   'k.....k.',
   '......k.',
   '.....kk.'];
+const BAR_DANCER = [                 // the dancer at the bar, holding a drink out across it
+  '..kk...', '.kkkk..', '.kkkk..', '..kk...', '.kkkkkk', 'kkkkk..', '.kkkk..', '.kkkk..', '.kkkk..', '.kkkk..'];
+/* Before he picks, Regis can look at three things in the club: the money in the air, the man in the
+   gold suit and the drink at the bar. A line each in [club] (look.bills, look.king, look.bar). */
+const CLUB_HOTS = [
+  { id: 'bar',   label: 'The dancer at the bar, holding out a drink', l: 1,  t: 30, w: 19, h: 23 },
+  { id: 'bills', label: 'Dollar bills in the air',                    l: 56, t: 27, w: 15, h: 23 },
+  { id: 'king',  label: 'The man in the gold suit, by the VIP door',  l: 77, t: 20, w: 22, h: 33 }
+];
 function clubSvg(){
   const beam = (x, dx, c, delay) => {        // a spotlight's beam from the truss: a slanting stack of thin, faint strips that flickers
     let b = '';
@@ -2485,8 +2494,15 @@ function clubSvg(){
     s += svgRect(x, 27, 1, 25, '#c9cfdf') + svgRect(x - 2, 51, 5, 1, '#8d93ad');
     s += i === 1 ? svgSprite(x, 34, 1, DANCER.map(r => [...r].reverse().join('')), { k: c }) : svgSprite(x - 7, 34, 1, DANCER, { k: c });
   });
+  // the bar on the left: bottles on a shelf, the counter, and the dancer holding out a glass
+  s += svgRect(2, 28, 28, 2, '#3a1d58') + [4, 8, 12, 16, 20, 24].map((x, i) => svgRect(x, 30 + (i % 2), 3, 7 - (i % 2), ['#52b788', '#ffd166', '#ff5fa2', '#6fe3ff'][i % 4], .8) + svgRect(x + 1, 28 + (i % 2), 1, 2, '#c9cfdf')).join('');
+  s += svgSprite(12, 34, 1, BAR_DANCER, { k: '#d24fa0' }) + svgRect(19, 36, 3, 4, '#6fe3ff', .8) + svgRect(19, 36, 3, 1, '#f3efe2') + svgRect(21, 33, 1, 3, '#ff5fa2');
+  s += svgRect(2, 44, 28, 8, '#2a1238') + svgRect(2, 44, 28, 1, '#ffd166');
+  // the VIP door on the right, all gold, and the man in the gold suit waving you over
+  s += svgRect(140, 20, 18, 32, '#ffd166') + svgRect(142, 22, 14, 30, '#c9962e') + svgRect(143, 23, 12, 6, '#1b1e33') + svgText(149, 28, 5, '#ffd166', 'VIP') + svgRect(153, 38, 2, 3, '#1b1e33');
+  s += svgSprite(124, 31, 1, KING, KING_PAL);
   // dollar bills in the air
-  [[24, 30], [31, 44], [52, 36], [63, 29], [70, 46], [92, 41], [101, 31], [109, 47], [128, 35], [137, 44], [58, 64], [104, 66]].forEach(([x, y], i) => {
+  [[33, 27], [31, 44], [52, 36], [63, 29], [70, 46], [92, 41], [101, 31], [109, 47], [130, 23], [137, 44], [58, 64], [104, 66]].forEach(([x, y], i) => {
     s += `<g${i % 3 ? '' : ' class="twinkle"'}>${svgRect(x, y, 4, 2, '#52b788') + svgRect(x + 1, y, 2, 1, '#8fe0b0')}</g>`;
   });
   // the crowd, dark against the lit floor, packed in front of the stage, a few of them waving bills
@@ -2496,16 +2512,17 @@ function clubSvg(){
     s += svgRect(cx - 3, cy - 4, 3, 1, rim, .8) + svgRect(cx - 7, cy + 3, 3, 1, rim, .5);   // light catching a head and a shoulder
     if (i % 4 === 1) s += svgRect(cx + 5, cy - 9, 2, 12, body) + svgRect(cx + 4, cy - 12, 4, 2, '#52b788') + svgRect(cx + 5, cy - 12, 2, 1, '#8fe0b0');
   }
-  return svgScene('Club Jackpot: a huge dark hall, lights sweeping through the smoke, a long stage with three dancers on poles, a disco ball, dollar bills in the air and a packed crowd', s);
+  return svgScene('Club Jackpot: a huge dark hall, lights sweeping through the smoke, a long stage with three dancers on poles, a disco ball, dollar bills in the air and a packed crowd. On the left a dancer at the bar holds out a drink; on the right a man in a gold suit waves from a gold VIP door', s);
 }
 function clubMoment(ui){
   ui.title(words('club.title'));
-  drawScene(ui, clubSvg(), [], () => {});
+  const look = { bar: words('club.look.bar'), bills: words('club.look.bills'), king: words('club.look.king') };
+  drawScene(ui, clubSvg(), CLUB_HOTS, id => ui.say(look[id]));
   ui.say(words('club.story'));
   choiceButtons(ui, [                       // either way, the lights go out and he wakes up in the truck
     { k: 'king',  label: words('club.choice.king') },
     { k: 'drink', label: words('club.choice.drink') }
-  ], k => { S.truck = k; ui.finish(k === 'king' ? words('club.king') : words('club.drink')); }, 'choices--two');
+  ], k => { S.truck = k; drawScene(ui, clubSvg(), [], () => {}); ui.finish(k === 'king' ? words('club.king') : words('club.drink')); }, 'choices--two');
 }
 
 /* Whoever you met in the alley follows you for the rest of the night and changes what happens next. */

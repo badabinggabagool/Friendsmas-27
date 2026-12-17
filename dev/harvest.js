@@ -101,6 +101,7 @@ module.exports = async function harvest(browser, file) {
     await hud('backroom');
     await jump('backroom'); for (let i = 0; i < 4 && !(await p.$('#next')); i++) { await p.click('[data-g=lower]'); rec('backroom lower', await dlg()); }
     await jump('alley'); await p.keyboard.press('3'); await snap('club'); await hud('club');
+    for (const id of ['bar', 'bills', 'king']) await tap(id, 'club');
     await p.keyboard.press('1'); rec('club king', await dlg()); rec('club king controls', await ctl());
     await jump('club'); await p.keyboard.press('2'); rec('club drink', await dlg());
   });

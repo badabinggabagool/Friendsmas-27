@@ -144,8 +144,11 @@ club title: Club Jackpot
 club eyebrow: Noir
 club say: The door swings open and the bass hits you in the chest. Club Jackpot is the size of an aircraft hangar, and it is raining dollar bills. A man in a gold suit waves you toward the VIP room. At the bar, a dancer holds out a drink with your name on it.
 club controls: 1Follow the man in the gold suit2Have a drink with the dancer
-club scene: JACKPOT
+club scene: JACKPOTVIP
 club hud: 
+club tap bar: The glass she's holding out has your name on it, written in lipstick. You have never been here in your life.
+club tap bills: You snatch a bill out of the air. It isn't real money. Every one has the same grinning face on it, a man in a gold suit, over the words IN JACKPOT WE TRUST.
+club tap king: Gold suit, gold rings, gold teeth. Pinned to his lapel is a tiny golden monkey. He sees you looking at it, and his smile gets wider. "Famous face," he calls. "Just the man I was hoping for."
 club king: The VIP room is gold from floor to ceiling. "They call me the Jackpot King," he says, shaking your hand a little too long. Something heavy meets the back of your head, and the lights go out.
 club king controls: Continue
 club drink: She clinks her glass against yours. "To game show hosts." The room tilts, slowly, then all at once. The last thing you see is her wink.

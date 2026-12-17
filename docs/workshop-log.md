@@ -716,3 +716,20 @@ the pigeon's line about never letting anybody win land differently if you beat h
 
 **How to change it.** `PIGEON_TELL` and `backRoomSvg()` in index.html, and `tell` in `[backroom]`
 in script.js. The picture's description also says where his hat is, for screen readers.
+
+## Round 46: a look around Club Jackpot
+
+**What changed.** The club's words promise a man in a gold suit waving you toward the VIP room
+and a dancer at the bar holding out a drink with your name on it, but neither was in the picture,
+and all you could do was pick a button. Now the bar is on the left, with bottles and the dancer
+holding out a glass, and the Jackpot King stands by a gold VIP door on the right. Before you pick,
+you can tap three things: the glass (your name, in lipstick, in a place you've never been), the
+money in the air (play money with the King's face on it) and the King himself, who wears a tiny
+golden monkey on his lapel and was hoping you'd come.
+
+**Why.** It ties the club into the rest of the King's thread: the job sheet in the truck that says
+someone ordered "one man in a gold tie", the monkey statue in the jungle and the reward poster in
+the commercial. The club now sets all of that up instead of only knocking Regis out.
+
+**How to change it.** `CLUB_HOTS`, `BAR_DANCER` and `clubSvg()` in index.html, and the `look.`
+lines in `[club]` in script.js.

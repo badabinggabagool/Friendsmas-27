@@ -297,6 +297,10 @@ card: a king
 # wakes up in the back of a truck ([truck], below).
 title: Club Jackpot
 story: The door swings open and the bass hits you in the chest. Club Jackpot is the size of an aircraft hangar, and it is raining dollar bills. A man in a gold suit waves you toward the VIP room. At the bar, a dancer holds out a drink with your name on it.
+# What the three things in the picture say when tapped, before you choose.
+look.bar: The glass she's holding out has your name on it, written in lipstick. You have never been here in your life.
+look.bills: You snatch a bill out of the air. It isn't real money. Every one has the same grinning face on it, a man in a gold suit, over the words IN JACKPOT WE TRUST.
+look.king: Gold suit, gold rings, gold teeth. Pinned to his lapel is a tiny golden monkey. He sees you looking at it, and his smile gets wider. "Famous face," he calls. "Just the man I was hoping for."
 choice.king: Follow the man in the gold suit
 choice.drink: Have a drink with the dancer
 king: The VIP room is gold from floor to ceiling. "They call me the Jackpot King," he says, shaking your hand a little too long. Something heavy meets the back of your head, and the lights go out.
