@@ -1026,3 +1026,15 @@ thirty-eight out of a hundred, and makes it thirty-nine.
 Finale asks Regis the same thing about himself. This joins the two answers.
 
 **How to change it.** `survey` in `[finale]` of script.js.
+
+## Round 69: a microphone, just in case
+
+**What changed.** After Ask a Hundred, the ending's picture has a hairbrush standing on the shelf
+by the door, handle down. Tap the shelf and its line adds: "And a hairbrush, handle down, in case
+anyone needs a microphone."
+
+**Why.** The kid in the survey room said Monty's sign-off into a hairbrush. Now the brush made it
+to the table too, where there's finally a room of people to host.
+
+**How to change it.** `at.shelf.brush` in `[ending]` of script.js; the picture is in
+`endingSvg()`.

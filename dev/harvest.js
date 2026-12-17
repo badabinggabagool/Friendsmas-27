@@ -467,7 +467,8 @@ module.exports = async function harvest(browser, file) {
     await p.evaluate(() => { Object.assign(S, { tape: 'first', mmo: 'keep', buddy: 'cat', goose: true, visited: ['cave'], monkeyBack: true }); go('win'); }); await table('kept Episode 1, newbie kept the hat, cat, goose woken, Ice Cave, statue back');
     await p.evaluate(() => { Object.assign(S, { tape: null, mmo: 'take', buddy: 'pigeon', goose: false, visited: [], monkeyBack: false, items: [] }); go('win'); }); await table('no tape, took the hat, pigeon, goose asleep, no Ice Cave');
     await p.evaluate(() => { Object.assign(S, { mmo: null, buddy: null }); go('win'); }); await table('nobody along');
-    await p.evaluate(() => { S.tape = null; });
+    await p.evaluate(() => { Object.assign(S, { survey: 3, tape: 'first' }); go('win'); }); rec('ending, the shelf after Ask a Hundred', await p.evaluate(() => { $('.endart [data-hot=shelf]').click(); return $('.tablesay').textContent + ' / ' + $('.endart svg').getAttribute('aria-label'); }));
+    await p.evaluate(() => { S.tape = null; S.survey = null; });
   });
   // FriendScape, which comes right after the Playroom; its tour runs here, after the ending
   await section('mmo', async () => {

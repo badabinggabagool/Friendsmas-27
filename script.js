@@ -1291,6 +1291,8 @@ at.window.jaguar: The windowsill is empty. The golden monkey statue went home wi
 # The shelf by the door: "tape" if Regis gave it the tape of his first show.
 at.shelf: Board games, most of them missing a piece. Nobody minds.
 at.shelf.tape: Your tape sits on the shelf between the board games. Somebody has stuck a note on it: MOVIE NIGHT?
+# After Ask a Hundred, a hairbrush stands on the shelf too, and this is added to the shelf's line.
+at.shelf.brush: And a hairbrush, handle down, in case anyone needs a microphone.
 at.pie: The pie, cut into enough slices for everyone. You count twice to make sure.
 at.chair: Your name, on a card, on a chair. You sit down.
 # Whoever came along.
