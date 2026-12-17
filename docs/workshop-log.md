@@ -1076,3 +1076,14 @@ bloopers: "Five Minutes to Air | 3 cue cards read to the folding chairs in the w
 step.
 
 **How to change it.** `blooper.cue` in `[credits]` of script.js.
+
+## Round 73: the tie, straight this time
+
+**What changed.** After Five Minutes to Air, the Green Room's second step adds: "You straighten the
+tie without being told. Somebody told you once, thirty seconds before your first show, and it
+stuck."
+
+**Why.** His roommate's last words before The Pilot were that his tie was crooked. Decades later,
+before his last show, he fixes it himself.
+
+**How to change it.** `tie` in `[greenroom]` of script.js.

@@ -1188,6 +1188,8 @@ powder: Powder
 keys: Rub the puff over your reflection, or press Powder.
 step1: Bit by bit, you come back. Some hair. Some grin. Not the whole grin yet.
 step2: The tie. The shoulders. The face looking back is tired. Tired is fine. Tired shows up on camera.
+# After Five Minutes to Air, this comes after "step2".
+tie: You straighten the tie without being told. Somebody told you once, thirty seconds before your first show, and it stuck.
 done: There you are. Solid enough to stand at a podium, for one more show at least. Someone small knocks on the door. "Places."
 
 [finale]

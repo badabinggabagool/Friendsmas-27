@@ -2128,7 +2128,7 @@ GAMES.makeup = (t, ui) => {
       return ui.finish(words('greenroom.done'));
     }
     while (step < MAKEUP.steps.length && share() >= MAKEUP.steps[step]){
-      ui.say(step ? words('greenroom.step2') : words('greenroom.step1')); step++;
+      ui.say(step ? words('greenroom.step2') + (S.cue != null ? ' ' + words('greenroom.tie') : '') : words('greenroom.step1')); step++;   // after Five Minutes to Air, the tie
     }
   };
   // rubbing: press on the picture and drag

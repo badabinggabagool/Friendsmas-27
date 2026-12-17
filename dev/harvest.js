@@ -292,6 +292,10 @@ module.exports = async function harvest(browser, file) {
     await play('one early', [cards[1]].concat(cards));
     // The Pilot right after: he's already down the stairs
     await p.click('#next'); rec('pilot after the cue cards', await dlg());
+    // the Green Room, years later: he straightens the tie himself
+    await jump('greenroom'); const tie = await p.evaluate(() => { S.cue = 0; return words('greenroom.tie'); });
+    for (let i = 0; i < 40 && !(await p.$('#next')); i++){ const was = await dlg(); await p.click('#mpowder'); const now = await dlg(); if (now !== was && now.includes(tie)) rec('greenroom after the cue cards', now); }
+    await p.evaluate(() => { S.cue = null; });
   });
   await section('pilot', async () => {
     // The Pilot: each spin is aimed at one wedge by working out the power that stops it there
