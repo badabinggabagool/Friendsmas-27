@@ -569,6 +569,7 @@ const ROOMS = [
   { id: 'maze',         type: 'maze' },
   { id: 'vault',        type: 'vault' },
   { id: 'stash',        type: 'stash' },
+  { id: 'greenroom',    type: 'makeup' },        // his dressing room: powder himself back into view before the show
   { id: 'finale',       type: 'finale' }         // the Christmas Spirit asks the final question
 ];
 ROOMS.forEach(t => Object.assign(t, roomWords(t.id)));
@@ -1697,6 +1698,102 @@ GAMES.wheel = (t, ui) => {
   $('#pgo').onclick = () => up(0);
   focus($('#pgo'));
   tick();
+};
+
+/* --- Makeup: the Green Room, between the Stash and the Finale. Regis's dressing room, a mirror ringed
+   with bulbs, and in it Regis, barely there. Rub the powder puff over his reflection (drag on the picture)
+   to bring him back, cell by cell; the Powder button, or Space on it, dabs some on for you. The lines in
+   [greenroom] come in as he fills in (MAKEUP.steps, a share of him each), and at MAKEUP.done the rest
+   fills in and the boy knocks: "Places." --- */
+const MAKEUP = {
+  at: { x: 64, y: 14, k: 2 },          // where the HOST sprite stands in the mirror, and its scale
+  faded: .16,                          // how much of him shows before any powder
+  rub: 2.2, dab: 4.4,                  // how far a rub and a button dab reach, in sprite pixels
+  steps: [.3, .6],                     // a line at each of these shares
+  done: .9                             // and at this share he's all there
+};
+function makeupSvg(on){
+  const { x: ox, y: oy, k } = MAKEUP.at;
+  let s = svgRect(0, 0, 160, 100, '#2a1830');
+  for (let x = 0; x < 160; x += 10) s += svgRect(x, 0, 1, 74, '#321d39');
+  s += svgRect(0, 74, 160, 26, '#3b2416') + svgRect(0, 74, 160, 2, '#5a3a20') + svgRect(0, 76, 160, 1, '#22140c');
+  // the door, with its star, on the left
+  s += svgRect(4, 12, 24, 62, '#1b0f1f') + svgRect(6, 14, 20, 60, '#6b3a4a') + svgRect(22, 44, 2, 3, '#ffd166');
+  s += svgSprite(11, 18, 1, ['....y....', '....y....', '...yyy...', 'yyyyyyyyy', '.yyyyyyy.', '..yyyyy..', '..yy.yy..', '.yy...yy.'], { y: '#ffd166' });
+  // the mirror, ringed with bulbs
+  s += svgRect(42, 6, 76, 66, '#14101c') + svgRect(46, 10, 68, 58, '#1d2436') + svgRect(46, 10, 68, 1, '#2c3550');
+  for (let x = 46; x <= 110; x += 8) s += svgRect(x, 6, 4, 3, '#ffe6a0');
+  for (let y = 14; y <= 62; y += 8) s += svgRect(42, y, 3, 4, '#ffe6a0') + svgRect(115, y, 3, 4, '#ffe6a0');
+  s += svgRect(36, 2, 88, 74, '#ffe6a0', .05);
+  // him, in the mirror: each pixel faded or powdered back in
+  HOST.forEach((row, j) => [...row].forEach((ch, i) => {
+    if (HOST_PAL[ch]) s += `<rect data-m="${j * 16 + i}" x="${ox + i * k}" y="${oy + j * k}" width="${k}" height="${k}" fill="${HOST_PAL[ch]}" opacity="${on.has(j * 16 + i) ? 1 : MAKEUP.faded}"/>`;
+  }));
+  // a note taped to the glass, in crayon
+  s += svgRect(100, 14, 12, 12, '#f3efe2') + svgRect(104, 13, 4, 2, '#c9cfdf', .7) + [17, 20, 23].map(y => svgRect(102, y, y === 23 ? 5 : 8, 1, '#d83a3a')).join('');
+  // the counter, with two drawers: a powder puff, a compact, a cup of cold coffee
+  s += svgRect(36, 72, 88, 20, '#5a3a20') + svgRect(36, 72, 88, 1, '#8a5f38') + svgRect(36, 76, 88, 1, '#3a2412') + svgRect(36, 91, 88, 1, '#22140c');
+  s += svgRect(42, 79, 34, 9, '#4a2f1c') + svgRect(84, 79, 34, 9, '#4a2f1c') + svgRect(57, 83, 4, 1, '#c9a23a') + svgRect(99, 83, 4, 1, '#c9a23a');
+  s += svgRect(50, 69, 9, 3, '#f6d9e0') + svgRect(51, 68, 7, 1, '#fbe9ee') + svgRect(62, 70, 8, 2, '#c9a23a') + svgRect(63, 69, 6, 1, '#f0dca0');
+  s += svgRect(104, 66, 5, 6, '#f3efe2') + svgRect(109, 67, 2, 3, '#f3efe2') + svgRect(105, 66, 3, 1, '#3a2412');
+  // a rack of gold ties on the right
+  s += svgRect(128, 14, 28, 2, '#8d93ad') + svgRect(128, 14, 1, 60, '#8d93ad') + svgRect(155, 14, 1, 60, '#8d93ad');
+  for (let x = 131; x < 154; x += 5) s += svgRect(x, 16, 3, 2, '#b8941f') + svgRect(x, 18, 3, 16, '#ffd166') + svgRect(x + 1, 34, 1, 2, '#ffd166') + svgRect(x, 18, 1, 16, '#ffe08a');
+  s += buddySvg({ cat: [128, 78, 2], pigeon: [136, 2, 1] });   // the cat by the tie rack, or the pigeon up on top of it
+  s += '<g id="mpuff" opacity="0">' + svgDisc(0, 0, 4, '#fbe9ee') + svgRect(-3, -1, 6, 1, '#ffffff') + '</g>';
+  return svgScene('A dressing room: a mirror ringed with bulbs, and in it Regis, faded almost to nothing. A rack of gold ties, a powder puff and a note taped to the glass', s);
+}
+GAMES.makeup = (t, ui) => {
+  const { x: ox, y: oy, k } = MAKEUP.at;
+  const cells = [];                                             // every pixel of him that has a colour
+  HOST.forEach((row, j) => [...row].forEach((ch, i) => { if (HOST_PAL[ch]) cells.push(j * 16 + i); }));
+  const on = new Set();
+  let step = 0, over = false;
+  ui.scene(`<div class="roombox"><div class="roomwrap pixel makeup">${makeupSvg(on)}</div></div>`);
+  const svg = $('.makeup svg'), puff = $('#mpuff');
+  const share = () => on.size / cells.length;
+  const powder = (cx, cy, r) => {                               // cx, cy in sprite pixels
+    cells.forEach(c => {
+      const i = c % 16, j = Math.floor(c / 16);
+      if (on.has(c) || (i + .5 - cx) ** 2 + (j + .5 - cy) ** 2 > r * r) return;
+      on.add(c); const el = svg.querySelector(`[data-m="${c}"]`); if (el) el.setAttribute('opacity', 1);
+    });
+    if (over) return;
+    if (share() >= MAKEUP.done){
+      over = true;
+      cells.forEach(c => { on.add(c); const el = svg.querySelector(`[data-m="${c}"]`); if (el) el.setAttribute('opacity', 1); });
+      puff.setAttribute('opacity', 0);
+      return ui.finish(words('greenroom.done'));
+    }
+    while (step < MAKEUP.steps.length && share() >= MAKEUP.steps[step]){
+      ui.say(step ? words('greenroom.step2') : words('greenroom.step1')); step++;
+    }
+  };
+  // rubbing: press on the picture and drag
+  const at = e => {
+    const b = svg.getBoundingClientRect();
+    if (!b.width) return null;
+    return { x: (e.clientX - b.left) / b.width * 160, y: (e.clientY - b.top) / b.height * 100 };
+  };
+  let rubbing = false;
+  const rub = e => {
+    const p = at(e); if (!p || over) return;
+    puff.setAttribute('transform', `translate(${p.x} ${p.y})`); puff.setAttribute('opacity', .9);
+    powder((p.x - ox) / k, (p.y - oy) / k, MAKEUP.rub);
+  };
+  svg.style.touchAction = 'none';
+  svg.addEventListener('pointerdown', e => { rubbing = true; try { svg.setPointerCapture(e.pointerId); } catch (err) {} rub(e); });
+  svg.addEventListener('pointermove', e => { if (rubbing) rub(e); });
+  const stop = () => { rubbing = false; puff.setAttribute('opacity', 0); };
+  svg.addEventListener('pointerup', stop); svg.addEventListener('pointercancel', stop);
+  // the button dabs on the highest bare spot, so the face comes back first
+  ui.controls(`<button class="btn" id="mpowder" type="button">${words('greenroom.powder')}</button><p class="muted">${words('greenroom.keys')}</p>`);
+  $('#mpowder').onclick = () => {
+    if (over) return;
+    const c = cells.find(n => !on.has(n));
+    if (c != null) powder(c % 16 + .5, Math.floor(c / 16) + .5 + MAKEUP.dab * .6, MAKEUP.dab);
+  };
+  ui.say(t.story);
 };
 
 /* --- Timing: stop the marker on the thick ice. The gold strip earns an item. --- */

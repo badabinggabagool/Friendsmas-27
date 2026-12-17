@@ -35,8 +35,8 @@
 #  club, companions, truck, jungle, jaguar, lake, portal, places, kitchen,
 #  cave, roof, waiting, party, laundro, rooftop, rooftop.scene,
 #  rooftop.festival, rooftop.train, rooftop.pie, triviaroom, commercial,
-#  playroom, mmo, pilot, portal.again, maze, vault, flashback, stash, finale,
-#  ending.
+#  playroom, mmo, pilot, portal.again, maze, vault, flashback, stash,
+#  greenroom, finale, ending.
 # ===========================================================================
 
 [voices]
@@ -905,6 +905,19 @@ memory.after: You close your eyes. The {box} box. You remember wiring that one y
 face: Snowball to the face.
 again: Pick again.
 win: There it is: a gold envelope marked GRAND PRIZE. Your money, at last.
+
+[greenroom]
+# Regis's dressing room, between the Stash and the Finale. In the mirror he has almost faded away.
+# Rub the powder puff over his reflection (or press Powder) to bring him back before the show.
+# "step1" and "step2" come in as he fills in, and "done" when he's all there.
+kind: Makeup
+title: The Green Room
+story: Behind the boxes, a door with a gold star on it. Your dressing room: bulbs round the mirror, a rack of gold ties, a powder puff on the counter. In the mirror you are barely there. A note is taped to the glass, in red crayon: YOU'RE ON IN FIVE. THEY WILL WANT TO SEE YOU.
+powder: Powder
+keys: Rub the puff over your reflection, or press Powder.
+step1: Bit by bit, you come back. Some hair. Some grin. Not the whole grin yet.
+step2: The tie. The shoulders. The face looking back is tired. Tired is fine. Tired shows up on camera.
+done: There you are. Solid enough to stand at a podium, for one more show at least. Someone small knocks on the door. "Places."
 
 [finale]
 # The last stop before the ending: Regis's own game show, with the chairs turned around. He stands

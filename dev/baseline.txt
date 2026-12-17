@@ -602,6 +602,15 @@ stash boxes: Snowball trap | Blue box | Plum box
 stash open: There it is: a gold envelope marked GRAND PRIZE. Your money, at last.
 stash boxes: Snowball trap | The prize! | Plum box
 stash controls: Continue
+greenroom title: The Green Room
+greenroom eyebrow: Makeup
+greenroom say: Behind the boxes, a door with a gold star on it. Your dressing room: bulbs round the mirror, a rack of gold ties, a powder puff on the counter. In the mirror you are barely there. A note is taped to the glass, in red crayon: YOU'RE ON IN FIVE. THEY WILL WANT TO SEE YOU.
+greenroom controls: PowderRub the puff over your reflection, or press Powder.
+greenroom scene: 
+greenroom powder: Bit by bit, you come back. Some hair. Some grin. Not the whole grin yet.
+greenroom powder: The tie. The shoulders. The face looking back is tired. Tired is fine. Tired shows up on camera.
+greenroom powder: There you are. Solid enough to stand at a podium, for one more show at least. Someone small knocks on the door. "Places."
+greenroom controls: Continue
 finale title: The Finale
 finale eyebrow: The final question
 finale say: The lights come up on a studio you know by heart. Your music. Your floor. Your audience, out there in the dark. But somebody has turned the chairs around. You are standing at the contestant's podium, and the boy in the red coat is sitting at your desk.

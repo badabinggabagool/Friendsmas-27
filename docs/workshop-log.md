@@ -402,3 +402,22 @@ keeps it shiny. It isn't you."
 been looking after Regis's things (the Vault: "Somebody lives here").
 
 **How to change it.** `plate.name` and `plate` in `[shed]`.
+
+## Round 24: a new room, The Green Room (Dec 17, 2026)
+
+**What changed.** A new room between the Stash and the Finale. Behind the gift boxes is a door with
+a gold star: Regis's dressing room, bulbs round the mirror, a rack of gold ties, and a note taped to
+the glass in red crayon: "YOU'RE ON IN FIVE. THEY WILL WANT TO SEE YOU." In the mirror he has
+almost faded away. Drag over his reflection to rub the powder puff on, and he comes back a few
+pixels at a time; the Powder button does it in dabs, from the top down, for keyboards. Two lines
+come in as he fills in, and when he's all there, someone small knocks on the door: "Places." Then
+the Finale's lights come up.
+
+**Why.** The story's last beat is Regis ending up "solid again" at the Friendsmas table. This is
+the step before it: the showman's version of solid, made of powder, good for one more show. It
+also gives the boy in the red coat one more quiet appearance (the crayon note, the knock) right
+before he hosts the Finale. The cat sits by the tie rack, or the pigeon perches on top of it.
+
+**How to change it.** The words are in `[greenroom]`. How far a rub reaches, how big a dab is, and
+when the two lines and the end come in are in `MAKEUP` in index.html. The path map whiteboard
+doesn't have this room yet; it's yours to add when you next sync the board.

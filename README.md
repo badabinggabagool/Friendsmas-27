@@ -4,7 +4,8 @@ A homemade party game for the Friendsmas get-together. You play Regis, last year
 game show host, through one continuous run of rooms: trivia, a frozen pond, a snow fort slingshot,
 a point-and-click shed, a portal to other places, a dating sim, a commercial break, a castle battle,
 an old online game, the prize wheel from his very first show, a 3D maze, a vault full of memories,
-and a game show finale where Regis is the contestant. Nobody can really lose, and the whole room plays along.
+a dressing room where he powders himself back into view, and a game show finale where Regis is
+the contestant. Nobody can really lose, and the whole room plays along.
 
 It runs in any web browser, fully offline. Nothing to install.
 

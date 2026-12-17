@@ -271,6 +271,10 @@ module.exports = async function harvest(browser, file) {
     await jump('stash'); await snap('stash');
     for (let i = 0; i < 3 && !(await p.$('#next')); i++) { await p.locator('.giftbtn[data-i]').first().click(); await p.waitForTimeout(40); rec('stash open', await dlg()); rec('stash boxes', await all('.giftbtn span')); }
     rec('stash controls', await ctl()); await p.click('#next');
+    // the Green Room: powder him back in, a line at each step, then on to the show
+    await snap('greenroom');
+    for (let i = 0; i < 40 && !(await p.$('#next')); i++){ const was = await dlg(); await p.click('#mpowder'); const now = await dlg(); if (now !== was) rec('greenroom powder', now); }
+    rec('greenroom controls', await ctl()); await p.click('#next');
     await snap('finale');
     for (let i = 0; i < 10 && await p.$('#more'); i++) { await p.click('#more'); rec('finale talk', await dlg()); }
     await p.keyboard.press('1'); rec('finale final', await dlg()); rec('finale final controls', await ctl());

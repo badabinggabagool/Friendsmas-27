@@ -197,7 +197,8 @@ const PLAYERS = {
       if (id) await p.click('#' + id); else await p.waitForTimeout(100);
     }
   },
-  async truck(g){ await g.page.click('#truckwait'); },   // Regis wakes up in the back, waits out the ride, then Continue
+  async truck(g){ await g.page.click('#truckwait'); },
+  async makeup(g){ for (let i = 0; i < 40 && !(await g.page.$('#next')); i++) await g.page.click('#mpowder'); },   // the Green Room: powder until he's all there   // Regis wakes up in the back, waits out the ride, then Continue
   async jungle(g, t, run){                          // take the statue, then run, or wait and pet the jaguar or leave it
     const p = g.page;
     await p.focus('.jungle__hot[data-hot="idol"]'); await p.keyboard.press('Enter');
@@ -345,14 +346,18 @@ async function checkOrder(browser){
   for (let i = 0; i < 3 && !(await p.$('#next')); i++){ const box = await p.$('.giftbtn[data-i]'); if (box) await box.click(); await p.waitForTimeout(60); }
   const d = await look();
   await p.click('#next'); await p.waitForTimeout(80);
+  const gr0 = await look();
+  await PLAYERS.makeup(g);                                            // the Green Room: powder him back in
+  const gr = Object.assign(await look(), { top: gr0.top, title: gr0.title, id: gr0.id });
+  await p.click('#next'); await p.waitForTimeout(80);
   const e0 = await look();
   await PLAYERS.finale(g, {}, {});                                   // The Finale has one question to answer first
   const e = Object.assign(await look(), { top: e0.top, title: e0.title, id: e0.id });
   await p.click('#next'); await p.waitForTimeout(80);
   const end = await g.phase();
-  expect('order', 'the last room leads into The Finale, and The Finale into the ending',
-    d.id === 'stash' && d.button === await w('room.next') && e.id === 'finale' && e.top === await w('finale.kind') && e.title === await w('finale.title')
-    && e.button === await w('room.last') && end === 'win', JSON.stringify({ d, e, end }));
+  expect('order', 'the Stash leads into the Green Room, the Green Room into The Finale, and The Finale into the ending',
+    d.id === 'stash' && d.button === await w('room.next') && gr.id === 'greenroom' && gr.title === await w('greenroom.title') && gr.button === await w('room.next') && e.id === 'finale' && e.top === await w('finale.kind') && e.title === await w('finale.title')
+    && e.button === await w('room.last') && end === 'win', JSON.stringify({ d, gr, e, end }));
   await p.click('#again'); await p.waitForTimeout(80);
   const f = await look();
   expect('order', 'Play again starts over at Previously on Friendsmas', f.phase === 'play' && f.id === 'previously', JSON.stringify(f));
