@@ -63,6 +63,15 @@ p{margin:0}
 .art .smoke{width:5rem}
 .endart{width:100%;max-width:34rem}
 .endart svg{display:block;width:100%;height:auto}
+.credits{width:100%;max-width:30rem;height:min(24rem,55vh);overflow:hidden;position:relative;mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.roll{display:grid;gap:.55rem;justify-items:center;text-align:center;animation:roll 34s linear forwards}
+.roll .eyebrow{margin-top:1.2rem}
+.credit{display:grid;gap:.1rem;margin:0}
+.credit b{color:var(--gold);font-weight:normal}
+.credit span{color:var(--frost);font-size:.9rem}
+.credits__last{margin-top:2rem;font-size:1.2rem}
+@keyframes roll{from{transform:translateY(min(24rem,55vh))}to{transform:translateY(calc(-100% + 4rem))}}
+@media (prefers-reduced-motion:reduce){.credits{overflow:auto}.roll{animation:none}}
 
 .stage>*{flex-shrink:0}
 .scene{flex:1 0 auto;min-height:7rem;display:grid;place-items:center}
@@ -728,7 +737,7 @@ function renderHud(){
   hud.innerHTML = `<div class="hudleft">${shards}</div><div class="bag">${buddy}${bag}</div>`;
 }
 
-const screenFor = phase => ({ title: screenTitle, play: screenPlay, win: screenWin, arena: screenArena, debug: screenDebug })[phase];
+const screenFor = phase => ({ title: screenTitle, play: screenPlay, win: screenWin, credits: screenCredits, arena: screenArena, debug: screenDebug })[phase];
 function go(phase){ S.phase = phase; show(); }
 function show(){
   stopAll();
@@ -844,9 +853,40 @@ function screenWin(){
     <div class="endart pixel">${endingSvg()}</div>
     <p class="lede">${words('ending.story')} ${WHO[S.self] || ''}${{ cat: ' ' + words('ending.with.cat'), pigeon: ' ' + words('ending.with.pigeon') }[S.buddy] || ''}</p>
     ${tally ? `<p class="muted">${words('ending.finished', { list: tally })}</p>` : ''}
-    <div class="controls"><button class="btn" id="again">${words('ending.again')}</button></div>`;
+    <div class="controls"><button class="btn" id="again">${words('ending.again')}</button><button class="btn btn--alt" id="credits">${words('ending.credits')}</button></div>`;
   $('#again').onclick = () => newRun();
+  $('#credits').onclick = () => go('credits');
   focus($('#again'));
+}
+
+/* The credits, after the ending: tonight's cast rolls up the screen like the end of a show, with
+   a line for whoever came along, how Regis got into the truck, the newbie from FriendScape, the
+   golden monkey statue, and how many times the couch spotted the boy in the red coat. The lines
+   are in [credits], a name and a part split by " | ". With reduced motion it doesn't roll. */
+function screenCredits(){
+  const row = text => { const [name, part = ''] = text.split(' | '); return `<p class="credit"><b>${esc(name)}</b><span>${esc(part)}</span></p>`; };
+  const peeks = (S.peeked || []).length;
+  const cast = wordList('credits.cast')
+    .concat({ cat: [words('credits.cat')], pigeon: [words('credits.pigeon')] }[S.buddy] || [])
+    .concat({ king: [words('credits.king')], drink: [words('credits.drink')] }[S.truck] || [])
+    .concat(words('credits.jaguar'))
+    .concat(S.items.includes('monkey') ? [words('credits.monkey')] : [])
+    .concat({ keep: [words('credits.tim.keep')], take: [words('credits.tim.take')] }[S.mmo] || []);
+  const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(words('credits.audience'));
+  stage.className = 'stage stage--card';
+  stage.innerHTML = `
+    <p class="eyebrow">${words('credits.top')}</p>
+    <div class="credits"><div class="roll">
+      <h2>${words('credits.heading')}</h2>
+      <p class="eyebrow">${words('credits.starring')}</p>${[words('credits.regis'), words('credits.spirit'), words('credits.joy')].map(row).join('')}
+      <p class="eyebrow">${words('credits.with')}</p>${cast.map(row).join('')}
+      <p class="eyebrow">${words('credits.thanks')}</p>${thanks.map(row).join('')}
+      <p class="credits__last">${words('credits.last')}</p>
+    </div></div>
+    <div class="controls"><button class="btn btn--alt" id="back">${words('credits.back')}</button><button class="btn" id="again">${words('ending.again')}</button></div>`;
+  $('#back').onclick = () => go('win');
+  $('#again').onclick = () => newRun();
+  focus($('#back'));
 }
 
 /* =========================================================================
@@ -1213,7 +1253,7 @@ function screenDebug(){
   const rooms = debugRooms(), from = debugFrom;
   const here = r => !!from && from.phase === 'play' && (from.test ? r.test === from.test && !r.jump : r.room === from.room && !r.jump && !r.test);   // the room you came from
   const back = !from ? '' : from.phase === 'title' ? 'Back to the title' : from.phase === 'arena' ? 'Back to the Controller Room'
-    : from.phase === 'win' ? 'Back to the ending' : from.test ? `Back to ${TEST_ROOMS.find(t => t.id === from.test).title}` : `Back to ${ROOMS[from.room].title}`;
+    : from.phase === 'win' ? 'Back to the ending' : from.phase === 'credits' ? 'Back to the credits' : from.test ? `Back to ${TEST_ROOMS.find(t => t.id === from.test).title}` : `Back to ${ROOMS[from.room].title}`;
   stage.innerHTML = `
     <div class="arena__head"><div><p class="eyebrow">Debug</p><h2>Room select</h2></div>
       <div class="dbg__btns">${back ? `<button class="btn btn--alt" id="dbgback" type="button">${back}</button>` : ''}<button class="btn btn--alt" id="dbgoff" type="button">Turn debug off</button></div></div>

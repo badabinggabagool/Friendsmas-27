@@ -196,3 +196,19 @@ still with you in the studio and at the table.
 **Not touched.** The lucky mitten and the lucky coin still have no job, since M is deciding theirs.
 
 **How to change it.** `audience.monkey` in `[finale]`; the statue's place in `endingSvg()`.
+
+## Round 11: roll the credits (Dec 17, 2026)
+
+**What changed.** The ending has a second button, Roll the credits. It rolls tonight's cast up the
+screen like the end of a TV show: Regis as the contestant, the Christmas Spirit as the host, Joy,
+then everyone from the night, with lines that only show for what happened in this run (the cat as
+your plus-one or the pigeon as the dealer, the Jackpot King and his very firm handshake or the
+dancer and her drink, the golden monkey statue as itself, the newbie in the blue party hat as your
+biggest fan). Special thanks go to everyone on the couch who spotted the boy in the red coat, with
+how many of the four they caught, and to the studio audience. Back returns to the ending.
+
+**Why.** A game show ends with credits, and it's a last look back at the whole night that's a
+little different every time. It gives the room something to cheer at.
+
+**How to change it.** The `[credits]` section in script.js: a name, then ` | `, then the part. Only
+characters from the game are credited, nobody real.

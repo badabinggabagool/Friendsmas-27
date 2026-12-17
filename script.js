@@ -853,5 +853,39 @@ finished: Finished with {list}.
 detours: {n} wrong turns
 detours.one: {n} wrong turn
 again: Play again
+credits: Roll the credits
+
+[credits]
+# The credits, after the ending, if you press "Roll the credits". Each line is a name, then " | ",
+# then their part. Some only show if that thing happened tonight: the comments say when.
+top: Tonight's show
+heading: Final Answer
+starring: Starring
+regis: Regis | as the contestant
+spirit: The Christmas Spirit | as the host
+joy: Joy | on the rooftop, and on the phone
+with: With
+# Always in the credits, in this order.
+cast: The Snowman Bouncer | at the rope
+cast: Three snowmen | at the fort
+cast: The goose | still mad at you
+cast: A yeti | in pajamas
+# Only if they came with you.
+cat: The alley cat | as your plus-one
+pigeon: The pigeon | as the dealer
+# Only for the way Regis ended up in the truck.
+king: The Jackpot King | and his very firm handshake
+drink: A dancer | and her drink
+jaguar: The jaguar | who saw everything
+monkey: The golden monkey statue | as itself
+# Only for how FriendScape ended.
+tim.keep: A newbie in a blue party hat | as your biggest fan
+tim.take: A newbie | as himself
+thanks: Special thanks
+# Only if you caught the boy in the red coat peeking. {n} is how many times, out of 4.
+peeked: Everyone on the couch who spotted the boy in the red coat | {n} of 4
+audience: The studio audience | everyone you met tonight
+last: See you next Friendsmas.
+back: Back
 
 `;

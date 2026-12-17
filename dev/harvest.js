@@ -233,6 +233,10 @@ module.exports = async function harvest(browser, file) {
   await section('ending', async () => {
     await jump('ending', { buddy: 'pigeon' }); rec('ending pigeon', await txt('#stage'));
     await jump('ending', { bag: 'all' }); await hud('ending'); rec('ending', await txt('#stage'));
+    await p.click('#credits'); rec('credits, bag all', await txt('#stage'));
+    await p.evaluate(() => { Object.assign(S, { buddy: 'cat', truck: 'king', mmo: 'keep', peeked: ['shed', 'vault'] }); go('credits'); });
+    rec('credits, cat, the Jackpot King, newbie kept the hat, 2 peeks', await txt('#stage'));
+    await p.click('#back'); rec('credits back', await txt('#stage h1'));
   });
   // FriendScape, which comes right after the Playroom; its tour runs here, after the ending
   await section('mmo', async () => {
