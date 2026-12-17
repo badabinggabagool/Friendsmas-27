@@ -391,3 +391,14 @@ move "grown men in gold ties, no questions asked", and somebody paid for it. Who
 on purpose, for you to decide or leave a mystery.
 
 **How to change it.** The lines are in `[truck]`: `story` while it drives, `arrive` at the end.
+
+## Round 23: a name over the door (Dec 17, 2026)
+
+**What changed.** The Shed's story says it has "your name over the door", but the picture didn't
+show one. Now a brass plate reading REGIS hangs over the back door, and tapping it says "Somebody
+keeps it shiny. It isn't you."
+
+**Why.** The picture now matches the words, and it's one more hint, early on, that somebody has
+been looking after Regis's things (the Vault: "Somebody lives here").
+
+**How to change it.** `plate.name` and `plate` in `[shed]`.

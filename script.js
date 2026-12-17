@@ -210,6 +210,9 @@ goose: HONK! The guard goose wakes up and bites.
 goose.again: The goose stares at you. It will let this slide. Once.
 door: Locked tight. There must be a key somewhere in here.
 door.hint: Locked. Tap the brass key below, then tap the door.
+# The brass plate over the back door: what it says, and its line when tapped.
+plate.name: REGIS
+plate: A brass plate over the door, polished, with your name on it. Somebody keeps it shiny. It isn't you.
 win: The key turns. Behind the door, a stone ring hums with violet light. You lean in for a closer look, and the fog leans back.
 
 [alley]

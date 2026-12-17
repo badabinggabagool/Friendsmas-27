@@ -799,6 +799,9 @@ goose: HONK! The guard goose wakes up and bites.
 goose.again: The goose stares at you. It will let this slide. Once.
 door: Locked tight. There must be a key somewhere in here.
 door.hint: Locked. Tap the brass key below, then tap the door.
+# The brass plate over the back door: what it says, and its line when tapped.
+plate.name: REGIS
+plate: A brass plate over the door, polished, with your name on it. Somebody keeps it shiny. It isn't you.
 win: The key turns. Behind the door, a stone ring hums with violet light. You lean in for a closer look, and the fog leans back.
 
 [alley]
@@ -3041,11 +3044,12 @@ const SHED_HOTS = [
   { id: 'door',   label: 'Door',   l: 39.5, t: 17, w: 21,   h: 50 },
   { id: 'crate',  label: 'Crate',  l: 6,    t: 53, w: 22,   h: 35 },
   { id: 'rug',    label: 'Rug',    l: 35,   t: 76, w: 30,   h: 22 },
-  { id: 'goose',  label: 'Sleeping goose', l: 69, t: 50, w: 22, h: 37 }
+  { id: 'goose',  label: 'Sleeping goose', l: 69, t: 50, w: 22, h: 37 },
+  { id: 'plate',  label: 'Brass plate over the door', l: 41, t: 7, w: 18, h: 10 }
 ];
 
 function shedSvg(r){
-  let s = '<svg class="room" viewBox="0 0 160 100" shape-rendering="crispEdges" role="img" aria-label="Inside the shed: a window, a crate, a rug, a door and a goose">';
+  let s = '<svg class="room" viewBox="0 0 160 100" shape-rendering="crispEdges" role="img" aria-label="Inside the shed: a window, a crate, a rug, a door with a brass name plate over it, and a goose">';
   s += '<rect width="160" height="66" fill="#2c2a4a"/>';
   for (let x = 20; x < 160; x += 20) s += `<rect x="${x}" width="1" height="66" fill="#242240"/>`;
   s += '<rect y="66" width="160" height="34" fill="#6b4f3a"/>';
@@ -3056,7 +3060,9 @@ function shedSvg(r){
   s += '<rect x="31" y="20" width="5" height="5" fill="#f3efe2"/><rect x="19" y="22" width="1" height="1" fill="#f3efe2"/><rect x="23" y="33" width="1" height="1" fill="#f3efe2"/><rect x="36" y="32" width="1" height="1" fill="#f3efe2"/>';
   s += peekSvg('shed') + '<rect x="40" y="18" width="2" height="20" fill="#4a2f1c"/><rect x="16" y="38" width="26" height="2" fill="#4a2f1c"/>';   // the boy, if he's still there, then the frame over him
   s += '<rect x="27" y="18" width="2" height="20" fill="#4a2f1c"/><rect x="16" y="27" width="24" height="2" fill="#4a2f1c"/>';
-  // door
+  // a brass name plate over the door, and the door
+  s += svgRect(67, 9, 26, 7, '#6b4a1f') + svgRect(68, 10, 24, 5, '#c9a23a') + svgRect(68, 10, 24, 1, '#e8c96a') + svgRect(79, 8, 2, 1, '#8d93ad')
+    + svgText(80, 14.4, 4.4, '#4a2f1c', words('shed.plate.name'));
   s += '<rect x="64" y="18" width="32" height="48" fill="#4a2f1c"/>';
   if (r.door){
     s += svgRect(66, 20, 28, 46, '#0d1022') + svgDisc(80, 44, 11, '#3d2a78') + svgDisc(80, 44, 7, '#7a57c9') + svgDisc(80, 44, 3, '#c9b3ff');
@@ -3109,6 +3115,7 @@ GAMES.shed = (t, ui) => {
     if (r.done) return;
     if (id === 'peek') return peekTap(ui, 'shed', draw);
     if (id === 'window') return ui.say(words('shed.window'));
+    if (id === 'plate') return ui.say(words('shed.plate'));
     if (id === 'crate'){
       if (r.crate) return ui.say(words('shed.crate.again'));
       r.crate = true; S.items.push('bell'); renderHud(); draw();

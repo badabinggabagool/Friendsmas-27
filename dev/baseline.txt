@@ -70,7 +70,7 @@ shed title: Regis's Shed
 shed eyebrow: Point and click
 shed say: Past the fort stands a shed with your name over the door. You don't remember it. The back door is locked, and something is asleep in the corner. Tap around to search.
 shed controls: In handNothing yet
-shed scene: z Z z
+shed scene: REGISz Z z
 shed tap window: Your reflection in the glass. Gold tie, perfect hair. Still got it.
 shed tap door: Locked tight. There must be a key somewhere in here.
 shed tap crate: You pry the crate open and find a jingle bell on a faded ribbon. It tugs at something in you. Into the bag it goes.
@@ -85,6 +85,7 @@ shed hand2: In handBrass key (ready)
 shed key down: You put the key away.
 shed tap goose: HONK! The guard goose wakes up and bites.
 shed tap goose: The goose stares at you. It will let this slide. Once.
+shed tap plate: A brass plate over the door, polished, with your name on it. Somebody keeps it shiny. It isn't you.
 shed tap peek: Behind your reflection, for half a second, there is a small face in a glowing red coat, looking in. You blink. Just the moon.
 shed peek gone: true
 shed tap door: The key turns. Behind the door, a stone ring hums with violet light. You lean in for a closer look, and the fog leans back.
