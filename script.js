@@ -1488,6 +1488,8 @@ monty: Monty Silver | who said somebody ought to put you on camera
 roommate: Your roommate | as the floor manager, thirty seconds to air
 # One line for each contestant on Regis's first show ([pilot]): {name}, and {prize}, what the wheel gave them.
 pilot: {name} | won {prize}
+# Only after The Blizzard Show ([blizzard]).
+coats: Three people in their coats | the whole studio audience, show five hundred
 thanks: Special thanks
 # Only if you caught the boy in the red coat peeking. {n} is how many times, out of 4.
 peeked: Everyone on the couch who spotted the boy in the red coat | {n} of 4
@@ -1519,6 +1521,9 @@ blooper.survey.one: Ask a Hundred | one big red X, shouted at the TV from the ca
 # The cue cards he read too soon in Five Minutes to Air.
 blooper.cue: Five Minutes to Air | {n} cue cards read to the folding chairs in the wrong order
 blooper.cue.one: Five Minutes to Air | one cue card read to the folding chairs too soon
+# The lines the ice got at The Blizzard Show.
+blooper.storm: The Blizzard Show | {n} lines read through the ice, live, to a snowed-in city
+blooper.storm.one: The Blizzard Show | one line read through the ice, live, to a snowed-in city
 # The snowball traps he opened in the Stash.
 blooper.stash: The Stash | {n} snowballs to the face, from traps you set yourself
 blooper.stash.one: The Stash | one snowball to the face, from a trap you set yourself

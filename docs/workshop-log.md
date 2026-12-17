@@ -1163,3 +1163,14 @@ a clock. It also leans into the winter all around the game.
 
 **How to change it.** All the words are in `[blizzard]` of script.js. The order of the lines, the
 time per line and the front row are `BLIZZ` in index.html; the picture is `blizzardSvg()`.
+
+## Round 80: the Blizzard Show in the credits
+
+**What changed.** After The Blizzard Show, the cast list adds "Three people in their coats | the
+whole studio audience, show five hundred", and each line the ice got shows up in the bloopers:
+"The Blizzard Show | 2 lines read through the ice, live, to a snowed-in city".
+
+**Why.** Every other room that can go wrong has its blooper, and the credits thank everyone who
+was there. Three people braved a blizzard to sit in the front row; they get billed.
+
+**How to change it.** `coats` and `blooper.storm` (with `.one`) in `[credits]` of script.js.

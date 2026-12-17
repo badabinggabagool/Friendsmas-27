@@ -973,7 +973,8 @@ function screenCredits(){
     .concat({ keep: [words('credits.tim.keep')], take: [words('credits.tim.take')] }[S.mmo] || [])
     .concat(S.warmup != null ? [words('credits.monty')] : [])
     .concat(S.cue != null ? [words('credits.roommate')] : [])   // after Five Minutes to Air
-    .concat((S.pilot || []).map(c => words('credits.pilot', c)));
+    .concat((S.pilot || []).map(c => words('credits.pilot', c)))
+    .concat(S.storm != null ? [words('credits.coats')] : []);   // the front row at The Blizzard Show
   // the bloopers: tonight's mistakes, kept for the end of the roll
   const wrongSigns = S.warmup == null ? 0 : wordList('warmup.line').length - S.warmup;
   const bloopers = [].concat(S.soaked ? [words('credits.blooper.pond')] : [],
@@ -981,6 +982,7 @@ function screenCredits(){
     wrongSigns ? [plural('credits.blooper.warmup', wrongSigns)] : [],
     S.surveyStrikes ? [plural('credits.blooper.survey', S.surveyStrikes)] : [],
     S.cue ? [plural('credits.blooper.cue', S.cue)] : [],
+    S.storm ? [plural('credits.blooper.storm', S.storm)] : [],
     S.snowballs ? [plural('credits.blooper.stash', S.snowballs)] : [],
     S.detours ? [plural('credits.blooper.detours', S.detours)] : []);
   const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(S.tape ? [words('credits.tape.' + S.tape)] : [], words('credits.sponsor'), S.cue != null ? [words('credits.urn')] : [], words('credits.makeup'), words('credits.prizes'), words('credits.audience'));

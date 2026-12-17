@@ -2092,6 +2092,8 @@ monty: Monty Silver | who said somebody ought to put you on camera
 roommate: Your roommate | as the floor manager, thirty seconds to air
 # One line for each contestant on Regis's first show ([pilot]): {name}, and {prize}, what the wheel gave them.
 pilot: {name} | won {prize}
+# Only after The Blizzard Show ([blizzard]).
+coats: Three people in their coats | the whole studio audience, show five hundred
 thanks: Special thanks
 # Only if you caught the boy in the red coat peeking. {n} is how many times, out of 4.
 peeked: Everyone on the couch who spotted the boy in the red coat | {n} of 4
@@ -2123,6 +2125,9 @@ blooper.survey.one: Ask a Hundred | one big red X, shouted at the TV from the ca
 # The cue cards he read too soon in Five Minutes to Air.
 blooper.cue: Five Minutes to Air | {n} cue cards read to the folding chairs in the wrong order
 blooper.cue.one: Five Minutes to Air | one cue card read to the folding chairs too soon
+# The lines the ice got at The Blizzard Show.
+blooper.storm: The Blizzard Show | {n} lines read through the ice, live, to a snowed-in city
+blooper.storm.one: The Blizzard Show | one line read through the ice, live, to a snowed-in city
 # The snowball traps he opened in the Stash.
 blooper.stash: The Stash | {n} snowballs to the face, from traps you set yourself
 blooper.stash.one: The Stash | one snowball to the face, from a trap you set yourself
@@ -2668,7 +2673,8 @@ function screenCredits(){
     .concat({ keep: [words('credits.tim.keep')], take: [words('credits.tim.take')] }[S.mmo] || [])
     .concat(S.warmup != null ? [words('credits.monty')] : [])
     .concat(S.cue != null ? [words('credits.roommate')] : [])   // after Five Minutes to Air
-    .concat((S.pilot || []).map(c => words('credits.pilot', c)));
+    .concat((S.pilot || []).map(c => words('credits.pilot', c)))
+    .concat(S.storm != null ? [words('credits.coats')] : []);   // the front row at The Blizzard Show
   // the bloopers: tonight's mistakes, kept for the end of the roll
   const wrongSigns = S.warmup == null ? 0 : wordList('warmup.line').length - S.warmup;
   const bloopers = [].concat(S.soaked ? [words('credits.blooper.pond')] : [],
@@ -2676,6 +2682,7 @@ function screenCredits(){
     wrongSigns ? [plural('credits.blooper.warmup', wrongSigns)] : [],
     S.surveyStrikes ? [plural('credits.blooper.survey', S.surveyStrikes)] : [],
     S.cue ? [plural('credits.blooper.cue', S.cue)] : [],
+    S.storm ? [plural('credits.blooper.storm', S.storm)] : [],
     S.snowballs ? [plural('credits.blooper.stash', S.snowballs)] : [],
     S.detours ? [plural('credits.blooper.detours', S.detours)] : []);
   const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(S.tape ? [words('credits.tape.' + S.tape)] : [], words('credits.sponsor'), S.cue != null ? [words('credits.urn')] : [], words('credits.makeup'), words('credits.prizes'), words('credits.audience'));
