@@ -291,6 +291,11 @@ input::placeholder{color:#7482b8}
 .choices{display:grid;gap:.1rem}
 .choices--two{grid-template-columns:1fr 1fr}
 .choices--three{grid-template-columns:1fr 1fr 1fr}
+/* The Wings: nine switches in a row, each with a lamp that's lit when its light is on */
+.switches{display:grid;grid-template-columns:repeat(9,minmax(0,1fr))}
+.switches .switch{flex-direction:column;justify-content:center;gap:.35rem;min-width:0;min-height:3.4rem;padding:.4rem 0;margin:4px 4px 9px;font-size:1.2rem;text-align:center}
+.switch__lamp{width:.65rem;height:.65rem;background:#3a3550}
+.switch.is-on .switch__lamp{background:var(--gold, #ffd166);box-shadow:0 0 6px #ffd166}
 .choices .btn{font-family:var(--font-body);font-size:1.05rem;line-height:1.25;min-height:2.6rem;padding:.5rem .8rem}
 
 /* boxes */
@@ -592,6 +597,7 @@ const ROOMS = [
   { id: 'stash',        type: 'stash' },
   { id: 'ledge',        type: 'rescue' },        // the test: the floor cracks, a friend goes over, and he has to let go of the envelope
   { id: 'greenroom',    type: 'makeup' },        // his dressing room: powder himself back into view before the show
+  { id: 'wings',        type: 'lights' },        // the dark wings: turn the row of stage lights on, one tangled switch at a time
   { id: 'finale',       type: 'finale' }         // the Christmas Spirit asks the final question
 ];
 ROOMS.forEach(t => Object.assign(t, roomWords(t.id)));
@@ -735,7 +741,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, surveyStrikes: 0, snowballs: 0, detours: 0, route: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, surveyStrikes: 0, snowballs: 0, detours: 0, route: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -782,7 +788,7 @@ function show(){
   screenFor(S.phase)();
 }
 function newRun(){
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, surveyStrikes: 0, snowballs: 0, detours: 0, route: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, surveyStrikes: 0, snowballs: 0, detours: 0, route: null, debug: !!S.debug };
   show();
 }
 
@@ -2296,6 +2302,82 @@ GAMES.makeup = (t, ui) => {
     if (c != null) powder(c % 16 + .5, Math.floor(c / 16) + .5 + MAKEUP.dab * .6, MAKEUP.dab);
   };
   ui.say(t.story);
+};
+
+/* --- The Wings: between the Green Room and The Finale. Out of the dressing room, the wings are
+   pitch dark, and over the stage hangs a row of nine lights on an old board that was wired in a
+   hurry: each switch flips its own light and the two beside it. Turn all nine on. The start is the
+   whole row with WINGS.scramble switches flipped at random, so it can always be solved; after
+   WINGS.hintAfter flips, a red-crayon note on the board names a switch that helps. S.lights keeps
+   how many flips it took. The words are in [wings]; the picture is wingsSvg(). --- */
+const WINGS = { n: 9, scramble: 4, hintAfter: 10 };
+function wingsFlip(on, i){ for (const j of [i - 1, i, i + 1]) if (j >= 0 && j < on.length) on[j] = !on[j]; }
+function wingsSolve(on){                                   // the one set of switches that lights the whole row
+  for (const first of [false, true]){
+    const s = on.slice(), press = [];
+    if (first){ wingsFlip(s, 0); press.push(0); }
+    for (let i = 1; i < s.length; i++) if (!s[i - 1]){ wingsFlip(s, i); press.push(i); }
+    if (s.every(Boolean)) return press;
+  }
+  return [];
+}
+function wingsSvg(on, note, done){
+  const lit = on.filter(Boolean).length;
+  let s = svgRect(0, 0, 160, 100, '#0a0816') + svgRect(30, 0, 130, 80, '#100c1e');
+  s += svgRect(30, 0, 130, 80, `rgba(255,209,102,${(lit / on.length * .07).toFixed(3)})`);   // the stage warms up as the lights come on
+  // the rig: a bar with nine lights, each throwing a cone down to a pool on the floor
+  s += svgRect(32, 5, 124, 2, '#2a2a3a');
+  on.forEach((v, i) => {
+    const x = 36 + i * 13.5;
+    if (v) s += `<polygon points="${x + 1},13 ${x + 5},13 ${x + 12},80 ${x - 6},80" fill="rgba(255,209,102,.11)"/>`;
+    s += svgRect(x + 2, 7, 2, 2, '#2a2a3a') + svgRect(x, 9, 6, 4, '#1b1b26') + svgRect(x + 1, 12, 4, 1, v ? '#ffd166' : '#3a3550');
+  });
+  s += svgRect(30, 80, 130, 20, '#1c1628') + svgRect(30, 80, 130, 1, '#2e2640');
+  on.forEach((v, i) => { if (v) s += svgRect(30 + i * 13.5, 81, 18, 4, 'rgba(255,209,102,.12)') + svgRect(33 + i * 13.5, 82, 12, 2, 'rgba(255,209,102,.22)'); });
+  // the podium, out in the middle of the stage
+  s += svgRect(85, 58, 20, 22, done ? '#3a2c52' : '#14101f') + svgRect(83, 56, 24, 3, done ? '#ffd166' : '#1b1630');
+  if (done) s += svgRect(93, 64, 4, 4, '#ffd166') + svgRect(94, 63, 2, 6, '#ffd166') + svgRect(92, 65, 6, 2, '#ffd166');
+  // the wings: the edge of the red curtain, a rope, and the old lighting board with its row of lamps
+  s += svgRect(0, 0, 28, 100, '#4a1520');
+  for (let x = 2; x < 28; x += 6) s += svgRect(x, 0, 2, 100, '#3a1018');
+  s += svgRect(26, 0, 2, 100, '#5e1a28') + svgRect(29, 0, 1, 72, '#8a7a5a') + svgRect(28, 72, 3, 4, '#8a7a5a');
+  s += svgRect(3, 84, 25, 14, '#2a2a3a') + svgRect(3, 84, 25, 1, '#4a4a5e') + svgRect(5, 98, 2, 2, '#1b1b26') + svgRect(24, 98, 2, 2, '#1b1b26');
+  on.forEach((v, i) => { s += svgRect(5 + i * 2.6, 87, 1.6, 1.6, v ? '#ffd166' : '#3a3550') + svgRect(5 + i * 2.6, 91, 1.6, 4, '#8d93ad'); });
+  if (note) s += svgRect(16, 77, 10, 7, '#f3efe2') + svgRect(18, 79, 5, 1, '#e5546a') + svgRect(18, 81, 3, 1, '#e5546a');   // the note, in red crayon
+  return svgScene(done ? words('wings.picture.done') : words('wings.picture', { n: lit }), s);
+}
+GAMES.lights = (t, ui) => {
+  const on = Array(WINGS.n).fill(true), order = [...Array(WINGS.n).keys()];
+  for (let i = order.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  order.slice(0, WINGS.scramble).forEach(i => wingsFlip(on, i));
+  let flips = 0, best = wingsSolve(on).length, note = false, done = false;
+  const draw = () => drawScene(ui, wingsSvg(on, note, done), [], () => {});
+  const board = () => {
+    ui.controls(`<div class="switches">${on.map((v, i) =>
+      `<button class="btn btn--alt switch${v ? ' is-on' : ''}" type="button" data-i="${i}" aria-pressed="${v}"><span class="switch__lamp"></span>${i + 1}</button>`).join('')}</div><p class="muted">${words('wings.keys')}</p>`);
+    document.querySelectorAll('#controls [data-i]').forEach(b => { b.onclick = () => flip(+b.dataset.i); });
+    onKey = e => { const n = +e.key; if (n >= 1 && n <= on.length) flip(n - 1); };
+  };
+  const flip = i => {
+    if (done) return;
+    flips++; wingsFlip(on, i);
+    const lit = on.filter(Boolean).length;
+    if (lit === on.length){
+      done = true; onKey = null; S.lights = flips; draw();
+      return ui.finish(words('wings.done') + (flips <= best ? ' ' + words('wings.clean') : ''));
+    }
+    if (flips >= WINGS.hintAfter) note = true;
+    draw();
+    ui.say(flips === 1 ? words('wings.first') : plural('wings.lit', lit));
+    if (note) sayMore($('#dialog'), words('wings.hint', { n: wingsSolve(on)[0] + 1 }));
+    board();
+    focus($(`#controls [data-i="${i}"]`));
+  };
+  window.wingsDebug = { solve: () => wingsSolve(on), set: v => { v.forEach((x, i) => { on[i] = !!x; }); flips = 0; best = wingsSolve(on).length; note = false; draw(); board(); } };
+  draw();
+  ui.say(t.story);
+  board();
+  focus($('#controls [data-i]'));
 };
 
 /* --- Both Hands: the test, between the Stash and the Green Room. The vault floor cracks open on the

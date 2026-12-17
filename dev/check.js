@@ -107,7 +107,7 @@ async function checkScript(browser){
     RERUN.diffs.forEach(d => used.add('rerun.found.' + d.id)); used.add('rerun.found.audience.fan'); ['first', 'last'].forEach(k => { used.add('rerun.keep.' + k).add('rerun.kept.' + k).add('ending.tape.' + k).add('credits.tape.' + k); }); ['yeti.met', 'yeti.stranger', 'goose.bit', 'goose.slept', 'tim.keep', 'tim.take', 'window', 'window.jaguar', 'shelf', 'shelf.tape', 'shelf.brush', 'cat', 'pigeon', 'snowman', 'spirit', 'drawing', 'pie', 'chair'].forEach(k => used.add('ending.at.' + k)); ['warmup', 'survey', 'cue', 'storm', 'stash', 'detours'].forEach(k => used.add('credits.blooper.' + k).add('credits.blooper.' + k + '.one'));                                         // The Rerun, by what changed
     WARMUP.signs.forEach(k => ['right.', 'wrong.'].forEach(w => used.add('warmup.' + w + k)));
     SURVEY.board.forEach(([k]) => used.add('survey.answer.' + k).add('survey.found.' + k)); SURVEY.decoys.forEach(k => used.add('survey.answer.' + k).add('survey.wrong.' + k)); ['clear', 'out', 'picture', 'picture.done'].forEach(k => used.add('survey.' + k));   // Ask a Hundred
-    CUE.cards.forEach((k, i) => { used.add('cuecards.card.' + k).add('cuecards.read.' + k); if (i) used.add('cuecards.early.' + k); }); ['mixed', 'mixed.one', 'picture', 'picture.done'].forEach(k => used.add('cuecards.' + k)); CUE.hots.forEach(h => used.add('cuecards.at.' + h.id)); SURVEY.hots.forEach(h => used.add('survey.at.' + h.id)); used.add('survey.at.knobs.again').add('survey.at.knobs.done'); used.add('vault.drawing.kid'); BLIZZ.hots.forEach(h => used.add('blizzard.at.' + h.id)); BLIZZ.lines.forEach(k => ['line', 'word', 'fake', 'good', 'oops'].forEach(w => used.add(`blizzard.${w}.${k}`))); ['mixed', 'mixed.one', 'picture', 'picture.done'].forEach(k => used.add('blizzard.' + k));   // Five Minutes to Air          // The Warm-Up, by the sign you held up
+    CUE.cards.forEach((k, i) => { used.add('cuecards.card.' + k).add('cuecards.read.' + k); if (i) used.add('cuecards.early.' + k); }); ['mixed', 'mixed.one', 'picture', 'picture.done'].forEach(k => used.add('cuecards.' + k)); CUE.hots.forEach(h => used.add('cuecards.at.' + h.id)); SURVEY.hots.forEach(h => used.add('survey.at.' + h.id)); used.add('survey.at.knobs.again').add('survey.at.knobs.done'); used.add('vault.drawing.kid'); BLIZZ.hots.forEach(h => used.add('blizzard.at.' + h.id)); BLIZZ.lines.forEach(k => ['line', 'word', 'fake', 'good', 'oops'].forEach(w => used.add(`blizzard.${w}.${k}`))); ['mixed', 'mixed.one', 'picture', 'picture.done'].forEach(k => used.add('blizzard.' + k)); ['lit.one', 'picture', 'picture.done'].forEach(k => used.add('wings.' + k));   // Five Minutes to Air          // The Warm-Up, by the sign you held up
     ['read', 'learn'].forEach(k => used.add('pilot.signs.' + k));                                         // The Pilot, after The Warm-Up
     MATCH.prizes.forEach(id => ['', 'name.'].forEach(k => used.add('bigboard.' + k + id)));             // the Big Board's prizes
     ['cat', 'pigeon', 'boy'].forEach(w => { ['fall.', 'picture.', 'saved.'].forEach(k => used.add('ledge.' + k + w)); used.add('credits.stunts.' + w); });   // Both Hands, by who fell
@@ -255,6 +255,7 @@ const PLAYERS = {
     await p.evaluate(() => { MATCH.back = 50; }); await p.waitForTimeout(1100);
     for (const id of new Set(deck)){ for (const i of deck.map((d, i) => d === id ? i : -1).filter(i => i >= 0)) await p.click(`[data-hot=t${i}]`); }
   },
+  async lights(g){ for (const i of await g.page.evaluate(() => wingsDebug.solve())) await g.page.click(`#controls [data-i="${i}"]`); },   // The Wings: the switches that light the whole row
   async makeup(g){ for (let i = 0; i < 40 && !(await g.page.$('#next')); i++) await g.page.click('#mpowder'); },   // the Green Room: powder until he's all there   // Regis wakes up in the back, waits out the ride, then Continue
   async jungle(g, t, run){                          // take the statue, then run, or wait and pet the jaguar or leave it
     const p = g.page;
@@ -420,14 +421,18 @@ async function checkOrder(browser){
   await PLAYERS.makeup(g);                                            // the Green Room: powder him back in
   const gr = Object.assign(await look(), { top: gr0.top, title: gr0.title, id: gr0.id });
   await p.click('#next'); await p.waitForTimeout(80);
+  const wi0 = await look();
+  await PLAYERS.lights(g);                                            // The Wings: light the row
+  const wi = Object.assign(await look(), { top: wi0.top, title: wi0.title, id: wi0.id });
+  await p.click('#next'); await p.waitForTimeout(80);
   const e0 = await look();
   await PLAYERS.finale(g, {}, {});                                   // The Finale has one question to answer first
   const e = Object.assign(await look(), { top: e0.top, title: e0.title, id: e0.id });
   await p.click('#next'); await p.waitForTimeout(80);
   const end = await g.phase();
-  expect('order', 'the Stash leads into Both Hands, then the Green Room, the Green Room into The Finale, and The Finale into the ending',
-    d.id === 'stash' && d.button === await w('room.next') && le.id === 'ledge' && le.title === await w('ledge.title') && le.button === await w('room.next') && gr.id === 'greenroom' && gr.title === await w('greenroom.title') && gr.button === await w('room.next') && e.id === 'finale' && e.top === await w('finale.kind') && e.title === await w('finale.title')
-    && e.button === await w('room.last') && end === 'win', JSON.stringify({ d, le, gr, e, end }));
+  expect('order', 'the Stash leads into Both Hands, then the Green Room, The Wings and The Finale, and The Finale into the ending',
+    d.id === 'stash' && d.button === await w('room.next') && le.id === 'ledge' && le.title === await w('ledge.title') && le.button === await w('room.next') && gr.id === 'greenroom' && gr.title === await w('greenroom.title') && gr.button === await w('room.next') && wi.id === 'wings' && wi.title === await w('wings.title') && wi.button === await w('room.next') && e.id === 'finale' && e.top === await w('finale.kind') && e.title === await w('finale.title')
+    && e.button === await w('room.last') && end === 'win', JSON.stringify({ d, le, gr, wi, e, end }));
   await p.click('#again'); await p.waitForTimeout(80);
   const f = await look();
   expect('order', 'Play again starts over at Previously on Friendsmas', f.phase === 'play' && f.id === 'previously', JSON.stringify(f));

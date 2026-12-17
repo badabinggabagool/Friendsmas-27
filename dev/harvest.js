@@ -372,6 +372,21 @@ module.exports = async function harvest(browser, file) {
     await jump('blizzard'); await p.evaluate(() => { BLIZZ.seconds = 0.2; }); await p.click('#bgo'); await p.waitForTimeout(500); rec('blizzard ran out', await dlg());
     await p.evaluate(() => { BLIZZ.seconds = 9; S.storm = null; });
   });
+  await section('wings', async () => {               // The Wings, from a set start: the middle three off
+    await jump('wings'); await p.evaluate(() => wingsDebug.set([1, 1, 1, 0, 0, 0, 1, 1, 1]));
+    rec('wings picture', await p.evaluate(() => document.querySelector('.roomwrap svg').getAttribute('aria-label')));
+    await p.click('#controls [data-i="0"]'); rec('wings first flip', await dlg());
+    await p.click('#controls [data-i="1"]'); rec('wings second flip', await dlg());
+    for (let k = 3; k <= 10; k++) await p.click('#controls [data-i="8"]');
+    rec('wings hint', await dlg());
+    for (const i of await p.evaluate(() => wingsDebug.solve())) await p.click(`#controls [data-i="${i}"]`);
+    rec('wings ending, the long way', await dlg()); rec('wings S.lights', await p.evaluate(() => S.lights));
+    rec('wings picture at the end', await p.evaluate(() => document.querySelector('.roomwrap svg').getAttribute('aria-label')));
+    await jump('wings'); await p.evaluate(() => wingsDebug.set([1, 1, 1, 0, 0, 0, 1, 1, 1])); await p.click('#controls [data-i="4"]');
+    rec('wings ending, one flip', await dlg());
+    await jump('wings'); await p.evaluate(() => wingsDebug.set([0, 1, 0, 0, 0, 0, 0, 1, 1])); await p.click('#controls [data-i="8"]'); await p.click('#controls [data-i="0"]');
+    rec('wings one light on', await dlg());
+  });
   await section('bigboard', async () => {
     await jump('bigboard'); await snap('bigboard'); rec('bigboard controls', await ctl());
     rec('bigboard tiles', await p.evaluate(() => [...document.querySelectorAll('.hot')].map(b => b.getAttribute('aria-label')).join(' | ')));
@@ -450,6 +465,9 @@ module.exports = async function harvest(browser, file) {
     await snap('greenroom');
     for (let i = 0; i < 40 && !(await p.$('#next')); i++){ const was = await dlg(); await p.click('#mpowder'); const now = await dlg(); if (now !== was) rec('greenroom powder', now); }
     rec('greenroom controls', await ctl()); await p.click('#next');
+    await snap('wings'); rec('wings start', await dlg()); rec('wings switches', await ctl());
+    for (const i of await p.evaluate(() => wingsDebug.solve())) await p.click(`#controls [data-i="${i}"]`);
+    rec('wings ending', await dlg()); rec('wings ending controls', await ctl()); await p.click('#next');
     await snap('finale');
     for (let i = 0; i < 10 && await p.$('#more'); i++) { await p.click('#more'); rec('finale talk', await dlg()); }
     await p.keyboard.press('1'); rec('finale final', await dlg()); rec('finale final controls', await ctl());

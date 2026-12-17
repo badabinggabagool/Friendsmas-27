@@ -1273,3 +1273,17 @@ the end of every room now, to make sure no leftover key can change how a room en
 
 **How to change it.** `at.knobs.again` and `at.knobs.done` in `[survey]` of script.js; the ad on the
 screen is drawn in `surveySvg()` when `st.flip` is set.
+
+## Round 90: new room, The Wings
+
+**Why.** A new kind of play, and a scene the ending was missing. Between the Green Room ("Places.")
+and The Finale ("The lights come up..."), Regis steps into the dark wings. A row of nine stage lights
+hangs over the empty podium, on an old board wired in a hurry: each switch flips its own light and
+the two beside it. Turn all nine on. It's a small logic puzzle, the only one of its kind in the
+game; working along the row from left to right always gets there. If it drags on, a note in red
+crayon names a switch to try. When the row is full: "Last Friendsmas, the lights went out on you.
+This time you turned them on yourself." That's a callback to the Vault's flashback, where the lights
+went out and he faded into smoke.
+
+**How to change it.** The words are in `[wings]` in script.js. In index.html, `WINGS` sets how many
+switches start wrong and when the note appears; the picture is `wingsSvg()`.

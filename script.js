@@ -1302,6 +1302,26 @@ step2: The tie. The shoulders. The face looking back is tired. Tired is fine. Ti
 tie: You straighten the tie without being told. Somebody told you once, thirty seconds before your first show, and it stuck.
 done: There you are. Solid enough to stand at a podium, for one more show at least. Someone small knocks on the door. "Places."
 
+[wings]
+# Between the Green Room and The Finale: the dark wings beside the stage. A row of nine lights hangs
+# over the stage, on an old board where each switch flips its own light and the two beside it.
+# Turn all nine on. How many switches start out wrong is set in WINGS in index.html; the picture is
+# drawn by wingsSvg(). "first" plays after the first flip, then "lit" after each one ({n} is how
+# many are on; "lit.one" when only one is). After a few flips, "hint" adds a note naming a switch
+# that helps ({n}). The room ends with "done", then "clean" if no flip was wasted.
+kind: Lights
+title: The Wings
+story: You step out of the dressing room into the wings, and it's pitch dark. Out past the curtain, somewhere, is the podium. Over the stage hangs a row of nine lights, and by your hand is the old lighting board, one switch for each. A few of them are on. You need all nine.
+keys: Flip a switch, or press 1 to 9.
+first: The light flips, and so do the two beside it. Whoever wired this board was in a hurry.
+lit: {n} lights on, out of nine.
+lit.one: One light on, out of nine.
+hint: There's a note taped to the board, in red crayon: TRY {n}.
+done: The last light comes on, and the row is full: nine bright circles on the floor, all the way out to the podium. Last Friendsmas, the lights went out on you. This time you turned them on yourself.
+clean: You didn't waste a single flip.
+picture: The dark wings of a studio: the edge of a red curtain, an old lighting board, and a row of nine stage lights over an empty podium, {n} of them on
+picture.done: The wings of a studio: a red curtain, an old lighting board, and all nine stage lights on, lighting a path to the podium
+
 [finale]
 # The last stop before the ending: Regis's own game show, with the chairs turned around. He stands
 # at the contestant's podium, and the Christmas Spirit hosts from his desk. The story shows first,
