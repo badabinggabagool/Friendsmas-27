@@ -1196,6 +1196,45 @@ nogl: This room needs 3D graphics, and this browser has them turned off.
 skip: Skip ahead
 skipped: You skip the castle battle. The kid looks relieved.
 
+[survey]
+# Between the Playroom and FriendScape: Regis at nine, on the living-room carpet, playing along with
+# Monty Silver's survey show on TV (the same Monty as in The Warm-Up). Monty asks his question ("ask");
+# the board hides five answers, and you guess from eight. How many people said each one is in
+# SURVEY in index.html, and {n} in a "found." line is that number. The three nobody said each have
+# a "wrong." line and are a strike; after three, Monty turns the rest of the board over himself.
+# The picture is drawn by surveySvg() in index.html; "picture" and "picture.done" describe it.
+kind: Play along
+title: Ask a Hundred
+story: The toy castles fold away, and the rug turns into the living-room carpet. You're nine, sitting much too close to the TV. It's Saturday night, so Monty Silver is on: the show where they ask a hundred people a question, and you guess what they said.
+start: Turn it up
+more: ...
+ask: monty: We asked a hundred people: what makes a good party?
+keys: Guess: tap an answer, or press 1 to 8.
+# The five on the board, top to bottom, then the three nobody said.
+answer.friends: Friends
+answer.food: Food
+answer.music: Music
+answer.games: Games
+answer.decorations: Decorations
+answer.winning: Winning
+answer.prize: A big prize
+answer.money: Money
+found.friends: monty: Friends! The number one answer. {n} people said it, and I bet the rest were thinking it.
+found.food: monty: Food! {n} people. I'd have said it first, and I've seen my waistline.
+found.music: monty: Music! {n} people. Somebody always brings a guitar, and somebody always wishes they hadn't.
+found.games: monty: Games! {n} people. The kind where everybody gets a turn, I hope.
+found.decorations: monty: Decorations! {n} people. Paper chains count. They always count.
+wrong.winning: A big red X. "Winning?" Monty shakes his head. "Not one person." You frown at the TV. Winning is the whole point of a party.
+wrong.prize: A big red X. "A big prize, at a party?" Monty chuckles. "What kind of parties do you go to, son?" He's not talking to you. It feels like he is.
+wrong.money: A big red X. The studio audience goes "ooh." You decide the hundred people are wrong.
+# How it ends: "clear" if you found all five, "out" after three strikes. Then "score", then "signoff".
+clear: The whole board, turned over, and you got every one. You throw both arms in the air.
+out: Three strikes. Monty turns the rest of the board over himself, and there it is, what the hundred people said.
+score: {n} points. In the living room, nobody is keeping score but you.
+signoff: Then you stand up on the carpet, hold your hairbrush like a microphone, and say his sign-off with him, word for word: "Drive home safe, and be kind to somebody."
+picture: A living room at night. A kid in striped pajamas sits on the carpet much too close to a wooden TV set, where Monty Silver stands beside a board of five answers
+picture.done: A living room at night. A kid in striped pajamas stands in front of a wooden TV set, holding up a hairbrush like a microphone
+
 [mmo]
 # Right after the Playroom: a memory from Regis's teens, up too late on an old online game, the
 # way they looked around 2005: blocky people, a black sky and yellow words over everybody's
@@ -2074,6 +2113,7 @@ const ROOMS = [
   },
   { id: 'commercial',   type: 'commercial' },    // the show cuts to an ad: the Jackpot King wants his monkey statue back
   { id: 'playroom',     type: 'castle' },
+  { id: 'survey',       type: 'feud' },          // at nine, on the carpet, playing along with Monty Silver's survey show
   { id: 'mmo',          type: 'mmo' },           // FriendScape: a memory from his teens, one cracker and one newbie
   { id: 'warmup',       type: 'cue' },           // at nineteen, the kid with the signs at Monty Silver's show
   { id: 'pilot',        type: 'wheel' },         // the first night of his first show, at twenty-two: a pizza-box prize wheel
@@ -2228,7 +2268,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, snowballs: 0, detours: 0, route: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, snowballs: 0, detours: 0, route: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -2275,7 +2315,7 @@ function show(){
   screenFor(S.phase)();
 }
 function newRun(){
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, snowballs: 0, detours: 0, route: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, snowballs: 0, detours: 0, route: null, debug: !!S.debug };
   show();
 }
 
@@ -3108,6 +3148,100 @@ GAMES.commercial = (t, ui) => {
     focus($('#more'));
   };
   next();
+};
+
+/* --- Ask a Hundred: between the Playroom and FriendScape, Regis at nine sits much too close to the
+   TV, playing along with Monty Silver's survey show. Monty asks one question; the board has the
+   five answers in SURVEY.board, with how many of the hundred people said each, and SURVEY.decoys
+   are the three nobody said. The eight go on buttons in a new order each time (1 to 8 on the
+   keyboard). A wrong guess is a strike, and after SURVEY.strikes Monty turns the rest over himself.
+   S.survey keeps the points. The words are in [survey]; the picture is surveySvg(). --- */
+const SURVEY = { board: [['friends', 38], ['food', 24], ['music', 15], ['games', 11], ['decorations', 7]], decoys: ['winning', 'prize', 'money'], strikes: 3 };
+const KID_PAL = { h: '#2b2238', s: '#f0c3a0', p: '#5b8def', P: '#3f6fb5', w: '#f3efe2' };
+const KID_HEAD = ['...hhhhhh...', '..hhhhhhhh..', '.hhhhhhhhhh.', '.hhhhhhhhhh.', 'shhhhhhhhhhs', '.hhhhhhhhhh.', '..hhhhhhhh..', '....ssss....'];
+const KID_SIT = KID_HEAD.concat(['..pppppppp..', '.pPPPPPPPPp.', '.pppppppppp.', '.pPPPPPPPPp.', 'pppppppppppp', 'wwppppppppww']);   // from behind, cross-legged
+const KID_UP = KID_HEAD.concat(['..pppppppp..', '.pPPPPPPPPp.', '.pppppppppp.', '.pPPPPPPPPp.', '..pppppppp..', '..ppp..ppp..', '..PPP..PPP..', '..ppp..ppp..', '..www..www..']);
+function surveySvg(st){
+  let s = svgRect(0, 0, 160, 100, '#2e2a4a');
+  for (let x = 0; x < 160; x += 12) s += svgRect(x, 0, 6, 72, '#332e52');   // wallpaper
+  // a lamp in the corner, and a photo on the wall
+  s += svgDisc(18, 28, 15, 'rgba(255,209,102,.07)') + svgRect(17, 30, 2, 34, '#5a3a24') + svgRect(13, 64, 10, 3, '#5a3a24') + svgRect(12, 22, 12, 8, '#e9b872') + svgRect(14, 20, 8, 2, '#d39a52');
+  s += svgRect(34, 14, 16, 13, '#c98b3a') + svgRect(35, 15, 14, 11, '#6fa8dc') + svgRect(35, 22, 14, 4, '#52b788') + svgRect(40, 18, 3, 4, '#f3efe2');
+  // the carpet, and the TV's light across it
+  s += svgRect(0, 71, 160, 2, '#4a2e1e') + svgRect(0, 73, 160, 27, '#b5652e');
+  let seed = 11;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 70; i++) s += svgRect(Math.floor(rnd() * 160), 74 + Math.floor(rnd() * 26), 1, 1, rnd() < .5 ? '#c97a3c' : '#9a5226');
+  s += svgRect(36, 73, 100, 27, 'rgba(150,180,255,.07)');
+  // the TV: a wooden console with rabbit ears, a speaker grille and two knobs
+  for (let i = 0; i < 9; i++) s += svgRect(97 - i, 15 - i, 1, 1, '#c9cfdf') + svgRect(104 + i, 15 - i, 1, 1, '#c9cfdf');
+  s += svgRect(97, 15, 8, 5, '#3a3550');
+  s += svgRect(66, 20, 86, 62, '#7a4a28') + svgRect(68, 22, 82, 58, '#6a3e20') + svgRect(70, 82, 4, 6, '#4e3320') + svgRect(144, 82, 4, 6, '#4e3320');
+  s += svgRect(72, 25, 60, 44, '#1b1e33') + svgRect(74, 27, 56, 40, '#16224a');
+  s += svgRect(136, 26, 12, 40, '#4e3320');
+  for (let y = 28; y < 66; y += 3) s += svgRect(137, y, 10, 1, '#3a2616');
+  s += svgDisc(142, 72, 2, '#c9cfdf') + svgDisc(142, 77, 2, '#c9cfdf');
+  // on the screen: Monty Silver beside the board
+  s += svgRect(75, 36, 15, 31, 'rgba(255,233,170,.1)') + svgRect(77, 30, 11, 6, 'rgba(255,233,170,.06)');   // his spotlight
+  s += svgSprite(76, 44, .75, HOST, MONTY_PAL);
+  s += svgRect(91, 28, 38, 4, '#ffd166') + svgRect(93, 29, 34, 2, '#e5546a');
+  SURVEY.board.forEach(([id, n], i) => {
+    const y = 33.5 + i * 6.5, open = st.open.includes(id);
+    if (!open) s += svgRect(91, y, 38, 5.5, '#2d4fa3') + svgRect(91, y, 38, .6, '#5b8def') + svgText(110, y + 4.5, 4.5, '#f3efe2', i + 1);
+    else {
+      s += svgRect(91, y, 38, 5.5, st.got.includes(id) ? '#ffd166' : '#c9cfdf');
+      s += `<text x="93" y="${y + 4.2}" font-size="3.7" fill="#1b1e33" style="font-family:var(--font-display)">${esc(words('survey.answer.' + id).toUpperCase())}</text>`;
+      s += `<text x="127.5" y="${y + 4.2}" text-anchor="end" font-size="3.7" fill="#1b1e33" style="font-family:var(--font-display)">${n}</text>`;
+    }
+  });
+  for (let k = 0; k < st.x; k++) s += svgSprite(102 - st.x * 8.5 + k * 17 + 1, 40, 3, CROSS, { x: '#e5546a' });   // the strikes
+  for (let y = 27; y < 67; y += 2) s += svgRect(74, y, 56, 1, 'rgba(0,0,0,.14)');   // scan lines
+  s += svgRect(74, 27, 56, 40, 'rgba(140,170,255,.06)');
+  // Regis, nine years old, from behind: sitting on the carpet, or up on his feet with a hairbrush for a microphone
+  if (!st.done) s += svgSprite(42, 62, 2, KID_SIT, KID_PAL);
+  else s += svgSprite(42, 52, 2, KID_UP, KID_PAL) + svgRect(64, 58, 3, 10, '#5b8def') + svgRect(64, 55, 3, 3, '#f0c3a0') + svgRect(64.5, 50, 2, 5, '#7a4d2c') + svgRect(63, 45, 5, 5, '#e5546a') + svgRect(64, 46, 1, 1, '#f3efe2') + svgRect(66, 47, 1, 1, '#f3efe2') + svgRect(64, 48, 1, 1, '#f3efe2');
+  return svgScene(words(st.done ? 'survey.picture.done' : 'survey.picture'), s);
+}
+
+GAMES.feud = (t, ui) => {
+  const pts = Object.fromEntries(SURVEY.board), ids = SURVEY.board.map(b => b[0]);
+  const order = ids.concat(SURVEY.decoys);
+  for (let i = order.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  const st = { open: [], got: [], tried: [], x: 0, done: false };
+  let strikes = 0, score = 0;
+  const draw = () => drawScene(ui, surveySvg(st), [], () => {});
+  const buttons = () => {
+    ui.controls(`<div class="choices choices--two">${order.map((k, i) =>
+      `<button class="btn btn--alt" type="button" data-k="${k}"${st.tried.includes(k) ? ' disabled' : ''}><span class="num">${i + 1}</span>${esc(words('survey.answer.' + k))}</button>`).join('')}</div><p class="muted">${words('survey.keys')}</p>`);
+    document.querySelectorAll('#controls [data-k]').forEach(b => { b.onclick = () => pick(b.dataset.k); });
+    onKey = e => { const n = +e.key; if (n >= 1 && n <= order.length) pick(order[n - 1]); };
+    focus($('#controls [data-k]:not([disabled])'));
+  };
+  const pick = k => {
+    if (st.tried.includes(k)) return;
+    st.tried.push(k);
+    ui.say(words('survey.ask'));
+    if (pts[k] != null){ st.open.push(k); st.got.push(k); score += pts[k]; st.x = 0; draw(); sayMore($('#dialog'), words('survey.found.' + k, { n: pts[k] })); }
+    else { strikes++; st.x = strikes; draw(); sayMore($('#dialog'), words('survey.wrong.' + k)); }
+    if (st.got.length === ids.length) return end('clear');
+    if (strikes >= SURVEY.strikes) return end('out');
+    buttons();
+  };
+  const end = how => {
+    onKey = null;
+    S.survey = score;
+    ui.controls(`<button class="btn" id="smore" type="button">${words('survey.more')}</button>`);
+    $('#smore').onclick = () => {
+      st.open = ids.slice(); st.x = 0; st.done = true; draw();
+      ui.finish(words('survey.' + how) + ' ' + words('survey.score', { n: score }) + ' ' + words('survey.signoff'));
+    };
+    focus($('#smore'));
+  };
+  draw();
+  ui.say(t.story);
+  ui.controls(`<button class="btn" id="sgo" type="button">${words('survey.start')}</button>`);
+  $('#sgo').onclick = () => { ui.say(words('survey.ask')); buttons(); };
+  focus($('#sgo'));
 };
 
 /* --- The Warm-Up: between FriendScape and The Pilot, Regis at nineteen is the kid with the signs at

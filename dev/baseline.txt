@@ -393,6 +393,40 @@ commercial skip button: Really? | skipad skipad--tr
 commercial skip button: Fine. | skipad skipad--bl
 commercial skipped: The ad cuts off mid-sentence and the TV goes dark. Somewhere behind you, a door creaks open.
 commercial skipped controls: Continue
+survey title: Ask a Hundred
+survey eyebrow: Play along
+survey say: The toy castles fold away, and the rug turns into the living-room carpet. You're nine, sitting much too close to the TV. It's Saturday night, so Monty Silver is on: the show where they ask a hundred people a question, and you guess what they said.
+survey controls: Turn it up
+survey scene: 12345
+survey start: The toy castles fold away, and the rug turns into the living-room carpet. You're nine, sitting much too close to the TV. It's Saturday night, so Monty Silver is on: the show where they ask a hundred people a question, and you guess what they said.
+survey start controls: Turn it up
+survey question: Monty SilverWe asked a hundred people: what makes a good party?
+survey clean friends: Monty SilverWe asked a hundred people: what makes a good party?Monty SilverFriends! The number one answer. 38 people said it, and I bet the rest were thinking it.
+survey clean food: Monty SilverWe asked a hundred people: what makes a good party?Monty SilverFood! 24 people. I'd have said it first, and I've seen my waistline.
+survey clean music: Monty SilverWe asked a hundred people: what makes a good party?Monty SilverMusic! 15 people. Somebody always brings a guitar, and somebody always wishes they hadn't.
+survey clean games: Monty SilverWe asked a hundred people: what makes a good party?Monty SilverGames! 11 people. The kind where everybody gets a turn, I hope.
+survey clean decorations: Monty SilverWe asked a hundred people: what makes a good party?Monty SilverDecorations! 7 people. Paper chains count. They always count.
+survey clean ending: The whole board, turned over, and you got every one. You throw both arms in the air. 95 points. In the living room, nobody is keeping score but you. Then you stand up on the carpet, hold your hairbrush like a microphone, and say his sign-off with him, word for word: "Drive home safe, and be kind to somebody."
+survey clean S.survey: 95
+survey end title: Ask a Hundred
+survey end eyebrow: Play along
+survey end say: The whole board, turned over, and you got every one. You throw both arms in the air. 95 points. In the living room, nobody is keeping score but you. Then you stand up on the carpet, hold your hairbrush like a microphone, and say his sign-off with him, word for word: "Drive home safe, and be kind to somebody."
+survey end controls: Continue
+survey end scene: FRIENDS38FOOD24MUSIC15GAMES11DECORATIONS7
+survey ending controls: Continue
+survey out winning: Monty SilverWe asked a hundred people: what makes a good party?A big red X. "Winning?" Monty shakes his head. "Not one person." You frown at the TV. Winning is the whole point of a party.
+survey out prize: Monty SilverWe asked a hundred people: what makes a good party?A big red X. "A big prize, at a party?" Monty chuckles. "What kind of parties do you go to, son?" He's not talking to you. It feels like he is.
+survey out money: Monty SilverWe asked a hundred people: what makes a good party?A big red X. The studio audience goes "ooh." You decide the hundred people are wrong.
+survey out ending: Three strikes. Monty turns the rest of the board over himself, and there it is, what the hundred people said. 0 points. In the living room, nobody is keeping score but you. Then you stand up on the carpet, hold your hairbrush like a microphone, and say his sign-off with him, word for word: "Drive home safe, and be kind to somebody."
+survey out S.survey: 0
+survey one strike winning: Monty SilverWe asked a hundred people: what makes a good party?A big red X. "Winning?" Monty shakes his head. "Not one person." You frown at the TV. Winning is the whole point of a party.
+survey one strike friends: Monty SilverWe asked a hundred people: what makes a good party?Monty SilverFriends! The number one answer. 38 people said it, and I bet the rest were thinking it.
+survey one strike food: Monty SilverWe asked a hundred people: what makes a good party?Monty SilverFood! 24 people. I'd have said it first, and I've seen my waistline.
+survey one strike music: Monty SilverWe asked a hundred people: what makes a good party?Monty SilverMusic! 15 people. Somebody always brings a guitar, and somebody always wishes they hadn't.
+survey one strike games: Monty SilverWe asked a hundred people: what makes a good party?Monty SilverGames! 11 people. The kind where everybody gets a turn, I hope.
+survey one strike decorations: Monty SilverWe asked a hundred people: what makes a good party?Monty SilverDecorations! 7 people. Paper chains count. They always count.
+survey one strike ending: The whole board, turned over, and you got every one. You throw both arms in the air. 95 points. In the living room, nobody is keeping score but you. Then you stand up on the carpet, hold your hairbrush like a microphone, and say his sign-off with him, word for word: "Drive home safe, and be kind to somebody."
+survey one strike S.survey: 95
 warmup title: The Warm-Up
 warmup eyebrow: The sign kid
 warmup say: A few years on. You're nineteen, in a borrowed blazer, crouched just out of shot at somebody else's game show with an armful of signs. The host is Monty Silver, a legend with silver hair. Your whole job is to tell four hundred people what to feel, and when.

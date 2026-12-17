@@ -105,7 +105,8 @@ async function checkScript(browser){
     TRUCK_HOTS.forEach(h => used.add('truck.' + h.id));                                                  // things to tap in the truck
     SHED_HOTS.forEach(h => h.id !== 'door' && used.add('shed.key.on.' + h.id)); used.add('shed.key.on.goose.awake');   // the shed's key, tried on the wrong thing
     RERUN.diffs.forEach(d => used.add('rerun.found.' + d.id)); used.add('rerun.found.audience.fan'); ['first', 'last'].forEach(k => { used.add('rerun.keep.' + k).add('rerun.kept.' + k).add('ending.tape.' + k).add('credits.tape.' + k); }); ['yeti.met', 'yeti.stranger', 'goose.bit', 'goose.slept', 'tim.keep', 'tim.take', 'window', 'window.jaguar', 'shelf', 'shelf.tape', 'cat', 'pigeon', 'snowman', 'spirit', 'drawing', 'pie', 'chair'].forEach(k => used.add('ending.at.' + k)); ['warmup', 'stash', 'detours'].forEach(k => used.add('credits.blooper.' + k).add('credits.blooper.' + k + '.one'));                                         // The Rerun, by what changed
-    WARMUP.signs.forEach(k => ['right.', 'wrong.'].forEach(w => used.add('warmup.' + w + k)));          // The Warm-Up, by the sign you held up
+    WARMUP.signs.forEach(k => ['right.', 'wrong.'].forEach(w => used.add('warmup.' + w + k)));
+    SURVEY.board.forEach(([k]) => used.add('survey.answer.' + k).add('survey.found.' + k)); SURVEY.decoys.forEach(k => used.add('survey.answer.' + k).add('survey.wrong.' + k)); ['clear', 'out', 'picture', 'picture.done'].forEach(k => used.add('survey.' + k));   // Ask a Hundred          // The Warm-Up, by the sign you held up
     ['read', 'learn'].forEach(k => used.add('pilot.signs.' + k));                                         // The Pilot, after The Warm-Up
     MATCH.prizes.forEach(id => ['', 'name.'].forEach(k => used.add('bigboard.' + k + id)));             // the Big Board's prizes
     ['cat', 'pigeon', 'boy'].forEach(w => { ['fall.', 'picture.', 'saved.'].forEach(k => used.add('ledge.' + k + w)); used.add('credits.stunts.' + w); });   // Both Hands, by who fell
@@ -211,6 +212,12 @@ const PLAYERS = {
       if (await p.$('#wmore')) await p.click('#wmore');
       else await p.click(`#controls [data-k=${cues[at++]}]`);
     }
+  },
+  async feud(g){                                    // Ask a Hundred: every answer on the board, top to bottom
+    const p = g.page;
+    await p.click('#sgo');
+    for (const id of await p.evaluate(() => SURVEY.board.map(b => b[0]))) await p.click(`#controls [data-k=${id}]`);
+    await p.click('#smore');
   },
   async diff(g){                                    // The Rerun: one miss, then every difference in turn
     const p = g.page;

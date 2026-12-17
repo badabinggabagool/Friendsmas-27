@@ -599,6 +599,45 @@ nogl: This room needs 3D graphics, and this browser has them turned off.
 skip: Skip ahead
 skipped: You skip the castle battle. The kid looks relieved.
 
+[survey]
+# Between the Playroom and FriendScape: Regis at nine, on the living-room carpet, playing along with
+# Monty Silver's survey show on TV (the same Monty as in The Warm-Up). Monty asks his question ("ask");
+# the board hides five answers, and you guess from eight. How many people said each one is in
+# SURVEY in index.html, and {n} in a "found." line is that number. The three nobody said each have
+# a "wrong." line and are a strike; after three, Monty turns the rest of the board over himself.
+# The picture is drawn by surveySvg() in index.html; "picture" and "picture.done" describe it.
+kind: Play along
+title: Ask a Hundred
+story: The toy castles fold away, and the rug turns into the living-room carpet. You're nine, sitting much too close to the TV. It's Saturday night, so Monty Silver is on: the show where they ask a hundred people a question, and you guess what they said.
+start: Turn it up
+more: ...
+ask: monty: We asked a hundred people: what makes a good party?
+keys: Guess: tap an answer, or press 1 to 8.
+# The five on the board, top to bottom, then the three nobody said.
+answer.friends: Friends
+answer.food: Food
+answer.music: Music
+answer.games: Games
+answer.decorations: Decorations
+answer.winning: Winning
+answer.prize: A big prize
+answer.money: Money
+found.friends: monty: Friends! The number one answer. {n} people said it, and I bet the rest were thinking it.
+found.food: monty: Food! {n} people. I'd have said it first, and I've seen my waistline.
+found.music: monty: Music! {n} people. Somebody always brings a guitar, and somebody always wishes they hadn't.
+found.games: monty: Games! {n} people. The kind where everybody gets a turn, I hope.
+found.decorations: monty: Decorations! {n} people. Paper chains count. They always count.
+wrong.winning: A big red X. "Winning?" Monty shakes his head. "Not one person." You frown at the TV. Winning is the whole point of a party.
+wrong.prize: A big red X. "A big prize, at a party?" Monty chuckles. "What kind of parties do you go to, son?" He's not talking to you. It feels like he is.
+wrong.money: A big red X. The studio audience goes "ooh." You decide the hundred people are wrong.
+# How it ends: "clear" if you found all five, "out" after three strikes. Then "score", then "signoff".
+clear: The whole board, turned over, and you got every one. You throw both arms in the air.
+out: Three strikes. Monty turns the rest of the board over himself, and there it is, what the hundred people said.
+score: {n} points. In the living room, nobody is keeping score but you.
+signoff: Then you stand up on the carpet, hold your hairbrush like a microphone, and say his sign-off with him, word for word: "Drive home safe, and be kind to somebody."
+picture: A living room at night. A kid in striped pajamas sits on the carpet much too close to a wooden TV set, where Monty Silver stands beside a board of five answers
+picture.done: A living room at night. A kid in striped pajamas stands in front of a wooden TV set, holding up a hairbrush like a microphone
+
 [mmo]
 # Right after the Playroom: a memory from Regis's teens, up too late on an old online game, the
 # way they looked around 2005: blocky people, a black sky and yellow words over everybody's

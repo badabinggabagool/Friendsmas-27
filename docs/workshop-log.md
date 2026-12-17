@@ -986,3 +986,20 @@ night too, and this way they get a laugh instead of a scolding.
 
 **How to change it.** The `bloopers` and `blooper.` lines in `[credits]` of script.js. The Stash
 now counts snowballs in `S.snowballs`.
+
+## Round 66: new room, Ask a Hundred
+
+**What changed.** A new room between the Playroom and FriendScape. Regis is nine, on the
+living-room carpet, much too close to the TV, playing along with Monty Silver's survey show:
+"We asked a hundred people: what makes a good party?" Five answers hide on the board (Friends,
+Food, Music, Games, Decorations) and you guess from eight. The other three are Winning, A big
+prize and Money, and nobody said any of them; each is a strike and a big red X. Three strikes and
+Monty turns the rest over himself. Either way, the kid stands up at the end, holds his hairbrush
+like a microphone and says Monty's sign-off with him.
+
+**Why.** It's a game show the whole room can shout answers at, which suits a party. It also sets
+up the whole night: the wrong answers are exactly what grown-up Regis spent his life chasing, and
+the sign-off is the one he hears in person ten years later in The Warm-Up.
+
+**How to change it.** The words are in `[survey]` in script.js. The answers' numbers and which
+ones are on the board are in `SURVEY` in index.html; the picture is `surveySvg()`.

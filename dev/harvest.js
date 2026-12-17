@@ -211,6 +211,25 @@ module.exports = async function harvest(browser, file) {
     rec('commercial skipped', await dlg()); rec('commercial skipped controls', await ctl());
     await p.evaluate(() => { COMMERCIAL.skipAfter = 5; });
   });
+  await section('survey', async () => {
+    // Ask a Hundred: the whole board in order, then three strikes first, then one strike and the rest
+    const board = await p.evaluate(() => SURVEY.board.map(b => b[0])), decoys = await p.evaluate(() => SURVEY.decoys);
+    const play = async (name, picks) => {
+      await jump('survey'); if (name === 'clean') { await snap('survey'); rec('survey start', await dlg()); rec('survey start controls', await ctl()); }
+      await p.click('#sgo');
+      if (name === 'clean') rec('survey question', await dlg());
+      for (const k of picks){
+        if (!(await p.$(`#controls [data-k=${k}]`))) break;
+        await p.click(`#controls [data-k=${k}]`); rec(`survey ${name} ${k}`, await dlg());
+      }
+      await p.click('#smore'); rec(`survey ${name} ending`, await dlg()); rec(`survey ${name} S.survey`, await p.evaluate(() => S.survey));
+      if (name === 'clean') { await snap('survey end'); rec('survey ending controls', await ctl()); }
+    };
+    await play('clean', board);
+    await play('out', decoys.concat(board));
+    await play('one strike', [decoys[0]].concat(board));
+  });
+
   await section('warmup', async () => {
     // The Warm-Up: every sign right, then every sign wrong, then a mixed show for the middle ending
     const cues = await p.evaluate(() => wordList('warmup.cue')), signs = await p.evaluate(() => WARMUP.signs);
