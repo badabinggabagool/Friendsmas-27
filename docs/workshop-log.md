@@ -854,3 +854,17 @@ turned out.
 
 **How to change it.** `monty` in `finaleHead()`, and the line that adds him to the row in
 `finaleSvg()`, in index.html. No words changed.
+
+## Round 56: the key on the wrong thing
+
+**What changed.** In the shed, hold up the brass key and tap something that isn't the door, and you
+get a line instead of the thing's usual one. The window: the man in the glass tries his key on
+you. The brass plate: the key doesn't fit your own name. The crate isn't locked; it's a crate. The
+rug: you put the key back out of habit. The goose has two, asleep and after it bites. The key
+stays held up, so the door is still one tap away.
+
+**Why.** Trying the key on everything is the first thing anybody does in a point-and-click room.
+Before, the game quietly ignored that it was in your hand.
+
+**How to change it.** The `key.on.` lines in `[shed]` in script.js. The check is one line at the
+top of `tap` in `GAMES.shed`, in index.html.

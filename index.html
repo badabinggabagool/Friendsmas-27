@@ -2267,6 +2267,7 @@ GAMES.shed = (t, ui) => {
   const tap = id => {
     if (r.done) return;
     if (id === 'peek') return peekTap(ui, 'shed', draw);
+    if (r.held && id !== 'door') return ui.say(words('shed.key.on.' + (id === 'goose' && r.goose ? 'goose.awake' : id)));   // the key, tried on the wrong thing
     if (id === 'window') return ui.say(words('shed.window'));
     if (id === 'plate') return ui.say(words('shed.plate'));
     if (id === 'crate'){

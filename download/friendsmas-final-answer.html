@@ -801,6 +801,14 @@ key: Brass key
 key.ready: (ready)
 key.up: You hold up the key. Tap what you want to use it on.
 key.down: You put the key away.
+# The key, held up and tapped on something that isn't the door. "goose" is while it's still asleep,
+# "goose.awake" once it has bitten you.
+key.on.window: You try the key on the window. The man in the glass tries his key on you. Neither of you gets anywhere.
+key.on.plate: The key doesn't fit your own name. That feels like it means something.
+key.on.crate: The crate isn't locked. It's a crate.
+key.on.rug: Out of habit, you slide the key back under the rug. Then you take it out again.
+key.on.goose: You dangle the key over the sleeping goose. One eye opens, looks at the key, looks at you, and closes again.
+key.on.goose.awake: You show the goose the key. The goose shows you its beak. You call it even.
 # What each thing says when tapped. ".again" lines are for the second tap.
 window: Your reflection in the glass. Gold tie, perfect hair. Still got it.
 # The boy in the red coat, peeking in at the window (only if you tap his face; see PEEK in index.html).
@@ -3671,6 +3679,7 @@ GAMES.shed = (t, ui) => {
   const tap = id => {
     if (r.done) return;
     if (id === 'peek') return peekTap(ui, 'shed', draw);
+    if (r.held && id !== 'door') return ui.say(words('shed.key.on.' + (id === 'goose' && r.goose ? 'goose.awake' : id)));   // the key, tried on the wrong thing
     if (id === 'window') return ui.say(words('shed.window'));
     if (id === 'plate') return ui.say(words('shed.plate'));
     if (id === 'crate'){

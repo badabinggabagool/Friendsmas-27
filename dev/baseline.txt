@@ -85,9 +85,15 @@ shed hand: In handBrass key
 shed hud: Jingle bell
 shed key up: You hold up the key. Tap what you want to use it on.
 shed hand2: In handBrass key (ready)
+shed key on tap window: You try the key on the window. The man in the glass tries his key on you. Neither of you gets anywhere.
+shed key on tap plate: The key doesn't fit your own name. That feels like it means something.
+shed key on tap crate: The crate isn't locked. It's a crate.
+shed key on tap rug: Out of habit, you slide the key back under the rug. Then you take it out again.
+shed key on tap goose: You dangle the key over the sleeping goose. One eye opens, looks at the key, looks at you, and closes again.
 shed key down: You put the key away.
 shed tap goose: HONK! The guard goose wakes up and bites.
 shed tap goose: The goose stares at you. It will let this slide. Once.
+shed key on awake tap goose: You show the goose the key. The goose shows you its beak. You call it even.
 shed tap plate: A brass plate over the door, polished, with your name on it. Somebody keeps it shiny. It isn't you.
 shed tap peek: Behind your reflection, for half a second, there is a small face in a glowing red coat, looking in. You blink. Just the moon.
 shed peek gone: true

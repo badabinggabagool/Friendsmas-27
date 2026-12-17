@@ -79,8 +79,10 @@ module.exports = async function harvest(browser, file) {
     for (const id of ['window', 'door', 'crate', 'crate', 'rug', 'rug', 'door']) await tap(id, 'shed');
     rec('shed hand', await ctl()); await hud('shed');
     await p.click('#keybtn'); rec('shed key up', await dlg()); rec('shed hand2', await ctl());
+    for (const id of ['window', 'plate', 'crate', 'rug', 'goose']) await tap(id, 'shed key on');   // the key, tried on the wrong things
     await p.click('#keybtn'); rec('shed key down', await dlg());
     await tap('goose', 'shed'); await tap('goose', 'shed');
+    await p.click('#keybtn'); await tap('goose', 'shed key on awake'); await p.click('#keybtn');
     await tap('plate', 'shed');
     await tap('peek', 'shed'); rec('shed peek gone', String(!(await p.$('[data-hot=peek]'))));
     await p.click('#keybtn'); await tap('door', 'shed'); rec('shed end', await ctl());
