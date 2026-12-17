@@ -829,3 +829,16 @@ slide over to you in the corner, just like the line says. The audience's laughte
 the picture didn't give.
 
 **How to change it.** `warmupSvg()` in index.html. No words changed.
+
+## Round 54: the sign in the vault
+
+**What changed.** The vault now has the APPLAUSE sign from The Warm-Up, propped against the wall on
+its stick next to the pizza-box wheel. Tap it: "The APPLAUSE sign from Monty Silver's show, the
+night you were nineteen. You took it home on your last night as the sign kid. You never once needed
+it again." Like the wheel and the trophy, it isn't one of the three memories.
+
+**Why.** The vault keeps one thing from each part of his career: the wheel from his first show,
+the trophy from his thousandth. Now it has something from before he was a host at all.
+
+**How to change it.** `sign` in `[vault]` in script.js. The sign is drawn in `vaultSvg()`, and its
+tap area is in `VAULT_HOTS`, in index.html.
