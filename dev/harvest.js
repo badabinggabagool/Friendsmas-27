@@ -138,6 +138,7 @@ module.exports = async function harvest(browser, file) {
   for (const id of ['kitchen', 'cave', 'roof', 'waiting', 'party', 'laundro']) {
     await section(id, async () => {
       await jump(id); await snap(id);
+      if (id === 'waiting') rec('waiting room, the ticket goes in the bag', await p.evaluate(() => S.items.join(', ')));
       if (await p.$('#back')) { await p.click('#back'); rec(id + ' back', await dlg()); rec(id + ' back controls', await ctl()); await tap(id, id + ' crossed'); }
     });
   }
@@ -223,6 +224,10 @@ module.exports = async function harvest(browser, file) {
       for (let i = 0; i < 4; i++) await p.click('#more');   // the story, three talk lines, then his line
       rec('finale caught peeking ' + n, await dlg());
     }
+    // with the Waiting Room's ticket in the bag, the host calls its number just before the question
+    await jump('finale'); await p.evaluate(() => { S.items = ['ticket']; show(); });
+    for (let i = 0; i < 4; i++) await p.click('#more');   // the story, then three talk lines
+    for (let k = 1; k <= 3; k++) { rec('finale ticket called ' + k, await dlg()); await p.click('#more'); }
     for (const [n, buddy] of [[2, 'pigeon'], [3, '']]) {
       await jump('finale', { buddy }); await p.evaluate(m => { S.mmo = m; }, buddy ? 'take' : 'keep'); await talked();
       await p.click('[data-life=audience]'); rec('finale audience ' + (buddy || 'none') + ', FriendScape ' + (buddy ? 'take' : 'keep'), await dlg());

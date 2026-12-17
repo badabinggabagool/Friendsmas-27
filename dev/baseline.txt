@@ -59,13 +59,13 @@ snowfort shot: One snowman down! Next fruitcake.
 snowfort win, 2 spare, bag empty: The last snowman falls apart, and the fort is yours. One of them leaves behind a lucky mitten. You still have 2 fruitcakes. Nobody wants them.RegisMotherfuckers, where's my money?
 snowfort win hud: Lucky mitten
 snowfort win, 1 spare, bag all: The last snowman falls apart, and the fort is yours. You still have one fruitcake. Nobody wants it.RegisMotherfuckers, where's my money?
-snowfort win hud: Lucky mitten | Lucky coin | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
+snowfort win hud: Lucky mitten | Lucky coin | Jingle bell | Faint memory | Golden monkey statue | Blue party hat | Ticket 9,412
 snowfort win, 0 spare, bag all: The last snowman falls apart, and the fort is yours.RegisMotherfuckers, where's my money?
-snowfort win hud: Lucky mitten | Lucky coin | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
+snowfort win hud: Lucky mitten | Lucky coin | Jingle bell | Faint memory | Golden monkey statue | Blue party hat | Ticket 9,412
 snowfort lose, 0 spare, bag empty: Out of fruitcakes. The snowmen climb out and pelt you with snowballs until you leave.RegisMotherfuckers, where's my money?
 snowfort lose hud: 
 snowfort lose, 0 spare, bag all: Out of fruitcakes. The snowmen climb out and pelt you with snowballs until you leave.RegisMotherfuckers, where's my money?
-snowfort lose hud: Lucky mitten | Lucky coin | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
+snowfort lose hud: Lucky mitten | Lucky coin | Jingle bell | Faint memory | Golden monkey statue | Blue party hat | Ticket 9,412
 shed title: Regis's Shed
 shed eyebrow: Point and click
 shed say: Past the fort stands a shed with your name over the door. You don't remember it. The back door is locked, and something is asleep in the corner. Tap around to search.
@@ -230,6 +230,7 @@ waiting eyebrow: Portal
 waiting say: A beige waiting room full of snowmen holding paper tickets. The sign says NOW SERVING 4. You take a ticket: 9,412. The service window says BACK IN 5 MINUTES, and the note is laminated.
 waiting controls: Step back through the portal
 waiting scene: NOW SERVING4
+waiting room, the ticket goes in the bag: ticket
 waiting back: Dead end. Its rune stone is crossed out now. Try another.
 waiting back controls: Tap a rune stone to tune the portal.Dead end, crossed out: The Waiting Room.
 waiting crossed tap waiting: Crossed out. The Waiting Room was a dead end. There is nothing in there for you.
@@ -513,6 +514,9 @@ finale caught peeking 1: The Christmas SpiritBefore we begin. You caught me peek
 finale caught peeking 2: The Christmas SpiritBefore we begin. You caught me peeking twice tonight. Most contestants never look up.
 finale caught peeking 3: The Christmas SpiritBefore we begin. You caught me peeking three times tonight. You were looking for me, weren't you?
 finale caught peeking 4: The Christmas SpiritBefore we begin. The window, the fire escape, the ring, the boxes. You found me every single time. Nobody has ever done that.
+finale ticket called 1: The Christmas SpiritOh, and one more thing. Now serving ticket number 9,412.
+finale ticket called 2: RegisThat's me. I've been holding this all night.
+finale ticket called 3: The Christmas SpiritThank you for waiting.
 finale audience pigeon, FriendScape take: The house lights come up. The audience is everyone you met tonight: the snowman bouncer, a yeti in pajamas, three snowmen from the fort, and the goose, who is still mad at you. They vote. The pigeon votes twice. Nobody stops him. In the middle of the row sits a kid you only half remember. He votes, and waves at you anyway.16%23%34%487%What do you want?Room, it's your turn. Shout out your answer!
 finale reveal: The Christmas SpiritTo win. You did win, you know. Most years. Go on, open your envelope.1The money2To win, for once3My show back4A seat at the table
 finale card: You tear open the gold envelope marked GRAND PRIZE. There is no money inside. Just a folded place card, the kind that sits on a plate at a long table, with your name on it in crayon. You turn it over twice, looking for a number. There isn't one.The Christmas SpiritCongratulations. You're going home with a seat at the table. The studio lights go down one by one, until all that is left is the light under a door you know.
@@ -520,10 +524,10 @@ finale audience none, FriendScape keep: The house lights come up. The audience i
 finale reveal: The Christmas SpiritYour show. I don't think it was ever the show you missed. Go on, open your envelope.1The money2To win, for once3My show back4A seat at the table
 finale card: You tear open the gold envelope marked GRAND PRIZE. There is no money inside. Just a folded place card, the kind that sits on a plate at a long table, with your name on it in crayon. You turn it over twice, looking for a number. There isn't one.The Christmas SpiritCongratulations. You're going home with a seat at the table. The studio lights go down one by one, until all that is left is the light under a door you know.
 ending pigeon: The end Final answer You carry the place card to the friends' door and knock. Somebody reads your name on it, and pulls up a chair for you. You are the one who wanted a seat at the table, and now you have it. The pigeon deals everyone in. Play againRoll the credits
-ending hud: Lucky mitten | Lucky coin | Jingle bell | Faint memory | Golden monkey statue | Blue party hat
+ending hud: Lucky mitten | Lucky coin | Jingle bell | Faint memory | Golden monkey statue | Blue party hat | Ticket 9,412
 ending: The end Final answer You carry the place card to the friends' door and knock. Somebody reads your name on it, and pulls up a chair for you. You are the one who wanted a seat at the table, and now you have it. Play againRoll the credits
-credits, bag all: Tonight's show Final Answer StarringRegisas the contestantThe Christmas Spiritas the hostJoyon the rooftop, and on the phone WithThe Snowman Bouncerat the ropeThree snowmenat the fortThe goosestill mad at youA yetiin pajamasThe jaguarwho saw everythingThe golden monkey statueas itself Special thanksThe studio audienceeveryone you met tonight See you next Friendsmas. BackPlay again
-credits, cat, the Jackpot King, newbie kept the hat, 2 peeks: Tonight's show Final Answer StarringRegisas the contestantThe Christmas Spiritas the hostJoyon the rooftop, and on the phone WithThe Snowman Bouncerat the ropeThree snowmenat the fortThe goosestill mad at youA yetiin pajamasThe alley catas your plus-oneThe Jackpot Kingand his very firm handshakeThe jaguarwho saw everythingThe golden monkey statueas itselfA newbie in a blue party hatas your biggest fan Special thanksEveryone on the couch who spotted the boy in the red coat2 of 4The studio audienceeveryone you met tonight See you next Friendsmas. BackPlay again
+credits, bag all: Tonight's show Final Answer StarringRegisas the contestantThe Christmas Spiritas the hostJoyon the rooftop, and on the phone WithThe Snowman Bouncerat the ropeThree snowmenat the fortThe goosestill mad at youA yetiin pajamasThe jaguarwho saw everythingThe golden monkey statueas itselfThe snowmen in the waiting roomstill waiting Special thanksThe studio audienceeveryone you met tonight See you next Friendsmas. BackPlay again
+credits, cat, the Jackpot King, newbie kept the hat, 2 peeks: Tonight's show Final Answer StarringRegisas the contestantThe Christmas Spiritas the hostJoyon the rooftop, and on the phone WithThe Snowman Bouncerat the ropeThree snowmenat the fortThe goosestill mad at youA yetiin pajamasThe alley catas your plus-oneThe Jackpot Kingand his very firm handshakeThe jaguarwho saw everythingThe golden monkey statueas itselfThe snowmen in the waiting roomstill waitingA newbie in a blue party hatas your biggest fan Special thanksEveryone on the couch who spotted the boy in the red coat2 of 4The studio audienceeveryone you met tonight See you next Friendsmas. BackPlay again
 credits back: Final answer
 mmo title: FriendScape
 mmo eyebrow: Old online game

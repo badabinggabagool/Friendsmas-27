@@ -583,6 +583,7 @@ const HEART = ['.rr.rr.','rrrrrrr','rrrrrrr','.rrrrr.','..rrr..','...r...'];
 const KEY = ['.yyy.....','y...yyyyy','y...y.y.y','.yyy.....'];
 const BELL = ['...k...','..yyy..','.ywyyy.','.ywyyy.','.yyyyy.','yyyyyyy','...o...'];
 const MITTEN = ['..rrrr.','.rrrrrr','.rrrrrr','rrrrrrr','rrrrrrr','.rrrrrr','.wwwwww','.wwwwww'];
+const TICKET = ['wwwwwwwww','wrrwkkkkw','wwwwwwwww','wrrwkkwkw','wwwwwwwww'];   // a paper ticket from the Waiting Room
 const PRIZE = ['yyyyyyyyyyyy','ycyyyyyyyycy','yyccyyyyccyy','yyyyccccyyyy','yyyyyrryyyyy','yyyyyrryyyyy','yyyyyyyyyyyy','cccccccccccc'];   // the gold GRAND PRIZE envelope, with a red seal
 /* A puff of grey smoke: what Regis faded into at the end of last year's game. */
 const SMOKE = ['.....bbb....','...bbwwbb...','..bwwbbwwb..','.bwbbggbbwb.','bwbggttggbwb','.bggttttggb.','..gtt..ttg..','...t....t...'];
@@ -666,7 +667,8 @@ const ITEMS = {
   bell:   { name: words('items.bell'), hint: words('items.bell.hint'), rows: BELL },
   memory: { name: words('items.memory'), hint: words('items.memory.hint'), rows: SPARK },
   monkey: { name: words('items.monkey'), hint: words('items.monkey.hint'), rows: MONKEY },
-  partyhat: { name: words('items.partyhat'), hint: words('items.partyhat.hint'), rows: PARTY_HAT }
+  partyhat: { name: words('items.partyhat'), hint: words('items.partyhat.hint'), rows: PARTY_HAT },
+  ticket: { name: words('items.ticket'), hint: words('items.ticket.hint'), rows: TICKET }
 };
 
 function spriteCells(rows, pal){
@@ -871,6 +873,7 @@ function screenCredits(){
     .concat({ king: [words('credits.king')], drink: [words('credits.drink')] }[S.truck] || [])
     .concat(words('credits.jaguar'))
     .concat(S.items.includes('monkey') ? [words('credits.monkey')] : [])
+    .concat(S.items.includes('ticket') ? [words('credits.waiting')] : [])
     .concat({ keep: [words('credits.tim.keep')], take: [words('credits.tim.take')] }[S.mmo] || []);
   const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(words('credits.audience'));
   stage.className = 'stage stage--card';
@@ -2020,6 +2023,7 @@ GAMES.portal = (t, ui) => {
     drawScene(ui, d.svg(), [], () => {});                 // the place's picture, with nothing in it to tap
     if (!d.dead) return leave(ui, d.look);                 // a real place: one look, and on with its star shard
     S.detours++;                                           // a dead end: one look, then back to pick another rune
+    if (d.item && !S.items.includes(d.item)){ S.items.push(d.item); renderHud(); }   // the one thing a dead end gives you
     ui.say(d.look);
     ui.controls(`<button class="btn btn--alt" id="back">${words('places.back')}</button>`);
     const back = $('#back');
@@ -2070,7 +2074,7 @@ const PENGUIN = [
 
 Object.assign(DEST, {
   waiting: {
-    dead: true, rune: 'Hourglass rune stone', x: 30, y: 80,
+    dead: true, item: 'ticket', rune: 'Hourglass rune stone', x: 30, y: 80,   // you leave with a ticket, and the Finale calls its number
     glyph: ['xxxxx', '.xxx.', '..x..', '.xxx.', 'xxxxx'], colors: ['#6b6243', '#d9c98f', '#f3efe2'],
     svg: () => {
       let s = svgRect(0, 0, 160, 64, '#cdbf9c') + svgRect(0, 0, 160, 5, '#b3a583') + svgRect(0, 42, 160, 2, '#b3a583') + svgRect(0, 44, 160, 20, '#c2b48f');
@@ -3388,6 +3392,7 @@ GAMES.finale = (t, ui) => {
   const talk = SCRIPT.lines['finale.talk'] ? wordList('finale.talk') : [];
   const peeks = (S.peeked || []).length;   // how many times you caught the boy peeking tonight
   if (peeks && talk.length) talk.splice(talk.length - 1, 0, wordAt('finale.seen', peeks - 1));
+  if (S.items.includes('ticket') && talk.length) talk.splice(talk.length - 1, 0, ...wordList('finale.ticket'));   // your number, called at last
   let said = 0, waiting = null;
   const box = () => $('#dialog');
 

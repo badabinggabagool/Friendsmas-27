@@ -88,6 +88,8 @@ monkey: Golden monkey statue
 monkey.hint: Taken from an altar deep in the jungle
 partyhat: Blue party hat
 partyhat.hint: The rarest hat in an old online game
+ticket: Ticket 9,412
+ticket.hint: From the waiting room behind the portal. Hold on to it
 
 [previously]
 # PLACEHOLDER. The game opens with it, right after Start: a recap of last year's
@@ -376,7 +378,8 @@ tease: The portal goes deep violet. You see stars, and a long way down.
 look: A snowy rooftop under a huge moon, big, round and gold, like a prize coin. You checked. It isn't one. A chest in the snow bites your finger, then pops open anyway. Inside is a star shard, cold as the sky.
 
 [waiting]
-# Dead end, behind the hourglass rune stone: one look, then back out to pick another rune.
+# Dead end, behind the hourglass rune stone: one look, then back out to pick another rune. You keep
+# the ticket you take here ([items] ticket), and the Finale calls its number ([finale] ticket).
 title: The Waiting Room
 tease: The portal turns the color of old paper. You hear a number being called. It is not yours.
 look: A beige waiting room full of snowmen holding paper tickets. The sign says NOW SERVING 4. You take a ticket: 9,412. The service window says BACK IN 5 MINUTES, and the note is laminated.
@@ -784,6 +787,11 @@ seen: spirit: Before we begin. You caught me peeking once tonight. Most contesta
 seen: spirit: Before we begin. You caught me peeking twice tonight. Most contestants never look up.
 seen: spirit: Before we begin. You caught me peeking three times tonight. You were looking for me, weren't you?
 seen: spirit: Before we begin. The window, the fire escape, the ring, the boxes. You found me every single time. Nobody has ever done that.
+# Said just before the last talk line, only if you picked up the ticket in the Waiting Room behind
+# the portal (one tap each, in order).
+ticket: spirit: Oh, and one more thing. Now serving ticket number 9,412.
+ticket: regis: That's me. I've been holding this all night.
+ticket: spirit: Thank you for waiting.
 question: What do you want?
 option: The money
 option: To win, for once
@@ -878,6 +886,8 @@ king: The Jackpot King | and his very firm handshake
 drink: A dancer | and her drink
 jaguar: The jaguar | who saw everything
 monkey: The golden monkey statue | as itself
+# Only if you took a ticket in the Waiting Room.
+waiting: The snowmen in the waiting room | still waiting
 # Only for how FriendScape ended.
 tim.keep: A newbie in a blue party hat | as your biggest fan
 tim.take: A newbie | as himself

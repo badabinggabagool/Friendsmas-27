@@ -225,3 +225,19 @@ next to you makes the choice feel like it counted.
 
 **How to change it.** The `buddySvg({...})` call near the end of `truckSvg()`, `hubSvg()` and
 `vaultSvg()`: each gives the spot and size for the cat and for the pigeon.
+
+## Round 13: your number is called (Dec 17, 2026)
+
+**What changed.** In the Waiting Room behind the portal, the ticket Regis takes (number 9,412) now
+goes in his bag. If he still has it at the Finale, the Christmas Spirit stops just before the
+question: "Now serving ticket number 9,412." Regis: "That's me. I've been holding this all night."
+The Spirit: "Thank you for waiting." The credits then thank the snowmen in the waiting room, who
+are still waiting.
+
+**Why.** The dead ends behind the portal were jokes with nothing to take away. This one now pays
+off at the very end, and it lands on the night's theme: Regis has been waiting a long time for
+his turn.
+
+**How to change it.** `[items]` ticket and ticket.hint, `[finale]` ticket (one line per tap, in
+order), and `[credits]` waiting. The `item: 'ticket'` on the Waiting Room in `DEST` is what puts it
+in the bag.
