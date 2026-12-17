@@ -1241,3 +1241,11 @@ table of people looking at him, which sets up the drawing of the table in the Va
 
 **How to change it.** The `at.` lines in `[survey]` of script.js; the spots are `SURVEY.hots`, and
 the drawing is drawn in `surveySvg()`.
+
+## Round 87: he picked the desk
+
+**Why.** The crayon drawing on the living-room carpet in Ask a Hundred (a man behind a desk, a
+long table of people, and a boy who "hasn't decided yet which one is you") now gets its answer
+in the Vault: after Ask a Hundred, the drawing of the table there adds that he picked the desk.
+
+**How to change it.** `drawing.kid` in `[vault]` of script.js.

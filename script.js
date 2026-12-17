@@ -1183,6 +1183,8 @@ status: Tap around the room. Memories stirring: {n} of 3
 status.done: All three memories are stirring. The mirror is waiting under its sheet.
 tie: A spare gold tie on a hook, still in its dry-cleaning bag from the studio.
 drawing: A crayon drawing of the Friendsmas table. Every chair has a name on it. At the end is one extra chair, pushed back from the table, with no name at all. You've seen it before, scrawled on a wall in the maze, at about the height of a small boy.
+# Only after Ask a Hundred, added to the end of "drawing".
+drawing.kid: You used to draw tables like this on the living-room carpet when you were nine, back when you hadn't decided which one was you. You picked the desk.
 recipe: A cue card from last Friendsmas. It says "And the grand prize goes to..." The rest is scorched.
 # After Five Minutes to Air, this is added to "recipe".
 recipe.cue: It's the same handwriting as the six cards you dropped down the basement stairs, only neater. You never dropped a card again.

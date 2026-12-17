@@ -419,7 +419,7 @@ module.exports = async function harvest(browser, file) {
   for (const [n, buddy] of [[1, ''], [2, 'cat'], [3, 'pigeon']]) {
     await section('vault' + n, async () => {
       await jump('vault', { buddy }); await snap('vault');
-      if (n === 1) { await p.evaluate(() => { S.storm = 0; show(); }); rec('vault picture after the blizzard', await p.evaluate(() => document.querySelector('.roomwrap svg').getAttribute('aria-label'))); await tap('photo', 'vault'); await p.evaluate(() => { S.storm = null; show(); }); await tap('peek', 'vault'); await tap('wheel', 'vault'); await tap('trophy', 'vault'); await tap('sign', 'vault'); rec('vault status after the wheel, trophy and sign', await ctl()); }
+      if (n === 1) { await p.evaluate(() => { S.storm = 0; show(); }); rec('vault picture after the blizzard', await p.evaluate(() => document.querySelector('.roomwrap svg').getAttribute('aria-label'))); await tap('photo', 'vault'); await p.evaluate(() => { S.storm = null; S.survey = 38; show(); }); await p.click('[data-hot=drawing]'); rec('vault drawing after Ask a Hundred', await dlg()); await p.evaluate(() => { S.survey = null; show(); }); await tap('peek', 'vault'); await tap('wheel', 'vault'); await tap('trophy', 'vault'); await tap('sign', 'vault'); rec('vault status after the wheel, trophy and sign', await ctl()); }
       for (const id of ['mirror', 'scarf', 'drawing', 'boxes', 'recipe']) { await tap(id, 'vault'); rec('vault status', await ctl()); }
       await tap('mirror', 'vault'); rec('vault remember', await ctl());
       await p.click('#remember');

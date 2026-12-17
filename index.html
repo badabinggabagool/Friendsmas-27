@@ -4350,7 +4350,7 @@ GAMES.vault = (t, ui) => {
     if (id === 'peek') return v.stage === 'look' ? peekTap(ui, 'vault', draw) : null;
     if (v.stage !== 'look') return;
     if (id === 'scarf') return note('scarf', words('vault.tie'));
-    if (id === 'drawing') return note('drawing', words('vault.drawing'));
+    if (id === 'drawing') return note('drawing', words('vault.drawing') + (S.survey != null ? ' ' + words('vault.drawing.kid') : ''));   // after Ask a Hundred: the drawings on the carpet
     if (id === 'recipe') return note('recipe', words('vault.recipe') + (S.cue != null ? ' ' + words('vault.recipe.cue') : ''));   // after Five Minutes to Air: the same handwriting
     if (id === 'boxes') return ui.say(words('vault.boxes'));
     if (id === 'wheel') return ui.say(words('vault.wheel'));     // from The Pilot; not one of the three memories
