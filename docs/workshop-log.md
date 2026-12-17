@@ -1022,7 +1022,7 @@ knows about the first.
 the card adds one more line: he thinks of the top answer on that Saturday-night board, friends,
 thirty-eight out of a hundred, and makes it thirty-nine.
 
-**Why.** The survey room asked what people bring to a party, and most of them said friends. The
+**Why.** The survey room asked what makes a good party, and the top answer was friends. The
 Finale asks Regis the same thing about himself. This joins the two answers.
 
 **How to change it.** `survey` in `[finale]` of script.js.
