@@ -1419,7 +1419,7 @@ story: Both shards click in and the vault swings open. No treasure. Just a small
 status: Tap around the room. Memories stirring: {n} of 3
 status.done: All three memories are stirring. The mirror is waiting under its sheet.
 tie: A spare gold tie on a hook, still in its dry-cleaning bag from the studio.
-drawing: A crayon drawing of the Friendsmas table. Every chair has a name on it. At the end is one extra chair, pushed back from the table, with no name at all.
+drawing: A crayon drawing of the Friendsmas table. Every chair has a name on it. At the end is one extra chair, pushed back from the table, with no name at all. You've seen it before, scrawled on a wall in the maze, at about the height of a small boy.
 recipe: A cue card from last Friendsmas. It says "And the grand prize goes to..." The rest is scorched.
 boxes: Three gift boxes, each wrapped with suspicious care. They can wait a minute.
 # The prize wheel from Regis's first show ([pilot]), in the corner. It isn't one of the three memories.
@@ -3993,8 +3993,9 @@ let mazeArt = null;   // textures are built once, the first time the maze opens
 /* The maze is a dark dungeon. Its walls come in three looks that change as you get deeper,
    so parts of it are recognisable: rough grey stone near the start, damp mossy stone in the
    middle, and old crumbling brick near the way out. Some wall faces carry something extra on
-   top of their look: a DEAD END board, Regis's portrait, a torch in an iron bracket, or the
-   Jackpot King's REWARD poster for the golden monkey statue.
+   top of their look: a DEAD END board, Regis's portrait, a torch in an iron bracket, the
+   Jackpot King's REWARD poster for the golden monkey statue, or a child's crayon drawing of
+   the Friendsmas table.
    Every texture is 64 x 64 pixels, drawn here from a fixed seed, so the dungeon looks the
    same every time. */
 function buildMazeArt(){
@@ -4127,6 +4128,32 @@ function buildMazeArt(){
     rows(t, MONKEY, PALETTE, 21, 26, 3);
     return t;
   };
+  // a crayon drawing at a child's height: the Friendsmas table with everyone round it, and one chair
+  // pushed back on its own at the end. The same drawing hangs in the Vault. Wax skips on rough stone,
+  // so every line has gaps; it has its own seed so the textures after it don't change.
+  const crayon = wall => {
+    const t = wall.slice();
+    let s2 = 7;
+    const wax = () => (s2 = s2 * 16807 % 2147483647) / 2147483647;
+    const line = (x0, y0, x1, y1, col, skip = .18) => {
+      const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1), c = hex(col);
+      for (let i = 0; i <= n; i++) if (wax() > skip) rect(t, Math.round(x0 + (x1 - x0) * i / n), Math.round(y0 + (y1 - y0) * i / n), 1, 1, c);
+    };
+    const box = (x, y, w, h, col) => { line(x, y, x + w, y, col); line(x, y + h, x + w, y + h, col); line(x, y, x, y + h, col); line(x + w, y, x + w, y + h, col); };
+    // the table, scribbled in
+    box(10, 38, 32, 4, '#8a4b22');
+    for (let x = 12; x < 42; x += 2) line(x, 39, x + 1, 41, '#a85e2c');
+    line(12, 43, 12, 49, '#8a4b22'); line(40, 43, 40, 49, '#8a4b22');
+    // four friends behind it, each in a different crayon, with arms up
+    [['#d83a3a', 14], ['#3a6fd8', 21], ['#2f9e4a', 28], ['#8a4bd8', 35]].forEach(([col, x]) => {
+      rect(t, x, 26, 3, 3, hex(col)); rect(t, x + 1, 27, 1, 1, wall[27 * 64 + x + 1]); line(x + 1, 29, x + 1, 37, col); line(x - 2, 31, x + 1, 33, col); line(x + 5, 31, x + 2, 33, col);
+    });
+    // the extra chair, pushed back from the end, empty, leaning a little
+    line(52, 30, 51, 46, '#e6e1d2', .06); line(46, 39, 51, 39, '#e6e1d2', .06); line(46, 39, 46, 46, '#e6e1d2', .06); line(48, 34, 52, 33, '#e6e1d2', .06);
+    // a small yellow star over it
+    line(49, 22, 49, 28, '#f2c23a', 0); line(46, 25, 52, 25, '#f2c23a', 0); line(47, 23, 51, 27, '#f2c23a', 0); line(51, 23, 47, 27, '#f2c23a', 0);
+    return t;
+  };
   // a torch in an iron bracket, in three flickers; it lights up the stone around it
   const torch = (wall, frame) => {
     const t = wall.slice();
@@ -4177,7 +4204,8 @@ function buildMazeArt(){
     4: walls.map(w => w && [sign(w[0])]),
     5: walls.map(w => w && [painting(w[0])]),
     6: walls.map(w => w && [0, 1, 2].map(f => torch(w[0], f))),
-    7: walls.map(w => w && [poster(w[0])])
+    7: walls.map(w => w && [poster(w[0])]),
+    8: walls.map(w => w && [crayon(w[0])])
   };
   return { walls, decor, floor, ceiling, goose, snowman, crumbs, portal };
 }
@@ -4204,8 +4232,9 @@ GAMES.maze = (t, ui) => {
   // three looks of wall (grey stone, mossy stone, old brick), changing as you get deeper, so parts of the maze are recognisable
   for (let y = 0; y < MAZE_H; y++) for (let x = 0; x < MAZE_W; x++) if (grid[y * MAZE_W + x]) grid[y * MAZE_W + x] = x + y < 9 ? 1 : x + y < 17 ? 2 : 3;
   // single wall faces that carry something extra: "x,y,side of that wall square" -> 4 a DEAD END board, 5 the portrait, 6 a torch,
-  // 7 the Jackpot King's REWARD poster (facing you at the bottom of a corridor on the way out)
-  const faces = { '1,8,N': 4, '3,10,N': 4, '13,6,N': 4, '8,11,E': 4, '7,12,N': 5, '7,8,N': 7 };
+  // 7 the Jackpot King's REWARD poster (facing you at the bottom of a corridor on the way out),
+  // 8 the crayon drawing of the Friendsmas table (at the end of a short corridor on the way out)
+  const faces = { '1,8,N': 4, '3,10,N': 4, '13,6,N': 4, '8,11,E': 4, '7,12,N': 5, '7,8,N': 7, '3,6,N': 8 };
   // torches here and there: some on the way out, some down wrong turns
   ['6,1,W', '2,3,E', '0,6,E', '8,5,W', '14,1,W', '10,6,S', '6,10,E', '14,7,W', '10,9,E', '12,11,E', '14,11,W'].forEach(k => { faces[k] = 6; });
   const things = [

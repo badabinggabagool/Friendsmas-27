@@ -360,3 +360,19 @@ The Pilot, and the ticket before the Jackpot King.
 
 **How to change it.** The lines are in `[bin]`, and `headline` is the newspaper's big print. How
 many pieces come off before the cat does is `BIN.lift` in index.html.
+
+## Round 21: a crayon drawing in the maze (Dec 17, 2026)
+
+**What changed.** Partway through the maze, at the end of a short corridor on the way out, someone
+has drawn on the wall in crayon at about knee height: the Friendsmas table, four friends in four
+colours with their arms up, and one white chair pushed back on its own at the end, under a yellow
+star. The wax skips on the stone, so the lines have gaps. In the Vault, the crayon drawing on the
+wall now ends "You've seen it before, scrawled on a wall in the maze, at about the height of a
+small boy."
+
+**Why.** The boy in the red coat is following Regis all night, and the Vault's drawing is the
+heart of the "guest" answer. Seeing it first in the maze, with no words, lets players work out
+who drew it before the Vault says so.
+
+**How to change it.** The drawing is `crayon()` in `buildMazeArt()`, and where it hangs is the
+`'3,6,N'` entry in the maze's `faces`. The Vault line is `drawing` in `[vault]`.
