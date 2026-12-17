@@ -32,7 +32,7 @@
 #
 #  Sections: voices (who can talk), then in play order: title, room, items,
 #  previously, void, snowman, pond, snowfort, shed, alley, bin, backroom,
-#  companions, portal, places, kitchen, cave, roof, waiting, party,
+#  club, companions, portal, places, kitchen, cave, roof, waiting, party,
 #  laundro, rooftop, rooftop.scene, rooftop.festival, rooftop.train,
 #  rooftop.pie, triviaroom, playroom, portal.again, maze, vault, flashback,
 #  stash, finale, ending, jungle (not on the path yet), jaguar, lake,
@@ -188,17 +188,19 @@ door.hint: Locked. Tap the brass key below, then tap the door.
 win: The key turns. Behind the door, a stone ring hums with violet light. You lean in for a closer look, and the fog leans back.
 
 [alley]
-# A rainy back alley in Chicago. Look around, then pick the bin or the back door.
+# A rainy back alley in Chicago. Look around, then pick the bin, the back door or the club door.
 kind: Noir
 title: Chicago. Night.
-story: The fog lets go. A back alley in Chicago, and rain coming down like it is paid by the drop. A garbage bin. A back door, open a crack. A case like this, you only get to pick one.
+story: The fog lets go. A back alley in Chicago, and rain coming down like it is paid by the drop. A garbage bin. A back door, open a crack. A club door thumping behind a velvet rope. A case like this, you only get to pick one.
 train: The L rattles overhead and shakes the rain sideways. Nobody up there is looking down.
 escape: A fire escape, slick with rain. Up is not the way out.
 sign: The sign says JAZZ. About half the letters mean it.
 bin: A garbage bin, lid not quite shut. Something inside shifts its weight.
 door: A back door, open a crack. Warm light, a walking bass line, the smell of something frying. Doors like that are open for a reason.
+club: A steel door behind a velvet rope, under a neon sign that says JACKPOT. The bass comes through the wall like a heartbeat. Nobody is checking names tonight.
 choice.bin: Dig into the bin
 choice.door: Enter the back door
+choice.club: Enter the club
 
 [bin]
 # Inside the bin: you dig in, and the alley cat climbs out and decides you belong to it.
@@ -236,6 +238,15 @@ card: a ten
 card: a jack
 card: a queen
 card: a king
+
+[club]
+# Behind the alley's club door: Club Jackpot, a hall the size of a hangar with a strip club feel.
+# One look for now. What happens in here is still to be decided; until then, like the other ways
+# out of the alley, it ends at the portal.
+title: Club Jackpot
+story: The door swings open and the bass hits you in the chest. Club Jackpot is the size of an aircraft hangar, and it is raining dollar bills. A dancer winks at your gold tie. You have never felt more at home.
+# Added at the end: the way on, for now.
+out: At the back, a door marked STAFF ONLY leaks violet light.
 
 [companions]
 # Whoever you meet in Chicago follows you for the rest of the night.

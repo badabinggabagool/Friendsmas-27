@@ -79,13 +79,15 @@ module.exports = async function harvest(browser, file) {
   });
   await section('alley', async () => {
     await jump('alley'); await snap('alley');
-    for (const id of ['train', 'escape', 'sign', 'bin', 'door']) await tap(id, 'alley');
+    for (const id of ['train', 'escape', 'sign', 'bin', 'door', 'club']) await tap(id, 'alley');
     await p.keyboard.press('1'); await snap('bin');
     await hud('bin');
     await jump('alley'); await p.keyboard.press('2'); await snap('backroom');
     for (let i = 0; i < 4 && !(await p.$('#next')); i++) { await p.click('[data-g=higher]'); rec('backroom higher', await dlg()); rec('backroom controls', await ctl()); }
     await hud('backroom');
     await jump('backroom'); for (let i = 0; i < 4 && !(await p.$('#next')); i++) { await p.click('[data-g=lower]'); rec('backroom lower', await dlg()); }
+    await jump('alley'); await p.keyboard.press('3'); await snap('club'); await hud('club');
+    await p.click('#next'); rec('after club', await txt('#roomtitle')); rec('after club say', await dlg());
   });
   await section('portal', async () => {
     await jump('portal'); await snap('portal');

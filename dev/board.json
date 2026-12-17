@@ -79,7 +79,9 @@
    "e75",
    "e76",
    "e77",
-   "e78"
+   "e78",
+   "e80",
+   "e81"
   ]
  },
  "table": "e55",
@@ -118,7 +120,8 @@
   "previously": "e73",
   "void": "e75",
   "finale": "e77",
-  "mmo": "e79"
+  "mmo": "e79",
+  "club": "e80"
  },
  "items": {
   "item:mitten": "r2",
@@ -209,7 +212,7 @@
    }
   },
   "e15": {
-   "v": 4,
+   "v": 5,
    "d": {
     "color": "green",
     "h": 88,
@@ -219,11 +222,11 @@
     "type": "shape",
     "w": 230,
     "x": 2138,
-    "y": 200
+    "y": 196
    }
   },
   "e16": {
-   "v": 3,
+   "v": 4,
    "d": {
     "color": "green",
     "h": 88,
@@ -233,7 +236,7 @@
     "type": "shape",
     "w": 230,
     "x": 2138,
-    "y": 320
+    "y": 296
    }
   },
   "e17": {
@@ -1120,10 +1123,10 @@
    }
   },
   "e8": {
-   "v": 3,
+   "v": 5,
    "d": {
-    "h": 256,
-    "text": "A companion joins here",
+    "h": 332,
+    "text": "Three ways out of the alley",
     "type": "container",
     "w": 278,
     "x": 2114,
@@ -1153,6 +1156,31 @@
     "w": 230,
     "h": 88,
     "text": "**FriendScape**\nNot on the path yet"
+   }
+  },
+  "e80": {
+   "v": 3,
+   "d": {
+    "type": "shape",
+    "kind": "rounded",
+    "color": "green",
+    "size": "body",
+    "x": 2138,
+    "y": 396,
+    "w": 230,
+    "h": 88,
+    "text": "**Club Jackpot**\nOne look, route to come"
+   }
+  },
+  "e81": {
+   "v": 2,
+   "d": {
+    "type": "arrow",
+    "from": "e14",
+    "to": "e80",
+    "fromSide": "right",
+    "toSide": "left",
+    "label": "club door"
    }
   }
  }

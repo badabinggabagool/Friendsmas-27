@@ -73,14 +73,15 @@ shed tap door: The key turns. Behind the door, a stone ring hums with violet lig
 shed end: Continue
 alley title: Chicago. Night.
 alley eyebrow: Noir
-alley say: The fog lets go. A back alley in Chicago, and rain coming down like it is paid by the drop. A garbage bin. A back door, open a crack. A case like this, you only get to pick one.
-alley controls: 1Dig into the bin2Enter the back door
-alley scene: JAZZ
+alley say: The fog lets go. A back alley in Chicago, and rain coming down like it is paid by the drop. A garbage bin. A back door, open a crack. A club door thumping behind a velvet rope. A case like this, you only get to pick one.
+alley controls: 1Dig into the bin2Enter the back door3Enter the club
+alley scene: JACKPOTJAZZ
 alley tap train: The L rattles overhead and shakes the rain sideways. Nobody up there is looking down.
 alley tap escape: A fire escape, slick with rain. Up is not the way out.
 alley tap sign: The sign says JAZZ. About half the letters mean it.
 alley tap bin: A garbage bin, lid not quite shut. Something inside shifts its weight.
 alley tap door: A back door, open a crack. Warm light, a walking bass line, the smell of something frying. Doors like that are open for a reason.
+alley tap club: A steel door behind a velvet rope, under a neon sign that says JACKPOT. The bass comes through the wall like a heartbeat. Nobody is checking names tonight.
 bin title: Inside the Bin
 bin eyebrow: Noir
 bin say: You lift the lid and dig in. Two green eyes look up at you from the garbage. The alley cat climbs out, sniffs your gold tie, and decides you belong to it now. At the bottom of the bin, a seam of violet light. Of course the way back is through the garbage. The alley cat follows you in.
@@ -101,6 +102,14 @@ backroom controls: Continue
 backroom hud: The pigeon
 backroom lower: He flips a ten. You called it. Higher or lower than that?
 backroom lower: He flips a five. You called it. That makes two. He slides a lucky coin across the felt. "Funny thing. I watched your show once. You never let anybody win." He nods at the freezer door, which is leaking violet light. "Your ride. I am coming with you. I want to see how this ends."
+club title: Club Jackpot
+club eyebrow: Noir
+club say: The door swings open and the bass hits you in the chest. Club Jackpot is the size of an aircraft hangar, and it is raining dollar bills. A dancer winks at your gold tie. You have never felt more at home. At the back, a door marked STAFF ONLY leaks violet light.
+club controls: Continue
+club scene: JACKPOT
+club hud: 
+after club: The Portal Room
+after club say: You land back in the portal room, dripping. Each rune stone tunes the ring to a different place, and the vault on the far wall needs two star shards.
 portal title: The Portal Room
 portal eyebrow: Portal
 portal say: You land back in the portal room, dripping. Each rune stone tunes the ring to a different place, and the vault on the far wall needs two star shards.

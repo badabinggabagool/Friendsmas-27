@@ -240,6 +240,7 @@ input::placeholder{color:#7482b8}
 /* dialogue choices */
 .choices{display:grid;gap:.1rem}
 .choices--two{grid-template-columns:1fr 1fr}
+.choices--three{grid-template-columns:1fr 1fr 1fr}
 .choices .btn{font-family:var(--font-body);font-size:1.05rem;line-height:1.25;min-height:2.6rem;padding:.5rem .8rem}
 
 /* boxes */
@@ -1055,6 +1056,7 @@ function debugRooms(){
     { name: 'Rooms inside those rooms', rooms: [
         { id: 'bin', from: 'alley', label: words('bin.title'), room: whereIs('alley'), jump: { branch: 'bin' } },
         { id: 'backroom', from: 'alley', label: words('backroom.title'), room: whereIs('alley'), jump: { branch: 'door' } },
+        { id: 'club', from: 'alley', label: words('club.title'), room: whereIs('alley'), jump: { branch: 'club' } },
         ...places,
         { id: 'flashback', from: 'vault', label: 'The flashback', room: whereIs('vault'), jump: { flashback: true } } ] },
     { name: 'Not on the path yet', rooms: TEST_ROOMS.map(t => ({ id: t.id, label: t.title, test: t.id })).concat([
@@ -1359,9 +1361,11 @@ GAMES.shed = (t, ui) => {
 
 /* =========================================================================
    THE ALLEY. A noir detour: the portal fog drops the hero in a rainy back
-   alley in Chicago. Look around, then choose one of two ways forward.
+   alley in Chicago. Look around, then choose one of three ways forward.
    Digging in the garbage bin brings out the alley cat. The back door leads
-   to a higher-or-lower card game. Either way ends back at the portal.
+   to a higher-or-lower card game. The club door opens on Club Jackpot, a
+   huge hall with a strip club feel: one look for now, since what happens in
+   there is still to be decided. Every way ends back at the portal.
    ========================================================================= */
 function shuffle(list){
   for (let i = list.length - 1; i > 0; i--){
@@ -1373,7 +1377,8 @@ function shuffle(list){
 
 const ALLEY_HOTS = [
   { id: 'train',  label: 'Elevated train tracks',    l: 0,  t: 0,  w: 100, h: 18 },
-  { id: 'escape', label: 'Fire escape',              l: 6,  t: 22, w: 21,  h: 38 },
+  { id: 'club',   label: 'Club door behind a velvet rope', l: 2, t: 20, w: 24, h: 53 },
+  { id: 'escape', label: 'Fire escape',              l: 28.5, t: 27, w: 21, h: 19 },
   { id: 'bin',    label: 'Garbage bin',              l: 27, t: 46, w: 26,  h: 38 },
   { id: 'door',   label: 'Back door, slightly open', l: 56, t: 30, w: 20,  h: 46 },
   { id: 'sign',   label: 'Neon sign',                l: 78, t: 18, w: 20,  h: 24 }
@@ -1386,10 +1391,17 @@ function alleySvg(){
   s += `<g class="train">${svgRect(0, 3, 84, 9, '#11131f')}${[0, 1, 2, 3, 4, 5, 6, 7].map(i => svgRect(4 + i * 10, 5, 7, 3, '#ffd98a')).join('')}</g>`;
   s += svgRect(0, 12, 160, 3, '#1c2030') + svgRect(0, 15, 160, 1, '#0a0c16');
   for (let x = 6; x < 160; x += 12) s += svgRect(x, 15, 2, 3, '#1c2030');
-  // fire escape
-  for (const y of [34, 54]) s += svgRect(12, y, 30, 2, '#07080f') + svgRect(12, y - 8, 30, 1, '#07080f') + [12, 22, 32, 41].map(x => svgRect(x, y - 8, 1, 8, '#07080f')).join('');
-  s += svgRect(26, 36, 1, 18, '#07080f') + svgRect(31, 36, 1, 18, '#07080f');
-  for (let y = 38; y < 54; y += 3) s += svgRect(26, y, 6, 1, '#07080f');
+  // the club door: a neon sign, pink light leaking out, and a velvet rope in front
+  s += svgRect(5, 21, 36, 11, '#1c1020') + '<g class="neon"><rect x="5.5" y="21.5" width="35" height="10" fill="none" stroke="#ff5fa2" stroke-width="1"/>'
+    + '<text x="23" y="29.5" text-anchor="middle" font-size="7" fill="#ffd166" style="font-family:var(--font-display)">JACKPOT</text></g>';
+  s += svgRect(11, 34, 24, 38, '#07080f') + svgRect(13, 36, 20, 36, '#2a1638') + svgRect(13, 36, 20, 1, '#ff5fa2', .7) + svgRect(13, 36, 1, 36, '#ff5fa2', .45);
+  s += svgRect(19, 41, 8, 5, '#ff5fa2') + svgRect(20, 42, 6, 3, '#ff8fc8') + svgRect(29, 54, 2, 4, '#c9cfdf') + svgRect(13, 71, 20, 1, '#ff5fa2', .9);
+  for (const x of [5, 38]) s += svgRect(x, 63, 2, 9, '#ffd166') + svgRect(x - 1, 62, 4, 2, '#ffe08a') + svgRect(x - 1, 71, 4, 1, '#b8941f');
+  [[7, 64], [12, 65], [18, 66], [24, 66], [30, 65], [35, 64]].forEach(([x, y], i, a) => { s += svgRect(x, y, (a[i + 1] ? a[i + 1][0] : 38) - x, 1, '#b3123a'); });
+  // fire escape, up over the bin
+  s += svgRect(46, 36, 32, 2, '#07080f') + svgRect(46, 28, 32, 1, '#07080f') + [46, 56, 66, 77].map(x => svgRect(x, 28, 1, 8, '#07080f')).join('');
+  s += svgRect(59, 38, 1, 8, '#07080f') + svgRect(64, 38, 1, 8, '#07080f');
+  for (let y = 40; y < 46; y += 3) s += svgRect(59, y, 6, 1, '#07080f');
   // back door, open a crack, warm light behind it
   s += svgRect(92, 32, 26, 40, '#07080f') + svgRect(94, 34, 22, 38, '#ffd98a') + svgRect(98, 34, 18, 38, '#232842') + svgRect(98, 34, 1, 38, '#3b4366') + svgRect(112, 52, 2, 3, '#8d93ad');
   s += svgRect(102, 26, 6, 3, '#3b4366') + svgRect(103, 29, 4, 2, '#ffd98a');
@@ -1399,13 +1411,14 @@ function alleySvg(){
   s += svgRect(0, 72, 160, 28, '#0f1220') + svgRect(0, 72, 160, 1, '#232842');
   s += svgRect(90, 73, 12, 2, '#ffd98a', .55) + svgRect(86, 75, 18, 3, '#ffd98a', .35) + svgRect(80, 78, 26, 4, '#ffd98a', .18);
   s += svgRect(128, 78, 22, 1, '#ff5fa2', .6) + svgRect(132, 82, 14, 1, '#ff5fa2', .4) + svgRect(130, 87, 18, 1, '#ff5fa2', .25);
+  s += svgRect(10, 75, 26, 1, '#ff5fa2', .55) + svgRect(14, 79, 18, 2, '#ff5fa2', .35) + svgRect(8, 84, 24, 1, '#ff5fa2', .2);
   s += svgRect(8, 84, 26, 1, '#232842') + svgRect(52, 93, 30, 1, '#232842') + svgRect(112, 95, 22, 1, '#232842');
   // garbage bin: lid not quite shut, and something watching from inside
   s += svgRect(48, 58, 30, 22, '#3b4366') + svgRect(48, 58, 30, 1, '#59638c') + [54, 62, 70].map(x => svgRect(x, 60, 1, 19, '#2a304b')).join('');
   s += svgRect(46, 52, 34, 4, '#4a5478') + svgRect(46, 52, 34, 1, '#6b76a3') + svgRect(48, 56, 30, 2, '#07080f') + svgRect(57, 56, 1, 1, '#9dff8a') + svgRect(61, 56, 1, 1, '#9dff8a') + svgRect(61, 49, 4, 3, '#4a5478');
   // steam from a grate
   s += svgRect(104, 91, 18, 2, '#07080f') + svgRect(108, 85, 8, 4, '#a9bfe6', .16) + svgRect(111, 79, 7, 4, '#a9bfe6', .1) + svgRect(107, 74, 6, 3, '#a9bfe6', .06);
-  return svgScene('A rainy alley at night: elevated train tracks, a fire escape, a garbage bin, a back door open a crack and a neon sign', s);
+  return svgScene('A rainy alley at night: elevated train tracks, a club door behind a velvet rope, a fire escape, a garbage bin, a back door open a crack and a neon sign', s);
 }
 
 GAMES.alley = (t, ui) => {
@@ -1416,14 +1429,17 @@ GAMES.alley = (t, ui) => {
     if (id === 'sign') return ui.say(words('alley.sign'));
     if (id === 'bin') return ui.say(words('alley.bin'));
     if (id === 'door') return ui.say(words('alley.door'));
+    if (id === 'club') return ui.say(words('alley.club'));
   };
+  const branch = { bin: binMoment, door: backRoom, club: clubMoment };
   drawScene(ui, alleySvg(), ALLEY_HOTS, tap, '<div class="rain"></div>');
   ui.say(t.story);
-  if (debugJump && debugJump.branch) return (debugJump.branch === 'bin' ? binMoment : backRoom)(ui);   // debug: straight into one branch
+  if (debugJump && debugJump.branch) return branch[debugJump.branch](ui);   // debug: straight into one branch
   choiceButtons(ui, [
     { k: 'bin',  label: words('alley.choice.bin') },
-    { k: 'door', label: words('alley.choice.door') }
-  ], k => (k === 'bin' ? binMoment : backRoom)(ui), 'choices--two');
+    { k: 'door', label: words('alley.choice.door') },
+    { k: 'club', label: words('alley.choice.club') }
+  ], k => branch[k](ui), 'choices--three');
 };
 
 /* --- Branch 1, the bin: dig in, and the alley cat climbs out and adopts you. It follows you from here on. --- */
@@ -1496,6 +1512,73 @@ function backRoom(ui){
   table();
   ui.say(words('backroom.story', { card: CARD_NAME[card] }));
   ask();
+}
+
+/* --- Branch 3, the club door: Club Jackpot, a hall the size of a hangar with a strip club feel.
+       One look for now, since what happens in here is still to be decided; then on to the portal. --- */
+const DANCER = [                     // a dancer in silhouette, one hand high on the pole at her right
+  '.......k',
+  '......k.',
+  '..kk..k.',
+  '.kkkkk..',
+  '.kkk....',
+  '..kk....',
+  '..kkk...',
+  '..kkkk..',
+  '...kkk..',
+  '...kkkk.',
+  '...kkkk.',
+  '..kk.kk.',
+  '..k...k.',
+  '.k....k.',
+  'k.....k.',
+  'k.....k.',
+  '......k.',
+  '.....kk.'];
+function clubSvg(){
+  const beam = (x, dx, c, delay) => {        // a spotlight's beam from the truss: a slanting stack of thin, faint strips that flickers
+    let b = '';
+    for (let i = 0; i < 23; i++){ const w = 3 + i / 2; b += svgRect(Math.round(x + i * dx / 2 - w / 2), 7 + i * 2, Math.round(w), 2, c, .17); }
+    return `<g class="flicker" style="animation-delay:-${delay.toFixed(2)}s">${b}</g>`;
+  };
+  let s = svgRect(0, 0, 160, 100, '#0b0614') + svgRect(0, 6, 160, 46, '#170a28');
+  s += svgRect(0, 62, 160, 4, '#3a1d58') + svgRect(0, 66, 160, 5, '#2e1748') + svgRect(0, 71, 160, 29, '#211034');   // the floor, lit by the stage
+  for (let x = 8; x < 160; x += 16) s += svgRect(x, 6, 1, 46, '#200f36');
+  // the truss, its lamps, and their beams crossing over the stage
+  s += svgRect(0, 0, 160, 4, '#241440') + svgRect(0, 4, 160, 1, '#3d2760');
+  [[12, 2.6, '#ff5fa2'], [36, 1.4, '#6fe3ff'], [60, .5, '#ffd166'], [100, -.5, '#ffd166'], [124, -1.4, '#6fe3ff'], [148, -2.6, '#ff5fa2']].forEach(([x, dx, c], i) => {
+    s += beam(x, dx, c, i * .37) + svgRect(x - 2, 4, 5, 3, '#3a2a55') + svgRect(x - 1, 6, 3, 1, c);
+  });
+  // the sign over the stage, and a disco ball throwing sparkles
+  s += svgRect(52, 15, 56, 12, '#1c1020') + '<g class="neon"><rect x="52.5" y="15.5" width="55" height="11" fill="none" stroke="#ff5fa2" stroke-width="1"/>'
+    + '<text x="80" y="24.5" text-anchor="middle" font-size="8" fill="#ffd166" style="font-family:var(--font-display)">JACKPOT</text></g>';
+  s += svgRect(79, 5, 1, 3, '#8d93ad') + svgDisc(80, 10, 3, '#c9cfdf') + svgRect(78, 9, 1, 1, '#6b7290') + svgRect(81, 11, 1, 1, '#6b7290') + svgRect(79, 9, 1, 1, '#ffffff');
+  s += `<g class="twinkle">${[[66, 9], [94, 8], [72, 32], [90, 35], [40, 18], [120, 16], [24, 40], [140, 38]].map(([x, y]) => svgRect(x, y, 1, 1, '#ffffff')).join('')}</g>`;
+  // the stage: a long runway with lights along its edge
+  s += svgRect(0, 52, 160, 5, '#2b1640') + svgRect(0, 52, 160, 1, '#ffd166') + svgRect(0, 57, 160, 5, '#1a0d28');
+  s += `<g class="twinkle">${Array.from({ length: 26 }, (_, i) => svgRect(3 + i * 6, 59, 2, 1, i % 2 ? '#ff5fa2' : '#ffd166')).join('')}</g>`;
+  // three poles, a dancer on each; the middle one faces the other way
+  [[44, '#d24fa0'], [80, '#a35cd8'], [116, '#d24fa0']].forEach(([x, c], i) => {
+    s += svgRect(x, 27, 1, 25, '#c9cfdf') + svgRect(x - 2, 51, 5, 1, '#8d93ad');
+    s += i === 1 ? svgSprite(x, 34, 1, DANCER.map(r => [...r].reverse().join('')), { k: c }) : svgSprite(x - 7, 34, 1, DANCER, { k: c });
+  });
+  // dollar bills in the air
+  [[24, 30], [31, 44], [52, 36], [63, 29], [70, 46], [92, 41], [101, 31], [109, 47], [128, 35], [137, 44], [58, 64], [104, 66]].forEach(([x, y], i) => {
+    s += `<g${i % 3 ? '' : ' class="twinkle"'}>${svgRect(x, y, 4, 2, '#52b788') + svgRect(x + 1, y, 2, 1, '#8fe0b0')}</g>`;
+  });
+  // the crowd, dark against the lit floor, packed in front of the stage, a few of them waving bills
+  for (let i = 0; i < 18; i++){
+    const cx = 5 + i * 9 + (i % 3) * 2, cy = 76 + (i % 2) * 4, body = i % 2 ? '#07040c' : '#0b0614', rim = ['#ff5fa2', '#6fe3ff', '#ffd166'][i % 3];
+    s += svgDisc(cx, cy, 4, body) + svgRect(cx - 7, cy + 3, 14, 100 - cy - 3, body);
+    s += svgRect(cx - 3, cy - 4, 3, 1, rim, .8) + svgRect(cx - 7, cy + 3, 3, 1, rim, .5);   // light catching a head and a shoulder
+    if (i % 4 === 1) s += svgRect(cx + 5, cy - 9, 2, 12, body) + svgRect(cx + 4, cy - 12, 4, 2, '#52b788') + svgRect(cx + 5, cy - 12, 2, 1, '#8fe0b0');
+  }
+  return svgScene('Club Jackpot: a huge dark hall, lights sweeping through the smoke, a long stage with three dancers on poles, a disco ball, dollar bills in the air and a packed crowd', s);
+}
+function clubMoment(ui){
+  ui.title(words('club.title'));
+  drawScene(ui, clubSvg(), [], () => {});
+  ui.finish(words('club.story') + ' ' + words('club.out'));
 }
 
 /* Whoever you met in the alley follows you for the rest of the night and changes what happens next. */

@@ -38,7 +38,7 @@ node dev/check.js --accept         # after a planned wording change: save the ne
 | --- | --- |
 | `script` | Every line the code asks for is in the script, every script line is used, and everyone a line says is talking is in `[voices]`. The game's other files load: `script.js`, the physics library and the pictures. |
 | `text` | Every line of text, room by room, matches `baseline.txt`. Prints each changed line. |
-| `play` | Two full games, on a phone and a laptop, reach the ending with no errors and no sideways scrolling. |
+| `play` | Three full games, on a phone, a laptop and a tablet, each through a different door out of the Chicago alley, reach the ending with no errors and no sideways scrolling. |
 | `order` | The running order: Start, with no names to type, opens on the recap, then The Void, then the first room, and each room flows straight into the next with no turns or pass screens. The last room leads into The Finale, then the ending, and Play again starts over. The room select lists the main path in order and comes back to a room by its name. |
 | `rooms` | Every room in the room select opens, and the room select itself works. |
 | `edit` | Editing the script changes the game the way the script's notes say, including naming who is talking. It works on a copy of the game in a folder of its own. |

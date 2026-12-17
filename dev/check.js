@@ -10,9 +10,10 @@
            other files load: its words (script.js), the physics library and Joy's pictures.
    text    Every line the game shows, room by room, compared with dev/baseline.txt.
            After a planned wording change, read the differences, then run again with --accept.
-   play    Two full games from the title screen to the ending, on a phone and a laptop, checking
-           that no room makes the page scroll sideways. Each room is played by its type's entry in
-           PLAYERS below, so a new kind of room needs one.
+   play    Three full games from the title screen to the ending, on a phone, a laptop and a tablet,
+           each through a different way out of the Chicago alley, checking that no room makes the
+           page scroll sideways. Each room is played by its type's entry in PLAYERS below, so a new
+           kind of room needs one.
    order   The running order: Start, with no names to type, opens on the recap, then The Void, then
            the first room, each room flowing straight into the next with no turns or pass screens;
            the last room leads into The Finale, then the ending. The room select lists the main
@@ -162,6 +163,7 @@ const PLAYERS = {
   async alley(g, t, run){
     const p = g.page;
     if (run.branch === 'bin'){ await p.keyboard.press('1'); return; }   // the cat joins straight away
+    if (run.branch === 'club'){ await p.keyboard.press('3'); return; }  // one look at Club Jackpot, and no companion
     await p.keyboard.press('2');
     for (let i = 0; i < 4 && !(await p.$('#next')); i++){ await p.click('[data-g=higher]'); }
   },
@@ -223,7 +225,8 @@ const PLAYERS = {
 async function checkPlay(browser){
   for (const run of [
     { name: 'phone', viewport: { width: 390, height: 760 }, branch: 'bin', route: 2, right: true, self: 2 },
-    { name: 'laptop', viewport: { width: 1280, height: 720 }, branch: 'door', route: 1, right: false, self: 1 }]){
+    { name: 'laptop', viewport: { width: 1280, height: 720 }, branch: 'door', route: 1, right: false, self: 1 },
+    { name: 'tablet', viewport: { width: 820, height: 1180 }, branch: 'club', route: 0, right: true, self: 3 }]){
     const g = await open(browser, { viewport: run.viewport, random: 0.5 }), p = g.page;
     run.portals = 0;
     const rooms = await p.evaluate(() => ROOMS.map(t => ({ id: t.id, type: t.type, answers: t.questions.map(q => q.answer) })));
