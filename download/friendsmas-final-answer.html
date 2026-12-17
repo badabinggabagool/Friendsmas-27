@@ -273,7 +273,9 @@ input::placeholder{color:#7482b8}
 .pond{width:100%;max-width:32rem;display:grid;gap:1.2rem;padding:0 4px}
 .ice{position:relative;height:4.5rem;background:#2e3d6b;background-image:repeating-linear-gradient(115deg,transparent 0 22px,rgba(169,191,230,.16) 22px 24px)}
 .zone{position:absolute;top:0;bottom:0}
-.zone--thick{background:var(--pine)}
+.zone--thick{background:#b9d7f2}
+.pondpic{width:100%;max-width:min(32rem,max(14rem,calc((100vh - 29rem)*1.6)));justify-self:center}
+.pondpic svg{display:block;width:100%;height:auto}
 .zone--perfect{background:var(--gold)}
 .marker{position:absolute;top:-.6rem;bottom:-.6rem;left:0;width:8px;margin-left:-4px;background:var(--snow);box-shadow:0 0 0 4px var(--night)}
 .legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.85rem;color:var(--frost)}
@@ -2406,12 +2408,55 @@ GAMES.triviaroom = (t, ui) => {
 };
 
 /* --- Timing: stop the marker on the thick ice. The gold strip earns an item. --- */
+/* The pond's picture, drawn by pondSvg(): the bar's thin ice, thick ice and gold strip laid
+   across the pond at the same places, Regis skating back and forth in step with the marker
+   (the group with id "skater"), and the lucky mitten on a post at the far edge. After the stop,
+   end is 'win', 'perfect' or 'lose' and at is where he stopped (0 to 1): he's on the far bank,
+   the mitten is gone from the post if he took it, and thin ice leaves a hole where he went in. */
+const POND = { x: 20, w: 110, y: 52, h: 30 };          // where the ice is on the 160 x 100 picture
+const pondX = p => POND.x + p * POND.w;                 // a place on the bar (0 to 1) on the picture
+function pondSvg(z, end, at){
+  let s = svgRect(0, 0, 160, 46, '#0e1233') + svgRect(0, 26, 160, 20, '#121840');
+  [[9, 5], [33, 12], [58, 4], [82, 15], [104, 7], [129, 13], [151, 4], [70, 24], [20, 22]].forEach(([x, y]) => { s += svgRect(x, y, 1, 1, '#a9bfe6'); });
+  // the far side: the lit house from the bouncer's picture, now close
+  s += svgRect(128, 30, 26, 14, '#232a5c') + svgRect(125, 29, 32, 1, '#2e3672') + svgRect(130, 25, 22, 4, '#2e3672') + svgRect(135, 21, 12, 4, '#2e3672') + svgRect(146, 18, 3, 7, '#232a5c');
+  s += svgRect(131, 34, 5, 4, '#ffd98a') + svgRect(138, 34, 5, 4, '#ffd98a') + svgRect(145, 34, 5, 4, '#ffd98a') + svgRect(139, 39, 4, 5, '#ffb85c') + svgRect(122, 33, 38, 12, '#ffd98a', .07);
+  for (const [x, h] of [[2, 18], [12, 13], [104, 15], [114, 11]]) for (let i = 0; i < h; i += 3) s += svgRect(x + 4 - Math.floor(i / 3), 46 - h + i, 1 + Math.floor(i / 3) * 2, 3, '#0a2a2c');
+  // snowy banks all round the ice
+  s += svgRect(0, 45, 160, 55, '#c7d3ea') + svgRect(0, 45, 160, 1, '#e3ebf7');
+  for (const [x, y, w] of [[0, 92, 50], [70, 95, 60], [120, 88, 40]]) s += svgRect(x, y, w, 2, '#e3ebf7') + svgRect(x + 2, y + 2, w - 4, 1, '#aebbd6');
+  // the ice: thin and cracked, then the thick part, then the gold strip, all where the bar has them
+  const { x, w, y, h } = POND;
+  s += svgRect(x - 2, y + 1, w + 4, h - 2, '#2a3a66') + svgRect(x, y - 1, w, h + 2, '#2a3a66') + svgRect(x, y, w, h, '#33467a');
+  for (const [cx, cy, l] of [[6, 4, 9], [18, 20, 7], [30, 9, 6], [47, 23, 10], [63, 6, 8], [80, 17, 9], [96, 25, 7], [104, 8, 8]]) s += svgRect(x + cx, y + cy, l, 1, '#7f9ccc') + svgRect(x + cx + l - 1, y + cy + 1, 3, 1, '#7f9ccc');
+  const tx = pondX(z.left / 100), tw = z.thick / 100 * w, gx = pondX(z.pLeft / 100), gw = z.perfect / 100 * w;
+  s += svgRect(tx, y, tw, h, '#b9d7f2') + svgRect(tx, y, tw, 1, '#e4f3ff') + svgRect(tx + 2, y + 6, 6, 1, '#e4f3ff') + svgRect(tx + tw - 9, y + 19, 5, 1, '#e4f3ff');
+  s += svgRect(gx, y, gw, h, '#ffe9a8', .55) + `<g class="twinkle">${svgRect(gx + 2, y + 5, 1, 1, '#fffbe0') + svgRect(gx + gw - 3, y + 14, 1, 1, '#fffbe0') + svgRect(gx + 4, y + 24, 1, 1, '#fffbe0')}</g>`;
+  // a post at the far edge, with the lucky mitten on it until somebody takes it
+  s += svgRect(135, 56, 2, 20, '#7d5528') + svgRect(134, 55, 4, 1, '#a9793f');
+  if (end !== 'perfect') s += svgRect(136, 57, 1, 3, '#f3efe2') + svgSprite(133, 60, 1, MITTEN, PALETTE);
+  if (!end) return svgScene('A frozen pond at night: thin cracked ice, a stretch of thick ice with a gold strip, and a lit house on the far side', s
+    + `<g id="skater">${svgSprite(-8, y - 7, 1, HOST, HOST_PAL)}</g>`);
+  // after the stop: skate marks to where he stopped, a hole if it was thin ice, and Regis on the far bank
+  const stop = pondX(at);
+  s += svgRect(x, y + 17, stop - x, 1, '#e4f3ff', .5);
+  if (end === 'lose') s += svgRect(stop - 5, y + 13, 10, 6, '#0b1530') + svgRect(stop - 7, y + 15, 14, 2, '#0b1530') + svgRect(stop - 8, y + 12, 3, 1, '#7f9ccc') + svgRect(stop + 5, y + 19, 4, 1, '#7f9ccc');
+  else s += svgRect(stop, y + 17, x + w - stop, 1, '#e4f3ff', .5);
+  s += svgSprite(141, 63, 1, HOST, HOST_PAL);
+  if (end === 'lose') s += svgRect(140, 77, 1, 2, '#7fb0e6') + svgRect(145, 80, 1, 2, '#7fb0e6') + svgRect(153, 76, 1, 2, '#7fb0e6') + svgRect(142, 88, 12, 1, '#7fb0e6', .6);
+  if (end === 'perfect') s += svgSprite(152, 59, 1, MITTEN, PALETTE);   // held up high
+  return svgScene(end === 'lose' ? 'The pond with a hole in the thin ice, and Regis dripping on the far bank'
+    : 'The pond with a skate mark straight across it, and Regis on the far bank' + (end === 'perfect' ? ' holding the lucky mitten' : ''), s);
+}
+
 GAMES.timing = (t, ui) => {
   const thick = 28, perfect = 8;                       // widths, in percent of the bar
   const left = 12 + Math.random() * 48;                // the zone moves each game
   const pLeft = left + (thick - perfect) / 2;
+  const zones = { left, thick, pLeft, perfect };
   ui.scene(`
     <div class="pond">
+      <div class="pondpic pixel" id="pondpic">${pondSvg(zones)}</div>
       <div class="ice pixel">
         <div class="zone zone--thick" style="left:${left}%;width:${thick}%"></div>
         <div class="zone zone--perfect" style="left:${pLeft}%;width:${perfect}%"></div>
@@ -2419,19 +2464,20 @@ GAMES.timing = (t, ui) => {
       </div>
       <div class="legend">
         <span><i style="background:#2e3d6b"></i>${words('pond.legend.thin')}</span>
-        <span><i style="background:var(--pine)"></i>${words('pond.legend.thick')}</span>
+        <span><i style="background:#b9d7f2"></i>${words('pond.legend.thick')}</span>
         <span><i style="background:var(--gold)"></i>${words('pond.legend.perfect')}</span>
       </div>
     </div>`);
   ui.say(t.story);
   ui.controls(`<button class="btn" id="stop">${words('pond.stop')}</button>`);
-  const marker = $('#marker'), period = 2200, t0 = performance.now();
+  const marker = $('#marker'), skater = $('#skater'), period = 2200, t0 = performance.now();
   let pos = 0, running = true;
   const frame = now => {
     if (!running) return;
     const p = ((now - t0) % period) / period;
     pos = p < .5 ? p * 2 : 2 - p * 2;
     marker.style.left = (pos * 100) + '%';
+    if (skater) skater.setAttribute('transform', `translate(${pondX(pos)} 0)`);   // Regis skates along with the marker
     raf = requestAnimationFrame(frame);
   };
   raf = requestAnimationFrame(frame);
@@ -2440,8 +2486,10 @@ GAMES.timing = (t, ui) => {
     if (!running) return;
     running = false; cancelAnimationFrame(raf);
     const x = pos * 100;
-    if (x >= pLeft && x <= pLeft + perfect){ S.items.push('mitten'); renderHud(); ui.finish(t.perfect); }
-    else if (x >= left && x <= left + thick) ui.finish(t.win);
+    const end = x >= pLeft && x <= pLeft + perfect ? 'perfect' : x >= left && x <= left + thick ? 'win' : 'lose';
+    $('#pondpic').innerHTML = pondSvg(zones, end, pos);
+    if (end === 'perfect'){ S.items.push('mitten'); renderHud(); ui.finish(t.perfect); }
+    else if (end === 'win') ui.finish(t.win);
     else ui.finish(t.lose);                             // thin ice costs no heart
   };
   focus(stop);

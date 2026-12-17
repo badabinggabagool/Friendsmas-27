@@ -151,3 +151,19 @@ sunglasses and you see his eyes, as the script already says he does.
 the far side are in the picture before they are in the story.
 
 **How to change it.** `snowmanSvg()` in index.html. Nothing in the script changed.
+
+## Round 8: the Frozen Pond, with Regis on the ice (Dec 17, 2026)
+
+**What changed.** The pond was a bar with a sliding marker and nothing else. Now there's a picture
+above the bar: the pond at night, the lit house from the bouncer's picture up close on the far
+side, and the bar's thin ice (dark and cracked), thick ice (pale and solid) and gold strip drawn
+across the pond in the same places. Regis skates back and forth in step with the marker, so you
+are really stopping him. The lucky mitten hangs on a post at the far edge from the start, so you
+can see what the gold strip is for. After the stop he's on the far bank: holding the mitten up, or
+just across with the mitten still on its post, or dripping next to a hole in the ice. The bar's
+thick ice is now pale blue to match the picture, instead of pine green.
+
+**Why.** It's the second room people play, and the stakes (the mitten, the cold water) were only
+in the words.
+
+**How to change it.** `pondSvg()` and `POND` in index.html. Nothing in the script changed.
