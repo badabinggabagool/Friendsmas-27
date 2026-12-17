@@ -5591,6 +5591,16 @@ GAMES.jungle = (t, ui) => {
     ui.say(words('jungle.take'));
     choose([['run', words('jungle.run'), run], ['wait', words('jungle.wait'), wait]]);
   };
+  /* The macaw has heard all about you: tap it again and it repeats what Regis said when he woke
+     up in the truck, then asks the show's own question, and after that it has nothing more to say. */
+  let squawks = 0;
+  const parrot = () => {
+    squawks++;
+    const heard = { bin: words('jungle.parrot.bin'), door: words('jungle.parrot.door'), king: words('jungle.parrot.king'), drink: words('jungle.parrot.drink') }[S.truck];
+    if (squawks === 1) return words('jungle.macaw');
+    if (squawks === 2 && heard) return heard;
+    return squawks <= (heard ? 3 : 2) ? words('jungle.parrot.final') : words('jungle.parrot.done');
+  };
   box.querySelectorAll('.jungle__hot').forEach(b => {
     const id = b.dataset.hot;
     b.onpointerenter = () => point(id);
@@ -5600,7 +5610,7 @@ GAMES.jungle = (t, ui) => {
     b.onclick = () => {
       if (id === 'idol') return take();
       poke = { id, at: clock };
-      ui.say(({ macaw: () => words('jungle.macaw'), vine: () => words('jungle.vine') })[id]());
+      ui.say(({ macaw: parrot, vine: () => words('jungle.vine') })[id]());
     };
   });
 

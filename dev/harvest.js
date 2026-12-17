@@ -110,6 +110,13 @@ module.exports = async function harvest(browser, file) {
       await p.focus(`.jungle__hot[data-hot="${id}"]`); await p.keyboard.press('Enter'); await p.waitForTimeout(60);
       rec(`jungle ${id}`, (await txt('#jtag')) + ' | ' + (await dlg()));
     }
+    // tapped again, the macaw repeats what Regis said in the truck, then asks the show's question
+    for (let i = 2; i <= 3; i++){ await p.click('.jungle__hot[data-hot="macaw"]'); rec('jungle macaw tap ' + i + ', no truck', await dlg()); }
+    for (const how of ['bin', 'door', 'king', 'drink']){
+      await jump('jungle'); await p.waitForTimeout(60); await p.evaluate(h => { S.truck = h; }, how);
+      for (let i = 1; i <= 4; i++){ await p.click('.jungle__hot[data-hot="macaw"]'); if (i > 1) rec('jungle macaw tap ' + i + ', truck ' + how, await dlg()); }
+    }
+    await jump('jungle'); await p.waitForTimeout(100);
     await p.focus('.jungle__hot[data-hot="idol"]'); rec('jungle idol', await txt('#jtag'));
     await p.keyboard.press('Enter'); await p.waitForTimeout(60);
     rec('jungle take', await dlg()); rec('jungle take controls', await ctl()); await hud('jungle take');

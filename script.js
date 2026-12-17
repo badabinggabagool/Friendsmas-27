@@ -307,6 +307,14 @@ story: The air turns warm and heavy. Sunlight spills through a gap in the canopy
 idol.name: Monkey statue
 macaw.name: Scarlet macaw
 macaw: A scarlet macaw watches you from its branch with its head tilted, like it has heard all about you.
+# Tap the macaw again and it repeats the last thing Regis said, in the back of the truck (one line
+# for each way he got in). Then it asks the show's question, and after that it is done with you.
+parrot.bin: The macaw clears its throat. "SMELLS LIKE A DUMPSTER," it shrieks. "OH. IT'S ME. IT'S ME."
+parrot.door: The macaw clears its throat. "A PIGEON TOLD ME TO," it shrieks. "THAT ONE'S ON ME."
+parrot.king: The macaw clears its throat. "OW. SOME HANDSHAKE," it shrieks. "SOME HANDSHAKE."
+parrot.drink: The macaw clears its throat. "WHAT DID SHE PUT IN THAT DRINK," it shrieks, and winks.
+parrot.final: The macaw leans down until its beak is almost touching your nose. "IS THAT YOUR FINAL ANSWER?" it whispers.
+parrot.done: The macaw turns its back on you. It has said everything it came here to say.
 vine.name: Hanging vine
 vine: A thick vine hangs from the canopy, knotted into a loop at the bottom. It looks strong enough to hold a grown game show host.
 # After taking the statue, and the two buttons.

@@ -241,3 +241,16 @@ his turn.
 **How to change it.** `[items]` ticket and ticket.hint, `[finale]` ticket (one line per tap, in
 order), and `[credits]` waiting. The `item: 'ticket'` on the Waiting Room in `DEST` is what puts it
 in the bag.
+
+## Round 14: the macaw talks (Dec 17, 2026)
+
+**What changed.** In the Jungle, the scarlet macaw "has heard all about you", and now it proves it.
+Tap it a second time and it shrieks back whatever Regis said when he woke up in the truck ("OW.
+SOME HANDSHAKE," if the Jackpot King knocked him out, and so on for the bin, the pigeon's door and
+the dancer's drink). Tap it again and it leans in and whispers "IS THAT YOUR FINAL ANSWER?" After
+that it turns its back on you.
+
+**Why.** A parrot repeating you is a cheap laugh that lands with a room full of people, it rewards
+poking at things, and it reminds everyone where this night is heading.
+
+**How to change it.** The `parrot.` lines in `[jungle]`.

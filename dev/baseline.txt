@@ -149,6 +149,20 @@ jungle controls:
 jungle scene: 
 jungle macaw: Scarlet macaw | A scarlet macaw watches you from its branch with its head tilted, like it has heard all about you.
 jungle vine: Hanging vine | A thick vine hangs from the canopy, knotted into a loop at the bottom. It looks strong enough to hold a grown game show host.
+jungle macaw tap 2, no truck: The macaw leans down until its beak is almost touching your nose. "IS THAT YOUR FINAL ANSWER?" it whispers.
+jungle macaw tap 3, no truck: The macaw turns its back on you. It has said everything it came here to say.
+jungle macaw tap 2, truck bin: The macaw clears its throat. "SMELLS LIKE A DUMPSTER," it shrieks. "OH. IT'S ME. IT'S ME."
+jungle macaw tap 3, truck bin: The macaw leans down until its beak is almost touching your nose. "IS THAT YOUR FINAL ANSWER?" it whispers.
+jungle macaw tap 4, truck bin: The macaw turns its back on you. It has said everything it came here to say.
+jungle macaw tap 2, truck door: The macaw clears its throat. "A PIGEON TOLD ME TO," it shrieks. "THAT ONE'S ON ME."
+jungle macaw tap 3, truck door: The macaw leans down until its beak is almost touching your nose. "IS THAT YOUR FINAL ANSWER?" it whispers.
+jungle macaw tap 4, truck door: The macaw turns its back on you. It has said everything it came here to say.
+jungle macaw tap 2, truck king: The macaw clears its throat. "OW. SOME HANDSHAKE," it shrieks. "SOME HANDSHAKE."
+jungle macaw tap 3, truck king: The macaw leans down until its beak is almost touching your nose. "IS THAT YOUR FINAL ANSWER?" it whispers.
+jungle macaw tap 4, truck king: The macaw turns its back on you. It has said everything it came here to say.
+jungle macaw tap 2, truck drink: The macaw clears its throat. "WHAT DID SHE PUT IN THAT DRINK," it shrieks, and winks.
+jungle macaw tap 3, truck drink: The macaw leans down until its beak is almost touching your nose. "IS THAT YOUR FINAL ANSWER?" it whispers.
+jungle macaw tap 4, truck drink: The macaw turns its back on you. It has said everything it came here to say.
 jungle idol: Monkey statue
 jungle take: You hear something moving in the leaves nearby. Something is coming. Do you run or wait for it to come?
 jungle take controls: 1Run2Wait
