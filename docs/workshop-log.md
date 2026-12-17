@@ -842,3 +842,15 @@ the trophy from his thousandth. Now it has something from before he was a host a
 
 **How to change it.** `sign` in `[vault]` in script.js. The sign is drawn in `vaultSvg()`, and its
 tap area is in `VAULT_HOTS`, in index.html.
+
+## Round 55: Monty comes to the Finale
+
+**What changed.** When the house lights come up in the Finale, Monty Silver is sitting at the far
+end of the audience row, after the three contestants from The Pilot: silver hair, navy collar, the
+same big smile.
+
+**Why.** He's the one who said somebody ought to put Regis on camera. He should get to see how it
+turned out.
+
+**How to change it.** `monty` in `finaleHead()`, and the line that adds him to the row in
+`finaleSvg()`, in index.html. No words changed.

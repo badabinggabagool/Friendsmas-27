@@ -4157,6 +4157,7 @@ function finaleHead(who, x, y){
       + (S.mmo === 'keep' || S.hatBack ? timHat(x, y) : '');   // his blue party hat, if he kept it or Regis gave it back at the ending
     case 'abernathy': return svgRect(x + 2, y + 2, 6, 8, '#f0c3a0') + svgRect(x + 2, y + 1, 6, 2, '#c9cfdf') + svgRect(x + 3, y - 1, 4, 2, '#9aa1b8') + svgRect(x + 3, y + 5, 1, 1, K) + svgRect(x + 6, y + 5, 1, 1, K) + svgRect(x + 2, y + 4, 6, 1, '#8d93ad') + svgRect(x + 1, y + 9, 8, 1, '#8a5a9e');
     case 'gus': return svgRect(x + 2, y + 3, 6, 7, '#e0b089') + svgRect(x + 1, y + 1, 7, 2, '#3f6fb5') + svgRect(x + 7, y + 2, 2, 1, '#3f6fb5') + svgRect(x + 3, y + 5, 1, 1, K) + svgRect(x + 6, y + 5, 1, 1, K) + svgRect(x + 3, y + 7, 4, 1, '#6b4a2e') + svgRect(x + 1, y + 9, 8, 1, '#2e3d6b');
+    case 'monty': return svgRect(x + 2, y + 3, 6, 7, '#f0c3a0') + svgRect(x + 1, y + 1, 8, 3, '#c9cfdf') + svgRect(x + 3, y + 1, 3, 1, '#f3efe2') + svgRect(x + 1, y + 4, 1, 2, '#c9cfdf') + svgRect(x + 8, y + 4, 1, 2, '#c9cfdf') + svgRect(x + 3, y + 5, 1, 1, K) + svgRect(x + 6, y + 5, 1, 1, K) + svgRect(x + 3, y + 7, 4, 1, '#9e2f45') + svgRect(x + 1, y + 9, 8, 1, '#2e3a66');   // Monty Silver from The Warm-Up, still silver
     case 'tess': return svgRect(x + 2, y + 3, 6, 7, '#f0c3a0') + svgRect(x + 2, y + 2, 6, 2, '#e08a3a') + svgRect(x, y + 3, 2, 3, '#e08a3a') + svgRect(x + 8, y + 3, 2, 3, '#e08a3a') + svgRect(x + 3, y + 5, 1, 1, K) + svgRect(x + 6, y + 5, 1, 1, K) + svgRect(x + 4, y + 7, 2, 1, '#c0606a') + svgRect(x + 1, y + 9, 8, 1, '#52b788');
     case 'cat': return svgRect(x + 1, y + 3, 8, 7, '#3a3550') + svgRect(x + 1, y + 1, 2, 2, '#3a3550') + svgRect(x + 7, y + 1, 2, 2, '#3a3550') + svgRect(x + 3, y + 5, 1, 1, '#9be36b') + svgRect(x + 6, y + 5, 1, 1, '#9be36b');
     case 'pigeon': return svgRect(x + 2, y + 3, 6, 7, '#8d93ad') + svgRect(x + 1, y + 2, 8, 1, '#3a2b20') + svgRect(x + 3, y, 4, 2, '#3a2b20') + svgRect(x + 4, y + 5, 1, 1, '#ff9547') + svgRect(x + 6, y + 5, 2, 1, '#e9b872');
@@ -4207,6 +4208,7 @@ function finaleSvg(f){
   if (S.mmo) crowd.splice(5, 0, { who: 'tim' });      // the newbie from FriendScape, in the party hat if he kept it
   if (S.buddy) crowd.splice(5, 0, { who: S.buddy });  // the cat or the pigeon, if one came along
   if ((S.pilot || []).length === 3) crowd.push({ who: 'abernathy' }, { who: 'gus' }, { who: 'tess' });   // the first show's contestants, at the end of the row
+  if (S.warmup != null) crowd.push({ who: 'monty' });   // Monty Silver from The Warm-Up, last in the row
   if (crowd.length > FINALE_CROWD.length) crowd.forEach((c, i) => { c.at = Math.round(4 + i * 142 / (crowd.length - 1)); });   // a fuller row closes up
   const nod = f.card && S.rope === 'love' && S.final === 'right';   // "We'll see," he said at the rope: now he has
   crowd.forEach(({ who, at }) => {
