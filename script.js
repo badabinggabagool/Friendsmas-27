@@ -887,6 +887,8 @@ recipe: A cue card from last Friendsmas. It says "And the grand prize goes to...
 boxes: Three gift boxes, each wrapped with suspicious care. They can wait a minute.
 # The prize wheel from Regis's first show ([pilot]), in the corner. It isn't one of the three memories.
 wheel: The pizza-box prize wheel from your very first show, leaning in the corner. Somebody kept it all these years. The high five is still painted over BANKRUPT.
+# The Best Host trophy from the Big Board ([bigboard]), on a shelf. It isn't one of the three memories either.
+trophy: Your Best Host trophy, on a shelf by itself. Somebody keeps it polished. Taped under it, in red crayon: BEST AT WHAT?
 # The boy in the red coat, crouched behind the boxes (only if you tap his face).
 peek: The boy in the red coat is crouched behind the gift boxes, shaking one next to his ear. He sees you, puts it back very carefully, and is gone.
 mirror.wait: A tall mirror under a dust sheet. Your hand stops halfway. Not yet. Look around first.
@@ -1092,6 +1094,8 @@ peeked: Everyone on the couch who spotted the boy in the red coat | {n} of 4
 sponsor: Jackpot King Moving and Storage | for moving the show along
 # Always: the Green Room.
 makeup: Hair and makeup | one powder puff, worked very hard
+# Always: the prizes on the Big Board.
+prizes: Prizes on the Big Board | paid for in full
 audience: The studio audience | everyone you met tonight
 last: See you next Friendsmas.
 # After the last line, under a picture of the pizza-box wheel from The Pilot.

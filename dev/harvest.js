@@ -268,7 +268,7 @@ module.exports = async function harvest(browser, file) {
   for (const [n, buddy] of [[1, ''], [2, 'cat'], [3, 'pigeon']]) {
     await section('vault' + n, async () => {
       await jump('vault', { buddy }); await snap('vault');
-      if (n === 1) { await tap('peek', 'vault'); await tap('wheel', 'vault'); rec('vault status after the wheel', await ctl()); }
+      if (n === 1) { await tap('peek', 'vault'); await tap('wheel', 'vault'); await tap('trophy', 'vault'); rec('vault status after the wheel and trophy', await ctl()); }
       for (const id of ['mirror', 'scarf', 'drawing', 'boxes', 'recipe']) { await tap(id, 'vault'); rec('vault status', await ctl()); }
       await tap('mirror', 'vault'); rec('vault remember', await ctl());
       await p.click('#remember');

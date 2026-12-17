@@ -1483,6 +1483,8 @@ recipe: A cue card from last Friendsmas. It says "And the grand prize goes to...
 boxes: Three gift boxes, each wrapped with suspicious care. They can wait a minute.
 # The prize wheel from Regis's first show ([pilot]), in the corner. It isn't one of the three memories.
 wheel: The pizza-box prize wheel from your very first show, leaning in the corner. Somebody kept it all these years. The high five is still painted over BANKRUPT.
+# The Best Host trophy from the Big Board ([bigboard]), on a shelf. It isn't one of the three memories either.
+trophy: Your Best Host trophy, on a shelf by itself. Somebody keeps it polished. Taped under it, in red crayon: BEST AT WHAT?
 # The boy in the red coat, crouched behind the boxes (only if you tap his face).
 peek: The boy in the red coat is crouched behind the gift boxes, shaking one next to his ear. He sees you, puts it back very carefully, and is gone.
 mirror.wait: A tall mirror under a dust sheet. Your hand stops halfway. Not yet. Look around first.
@@ -1688,6 +1690,8 @@ peeked: Everyone on the couch who spotted the boy in the red coat | {n} of 4
 sponsor: Jackpot King Moving and Storage | for moving the show along
 # Always: the Green Room.
 makeup: Hair and makeup | one powder puff, worked very hard
+# Always: the prizes on the Big Board.
+prizes: Prizes on the Big Board | paid for in full
 audience: The studio audience | everyone you met tonight
 last: See you next Friendsmas.
 # After the last line, under a picture of the pizza-box wheel from The Pilot.
@@ -2166,7 +2170,7 @@ function screenCredits(){
     .concat(S.visited.includes('laundro') ? [words('credits.laundro')] : [])
     .concat({ keep: [words('credits.tim.keep')], take: [words('credits.tim.take')] }[S.mmo] || [])
     .concat((S.pilot || []).map(c => words('credits.pilot', c)));
-  const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(words('credits.sponsor'), words('credits.makeup'), words('credits.audience'));
+  const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(words('credits.sponsor'), words('credits.makeup'), words('credits.prizes'), words('credits.audience'));
   stage.className = 'stage stage--card';
   stage.innerHTML = `
     <p class="eyebrow">${words('credits.top')}</p>
@@ -4862,7 +4866,8 @@ const VAULT_HOTS = [
   { id: 'mirror',  label: 'Tall mirror',         l: 41, t: 10, w: 23,   h: 60 },
   { id: 'recipe',  label: 'Card on the desk',    l: 67, t: 38, w: 26,   h: 22 },
   { id: 'boxes',   label: 'Gift boxes',          l: 72, t: 70, w: 24,   h: 20 },
-  { id: 'wheel',   label: 'Prize wheel',         l: 1,  t: 61, w: 16,   h: 30 }
+  { id: 'wheel',   label: 'Prize wheel',         l: 1,  t: 61, w: 16,   h: 30 },
+  { id: 'trophy',  label: 'Trophy on a shelf',   l: 72.5, t: 16, w: 15,   h: 20 }
 ];
 function vaultSvg(v){
   let s = svgRect(0, 0, 160, 68, '#33294d');
@@ -4887,6 +4892,9 @@ function vaultSvg(v){
   s += svgRect(110, 52, 36, 4, '#a9793f') + svgRect(112, 56, 4, 12, '#7d5528') + svgRect(140, 56, 4, 12, '#7d5528');
   s += svgRect(116, 44, 16, 8, '#f3efe2') + svgRect(118, 46, 12, 1, '#8d93ad') + svgRect(118, 48, 9, 1, '#8d93ad') + svgRect(118, 50, 11, 1, '#8d93ad');
   s += svgRect(138, 45, 3, 7, '#f3efe2') + `<g class="flicker">${svgRect(136, 39, 7, 9, 'rgba(255,149,71,.1)') + svgRect(135, 40, 9, 7, 'rgba(255,149,71,.1)') + svgRect(138, 41, 3, 5, 'rgba(255,209,102,.16)') + svgRect(137, 42, 5, 3, 'rgba(255,209,102,.16)') + svgRect(139, 42, 1, 3, '#ff9547') + svgRect(139, 43, 1, 1, '#ffd166')}</g>`;
+  // the Best Host trophy from the Big Board, on a shelf by itself, with a crayon note taped under it
+  s += svgRect(114, 34, 30, 2, '#a9793f') + svgRect(116, 36, 2, 3, '#7d5528') + svgRect(140, 36, 2, 3, '#7d5528');
+  s += svgSprite(119, 20, 2, MATCH_ICONS.trophy, MATCH_PAL) + svgRect(124, 36, 10, 3, '#f3efe2') + svgRect(125, 37, 8, 1, '#e5546a');
   // three gift boxes in the corner, and maybe somebody crouched behind them
   s += peekSvg('vault');
   s += svgRect(118, 76, 10, 10, '#52b788') + svgRect(122, 76, 2, 10, '#ffd166') + svgRect(130, 74, 10, 12, '#5b8def') + svgRect(134, 74, 2, 12, '#ffd166') + svgRect(142, 78, 9, 8, '#a66bd4') + svgRect(146, 78, 2, 8, '#ffd166');
@@ -4900,7 +4908,7 @@ function vaultSvg(v){
     if (v.seen[id]) s += `<g class="twinkle" style="animation-delay:-${k * .5}s">${svgSprite(x, y, 1, SPARK, { b: '#ffd166', w: '#fffbe0' })}</g>`;
   });
   s += buddySvg({ cat: [58, 74, 1], pigeon: [46, 12, 1] });   // the cat on the rug, or the pigeon on top of the drawing
-  return svgScene('A small tidy room: a homemade prize wheel in the corner, a tie on a hook, a drawing, a tall mirror, a desk and three gift boxes', s);
+  return svgScene('A small tidy room: a homemade prize wheel in the corner, a tie on a hook, a drawing, a tall mirror, a trophy on a shelf, a desk and three gift boxes', s);
 }
 
 GAMES.vault = (t, ui) => {
@@ -4918,6 +4926,7 @@ GAMES.vault = (t, ui) => {
     if (id === 'recipe') return note('recipe', words('vault.recipe'));
     if (id === 'boxes') return ui.say(words('vault.boxes'));
     if (id === 'wheel') return ui.say(words('vault.wheel'));     // from The Pilot; not one of the three memories
+    if (id === 'trophy') return ui.say(words('vault.trophy'));   // from The Big Board; not one of them either
     if (id === 'mirror'){
       if (count() < 3) return ui.say(words('vault.mirror.wait'));
       v.mirror = true; v.stage = 'mirror'; draw();

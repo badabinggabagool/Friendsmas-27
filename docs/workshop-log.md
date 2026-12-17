@@ -477,3 +477,18 @@ board and their pictures are `MATCH.prizes` and `MATCH_ICONS` in index.html, and
 stays up is `MATCH.back`. The path map whiteboard doesn't have this room yet; it's yours to add
 when you next sync the board.
 
+## Round 29: the Big Board's trophy turns up in the Vault (Dec 17, 2026)
+
+**What changed.** The Vault has a new shelf over the desk with the Best Host trophy from the Big
+Board on it. Tap it: "Your Best Host trophy, on a shelf by itself. Somebody keeps it polished.
+Taped under it, in red crayon: BEST AT WHAT?" Like the prize wheel in the corner, it isn't one of
+the three memories. The credits' Special thanks now also include "Prizes on the Big Board | paid
+for in full".
+
+**Why.** The Vault already keeps the wheel from his first show; now it keeps the trophy from his
+biggest one too, and the boy in the red coat (whose crayon is red everywhere else) has left his
+question on it.
+
+**How to change it.** `trophy` in `[vault]` and `prizes` in `[credits]`. The shelf is drawn in
+`vaultSvg()`, and its tap area is the `trophy` entry in `VAULT_HOTS`.
+
