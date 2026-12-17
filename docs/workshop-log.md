@@ -88,3 +88,16 @@ at a wisp), and it plants the grand prize the Finale pays off: the Spirit's offe
 the same envelope Regis opens at the end, and it holds a place card, not money.
 
 **Still open for M.** Previously on Friendsmas, the recap video, is untouched.
+
+## Round 4: the Trivia Room gets a stage (Dec 17, 2026)
+
+**What changed.** The Trivia Room showed an empty frame that said "Background image goes here". It
+now draws its own stage, matching its story: a red curtain, one podium under one spotlight, the
+Christmas Spirit behind the podium with his cards, Regis on the floor in front of the podium he
+calls his own, and footlights along the edge. The board over the stage shows a question mark, then
+a green tick or a red cross after the answer.
+
+The picture slot still works: write a path in the room's `background` in `index.html` and that
+picture takes the place of the drawn stage, as before.
+
+**Why.** It was the one room on the path with no picture at all, right in the middle of the run.

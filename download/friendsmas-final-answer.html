@@ -998,7 +998,8 @@ joy.pout: Pie. I offer you anywhere in the world and you say pie. ...That is act
 route: The Pie Trail
 
 [triviaroom]
-# A placeholder room, waiting for its background picture. The Christmas Spirit hosts it.
+# The Christmas Spirit hosts it, on a stage the game draws (a picture can take its place: see
+# "background" on the room in index.html).
 # The story shows first, then each "talk" line, one tap at a time. The first question shows
 # under the last talk line.
 # Each question is a block: the question, its answers (a * marks the right one), then what is
@@ -1532,8 +1533,8 @@ const ROOMS = [
   { id: 'portal',       type: 'portal' },
   { id: 'rooftop',      type: 'dating' },
   {
-    /* PLACEHOLDER ROOM. It has no picture yet. To give it one, put the picture in the art folder
-       and write its path in "background", in quotes, like art/trivia-room.png.
+    /* The Trivia Room draws its own stage (triviaSvg). To show a picture instead, put it in the art
+       folder and write its path in "background", in quotes, like art/trivia-room.png.
        A 16:10 picture fits the frame exactly. Its questions are in the script under [triviaroom]. */
     id: 'triviaroom',   type: 'triviaroom', background: ''
   },
@@ -2229,12 +2230,45 @@ GAMES.placeholder = (t, ui) => {
   ui.finish(t.story);
 };
 
-/* --- Trivia Room: a placeholder room. Its picture comes from the room's "background" setting. --- */
+/* The Trivia Room's own picture, for when no "background" is given: a bare stage, one podium and
+   one spotlight, with the Christmas Spirit behind the podium and Regis on the floor in front of
+   it. The board over the stage shows a question mark, then a tick or a cross after each answer. */
+function triviaSvg(mark){
+  let s = svgRect(0, 0, 160, 100, '#0c0a1c');
+  // the curtain at the back, in folds
+  for (let x = 0; x < 160; x += 8) s += svgRect(x, 0, 8, 70, x % 16 ? '#4a1630' : '#5c1d3a') + svgRect(x + 6, 0, 2, 70, '#3a1024');
+  s += svgRect(0, 0, 160, 6, '#7a2a4a') + svgRect(0, 6, 160, 2, '#ffd166');
+  // the board over the stage
+  s += svgRect(62, 12, 36, 22, '#ffd166') + svgRect(64, 14, 32, 18, '#15123a');
+  const ink = mark === 'right' ? '#52b788' : mark === 'wrong' ? '#e5546a' : '#a9bfe6';
+  if (mark === 'right') [[72, 23], [74, 25], [76, 27], [78, 25], [80, 23], [82, 21], [84, 19], [86, 17]].forEach(([x, y]) => { s += svgRect(x, y, 3, 3, ink); });
+  else if (mark === 'wrong') for (let i = 0; i < 12; i++) s += svgRect(74 + i, 17 + i, 2, 2, ink) + svgRect(85 - i, 17 + i, 2, 2, ink);
+  else s += svgRect(76, 17, 8, 2, ink) + svgRect(82, 19, 2, 4, ink) + svgRect(79, 23, 4, 2, ink) + svgRect(79, 25, 2, 2, ink) + svgRect(79, 29, 2, 2, ink);
+  // the stage floor
+  s += svgRect(0, 70, 160, 30, '#2a1a2e') + svgRect(0, 70, 160, 2, '#ffd166');
+  for (let x = 4; x < 160; x += 18) s += svgRect(x, 74, 10, 1, '#3a2840');
+  s += svgRect(0, 90, 160, 10, '#1b1222') + svgRect(0, 90, 160, 1, '#ffd166');   // the front edge of the stage, with its footlights
+  for (let x = 6; x < 160; x += 12) s += svgRect(x, 87, 4, 3, '#ffd166') + svgRect(x + 1, 86, 2, 1, '#fff3c4');
+  // the one spotlight, on the podium
+  s += `<g opacity=".18">${svgRect(98, 0, 14, 24, '#fffbe0') + svgRect(95, 24, 20, 24, '#fffbe0') + svgRect(92, 48, 26, 30, '#fffbe0')}</g>`;
+  s += svgRect(90, 76, 30, 4, 'rgba(255,251,224,.25)');
+  // the Spirit behind the podium, with his cards
+  s += svgSprite(99, 39, 1, SPIRIT, SPIRIT_PAL);
+  s += svgRect(95, 58, 20, 3, '#ffd166') + svgRect(97, 61, 16, 16, '#3b2f7a') + svgRect(99, 63, 12, 12, '#4c3d99') + svgRect(97, 77, 16, 2, '#ffd166');
+  s += svgRect(103, 66, 4, 4, '#ffd166');
+  s += svgRect(110, 55, 5, 3, '#f3efe2');   // the stack of cards
+  // Regis on the floor in front, looking up at his own podium
+  s += svgSprite(40, 50, 1, HOST, HOST_PAL);
+  return svgScene('A bare stage with a red curtain, one podium and one spotlight. A small boy in a glowing red coat stands behind the podium, and Regis stands on the floor in front of it', s);
+}
+
+/* --- Trivia Room: the Christmas Spirit's quiz. A picture given in the room's "background" setting
+   takes the place of the drawn stage. --- */
 GAMES.triviaroom = (t, ui) => {
-  const picture = t.background
-    ? `<img class="bgimg" src="${esc(t.background)}" alt="">`
-    : '<div class="bgslot"><b>Trivia Room</b><span>Background image goes here</span><span>A 16:10 picture fits exactly</span></div>';
-  ui.scene(`<div class="roombox"><div class="roomwrap pixel bgframe">${picture}</div></div>`);
+  const paint = mark => ui.scene(t.background
+    ? `<div class="roombox"><div class="roomwrap pixel bgframe"><img class="bgimg" src="${esc(t.background)}" alt=""></div></div>`
+    : `<div class="roombox"><div class="roomwrap pixel">${triviaSvg(mark)}</div></div>`);
+  paint('');
   const talk = SCRIPT.lines['triviaroom.talk'] ? wordList('triviaroom.talk') : [];   // the host and Regis, one tap at a time
   let n = 0, said = 0;
   const ask = lead => {
@@ -2249,6 +2283,7 @@ GAMES.triviaroom = (t, ui) => {
     onKey = null;
     const q = t.questions[n];
     const result = i === q.answer ? q.right : q.wrong;          // a wrong answer costs no heart
+    if (!t.background) paint(i === q.answer ? 'right' : 'wrong');
     n++;
     if (n < t.questions.length) return ask(result);
     ui.finish(result);

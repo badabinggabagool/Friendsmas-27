@@ -290,7 +290,7 @@ triviaroom title: Trivia Room
 triviaroom eyebrow: Trivia
 triviaroom say: The pixels snap back, but this is not the portal room. A stage, a podium and one spotlight. Behind the podium stands a small boy in a glowing red coat, holding a stack of cards.
 triviaroom controls: ...
-triviaroom scene: Trivia RoomBackground image goes hereA 16:10 picture fits exactly
+triviaroom scene: 
 triviaroom talk: The Christmas SpiritWelcome, welcome! Tonight's contestant is a man who has asked a lot of questions.
 triviaroom talk: RegisWho are you? That's my podium.
 triviaroom talk: Regis (thinking)A kid in a red coat. Why does he look familiar?

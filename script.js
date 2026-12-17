@@ -434,7 +434,8 @@ joy.pout: Pie. I offer you anywhere in the world and you say pie. ...That is act
 route: The Pie Trail
 
 [triviaroom]
-# A placeholder room, waiting for its background picture. The Christmas Spirit hosts it.
+# The Christmas Spirit hosts it, on a stage the game draws (a picture can take its place: see
+# "background" on the room in index.html).
 # The story shows first, then each "talk" line, one tap at a time. The first question shows
 # under the last talk line.
 # Each question is a block: the question, its answers (a * marks the right one), then what is
