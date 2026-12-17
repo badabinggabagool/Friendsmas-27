@@ -107,7 +107,7 @@ async function checkScript(browser){
     RERUN.diffs.forEach(d => used.add('rerun.found.' + d.id)); used.add('rerun.found.audience.fan'); ['first', 'last'].forEach(k => { used.add('rerun.keep.' + k).add('rerun.kept.' + k).add('ending.tape.' + k).add('credits.tape.' + k); }); ['yeti.met', 'yeti.stranger', 'goose.bit', 'goose.slept', 'tim.keep', 'tim.take', 'window', 'window.jaguar', 'shelf', 'shelf.tape', 'shelf.brush', 'cat', 'pigeon', 'snowman', 'spirit', 'drawing', 'pie', 'chair'].forEach(k => used.add('ending.at.' + k)); ['warmup', 'survey', 'cue', 'stash', 'detours'].forEach(k => used.add('credits.blooper.' + k).add('credits.blooper.' + k + '.one'));                                         // The Rerun, by what changed
     WARMUP.signs.forEach(k => ['right.', 'wrong.'].forEach(w => used.add('warmup.' + w + k)));
     SURVEY.board.forEach(([k]) => used.add('survey.answer.' + k).add('survey.found.' + k)); SURVEY.decoys.forEach(k => used.add('survey.answer.' + k).add('survey.wrong.' + k)); ['clear', 'out', 'picture', 'picture.done'].forEach(k => used.add('survey.' + k));   // Ask a Hundred
-    CUE.cards.forEach((k, i) => { used.add('cuecards.card.' + k).add('cuecards.read.' + k); if (i) used.add('cuecards.early.' + k); }); ['mixed', 'mixed.one', 'picture', 'picture.done'].forEach(k => used.add('cuecards.' + k)); CUE.hots.forEach(h => used.add('cuecards.at.' + h.id));   // Five Minutes to Air          // The Warm-Up, by the sign you held up
+    CUE.cards.forEach((k, i) => { used.add('cuecards.card.' + k).add('cuecards.read.' + k); if (i) used.add('cuecards.early.' + k); }); ['mixed', 'mixed.one', 'picture', 'picture.done'].forEach(k => used.add('cuecards.' + k)); CUE.hots.forEach(h => used.add('cuecards.at.' + h.id)); BLIZZ.lines.forEach(k => ['line', 'word', 'fake', 'good', 'oops'].forEach(w => used.add(`blizzard.${w}.${k}`))); ['mixed', 'mixed.one', 'picture', 'picture.done'].forEach(k => used.add('blizzard.' + k));   // Five Minutes to Air          // The Warm-Up, by the sign you held up
     ['read', 'learn'].forEach(k => used.add('pilot.signs.' + k));                                         // The Pilot, after The Warm-Up
     MATCH.prizes.forEach(id => ['', 'name.'].forEach(k => used.add('bigboard.' + k + id)));             // the Big Board's prizes
     ['cat', 'pigeon', 'boy'].forEach(w => { ['fall.', 'picture.', 'saved.'].forEach(k => used.add('ledge.' + k + w)); used.add('credits.stunts.' + w); });   // Both Hands, by who fell
@@ -225,6 +225,15 @@ const PLAYERS = {
     await p.click('#cgo');
     for (const id of await p.evaluate(() => CUE.cards)) await p.click(`#controls [data-k=${id}]`);
     await p.click('#cmore');
+  },
+  async prompter(g){                                // The Blizzard Show: the right word under the ice, every line
+    const p = g.page;
+    await p.click('#bgo');
+    for (const id of await p.evaluate(() => BLIZZ.lines)){
+      const word = await p.evaluate(id => words('blizzard.word.' + id), id);
+      const n = await p.evaluate(w => [...document.querySelectorAll('#controls [data-n]')].findIndex(b => b.textContent.endsWith(w)), word);
+      await p.click(`#controls [data-n="${n}"]`); await p.click('#bnext');
+    }
   },
   async diff(g){                                    // The Rerun: one miss, then every difference in turn
     const p = g.page;

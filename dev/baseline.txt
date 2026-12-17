@@ -607,6 +607,59 @@ pilot last: Regis (thinking)I made that wheel out of a pizza box. I gave away my
 pilot last controls: Continue
 pilot won: Mrs. Abernathy: a song, Gus: a pie, Tess: a pie
 pilot hint: The floor manager, who is also your roommate, holds up a cardboard sign: SPIN THE WHEEL.
+blizzard title: The Blizzard Show
+blizzard eyebrow: Read the prompter
+blizzard say: Years pass. You're thirty-four, and tonight is show number five hundred. The blizzard of the decade has shut the whole city down, so the studio audience is three people in their coats. The loading door is stuck open, and the snow is blowing straight onto the teleprompter. The words are icing over as they scroll.
+blizzard controls: Roll camera
+blizzard scene: 500
+blizzard start: Years pass. You're thirty-four, and tonight is show number five hundred. The blizzard of the decade has shut the whole city down, so the studio audience is three people in their coats. The loading door is stuck open, and the snow is blowing straight onto the teleprompter. The words are icing over as they scroll.
+blizzard start controls: Roll camera
+blizzard prompter open: Good evening, and welcome to number five hundred!
+blizzard right open: RegisGood evening, and welcome to show number five hundred!Three people in coats clap. One of them has mittens on, so it sounds like two and a half.
+blizzard prompter prize: Tonight, one lucky contestant drives home in a brand-new !
+blizzard right prize: RegisTonight, one lucky contestant drives home in a brand-new car!The turntable creaks round under the car. Somebody out there whistles.
+blizzard prompter drive: Our first contestant drove four hours through the to be here.
+blizzard right drive: RegisOur first contestant drove four hours through the storm to be here.She waves from the front row, still in her scarf.
+blizzard prompter hand: Let's give her a big of applause!
+blizzard right hand: RegisLet's give her a big round of applause!Three people give it everything they've got. It almost sounds like a crowd.
+blizzard prompter home: And to everyone watching at home tonight: stay out there.
+blizzard right home: RegisAnd to everyone watching at home tonight: stay warm out there.Out in the dark city, a few thousand kitchens with the TV on and the power still holding.
+blizzard prompter break: We'll be right after these messages!
+blizzard right break: RegisWe'll be right back after these messages!The red light blinks off. The floor manager gives you a thumbs-up with a frozen thumb.
+blizzard right ending: Show five hundred is over, and the snow has finally stopped at the door. You read every line right through the ice. Nobody watching at home will ever know how close it was.Your old roommate, still your floor manager after five hundred shows, sweeps the ice off the prompter with one sleeve. "Same time next week."
+blizzard right S.storm: 0
+blizzard end title: The Blizzard Show
+blizzard end eyebrow: Read the prompter
+blizzard end say: Show five hundred is over, and the snow has finally stopped at the door. You read every line right through the ice. Nobody watching at home will ever know how close it was.Your old roommate, still your floor manager after five hundred shows, sweeps the ice off the prompter with one sleeve. "Same time next week."
+blizzard end controls: Continue
+blizzard end scene: 500
+blizzard ending controls: Continue
+blizzard first fake open: RegisGood evening, and welcome to snow number five hundred!One of the three people in coats laughs. In fairness, it is mostly snow tonight.
+blizzard first fake prize: RegisTonight, one lucky contestant drives home in a brand-new cat!All three heads in the front row turn toward the prize door, hopeful.
+blizzard first fake drive: RegisOur first contestant drove four hours through the stork to be here.She nods slowly, as if that's exactly what happened. Maybe it is.
+blizzard first fake hand: RegisLet's give her a big mound of applause!They clap anyway. Three people can make a surprising amount of noise.
+blizzard first fake home: RegisAnd to everyone watching at home tonight: stay worm out there.You hold the smile. Five hundred shows have taught you how to hold a smile.
+blizzard first fake break: RegisWe'll be right black after these messages!The red light blinks off. For once, the timing is perfect.
+blizzard first fake ending: Show five hundred is over, and the snow has finally stopped at the door. The ice got the better of 6 lines, and the three people in coats will tell the story for years. It's the one show of yours people still ask about.Your old roommate, still your floor manager after five hundred shows, sweeps the ice off the prompter with one sleeve. "Same time next week."
+blizzard first fake S.storm: 6
+blizzard second fake open: RegisGood evening, and welcome to shoe number five hundred!The camera operator mouths: shoe? You smile like you meant it.
+blizzard second fake prize: RegisTonight, one lucky contestant drives home in a brand-new cart!The model on the turntable glances down at the car, then back at you.
+blizzard second fake drive: RegisOur first contestant drove four hours through the stone to be here.It sounds heroic. She sits up a little straighter.
+blizzard second fake hand: RegisLet's give her a big hound of applause!Somewhere in the building, a dog barks once, right on cue.
+blizzard second fake home: RegisAnd to everyone watching at home tonight: stay warn out there.It comes out like a weather alert. To be fair, it is one.
+blizzard second fake break: RegisWe'll be right bark after these messages!Somewhere in the building, a dog barks back. You have a co-host now.
+blizzard second fake ending: Show five hundred is over, and the snow has finally stopped at the door. The ice got the better of 6 lines, and the three people in coats will tell the story for years. It's the one show of yours people still ask about.Your old roommate, still your floor manager after five hundred shows, sweeps the ice off the prompter with one sleeve. "Same time next week."
+blizzard second fake S.storm: 6
+blizzard late open: The line scrolls off the top before you can read it. You fill the gap with a joke about the weather. Everyone laughs. The weather doesn't.
+blizzard late prize: Gone again. You tell the camera the prompter has frozen solid, which is true, and the front row cheers you on.
+blizzard late drive: You make up the rest of the line yourself. It comes out sounding warmer than the script.
+blizzard late hand: Another one lost to the ice. You lean in to the lens and just talk, the way you did in the church basement.
+blizzard late home: You wing it. Nobody at home can tell. Your producer, watching on a frozen monitor, can.
+blizzard late break: The last of the words are gone under the ice. You say goodnight in your own words instead.
+blizzard late ending: Show five hundred is over, and the snow has finally stopped at the door. The ice got the better of 6 lines, and the three people in coats will tell the story for years. It's the one show of yours people still ask about.Your old roommate, still your floor manager after five hundred shows, sweeps the ice off the prompter with one sleeve. "Same time next week."
+blizzard late S.storm: 6
+blizzard one wrong ending: Show five hundred is over, and the snow has finally stopped at the door. The ice got the better of one line, and the three people in coats will tell the story for years. It's the one show of yours people still ask about.Your old roommate, still your floor manager after five hundred shows, sweeps the ice off the prompter with one sleeve. "Same time next week."
+blizzard ran out: The line scrolls off the top before you can read it. You fill the gap with a joke about the weather. Everyone laughs. The weather doesn't.
 bigboard title: The Big Board
 bigboard eyebrow: Match
 bigboard say: Years pass, fast this time. It's your thousandth show. The suit is real, the tie is real gold thread, and the whole country is watching. Behind you, the Big Board lights up: twelve tiles, six prizes. Match them all, and they're all yours.

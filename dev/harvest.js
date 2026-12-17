@@ -340,6 +340,38 @@ module.exports = async function harvest(browser, file) {
     await jump('pilot'); await p.click('#pgo'); await p.evaluate(() => { PILOT.hintAfter = 0.2; }); await p.waitForTimeout(400);
     rec('pilot hint', await dlg()); await p.evaluate(() => { PILOT.hintAfter = 25; PILOT.seconds = [2.2, 4.8]; });
   });
+  await section('blizzard', async () => {
+    // The Blizzard Show: every right word, then every first fake, every second fake, and every line too late
+    const lines = await p.evaluate(() => BLIZZ.lines);
+    const play = async (name, choose) => {
+      await jump('blizzard'); if (name === 'right') { await snap('blizzard'); rec('blizzard start', await dlg()); rec('blizzard start controls', await ctl()); }
+      await p.click('#bgo');
+      for (const id of lines){
+        if (name === 'right') rec('blizzard prompter ' + id, await txt('.prompter'));
+        if (name === 'late') await p.evaluate(() => blizzDebug.late());
+        else {
+          const w = await p.evaluate(([id, k]) => k < 0 ? words('blizzard.word.' + id) : wordAt('blizzard.fake.' + id, k), [id, choose]);
+          const n = await p.evaluate(w => [...document.querySelectorAll('#controls [data-n]')].findIndex(b => b.textContent.endsWith(w)), w);
+          await p.click(`#controls [data-n="${n}"]`);
+        }
+        rec(`blizzard ${name} ${id}`, await dlg());
+        await p.click('#bnext');
+      }
+      rec(`blizzard ${name} ending`, await dlg()); rec(`blizzard ${name} S.storm`, await p.evaluate(() => S.storm));
+      if (name === 'right') { await snap('blizzard end'); rec('blizzard ending controls', await ctl()); }
+    };
+    await play('right', -1); await play('first fake', 0); await play('second fake', 1); await play('late', 0);
+    // one wrong line, for the singular ending
+    await jump('blizzard'); await p.click('#bgo');
+    for (const [i, id] of lines.entries()){
+      const w = await p.evaluate(([id, i]) => i ? words('blizzard.word.' + id) : wordAt('blizzard.fake.' + id, 0), [id, i]);
+      await p.click(`#controls [data-n="${await p.evaluate(w => [...document.querySelectorAll('#controls [data-n]')].findIndex(b => b.textContent.endsWith(w)), w)}"]`); await p.click('#bnext');
+    }
+    rec('blizzard one wrong ending', await dlg());
+    // the bar runs out by itself
+    await jump('blizzard'); await p.evaluate(() => { BLIZZ.seconds = 0.2; }); await p.click('#bgo'); await p.waitForTimeout(500); rec('blizzard ran out', await dlg());
+    await p.evaluate(() => { BLIZZ.seconds = 9; S.storm = null; });
+  });
   await section('bigboard', async () => {
     await jump('bigboard'); await snap('bigboard'); rec('bigboard controls', await ctl());
     rec('bigboard tiles', await p.evaluate(() => [...document.querySelectorAll('.hot')].map(b => b.getAttribute('aria-label')).join(' | ')));

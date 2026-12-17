@@ -1145,3 +1145,21 @@ drawn (green and plum), and they looked shut.
 closed ones was a small continuity slip.
 
 **How to change it.** The box line near the top of `rescueSvg()` in index.html.
+
+## Round 79: new room, The Blizzard Show
+
+**What changed.** A new room between The Pilot and The Big Board. Regis is thirty-four, it's show
+number five hundred, and a blizzard has shut the city down: the audience is three people in their
+coats, the loading door is stuck open, and snow is blowing onto the teleprompter. Each of six lines
+scrolls up with one word iced over, and the buttons offer the right word and two that look like it
+under the ice (show, snow, shoe; car, cat, cart; round, mound, hound...). Pick before the bar runs
+out. A wrong word is read out on the air exactly as picked, with its own reaction; running out of
+time makes Regis wing it. The ending changes with how many lines the ice got, and the old roommate
+from Five Minutes to Air is still the floor manager.
+
+**Why.** His career jumped straight from the church basement to the thousandth show. This fills the
+middle years with a working night, not a glamorous one, and adds a new kind of play: reading against
+a clock. It also leans into the winter all around the game.
+
+**How to change it.** All the words are in `[blizzard]` of script.js. The order of the lines, the
+time per line and the front row are `BLIZZ` in index.html; the picture is `blizzardSvg()`.

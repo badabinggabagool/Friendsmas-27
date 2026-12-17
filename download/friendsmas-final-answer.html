@@ -457,6 +457,13 @@ input::placeholder{color:#7482b8}
 .twinkle{animation:twinkle 1.6s steps(2) infinite}
 .peek{animation:peek 5s steps(1) infinite}
 .snowfall{animation:snowfall 14s steps(140) infinite}
+.gust{animation:gust 6s steps(80) infinite}
+@keyframes gust{to{transform:translate(60px,100px)}}
+.prompter{background:#0b0f1e;border:2px solid #3a3f55;padding:.35rem .6rem;margin:0 0 .35rem;color:#e8eef8}
+.prompter p{margin:0}
+.prompter__ice{background:repeating-linear-gradient(90deg,#c8e0f0 0 3px,#eaf4fb 3px 6px);border-radius:2px}
+.prompter__bar{height:.35rem;background:#1b2038;margin-top:.35rem}
+.prompter__bar i{display:block;height:100%;width:100%;background:#7fb8e0}
 @keyframes snowfall{to{transform:translate(-6px,100px)}}
 @keyframes peek{0%,78%{transform:none}80%,92%{transform:translateY(2px)}}
 @keyframes twinkle{50%{opacity:.4}}
@@ -473,7 +480,7 @@ input::placeholder{color:#7482b8}
 @keyframes jingle{50%{transform:translateX(1px)}}
 .steam{animation:steam 1.4s steps(2) infinite}
 @keyframes steam{50%{transform:translateY(-1px);opacity:.55}}
-@media (prefers-reduced-motion:reduce){.swirl,.flashin .room,.rain,.train,.neon,.twinkle,.peek,.snowfall,.stashpic .rattlebox,.stir,.flicker,.jingle,.steam{animation:none}.snore{animation:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.swirl,.flashin .room,.rain,.train,.neon,.twinkle,.peek,.snowfall,.gust,.stashpic .rattlebox,.stir,.flicker,.jingle,.steam{animation:none}.snore{animation:none;opacity:1}}
 @media (max-width:26rem){.btn{font-size:1.4rem}.art .host{width:3.8rem}.art .prize{width:3.6rem}.art .smoke{width:4rem}}
 .castleview{image-rendering:pixelated;image-rendering:crisp-edges;background:#2c2a4a}
 .stage--castle .roomwrap{width:min(100cqw - 8px,(100cqh - 8px)*1.78,60rem)}
@@ -1573,6 +1580,86 @@ end: regis: That's our show! Thank you for coming out in the snow. You were all 
 end: The red light on the camera clicks off. Nobody got rich tonight. Everybody went home with something.
 end: regis.thinks: I made that wheel out of a pizza box. I gave away my own dinner. I'd forgotten I used to do it like that.
 
+[blizzard]
+# Between The Pilot and The Big Board: Regis at thirty-four, show number five hundred, on the night
+# of a blizzard. The loading door is stuck open and snow ices over one word of each line on the
+# teleprompter. "line." is the line, with {word} where the ice is; "word." is the right word, and the
+# two "fake." lines are the words the ice makes it look like. Pick before the line scrolls away.
+# "said" is how a line is read out, with {line} the line and the picked word in it. The right word
+# gets its "good." line; a fake gets the "oops." line in the same place as that fake. Too late
+# plays the next "late" line. The order of the lines is BLIZZ in index.html.
+kind: Read the prompter
+title: The Blizzard Show
+story: Years pass. You're thirty-four, and tonight is show number five hundred. The blizzard of the decade has shut the whole city down, so the studio audience is three people in their coats. The loading door is stuck open, and the snow is blowing straight onto the teleprompter. The words are icing over as they scroll.
+start: Roll camera
+keys: Pick the word under the ice before the line scrolls away, or press 1 to 3.
+more: ...
+said: regis: {line}
+
+line.open: Good evening, and welcome to {word} number five hundred!
+word.open: show
+fake.open: snow
+fake.open: shoe
+good.open: Three people in coats clap. One of them has mittens on, so it sounds like two and a half.
+oops.open: One of the three people in coats laughs. In fairness, it is mostly snow tonight.
+oops.open: The camera operator mouths: shoe? You smile like you meant it.
+
+line.prize: Tonight, one lucky contestant drives home in a brand-new {word}!
+word.prize: car
+fake.prize: cat
+fake.prize: cart
+good.prize: The turntable creaks round under the car. Somebody out there whistles.
+oops.prize: All three heads in the front row turn toward the prize door, hopeful.
+oops.prize: The model on the turntable glances down at the car, then back at you.
+
+line.drive: Our first contestant drove four hours through the {word} to be here.
+word.drive: storm
+fake.drive: stork
+fake.drive: stone
+good.drive: She waves from the front row, still in her scarf.
+oops.drive: She nods slowly, as if that's exactly what happened. Maybe it is.
+oops.drive: It sounds heroic. She sits up a little straighter.
+
+line.hand: Let's give her a big {word} of applause!
+word.hand: round
+fake.hand: mound
+fake.hand: hound
+good.hand: Three people give it everything they've got. It almost sounds like a crowd.
+oops.hand: They clap anyway. Three people can make a surprising amount of noise.
+oops.hand: Somewhere in the building, a dog barks once, right on cue.
+
+line.home: And to everyone watching at home tonight: stay {word} out there.
+word.home: warm
+fake.home: worm
+fake.home: warn
+good.home: Out in the dark city, a few thousand kitchens with the TV on and the power still holding.
+oops.home: You hold the smile. Five hundred shows have taught you how to hold a smile.
+oops.home: It comes out like a weather alert. To be fair, it is one.
+
+line.break: We'll be right {word} after these messages!
+word.break: back
+fake.break: black
+fake.break: bark
+good.break: The red light blinks off. The floor manager gives you a thumbs-up with a frozen thumb.
+oops.break: The red light blinks off. For once, the timing is perfect.
+oops.break: Somewhere in the building, a dog barks back. You have a co-host now.
+
+# Too late: the line scrolls off before you pick. One each time, in order.
+late: The line scrolls off the top before you can read it. You fill the gap with a joke about the weather. Everyone laughs. The weather doesn't.
+late: Gone again. You tell the camera the prompter has frozen solid, which is true, and the front row cheers you on.
+late: You make up the rest of the line yourself. It comes out sounding warmer than the script.
+late: Another one lost to the ice. You lean in to the lens and just talk, the way you did in the church basement.
+late: You wing it. Nobody at home can tell. Your producer, watching on a frozen monitor, can.
+late: The last of the words are gone under the ice. You say goodnight in your own words instead.
+
+done: Show five hundred is over, and the snow has finally stopped at the door.
+clean: You read every line right through the ice. Nobody watching at home will ever know how close it was.
+mixed: The ice got the better of {n} lines, and the three people in coats will tell the story for years. It's the one show of yours people still ask about.
+mixed.one: The ice got the better of one line, and the three people in coats will tell the story for years. It's the one show of yours people still ask about.
+call: Your old roommate, still your floor manager after five hundred shows, sweeps the ice off the prompter with one sleeve. "Same time next week."
+picture: A TV studio in a snowstorm: a 500 sign in bulbs, a loading door stuck open with snow drifting in, the host at centre stage with snow on his shoulders, a camera with its teleprompter glass icing over, and three people in coats in the front row
+picture.done: The same studio after the show, the camera's red light off and the snow settled on the floor
+
 [bigboard]
 # Right after The Pilot: the thousandth show, years later, at the very top. Twelve tiles on the Big
 # Board hide six prizes: turn over two at a time to find the pairs. A miss costs nothing. Each pair
@@ -2191,6 +2278,7 @@ const ROOMS = [
   { id: 'warmup',       type: 'cue' },           // at nineteen, the kid with the signs at Monty Silver's show
   { id: 'cuecards',     type: 'cards' },         // five minutes before The Pilot: his opening, dropped down the basement stairs
   { id: 'pilot',        type: 'wheel' },         // the first night of his first show, at twenty-two: a pizza-box prize wheel
+  { id: 'blizzard',     type: 'prompter' },      // show five hundred, at thirty-four: the blizzard ices over the teleprompter
   { id: 'bigboard',     type: 'match' },         // the thousandth show: six prizes on a board, and what each one cost
   { id: 'rerun',        type: 'diff' },          // the first show and the thousandth, side by side: what changed
   { id: 'portal.again', type: 'portal' },
@@ -2342,7 +2430,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, surveyStrikes: 0, snowballs: 0, detours: 0, route: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, surveyStrikes: 0, snowballs: 0, detours: 0, route: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -2389,7 +2477,7 @@ function show(){
   screenFor(S.phase)();
 }
 function newRun(){
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, surveyStrikes: 0, snowballs: 0, detours: 0, route: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, surveyStrikes: 0, snowballs: 0, detours: 0, route: null, debug: !!S.debug };
   show();
 }
 
@@ -3551,6 +3639,100 @@ GAMES.cards = (t, ui) => {
   ui.controls(`<button class="btn" id="cgo" type="button">${words('cuecards.start')}</button>`);
   $('#cgo').onclick = () => { ui.say(words('cuecards.ask')); buttons(); };
   focus($('#cgo'));
+};
+
+/* ---------- The Blizzard Show (type "prompter") ----------
+   Between The Pilot and The Big Board: Regis at thirty-four hosts show number five hundred on the
+   night of a blizzard, with three people in coats for an audience and the loading door stuck open.
+   Snow blows onto the teleprompter, so one word in each line is iced over. BLIZZ.lines are the six
+   lines in order; each has its "line." (with {word} where the ice is), its "word." and two "fake."
+   words the ice makes it look like, in [blizzard] of script.js. Pick the word before the bar runs
+   out (BLIZZ.seconds). The right word gets its "good." line; a fake one is read out as it is, with
+   the "oops." line in the same place as that fake; too late plays the next "late" line. S.storm
+   keeps how many lines came out wrong or late. */
+const BLIZZ = {
+  lines: ['open', 'prize', 'drive', 'hand', 'home', 'break'],
+  seconds: 9,                                               // how long each line takes to scroll off the prompter
+  people: [[24, '#8a4a3a', '#d83a3a'], [54, '#3a5a8a', '#52b788'], [104, '#5a5a66', '#ffd166']]   // the three in the front row: x, coat, hat
+};
+const BLIZZ_FLAKES = Array.from({ length: 46 }, (_, i) => [(i * 37 + 11) % 160, (i * 53 + 7) % 100]);
+function blizzardSvg(st){
+  let s = svgRect(0, 0, 160, 72, '#1b2038');
+  for (let x = 8; x < 160; x += 16) s += svgRect(x, 0, 1, 72, '#232a48');
+  s += svgRect(0, 72, 160, 28, '#2a2a3a') + svgRect(0, 72, 160, 1, '#4a4a66');
+  // the 500 sign in bulbs
+  s += svgRect(60, 3, 40, 14, '#0e0920') + svgText(80, 13.5, 9, '#ffd166', '500');
+  for (let x = 61; x < 100; x += 3) s += svgRect(x, 4, 1, 1, '#ffe6a0') + svgRect(x, 15, 1, 1, '#ffe6a0');
+  // the loading door, stuck half open on the night, and the snow drifting in
+  s += svgRect(3, 20, 32, 52, '#3a3f55') + svgRect(5, 22, 28, 50, '#0a1022') + svgRect(5, 22, 28, 12, '#5a6078');
+  for (let y = 24; y < 34; y += 3) s += svgRect(5, y, 28, 1, '#454b63');
+  [[5, 68, 40, 4], [5, 65, 28, 3], [5, 62, 14, 3], [40, 70, 14, 2]].forEach(([x, y, w, h]) => { s += svgRect(x, y, w, h, '#e8eef8'); });
+  // Regis, centre stage, with snow on his shoulders
+  s += svgSprite(64, 36, 1.5, HOST, HOST_PAL) + svgRect(66, 55, 3, 1, '#ffffff') + svgRect(83, 55, 3, 1, '#ffffff');
+  // the camera, its red light, and the teleprompter glass in front of the lens, icing over
+  s += svgRect(131, 50, 2, 22, '#2a2a36') + svgRect(124, 70, 16, 2, '#2a2a36') + svgRect(126, 60, 2, 11, '#2a2a36') + svgRect(136, 60, 2, 11, '#2a2a36');
+  s += svgRect(120, 36, 30, 14, '#3a3a48') + svgRect(114, 39, 7, 8, '#1a1a22') + svgRect(146, 33, 3, 3, st.done ? '#4a2a32' : '#e5546a');
+  s += svgRect(106, 31, 7, 26, '#8fb3cc', .5) + svgRect(106, 31, 7, 26, '#ffffff', Math.min(.85, .2 + st.slips * .12)) + svgRect(106, 31, 1, 26, '#c8e0f0') + svgRect(113, 33, 7, 2, '#2a2a36') + svgRect(113, 53, 7, 2, '#2a2a36');   // the hood that holds it
+  // the front row, from behind: empty seats, and three people in their coats and hats
+  for (let x = 4; x < 160; x += 16) s += svgRect(x, 88, 13, 12, '#141626') + svgRect(x, 86, 13, 2, '#1d2033');
+  BLIZZ.people.forEach(([x, coat, hat]) => { s += svgRect(x - 5, 83, 11, 1, coat) + svgRect(x - 6, 84, 13, 16, coat) + svgDisc(x, 80, 4, '#3a2a20') + svgRect(x - 4, 84, 9, 2, hat) + svgRect(x - 4, 75, 9, 3, hat) + svgRect(x - 1, 73, 3, 2, hat); });
+  // the snow, blowing in sideways; two copies, so it never jumps
+  const flakes = (dx, dy) => BLIZZ_FLAKES.map(([x, y]) => svgRect(x + dx, y + dy, 1, 1, '#ffffff', .75)).join('');
+  if (!st.done) s += `<g class="gust">${flakes(0, 0)}${flakes(-60, -100)}</g>`;
+  return svgScene(esc(words(st.done ? 'blizzard.picture.done' : 'blizzard.picture')), s);
+}
+GAMES.prompter = (t, ui) => {
+  const st = { at: 0, slips: 0, late: 0, done: false };
+  let timer = null, picks = [];
+  const draw = () => drawScene(ui, blizzardSvg(st), [], () => {});
+  const stop = () => { clearInterval(timer); timer = null; };
+  const next = () => {
+    ui.controls(`<button class="btn" id="bnext" type="button">${words('blizzard.more')}</button>`);
+    $('#bnext').onclick = () => st.at < BLIZZ.lines.length ? line() : end();
+    onKey = null; focus($('#bnext'));
+  };
+  const line = () => {
+    const id = BLIZZ.lines[st.at], word = words('blizzard.word.' + id);
+    picks = [word, ...wordList('blizzard.fake.' + id)];
+    for (let i = picks.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [picks[i], picks[j]] = [picks[j], picks[i]]; }
+    const ice = `<span class="prompter__ice" role="img" aria-label="a word under the ice">${'\u00a0'.repeat(word.length + 2)}</span>`;
+    ui.controls(`<div class="prompter"><p>${esc(words('blizzard.line.' + id, { word: '\u0001' })).replace('\u0001', ice)}</p><div class="prompter__bar"><i id="pbar"></i></div></div><div class="choices choices--three">${picks.map((w, i) =>
+      `<button class="btn btn--alt" type="button" data-n="${i}"><span class="num">${i + 1}</span>${esc(w)}</button>`).join('')}</div><p class="muted">${words('blizzard.keys')}</p>`);
+    document.querySelectorAll('#controls [data-n]').forEach(b => { b.onclick = () => pick(+b.dataset.n); });
+    onKey = e => { const n = +e.key; if (n >= 1 && n <= picks.length) pick(n - 1); };
+    focus($('#controls [data-n]'));
+    const bar = $('#pbar'), start = Date.now();
+    stop(); timer = setInterval(() => {
+      if (!document.body.contains(bar)) return stop();                                   // the room was left
+      const left = 1 - (Date.now() - start) / 1000 / BLIZZ.seconds;
+      bar.style.width = Math.max(0, left * 100) + '%';
+      if (left <= 0){ stop(); late(); }
+    }, 100);
+  };
+  const pick = n => {
+    if (!timer) return;
+    stop();
+    const id = BLIZZ.lines[st.at], w = picks[n], right = w === words('blizzard.word.' + id);
+    ui.say(words('blizzard.said', { line: words('blizzard.line.' + id, { word: w }) }));
+    if (right) sayMore($('#dialog'), words('blizzard.good.' + id));
+    else { st.slips++; sayMore($('#dialog'), wordAt('blizzard.oops.' + id, wordList('blizzard.fake.' + id).indexOf(w))); }
+    st.at++; draw(); next();
+  };
+  const late = () => {
+    st.slips++; ui.say(wordAt('blizzard.late', st.late++));
+    st.at++; draw(); next();
+  };
+  const end = () => {
+    st.done = true; S.storm = st.slips; draw();
+    ui.finish(words('blizzard.done') + ' ' + (st.slips ? plural('blizzard.mixed', st.slips) : words('blizzard.clean')));
+    sayMore($('#dialog'), words('blizzard.call'));
+  };
+  draw();
+  ui.say(t.story);
+  ui.controls(`<button class="btn" id="bgo" type="button">${words('blizzard.start')}</button>`);
+  $('#bgo').onclick = () => line();
+  focus($('#bgo'));
+  window.blizzDebug = { late: () => { if (timer){ stop(); late(); } } };
 };
 
 function pilotSvg(angle, who, on){
