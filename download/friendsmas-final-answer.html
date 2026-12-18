@@ -4984,15 +4984,62 @@ function frostPaint(cx, cw, ch, a){   // a frosted pane: milky white, speckled, 
   if (a > .5) for (let i = 0; i < 14; i++){ const side = i % 4, x = side === 1 ? cw : side === 3 ? 0 : Math.random() * cw, y = side === 0 ? 0 : side === 2 ? ch : Math.random() * ch; fern(x, y, Math.atan2(ch / 2 - y, cw / 2 - x) + (Math.random() - .5), 14 + Math.random() * 16, 0); }
   cx.restore();
 }
+function frostSound(){   // the party through the glass: a murmur, a laugh now and then, a glass clinking, the wind on this side,
+                        // and, if they danced at the wedding, the music box playing their waltz at the table. Clearer as the frost clears.
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .22; out.connect(ac.destination);
+  const glass = ac.createBiquadFilter(), inside = ac.createGain();
+  glass.type = 'lowpass'; glass.frequency.value = 280; inside.gain.value = .6; inside.connect(glass); glass.connect(out);
+  const buf = (len, fill) => { const b = ac.createBuffer(1, Math.ceil(ac.sampleRate * len), ac.sampleRate), d = b.getChannelData(0); fill(d); return b; };
+  const loop = (b, f, g) => { const n = ac.createBufferSource(); n.buffer = b; n.loop = true; n.connect(f); f.connect(g); n.start(); return n; };
+  let last = 0;
+  const brown = buf(4, d => { for (let i = 0; i < d.length; i++){ last = (last + .02 * (Math.random() * 2 - 1)) / 1.02; d[i] = last * 3.5; } });
+  const room = ac.createBiquadFilter(), roomG = ac.createGain(); room.type = 'bandpass'; room.frequency.value = 420; room.Q.value = .6; roomG.gain.value = 1.4; roomG.connect(inside);
+  loop(brown, room, roomG);   // everybody talking at once
+  const wind = ac.createBiquadFilter(), windG = ac.createGain(); wind.type = 'bandpass'; wind.frequency.value = 900; wind.Q.value = .4; windG.gain.value = .25; windG.connect(out);
+  loop(buf(3, d => { for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }), wind, windG);   // and the wind out here
+  const lfo = ac.createOscillator(), lfoG = ac.createGain(); lfo.frequency.value = .13; lfoG.gain.value = 500; lfo.connect(lfoG); lfoG.connect(wind.frequency); lfo.start();
+  const burst = (t, hz, vol) => { const n = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); n.buffer = buf(.12, d => { for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / d.length); }); f.type = 'bandpass'; f.frequency.value = hz; f.Q.value = 3; g.gain.value = vol; n.connect(f); f.connect(g); g.connect(inside); n.start(t); };
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  const tine = (m, t, vol, ring) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = hz(m); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .004); g.gain.exponentialRampToValueAtTime(.0004, t + ring); o.connect(g); g.connect(inside); o.start(t); o.stop(t + ring + .05); };
+  return {
+    laugh: () => { const t = ac.currentTime + .05, k = 3 + Math.floor(Math.random() * 3), f = 550 + Math.random() * 350; for (let i = 0; i < k; i++) burst(t + i * .13, f * (1 - i * .04), 2.2 * (1 - i / (k + 1))); },
+    clink: () => { const t = ac.currentTime + .02; tine(98 + Math.floor(Math.random() * 4), t, .5, .5); tine(103, t + .09, .3, .4); },
+    waltz: () => {   // their song, once through, from the music box on the shelf
+      const beat = 60 / DANCE.bpm, bar = danceBar(), t0 = ac.currentTime + .3;
+      DANCE.tune.forEach((notes, n) => { let at = 0; notes.forEach(([m, b]) => { tine(m, t0 + n * bar + at * beat, .5, 1.4); at += b; }); tine(DANCE.chord[n][0], t0 + n * bar, .35, 1.8); });
+      return DANCE.tune.length * bar;
+    },
+    clear: r => { const t = ac.currentTime; glass.frequency.setTargetAtTime(280 + r * 1500, t, .4); inside.gain.setTargetAtTime(.6 + r * .7, t, .4); },
+    open: () => { const t = ac.currentTime; glass.frequency.setTargetAtTime(4000, t, .8); inside.gain.setTargetAtTime(1.4, t, .8); windG.gain.setTargetAtTime(.05, t, 1.5); },   // the frost lets go
+    close: () => { try { ac.close(); } catch (e) {} }
+  };
+}
 GAMES.frost = (t, ui) => {
   const { x, y, w, h } = FROST.glass, P = FROST.px, cw = w * P, ch = h * P;
-  let done = false, swipe = 0, last = null, cx = null, cv = null;
+  let done = false, swipe = 0, last = null, cx = null, cv = null, snd = null;
+  const hear = () => {   // the sound starts on the first touch of the glass (a browser won't play it before)
+    if (snd) return;
+    snd = frostSound();
+    if (!snd) return;
+    cleanup = hush;
+    const chatter = () => { if (!snd) return; if (Math.random() < .55) snd.laugh(); else snd.clink(); setTimeout(chatter, 2600 + Math.random() * 4200); };
+    setTimeout(chatter, 1500);   // plain timeouts, not later(): the party keeps going after the frost clears, until you go in
+    if (S.dance != null){ const song = () => { if (snd) setTimeout(song, snd.waltz() * 1000 + 6000); }; setTimeout(song, 3000); }
+  };
+  const hush = () => { const x = snd; snd = null; if (x) x.close(); };
   const finish = () => {
     if (done) return;
     done = true; onKey = null;
+    if (snd) snd.open();   // and the sound stays on under the Continue button: cleanup is set again after ui.finish below
     if (cv) cv.style.opacity = '0';
     $('.roomwrap svg.room').setAttribute('aria-label', words('frost.picture.done'));
+    if (snd) cleanup = null;   // ui.finish stops everything, and the party should keep going under the Continue button,
     ui.finish(words('frost.done'));
+    if (snd) cleanup = hush;   // so it gets its off switch back afterwards, for when you go in
   };
   ui.scene(`<div class="roombox"><div class="roomwrap pixel frost">${svgScene(words('frost.picture'), frostBack())}<canvas id="frostpane" width="${cw}" height="${ch}" style="position:absolute;left:${x / 1.6}%;top:${y}%;width:${w / 1.6}%;height:${h}%;touch-action:none;cursor:pointer;transition:opacity 1.6s"></canvas>${frostFront()}</div></div>`);
   cv = $('#frostpane');
@@ -5004,11 +5051,12 @@ GAMES.frost = (t, ui) => {
     cx.beginPath(); cx.moveTo(ax, ay); cx.lineTo(bx, by); cx.stroke(); cx.restore();
   };
   const at = e => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * cw, (e.clientY - b.top) / b.height * ch]; };
-  cv.onpointerdown = e => { if (done) return; try { cv.setPointerCapture(e.pointerId); } catch (er) {} last = at(e); wipe(...last, ...last, FROST.brush * P); };
+  cv.onpointerdown = e => { if (done) return; hear(); try { cv.setPointerCapture(e.pointerId); } catch (er) {} last = at(e); wipe(...last, ...last, FROST.brush * P); };
   cv.onpointermove = e => { if (!last || done) return; const p = at(e); wipe(...last, ...p, FROST.brush * P); last = p; };
   cv.onpointerup = cv.onpointercancel = () => { last = null; };
   const sweep = () => {   // one pass of a sleeve across the glass
     if (done) return;
+    hear();
     const band = ch / FROST.swipes, yy = band * (swipe % FROST.swipes) + band / 2;
     wipe(4, yy, cw - 4, yy + (swipe % 2 ? -6 : 6), band * .75);
     swipe++;
@@ -5023,7 +5071,9 @@ GAMES.frost = (t, ui) => {
   const tick = () => {
     if (done) return;
     if (cx && cx.fillRect){ cx.save(); cx.globalAlpha = FROST.creep; cx.fillStyle = 'rgb(214,226,240)'; cx.fillRect(0, 0, cw, ch); cx.restore(); }   // it creeps back
-    if (cleared() >= FROST.clear) return finish();
+    const c = cleared();
+    if (snd) snd.clear(Math.min(1, c / FROST.clear));
+    if (c >= FROST.clear) return finish();
     later(tick, 140);
   };
   later(tick, 400);

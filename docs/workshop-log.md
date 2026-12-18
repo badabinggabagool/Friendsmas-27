@@ -1562,3 +1562,9 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** The prints in the credits album now look exactly as they came out of the tray: a ghostly one stays ghostly, a dark one stays dark. The Playroom's opening is a little shorter.
 
 **How to change it.** `S.darkPrints` is set in `GAMES.darkroom` and read in `creditsAlbum()`; the playroom story is in `[playroom]`.
+
+## Round 128: the party, through the glass
+
+**Why.** The Window was silent. Now you hear the party the way you would from outside: a muffled murmur, a laugh now and then, a glass clinking, the wind on your side. The more frost you wipe away, the clearer it gets, and when the glass clears the sound opens right up and the wind drops. If you danced at the wedding, the music box at the table is playing your waltz. The party keeps going under the Continue button until you go in.
+
+**How to change it.** `frostSound()` in `index.html`; `hear()` in `GAMES.frost` starts it on the first wipe.
