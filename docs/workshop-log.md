@@ -1417,3 +1417,10 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** The dropped cue cards room explained each wrong card at length. Now each one is a quick quip; the room went from about 510 words to about 415.
 
 **How to change it.** All in `[cuecards]` in script.js.
+
+
+## Round 106: new room, The Answering Machine
+
+**Why.** Between the rerun of his thousandth show and the portal, Regis goes home. The machine has seven messages from the friends, one Friendsmas a year, and you save or delete each one. The words do very little: the picture does the rest. Along the bottom, the tape is laid out as seven waveforms, each as long as its message, so you can watch the invitations shrink year by year, down to one word ("Saturday."), until the last one comes back a little longer: "We're still saving you a seat." Saved ones turn gold, deleted ones go flat, and the red number ends on how many he kept. That last message is the seat waiting for him at the ending.
+
+**How to change it.** The words are in `[machine]` in script.js (keep the messages getting shorter, and change "count" if you add one). The picture is `machineSvg()` and the room is `GAMES.machine` in index.html; it sits after `rerun` in `ROOMS`. Its credit is `machine` in `[credits]`.

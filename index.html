@@ -596,6 +596,7 @@ const ROOMS = [
   { id: 'blizzard',     type: 'prompter' },      // show five hundred, at thirty-four: the blizzard ices over the teleprompter
   { id: 'bigboard',     type: 'match' },         // the thousandth show: six prizes on a board, and what each one cost
   { id: 'rerun',        type: 'diff' },          // the first show and the thousandth, side by side: what changed
+  { id: 'machine',      type: 'machine' },       // home that night: seven messages from the friends, one a year, getting shorter
   { id: 'portal.again', type: 'portal' },
   { id: 'maze',         type: 'maze' },
   { id: 'vault',        type: 'vault' },
@@ -747,7 +748,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, route: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, route: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -794,7 +795,7 @@ function show(){
   screenFor(S.phase)();
 }
 function newRun(){
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, route: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, route: null, debug: !!S.debug };
   show();
 }
 
@@ -1017,7 +1018,7 @@ function screenCredits(){
     S.snowballs ? [plural('credits.blooper.stash', S.snowballs)] : [],
     S.dance != null && S.dance < DANCE.tune.length ? [plural('credits.blooper.dance', DANCE.tune.length - S.dance)] : [],   // the steps he missed in The First Dance
     S.detours ? [plural('credits.blooper.detours', S.detours)] : []);
-  const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(S.tape ? [words('credits.tape.' + S.tape)] : [], words('credits.sponsor'), S.cue != null ? [words('credits.urn')] : [], words('credits.makeup'), S.lights != null ? [words('credits.lighting')] : [], S.dance != null ? [words('credits.musicbox')] : [], S.speech != null ? [words('credits.card')] : [], words('credits.prizes'), words('credits.audience'));
+  const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(S.tape ? [words('credits.tape.' + S.tape)] : [], words('credits.sponsor'), S.cue != null ? [words('credits.urn')] : [], words('credits.makeup'), S.lights != null ? [words('credits.lighting')] : [], S.dance != null ? [words('credits.musicbox')] : [], S.speech != null ? [words('credits.card')] : [], S.machine != null ? [words('credits.machine')] : [], words('credits.prizes'), words('credits.audience'));
   stage.className = 'stage stage--card';
   stage.innerHTML = `
     <p class="eyebrow">${words('credits.top')}</p>
@@ -2485,6 +2486,95 @@ GAMES.dance = (t, ui) => {
   ui.controls(`<button class="btn" id="dstart" type="button">${words('dance.start')}</button><p class="muted">${words('dance.keys')}</p>`);
   $('#dstart').onclick = begin;
   focus($('#dstart'));
+};
+
+/* The Answering Machine: after The Rerun, home late, very high up. The machine on the table has
+   seven messages from the friends, one Friendsmas a year, each one shorter than the last. Play them,
+   and save or delete each one. The tape along the bottom draws every message as a waveform as long
+   as its words, so you can see them shrink: saved ones turn gold, deleted ones go flat. The little
+   red number counts what's left, and once you're done it shows how many you kept. S.machine: the
+   number he saved. The words are in [machine] in the script. */
+function machineDigit(n, x, y, c){
+  const seg = ['abcdef', 'bc', 'abdeg', 'abcdg', 'bcfg', 'acdfg', 'acdefg', 'abc', 'abcdefg', 'abcdfg'][n] || 'g';
+  const R = { a: [1, 0, 3, 1], b: [4, 1, 1, 3], c: [4, 5, 1, 3], d: [1, 8, 3, 1], e: [0, 5, 1, 3], f: [0, 1, 1, 3], g: [1, 4, 3, 1] };
+  return [...seg].map(k => svgRect(x + R[k][0], y + R[k][1], R[k][2], R[k][3], c)).join('');
+}
+function machineSvg(m){
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let s = svgRect(0, 0, 160, 100, '#0c0f1c');
+  // the big window, and the city a long way down
+  s += svgRect(68, 4, 88, 70, '#161a2e') + svgRect(70, 6, 84, 66, '#1b2547') + svgRect(70, 6, 84, 20, '#141c38');
+  [[74, 9], [93, 14], [120, 8], [141, 12], [131, 20], [84, 18]].forEach(([x, y]) => { s += svgRect(x, y, 1, 1, '#c9d3f0', .7); });
+  const tops = [52, 44, 58, 40, 49, 36, 55, 46, 60, 42, 50];
+  tops.forEach((y, i) => {
+    const x = 70 + i * 8;
+    s += svgRect(x, y, 8, 72 - y, i % 2 ? '#0f1426' : '#121830');
+    for (let wy = y + 2; wy < 70; wy += 3) for (let wx = x + 1; wx < x + 7; wx += 2) if ((wx * 7 + wy * 13 + i) % 5 === 0) s += svgRect(wx, wy, 1, 1, '#ffd166', .75);
+  });
+  s += svgRect(110, 6, 2, 66, '#161a2e') + svgRect(68, 72, 88, 3, '#20253c');
+  // Regis at the window, his back to the room, and the gold tie you can't see from here
+  s += svgRect(117, 46, 7, 18, '#07080f') + svgRect(118, 64, 2, 9, '#07080f') + svgRect(121, 64, 2, 9, '#07080f') + `<circle cx="120.5" cy="42.5" r="3.4" fill="#07080f"/>`;
+  s += svgRect(117, 46, 1, 18, '#ffd166', .25);
+  // the floor and a long low table, with the machine on it
+  s += svgRect(0, 78, 160, 22, '#090b15') + svgRect(0, 78, 160, 1, '#1a1e33');
+  s += svgRect(8, 58, 56, 3, '#2a2433') + svgRect(12, 61, 2, 17, '#1d1826') + svgRect(58, 61, 2, 17, '#1d1826');
+  s += svgRect(52, 56, 8, 2, '#8a6a1a') + svgRect(55, 52, 2, 4, '#c9a227') + svgRect(52, 46, 8, 6, '#e0b84a') + svgRect(53, 51, 6, 1, '#c9a227') + svgRect(50, 47, 2, 1, '#c9a227') + svgRect(60, 47, 2, 1, '#c9a227') + svgRect(50, 47, 1, 3, '#c9a227') + svgRect(61, 47, 1, 3, '#c9a227') + svgRect(53, 47, 1, 3, '#fff1b8', .7);   // a gold cup for the thousandth show, nobody looking at it
+  s += svgRect(14, 46, 36, 12, '#17151d') + svgRect(14, 46, 36, 1, '#2c2836');
+  s += svgRect(17, 48, 17, 8, '#0a0a0e') + svgRect(18, 49, 15, 6, '#2a2620');
+  const spin = !still && m.on >= 0;
+  [[22, 52], [29, 52]].forEach(([x, y]) => {
+    s += `<g>${svgDisc(x, y, 2.6, '#6b5a44')}${svgDisc(x, y, .8, '#2a2620')}${svgRect(x - .3, y - 2.4, .6, 1.4, '#2a2620')}${svgRect(x - .3, y + 1, .6, 1.4, '#2a2620')}`
+      + (spin ? `<animateTransform attributeName="transform" type="rotate" from="0 ${x} ${y}" to="360 ${x} ${y}" dur="1.2s" repeatCount="indefinite"/>` : '') + '</g>';
+  });
+  // the little red number: messages left, or, once he's done, how many he kept
+  const left = m.marks.filter(k => k === 'new').length, kept = m.marks.filter(k => k === 'saved').length;
+  const n = m.done ? kept : left, blink = !still && !m.done && m.on < 0 && left;
+  s += svgRect(37, 47, 9, 10, '#1a0608') + `<ellipse cx="41.5" cy="52" rx="9" ry="6" fill="#ff3b3b" opacity="${n ? .14 : .05}"/>`;
+  s += `<g>${machineDigit(Math.min(9, n), 39.5, 47.5, '#ff4b4b')}${blink ? '<animate attributeName="opacity" values="1;1;.15;.15" dur="1.1s" repeatCount="indefinite"/>' : ''}</g>`;
+  [[17, 57], [22, 57], [27, 57]].forEach(([x, y], i) => { s += svgRect(x, y - .6, 3, .6, ['#3a3644', '#5a3a3a', '#3a3644'][i]); });
+  // the tape, unwound along the bottom: one waveform per message, as long as its words
+  const lens = m.lens, total = lens.reduce((a, b) => a + b, 0), room = 144 - (lens.length - 1) * 2;
+  let x = 8;
+  lens.forEach((len, i) => {
+    const w = Math.max(3, Math.round(len / total * room)), mark = m.marks[i], on = m.on === i;
+    const c = on ? '#f3efe2' : { saved: '#ffd166', deleted: '#3a3a52' }[mark] || '#6f7896';
+    for (let k = 0; k < w; k++){
+      const h = mark === 'deleted' ? .5 : 1 + ((k * 37 + i * 11) % 7) * .7 * Math.sin(Math.PI * (k + .5) / w);
+      s += svgRect(x + k, 90 - h, .7, h * 2, c, on || mark === 'saved' ? 1 : .8);
+    }
+    if (on) s += `<g>${svgRect(x, 83, .6, 14, '#ff4b4b')}${still ? '' : `<animateTransform attributeName="transform" type="translate" from="0 0" to="${w} 0" dur="${(1 + len / 18).toFixed(1)}s" fill="freeze"/>`}</g>`;   // the playhead, running along this one
+    x += w + 2;
+  });
+  s += svgRect(6, 81, 148, .5, '#1f2338') + svgRect(6, 98, 148, .5, '#1f2338');
+  return svgScene(m.done ? words('machine.picture.done') : words('machine.picture'), s);
+}
+GAMES.machine = (t, ui) => {
+  const msgs = wordList('machine.msg'), marks = msgs.map(() => 'new');
+  let on = -1, done = false;
+  const draw = () => ui.scene(`<div class="roombox"><div class="roomwrap pixel">${machineSvg({ lens: msgs.map(m => m.length), marks, on, done })}</div></div>`);
+  const ask = () => {
+    ui.controls(`<button class="btn" id="msave" type="button">${words('machine.save')}</button><button class="btn btn--alt" id="mdel" type="button">${words('machine.delete')}</button><p class="muted">${words('machine.keys')}</p>`);
+    $('#msave').onclick = () => choose(true); $('#mdel').onclick = () => choose(false);
+    onKey = e => { const k = e.key.toLowerCase(); if (k === 's') choose(true); if (k === 'd') choose(false); };
+    focus($('#msave'));
+  };
+  const play = i => { on = i; draw(); if (i === 0){ ui.say(words('machine.count')); sayMore($('#dialog'), msgs[i]); } else ui.say(msgs[i]); ask(); };
+  const choose = keep => {
+    if (done || on < 0) return;
+    marks[on] = keep ? 'saved' : 'deleted';
+    if (on + 1 < msgs.length) return play(on + 1);
+    done = true; on = -1; onKey = null;
+    const kept = marks.filter(k => k === 'saved').length;
+    S.machine = kept; draw();
+    ui.finish(words('machine.end'));
+    sayMore($('#dialog'), kept === msgs.length ? words('machine.saved.all') : kept ? plural('machine.saved', kept) : words('machine.saved.none'));
+  };
+  window.machineDebug = { play: () => play(0), choose, all: keep => { if (on < 0) play(0); while (!done) choose(typeof keep === 'function' ? keep(on) : keep); }, state: () => ({ on, done, marks: marks.slice() }) };
+  draw();
+  ui.say(t.story);
+  ui.controls(`<button class="btn" id="mplay" type="button">${words('machine.start')}</button>`);
+  $('#mplay').onclick = () => play(0);
+  focus($('#mplay'));
 };
 
 /* --- The Speech: right after the Green Room, before The Wings. Taped to the dressing-room mirror is

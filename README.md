@@ -4,7 +4,7 @@ A homemade party game for the Friendsmas get-together. You play Regis, last year
 game show host, through one continuous run of rooms: trivia, a frozen pond, a snow fort slingshot,
 a point-and-click shed, a portal to other places, a dating sim, a commercial break, a castle battle,
 a Saturday night on the carpet guessing what a hundred people said, an old online game, a night holding up the APPLAUSE signs at somebody else's show, his opening's cue cards dropped down a basement's stairs, the prize wheel from his very first show, a music-box waltz on his wedding night, a teleprompter icing over in a blizzard at his five hundredth, a matching board from his
-thousandth, two old TVs playing his first show and his thousandth side by side, a 3D maze, a vault full of memories, a crack in the floor where he has to let go of
+thousandth, two old TVs playing his first show and his thousandth side by side, seven messages on an answering machine, a 3D maze, a vault full of memories, a crack in the floor where he has to let go of
 the prize to save a friend, a dressing room where he powders himself back into view, a speech too long for its card, a row of stage lights on a board wired in a hurry, and a game
 show finale where Regis is the contestant. Nobody can really lose, and the whole room plays along.
 

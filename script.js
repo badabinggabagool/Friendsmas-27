@@ -36,7 +36,7 @@
 #  cave, roof, waiting, party, laundro, rooftop, rooftop.scene,
 #  rooftop.festival, rooftop.train, rooftop.pie, triviaroom, commercial,
 #  playroom, survey, mmo, warmup, cuecards, pilot, dance, blizzard, bigboard, rerun,
-#  portal.again, maze, vault, flashback, stash, ledge, greenroom, speech, wings, finale,
+#  machine, portal.again, maze, vault, flashback, stash, ledge, greenroom, speech, wings, finale,
 #  ending, credits.
 # ===========================================================================
 
@@ -1160,6 +1160,37 @@ keep.last: Take Episode 1000
 kept.first: You take the church basement. The label is in your own handwriting, and the tape is lighter than you remember.
 kept.last: You take the thousandth show. It's heavier than it looks. You leave the basement in the machine.
 
+[machine]
+# Right after The Rerun: home that night, very high up and very quiet. The answering machine has
+# seven messages from the friends, one Friendsmas a year. Each "msg" plays in order, and you save or
+# delete it. The tape along the bottom of the picture draws each one as long as its words, so keep
+# them getting shorter, all but the last. "count" says how many there are, so change it if you add or take one away.
+# The picture is drawn by machineSvg() in index.html.
+kind: Messages
+title: The Answering Machine
+story: Home, late. The apartment is very high up and very quiet. On the table, a red light is blinking.
+start: Play
+count: "You have seven new messages."
+msg: "Regis! It's everybody! Friendsmas is Saturday, and you're bringing the wheel. No excuses!"
+msg: "Hey, it's us. You missed a good one. The goose got in again. Next year?"
+msg: "Saw you on TV. You looked tired. Saturday, if you want."
+msg: "Friendsmas is Saturday. Call us back, okay?"
+msg: "It's us. Saturday. Same as always."
+msg: "Saturday."
+msg: "We're still saving you a seat."
+save: Save
+delete: Delete
+keys: Save it or delete it (or press S or D).
+end: "End of messages."
+# Then one of these, by how many he saved.
+saved.all: regis.thinks: Seven Saturdays. I kept every one.
+saved: regis.thinks: {n} saved. I don't know what I'm saving them for.
+saved.one: regis.thinks: One saved. I don't know what I'm saving it for.
+saved.none: "Message deleted," seven times, in exactly the same voice.
+# What the picture shows, for screen readers.
+picture: A dark apartment high above a city at night. An answering machine blinks red on a low table, and a man stands at the window with his back to the room. Along the bottom, the tape is laid out as seven waveforms, getting shorter, all but the last
+picture.done: The same apartment. The red light has stopped blinking
+
 [portal.again]
 # Back in the portal room. Anything not given here comes from [portal].
 story: Back in the portal room, with one socket left to fill. Pick a rune you have not tried yet.
@@ -1612,6 +1643,8 @@ lighting: Lighting | nine lights on one board, wired in a hurry
 musicbox: A music box | one waltz, wound by hand
 # Only after The Speech.
 card: One index card | cut to fit
+# Only after The Answering Machine.
+machine: The answering machine | for taking every message
 # Always: the prizes on the Big Board.
 prizes: Prizes on the Big Board | paid for in full
 audience: The studio audience | everyone you met tonight
