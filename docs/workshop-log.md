@@ -1920,3 +1920,7 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 
 ## Round 195: voices on the tape
 - Answering machine: after each beep you now hear the message itself, a murmur down a phone line too small to make out, one syllable per syllable of the words. Each friend has their own pitch, and you can hear the messages get shorter until the last one is just "Saturday."
+
+## Round 196: breath on the glass
+- The Window: it's cold out there now. Every few seconds Regis's breath fogs the glass in front of his face, so the wiping feels like a real winter window.
+- Once the frost lets go, he breathes one last patch onto the clean glass, low in the corner, and a finger draws a grin in it before it fades. No words.
