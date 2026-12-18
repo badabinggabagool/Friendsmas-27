@@ -1768,3 +1768,9 @@ The vault's story says "Somebody lives here", but the room looked like a set. No
 The vault was silent. Now it has a near-silent room tone: the candle fluttering, the fairy lights ticking now and then as they cool. Picking up things that aren't memories (the wheel, the trophy, the sign) gets a soft touch.
 
 Each of the three memories plays two notes on a music box, and they are the same notes as the hidden tune under the Big Board's applause. Three memories, six notes, the whole tune. When the sheet comes off the mirror, the music box plays it once more, slowly, with two notes missing, the way the man in the glass is missing pieces of himself.
+
+## Round 162: the tune comes home
+
+The six falling notes now run through the second half of the game. Under the Big Board's applause they play one at a time and nobody in the studio hears them. In the vault, the memories play them again, and the mirror plays them with holes in it.
+
+At the window, once the frost lets go, somebody inside winds a music box and plays the tune a last time, warm and whole, with a few low notes under it. And this time it doesn't stop on the low note. Three more notes climb back up to where it started and land on a full chord. Home. If the waltz from the wedding is playing too, it waits its turn.
