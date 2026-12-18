@@ -193,7 +193,7 @@ lose: Crack. Splash. You wade out soaked and shivering.
 # ends, Regis has the last word ("after").
 kind: Slingshot
 title: The Snow Fort
-story: Three snowmen behind a snow fort. "Our cousin says you host game shows. Play for once." At your feet: a candy-cane slingshot, four fruitcakes nobody wanted.
+story: Three snowmen behind a fort. "You host game shows? Play for once." At your feet, a candy-cane slingshot and four fruitcakes nobody wanted.
 # Added to the story if Regis went through the ice on the Frozen Pond.
 soaked: The middle snowman points at your wet trousers. "He fell in the pond!" One laughs so hard he loses his nose.
 first: Knock all three snowmen down.
@@ -298,7 +298,7 @@ out: Then the whole bin lifts. Two big men in gold jackets heave it into a truck
 title: The Back Room
 story: A green felt table, a pigeon in a fedora. "Want out of this town? Higher or lower, first to two, aces low." The card on the table is {card}.
 # Said after the story. The pigeon's fedora gives the next card away (see PIGEON_TELL).
-tell: He peeks at the next card before he deals it. You spent years reading contestants under hot lights. You know a tell when you see one.
+tell: He peeks at the next card before dealing. Years of reading contestants: you know a tell.
 higher: Higher
 lower: Lower
 score: You {you} · The house {house} · First to two
@@ -575,7 +575,7 @@ route: The Pie Trail
 # All of these words are placeholders for now.
 kind: Trivia
 title: Trivia Room
-story: The pixels snap back, but this is not the portal room. A stage, a podium and one spotlight. Behind the podium stands a small boy in a glowing red coat, holding a stack of cards.
+story: The pixels snap back to a stage: one podium, one spotlight. Behind it, a small boy in a glowing red coat, holding a stack of cards.
 more: ...
 talk: spirit: Welcome, welcome! Tonight's contestant is a man who has asked a lot of questions.
 talk: regis: Who are you? That's my podium.
@@ -685,7 +685,7 @@ picture.done: The top of a Christmas tree in a dim living room, lights twinkling
 # The picture is drawn by surveySvg() in index.html; "picture" and "picture.done" describe it.
 kind: Play along
 title: Ask a Hundred
-story: The castles fold into the carpet. You're nine, too close to the TV. Monty Silver asked a hundred people a question. Guess what they said.
+story: The tree lights blur into a TV. You're nine, sitting too close. Monty Silver asked a hundred people a question. Guess what they said.
 start: Turn it up
 more: ...
 ask: monty: We asked a hundred people: what makes a good party?
@@ -722,7 +722,7 @@ at.knobs: Two knobs. Nobody touches the channel during Ask a Hundred. That's a r
 # Tap the knobs a second time, then a third.
 at.knobs.again: Click. A man in a gold suit and a crown: "Jackpot King Moving and Storage!" Click. Back to Monty, fast. Nobody saw.
 at.knobs.done: A rule is a rule.
-at.drawing: Your drawing, half done, in red crayon: a man behind a desk, and a long table of people looking at him. You haven't decided which one is you.
+at.drawing: Your drawing, half done: a man behind a desk, a long table of people looking at him. You haven't decided which one is you.
 
 [card]
 # Between Ask a Hundred and The Shadow Show: Regis at ten draws a card for the class party, in crayon.
@@ -1433,7 +1433,7 @@ picture.turned: The same apartment. The red light has stopped blinking, and the 
 # "good", "pale" (pulled too soon) or "dark" (too late). The pictures are drawn by darkSvg() in index.html.
 kind: Develop the prints
 title: The Darkroom
-story: The machine's light goes out. Another red light: your bathroom is a darkroom. Three blank prints by the tray. On the mirror, in red crayon: DEVELOP ME.
+story: The machine's light goes out. Your bathroom is a darkroom now, three blank prints by the tray. On the mirror, in red crayon: DEVELOP ME.
 start: Develop the first one
 pull: Pull it out
 next: Next print
@@ -1530,7 +1530,7 @@ bandit.after: You straighten your tie. The show must go on, so you pull a lucky 
 # The memory behind the mirror: last Friendsmas, in four sepia pictures, one line each, one tap each.
 title: Last Friendsmas
 panel1: Last Friendsmas. The studio lights are hot, and you are where you always are: behind the host's desk.
-panel2: Every year you ask the questions while the friends laugh together. Every year you count the chairs at their table. Never one for you.
+panel2: Every year you ask the questions. Every year you count their chairs. Never one for you.
 panel3: Then they beat you anyway. The confetti came down, and the money went to them.
 panel4: The lights went out, and you faded into smoke at the desk.
 more: Keep remembering
@@ -1604,7 +1604,7 @@ after: The crack closes. Your envelope lies by the door, flat and light, as if i
 # "step1" and "step2" come in as he fills in, and "done" when he's all there.
 kind: Makeup
 title: The Green Room
-story: Your dressing room. In the mirror you're barely there. Taped to the glass, in red crayon: YOU'RE ON IN FIVE. THEY WILL WANT TO SEE YOU.
+story: Your dressing room. In the mirror you're barely there. On the glass, in red crayon: YOU'RE ON IN FIVE. THEY WILL WANT TO SEE YOU.
 powder: Powder
 keys: Rub the puff over your reflection, or press Powder.
 step1: Some hair. Some grin. Not the whole grin yet.

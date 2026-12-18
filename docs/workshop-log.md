@@ -2187,3 +2187,7 @@ Regis at eight, lifted up by big hands to put the star on the tree. The hands sw
 
 ## Round 267: the star, still leaning
 The little gold square on top of two later trees is now the star from The Star, leaning exactly as far as you put it on at eight: the family tree in The Shadow Show three years later, and his own little tree at the first Friendsmas, where he's put it on at the same angle himself.
+
+
+## Round 268: trims
+Shorter openings and lines in eight places: the small boy's stage after the portal, the snow fort, the darkroom, the storybook's second panel, the pigeon's tell, the dressing room, the half-done drawing, and the survey show, which now opens out of The Star's tree lights instead of the playroom castles.
