@@ -3809,6 +3809,12 @@ function bouncerSound(){   // the rope: wind over the snow, a party far off behi
       [0, .16, .3].forEach((d, i) => { tone('sawtooth', 95 - i * 8, 85 - i * 8, t + d, .14, .04); });
       ice(t + .1, 2900, .03);
     },
+    final: () => {                                       // "Is that your final answer?": the party goes quiet, and two heartbeats, the Finale's own
+      const t = ac.currentTime + .02;
+      fg.gain.cancelScheduledValues(t); fg.gain.setTargetAtTime(0, t, .12);
+      [.35, 1.35].forEach(d => { tone('sine', 62, 40, t + d, .2, .4); tone('sine', 56, 38, t + d + .24, .2, .28); });
+    },
+    resume: () => { const t = ac.currentTime + .02; fg.gain.cancelScheduledValues(t); fg.gain.setTargetAtTime(.9, t, .3); },   // the party picks back up
     list: () => { const t = ac.currentTime + .01; noise(t, .12, .3, 2500, 3200, 2, x => 1 - x); for (let i = 0; i < 4; i++) noise(t + .15 + i * .08, .05, .25, 4000, 3500, 4, x => 1 - x); },   // a page flipped, a pen running down it
     rope: () => {                                        // the hook unclipped, brass on brass, and the rope in the snow; the party a little louder
       const t = ac.currentTime + .01;
@@ -3837,11 +3843,11 @@ GAMES.bouncer = (t, ui) => {
       `<button class="btn btn--alt" data-i="${i}"><span class="num">${i + 1}</span>${esc(o)}</button>`).join('')}</div>`);
     const pick = i => {                            // he asks Regis's own question back: is that your final answer?
       onKey = null;
-      if (snd) snd.speak();
+      if (snd){ snd.speak(); snd.final(); }
       ui.say(words('snowman.final'));
       ui.controls(`<div class="options"><button class="btn" id="lock">${esc(words('snowman.lock'))}</button><button class="btn btn--alt" id="rethink">${esc(words('snowman.rethink'))}</button></div>`);
-      $('#lock').onclick = () => open(i);
-      $('#rethink').onclick = () => { rethought++; ask(); };
+      $('#lock').onclick = () => { if (snd) snd.resume(); open(i); };
+      $('#rethink').onclick = () => { rethought++; if (snd) snd.resume(); ask(); };
       focus($('#lock'));
     };
     const open = i => {

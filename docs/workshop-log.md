@@ -1983,3 +1983,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 
 ## Round 215: till March
 - Press Let me think twice at the Snowman Bouncer and he settles in: "Take your time. I'm a snowman. I've got till March." Word `patient` in [snowman].
+
+## Round 216: the snowman's heartbeat
+- When the snowman asks "Is that your final answer?", the party behind him goes quiet and you hear two heartbeats, the same as at the Finale. Either answer brings the party back.
