@@ -1784,3 +1784,9 @@ Each difference you find plays both versions of itself, small on the left and bi
 ## Round 164: thirteen long lines, shorter
 
 A sweep of the longest lines left that aren't picture descriptions: the snow fort, Club Jackpot, three of the ring's side places (the retirement party, the laundromat, the waiting room), the playroom, the Big Board, the Rerun's wheel, the pigeon's goodbye, the cliff over the lake, the guest list, the truck's job sheet and the dropped cue cards. Each keeps its joke or its image and loses the words around it. About 80 words gone.
+
+## Round 165: the stash goes ka-ching, and the room hangs on to it
+
+The three boxes were silent. Now every box you open tears its wrapping paper. A trap lets go with a wobbling spring and a snowball splat, then little bits of snow landing. Ringing the jingle bell gets an answer: something spring-loaded rattles back. Trying to remember makes the room go quiet, then you hear the small click of wiring you did years ago.
+
+The right box slides out its gold envelope with a cash register's ka-ching. The small room holds on to the echo a little too long, the way a win sounds when nobody's there to share it.

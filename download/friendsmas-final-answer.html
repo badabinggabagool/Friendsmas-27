@@ -8456,6 +8456,59 @@ function stashSvg(b, colors){
     + (traps ? `, with snow on his face from ${traps === 1 ? 'one trap' : 'two traps'}` : '') + (b.done ? ', and the gold envelope rising out of one' : ''), s);
 }
 
+function stashSound(){   // the three boxes: wrapping paper, a spring let go, a snowball in the face; a jingle bell answered by a rattle;
+                         // and at the end a cash register's ka-ching, whose echo goes on a little too long in the small room
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .3; out.connect(ac.destination);
+  const echo = ac.createDelay(1), back = ac.createGain(), dull = ac.createBiquadFilter();
+  echo.delayTime.value = .16; back.gain.value = .3; dull.type = 'lowpass'; dull.frequency.value = 2500;
+  echo.connect(dull); dull.connect(back); back.connect(echo); dull.connect(out);
+  const noise = (t, len, vol, f0, f1, q, shape, wet) => {
+    const n = Math.ceil(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * shape(i / n);
+    const src = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(); src.buffer = b; fl.type = 'bandpass'; fl.Q.value = q;
+    fl.frequency.setValueAtTime(f0, t); fl.frequency.linearRampToValueAtTime(f1, t + len); g.gain.value = vol;
+    src.connect(fl); fl.connect(g); g.connect(out); if (wet) g.connect(echo); src.start(t);
+  };
+  const tone = (type, f0, f1, t, len, vol, wet) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + len); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .005); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g); g.connect(out); if (wet) g.connect(echo); o.start(t); o.stop(t + len + .05); };
+  const rip = t => { for (let i = 0; i < 6; i++) noise(t + i * .045 + Math.random() * .02, .05, .25, 2500 + Math.random() * 2500, 1800, 1.2, x => (1 - x)); };   // tearing the paper
+  return {
+    trap: () => {                                        // the lid, a spring, and the snowball
+      const t = ac.currentTime + .02;
+      rip(t);
+      const o = ac.createOscillator(), g = ac.createGain(), w = ac.createOscillator(), wg = ac.createGain();
+      o.type = 'triangle'; o.frequency.value = 220; w.frequency.value = 14; wg.gain.value = 60; w.connect(wg); wg.connect(o.frequency);   // boing
+      g.gain.setValueAtTime(0, t + .3); g.gain.linearRampToValueAtTime(.18, t + .31); g.gain.exponentialRampToValueAtTime(.001, t + .9);
+      o.connect(g); g.connect(out); o.start(t + .3); w.start(t + .3); o.stop(t + 1); w.stop(t + 1);
+      noise(t + .45, .25, .7, 700, 250, .8, x => (1 - x) ** 2, true); tone('sine', 120, 50, t + .45, .2, .3);   // splat
+      for (let i = 0; i < 5; i++) noise(t + .7 + i * .09 + Math.random() * .05, .04, .12, 1800, 1200, 2, x => 1 - x);   // bits of snow landing
+    },
+    prize: () => {                                       // the gold envelope; ka-ching; and that echo
+      const t = ac.currentTime + .02;
+      rip(t);
+      noise(t + .35, .3, .2, 3500, 5000, 1, x => Math.sin(Math.PI * x));            // the envelope slides out
+      tone('square', 1760, 1760, t + .8, .05, .05, true);                             // ka-
+      [2637, 3136, 3951, 4699].forEach((f, i) => tone('sine', f, f, t + .86 + i * .015, 1.4, .07, true));   // -ching
+      noise(t + .82, .1, .3, 400, 300, 2, x => 1 - x);                                // the drawer
+      back.gain.setTargetAtTime(.62, t + 1, .1); back.gain.setTargetAtTime(.3, t + 4.5, .5);   // and the room hangs on to it
+    },
+    bell: () => {                                        // the jingle bell, and something in a box rattles back
+      const t = ac.currentTime + .02;
+      for (let i = 0; i < 6; i++) [3520, 4435, 5274].forEach(f => tone('sine', f * (1 + Math.random() * .01), f, t + i * .07, .3, .03, true));
+      for (let i = 0; i < 7; i++) tone('triangle', 900 + Math.random() * 300, 700, t + .65 + i * .05, .04, .06);   // the spring answers
+    },
+    memory: () => {                                      // eyes shut: the room goes quiet, then a little click you made years ago
+      const t = ac.currentTime + .02;
+      noise(t, .9, .12, 300, 1500, .6, x => x * x);
+      tone('sine', 2200, 2100, t + .95, .04, .1, true); tone('sine', 1500, 1450, t + 1.05, .05, .08, true);
+    },
+    close: () => { try { ac.close(); } catch (e) {} }
+  };
+}
+
 GAMES.stash = (t, ui) => {
   const COLORS = [{ n: words('stash.green'), c: '#52b788' }, { n: words('stash.blue'), c: '#5b8def' }, { n: words('stash.plum'), c: '#a66bd4' }];
   const b = { pie: Math.floor(Math.random() * 3), open: [0, 0, 0], mark: [0, 0, 0], done: false };
@@ -8465,6 +8518,8 @@ GAMES.stash = (t, ui) => {
   };
   const tool = () => Object.keys(TOOLS).find(id => S.items.includes(id));
   const hadTool = !!tool();
+  const snd = stashSound();                         // the press that brought you here starts it
+  if (snd) cleanup = () => snd.close();
 
   const draw = () => {
     const swatch = c => `<i class="swatch" style="background:${c.c}"></i>`;
@@ -8489,6 +8544,7 @@ GAMES.stash = (t, ui) => {
     if (!traps.length) return;
     const i = traps[Math.floor(Math.random() * traps.length)];
     b.mark[i] = id;
+    if (snd) snd[id]();
     S.items.splice(S.items.indexOf(id), 1); renderHud(); draw();
     const box = COLORS[i].n.toLowerCase();
     ui.say({
@@ -8499,7 +8555,13 @@ GAMES.stash = (t, ui) => {
   const open = i => {
     if (b.done) return;
     b.open[i] = 1;
-    if (i === b.pie){ b.done = true; draw(); return ui.finish(t.win); }
+    if (i === b.pie){
+      b.done = true; draw();
+      if (snd) snd.prize();
+      const keep = cleanup; cleanup = null; ui.finish(t.win); cleanup = keep;   // let the ka-ching ring out
+      return;
+    }
+    if (snd) snd.trap();
     S.snowballs++;   // for the bloopers in the credits
     draw();
     ui.say(words('stash.face') + ' ' + words('stash.again'));   // a snowball costs no heart
