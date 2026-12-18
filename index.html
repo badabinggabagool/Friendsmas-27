@@ -3141,7 +3141,7 @@ const SHED_HOTS = [
 ];
 
 function shedSvg(r){
-  let s = '<svg class="room" viewBox="0 0 160 100" shape-rendering="crispEdges" role="img" aria-label="Inside the shed: a window, a crate, a rug, a door with a brass name plate over it, and a goose">';
+  let s = '<svg class="room" viewBox="0 0 160 100" shape-rendering="crispEdges" role="img" aria-label="Inside the shed by moonlight: a window, tools on nails, a crate, a rug, a door with a brass name plate over it, and a goose on a bed of straw under a shelf of flowerpots">';
   s += '<rect width="160" height="66" fill="#2c2a4a"/>';
   for (let x = 20; x < 160; x += 20) s += `<rect x="${x}" width="1" height="66" fill="#242240"/>`;
   s += '<rect y="66" width="160" height="34" fill="#6b4f3a"/>';
@@ -3152,6 +3152,19 @@ function shedSvg(r){
   s += '<rect x="31" y="20" width="5" height="5" fill="#f3efe2"/><rect x="19" y="22" width="1" height="1" fill="#f3efe2"/><rect x="23" y="33" width="1" height="1" fill="#f3efe2"/><rect x="36" y="32" width="1" height="1" fill="#f3efe2"/>';
   s += peekSvg('shed') + '<rect x="40" y="18" width="2" height="20" fill="#4a2f1c"/><rect x="16" y="38" width="26" height="2" fill="#4a2f1c"/>';   // the boy, if he's still there, then the frame over him
   s += '<rect x="27" y="18" width="2" height="20" fill="#4a2f1c"/><rect x="16" y="27" width="24" height="2" fill="#4a2f1c"/>';
+  // moonlight from the window, slanting down onto the floor
+  s += '<polygon points="16,38 40,38 62,84 36,84" fill="#c9d3f0" opacity=".07"/>';
+  // the tools on their nails between the window and the door: a saw, a trowel, a coil of hose
+  s += svgRect(46, 14, 1, 1, '#8d93ad') + `<polygon points="44,16 50,16 50,30 46,30" fill="#9aa3bd"/>` + svgRect(49, 15, 3, 4, '#7a4d2c') + svgRect(45, 29, 4, .6, '#6f7896');
+  s += svgRect(56, 14, 1, 1, '#8d93ad') + svgRect(55.5, 15, 2, 7, '#7a4d2c') + `<polygon points="54,22 59,22 58,30 55,30" fill="#8d93ad"/>`;
+  s += `<circle cx="53" cy="44" r="5" fill="none" stroke="#3f7a52" stroke-width="1.6"/><circle cx="53" cy="44" r="2.6" fill="none" stroke="#2f6b45" stroke-width="1"/>` + svgRect(52.5, 37, 1, 2, '#8d93ad');
+  // a shelf over the goose: flowerpots, a paint can, a lantern nobody has lit in years
+  s += svgRect(104, 26, 48, 2, '#5a3d24') + svgRect(108, 28, 2, 3, '#4a2f1c') + svgRect(146, 28, 2, 3, '#4a2f1c');
+  s += `<polygon points="107,19 115,19 114,26 108,26" fill="#c0663a"/>` + svgRect(106, 18, 10, 2, '#d8794a') + `<polygon points="117,21 123,21 122,26 118,26" fill="#c0663a"/>` + svgRect(116, 20, 8, 2, '#d8794a') + svgRect(119, 17, 1, 3, '#3f7a52');
+  s += svgRect(127, 19, 8, 7, '#8d93ad') + svgRect(127, 19, 8, 1, '#b8bfd4') + svgRect(127, 21, 8, 1, '#5b8def', .9) + svgRect(130, 16, 2, 3, '#5b8def', .6);
+  s += svgRect(140, 15, 2, 1, '#2a2418') + svgRect(138, 16, 6, 2, '#2a2418') + svgRect(139, 18, 4, 6, '#f3efe2', .18) + svgRect(138, 18, 1, 6, '#2a2418') + svgRect(143, 18, 1, 6, '#2a2418') + svgRect(138, 24, 6, 2, '#2a2418');
+  // a cobweb in the corner by the window
+  s += `<path d="M0,0 L10,0 M0,0 L0,10 M0,0 L8,8 M0,5 Q3,3 5,0 M0,8 Q6,6 8,0" stroke="#8d93ad" stroke-width=".4" fill="none" opacity=".6"/>`;
   // a brass name plate over the door, and the door
   s += svgRect(67, 9, 26, 7, '#6b4a1f') + svgRect(68, 10, 24, 5, '#c9a23a') + svgRect(68, 10, 24, 1, '#e8c96a') + svgRect(79, 8, 2, 1, '#8d93ad')
     + svgText(80, 14.4, 4.4, '#4a2f1c', words('shed.plate.name'));
@@ -3178,7 +3191,9 @@ function shedSvg(r){
     s += '<rect x="58" y="82" width="44" height="12" fill="#e5546a"/><rect x="58" y="84" width="44" height="1" fill="#ffd166"/><rect x="58" y="91" width="44" height="1" fill="#ffd166"/>';
   }
   s += '<rect x="56" y="83" width="2" height="1" fill="#f3efe2"/><rect x="56" y="87" width="2" height="1" fill="#f3efe2"/><rect x="56" y="91" width="2" height="1" fill="#f3efe2"/>';
-  // goose
+  // the goose's bed of straw, and the goose
+  [[108, 80, 7], [114, 82, 9], [124, 81, 8], [133, 82, 7], [140, 80, 6], [118, 79, 5], [129, 79, 6]].forEach(([x, y, w], i) => { s += svgRect(x, y, w, 1, i % 2 ? '#c9a23a' : '#e8c96a'); });
+  s += svgRect(110, 81, 34, 2, '#a8852e', .6);
   s += `<g transform="translate(114 62) scale(2)">${spriteCells(GOOSE, Object.assign({}, PALETTE, { E: r.goose ? '#1b1e33' : '#8d93ad' }))}</g>`;
   s += r.goose
     ? '<rect x="110" y="52" width="2" height="6" fill="#e5546a"/><rect x="110" y="60" width="2" height="2" fill="#e5546a"/>'

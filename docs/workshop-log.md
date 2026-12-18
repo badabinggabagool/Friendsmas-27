@@ -1452,3 +1452,10 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** The crack in the vault floor is the turning point, and its picture was mostly empty wall. Now it's clearly the same vault: the crayon drawing, the trophy and the pizza-box wheel are still there, under one bare bulb. Cracks run out across the floor from the edges, smoke comes up through the gap, and the envelope glows in his fist until he lets it go.
 
 **How to change it.** `rescueSvg()` in index.html.
+
+
+## Round 111: The Shed, redrawn
+
+**Why.** The shed was a few boxes on a blank wall. Now it feels lived in and a little spooky at night: moonlight slants from the window across the floor, a saw, a trowel and a coiled hose hang on nails, there's a shelf of flowerpots, a paint can and an old lantern over the goose, the goose sleeps on a bed of straw, and a cobweb hangs in the corner. Nothing you tap moved.
+
+**How to change it.** `shedSvg()` in index.html.
