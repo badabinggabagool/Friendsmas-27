@@ -1830,3 +1830,7 @@ Each card swishes up off the floor. You read the right ones in quick, slightly h
 ## Round 172: wooden blocks that sound like wooden blocks
 
 The playroom's castle battle was silent. Now the toy cannons go pop like a cork leaving a bottle, and the kid giggles after every shot of theirs. Every block that gets hit knocks with a real wooden sound, worked out from the 3D physics: harder hits are louder, bigger blocks are lower, so a tower coming down plays like a tumbling xylophone of wood. At the end a toy xylophone runs up if you win and down if you lose, and a draw gets the nap-time bell, three soft rings.
+
+## Round 173: the rooftop gets its sunset music
+
+The dating-sim rooftop was silent. Now there's a breeze and a slow, warm electric-piano loop (an original four-chord tune), the kind these games play under every sunset. Words type out with little blips: bright and quick for Joy, a soft hush for the narration. Picking an answer fills the hearts with a sparkle. When the pixels start creeping back in at the edges, the piano drops out and a square-wave version of the melody falls away in 8 bits.

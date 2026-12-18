@@ -5867,10 +5867,74 @@ function fitVnArt(){
 }
 addEventListener('resize', fitVnArt);
 
+function datingSound(){   // the rooftop: a city far below, a soft breeze, and a slow, warm electric-piano loop (original), the kind these
+                          // games play under every sunset. Words type out with little blips, a bright one for Joy, a soft hush for the
+                          // narration. A choice brings a sparkle, and the pixels creeping back in sound like the music falling to 8 bits.
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .28; out.connect(ac.destination);
+  const music = ac.createGain(); music.gain.value = 0; music.connect(out);
+  music.gain.setTargetAtTime(1, ac.currentTime + .2, 1);
+  const buf = (len, fill) => { const n = Math.ceil(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate); fill(b.getChannelData(0), n); return b; };
+  const breeze = ac.createBufferSource(), bf = ac.createBiquadFilter(), bg = ac.createGain(), lfo = ac.createOscillator(), lg = ac.createGain();
+  breeze.buffer = buf(3, (d, n) => { for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; }); breeze.loop = true;
+  bf.type = 'bandpass'; bf.frequency.value = 600; bf.Q.value = .5; bg.gain.value = .06; lfo.frequency.value = .09; lg.gain.value = 300;
+  lfo.connect(lg); lg.connect(bf.frequency); breeze.connect(bf); bf.connect(bg); bg.connect(out); breeze.start(); lfo.start();
+  const ep = (f, t, len, vol, to) => {                   // an electric piano note: a sine with a soft bell on top
+    [[1, vol, 'sine'], [2.001, vol * .18, 'sine'], [7.02, vol * .05, 'sine']].forEach(([k, v, type]) => {
+      const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = f * k;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + (k > 2 ? .4 : len));
+      o.connect(g); g.connect(to || music); o.start(t); o.stop(t + len + .05);
+    });
+  };
+  const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+  // four slow bars: Fmaj7, Em7, Dm9, Cmaj7, each chord twice with a little melody note over it
+  const BARS = [[53, [57, 60, 64, 65], 76], [52, [55, 59, 62, 64], 74], [50, [53, 57, 60, 64], 72], [48, [52, 55, 59, 64], 71]];
+  const BEAT = .85;
+  const timers = [];
+  const after = (ms, fn) => timers.push(setTimeout(fn, ms));
+  let bar = 0, crush = false;
+  const play = () => {
+    const [root, chord, top] = BARS[bar % BARS.length], t = ac.currentTime + .05;
+    if (crush) return;
+    ep(mtof(root - 12), t, BEAT * 4, .07);
+    chord.forEach((m, k) => { ep(mtof(m), t + k * .03, BEAT * 1.8, .025); ep(mtof(m), t + BEAT * 2 + k * .03, BEAT * 1.8, .02); });
+    ep(mtof(top), t + BEAT * 1.5, BEAT * 1.4, .03); if (bar % 2) ep(mtof(top - 2), t + BEAT * 3, BEAT, .025);
+    bar++;
+    after(BEAT * 4000, play);
+  };
+  after(400, play);
+  let lastBlip = 0;
+  return {
+    blip: who => {                                       // a letter or two typing out
+      const t = ac.currentTime;
+      if (t - lastBlip < .045) return; lastBlip = t;
+      const o = ac.createOscillator(), g = ac.createGain(); o.type = who ? 'square' : 'sine';
+      o.frequency.value = who ? (/joy/i.test(who) ? 1046 : 523) * (1 + (Math.random() - .5) * .06) : 330;
+      g.gain.setValueAtTime(who ? .025 : .02, t); g.gain.exponentialRampToValueAtTime(.001, t + .04); o.connect(g); g.connect(out); o.start(t); o.stop(t + .05);
+    },
+    choose: () => {                                      // kira: the hearts fill
+      const t = ac.currentTime + .02;
+      [1319, 1568, 2093, 2637, 3136].forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0, t + i * .05); g.gain.linearRampToValueAtTime(.05, t + i * .05 + .005); g.gain.exponentialRampToValueAtTime(.001, t + i * .05 + .6); o.connect(g); g.connect(out); o.start(t + i * .05); o.stop(t + i * .05 + .7); });
+    },
+    pixels: () => {                                      // the sunset melts back into 8 bits: the loop drops out and a square-wave version falls away
+      crush = true; timers.forEach(clearTimeout);
+      const t = ac.currentTime + .05;
+      music.gain.setTargetAtTime(0, t, .3);
+      [76, 74, 72, 71, 69, 67, 64, 60].forEach((m, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'square'; o.frequency.value = mtof(m); g.gain.setValueAtTime(.03 * (1 - i / 9), t + .3 + i * .12); g.gain.setValueAtTime(0, t + .3 + i * .12 + .1); o.connect(g); g.connect(out); o.start(t + .3 + i * .12); o.stop(t + .3 + i * .12 + .12); });
+    },
+    close: () => { timers.forEach(clearTimeout); try { ac.close(); } catch (e) {} }
+  };
+}
+
 GAMES.dating = (t, ui) => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lines = vnScene();
   let i = -1, typing = false, full = '', mode = 'talk', love = 1;
+  const snd = datingSound();                         // the press that brought you here starts it
+  if (snd) cleanup = () => snd.close();
 
   $('#app').classList.add('vn-mode');
   stage.className = 'stage stage--vn';
@@ -5903,6 +5967,7 @@ GAMES.dating = (t, ui) => {
     const step = () => {
       if (!typing) return;
       n += 2; text.textContent = full.slice(0, n);
+      if (snd && /\S/.test(full.slice(n - 2, n))) snd.blip(l.who);
       if (n >= full.length){ typing = false; return; }
       later(step, 22);
     };
@@ -5913,6 +5978,7 @@ GAMES.dating = (t, ui) => {
     $('#vnchoices').hidden = true;
     S.route = c.k;
     love = 3; hearts();
+    if (snd) snd.choose();
     $('#vnlove').classList.add('vn__love--up');
     mode = 'reply';
     $('#vnmore').hidden = false;
@@ -5925,6 +5991,7 @@ GAMES.dating = (t, ui) => {
     if (mode === 'choose' || mode === 'done') return;
     if (mode === 'reply'){
       mode = 'outro';
+      if (snd) snd.pixels();
       return say({ text: words('rooftop.outro', { route: box.dataset.route }) });
     }
     if (mode === 'outro'){
