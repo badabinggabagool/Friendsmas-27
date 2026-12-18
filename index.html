@@ -1733,6 +1733,8 @@ function snowmanSvg(b){
   // deep snow, the frozen pond on the far side, and a path past the rope to it
   s += svgRect(0, 55, 160, 45, '#c7d3ea') + svgRect(0, 55, 160, 1, '#e3ebf7') + svgRect(54, 57, 46, 4, '#8fb3dc') + svgRect(56, 57, 42, 1, '#c8e2f7');
   s += svgRect(60, 62, 34, 2, '#b3c2de') + svgRect(56, 66, 40, 2, '#b3c2de');
+  // once the rope is down, the house door opens and its light runs out over the snow to the rope
+  if (b.open) { s += svgRect(hx + 12, 51, 3, 4, '#fff0c0'); for (let i = 0; i < 12; i++) s += svgRect(hx + 12 - i, 55 + i, 3 + i * 2, 1, '#ffd98a', .34 - i * .024); }
   for (const [x, y, w] of [[0, 78, 30], [36, 84, 40], [120, 90, 40], [0, 94, 60], [86, 96, 34]]) s += svgRect(x, y, w, 2, '#e3ebf7') + svgRect(x + 2, y + 2, w - 4, 1, '#aebbd6');
   // where Regis landed: a hole in the snow, and him standing in it
   s += svgRect(10, 86, 40, 5, '#9eaecb') + svgRect(13, 85, 34, 1, '#9eaecb') + svgRect(8, 84, 6, 2, '#e3ebf7') + svgRect(46, 84, 6, 2, '#e3ebf7');
@@ -1745,7 +1747,7 @@ function snowmanSvg(b){
   s += svgRect(103, 69, 8, 1, '#6b4a2c') + svgRect(101, 67, 2, 2, '#6b4a2c');
   s += svgRect(94, 60, 9, 12, '#8a5a2b') + svgRect(95, 62, 7, 9, '#f3efe2') + svgRect(97, 59, 3, 2, '#8d93ad');
   for (let y = 63; y < 70; y += 2) s += svgRect(96, y, 5, 1, '#8d93ad');
-  s += svgRect(146, 64, 7, 1, '#6b4a2c') + svgRect(152, 61, 1, 3, '#6b4a2c') + svgRect(154, 62, 1, 2, '#6b4a2c');
+  s += svgRect(143, 64, 10, 1, '#6b4a2c') + svgRect(152, 61, 1, 3, '#6b4a2c') + svgRect(154, 62, 1, 2, '#6b4a2c');
   s += outlined(104, 33, 3, b.look ? SNOWMAN_LOOK : SNOWMAN, PALETTE, '#3a4672') + svgRect(102, 87, 46, 3, '#9eaecb', .7);
   // snow coming down, two copies stacked so it falls without a jump
   const flakes = y0 => SNOWFLAKES.map(([x, y]) => svgRect(x, y + y0, 1, 1, '#ffffff', .8)).join('');
