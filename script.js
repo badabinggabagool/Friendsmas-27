@@ -137,7 +137,7 @@ win: You snap back together all at once, gold tie and all, and fall. Down and do
 # "kind" is the small line above the title, and "title" is the room's heading.
 kind: A question
 title: The Snowman Bouncer
-story: You drop out of the dark into deep snow. A snowman in sunglasses guards a velvet rope. He looks you up and down. "Before you go in. Are you here for the money, or for the love?"
+story: You drop out of the dark into deep snow. A snowman in sunglasses guards a velvet rope. "Before you go in. Here for the money, or for the love?"
 more: ...
 think: regis.thinks: I'm never on the side that gets asked the questions... I'M the game show host...
 option: The money
@@ -170,7 +170,7 @@ lose: Crack. Splash. You wade out soaked and shivering.
 # ends, Regis has the last word ("after").
 kind: Slingshot
 title: The Snow Fort
-story: Past the pond, three snowmen peer over a snow fort. "Our cousin says you're a game show host. Play for once." Somebody left a candy-cane slingshot here, and four fruitcakes nobody was ever going to eat.
+story: Past the pond, three snowmen peer over a snow fort. "Our cousin says you host game shows. Play for once." By your feet: a candy-cane slingshot and four fruitcakes nobody was ever going to eat.
 # Added to the story if Regis went through the ice on the Frozen Pond.
 soaked: The middle snowman points at your dripping trousers. "Did you fall in the pond? He fell in the pond!" The other two laugh so hard one of them loses his nose.
 first: Knock all three snowmen down.
@@ -309,7 +309,7 @@ card: a king
 # Its owner is the man in the gold suit, the Jackpot King. Both choices knock Regis out, and he
 # wakes up in the back of a truck ([truck], below).
 title: Club Jackpot
-story: The bass hits you in the chest. Club Jackpot is a hangar, and it's raining dollar bills. A man in a gold suit waves you toward the VIP room. At the bar, a dancer holds out a drink with your name on it.
+story: Club Jackpot: a hangar, bass in your chest, dollar bills raining down. A man in a gold suit waves you to the VIP room. A dancer at the bar holds out a drink with your name on it.
 # What the three things in the picture say when tapped, before you choose.
 look.bar: Your name on the glass, in lipstick. You've never been here in your life.
 look.bills: You snatch a bill out of the air. Not real money: a grinning man in a gold suit over IN JACKPOT WE TRUST.
@@ -403,7 +403,7 @@ story: You run until the trees open onto a cliff edge. Far below, a still lake, 
 # Three places are real and each gives a star shard. The other three are dead ends.
 kind: Portal
 title: The Portal Room
-story: You land back in the portal room, dripping. Each rune stone tunes the ring to a different place, and the vault on the far wall needs two star shards.
+story: You land back in the portal room, dripping. Each rune stone tunes the ring somewhere else. The vault on the far wall needs two star shards.
 fog: The ring hums but shows only fog. Tap a rune stone to tune it.
 # The boy in the red coat, peeking around the ring (only if you tap his face).
 peek: A small face leans out from behind the stone ring, in a coat as red as a stop light. "Don't mind me," he whispers. "Keep going." Then the fog swallows him.
@@ -601,7 +601,7 @@ skipped: The ad cuts off mid-sentence and the TV goes dark. Somewhere behind you
 # childhood flashback: somebody tells him to be nice, and grown-up Regis looks back on it.
 kind: Castle battle
 title: The Playroom
-story: Behind the stage, a playroom from years ago. You're small again, in a clip-on gold tie. Two block castles face off across the rug, a kid in a paper crown behind the far one. The boy in the red coat watches.
+story: A playroom from years ago. You're small again, in a clip-on gold tie. Two block castles face off across the rug, a kid in a paper crown behind the far one. The boy in the red coat watches.
 first: Your shot: knock the kid's treasure chest over, or off its red square.
 again: Your shot.
 keys: Aim with the arrow keys or W A S D. Hold Space, then let go to fire.
@@ -694,7 +694,7 @@ at.drawing: Your drawing, half done, in red crayon: a man behind a desk, and a l
 # {you} is your username, just below. {tim} is the newbie's username, from [voices].
 kind: Old online game
 title: FriendScape
-story: You're fourteen. It's 2 a.m., and the family computer glows. A blocky town, strangers shouting in yellow letters, and a newbie by the trees. In your bag: an axe, a tinderbox, a Christmas cracker. No coins.
+story: You're fourteen, 2 a.m., the family computer glowing. A blocky town, strangers yelling in yellow, a newbie by the trees. In your bag: an axe, a tinderbox, a Christmas cracker. No coins.
 username: Final Answer
 welcome: Welcome to FriendScape.
 
@@ -948,12 +948,12 @@ picture.done: The same basement at eight o'clock, with every index card picked u
 # let go. More power spins it further. The story shows first, then "start".
 kind: Prize wheel
 title: The Pilot
-story: Years pass again. You're twenty-two, in a church basement that smells like coffee. First night of your first show. The prize wheel is a pizza box on a broom handle. You painted it yourself.
+story: Years pass again. Twenty-two, a church basement that smells like coffee, your first show. The prize wheel is a pizza box on a broom handle. You painted it yourself.
 # After the story, only if Regis held up the signs in The Warm-Up: "read" if five or more were right, "learn" if not.
 signs.read: Nobody down here holds up signs. You don't need them.
 signs.learn: Nobody down here holds up signs. Watch the folding chairs, like the floor manager said.
 # After Five Minutes to Air, this comes instead of "story": he's already down the stairs.
-story.cards: Thirty seconds later the red light comes on. First night of your first show. The prize wheel is a pizza box on a broom handle. You painted it yourself.
+story.cards: Thirty seconds later the red light comes on. The prize wheel is a pizza box on a broom handle. You painted it yourself.
 start: Roll camera
 banner: SPIN TO WIN!
 # What the picture shows, for screen readers: while the camera rolls, and after.
@@ -1124,7 +1124,7 @@ picture.done: The same studio after the show, the camera's red light off and the
 # its line and then "done". The prize pictures and the order of things are in MATCH in index.html.
 kind: Match
 title: The Big Board
-story: Your thousandth show. The suit is real, the tie is real gold thread, and the whole country is watching. Behind you, the Big Board: twelve tiles, six prizes. Match them all and they're yours.
+story: Your thousandth show. Real suit, gold-thread tie, the whole country watching. Behind you, the Big Board: twelve tiles, six prizes. Match them all and they're yours.
 keys: Turn over two tiles at a time and find the pairs.
 # The tiles, for screen readers: {n} is the tile's number. Then each prize's name, once it shows.
 tile: Tile {n}
@@ -1228,7 +1228,7 @@ picture.done: The same apartment. The red light has stopped blinking
 # "good", "pale" (pulled too soon) or "dark" (too late). The pictures are drawn by darkSvg() in index.html.
 kind: Develop the prints
 title: The Darkroom
-story: The light on the machine goes out. Another red light comes on. Your bathroom is a darkroom now: three blank prints by the tray, and a note on the mirror in red crayon. DEVELOP ME.
+story: The machine's light goes out. Another red light comes on: your bathroom is a darkroom. Three blank prints by the tray, and a note on the mirror in red crayon. DEVELOP ME.
 start: Develop the first one
 pull: Pull it out
 next: Next print
@@ -1394,7 +1394,7 @@ after: The crack closes. Your envelope lies by the door, flat and light, as if i
 # "step1" and "step2" come in as he fills in, and "done" when he's all there.
 kind: Makeup
 title: The Green Room
-story: A door with a gold star: your dressing room. In the mirror you're barely there. A note on the glass, in red crayon: YOU'RE ON IN FIVE. THEY WILL WANT TO SEE YOU.
+story: A door with a gold star: your dressing room. In the mirror you're barely there. In red crayon on the glass: YOU'RE ON IN FIVE. THEY WILL WANT TO SEE YOU.
 powder: Powder
 keys: Rub the puff over your reflection, or press Powder.
 step1: Some hair. Some grin. Not the whole grin yet.

@@ -1842,3 +1842,7 @@ The stone ring now hums, with a cold wind blowing through it. Tuning a rune ston
 ## Round 175: the rune stones are a xylophone
 
 The six rune stones now sing the music box notes from high to low, left to right, so running a finger along the row plays the Big Board's tune. Stones already used still hum their note, dully. Play all six in a row and the ring answers with a shiver of its own.
+
+## Round 176: shorter room openings
+
+Trimmed the opening line of eleven rooms: the club, playroom, snowman, snow fort, FriendScape, darkroom, both pilot openings, Big Board, dressing room and portal room. Same pictures in fewer words.
