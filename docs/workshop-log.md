@@ -1898,3 +1898,7 @@ Play all six rune stones left to right and now you see it as well as hear it: th
 ## Round 189: the friends' room gets a floor
 
 The ending's dining room stopped at an empty dark floor. Now there are floorboards, a worn red rug with a fringe under the table, the table's shadow, and two candles flickering in the gaps between chairs.
+
+## Round 190: snow on the title screen
+
+Snow now falls slowly behind the title, in two layers drifting at different speeds, so the game opens on a winter night. It stays still for players who ask for less motion.

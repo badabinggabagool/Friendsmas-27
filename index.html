@@ -55,6 +55,9 @@ p{margin:0}
 .stage--card{gap:1.1rem}
 .stage--card>:first-child{margin-top:auto}
 .stage--card>:last-child{margin-bottom:auto}
+.stage--title{background-image:radial-gradient(circle,rgba(243,239,226,.55) 1px,transparent 1.6px),radial-gradient(circle,rgba(243,239,226,.25) 1px,transparent 1.6px);background-size:90px 90px,53px 53px;background-position:0 0,20px 30px;animation:titlesnow 24s linear infinite}
+@keyframes titlesnow{to{background-position:-90px 270px,-33px 348px}}
+@media (prefers-reduced-motion:reduce){.stage--title{animation:none}}
 .masthead{display:flex;flex-wrap:wrap;align-items:flex-end;gap:1rem 2rem}
 .spr{display:block;height:auto}
 .art{display:flex;align-items:flex-end;gap:1.25rem}
@@ -893,7 +896,7 @@ function titleTune(){   // a music box, wound once: the six falling notes from t
 }
 
 function screenTitle(){
-  stage.className = 'stage stage--card';
+  stage.className = 'stage stage--card stage--title';
   stage.innerHTML = `
     <p class="eyebrow">${words('title.top')}</p>
     <div class="masthead"><h1>${words('title.heading')}</h1><div class="art">${spr(HOST, HOST_PAL, 'host')}${spr(SMOKE, PALETTE, 'smoke')}</div></div>
