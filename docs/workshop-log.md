@@ -1550,3 +1550,9 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** The dating sim keeps its stiff anime-dub voice and its best jokes (the goldfish, the ten minute walk), with the padding cut from Joy's lines, the narrator and the outro.
 
 **How to change it.** `[rooftop]`, `[rooftop.scene]` and `[rooftop.pie]` in `script.js`.
+
+## Round 126: the album, at the end of the credits
+
+**Why.** After The Darkroom, the credits end with a little row of photos: the three red prints from the line, cardboard Regis in each, and then one more in full colour, captioned This year. It's tonight's table, with the real Regis by his chair and the cardboard one pinned up on the wall behind him.
+
+**How to change it.** `creditsAlbum()` in `index.html` (the `.album` styles sit with the credits styles); `album` and `album.now` in `[credits]`.

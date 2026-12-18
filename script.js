@@ -1727,6 +1727,8 @@ blooper.darkroom.one: The Darkroom | one print a little too ghostly, or a little
 blooper.detours: Every wrong turn | all {n} of them, cut for time
 blooper.detours.one: The wrong turn | cut for time
 blooper.none: No bloopers tonight | the editors find this suspicious
+album: From the album
+album.now: This year
 last: See you next Friendsmas.
 # After the last line, under a picture of the pizza-box wheel from The Pilot.
 sting: Later, in the empty vault, the pizza-box wheel ticks once, by itself, and stops on AGAIN!

@@ -218,6 +218,10 @@ p{margin:0}
 .credits__last{margin-top:2rem;font-size:1.2rem}
 @keyframes roll{from{transform:translateY(min(24rem,55vh))}to{transform:translateY(calc(-100% + 13rem))}}
 .sting{display:grid;gap:.4rem;justify-items:center;margin-top:2.5rem}
+.album{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:.4rem}
+.album figure{margin:0;padding:.22rem .22rem .2rem;background:#f3efe2;box-shadow:0 .2rem .5rem #0008;transform:rotate(var(--r,0deg))}
+.album svg{display:block;width:5.4rem;height:auto}
+.album figcaption{color:#2b2f4a;font-size:.8rem;line-height:1.1;min-height:1.1em;margin-top:.15rem}
 .sting__pic{width:7rem;height:auto}
 .sting__spin{transform-box:view-box;animation:stingspin 3.2s cubic-bezier(.15,.75,.25,1) 34s both}
 @keyframes stingspin{from{transform:rotate(-520deg)}to{transform:rotate(0)}}
@@ -2347,6 +2351,8 @@ blooper.darkroom.one: The Darkroom | one print a little too ghostly, or a little
 blooper.detours: Every wrong turn | all {n} of them, cut for time
 blooper.detours.one: The wrong turn | cut for time
 blooper.none: No bloopers tonight | the editors find this suspicious
+album: From the album
+album.now: This year
 last: See you next Friendsmas.
 # After the last line, under a picture of the pizza-box wheel from The Pilot.
 sting: Later, in the empty vault, the pizza-box wheel ticks once, by itself, and stops on AGAIN!
@@ -2910,6 +2916,13 @@ function creditsSting(){
     + `<g class="sting__spin" style="transform-origin:${x}px ${y}px">${pilotWheel(-again).replace('id="pilotwheel"', '')}</g>`
     + `<polygon points="${x - 3},${y - r - 5} ${x + 3},${y - r - 5} ${x},${y - r + 3}" fill="#f3efe2" stroke="#1b1e33" stroke-width=".7"/></svg>`;
 }
+function creditsAlbum(){   // after The Darkroom: the three prints from the line, and one more, in colour, from tonight
+  if (S.darkroom == null) return '';
+  const tilt = ['-3deg', '2deg', '-1.5deg', '2.5deg'];
+  const prints = [0, 1, 2].map(i => `<figure style="--r:${tilt[i]}"><svg viewBox="0 0 52 34" shape-rendering="crispEdges" aria-hidden="true">${svgRect(0, 0, 52, 34, DK.paper)}${darkPhoto(i)}</svg><figcaption></figcaption></figure>`);
+  const now = `<figure style="--r:${tilt[3]}"><svg viewBox="0 16 108 70" shape-rendering="crispEdges" role="img" aria-label="${esc(words('credits.album.now'))}">${endingSvg({ body: true })}</svg><figcaption>${words('credits.album.now')}</figcaption></figure>`;
+  return `<p class="eyebrow">${words('credits.album')}</p><div class="album">${prints.join('') + now}</div>`;
+}
 function screenCredits(){
   const row = text => { const [name, part = ''] = text.split(' | '); return `<p class="credit"><b>${esc(name)}</b><span>${esc(part)}</span></p>`; };
   const peeks = (S.peeked || []).length;
@@ -2952,6 +2965,7 @@ function screenCredits(){
       <p class="eyebrow">${words('credits.with')}</p>${cast.map(row).join('')}
       <p class="eyebrow">${words('credits.thanks')}</p>${thanks.map(row).join('')}
       <p class="eyebrow">${words('credits.bloopers')}</p>${(bloopers.length ? bloopers : [words('credits.blooper.none')]).map(row).join('')}
+      ${creditsAlbum()}
       <p class="credits__last">${words('credits.last')}</p>
       <div class="sting">${creditsSting()}<p class="muted">${words('credits.sting')}</p></div>
     </div></div>
