@@ -95,9 +95,12 @@ p{margin:0}
 .album svg{display:block;width:5.4rem;height:auto}
 .album figcaption{color:#2b2f4a;font-size:.8rem;line-height:1.1;min-height:1.1em;margin-top:.15rem}
 .sting__pic{width:7rem;height:auto}
+.bow{width:min(100%,20rem);height:auto;image-rendering:pixelated}
+.bow__one{transform-box:fill-box;transform-origin:50% 100%;animation:bow 4.2s ease-in-out infinite}
+@keyframes bow{0%,62%,100%{transform:none}70%,80%{transform:translateY(1.5px) scaleY(.9)}}
 .sting__spin{transform-box:view-box;animation:stingspin 3.2s cubic-bezier(.15,.75,.25,1) 34s both}
 @keyframes stingspin{from{transform:rotate(-520deg)}to{transform:rotate(0)}}
-@media (prefers-reduced-motion:reduce){.credits{overflow:auto}.roll,.sting__spin{animation:none}}
+@media (prefers-reduced-motion:reduce){.credits{overflow:auto}.roll,.sting__spin,.bow__one{animation:none}}
 
 .stage>*{flex-shrink:0}
 .scene{flex:1 0 auto;min-height:7rem;display:grid;place-items:center}
@@ -1219,6 +1222,23 @@ function creditsSting(){
     + `<g class="sting__spin" style="transform-origin:${x}px ${y}px">${pilotWheel(-again).replace('id="pilotwheel"', '')}</g>`
     + `<polygon points="${x - 3},${y - r - 5} ${x + 3},${y - r - 5} ${x},${y - r + 3}" fill="#f3efe2" stroke="#1b1e33" stroke-width=".7"/></svg>`;
 }
+/* The curtain call, near the end of the roll: tonight's cast in a row under a spotlight, between two red
+   curtains, bowing one after another down the line and round again. Whoever came along stands in the middle.
+   With reduced motion they stand still. */
+function creditsBow(){
+  const buddy = { cat: [ALLEY_CAT.rows, ALLEY_CAT.pal], pigeon: [PIGEON, PIGEON_PAL] }[S.buddy];
+  const cast = [[SNOWMAN, PALETTE], [GOOSE, PALETTE]].concat(buddy ? [buddy] : [], [[HOST, HOST_PAL], [SPIRIT, SPIRIT_PAL]]);
+  let x = buddy ? 11 : 17, s = svgRect(0, 0, 112, 31, '#0b0d1a') + `<ellipse cx="56" cy="29" rx="46" ry="3" fill="#ffd98a" opacity=".16"/>`
+    + `<polygon points="30,0 82,0 104,29 8,29" fill="#ffd98a" opacity=".06"/>` + svgRect(0, 29, 112, 2, '#3a2a22');
+  cast.forEach(([rows, pal], i) => {
+    const w = rows[0].length, h = rows.length;
+    s += `<g class="bow__one" style="animation-delay:${(i * .45).toFixed(2)}s"><g transform="translate(${x} ${29 - h})">${spriteCells(rows, pal)}</g></g>`;
+    x += w + 4;
+  });
+  for (let i = 0; i < 4; i++) s += svgRect(i * 2, 0, 2, 31, i % 2 ? '#7c1f33' : '#9e2f45') + svgRect(104 + i * 2, 0, 2, 31, i % 2 ? '#9e2f45' : '#7c1f33');
+  s += svgRect(0, 0, 112, 3, '#7c1f33') + svgRect(0, 3, 112, 1, '#ffd166', .5);
+  return `<p class="eyebrow">${words('credits.bow')}</p><svg class="bow" viewBox="0 0 112 31" shape-rendering="crispEdges" role="img" aria-label="${esc(words('credits.bow.picture'))}">${s}</svg>`;
+}
 function creditsAlbum(){   // after The Darkroom: the three prints from the line, and one more, in colour, from tonight
   if (S.darkroom == null) return '';
   const tilt = ['-3deg', '2deg', '-1.5deg', '2.5deg'];
@@ -1327,6 +1347,7 @@ function screenCredits(){
       <p class="eyebrow">${words('credits.thanks')}</p>${thanks.map(row).join('')}
       <p class="eyebrow">${words('credits.bloopers')}</p>${(bloopers.length ? bloopers : [words('credits.blooper.none')]).map(row).join('')}
       ${creditsAlbum()}
+      ${creditsBow()}
       <p class="credits__last">${words('credits.last')}</p>
       <div class="sting">${creditsSting()}<p class="muted">${words('credits.sting')}</p></div>
     </div></div>

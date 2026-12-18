@@ -1968,3 +1968,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 
 ## Round 210: knock
 - The last button, at the friends' window, no longer says "See the ending". It says Knock. Press it and you hear three knocks on their door (and feel them, on a phone that can buzz), and then the door opens on the ending. dev/check.js waits for the knocks.
+
+## Round 211: curtain call
+- Near the end of the credits, a curtain call: the snowman, the goose, whoever came along, Regis and the boy in the red coat stand in a row under a spotlight between red curtains and bow one after another, down the line and round again. With reduced motion they stand still. `creditsBow()` in index.html; words `bow` and `bow.picture` in [credits].
