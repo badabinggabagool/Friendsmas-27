@@ -2028,3 +2028,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 
 ## Round 230: the hands sweep
 - At each new room, the clock's hands now sweep forward from where they were to the new time, over a second and a half, so you see the night move on. At the knock, the last few minutes sweep to midnight. Still with reduced motion.
+
+## Round 231: their wall clock
+- The friends' room now has a small wall clock between the wreath and the shelf, both hands straight up. It's the clock you heard ticking through the frost, and you can see it through the glass at the window too.
