@@ -836,8 +836,8 @@ async function checkMmo(browser){
       expect('mmo', 'pressing 1 lets him keep it: he goes on your friends list, the quest scroll shows, and a Continue button',
         st.friend && st.friends.includes(tim) && st.scroll.includes(await say('mmo.quest.done')) && st.said.startsWith(await say('mmo.kept.end')), JSON.stringify(st));
       await p.click('#next'); await p.waitForTimeout(100);
-      const on = await p.evaluate(() => S.phase + ' ' + (ROOMS[S.room] || {}).id + ' ' + S.mmo);
-      expect('mmo', 'Continue goes on to the portal room, and the game remembers he let the newbie keep the hat', on === 'play portal.again keep', on);
+      const [on, after] = await p.evaluate(() => [S.phase + ' ' + (ROOMS[S.room] || {}).id + ' ' + S.mmo, ROOMS[ROOMS.findIndex(r => r.id === 'mmo') + 1].id]);
+      expect('mmo', 'Continue goes on to the next room, and the game remembers he let the newbie keep the hat', on === `play ${after} keep`, on);
     }
     expect('mmo', `${kind}: no errors or warnings`, !g.problems.length, g.problems.join('\n'));
     await g.ctx.close();

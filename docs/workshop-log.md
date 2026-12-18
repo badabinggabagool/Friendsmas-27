@@ -1712,3 +1712,9 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** The Finale is the one question the whole night builds to, and it played in silence. Now, while the question is up, a low hum that never resolves sits under a heartbeat, and every lifeline you use makes the heartbeat a little faster. 50:50 wipes two answers off with a double whoosh. Ask the Audience: the dark seats murmur and the keypads click in. Phone a friend: an old phone rings twice and somebody picks up. "Final answer?" cuts the hum with a deep hit and one long rising note (say no, and the hum comes back). The board turns over on a bright chord or a falling one. Then the envelope tears, and the house claps as the lights come up. All of it original; no borrowed TV themes.
 
 **How to change it.** `finaleSound()` in `index.html`, above `GAMES.finale`.
+
+## Round 153: A stale check, fixed
+
+**Why.** The FriendScape check in `dev/check.js` still expected Continue to land in the portal room, from back when FriendScape came right before it. Rooms have moved since, so that check would have failed on a game that works. It now asks the game which room comes after FriendScape and expects that one, so it won't go stale again when rooms move.
+
+**How to change it.** The `mmo` checks in `dev/check.js`.
