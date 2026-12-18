@@ -1604,6 +1604,10 @@ tape.last: Archive footage | Episode 1000, on loan from a coat pocket
 makeup: Hair and makeup | one powder puff, worked very hard
 # Only after The Wings.
 lighting: Lighting | nine lights on one board, wired in a hurry
+# Only after The First Dance.
+musicbox: A music box | one waltz, wound by hand
+# Only after The Speech.
+card: One index card | cut to fit
 # Always: the prizes on the Big Board.
 prizes: Prizes on the Big Board | paid for in full
 audience: The studio audience | everyone you met tonight
@@ -1618,27 +1622,30 @@ blooper.goose: The shed | the goose, uncut
 blooper.warmup: The Warm-Up | {n} wrong signs, and one very patient floor manager
 blooper.warmup.one: The Warm-Up | one wrong sign, and one very patient floor manager
 # The strikes he got in Ask a Hundred.
-blooper.survey: Ask a Hundred | {n} big red X's, shouted at the TV from the carpet
-blooper.survey.one: Ask a Hundred | one big red X, shouted at the TV from the carpet
+blooper.survey: Ask a Hundred | {n} big red X's
+blooper.survey.one: Ask a Hundred | one big red X
 # The cue cards he read too soon in Five Minutes to Air.
-blooper.cue: Five Minutes to Air | {n} cue cards read to the folding chairs in the wrong order
-blooper.cue.one: Five Minutes to Air | one cue card read to the folding chairs too soon
+blooper.cue: Five Minutes to Air | {n} cue cards read too soon
+blooper.cue.one: Five Minutes to Air | one cue card read too soon
 # The lines the ice got at The Blizzard Show.
-blooper.storm: The Blizzard Show | {n} lines lost to the ice, live, to a snowed-in city
-blooper.storm.one: The Blizzard Show | one line lost to the ice, live, to a snowed-in city
+blooper.storm: The Blizzard Show | {n} lines lost to the ice, live
+blooper.storm.one: The Blizzard Show | one line lost to the ice, live
 # If Regis flipped more switches than he needed in The Wings.
-blooper.wings: The Wings | {n} switches flipped in the dark that didn't need flipping
-blooper.wings.one: The Wings | one switch flipped in the dark that didn't need flipping
+blooper.wings: The Wings | {n} switches that didn't need flipping
+blooper.wings.one: The Wings | one switch that didn't need flipping
 # The snowball traps he opened in the Stash.
-blooper.stash: The Stash | {n} snowballs to the face, from traps you set yourself
-blooper.stash.one: The Stash | one snowball to the face, from a trap you set yourself
+blooper.stash: The Stash | {n} snowballs from your own traps
+blooper.stash.one: The Stash | one snowball from your own trap
+# The steps he missed in The First Dance (out of 16).
+blooper.dance: The First Dance | {n} stepped-on toes
+blooper.dance.one: The First Dance | one stepped-on toe
 # Wrong turns, all night.
 blooper.detours: Every wrong turn | all {n} of them, cut for time
 blooper.detours.one: The wrong turn | cut for time
 blooper.none: No bloopers tonight | the editors find this suspicious
 last: See you next Friendsmas.
 # After the last line, under a picture of the pizza-box wheel from The Pilot.
-sting: Later, in the empty vault, the pizza-box wheel ticks round once, all by itself, and stops on AGAIN!
+sting: Later, in the empty vault, the pizza-box wheel ticks once, by itself, and stops on AGAIN!
 back: Back
 
 `;

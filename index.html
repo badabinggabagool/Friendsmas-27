@@ -1009,8 +1009,9 @@ function screenCredits(){
     S.storm ? [plural('credits.blooper.storm', S.storm)] : [],
     S.lights ? [plural('credits.blooper.wings', S.lights)] : [],
     S.snowballs ? [plural('credits.blooper.stash', S.snowballs)] : [],
+    S.dance != null && S.dance < DANCE.tune.length ? [plural('credits.blooper.dance', DANCE.tune.length - S.dance)] : [],   // the steps he missed in The First Dance
     S.detours ? [plural('credits.blooper.detours', S.detours)] : []);
-  const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(S.tape ? [words('credits.tape.' + S.tape)] : [], words('credits.sponsor'), S.cue != null ? [words('credits.urn')] : [], words('credits.makeup'), S.lights != null ? [words('credits.lighting')] : [], words('credits.prizes'), words('credits.audience'));
+  const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(S.tape ? [words('credits.tape.' + S.tape)] : [], words('credits.sponsor'), S.cue != null ? [words('credits.urn')] : [], words('credits.makeup'), S.lights != null ? [words('credits.lighting')] : [], S.dance != null ? [words('credits.musicbox')] : [], S.speech != null ? [words('credits.card')] : [], words('credits.prizes'), words('credits.audience'));
   stage.className = 'stage stage--card';
   stage.innerHTML = `
     <p class="eyebrow">${words('credits.top')}</p>
