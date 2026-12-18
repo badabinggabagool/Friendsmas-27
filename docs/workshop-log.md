@@ -1682,3 +1682,9 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** The pigeon's card room was a lamp, a table and a freezer on a flat wall. Now it's a proper noir back room. The pink of the JACKPOT sign comes in through a high window streaked with rain, and throws the pigeon's shadow big on the wall beside him, fedora and all. The shadow's hat moves with his tell, so a sharp player can read it twice. There are wood panels, a rolled-down loading door with a strip of headlight under it (the truck in his last line), a clock stopped a minute short of midnight, a KEEP SHUT sign on the freezer with frost on its handle, crates with a bottle on top, chip stacks, the pot, a shot glass and a cigar smoking in an ashtray. The felt is brightest under the bulb.
 
 **How to change it.** `backRoomSvg()` in `index.html`. The game, the tell and the words are as they were.
+
+## Round 148: The Gingerbread Kitchen, redrawn
+
+**Why.** The kitchen behind the cookie rune stone was a flat brown wall with an oven on it. Now it's a storybook kitchen that somebody left in a hurry. Candy-cane posts at the edges, a gumdrop garland sagging across the top, icing piped along the rail, a snowy window with sugar-glass panes. The oven is an old black range with a chimney pipe, brass knobs, a fire under it and a wisp of smoke, because the tease says something is starting to burn. On the counter, rolled-out dough with one boy-shaped hole cut out of it. On the wall, cookie cutters on nails, and an empty nail. On the floor, small floury footprints walking off to the right. The boy in the red coat was here a minute ago, and nobody says so.
+
+**How to change it.** `kitchenSvg()` in `index.html`. The hotspots and the icing game are as they were.
