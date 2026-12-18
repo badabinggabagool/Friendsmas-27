@@ -246,6 +246,9 @@ p{margin:0}
 
 .stage>*{flex-shrink:0}
 .scene{flex:1 0 auto;min-height:7rem;display:grid;place-items:center}
+.scene{animation:roomin .8s ease-out both}   /* each new room comes up out of the dark, like a stage light */
+@keyframes roomin{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.scene{animation:none}}
 .dialog{background:var(--panel);padding:.75rem 1rem;min-height:4.4em;display:grid;gap:.5rem;align-content:start}
 .dialog .q{color:var(--gold);font-weight:600}
 /* who is talking: a name tag over the words for any voice with one in the script's [voices]. The box

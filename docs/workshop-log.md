@@ -1950,3 +1950,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 ## Round 204: every tap at the table makes a sound
 - The ending: the crayon drawing and cardboard Regis now rustle when tapped, and the shelf rattles like a board game box. They were the only silent taps at the table.
 - If you caught the boy peeking every time, tapping the Spirit in the doorway rings his sleigh bells.
+
+## Round 205: lights up
+- Every room's picture now fades up out of the dark as you arrive, like a stage light coming on, instead of appearing all at once. Redrawing a room doesn't repeat it, and reduced motion turns it off.
