@@ -2004,3 +2004,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 
 ## Round 222: four trims
 - Shorter openings for the Playroom (the "years ago" goes, the clip-on tie says it), Club Jackpot (the hangar goes, the bass stays), the Darkroom (the note just says DEVELOP ME), and the Big Board's last line ("the lights go wild" goes; the empty stage lands harder without it).
+
+## Round 223: he slips away
+- Stay at the friends' table for a minute and a half and the boy in the red coat is quietly gone from the doorway. Where he stood, a plate on the step. Tap it: "The doorway's empty. On the step, his plate, licked clean." He stays gone if you go to the credits and come back. Word `at.spirit.gone` in [ending].

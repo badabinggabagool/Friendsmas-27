@@ -1623,6 +1623,8 @@ at.hint: Tap anyone at the table.
 at.spirit: The Christmas Spirit stays in the doorway, like a host at the side of the stage. Somebody brings a plate over anyway.
 # Instead, if you caught the boy peeking in all five rooms.
 at.spirit.all: The Christmas Spirit stays in the doorway. He holds up five fingers at you and grins. Somebody brings him a plate.
+# After a minute and a half at the table, he's gone from the doorway.
+at.spirit.gone: The doorway's empty. On the step, his plate, licked clean.
 at.snowman: The Snowman Bouncer, sunglasses pushed up. In this house, nobody checks a list.
 # The yeti: "met" if the portal took Regis to the Ice Cave, "stranger" if not.
 at.yeti.met: The yeti is awake this time. He passes you the gravy.

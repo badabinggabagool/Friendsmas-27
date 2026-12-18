@@ -2285,6 +2285,8 @@ at.hint: Tap anyone at the table.
 at.spirit: The Christmas Spirit stays in the doorway, like a host at the side of the stage. Somebody brings a plate over anyway.
 # Instead, if you caught the boy peeking in all five rooms.
 at.spirit.all: The Christmas Spirit stays in the doorway. He holds up five fingers at you and grins. Somebody brings him a plate.
+# After a minute and a half at the table, he's gone from the doorway.
+at.spirit.gone: The doorway's empty. On the step, his plate, licked clean.
 at.snowman: The Snowman Bouncer, sunglasses pushed up. In this house, nobody checks a list.
 # The yeti: "met" if the portal took Regis to the Ice Cave, "stranger" if not.
 at.yeti.met: The yeti is awake this time. He passes you the gravy.
@@ -3009,7 +3011,7 @@ function endingLine(id, n){
     window: S.monkeyBack ? 'window.jaguar' : 'window',
     shelf: S.tape === 'first' ? 'shelf.tape' : 'shelf',
     buddy: S.buddy,
-    spirit: (S.peeked || []).length >= Object.keys(PEEK).length ? 'spirit.all' : 'spirit',   // you caught him every time
+    spirit: S.spiritGone ? 'spirit.gone' : (S.peeked || []).length >= Object.keys(PEEK).length ? 'spirit.all' : 'spirit',   // gone, or you caught him every time
     joy: S.phoned ? 'joy.phoned' : S.dance >= 12 ? 'joy.dance' : 'joy'   // whether he called her at the Finale, and how well they danced
   }[id] || id;
   if (id === 'friend'){ const list = wordList('ending.at.friends'); return list[n % list.length]; }
@@ -3061,8 +3063,8 @@ function endingSvg(o = {}){   // o.outside: the room through the window, before 
     s += svgRect(99.6, 17.2, .8, .8, '#f0c3a0') + svgRect(99.7, 18, .6, 2, '#f3efe2') + svgRect(98.9, 17, .4, 1.2, '#f0c3a0') + svgRect(100.7, 17, .4, 1.2, '#f0c3a0') + svgRect(98.6, 19.8, 2.8, .8, '#f4a6c0') + svgRect(99.8, 20.6, .4, 1.4, '#f3efe2');
   }
   if (S.survey != null) s += svgRect(115, 19, 3, 3, '#3a2a20') + svgRect(115, 19, 3, 1, '#c98b3a') + svgRect(116, 22, 1, 4, '#c98b3a');   // the hairbrush from Ask a Hundred, handle down, in case anyone needs a microphone
-  // the Christmas Spirit, standing in the doorway
-  s += svgSprite(146, 62, 1, SPIRIT, SPIRIT_PAL);
+  // the Christmas Spirit, standing in the doorway; after a while at the table he slips away, and leaves his plate on the step
+  s += S.spiritGone ? svgRect(146, 79, 9, 1, '#ffffff') + svgRect(147, 80, 7, 1, '#c9cfdf') + svgRect(149, 79, 1, 1, '#e9b872', .6) : svgSprite(146, 62, 1, SPIRIT, SPIRIT_PAL);
   // the table: a white cloth, a plate for everyone and a pie in the middle
   s += svgRect(26, 53, 122, 3, '#f3efe2') + svgRect(26, 56, 122, 6, '#e6dcc8') + svgRect(30, 62, 4, 18, '#6b4a2e') + svgRect(140, 62, 4, 18, '#6b4a2e');
   seats.forEach((w, i) => { s += svgRect(36 + i * 12, 52, 6, 2, '#ffffff'); });
@@ -3196,6 +3198,10 @@ function screenWin(){
   let box = null;   // the music box's sound, while it plays
   let room = null;  // the table's own noise, from the first tap on the picture
   let bell = door ? midnightChime() : null;   // straight after the knock, the clock strikes midnight
+  if (!S.spiritGone) later(() => {   // a minute and a half at the table, and the boy in the red coat is gone from the doorway
+    S.spiritGone = true;
+    const pic = $('.endart svg'); if (pic) pic.outerHTML = endingSvg();
+  }, 90000);
   cleanup = () => { if (box) box.close(); if (room) room.close(); if (bell) bell.close(); box = room = bell = null; };
   const SOUND = { friend: 'laugh', snowman: 'clink', tim: 'laugh', yeti: 'gravy', goose: 'honk', window: 'hush', pie: 'clink', joy: 'door', spirit: 'chime', drawing: 'paper', cutout: 'paper', shelf: 'games', buddy: S.buddy === 'cat' ? 'purr' : 'shuffle', chair: S.speech ? 'toast' : 'chair' };
   document.querySelectorAll('.endart .hot').forEach(b => { b.onclick = () => {
