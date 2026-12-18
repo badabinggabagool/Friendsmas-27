@@ -2040,3 +2040,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 
 ## Round 234: Joy takes a bow
 Joy now stands between Regis and the boy in the red coat in the curtain call.
+
+## Round 235: fewer words, early rooms
+Trimmed eight lines across the snow fort, the club, the portal and the survey room.
