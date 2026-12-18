@@ -2155,3 +2155,9 @@ The ending's picture description now mentions the stockings (with the lonely soc
 New room between The Shadow Show and FriendScape: a rhythm room. Regis at twelve, Christmas Eve, in the church handbell choir. An original carol scrolls along the score at the top toward a gold line. The other six kids ring their own notes; Regis has two bells and twelve notes, the red ones (low bell, F) and the gold ones (high bell, J). Ring as a note reaches the line. A hit sends out a ring of light; a miss goes grey and two kids glance over. The director's arms keep time from the bottom corner. The bells are synthesized handbells in a church echo, and the held notes ring on.
 
 Endings: every note gets one nod from the director; most notes, "The carol didn't mind. Neither did the back pew."; few notes, somebody's grandpa hums your part, loud.
+
+## Round 261: the Bell Choir comes back at midnight
+
+After The Bell Choir, when the far-off clock finishes striking twelve at the ending, a bell choir somewhere even further off plays the last phrase of the same carol, ending on Regis's high note. No words for it.
+
+The credits add "The church bell choir | and the kid with two bells", and the bloopers count the notes nobody rang.

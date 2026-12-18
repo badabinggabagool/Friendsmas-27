@@ -1914,6 +1914,8 @@ monty: Monty Silver | who said somebody ought to put you on camera
 roommate: Your roommate | as the floor manager, thirty seconds to air
 # One line for each contestant on Regis's first show ([pilot]): {name}, and {prize}, what the wheel gave them.
 pilot: {name} | won {prize}
+# Only after The Bell Choir ([bells]).
+bells: The church bell choir | and the kid with two bells
 # Only if you let the quiet be in Dead Air ([deadair]).
 kid: A kid in the front row | waving
 # Only after The Blizzard Show ([blizzard]).
@@ -1969,6 +1971,8 @@ blooper.survey.one: Ask a Hundred | one big red X
 blooper.cue: Five Minutes to Air | {n} cue cards read too soon
 blooper.cue.one: Five Minutes to Air | one cue card read too soon
 # The lines the ice got at The Blizzard Show.
+blooper.bells: The Bell Choir | {n} notes nobody rang
+blooper.bells.one: The Bell Choir | one note nobody rang
 blooper.deadair: Dead Air | the laugh track, {n} times
 blooper.deadair.one: Dead Air | the laugh track, once
 blooper.storm: The Blizzard Show | {n} lines lost to the ice, live
