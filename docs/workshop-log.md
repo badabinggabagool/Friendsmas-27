@@ -1410,3 +1410,10 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** Monty's answers and the living-room details said each joke twice. Now each says it once; the room went from about 520 words to about 410.
 
 **How to change it.** All in `[survey]` in script.js.
+
+
+## Round 105: Five Minutes to Air, trimmed
+
+**Why.** The dropped cue cards room explained each wrong card at length. Now each one is a quick quip; the room went from about 510 words to about 415.
+
+**How to change it.** All in `[cuecards]` in script.js.
