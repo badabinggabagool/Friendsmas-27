@@ -1064,6 +1064,7 @@ function endingHots(){
       { id: 'pie',     label: 'Pie',                    l: 52.5,  t: 46, w: 8,     h: 8 },
       { id: 'chair',   label: 'Your chair, with the place card', l: 8.5, t: 56, w: 8.5, h: 12 }])
     .concat(S.dance != null ? [{ id: 'musicbox', label: 'Music box', l: 60, t: 16, w: 5, h: 12 }] : [])   // after The First Dance
+    .concat(S.seating != null ? [{ id: 'chart', label: 'Seating chart', l: 80.5, t: 8, w: 4.5, h: 10 }] : [])   // after The Seating Chart
     .concat(S.chairs != null ? [{ id: 'photo', label: 'Snapshot', l: 73, t: 4, w: 8, h: 11 }] : [])   // after The First Friendsmas
     .concat(S.darkroom != null ? [{ id: 'cutout', label: 'Cardboard Regis', l: 21, t: 18, w: 5.5, h: 18 }] : [])   // after The Darkroom
     .concat(S.buddy ? [{ id: 'buddy', label: S.buddy === 'cat' ? 'The cat' : 'The pigeon', l: 16, t: 46, w: 5, h: 8 }] : []);
@@ -1138,6 +1139,10 @@ function endingSvg(o = {}){   // o.outside: the room through the window, before 
     ph += svgRect(124, 10, .4, 1, '#ffd166');   // his gold tie, front and centre
     s += `<g transform="rotate(-5 122.5 11)">${ph}</g>` + svgDisc(122.5, 5.5, .8, '#e5546a');
   }
+  if (S.seating != null){   // after The Seating Chart: this year's chart, pinned by the door, in Joy's writing; eight names, and the purple one in the middle is his
+    s += svgRect(129.5, 9, 5.5, 8, '#f3efe2') + svgRect(131.7, 8.4, 1, 1, '#5b8def');
+    for (let i = 0; i < 8; i++) s += svgRect(130.3, 10.2 + i * .8, i === 4 ? 3.6 : 2.4 + (i * 7 % 3) * .5, .4, i === 4 ? '#6a4c9c' : '#8d93ad');
+  }
   if (S.survey != null) s += svgRect(115, 19, 3, 3, '#3a2a20') + svgRect(115, 19, 3, 1, '#c98b3a') + svgRect(116, 22, 1, 4, '#c98b3a');   // the hairbrush from Ask a Hundred, handle down, in case anyone needs a microphone
   // the Christmas Spirit, standing in the doorway; after a while at the table he slips away, and leaves his plate on the step
   s += S.spiritGone ? svgRect(146, 79, 9, 1, '#ffffff') + svgRect(147, 80, 7, 1, '#c9cfdf') + svgRect(149, 79, 1, 1, '#e9b872', .6) : svgSprite(146, 62, 1, SPIRIT, SPIRIT_PAL);
@@ -1174,7 +1179,7 @@ function endingSvg(o = {}){   // o.outside: the room through the window, before 
   s += svgSprite(0, 56, 1, HOST, HOST_PAL);
   if (S.tape === 'last') s += svgRect(10, 68, 4, 3, '#1b1e33') + svgRect(11, 68, 2, 1, '#f3efe2');   // Episode 1000, poking out of his pocket
   if (o.body) return s;
-  return svgScene("A long table set for Christmas in a warm room, with friends, a snowman, a yeti and a goose squeezed in round it, Joy in the doorway in her black coat, and one chair pulled out at the near end with a place card on it. A child's crayon drawing of the same table is taped to the wall, and every chair in it is taken" + ({ first: '. A videotape sits on the shelf by the door, next to the board games', last: '. A videotape pokes out of his coat pocket' }[S.tape] || '') + (S.survey != null ? '. A hairbrush stands on the shelf, handle down' : '') + (S.shadows ? '. A stuffed bear sits on top of the board games' : '') + (S.chairs != null ? '. Above the shelf, a snapshot of seven people piled on one kitchen chair' : '') + (S.dance != null ? '. A small music box sits open at the end of the shelf' : '') + (S.darkroom != null ? '. A cardboard cutout of him, in a party hat, is pinned to the wall' : ''), s);
+  return svgScene("A long table set for Christmas in a warm room, with friends, a snowman, a yeti and a goose squeezed in round it, Joy in the doorway in her black coat, and one chair pulled out at the near end with a place card on it. A child's crayon drawing of the same table is taped to the wall, and every chair in it is taken" + ({ first: '. A videotape sits on the shelf by the door, next to the board games', last: '. A videotape pokes out of his coat pocket' }[S.tape] || '') + (S.survey != null ? '. A hairbrush stands on the shelf, handle down' : '') + (S.shadows ? '. A stuffed bear sits on top of the board games' : '') + (S.chairs != null ? '. Above the shelf, a snapshot of seven people piled on one kitchen chair' : '') + (S.seating != null ? '. By the door, a seating chart with eight names on it' : '') + (S.dance != null ? '. A small music box sits open at the end of the shelf' : '') + (S.darkroom != null ? '. A cardboard cutout of him, in a party hat, is pinned to the wall' : ''), s);
 }
 
 function midnightChime(){   // after the knock: somewhere across town, a clock strikes twelve, soft and far off, under the table's noise

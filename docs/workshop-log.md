@@ -2087,3 +2087,8 @@ Trimmed the snowman's, the snow fort's, FriendScape's and the darkroom's opening
 ## Round 247: The Seating Chart
 
 New room after The First Dance. Regis at thirty, his turn to host. Seven guests behind a long table, each with one wish ("Not next to Green. We're not talking."). Tap two to swap them; anyone unhappy has a little rain cloud. When all seven are happy, the candles light and he counts the chairs. Hosts stand. He made that rule up too.
+
+
+## Round 248: the chart by the door
+
+After The Seating Chart, this year's chart is pinned by the friends' door in the ending, in Joy's writing. Eight names, one in purple. Tap it: "Yours is dead center."
