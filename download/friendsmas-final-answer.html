@@ -5185,7 +5185,7 @@ GAMES.machine = (t, ui) => {
   const draw = () => {
     ui.scene(`<div class="roombox"><div class="roomwrap pixel">${machineSvg({ lens: msgs.map(m => m.length), marks, on, done })}${peekHots('machine').map(h => `<button class="hot" data-hot="peek" aria-label="${h.label}" style="left:${h.l}%;top:${h.t}%;width:${h.w}%;height:${h.h}%"></button>`).join('')}</div></div>`);
     const hot = $('.hot[data-hot="peek"]');
-    if (hot) hot.onclick = () => { if (!peekLeft('machine')) return; S.peeked = S.peeked.concat('machine'); draw(); sayMore($('#dialog'), words('machine.peek')); };   // added under the message, so the message stays
+    if (hot) hot.onclick = () => { if (!peekLeft('machine')) return; S.peeked = (S.peeked || []).concat('machine'); draw(); sayMore($('#dialog'), words('machine.peek')); };   // added under the message, so the message stays
   };
   const ask = () => {
     ui.controls(`<button class="btn" id="msave" type="button">${words('machine.save')}</button><button class="btn btn--alt" id="mdel" type="button">${words('machine.delete')}</button><p class="muted">${words('machine.keys')}</p>`);
