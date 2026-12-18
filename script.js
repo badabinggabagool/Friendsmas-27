@@ -1322,6 +1322,7 @@ poem: Thank you, I missed you. Can I stay?
 keys: Tap a word to cut it. Tap it again to keep it.
 read: Read it
 count: {n} words. The card fits twelve.
+count.one: One word. The card fits twelve.
 fits: {n} words. It fits.
 fits.one: One word. It fits.
 hint: Someone has circled a few words in red crayon.
