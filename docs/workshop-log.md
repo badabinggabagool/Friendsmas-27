@@ -1676,3 +1676,9 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** The alley is the noir room, and noir is mostly sound. Now it rains on everything, with drips plinking into the puddles and the neon buzzing. The L goes over left to right, clacking on the joints, in time with the train in the picture. Every so often two bars of blues saxophone come through the wall of the jazz club. Then each way out sounds different: the bin lid clanks, the junk rustles and the cat meows on its way out; the back door creaks and shuts the rain out to a murmur; Club Jackpot muffles the rain and a bass drum thumps through the floor until the lights go out.
 
 **How to change it.** `alleySound()` in `index.html`, above `GAMES.alley`. `SAX` is the saxophone phrase, as MIDI note numbers and lengths in seconds. The train follows the `.train` animation (11 seconds a loop).
+
+## Round 147: The Back Room, redrawn
+
+**Why.** The pigeon's card room was a lamp, a table and a freezer on a flat wall. Now it's a proper noir back room. The pink of the JACKPOT sign comes in through a high window streaked with rain, and throws the pigeon's shadow big on the wall beside him, fedora and all. The shadow's hat moves with his tell, so a sharp player can read it twice. There are wood panels, a rolled-down loading door with a strip of headlight under it (the truck in his last line), a clock stopped a minute short of midnight, a KEEP SHUT sign on the freezer with frost on its handle, crates with a bottle on top, chip stacks, the pot, a shot glass and a cigar smoking in an ashtray. The felt is brightest under the bulb.
+
+**How to change it.** `backRoomSvg()` in `index.html`. The game, the tell and the words are as they were.

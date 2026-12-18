@@ -5970,21 +5970,60 @@ const PIGEON_PAL = { k: '#3b4366', g: '#9aa3bd', o: '#ff9547', v: '#7a57c9', e: 
 const CARD_FACE = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
 const CARD_NAME = [''].concat(wordList('backroom.card'));   // 1 is an ace, 13 a king
 function backRoomSvg(card, tell){
-  let s = svgRect(0, 0, 160, 100, '#0d0f1c') + svgRect(0, 0, 160, 70, '#151827');
-  for (let x = 20; x < 160; x += 20) s += svgRect(x, 0, 1, 70, '#11131f');
-  s += svgRect(0, 70, 160, 30, '#0a0c16');
-  // walk-in freezer, with violet light leaking around the door
-  s += svgRect(130, 18, 24, 52, '#9a78e8') + svgRect(131, 19, 22, 50, '#2a304b') + svgRect(134, 40, 2, 8, '#8d93ad');
-  // hanging lamp, its bulb and its cone of warm light, brightest near the bulb
-  s += svgRect(79, 0, 2, 12, '#3b4366') + svgRect(70, 12, 20, 5, '#3b4366') + svgRect(70, 16, 20, 1, '#5a6390') + svgRect(77, 17, 6, 2, '#fff3c4');
+  const lift = PIGEON_TELL[tell] || 0;
+  // the back wall: dark wood panels with a little grain, a rail, and the boards under it
+  let s = svgRect(0, 0, 160, 100, '#0d0f1c') + svgRect(0, 0, 160, 70, '#191b2c');
+  for (let x = 0; x < 160; x += 16) s += svgRect(x, 0, 1, 52, '#11131f') + svgRect(x + 5, 6 + (x % 3) * 9, 1, 14, '#1d2034') + svgRect(x + 10, 20 + (x % 5) * 5, 1, 10, '#15172a');
+  s += svgRect(0, 52, 160, 2, '#2a2236') + svgRect(0, 54, 160, 16, '#141623');
+  for (let x = 4; x < 160; x += 12) s += svgRect(x, 56, 8, 12, '#171a28') + svgRect(x, 56, 8, 1, '#1f2234');
+  // a high window onto the alley: rain on the glass and JACKPOT pink coming through it
+  s += svgRect(103, 4, 22, 15, '#0a0c16') + svgRect(105, 6, 18, 11, '#2a1638') + svgRect(105, 6, 18, 4, '#ff5fa2', .35) + svgRect(113, 6, 1, 11, '#0a0c16');
+  [[107, 7, 4], [110, 10, 5], [116, 7, 6], [120, 9, 3], [108, 13, 3]].forEach(([x, y, h]) => { s += svgRect(x, y, .6, h, '#c9b3ff', .5); });
+  s += '<polygon points="105,17 123,17 62,70 18,70" fill="#ff5fa2" opacity=".035"/>';
+  // the loading door, rolled down, a strip of headlight under it once in a while
+  s += svgRect(5, 22, 24, 48, '#0a0c16') + svgRect(6, 23, 22, 45, '#2a304b');
+  for (let y = 25; y < 66; y += 4) s += svgRect(6, y, 22, 1, '#1f2338') + svgRect(6, y + 1, 22, 1, '#353d5e', .5);
+  for (let x = 6; x < 28; x += 4) s += svgRect(x, 66, 2, 2, '#ffd166') + svgRect(x + 2, 66, 2, 2, '#1b1e33');
+  s += svgRect(15, 62, 4, 2, '#8d93ad') + svgRect(6, 68, 22, 1, '#ffd98a', .5) + svgRect(5, 69, 24, 1, '#ffd98a', .2);
+  s += svgRect(2, 17, 3, 53, '#3b4366') + svgRect(29, 17, 3, 53, '#3b4366') + svgRect(2, 17, 30, 5, '#2a304b') + svgRect(2, 17, 30, 1, '#4a5478');
+  // the clock above the freezer, stopped a minute short of midnight
+  s += svgDisc(142, 9, 5, '#3b4366') + svgDisc(142, 9, 4, '#e8e1c6') + svgRect(141.5, 5.5, 1, 3.5, '#1b1e33') + `<line x1="142" y1="9" x2="139.6" y2="6.4" stroke="#1b1e33" stroke-width=".8"/>`;
+  // the walk-in freezer, with violet light leaking around the door, and frost on the handle
+  s += svgRect(129, 17, 26, 54, '#9a78e8', .25) + svgRect(130, 18, 24, 52, '#9a78e8') + svgRect(131, 19, 22, 50, '#2a304b') + svgRect(131, 19, 22, 1, '#3b4366');
+  s += svgRect(134, 40, 2, 8, '#8d93ad') + svgRect(134, 40, 2, 1, '#e8f4ff') + svgRect(134, 47, 1, 1, '#e8f4ff') + svgRect(137, 24, 12, 5, '#1f2338') + svgText(143, 27.6, 3, '#9a78e8', 'KEEP SHUT');
+  // crates in the corner, and a bottle on top
+  s += svgRect(108, 50, 18, 20, '#5a3d24') + svgRect(108, 50, 18, 1, '#7a5532') + svgRect(108, 59, 18, 1, '#3a2615') + svgRect(116, 50, 1, 20, '#3a2615');
+  s += svgRect(114, 42, 3, 8, '#2f6b45') + svgRect(115, 40, 1, 2, '#2f6b45') + svgRect(114, 43, 1, 5, '#7fd6a0', .5);
+  // the dealer's shadow, thrown huge across the door by the light from the window. His hat moves there too.
+  const dark = Object.fromEntries(Object.keys(PIGEON_PAL).map(c => [c, '#07080f']));
+  s += svgRect(33, 8, 30, 44, '#ffd98a', .05) + `<g opacity=".7">${svgSprite(33, 16, 2.6, PIGEON_BARE, dark)}${svgSprite(33, 16 + 2.6 * lift, 2.6, PIGEON_HAT, dark)}</g>`;
+  // hanging lamp on its cord, a pull chain, and a cone of warm light, brightest near the bulb
+  s += svgRect(79, 0, 2, 12, '#3b4366') + svgRect(70, 12, 20, 5, '#3b4366') + svgRect(70, 12, 20, 1, '#5a6390') + svgRect(70, 16, 20, 1, '#5a6390') + svgRect(77, 17, 6, 2, '#fff3c4');
+  s += svgRect(86, 17, .6, 6, '#8d93ad') + svgRect(85.7, 23, 1.2, 1.2, '#c9cfdf');
   for (let i = 0; i < 11; i++) s += svgRect(70 - i * 3, 17 + i * 4, 20 + i * 6, 4, '#ffd98a', .2 - i * .012);
-  // the dealer (with his hat where the tell puts it), the table, the card in play and the deck
-  s += svgSprite(62, 24, 3, PIGEON_BARE, PIGEON_PAL) + svgSprite(62, 24 + 3 * (PIGEON_TELL[tell] || 0), 3, PIGEON_HAT, PIGEON_PAL);
-  s += svgRect(26, 60, 108, 12, '#1f6b4f') + svgRect(26, 60, 108, 1, '#2f8f6b') + svgRect(24, 72, 112, 4, '#4a2f1c') + svgRect(30, 76, 4, 20, '#3a2218') + svgRect(126, 76, 4, 20, '#3a2218');
-  s += svgRect(56, 47, 18, 22, '#f3efe2') + `<text x="65" y="63" text-anchor="middle" font-size="13" fill="#b53d52" style="font-family:var(--font-display)">${CARD_FACE[card]}</text>`;
-  s += svgRect(88, 50, 14, 18, '#e5546a') + svgRect(90, 52, 10, 14, '#b53d52') + svgRect(89, 49, 14, 1, '#f3efe2');
+  // the dealer (with his hat where the tell puts it)
+  s += svgSprite(62, 24, 3, PIGEON_BARE, PIGEON_PAL) + svgSprite(62, 24 + 3 * lift, 3, PIGEON_HAT, PIGEON_PAL);
+  // the table: a padded rail, green felt lit from above, and its legs going down into the dark
+  s += svgRect(26, 60, 108, 12, '#1a5c44') + svgRect(44, 60, 72, 12, '#1f6b4f') + svgRect(58, 60, 44, 12, '#26805e') + svgRect(26, 60, 108, 1, '#2f8f6b');
+  s += svgRect(24, 71, 112, 5, '#4a2f1c') + svgRect(24, 71, 112, 1, '#6b4a2c') + svgRect(30, 76, 4, 20, '#3a2218') + svgRect(126, 76, 4, 20, '#3a2218');
+  for (let x = 0; x < 160; x += 23) s += svgRect(x, 76, 1, 24, '#0a0c16');
+  s += svgRect(36, 86, 88, 8, '#ffd98a', .05) + svgRect(48, 87, 64, 6, '#ffd98a', .04);
+  // the chips: his stacks on the left, the pot in the middle
+  [[32, 5, '#e5546a'], [36, 3, '#5b8def'], [40, 6, '#f3efe2'], [44, 2, '#e5546a']].forEach(([x, n, c]) => {
+    for (let i = 0; i < n; i++) s += svgRect(x, 63 - i * 1.2, 3.4, 1, c) + svgRect(x, 63.6 - i * 1.2, 3.4, .5, '#07080f', .35);
+  });
+  s += svgRect(77, 66, 3, 1, '#e5546a') + svgRect(80, 67, 3, 1, '#5b8def') + svgRect(83, 66, 3, 1, '#f3efe2');
+  // the card in play and the deck
+  s += svgRect(57, 48, 18, 22, '#07080f', .35) + svgRect(56, 47, 18, 22, '#f3efe2') + `<text x="65" y="63" text-anchor="middle" font-size="13" fill="#b53d52" style="font-family:var(--font-display)">${CARD_FACE[card]}</text>`;
+  s += svgRect(89, 51, 14, 18, '#7a1f33') + svgRect(88.5, 50.5, 14, 18, '#a3283f') + svgRect(88, 50, 14, 18, '#e5546a') + svgRect(90, 52, 10, 14, '#b53d52') + svgRect(89, 49, 14, 1, '#f3efe2');
+  // an ashtray with a cigar in it, still going, and a shot glass of something
+  s += svgRect(108, 66, 10, 2, '#8d93ad') + svgRect(109, 65, 8, 1, '#5a6390') + svgRect(111, 64, 8, 1.6, '#6b4a2c') + svgRect(119, 64, 1, 1.6, '#ff9547');
+  s += `<g class="steam">${svgRect(119, 58, 1, 5, '#c9cfdf', .25)}${svgRect(118, 52, 1, 6, '#c9cfdf', .15)}${svgRect(120, 46, 2, 6, '#c9cfdf', .08)}</g>`;
+  s += svgRect(124, 63, 4, 5, '#c9cfdf', .35) + svgRect(124, 65, 4, 3, '#c9a23a', .7) + svgRect(124, 63, 4, .6, '#f3efe2', .6);
+  // the corners fall away into the dark
+  s += svgRect(0, 0, 160, 3, '#05060c', .5) + svgRect(0, 0, 3, 100, '#05060c', .4) + svgRect(157, 0, 3, 100, '#05060c', .4);
   const hat = tell === 'up' ? ' His hat is tipped back.' : tell === 'down' ? ' His hat is pulled down over his eye.' : '';
-  return svgScene(`A back room: a pigeon in a fedora deals cards at a green table. The card in play is ${CARD_NAME[card]}.${hat}`, s);
+  return svgScene(`A back room: a pigeon in a fedora deals cards at a green table, his shadow big on the wall beside him. The card in play is ${CARD_NAME[card]}.${hat}`, s);
 }
 function backRoom(ui){
   ui.title(words('backroom.title'));
