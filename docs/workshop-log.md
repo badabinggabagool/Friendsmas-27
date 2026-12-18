@@ -1914,3 +1914,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 ## Round 193: the door opens when the rope drops
 - Snowman room: once the bouncer drops the rope, the little house's door opens and a fan of warm light runs across the snow to the rope.
 - Fixed the snowman's stick arm, which floated a pixel off his body.
+
+## Round 194: he turns round
+- Answering machine: once the tape is done, if Regis kept even one message, the man at the window has turned round to face the room, and his gold tie shows. Delete them all and he stays turned away.

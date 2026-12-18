@@ -1226,6 +1226,7 @@ saved.none: "Message deleted," seven times, in exactly the same voice.
 # What the picture shows, for screen readers.
 picture: A dark apartment high above a city at night. An answering machine blinks red on a low table, and a man stands at the window with his back to the room. Along the bottom, the tape is laid out as seven waveforms, getting shorter, all but the last
 picture.done: The same apartment. The red light has stopped blinking
+picture.turned: The same apartment. The red light has stopped blinking, and the man at the window has turned round to face the room, his gold tie catching the city light
 
 [darkroom]
 # Right after The Answering Machine, the same night. Three prints develop one at a time; pull each

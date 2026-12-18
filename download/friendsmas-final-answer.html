@@ -1877,6 +1877,7 @@ saved.none: "Message deleted," seven times, in exactly the same voice.
 # What the picture shows, for screen readers.
 picture: A dark apartment high above a city at night. An answering machine blinks red on a low table, and a man stands at the window with his back to the room. Along the bottom, the tape is laid out as seven waveforms, getting shorter, all but the last
 picture.done: The same apartment. The red light has stopped blinking
+picture.turned: The same apartment. The red light has stopped blinking, and the man at the window has turned round to face the room, his gold tie catching the city light
 
 [darkroom]
 # Right after The Answering Machine, the same night. Three prints develop one at a time; pull each
@@ -5104,6 +5105,9 @@ function machineSvg(m){
   // Regis at the window, his back to the room, and the gold tie you can't see from here
   s += svgRect(117, 46, 7, 18, '#07080f') + svgRect(118, 64, 2, 9, '#07080f') + svgRect(121, 64, 2, 9, '#07080f') + `<circle cx="120.5" cy="42.5" r="3.4" fill="#07080f"/>`;
   s += svgRect(117, 46, 1, 18, '#ffd166', .25);
+  // once the tape's done, if he kept even one, he has turned round to face the room: now you can see the tie
+  const turned = m.done && m.marks.includes('saved');
+  if (turned) s += svgRect(119.5, 47, 2, 1, '#ffd166') + svgRect(120, 48, 1, 6, '#e0b84a') + svgRect(120.2, 54, .6, .8, '#c9a227') + svgRect(119, 46, 3, 1, '#f3efe2', .5);
   // the floor and a long low table, with the machine on it
   s += svgRect(0, 78, 160, 22, '#090b15') + svgRect(0, 78, 160, 1, '#1a1e33');
   s += svgRect(8, 58, 56, 3, '#2a2433') + svgRect(12, 61, 2, 17, '#1d1826') + svgRect(58, 61, 2, 17, '#1d1826');
@@ -5135,7 +5139,7 @@ function machineSvg(m){
     x += w + 2;
   });
   s += svgRect(6, 81, 148, .5, '#1f2338') + svgRect(6, 98, 148, .5, '#1f2338');
-  return svgScene(m.done ? words('machine.picture.done') : words('machine.picture'), s);
+  return svgScene(turned ? words('machine.picture.turned') : m.done ? words('machine.picture.done') : words('machine.picture'), s);
 }
 function machineSound(){   // the machine's own noises: a click and a tape hiss, then the long beep before each message
   const AC = window.AudioContext || window.webkitAudioContext;
