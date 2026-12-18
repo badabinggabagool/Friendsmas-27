@@ -1042,8 +1042,32 @@ pile: One chair left. Everybody piles on anyway. Nobody's out at Friendsmas. Tha
 picture: A small apartment at Christmas: string lights, a little tree, snow at the window, a record player on a milk crate, a couch, and a row of kitchen chairs with Regis at twenty and six friends walking round them
 picture.done: Seven people piled onto one kitchen chair in a small apartment, grinning, as a camera flash goes off
 
+[knot]
+# Between The First Friendsmas and The Rehearsal: Regis at twenty-one. Joy gives him a gold tie for
+# his show and shows him the knot, then it's his turn: the steps in her order, with the arrow keys or
+# the buttons. A wrong step makes a bow. The steps are KNOT.steps in index.html.
+kind: Follow the steps
+title: The Knot
+story: Twenty-one. Joy hands you a long thin box. Inside, a gold tie. "For your show."
+watch: joy.neutral: Watch my hands.
+say.over: Over.
+say.under: Under.
+say.up: Up.
+say.down: Down through.
+turn: joy.neutral: Your turn.
+over: Over
+under: Under
+up: Up
+down: Down through
+keys: Arrow keys or the buttons, in her order.
+bow: It's a bow. Joy laughs. "Watch again."
+done: joy.neutral: There. Now you look like you.
+# What the picture shows, for screen readers.
+picture: Looking down at a white shirt collar and a brown corduroy jacket, a gold tie draped round the neck, and a pair of hands in black sleeves showing how to knot it
+picture.done: Looking down at a white shirt and a brown corduroy jacket with a neatly knotted gold tie
+
 [rehearsal]
-# Between The First Friendsmas and The Cue Cards: Regis at twenty-two, the night before his first
+# Between The Knot and The Cue Cards: Regis at twenty-two, the night before his first
 # show, at the bathroom mirror. Hold Pause (or Space) after "Is that your..." and let go for
 # "...final answer?". The tap drips once a beat; REH.just drips is the pause that lands, and then
 # his reflection answers. Tuned in REH in index.html.

@@ -105,6 +105,7 @@ async function checkScript(browser){
     KITCHEN_HOTS.forEach(h => used.add('kitchen.' + h.id));                                              // things to tap in the gingerbread kitchen
     TRUCK_HOTS.forEach(h => used.add('truck.' + h.id));                                                  // things to tap in the truck
     SHED_HOTS.forEach(h => h.id !== 'door' && used.add('shed.key.on.' + h.id)); used.add('shed.key.on.goose.awake');   // the shed's key, tried on the wrong thing
+    ['over', 'under', 'up', 'down'].forEach(k => used.add('knot.say.' + k).add('knot.' + k));   // The Knot's steps
     RERUN.diffs.forEach(d => used.add('rerun.found.' + d.id)); used.add('rerun.found.audience.fan'); ['first', 'last'].forEach(k => { used.add('rerun.keep.' + k).add('rerun.kept.' + k).add('ending.tape.' + k).add('credits.tape.' + k); }); ['yeti.met', 'yeti.stranger', 'goose.bit', 'goose.slept', 'tim.keep', 'tim.take', 'window', 'window.jaguar', 'window.angel', 'shelf', 'shelf.tape', 'shelf.brush', 'cat', 'pigeon', 'snowman', 'spirit', 'spirit.all', 'spirit.gone', 'drawing', 'pie', 'chair', 'musicbox', 'cutout', 'photo', 'card', 'chart', 'stockings', 'stockings.sock'].forEach(k => used.add('ending.at.' + k)); ['warmup', 'survey', 'cue', 'star', 'bells', 'deadair', 'storm', 'wings', 'stash', 'dance', 'darkroom', 'detours'].forEach(k => used.add('credits.blooper.' + k).add('credits.blooper.' + k + '.one'));                                         // The Rerun, by what changed
     WARMUP.signs.forEach(k => ['right.', 'wrong.'].forEach(w => used.add('warmup.' + w + k)));
     SURVEY.board.forEach(([k]) => used.add('survey.answer.' + k).add('survey.found.' + k)); SURVEY.decoys.forEach(k => used.add('survey.answer.' + k).add('survey.wrong.' + k)); ['clear', 'out', 'picture', 'picture.done'].forEach(k => used.add('survey.' + k));   // Ask a Hundred
@@ -221,6 +222,12 @@ const PLAYERS = {
       await p.click(`[data-seat="${k}"]`); await p.click(`[data-seat="${row.indexOf(goal[k])}"]`);
       if (await p.$('#next')) break;
     }
+    await p.waitForSelector('#next', { timeout: 3000 });
+  },
+  async knot(g){                                   // The Knot: wait for Joy to show the steps, then do them in her order
+    const p = g.page;
+    await p.waitForFunction(() => window.knotDebug.state.mode === 'you', null, { timeout: 15000 });
+    await p.evaluate(() => KNOT.steps.forEach(s => window.knotDebug.move(s)));
     await p.waitForSelector('#next', { timeout: 3000 });
   },
   async pause(g){                                  // The Rehearsal: hold Space for four drips of the tap, then let go
