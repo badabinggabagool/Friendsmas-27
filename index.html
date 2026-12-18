@@ -8557,6 +8557,53 @@ function mmoWorld(){
 }
 
 /* ---------- the room ---------- */
+function mmoSound(){   // FriendScape through a 2005 sound card: a music-box town tune, axe thunks, a level-up jingle, the fire, the cracker
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .2; out.connect(ac.destination);
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  const tone = (type, m, t, len, vol, dest = out) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = hz(m); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .006); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g); g.connect(dest); o.start(t); o.stop(t + len + .03); };
+  const noise = (t, len, vol, f, q = 1, type = 'bandpass') => {
+    const n = Math.ceil(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    const s = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = b; fl.type = type; fl.frequency.value = f; fl.Q.value = q; g.gain.value = vol;
+    s.connect(fl); fl.connect(g); g.connect(out); s.start(t);
+  };
+  // the town tune, in three: a music box over a soft bass, then a long rest before it comes round again
+  const BEAT = .42, TUNE = [74, 78, 81, 79, 78, 76, 78, 74, 71, 69, 0, 0, 71, 74, 79, 78, 76, 74, 76, 69, 73, 74, 0, 0], BASS = [50, 50, 47, 45, 43, 50, 45, 50];
+  const music = ac.createGain(); music.gain.value = .32; music.connect(out);
+  let tuneTimer = null, crackle = null, fires = 0, quiet = false;
+  const tune = () => {
+    const t0 = ac.currentTime + .1;
+    if (!quiet){
+      TUNE.forEach((m, i) => { if (m) tone('triangle', m, t0 + i * BEAT, BEAT * 2.2, .5, music); if (m && i % 3 === 0) tone('sine', m + 12, t0 + i * BEAT, BEAT, .08, music); });
+      BASS.forEach((m, i) => tone('square', m - 12, t0 + i * BEAT * 3, BEAT * 2.4, .07, music));
+    }
+    tuneTimer = setTimeout(tune, (TUNE.length * BEAT + 7) * 1000);
+  };
+  const pop = () => {
+    if (!fires) return;
+    const t = ac.currentTime + .01;
+    noise(t, .03 + Math.random() * .04, .25 + Math.random() * .3, 1800 + Math.random() * 2500, 2);
+    if (Math.random() < .3) noise(t, .25, .05, 500, .7, 'lowpass');
+    crackle = setTimeout(pop, 80 + Math.random() * 420 / Math.min(fires, 3));
+  };
+  return {
+    town: () => { if (!tuneTimer) tune(); },
+    chop: () => { const t = ac.currentTime + .01; noise(t, .09, .9, 900, 1.6); tone('sine', 52, t, .12, .5); },
+    level: () => { const t = ac.currentTime + .05; [72, 76, 79, 84].forEach((m, i) => tone('square', m, t + i * .09, .18, .16)); tone('triangle', 88, t + .36, .7, .3); tone('triangle', 84, t + .36, .7, .2); tone('square', 91, t + .52, .5, .06); },
+    strike: () => { const t = ac.currentTime + .01; noise(t, .07, .6, 3500, 3); noise(t + .18, .07, .6, 3200, 3); noise(t + .4, .2, .5, 2000, .8); },
+    fires: n => { const was = fires; fires = n; if (!was && n) pop(); },
+    bang: () => { const t = ac.currentTime + .01; noise(t, .5, 1.4, 600, .5, 'lowpass'); noise(t, .08, 1, 4000, 1); [84, 88, 91].forEach((m, i) => tone('triangle', m, t + .25 + i * .07, .3, .15)); },
+    hit: () => { const t = ac.currentTime + .01; noise(t, .12, 1, 300, 1, 'lowpass'); tone('square', 40, t, .15, .25); },
+    sting: () => { const t = ac.currentTime + .02; tone('sawtooth', 46, t, .9, .18); tone('sawtooth', 47, t + .02, .9, .14); },
+    dead: () => { quiet = true; const t = ac.currentTime + .05; [67, 66, 65, 64].forEach((m, i) => tone('triangle', m, t + i * .28, .5, .25)); tone('triangle', 55, t + 1.12, 1.4, .25); setTimeout(() => { quiet = false; }, 6000); },
+    quest: () => { const t = ac.currentTime + .05; [[74, 0], [78, .15], [81, .3], [86, .45], [83, .75], [86, .9]].forEach(([m, d]) => tone('square', m, t + d, d > .8 ? 1.1 : .2, .14)); tone('triangle', 62, t + .9, 1.2, .3); },
+    close: () => { clearTimeout(tuneTimer); clearTimeout(crackle); fires = 0; try { ac.close(); } catch (e) {} }
+  };
+}
 GAMES.mmo = (t, ui) => {
   const A = MMO_WORLD || (MMO_WORLD = mmoWorld()), MW = A.MW;
   A.trees.forEach(o => { o.alive = true; o.back = 0; });   // the town is built once, but every visit starts with every tree standing
@@ -8588,6 +8635,9 @@ GAMES.mmo = (t, ui) => {
   $('#mmochat').append($('#dialog'), $('#controls'));
   $('#dialog').classList.add('dialog--mmo');
   const R = mmoRenderer();
+  let snd = null;                                   // the sound starts with your first click or key, as browsers ask
+  const hear = () => { if (!snd && !done){ snd = mmoSound(); if (snd) snd.town(); } };
+  root.addEventListener('pointerdown', hear);
   let speed = 1;                                     // the checks turn this up to play faster
   const after = (ms, fn) => { if (still) fn(); else later(fn, ms / speed); };
   const wall = () => performance.now() / 1000;
@@ -8947,6 +8997,7 @@ GAMES.mmo = (t, ui) => {
     if (!o.alive) return say(words('mmo.examine.stump'));
     say(words('mmo.chop'));
     me.task = { kind: 'chop', end: clock + MMO.chop, o };
+    [0, 1, 2].forEach(i => after(i * MMO.chop * 333, () => { if (snd && me.task && me.task.o === o) snd.chop(); }));
     me.anim = 'chop';
     if (still) finishTask();
   };
@@ -8956,6 +9007,7 @@ GAMES.mmo = (t, ui) => {
     if (fireAt(me.tx, me.tz)) return say(words('mmo.light.taken'));
     drawBag();
     say(words('mmo.light'));
+    if (snd) snd.strike();
     me.task = { kind: 'light', end: clock + MMO.light, x: me.tx, z: me.tz };
     me.anim = 'light';
     if (still) finishTask();
@@ -8970,7 +9022,7 @@ GAMES.mmo = (t, ui) => {
     o.alive = false; o.back = still ? 0 : clock + MMO.regrow;
     if (bag.length < 28) bag.push('logs');
     if (woodLevel > 1){ drawBag(); return say(words('mmo.chop.more')); }
-    woodLevel = 2; fireworks(me);
+    woodLevel = 2; fireworks(me); if (snd) snd.level();
     say(words('mmo.chop.logs'));
     drawBag();
     next(1600, () => say(words('mmo.chop.level')));
@@ -8982,12 +9034,13 @@ GAMES.mmo = (t, ui) => {
     bag.splice(i, 1);
     const f = { kind: 'fire', x: tk.x, z: tk.z, pick: 2000 + fires.length };
     fires.push(f);
+    if (snd) snd.fires(fires.length);
     addHot('fire' + fires.length, () => ({ type: 'thing', o: f }), () => [f.x + 0.5, A.ground(f.x + 0.5, f.z + 0.5) + 0.6, f.z + 0.5]);
     const off = [[-1, 0], [0, 1], [1, 0], [0, -1]].map(([dx, dz]) => [tk.x + dx, tk.z + dz]).find(([x, z]) => open(x, z));   // step off it, west if you can
     if (off) walk(me, [off], () => face(me, f.x + 0.5, f.z + 0.5));
     drawBag();
     const first = fireLevel === 1;
-    if (first){ fireLevel = 2; fireworks(me); }
+    if (first){ fireLevel = 2; fireworks(me); if (snd) snd.level(); }
     say(words('mmo.light.done'));
     after(first ? 1600 : 400, () => {
       if (first) say(words('mmo.light.level'));
@@ -9017,7 +9070,7 @@ GAMES.mmo = (t, ui) => {
     drawBag();
     after(MMO.pull * 1000, () => {
       me.anim = tim.anim = '';
-      bang((me.x + tim.x) / 2, (me.z + tim.z) / 2);
+      bang((me.x + tim.x) / 2, (me.z + tim.z) / 2); if (snd) snd.bang();
       bag.splice(bag.indexOf('cracker'), 1);
       tim.look.hat = '#3d6cf0';
       drawBag();
@@ -9077,10 +9130,12 @@ GAMES.mmo = (t, ui) => {
     sc.hidden = false;
     if (current) toLog(current);
     current = line;
+    if (snd) snd.quest();
+    const keep = snd; snd = null;                  // the town, and its tune, carry on behind the Continue button
     ui.finish(line);
-    // the town carries on behind the Continue button
+    snd = keep;
     watch.observe(view);
-    cleanup = () => { watch.disconnect(); };
+    cleanup = () => { watch.disconnect(); if (snd) snd.close(); snd = null; };
     if (!inLoop){ last = performance.now(); raf = requestAnimationFrame(loop); }
   };
 
@@ -9111,7 +9166,7 @@ GAMES.mmo = (t, ui) => {
   const pker = who('pker');
   const hunted = () => {                           // he's seen you
     pker.hold = Infinity; pker.speed = MMO.rush;
-    say(words('mmo.wild.attack'));
+    say(words('mmo.wild.attack')); if (snd) snd.sting();
     const chase = (n = 0) => {
       if (!wild(me) || dead) { pker.speed = 0; pker.hold = 0; return; }
       if (Math.max(Math.abs(me.tx - pker.tx), Math.abs(me.tz - pker.tz)) <= 1) return fight();
@@ -9128,8 +9183,8 @@ GAMES.mmo = (t, ui) => {
     pker.anim = 'attack'; pker.swing = clock;
     let n = 0;
     const blow = () => {
-      if (n < 2){ const hit = [7, 12][n++]; me.hp = Math.max(0, me.hp - hit); splat(me, hit); after(350, () => splat(pker, 0)); return after(1000, blow); }
-      pker.anim = ''; me.anim = 'dead'; me.deadAt = clock;
+      if (n < 2){ const hit = [7, 12][n++]; me.hp = Math.max(0, me.hp - hit); splat(me, hit); if (snd) snd.hit(); after(350, () => splat(pker, 0)); return after(1000, blow); }
+      pker.anim = ''; me.anim = 'dead'; me.deadAt = clock; if (snd) snd.dead();
       after(900, () => { fade = { at: clock, to: 1 }; });
       after(1600, () => { deadText = true; });
       after(3600, () => {
@@ -9483,9 +9538,9 @@ GAMES.mmo = (t, ui) => {
   const watch = new ResizeObserver(() => fit());   // the view changes size whenever the chat box grows or shrinks
   watch.observe(view);
   addEventListener('keyup', up); addEventListener('blur', blur);
-  cleanup = () => { removeEventListener('keyup', up); removeEventListener('blur', blur); watch.disconnect(); };
+  cleanup = () => { removeEventListener('keyup', up); removeEventListener('blur', blur); watch.disconnect(); if (snd) snd.close(); snd = null; };
   onKey = e => {
-    keyed = true;
+    keyed = true; hear();
     if (!menu.hidden){
       const items = [...menu.querySelectorAll('.mmo__mopt')], i = items.indexOf(document.activeElement);
       if (e.key === 'Escape'){ e.preventDefault(); closeMenu(); }

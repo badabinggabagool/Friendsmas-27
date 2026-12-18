@@ -1592,3 +1592,9 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** Played along on the carpet at nine, it now sounds like the TV it's on: a bright ding when an answer turns over and the buzzer for every big red X, both squeezed through an old set's speaker.
 
 **How to change it.** `feudSound()` in `index.html`; it starts with the first question.
+
+## Round 133: FriendScape, heard
+
+**Why.** The 2 a.m. town was silent. Now it plays a music-box tune in three with a long rest between, like those games did, and everything you do makes its noise: axe thunks, a little level-up jingle, the tinderbox scratch, a fire that keeps crackling, the cracker's bang, a low sting at the ditch, two thuds and a falling tune when the player killer gets you, and a quest-complete flourish. The tune keeps going behind Continue.
+
+**How to change it.** `mmoSound()` in `index.html`; `TUNE` and `BASS` are the town tune. It starts on your first click or key in the room.
