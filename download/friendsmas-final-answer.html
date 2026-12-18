@@ -4203,12 +4203,70 @@ function cueSvg(st){
   if (st.got.length) s += svgRect(52, 75, 5, 3.5, '#ffffff') + svgRect(52, 75.6, 5, .4, '#e5546a') + svgRect(52, 75 + 3.5, 5, Math.min(st.got.length, 6) * .25, '#cfc6ae');
   return svgScene(esc(words(st.done ? 'cuecards.picture.done' : 'cuecards.picture')), s);
 }
+function cueSound(){   // the church basement, five minutes to air: a clock that ticks a little fast, the coffee urn gurgling, boots
+                       // stamping off snow upstairs; the cards swished up off the floor, and you, twenty-two, reading them in quick,
+                       // nervous blips. A card read out of order rings round the empty folding chairs.
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .3; out.connect(ac.destination);
+  const hall = ac.createDelay(1), back = ac.createGain(), dull = ac.createBiquadFilter(), send = ac.createGain();   // the basement's echo
+  hall.delayTime.value = .13; back.gain.value = .3; dull.type = 'lowpass'; dull.frequency.value = 1600; send.gain.value = .5;
+  send.connect(hall); hall.connect(dull); dull.connect(back); back.connect(hall); dull.connect(out);
+  const buf = (len, fill) => { const n = Math.ceil(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate); fill(b.getChannelData(0), n); return b; };
+  const play = (b, t, vol, type, f, q) => { const src = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(); src.buffer = b; fl.type = type; fl.frequency.value = f; fl.Q.value = q; g.gain.value = vol; src.connect(fl); fl.connect(g); g.connect(out); g.connect(send); src.start(t); };
+  const tone = (type, f0, f1, t, len, vol) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + len); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .005); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g); g.connect(out); g.connect(send); o.start(t); o.stop(t + len + .05); };
+  const thump = (t, vol) => play(buf(.08, (d, n) => { for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 3; }), t, vol, 'lowpass', 220, .7);
+  const timers = [];
+  const after = (ms, fn) => timers.push(setTimeout(fn, ms));
+  let tickVol = .05, tock = 0;
+  const tick = () => { tone('square', tock++ % 2 ? 2600 : 2200, 1800, ac.currentTime + .01, .015, tickVol); after(910, tick); };   // a little fast
+  const gurgle = () => { const t = ac.currentTime + .02; for (let i = 0; i < 4 + Math.random() * 5; i++) tone('sine', 180 + Math.random() * 160, 420 + Math.random() * 300, t + i * .07 + Math.random() * .04, .06, .05); after(3500 + Math.random() * 5000, gurgle); };
+  const boots = () => { const t = ac.currentTime + .02; for (let i = 0; i < 3 + Math.random() * 3; i++) thump(t + i * .22 + Math.random() * .05, .25); after(6000 + Math.random() * 8000, boots); };
+  after(300, tick); after(1500, gurgle); after(4000, boots);
+  const swish = t => play(buf(.2, (d, n) => { for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / n); }), t, .18, 'bandpass', 3200, .9);
+  const say = (text, alone) => {                         // you, twenty-two: quick, a bit high, rushing it
+    let t = ac.currentTime + .12;
+    send.gain.setTargetAtTime(alone ? 1.4 : .5, t, .05);
+    text.replace(/^\w+:\s*/, '').split(/\s+/).filter(Boolean).forEach((w, i) => {
+      const len = .06 + Math.min(9, w.length) * .024, f = 165 * (1 + .14 * Math.sin(i * 1.6) + (w.endsWith('!') ? .25 : 0));
+      const o = ac.createOscillator(), a = ac.createBiquadFilter(), g = ac.createGain();
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(f * 1.06, t); o.frequency.exponentialRampToValueAtTime(f, t + len * .5);
+      a.type = 'bandpass'; a.frequency.value = [700, 560, 950, 480, 820][w.length % 5]; a.Q.value = 5;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.2, t + .015); g.gain.linearRampToValueAtTime(0, t + len);
+      o.connect(a); a.connect(g); g.connect(out); g.connect(send); o.start(t); o.stop(t + len + .05);
+      t += len + (/[.,?!]$/.test(w) ? .16 : .035);
+    });
+  };
+  return {
+    look: id => {                                        // a look around the basement
+      const t = ac.currentTime + .02;
+      if (id === 'door') for (let i = 0; i < 4; i++) thump(t + i * .2, .35);
+      if (id === 'urn') for (let i = 0; i < 9; i++) tone('sine', 200 + Math.random() * 150, 450 + Math.random() * 300, t + i * .06, .06, .06);
+      if (id === 'clock'){ tickVol = .12; after(2500, () => { tickVol = .05; }); }
+      if (id === 'onair'){ tone('square', 300, 120, t, .02, .12); tone('square', 280, 110, t + .25, .02, .12); }   // the switch, flicked on and off again
+      if (id === 'chairs') play(buf(.4, (d, n) => { for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (.5 + .5 * Math.sin(i / 40)) * (1 - i / n); }), t, .2, 'bandpass', 1100, 3);   // a metal chair scrapes
+    },
+    pick: () => swish(ac.currentTime + .01),
+    read: (text, early) => say(text, early),
+    done: () => {                                        // the cards squared up, and the ON AIR light's switch, for real this time
+      const t = ac.currentTime + .02;
+      [0, .06, .12].forEach(d => tone('sine', 900, 600, t + d, .02, .06));
+      tone('square', 300, 120, t + .9, .02, .15); tone('sine', 120, 120, t + .92, 1.2, .02);
+    },
+    close: () => { timers.forEach(clearTimeout); try { ac.close(); } catch (e) {} }
+  };
+}
+
 GAMES.cards = (t, ui) => {
   const order = CUE.cards.slice();
   for (let i = order.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
   const st = { got: [], done: false };
   let early = 0;
-  const draw = () => drawScene(ui, cueSvg(st), st.done ? [] : CUE.hots, id => ui.say(words('cuecards.at.' + id)));   // a look around doesn't use up a card; once the room ends, the spots go, so a look can't wipe out how it ended
+  const snd = cueSound();                            // the press that brought you here starts it
+  if (snd) cleanup = () => snd.close();
+  const draw = () => drawScene(ui, cueSvg(st), st.done ? [] : CUE.hots, id => { if (snd) snd.look(id); ui.say(words('cuecards.at.' + id)); });   // a look around doesn't use up a card; once the room ends, the spots go, so a look can't wipe out how it ended
   const buttons = () => {
     ui.controls(`<div class="choices choices--two">${order.map((k, i) =>
       `<button class="btn btn--alt" type="button" data-k="${k}"${st.got.includes(k) ? ' disabled' : ''}><span class="num">${i + 1}</span>${esc(words('cuecards.card.' + k))}</button>`).join('')}</div><p class="muted">${words('cuecards.keys')}</p>`);
@@ -4219,12 +4277,15 @@ GAMES.cards = (t, ui) => {
   const pick = k => {
     if (st.got.includes(k)) return;
     const next = CUE.cards[st.got.length];
+    if (snd) snd.pick();
     if (k === next){
       st.got.push(k); draw(); ui.say(words('cuecards.read.' + k));
+      if (snd) snd.read(words('cuecards.read.' + k), false);
       if (st.got.length === CUE.cards.length) return end();
     } else {
       early++;
       ui.say(words('cuecards.early.' + k));
+      if (snd){ const m = words('cuecards.early.' + k).match(/"([^"]+)"/); if (m) snd.read(m[1], true); }   // just the words you read out, to nobody
       sayMore($('#dialog'), words('cuecards.after', { card: words('cuecards.card.' + CUE.cards[CUE.cards.indexOf(k) - 1]) }));
     }
     buttons();
@@ -4234,8 +4295,11 @@ GAMES.cards = (t, ui) => {
     ui.controls(`<button class="btn" id="cmore" type="button">${words('cuecards.more')}</button>`);
     $('#cmore').onclick = () => {
       st.done = true; draw();
+      if (snd) snd.done();
+      const keep = cleanup; cleanup = null;
       ui.finish(words('cuecards.done') + ' ' + (early ? plural('cuecards.mixed', early) : words('cuecards.clean')));
       sayMore($('#dialog'), words('cuecards.call'));
+      cleanup = keep;                                 // the ON AIR switch lands under Continue
     };
     focus($('#cmore'));
   };

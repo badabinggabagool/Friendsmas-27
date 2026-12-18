@@ -1820,3 +1820,9 @@ The Skip button boops as it ducks away. Skipping cuts him off mid-word with a bu
 The Warm-Up was silent. Now you're just out of shot in Monty Silver's studio: the lights hum, and Monty's lines come out in warm, unhurried voice blips.
 
 Every sign you hold up, the room obeys, out loud. Applause roars. Laugh is a wave of "ha ha ha" from a crowd of voices. Aww is a soft falling "aww", like one very large grandmother. Quiet goes so still that the hum of the lights gets louder. Get it wrong and the room still does it, and somebody coughs into the silence afterwards. At the end, Monty's hand lands on your shoulder.
+
+## Round 171: five minutes to air, in the basement
+
+The basement was silent. Now a clock ticks, a little fast, the coffee urn gurgles now and then, and boots stamp snow off upstairs. Looking around plays each thing: the stamping at the door, the urn, the clock ticking louder, the ON AIR switch flicked on and off, a metal chair scraping.
+
+Each card swishes up off the floor. You read the right ones in quick, slightly high, nervous voice blips. A card read out of order rings round the empty folding chairs with much more echo, because there's nobody there yet to hear it. When the six are back in order, they square up in your hand and the ON AIR light's switch goes on for real.
