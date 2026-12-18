@@ -2227,3 +2227,10 @@ A game saved in the browser now remembers the room by name as well as by number,
 
 ## Round 277: new room, The Knot
 Where the gold tie came from. Twenty-one: Joy hands you a long thin box. "For your show." Looking down at your own shirt front, you watch her hands tie it, one step at a time (over, under, over, up, down through), then it's your turn, with arrow keys that point the way the wide end goes. A wrong step makes a bow; Joy laughs and shows you again, and after two bows a faint arrow helps. "There. Now you look like you." Between The First Friendsmas and The Rehearsal.
+
+
+## Round 278: the tie in the credits
+
+- The cast list gains "One gold tie | as itself, every night for thirty years" after you play The Knot.
+- The bloopers count the bows: "The Knot | 2 bows, then a tie".
+- Fixed a credits comment that had slid onto the wrong line.

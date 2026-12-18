@@ -2015,6 +2015,7 @@ pilot: {name} | won {prize}
 star: A pair of big hands | holding you up
 porch: Whoever kept the porch light on | one of the friends
 mirror: Your reflection | as the first contestant
+tie: One gold tie | as itself, every night for thirty years
 bells: The church bell choir | and the kid with two bells
 # Only if you let the quiet be in Dead Air ([deadair]).
 kid: A kid in the front row | waving
@@ -2070,6 +2071,8 @@ blooper.survey.one: Ask a Hundred | one big red X
 # The cue cards he read too soon in Five Minutes to Air.
 blooper.cue: Five Minutes to Air | {n} cue cards read too soon
 blooper.cue.one: Five Minutes to Air | one cue card read too soon
+blooper.knot: The Knot | {n} bows, then a tie
+blooper.knot.one: The Knot | one bow, then a tie
 # The lines the ice got at The Blizzard Show.
 blooper.star: The Star | {n} degrees off straight
 blooper.star.one: The Star | one degree off straight

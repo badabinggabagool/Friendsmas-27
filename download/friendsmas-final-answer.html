@@ -2701,6 +2701,7 @@ pilot: {name} | won {prize}
 star: A pair of big hands | holding you up
 porch: Whoever kept the porch light on | one of the friends
 mirror: Your reflection | as the first contestant
+tie: One gold tie | as itself, every night for thirty years
 bells: The church bell choir | and the kid with two bells
 # Only if you let the quiet be in Dead Air ([deadair]).
 kid: A kid in the front row | waving
@@ -2756,6 +2757,8 @@ blooper.survey.one: Ask a Hundred | one big red X
 # The cue cards he read too soon in Five Minutes to Air.
 blooper.cue: Five Minutes to Air | {n} cue cards read too soon
 blooper.cue.one: Five Minutes to Air | one cue card read too soon
+blooper.knot: The Knot | {n} bows, then a tie
+blooper.knot.one: The Knot | one bow, then a tie
 # The lines the ice got at The Blizzard Show.
 blooper.star: The Star | {n} degrees off straight
 blooper.star.one: The Star | one degree off straight
@@ -3732,8 +3735,9 @@ function screenCredits(){
     .concat(S.star != null ? [words('credits.star')] : [])   // after The Star
     .concat(S.bells != null ? [words('credits.bells')] : [])   // after The Bell Choir
     .concat(S.deadair && S.deadair.best >= DEAD.need ? [words('credits.kid')] : [])   // the kid who waved, in Dead Air, if you let the quiet be
-    .concat(S.storm != null ? [words('credits.coats')] : [])
-    .concat(S.porch != null ? [words('credits.porch')] : []);   // after The Porch Light   // the front row at The Blizzard Show
+    .concat(S.storm != null ? [words('credits.coats')] : [])   // the front row at The Blizzard Show
+    .concat(S.porch != null ? [words('credits.porch')] : [])   // after The Porch Light
+    .concat(S.knot != null ? [words('credits.tie')] : []);   // after The Knot
   // the bloopers: tonight's mistakes, kept for the end of the roll
   const wrongSigns = S.warmup == null ? 0 : wordList('warmup.line').length - S.warmup;
   const bloopers = [].concat(S.rethinks ? [plural('credits.blooper.rope', S.rethinks)] : [], S.soaked ? [words('credits.blooper.pond')] : [],
@@ -3741,6 +3745,7 @@ function screenCredits(){
     wrongSigns ? [plural('credits.blooper.warmup', wrongSigns)] : [],
     S.surveyStrikes ? [plural('credits.blooper.survey', S.surveyStrikes)] : [],
     S.cue ? [plural('credits.blooper.cue', S.cue)] : [],
+    S.knot ? [plural('credits.blooper.knot', S.knot)] : [],   // the bows Joy untied in The Knot
     S.star ? [plural('credits.blooper.star', Math.abs(S.star))] : [],   // how far the star leans, in The Star
     S.bells != null && S.bells < BELLS.tune.filter(n => n[2]).length ? [plural('credits.blooper.bells', BELLS.tune.filter(n => n[2]).length - S.bells)] : [],   // the notes he didn't ring in The Bell Choir
     S.deadair && S.deadair.fills ? [plural('credits.blooper.deadair', S.deadair.fills)] : [],   // every time he filled the air in Dead Air
