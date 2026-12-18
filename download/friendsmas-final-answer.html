@@ -512,6 +512,8 @@ input::placeholder{color:#7482b8}
 .peek{animation:peek 5s steps(1) infinite}
 .snowfall{animation:snowfall 14s steps(140) infinite}
 .snowfall--slow{animation-duration:36s;animation-timing-function:steps(360)}
+.angelpass{animation:angelpass 11s ease-in-out infinite}
+@keyframes angelpass{0%,100%{transform:translateX(-30px);opacity:0}40%,60%{opacity:1}50%{transform:translateX(30px)}}
 .gust{animation:gust 6s steps(80) infinite}
 @keyframes gust{to{transform:translate(60px,100px)}}
 .prompter{background:#0b0f1e;border:2px solid #3a3f55;padding:.35rem .6rem;margin:0 0 .35rem;color:#e8eef8}
@@ -557,7 +559,7 @@ input::placeholder{color:#7482b8}
 @keyframes ripple{0%{transform:scale(.3);opacity:.7}100%{transform:scale(2.2);opacity:0}}
 @media (prefers-reduced-motion:reduce){.ripple{animation:none}}
 @keyframes steam{50%{transform:translateY(-1px);opacity:.55}}
-@media (prefers-reduced-motion:reduce){.swirl,.flashin .room,.rain,.train,.neon,.twinkle,.peek,.snowfall,.gust,.stashpic .rattlebox,.stir,.flicker,.jingle,.steam{animation:none}.snore{animation:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.swirl,.flashin .room,.rain,.train,.neon,.twinkle,.peek,.snowfall,.gust,.stashpic .rattlebox,.stir,.flicker,.jingle,.steam,.angelpass{animation:none}.snore{animation:none;opacity:1}}
 @media (max-width:26rem){.btn{font-size:1.4rem}.art .host{width:3.8rem}.art .prize{width:3.6rem}.art .smoke{width:4rem}}
 .castleview{image-rendering:pixelated;image-rendering:crisp-edges;background:#2c2a4a}
 .stage--castle .roomwrap{width:min(100cqw - 8px,(100cqh - 8px)*1.78,60rem)}
@@ -2381,6 +2383,21 @@ card.right: For once, the answer and the prize are the same thing.
 card.other: You turn it over, looking for a number. There isn't one.
 outro: spirit: Congratulations. You're going home with a seat at the table.
 
+[angel]
+# After The Finale, before The Window: the friends' front yard, seen from above. Hold Sweep (or
+# Space) to raise his arms through the snow, let go to bring them down. Four sweeps make the
+# angel. The picture and the timing are in ANGEL in index.html.
+kind: Hold and let go
+title: Five to Midnight
+story: Five to midnight. Their front yard. You lie down in the snow, just for a minute.
+sweep: Sweep
+keys: Hold Sweep (or Space) to raise your arms. Let go to bring them down.
+more: Again.
+done: You stand up. A snow angel in their yard, wings wide. You leave it there.
+# What the picture shows, for screen readers: Regis in the snow, then only the angel.
+picture: From above: Regis in a purple suit lying on his back in the snow, in the square of light from a window
+picture.done: From above: a snow angel pressed into the yard, wings wide, in the window's light
+
 [frost]
 # After The Finale, before the ending: outside the friends' house in the snow, with their window
 # frosted over. Wipe the glass (drag across it, or press Wipe) to see in. The frost creeps back
@@ -2833,6 +2850,7 @@ const ROOMS = [
   { id: 'speech',       type: 'speech' },        // the speech taped to his mirror: cut it down to fit the card
   { id: 'wings',        type: 'lights' },        // the dark wings: turn the row of stage lights on, one tangled switch at a time
   { id: 'finale',       type: 'finale' },        // the Christmas Spirit asks the final question
+  { id: 'angel',        type: 'angel' },         // five to midnight: a snow angel in their front yard
   { id: 'frost',        type: 'frost' }          // outside the friends' window, wiping the frost off to look in
 ];
 ROOMS.forEach(t => Object.assign(t, roomWords(t.id)));
@@ -2978,7 +2996,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -3014,11 +3032,11 @@ function renderHud(){
   hud.innerHTML = `<div class="hudleft"><button class="chip chip--sound" type="button" id="soundbtn" aria-pressed="${soundOn}" aria-label="${label}" title="${label}">${speaker}</button>${(S.phase === 'play' && !S.test) || S.phase === 'win' ? nightClock() : ''}${shards}</div><div class="bag">${buddy}${bag}</div>`;
   $('#soundbtn').onclick = () => { setSound(!soundOn); renderHud(); };
 }
-/* The night, on a small clock at the top of the screen: eight o'clock in the first room, a minute to
-   midnight at the friends' window, and midnight at the table. The hands only move between rooms. */
+/* The night, on a small clock at the top of the screen: eight o'clock in the first room, five to midnight in
+   their front yard, a minute to midnight at the friends' window, and midnight at the table. The hands only move between rooms. */
 let clockWas = null;   // the minutes the clock showed last, so it can sweep on from there
 function nightClock(){
-  const mins = S.phase === 'win' ? 24 * 60 : 20 * 60 + Math.round(S.room / Math.max(1, ROOMS.length - 1) * 239), h = Math.floor(mins / 60), m = mins % 60;
+  const mins = S.phase === 'win' ? 24 * 60 : ROOMS[S.room] && ROOMS[S.room].id === 'angel' ? 23 * 60 + 55 : 20 * 60 + Math.round(S.room / Math.max(1, ROOMS.length - 1) * 239), h = Math.floor(mins / 60), m = mins % 60;
   const was = clockWas; clockWas = mins;
   const sweep = was != null && was < mins;       // a new room: the hands sweep forward from where they were
   const hand = (per, len, w, c) => `<g class="clock__hand${sweep ? ' is-moving' : ''}" style="transform:rotate(${mins * per}deg);--from:${(was || 0) * per}deg;--to:${mins * per}deg"><line x1="10" y1="10" x2="10" y2="${10 - len}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/></g>`;
@@ -3044,7 +3062,7 @@ function show(){
 }
 function newRun(){
   forgetRun();
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, debug: !!S.debug };
   show();
 }
 
@@ -5422,6 +5440,106 @@ GAMES.crayon = (t, ui) => {
   draw();
   ui.say(t.story);
   controls();
+};
+
+/* --- Angel: Five to Midnight, between the Finale and the frosted window. Regis lies down in the
+   snow in the friends' front yard, seen from above, and makes a snow angel: hold Sweep (or Space)
+   to bring his arms and legs up through the snow, let go to bring them down. Each full sweep
+   presses the angel deeper (ANGEL.sweeps of them). The yellow square on the snow is the light from
+   their window. S.angel: true once he's made it,  --- */
+const ANGEL = { sweeps: 4, up: 1.6, down: 2.2, top: .92, bottom: .08, cx: 80, cy: 58 };
+const ANGEL_FLAKES = Array.from({ length: 26 }, (_, i) => [(i * 47) % 156 + 2, (i * 29) % 96 + 2]);
+function angelBack(){
+  let s = svgRect(0, 0, 160, 100, '#d7e3f2');
+  for (let i = 0; i < 60; i++) s += svgRect((i * 53) % 158, (i * 37) % 98, 1, 1, i % 3 ? '#eef4fb' : '#b9c8de');   // the snow's own glitter
+  // the light from their window lies on the snow, a warm square with a cross in it; a shadow passes now and then
+  s += `<polygon points="44,0 116,0 122,26 38,26" fill="#ffd98a" opacity=".45"/>` + svgRect(79, 0, 2, 26, '#d7e3f2', .7) + svgRect(41, 12, 78, 2, '#d7e3f2', .6);
+  s += `<g class="angelpass"><polygon points="60,0 70,0 72,26 58,26" fill="#2a2236" opacity=".12"/></g>`;
+  // his footprints, coming in from the bottom edge of the picture
+  for (let i = 0; i < 6; i++) s += svgRect(i % 2 ? 84 : 76, 99 - i * 6, 2.4, 3.2, '#a9b9d2');
+  return s;
+}
+function angelPrint(a, depth){   // the shape pressed into the snow: arms swept from a to the top, legs fanned out, at this depth
+  if (depth <= 0) return '';
+  const { cx, cy } = ANGEL, op = Math.min(.75, .2 + depth * .14), f = '#9fb3d1';
+  const arc = (r, from, to, oy, flip) => { let p = `${cx},${cy + oy}`; for (let k = 0; k <= 8; k++){ const t = from + (to - from) * k / 8; p += ` ${cx + flip * Math.sin(t) * r},${cy + oy - Math.cos(t) * r}`; } return `<polygon points="${p}" fill="${f}"/>`; };
+  let s = arc(17, Math.PI * .97, Math.PI * .97 - a * Math.PI * .75, -8, 1) + arc(17, Math.PI * .97, Math.PI * .97 - a * Math.PI * .75, -8, -1);
+  s += `<polygon points="${cx - 4},${cy + 4} ${cx - 4 - a * 9},${cy + 20} ${cx + 4 + a * 9},${cy + 20} ${cx + 4},${cy + 4}" fill="${f}"/>`;   // the skirt the legs make
+  s += svgRect(cx - 5.5, cy - 9.5, 11, 15, f) + svgDisc(cx, cy - 13, 5, f);
+  return `<g opacity="${op.toFixed(2)}">${s}</g>`;
+}
+function angelRegis(a){   // Regis from above: head at the top, the purple suit, the gold tie; arms and legs at angle a (0 down, 1 up)
+  const { cx, cy } = ANGEL, K = '#1b1e33', suit = '#6a4c9c', th = Math.PI * .97 - a * Math.PI * .75;
+  let s = '';
+  [1, -1].forEach(flip => {   // arms, as a short run of squares from the shoulder
+    for (let k = 3; k <= 14; k += 1.6) s += svgRect(cx + flip * (6 + Math.sin(th) * k) - 1.3, cy - 8 - Math.cos(th) * k - 1.3, 2.6, 2.6, k > 12 ? '#f0c3a0' : suit);
+  });
+  [1, -1].forEach(flip => { const lx = cx + flip * (2 + a * 6); s += `<line x1="${cx + flip * 2}" y1="${cy + 4}" x2="${lx}" y2="${cy + 17}" stroke="#2a2236" stroke-width="2.6"/>` + svgRect(lx - 1.6, cy + 16, 3.2, 2.4, K); });
+  s += svgRect(cx - 5, cy - 9, 10, 14, suit) + svgRect(cx - 1, cy - 9, 2, 3, '#ffffff') + svgRect(cx - .6, cy - 7, 1.2, 7, '#ffd166');
+  s += svgDisc(cx, cy - 13, 4.2, '#f0c3a0') + svgRect(cx - 4, cy - 17.6, 8, 3, '#2b2238') + svgRect(cx - 2, cy - 13, 1, 1, K) + svgRect(cx + 1, cy - 13, 1, 1, K) + svgRect(cx - 1.2, cy - 10.8, 2.4, .7, '#9e2f45');
+  return s;
+}
+function angelSvg(done){
+  return svgScene(done ? words('angel.picture.done') : words('angel.picture'), angelBack() + '<g id="angdyn"></g>'
+    + `<g class="snowfall">${ANGEL_FLAKES.map(([x, y]) => svgRect(x, y, 1, 1, '#ffffff')).join('')}${ANGEL_FLAKES.map(([x, y]) => svgRect(x, y - 100, 1, 1, '#ffffff')).join('')}</g>`);
+}
+function angelSound(){   // a soft hush for every sweep, louder the faster it goes; snow creaking; a far-off party behind glass
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .3; out.connect(ac.destination);
+  const n = Math.ceil(ac.sampleRate * 2), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+  const src = ac.createBufferSource(), fl = ac.createBiquadFilter(), hush = ac.createGain();
+  src.buffer = b; src.loop = true; fl.type = 'bandpass'; fl.frequency.value = 1600; fl.Q.value = .7; hush.gain.value = 0;
+  src.connect(fl); fl.connect(hush); hush.connect(out); src.start();
+  const tone = (f, t, len, vol) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .4); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g); g.connect(out); o.start(t); o.stop(t + len + .05); };
+  return {
+    move: speed => { hush.gain.setTargetAtTime(Math.min(.35, speed * .25), ac.currentTime, .05); fl.frequency.setTargetAtTime(1200 + speed * 600, ac.currentTime, .1); },
+    sweep: k => tone(440 * Math.pow(2, ([64, 67, 71, 74][k % 4] - 69) / 12), ac.currentTime + .02, 2.4, .035),   // a soft bell for each full sweep, climbing
+    close: () => { try { ac.close(); } catch (e) {} }
+  };
+}
+GAMES.angel = (t, ui) => {
+  const st = { a: 0, held: false, sweeps: 0, armed: false, done: false };
+  let snd = null, last = 0;
+  ui.scene(`<div class="roombox"><div class="roomwrap pixel">${angelSvg(false)}</div></div>`);
+  const dyn = () => $('#angdyn');
+  const draw = () => { const el = dyn(); if (el) el.innerHTML = angelPrint(Math.max(st.a, st.sweeps ? 1 : 0), st.sweeps + (st.a > .05 ? .5 : 0)) + angelRegis(st.a); };
+  const finish = () => {
+    st.done = true; st.held = false; S.angel = true;
+    if (snd) snd.move(0);
+    const keep = cleanup; cleanup = null; ui.finish(words('angel.done')); cleanup = keep;   // the last bell rings out under Continue
+    ui.scene(`<div class="roombox"><div class="roomwrap pixel">${angelSvg(true)}</div></div>`);
+    const el = dyn(); if (el) el.innerHTML = angelPrint(1, ANGEL.sweeps + 1);   // he's stood up: just the angel, wings wide, and his footprints going on to the door
+  };
+  const frame = now => {
+    const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
+    const before = st.a;
+    st.a = Math.max(0, Math.min(1, st.a + (st.held ? ANGEL.up : -ANGEL.down) * dt));
+    if (snd) snd.move(Math.abs(st.a - before) / Math.max(dt, .001));
+    if (st.a >= ANGEL.top && st.armed){ st.armed = false; st.sweeps++; if (snd) snd.sweep(st.sweeps - 1); if (st.sweeps < ANGEL.sweeps) ui.say(words('angel.more')); }
+    if (st.a <= ANGEL.bottom) st.armed = true;
+    if (st.sweeps >= ANGEL.sweeps && st.a <= ANGEL.bottom && !st.held) return finish();
+    draw();
+    raf = requestAnimationFrame(frame);
+  };
+  const begin = () => { if (snd !== null) return; snd = angelSound() || false; raf = requestAnimationFrame(frame); };
+  const press = on => { if (st.done) return; begin(); st.held = on; };
+  ui.controls(`<button class="btn" id="angsweep" type="button">${words('angel.sweep')}</button><p class="muted">${words('angel.keys')}</p>`);
+  const btn = $('#angsweep');
+  btn.onpointerdown = e => { e.preventDefault(); press(true); };
+  btn.onpointerup = btn.onpointerleave = btn.onpointercancel = () => press(false);
+  btn.onclick = e => { if (e.detail === 0){ press(true); later(() => press(false), 700); } };   // a keyboard click: one sweep
+  onKey = e => { if (e.key === ' '){ e.preventDefault(); if (!e.repeat) press(true); } };
+  const up = e => { if (e.key === ' '){ e.preventDefault(); press(false); } };
+  addEventListener('keyup', up);
+  cleanup = () => { removeEventListener('keyup', up); if (snd) snd.close(); };
+  window.angelDebug = { get state(){ return Object.assign({}, st); } };
+  draw();
+  ui.say(t.story);
+  focus(btn);
 };
 
 /* --- Cards: Five Minutes to Air, right before The Pilot. Regis at twenty-two drops the six index

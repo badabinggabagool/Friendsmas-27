@@ -2117,3 +2117,9 @@ The Laundromat was a dead end with nothing to keep. Now you leave with its lonel
 ## Round 253: the host, tapped
 
 In The Seating Chart you can tap Regis himself: "Your name isn't on the chart. You're the host. Somebody has to carry the gravy."
+
+## Round 254: new room, Five to Midnight
+
+New room between The Finale and The Window. It's five to midnight, in the friends' front yard, seen from above. Regis lies down in the square of light from their window and makes a snow angel: hold Sweep (or Space) to raise his arms and spread his legs, let go to bring them down. Each sweep presses the shape deeper and rings a bell a step higher. After four, he stands up and only the angel is left, wings wide, with his footprints leading in. A shadow passes across the window light now and then, someone moving inside. The clock at the top reads 11:55 here.
+
+Words: story, keys, "Again.", done. Four short lines.

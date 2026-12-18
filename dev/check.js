@@ -223,6 +223,14 @@ const PLAYERS = {
     }
     await p.waitForSelector('#next', { timeout: 3000 });
   },
+  async angel(g){                                  // Five to Midnight: hold Space to raise the arms, let go to bring them down, four times
+    const p = g.page;
+    for (let n = 0; n < 6 && !(await p.$('#next')); n++){
+      await p.keyboard.down(' '); await p.waitForTimeout(800);
+      await p.keyboard.up(' '); await p.waitForTimeout(700);
+    }
+    await p.waitForSelector('#next', { timeout: 3000 });
+  },
   async crayon(g){                                 // The Card: pick a crayon, draw a line with Shift and the arrows, then fold it
     const p = g.page;
     await p.keyboard.press('1');

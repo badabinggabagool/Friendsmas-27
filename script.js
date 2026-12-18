@@ -1700,6 +1700,21 @@ card.right: For once, the answer and the prize are the same thing.
 card.other: You turn it over, looking for a number. There isn't one.
 outro: spirit: Congratulations. You're going home with a seat at the table.
 
+[angel]
+# After The Finale, before The Window: the friends' front yard, seen from above. Hold Sweep (or
+# Space) to raise his arms through the snow, let go to bring them down. Four sweeps make the
+# angel. The picture and the timing are in ANGEL in index.html.
+kind: Hold and let go
+title: Five to Midnight
+story: Five to midnight. Their front yard. You lie down in the snow, just for a minute.
+sweep: Sweep
+keys: Hold Sweep (or Space) to raise your arms. Let go to bring them down.
+more: Again.
+done: You stand up. A snow angel in their yard, wings wide. You leave it there.
+# What the picture shows, for screen readers: Regis in the snow, then only the angel.
+picture: From above: Regis in a purple suit lying on his back in the snow, in the square of light from a window
+picture.done: From above: a snow angel pressed into the yard, wings wide, in the window's light
+
 [frost]
 # After The Finale, before the ending: outside the friends' house in the snow, with their window
 # frosted over. Wipe the glass (drag across it, or press Wipe) to see in. The frost creeps back
