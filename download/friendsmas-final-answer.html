@@ -7064,6 +7064,7 @@ const HUB_HOTS = [
 /* one tap area per rune stone, worked out from where each stone is drawn */
 const runeHots = () => Object.keys(DEST).map(id => ({ id, label: DEST[id].rune, l: (DEST[id].x - 1) / 1.6, t: DEST[id].y - 2, w: 15, h: 20 }));
 const realPlaces = () => Object.keys(DEST).filter(id => !DEST[id].dead);
+const runeOrder = () => Object.keys(DEST).sort((a, b) => DEST[a].x - DEST[b].x);   // the stones left to right, which is also high note to low
 
 function hubSvg(tuned){
   const c = tuned ? DEST[tuned].colors : PORTAL_FOG;
@@ -7118,7 +7119,7 @@ function hubSvg(tuned){
 
 function portalSound(){   // the portal room: the stone ring hums to itself, with a cold wind from somewhere else blowing through it. Each rune
                           // stone, tuned, grinds into place and the ring takes up that stone's note, and the six stones between them hold
-                          // the same six notes as the Big Board's music box. Stepping through is a rush of air up and away; a dead end
+                          // the same six notes as the Big Board's music box, falling from left to right, so tapping along the row plays its tune. Stepping through is a rush of air up and away; a dead end
                           // leaves the room muffled behind you until you step back.
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return null;
@@ -7162,7 +7163,15 @@ function portalSound(){   // the portal room: the stone ring hums to itself, wit
       tone('sine', f, f, t + .25, 2.6, .05, true); tone('sine', f * 1.5, f * 1.5, t + .4, 2, .02, true); tone('sine', f * 4, f * 4, t + .25, .5, .01);
     },
     fog: () => { const t = ac.currentTime + .01; noise('bandpass', 400, 250, t, 1.2, .18, 2); },   // a hand into grey nothing
-    dark: () => { const t = ac.currentTime + .01; grind(t); tone('sine', 110, 104, t + .1, .5, .06); },   // a stone that will not turn again
+    dark: i => {                                         // a stone that will not turn again still hums its note, dully, under your hand
+      const t = ac.currentTime + .01, f = BOARD_TUNE[i % BOARD_TUNE.length];
+      grind(t); tone('triangle', f / 2, f / 2, t + .1, .7, .05, true);
+    },
+    whole: () => {                                       // all six, left to right: the ring has heard that tune before, and shivers
+      const t = ac.currentTime + .9;
+      BOARD_TUNE.forEach((f, k) => { tone('sine', f * 2, f * 2, t + k * .07, 2.2, .018, true); tone('sine', f, f, t + k * .07, 2.8, .02, true); });
+      noise('highpass', 4000, 9000, t, 2.4, .05);
+    },
     vault: () => { const t = ac.currentTime + .01; tone('triangle', 82, 80, t, .9, .12, true); tone('sine', 1250, 1240, t + .02, .25, .02); },   // knuckles on a very thick door
     go: dead => {                                        // through: the hum climbs, air rushes past, then you are somewhere else
       const t = ac.currentTime + .01;
@@ -7189,6 +7198,7 @@ GAMES.portal = (t, ui) => {
   // safety net: if every real place has been used up, open everything again
   if (realPlaces().every(id => S.visited.includes(id))) S.visited = [];
   let tuned = null;
+  let heard = [];                                     // the last few rune stones tapped, to catch someone playing them in a row
   const snd = portalSound();                          // the click that came in starts it
   if (snd) cleanup = () => snd.close();
   const enter = () => {
@@ -7224,11 +7234,13 @@ GAMES.portal = (t, ui) => {
     if (id === 'peek') return peekTap(ui, 'portal', draw);
     if (id === 'vault') return snd && snd.vault(), ui.say(plural('portal.vault', S.shards));
     if (id === 'portal') return tuned ? enter() : (snd && snd.fog(), ui.say(words('portal.fog')));
-    if (S.visited.includes(id)) return snd && snd.dark(), ui.say(DEST[id].dead
+    if (DEST[id]) heard = heard.concat(id).slice(-6);
+    if (snd && DEST[id] && heard.join() === runeOrder().join()) snd.whole();   // the six stones, left to right, are the music box tune
+    if (S.visited.includes(id)) return snd && snd.dark(runeOrder().indexOf(id)), ui.say(DEST[id].dead
       ? words('portal.crossed', { place: DEST[id].title })
       : words('portal.dark'));
     tuned = id; draw(); ui.say(DEST[id].tease);
-    if (snd) snd.tune(Object.keys(DEST).indexOf(id));
+    if (snd) snd.tune(runeOrder().indexOf(id));
   };
   draw();
   ui.say(t.story + (S.buddy && S.room === FIRST_PORTAL ? ' ' + BUDDY[S.buddy].arrive : ''));
