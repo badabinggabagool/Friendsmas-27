@@ -78,6 +78,9 @@ start: Begin
 # The button at the end of every room, and on the last one, before the ending.
 next: Continue
 last: See the ending
+# The little speaker at the top of the screen, which hushes every room's sound or brings it back.
+sound.on: Sound on
+sound.off: Sound off
 
 [items]
 # Things you can carry. The name shows in the bag at the top of the screen,

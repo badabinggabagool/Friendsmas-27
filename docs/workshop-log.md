@@ -1846,3 +1846,7 @@ The six rune stones now sing the music box notes from high to low, left to right
 ## Round 176: shorter room openings
 
 Trimmed the opening line of eleven rooms: the club, playroom, snowman, snow fort, FriendScape, darkroom, both pilot openings, Big Board, dressing room and portal room. Same pictures in fewer words.
+
+## Round 177: a speaker to hush everything
+
+With a sound in every room now, there's a small pixel speaker at the top left of the screen. Tap it and every room goes quiet, including ones you haven't reached yet; tap again and the sound comes back. The game remembers the choice on that device.

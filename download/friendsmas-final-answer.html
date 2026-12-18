@@ -413,6 +413,8 @@ input::placeholder{color:#7482b8}
 /* disabled buttons, and the companion's chip in the top bar */
 .btn:disabled{opacity:.5;cursor:default}
 .chip--buddy{border-color:var(--gold)}
+.chip--sound{cursor:pointer;color:inherit;font:inherit}
+.chip--sound[aria-pressed="false"]{opacity:.6}
 
 /* noir alley: rain over the picture, a flickering sign, a train that passes */
 .rain{position:absolute;inset:0;pointer-events:none;z-index:1;
@@ -710,6 +712,9 @@ start: Begin
 # The button at the end of every room, and on the last one, before the ending.
 next: Continue
 last: See the ending
+# The little speaker at the top of the screen, which hushes every room's sound or brings it back.
+sound.on: Sound on
+sound.off: Sound off
 
 [items]
 # Things you can carry. The name shows in the bag at the top of the screen,
@@ -2425,6 +2430,30 @@ var CANNON=(()=>{var pe=Object.defineProperty;var Bs=Object.getOwnPropertyDescri
    starts "window:" in the [shed] section of that script.
    ========================================================================= */
 
+/* ---------- one switch for every sound ----------
+   Each room makes its own sounds. Every one of them goes through the
+   AudioContext below, which keeps a list, so the speaker at the top of
+   the screen can hush them all at once, and new ones start hushed. */
+let soundOn = true;
+try { soundOn = localStorage.getItem('final-answer-sound') !== 'off'; } catch (e) {}
+const LIVE_AUDIO = new Set();
+(() => {
+  const Base = window.AudioContext || window.webkitAudioContext;
+  if (!Base) return;
+  class Hushable extends Base {
+    constructor(...a){ super(...a); LIVE_AUDIO.add(this); if (!soundOn) super.suspend(); }
+    resume(){ return soundOn ? super.resume() : Promise.resolve(); }   // a room waking its sound on a tap stays quiet while it's off
+    close(){ LIVE_AUDIO.delete(this); return super.close(); }
+  }
+  window.AudioContext = Hushable;
+  if (window.webkitAudioContext) window.webkitAudioContext = Hushable;
+})();
+function setSound(on){
+  soundOn = on;
+  try { localStorage.setItem('final-answer-sound', on ? 'on' : 'off'); } catch (e) {}
+  LIVE_AUDIO.forEach(c => { try { on ? c.resume() : c.suspend(); } catch (e) {} });
+}
+
 /* ---------- reading the script ----------
    words(key, values) gives one line, with any {placeholders} filled in from values.
    wordList(key) gives every line with that key, in order. wordAt(key, n) gives the nth.
@@ -2729,8 +2758,13 @@ function renderHud(){
     shards = `<div class="shards" role="img" aria-label="${S.shards} of ${SHARDS_NEEDED} star shards found">${shards}</div>`;
   }
   const buddy = S.buddy ? `<span class="chip chip--buddy" title="${esc(words('companions.hint'))}">${spr(BUDDY[S.buddy].rows, BUDDY[S.buddy].pal)}${BUDDY[S.buddy].name}</span>` : '';
-  hud.innerHTML = `<div class="hudleft">${shards}</div><div class="bag">${buddy}${bag}</div>`;
+  const speaker = spr(soundOn ? SPEAKER_ON : SPEAKER_OFF, { k: '#f3efe2', y: '#ffd166', r: '#e5546a' });
+  const label = soundOn ? words('room.sound.on') : words('room.sound.off');
+  hud.innerHTML = `<div class="hudleft"><button class="chip chip--sound" type="button" id="soundbtn" aria-pressed="${soundOn}" aria-label="${label}" title="${label}">${speaker}</button>${shards}</div><div class="bag">${buddy}${bag}</div>`;
+  $('#soundbtn').onclick = () => { setSound(!soundOn); renderHud(); };
 }
+const SPEAKER_ON  = ['...k....', '..kk..y.', 'kkkk.y.y', 'kkkk.y.y', '..kk..y.', '...k....'];
+const SPEAKER_OFF = ['...k....', '..kk....', 'kkkk.r.r', 'kkkk..r.', '..kk.r.r', '...k....'];
 
 const screenFor = phase => ({ title: screenTitle, play: screenPlay, win: screenWin, credits: screenCredits, arena: screenArena, debug: screenDebug })[phase];
 function go(phase){ S.phase = phase; show(); }
