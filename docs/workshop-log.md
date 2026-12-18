@@ -1658,3 +1658,9 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** Regis's Shed is one of the first rooms anyone plays, and it read long. About a fifth shorter now: "Your reflection tries his on you" instead of three sentences about the man in the glass, the goose's slow look at the key down to four beats, the plate over the door down to "Your name, polished. Somebody keeps it shiny. It isn't you." Every joke stayed.
 
 **How to change it.** `[shed]` in `script.js`.
+
+## Round 144: The shed makes noise
+
+**Why.** The shed was silent, and it's one of the first rooms anyone plays. Now winter leans on the boards and whistles through a gap, and the goose snores on its straw: a thin whistle in, a flutter out. The crate lid creaks and the jingle bell comes out jingling. The key clinks onto the floorboards from under the rug and jangles when you hold it up, and tinks off anything that isn't the door. The goose HONKs, flaps, and stops snoring for good. The locked door rattles. When the key finally turns, the lock clunks and the stone ring behind the door starts to hum, and keeps humming into the next screen.
+
+**How to change it.** `shedSound()` in `index.html`, just above `GAMES.shed`. Sound starts on the first tap, as everywhere else.

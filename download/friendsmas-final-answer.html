@@ -5551,8 +5551,70 @@ function shedSvg(r){
   return s + '</svg>';
 }
 
+function shedSound(){   // the shed at night: wind at the boards, the goose snoring on its straw, then the bell, the key, the HONK and the lock
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .3; out.connect(ac.destination);
+  const noise = (t, len, vol, f0, f1, q, shape, type = 'bandpass') => {
+    const n = Math.ceil(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * shape(i / n);
+    const src = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(); src.buffer = b; fl.type = type; fl.Q.value = q;
+    fl.frequency.setValueAtTime(f0, t); fl.frequency.linearRampToValueAtTime(f1, t + len); g.gain.value = vol;
+    src.connect(fl); fl.connect(g); g.connect(out); src.start(t);
+  };
+  const tone = (type, f0, f1, t, len, vol) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.linearRampToValueAtTime(f1, t + len); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g); g.connect(out); o.start(t); o.stop(t + len + .05); };
+  const ring = (f, t, len, vol) => [1, 2.76, 5.4].forEach((m, i) => tone('sine', f * m, f * m, t, len / (i + 1), vol / (i + 1.5)));   // a small brass thing, struck
+  let asleep = true, timer = null, gust = null;
+  const snore = () => {                              // a goose asleep: a thin whistle in, a soft flutter out
+    if (asleep){
+      const t = ac.currentTime + .02;
+      tone('sine', 880, 1180, t, .7, .05);
+      noise(t + .8, .9, .25, 900, 500, 3, x => Math.sin(Math.PI * x) * (.6 + .4 * Math.sin(x * 60)));
+    }
+    timer = setTimeout(snore, 2600 + Math.random() * 600);
+  };
+  const wind = () => {                               // winter leaning on the boards, now and then whistling through a gap
+    const t = ac.currentTime + .02, len = 4 + Math.random() * 3;
+    noise(t, len, .35, 300 + Math.random() * 200, 500 + Math.random() * 300, .8, x => Math.sin(Math.PI * x) ** 2);
+    if (Math.random() < .4) tone('sine', 640 + Math.random() * 200, 560, t + len * .3, len * .5, .015);
+    gust = setTimeout(wind, len * 1000 + 1500 + Math.random() * 3000);
+  };
+  snore(); wind();
+  return {
+    creak: () => { const t = ac.currentTime + .01; tone('sawtooth', 95, 140, t, .35, .05); noise(t, .3, .2, 700, 1100, 8, x => 1 - x); },
+    bell: () => { const t = ac.currentTime + .25; [0, .09, .2, .27, .4].forEach((d, i) => ring(2400 + (i % 2) * 180, t + d, .5, .08)); },   // the crate lid, then the jingle bell lifted out
+    key: () => { const t = ac.currentTime + .01; noise(t, .35, .25, 1800, 600, .7, x => 1 - x, 'lowpass'); ring(3100, t + .32, .4, .1); ring(3350, t + .4, .3, .07); },   // the rug flipped back, the key on the boards
+    jangle: () => { const t = ac.currentTime + .01; ring(3000, t, .25, .08); ring(3400, t + .06, .25, .06); },
+    tink: () => ring(2700, ac.currentTime + .01, .2, .08),
+    honk: () => {                                    // HONK
+      asleep = false;
+      const t = ac.currentTime + .01;
+      [[0, .32], [.36, .2]].forEach(([d, len]) => {
+        const o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
+        o.type = 'sawtooth'; o.frequency.setValueAtTime(430, t + d); o.frequency.linearRampToValueAtTime(380, t + d + len);
+        f.type = 'bandpass'; f.frequency.value = 1300; f.Q.value = 3;
+        g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(.5, t + d + .02); g.gain.setValueAtTime(.5, t + d + len - .05); g.gain.linearRampToValueAtTime(0, t + d + len);
+        o.connect(f); f.connect(g); g.connect(out); o.start(t + d); o.stop(t + d + len + .05);
+      });
+      noise(t + .65, .25, .3, 2500, 1500, 1, x => 1 - x);   // and a flap of wings
+    },
+    rattle: () => { const t = ac.currentTime + .01; [0, .07, .13, .2].forEach(d => noise(t + d, .05, .4, 500, 400, 4, x => 1 - x)); },
+    open: () => {                                    // the key turns, the lock lets go, and the ring behind the door starts to hum
+      const t = ac.currentTime + .01;
+      noise(t, .12, .5, 900, 700, 3, x => 1 - x); noise(t + .25, .1, .6, 400, 300, 3, x => 1 - x);
+      tone('sawtooth', 80, 90, t + .5, 1.2, .05);
+      [110, 165, 220.5].forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t + .5); g.gain.linearRampToValueAtTime(.12 / (i + 1), t + 1.8); g.gain.linearRampToValueAtTime(0, t + 4.5); o.connect(g); g.connect(out); o.start(t + .5); o.stop(t + 4.6); });
+    },
+    close: () => { clearTimeout(timer); clearTimeout(gust); try { ac.close(); } catch (e) {} }
+  };
+}
+
 GAMES.shed = (t, ui) => {
   const r = { key: false, held: false, crate: false, rug: false, goose: false, door: false, done: false };
+  let snd = null;
+  const hear = () => { if (!snd && (snd = shedSound())) cleanup = () => snd.close(); };
 
   const drawHand = () => {
     ui.controls(`<div class="held"><span class="eyebrow">${words('shed.hand')}</span>${r.key
@@ -5560,7 +5622,8 @@ GAMES.shed = (t, ui) => {
       : `<span class="muted">${words('shed.hand.empty')}</span>`}</div>`);
     const k = $('#keybtn');
     if (k) k.onclick = () => {
-      r.held = !r.held; drawHand();
+      r.held = !r.held; drawHand(); hear();
+      if (snd) snd.jangle();
       ui.say(r.held ? words('shed.key.up') : words('shed.key.down'));
     };
   };
@@ -5570,30 +5633,38 @@ GAMES.shed = (t, ui) => {
   };
   const tap = id => {
     if (r.done) return;
+    hear();
     if (id === 'peek') return peekTap(ui, 'shed', draw);
-    if (r.held && id !== 'door') return ui.say(words('shed.key.on.' + (id === 'goose' && r.goose ? 'goose.awake' : id)));   // the key, tried on the wrong thing
+    if (r.held && id !== 'door'){ if (snd) snd.tink(); return ui.say(words('shed.key.on.' + (id === 'goose' && r.goose ? 'goose.awake' : id))); }   // the key, tried on the wrong thing
     if (id === 'window') return ui.say(words('shed.window'));
     if (id === 'plate') return ui.say(words('shed.plate'));
     if (id === 'crate'){
       if (r.crate) return ui.say(words('shed.crate.again'));
       r.crate = true; S.items.push('bell'); renderHud(); draw();
+      if (snd){ snd.creak(); snd.bell(); }
       return ui.say(words('shed.crate'));
     }
     if (id === 'rug'){
       if (r.rug) return ui.say(words('shed.rug.again'));
       r.rug = true; r.key = true; draw();
+      if (snd) snd.key();
       return ui.say(words('shed.rug'));
     }
     if (id === 'goose'){
       if (r.goose) return ui.say(words('shed.goose.again'));
-      r.goose = true; S.goose = true; draw();   // the goose remembers, all the way to the Finale
+      r.goose = true; S.goose = true; draw();
+      if (snd) snd.honk();   // the goose remembers, all the way to the Finale
       return ui.say(words('shed.goose'));                    // the bite costs no heart
     }
     if (id === 'door'){
-      if (!r.key) return ui.say(words('shed.door'));
+      if (!r.key){ if (snd) snd.rattle(); return ui.say(words('shed.door')); }
       if (!r.held) return ui.say(words('shed.door.hint'));
       r.door = true; r.done = true; draw();
-      return ui.finish(t.win);
+      if (snd) snd.open();
+      const keep = cleanup; cleanup = null;          // let the ring hum on under the next screen
+      ui.finish(t.win);
+      cleanup = keep;
+      return;
     }
   };
   draw();
