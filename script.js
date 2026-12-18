@@ -147,6 +147,10 @@ more: ...
 think: regis.thinks: I'm never on the side that gets asked the questions... I'M the game show host...
 option: The money
 option: The love
+# After either option, he asks Regis's own question back. "rethink" goes back to the two options.
+final: He tips his sunglasses down. "Is that your final answer?"
+lock: Final answer
+rethink: Let me think
 reply: He snorts. "Honest, at least." He lifts the rope and waves you through.
 reply: He lowers his sunglasses and looks at you for a long moment. "We'll see." He lifts the rope.
 # The guest list on his clipboard, which you can tap in the picture: its name for screen readers, then what it says.

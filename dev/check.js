@@ -177,7 +177,7 @@ const PLAYERS = {
     for (let n = 0; n < 12 && await p.$('.void__wisp:not(.is-caught):not([disabled])'); n++) await p.click('.void__wisp:not(.is-caught):not([disabled])');
     for (let n = 0; n < 10 && await p.$('#more'); n++) await p.click('#more');
   },
-  async bouncer(g, t, run){ await g.page.click('#more'); await g.page.keyboard.press(run.right ? '2' : '1'); },   // either answer lets you through
+  async bouncer(g, t, run){ await g.page.click('#more'); await g.page.keyboard.press(run.right ? '2' : '1'); await g.page.click('#lock'); },   // either answer lets you through, once it's final
   async trivia(g, t, run){ await g.page.keyboard.press(String((run.right ? t.answers[0] : (t.answers[0] + 1) % 4) + 1)); },
   async timing(g){ await g.page.click('#stop'); },
   async shed(g){ for (const s of ['[data-hot=rug]', '#keybtn', '[data-hot=door]']) await g.page.click(s); },
