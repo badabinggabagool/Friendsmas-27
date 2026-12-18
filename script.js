@@ -1223,6 +1223,8 @@ saved.all: regis.thinks: Seven Saturdays. I kept every one.
 saved: regis.thinks: {n} saved. I don't know what I'm saving them for.
 saved.one: regis.thinks: One saved. I don't know what I'm saving it for.
 saved.none: "Message deleted," seven times, in exactly the same voice.
+# The boy in the red coat, faint in the window glass (only if you tap him; see PEEK in index.html).
+peek: In the black glass, behind your reflection: a small boy in a red coat, standing in your living room. You turn. Nobody.
 # What the picture shows, for screen readers.
 picture: A dark apartment high above a city at night. An answering machine blinks red on a low table, and a man stands at the window with his back to the room. Along the bottom, the tape is laid out as seven waveforms, getting shorter, all but the last
 picture.done: The same apartment. The red light has stopped blinking
@@ -1484,7 +1486,8 @@ talk: spirit: One question for the grand prize. Three lifelines. No clock.
 seen: spirit: You caught me peeking once tonight. Most never look up.
 seen: spirit: Twice, you caught me. Most never look up.
 seen: spirit: Three times. You were looking for me, weren't you?
-seen: spirit: The window, the fire escape, the ring, the boxes. Every single time.
+seen: spirit: Four times. You kept looking up.
+seen: spirit: The window, the fire escape, the ring, the boxes, the glass. Every single time.
 # Said just before the last talk line, only if you picked up the ticket in the Waiting Room behind
 # the portal (one tap each, in order).
 ticket: spirit: Now serving number 9,412.
@@ -1707,8 +1710,8 @@ pilot: {name} | won {prize}
 # Only after The Blizzard Show ([blizzard]).
 coats: Three people in their coats | the whole studio audience, show five hundred
 thanks: Special thanks
-# Only if you caught the boy in the red coat peeking. {n} is how many times, out of 4.
-peeked: Everyone on the couch who spotted the boy in the red coat | {n} of 4
+# Only if you caught the boy in the red coat peeking. {n} is how many times, out of 5.
+peeked: Everyone on the couch who spotted the boy in the red coat | {n} of 5
 # Only if someone played the six rune stones left to right in the portal room, which is the music box tune.
 runes: Six rune stones | who knew the tune before you did
 # Always: the ad in the Commercial Break.

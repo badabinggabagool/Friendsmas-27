@@ -1874,6 +1874,8 @@ saved.all: regis.thinks: Seven Saturdays. I kept every one.
 saved: regis.thinks: {n} saved. I don't know what I'm saving them for.
 saved.one: regis.thinks: One saved. I don't know what I'm saving it for.
 saved.none: "Message deleted," seven times, in exactly the same voice.
+# The boy in the red coat, faint in the window glass (only if you tap him; see PEEK in index.html).
+peek: In the black glass, behind your reflection: a small boy in a red coat, standing in your living room. You turn. Nobody.
 # What the picture shows, for screen readers.
 picture: A dark apartment high above a city at night. An answering machine blinks red on a low table, and a man stands at the window with his back to the room. Along the bottom, the tape is laid out as seven waveforms, getting shorter, all but the last
 picture.done: The same apartment. The red light has stopped blinking
@@ -2135,7 +2137,8 @@ talk: spirit: One question for the grand prize. Three lifelines. No clock.
 seen: spirit: You caught me peeking once tonight. Most never look up.
 seen: spirit: Twice, you caught me. Most never look up.
 seen: spirit: Three times. You were looking for me, weren't you?
-seen: spirit: The window, the fire escape, the ring, the boxes. Every single time.
+seen: spirit: Four times. You kept looking up.
+seen: spirit: The window, the fire escape, the ring, the boxes, the glass. Every single time.
 # Said just before the last talk line, only if you picked up the ticket in the Waiting Room behind
 # the portal (one tap each, in order).
 ticket: spirit: Now serving number 9,412.
@@ -2358,8 +2361,8 @@ pilot: {name} | won {prize}
 # Only after The Blizzard Show ([blizzard]).
 coats: Three people in their coats | the whole studio audience, show five hundred
 thanks: Special thanks
-# Only if you caught the boy in the red coat peeking. {n} is how many times, out of 4.
-peeked: Everyone on the couch who spotted the boy in the red coat | {n} of 4
+# Only if you caught the boy in the red coat peeking. {n} is how many times, out of 5.
+peeked: Everyone on the couch who spotted the boy in the red coat | {n} of 5
 # Only if someone played the six rune stones left to right in the portal room, which is the music box tune.
 runes: Six rune stones | who knew the tune before you did
 # Always: the ad in the Commercial Break.
@@ -5102,6 +5105,7 @@ function machineSvg(m){
     for (let wy = y + 2; wy < 70; wy += 3) for (let wx = x + 1; wx < x + 7; wx += 2) if ((wx * 7 + wy * 13 + i) % 5 === 0) s += svgRect(wx, wy, 1, 1, '#ffd166', .75);
   });
   s += svgRect(110, 6, 2, 66, '#161a2e') + svgRect(68, 72, 88, 3, '#20253c');
+  s += `<g opacity=".55">${peekSvg('machine')}</g>`;   // the boy in the red coat, faint in the glass, in the room behind him
   // Regis at the window, his back to the room, and the gold tie you can't see from here
   s += svgRect(117, 46, 7, 18, '#07080f') + svgRect(118, 64, 2, 9, '#07080f') + svgRect(121, 64, 2, 9, '#07080f') + `<circle cx="120.5" cy="42.5" r="3.4" fill="#07080f"/>`;
   s += svgRect(117, 46, 1, 18, '#ffd166', .25);
@@ -5178,7 +5182,11 @@ function machineSound(){   // the machine's own noises: a click and a tape hiss,
 GAMES.machine = (t, ui) => {
   const msgs = wordList('machine.msg'), marks = msgs.map(() => 'new');
   let on = -1, done = false, snd = null;
-  const draw = () => ui.scene(`<div class="roombox"><div class="roomwrap pixel">${machineSvg({ lens: msgs.map(m => m.length), marks, on, done })}</div></div>`);
+  const draw = () => {
+    ui.scene(`<div class="roombox"><div class="roomwrap pixel">${machineSvg({ lens: msgs.map(m => m.length), marks, on, done })}${peekHots('machine').map(h => `<button class="hot" data-hot="peek" aria-label="${h.label}" style="left:${h.l}%;top:${h.t}%;width:${h.w}%;height:${h.h}%"></button>`).join('')}</div></div>`);
+    const hot = $('.hot[data-hot="peek"]');
+    if (hot) hot.onclick = () => { if (!peekLeft('machine')) return; S.peeked = S.peeked.concat('machine'); draw(); sayMore($('#dialog'), words('machine.peek')); };   // added under the message, so the message stays
+  };
   const ask = () => {
     ui.controls(`<button class="btn" id="msave" type="button">${words('machine.save')}</button><button class="btn btn--alt" id="mdel" type="button">${words('machine.delete')}</button><p class="muted">${words('machine.keys')}</p>`);
     $('#msave').onclick = () => choose(true); $('#mdel').onclick = () => choose(false);
@@ -6442,7 +6450,7 @@ function drawScene(ui, svg, hotspots, tap, extra = ''){
   if (was) focus($(`.hot[data-hot="${was}"]`));   // a redrawn scene keeps keyboard focus on the spot you just used
 }
 
-/* --- The boy in the red coat has been following Regis all night. In four rooms his face peeks out
+/* --- The boy in the red coat has been following Regis all night. In five rooms his face peeks out
    from somewhere for a moment. Tap it and that room's "peek" line plays and he's gone for good.
    Nobody has to find him and nothing is locked behind him; S.peeked lists the rooms you caught
    him in, and the Finale's host mentions it. Each room draws peekSvg(room) where it wants him
@@ -6453,7 +6461,8 @@ const PEEK = {
   shed:   { x: 28, y: 29, rows: 9 },    // looking in at the window
   alley:  { x: 65, y: 18, rows: 10 },   // up on the fire escape, in the rain
   portal: { x: 46, y: 38, rows: 11 },   // around the edge of the stone ring
-  vault:  { x: 126, y: 66, rows: 10 }   // behind the gift boxes
+  vault:  { x: 126, y: 66, rows: 10 },  // behind the gift boxes
+  machine: { x: 128, y: 51, rows: 13 }  // in the night window, standing behind Regis's reflection
 };
 const peekLeft = room => !!PEEK[room] && !(S.peeked || []).includes(room);
 function peekSvg(room){

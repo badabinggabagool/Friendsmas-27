@@ -1924,3 +1924,7 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 ## Round 196: breath on the glass
 - The Window: it's cold out there now. Every few seconds Regis's breath fogs the glass in front of his face, so the wiping feels like a real winter window.
 - Once the frost lets go, he breathes one last patch onto the clean glass, low in the corner, and a finger draws a grin in it before it fades. No words.
+
+## Round 197: a fifth peek
+- The boy in the red coat now peeks in a fifth room: faint in the answering machine's night window, standing in the living room behind Regis's reflection. Tap him and a line is added under the message, so the message isn't lost.
+- The Finale's host and the credits now count to five, with a new line for four.
