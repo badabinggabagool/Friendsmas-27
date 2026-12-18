@@ -1375,3 +1375,10 @@ window and the tune (one bar per line, as note numbers); the picture is `danceSv
 four quick sentences, the how-to lines are one step each, and the two endings are a line apiece.
 
 **How to change it.** `[mmo]` in script.js.
+
+
+## Round 100: Joy at the table, and a shorter ending
+
+**Why.** The ending had everyone from the night except Joy, who is in the rooftop, the phone call and the wedding waltz. Now she stands at the end of the table by the door, off her night shift, snow in her pink hair, and she has a tap line. If Regis called her at the Finale she mentions it; if he danced well, her foot keeps the waltz under the table. The ending's words also went from about 695 to about 540.
+
+**How to change it.** Her lines are `at.joy`, `at.joy.phoned` and `at.joy.dance` in `[ending]` in script.js. Her picture is the "Joy, just off her night shift" block in `endingSvg()` in index.html, and the 12-step cutoff is in `endingLine()`.

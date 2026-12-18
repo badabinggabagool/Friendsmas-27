@@ -1477,58 +1477,63 @@ outro: spirit: Congratulations. You're going home with a seat at the table.
 title: The Ending
 top: The end
 heading: Final answer
-story: You carry the place card to the friends' door and knock. Somebody reads your name on it, and pulls up a chair for you.
+story: You carry the place card to the friends' door and knock. Somebody reads your name and pulls up a chair.
 # Then one of these, from his answer in the vault to "What were you, really?"
-self.guest: You are the one who wanted a seat at the table, and now you have it.
-self.planner: You are the one who always had to win. Next year, maybe just ask to play.
-self.bandit: You are still a showman. The grin stays on, and so does the gold tie.
+self.guest: You wanted a seat at the table. Now you have one.
+self.planner: You always had to win. Next year, maybe just play.
+self.bandit: Still a showman. The grin stays on, and so does the gold tie.
 # Then this, if a companion came along.
 with.cat: The cat takes the chair next to yours without asking.
 with.pigeon: The pigeon deals everyone in.
 # Then this, if Regis took the newbie's party hat in FriendScape: he gives it back.
-hat: Halfway down the table sits the kid from FriendScape. You find the blue party hat in your pocket and put it on his head. He doesn't say anything. He doesn't have to.
+hat: The kid from FriendScape is halfway down the table. You put the blue party hat back on his head. Neither of you says a thing.
 # Then this, if the golden monkey statue from the jungle is in Regis's bag.
-monkey: On your way in, you set the golden monkey statue on the windowsill outside. By the time the pie is cut it's gone, and two yellow eyes blink once in the dark.
+monkey: You leave the golden monkey on the windowsill outside. By dessert it's gone, and two yellow eyes blink in the dark.
 # Then this, for the tape Regis kept in The Rerun ([rerun]).
-tape.first: The tape of your first show goes on the shelf by the door, next to the board games. Somebody says you should all watch it sometime. You say yes, and you mean it.
-tape.last: The tape of your thousandth show stays in your coat pocket all night. Nobody asks about it, and you don't bring it up.
+tape.first: The tape of your first show goes on the shelf by the board games. Somebody says you should all watch it. You say yes, and mean it.
+tape.last: The tape of your thousandth show stays in your coat pocket all night.
 # Then this, always: the crayon drawing from the Vault and the maze is on the wall here.
-drawing: On the wall by the door hangs a child's crayon drawing of this same table. The empty chair in it isn't empty anymore. Somebody has drawn you in, in purple.
+drawing: On the wall hangs a crayon drawing of this table. Somebody has drawn you into the empty chair, in purple.
 # Under the picture: tap anyone (or anything) at the table for one of these. "hint" shows first.
 at.hint: Tap anyone at the table.
-at.spirit: The Christmas Spirit stays in the doorway, the way a host stays at the side of the stage. Somebody brings a plate over anyway.
-at.snowman: The Snowman Bouncer sits at the cold end of the table with his sunglasses pushed up. In this house, nobody checks a list.
+at.spirit: The Christmas Spirit stays in the doorway, like a host at the side of the stage. Somebody brings a plate over anyway.
+at.snowman: The Snowman Bouncer, sunglasses pushed up. In this house, nobody checks a list.
 # The yeti: "met" if the portal took Regis to the Ice Cave, "stranger" if not.
-at.yeti.met: The yeti in pajamas is awake this time. He passes you the gravy and goes back to his pie.
-at.yeti.stranger: The yeti in pajamas has never met you. He passes you the gravy anyway. That's how this table works.
+at.yeti.met: The yeti is awake this time. He passes you the gravy.
+at.yeti.stranger: The yeti has never met you. He passes you the gravy anyway.
 # The goose: "bit" if Regis woke it in the shed, "slept" if not.
-at.goose.bit: The goose has a chair of its own and a plate of bread. It's still mad at you, but it's mad at you from closer now. That's progress.
-at.goose.slept: The goose has a chair of its own and a plate of bread. It slept through the shed, but somebody told it, and now it's mad at you too.
+at.goose.bit: The goose has its own chair and a plate of bread. Still mad at you, but closer now.
+at.goose.slept: The goose slept through the shed. Somebody told it. Now it's mad at you too.
 # The newbie from FriendScape, by how it ended there.
-at.tim.keep: The kid from FriendScape is still wearing the blue party hat. He tells the whole table you're the best player he ever met. You don't correct him.
-at.tim.take: The kid from FriendScape keeps touching the party hat to check it's still there. Every time, he looks down the table at you.
+at.tim.keep: The kid in the blue party hat tells everyone you're the best player he ever met. You don't correct him.
+at.tim.take: The kid keeps touching the party hat to check it's still there.
 # The friends, one line per tap, in order.
-at.friends: Somebody at the far end is telling the story of last Friendsmas. You're in it. It isn't a flattering story. Everyone laughs, and so do you.
-at.friends: Somebody asks what you've been doing all year. "Mostly smoke," you say. They think it's a joke.
-at.friends: Somebody saves you the corner piece. You didn't know you wanted it until it was yours.
-at.friends: Somebody asks if you'll host next year. "Host what?" you say. "Just dinner," they say.
-at.drawing: Up close, the purple you in the crayon drawing has both hands free.
+at.friends: Somebody tells the story of last Friendsmas. You're in it. It isn't flattering. Everyone laughs, you too.
+at.friends: "What have you been up to all year?" "Mostly smoke," you say. They think it's a joke.
+at.friends: Somebody saves you the corner piece.
+at.friends: "Host next year?" "Host what?" "Just dinner."
+at.drawing: Up close, the purple you has both hands free.
 # The window: "jaguar" once the golden monkey statue went back.
-at.window: Snow outside. Not the deep kind from tonight. The kind you watch from in here.
-at.window.jaguar: The windowsill is empty. The golden monkey statue went home with someone who wanted it more.
+at.window: Snow. Not the deep kind from tonight. The kind you watch from in here.
+at.window.jaguar: The windowsill is empty. The monkey went home.
 # The shelf by the door: "tape" if Regis gave it the tape of his first show.
 at.shelf: Board games, most of them missing a piece. Nobody minds.
-at.shelf.tape: Your tape sits on the shelf between the board games. Somebody has stuck a note on it: MOVIE NIGHT?
+at.shelf.tape: Your tape, between the board games, with a note stuck on it: MOVIE NIGHT?
 # After Ask a Hundred, a hairbrush stands on the shelf too, and this is added to the shelf's line.
 at.shelf.brush: And a hairbrush, handle down, in case anyone needs a microphone.
-at.pie: The pie, cut into enough slices for everyone. You count twice to make sure.
+at.pie: The pie, cut so everyone gets a slice. You count twice.
 at.chair: Your name, on a card, on a chair. You sit down.
 # Tapping the chair after The Speech: the speech he cut down, read out at the table ({speech}).
 at.chair.speech: Somebody taps a glass. Speech! You read your card: "{speech}" Everyone claps anyway.
 at.chair.poem: Somebody taps a glass. Speech! You read your card: "{speech}" Somebody says, "You can stay."
+# Joy, in the doorway, off her night shift. "phoned" if Regis used Phone a friend at the Finale,
+# "dance" if he landed 12 or more steps in The First Dance, plain otherwise.
+at.joy: Joy, off shift, snow in her hair. She takes the chair next to yours.
+at.joy.phoned: Joy, off shift. "You called," she says. "You never call." She takes the chair next to yours.
+at.joy.dance: Joy, off shift, snow in her hair. Under the table, her foot keeps time. One, two, three.
 # Whoever came along.
-at.cat: The cat has decided the table is also a chair. Nobody argues with the cat.
-at.pigeon: The pigeon is dealing a hand to anyone who'll sit still. Tonight the stakes are pie.
+at.cat: The cat has decided the table is also a chair. Nobody argues.
+at.pigeon: The pigeon deals a hand to anyone who'll sit still. Tonight the stakes are pie.
 # The tally at the bottom, shown only if there was a wrong turn. ".one" lines are used when the number is 1.
 finished: Finished with {list}.
 detours: {n} wrong turns

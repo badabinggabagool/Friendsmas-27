@@ -863,7 +863,8 @@ function endingHots(){
       { id: 'window',  label: 'Window',                 l: 5,     t: 8,  w: 16.25, h: 24 },
       { id: 'drawing', label: 'Crayon drawing',         l: 26.25, t: 11, w: 15,    h: 19 },
       { id: 'shelf',   label: 'Shelf by the door',      l: 65,    t: 16, w: 15,    h: 15 },
-      { id: 'spirit',  label: 'The Christmas Spirit',   l: 85,    t: 55, w: 14,    h: 25 },
+      { id: 'spirit',  label: 'The Christmas Spirit',   l: 91,    t: 58, w: 9,     h: 22 },
+      { id: 'joy',     label: 'Joy, in the doorway',    l: 85,    t: 52, w: 6,     h: 28 },
       { id: 'pie',     label: 'Pie',                    l: 52.5,  t: 46, w: 8,     h: 8 },
       { id: 'chair',   label: 'Your chair, with the place card', l: 8.5, t: 56, w: 8.5, h: 12 }])
     .concat(S.buddy ? [{ id: 'buddy', label: S.buddy === 'cat' ? 'The cat' : 'The pigeon', l: 16, t: 46, w: 5, h: 8 }] : []);
@@ -875,7 +876,8 @@ function endingLine(id, n){
     tim: 'tim.' + (S.mmo === 'take' ? 'take' : 'keep'),
     window: S.monkeyBack ? 'window.jaguar' : 'window',
     shelf: S.tape === 'first' ? 'shelf.tape' : 'shelf',
-    buddy: S.buddy
+    buddy: S.buddy,
+    joy: S.phoned ? 'joy.phoned' : S.dance >= 12 ? 'joy.dance' : 'joy'   // whether he called her at the Finale, and how well they danced
   }[id] || id;
   if (id === 'friend'){ const list = wordList('ending.at.friends'); return list[n % list.length]; }
   if (id === 'chair' && S.speech) return words('ending.at.chair.' + (S.speechPoem ? 'poem' : 'speech'), { speech: esc(S.speech) });   // the speech he cut down in The Speech
@@ -925,13 +927,22 @@ function endingSvg(){
   if (S.monkeyBack) s += svgRect(13, 24, 2, 1, '#e8d84a') + svgRect(17, 24, 2, 1, '#e8d84a');   // the jaguar, outside the window, come for its statue
   if (S.buddy === 'cat') s += svgSprite(27, 48, 1, ['k...k', 'kkkkk', 'kgkgk', 'kkkkk', '.kkk.'], { k: '#3a3550', g: '#9be36b' });
   if (S.buddy === 'pigeon') s += svgSprite(27, 48, 1, ['.ggg.', 'gwgg.', 'ggggo', '.ggg.', '..g..'], { g: '#8d93ad', w: '#f3efe2', o: '#ff9547' });
+  // Joy, just off her night shift on the rooftop, at the end of the table by the door: long pink hair with
+  // snow still in it, the black coat with the gold buttons
+  const P = '#f4a6c0', C = '#1d1824';
+  s += svgRect(139, 54, 5, 2, P) + svgRect(137, 56, 2, 13, P) + svgRect(144, 56, 2, 13, P) + svgRect(139, 56, 5, 5, '#f6d6c4');
+  s += svgRect(140, 58, 1, 1, K) + svgRect(142, 58, 1, 1, K) + svgRect(141, 60, 1, 1, '#e58fa8');
+  s += svgRect(139, 61, 5, 13, C) + svgRect(138, 62, 1, 10, C) + svgRect(145, 62, 1, 10, C) + svgRect(139, 66, 5, 2, '#2a2236');   // arms folded
+  [[140, 63], [142, 63], [140, 70], [142, 70]].forEach(([x, y]) => { s += svgRect(x, y, 1, 1, '#e0b04a'); });
+  s += svgRect(140, 74, 1, 6, '#2a2236') + svgRect(142, 74, 1, 6, '#2a2236') + svgRect(139, 79, 2, 1, K) + svgRect(142, 79, 2, 1, K);
+  [[138, 57], [144, 59], [140, 54], [143, 55], [137, 63]].forEach(([x, y]) => { s += svgRect(x, y, 1, 1, '#f3efe2'); });
   // the floor, the pulled-out chair at the near end with the place card on its seat, and Regis beside it
   s += svgRect(0, 80, 160, 20, '#2a1a22') + svgRect(0, 80, 160, 1, '#4a2e3a');
   s += svgRect(14, 50, 2, 30, '#6b4a2e') + svgRect(14, 63, 12, 3, '#8a5f3a') + svgRect(24, 66, 2, 14, '#6b4a2e') + svgRect(16, 66, 2, 14, '#6b4a2e');
   s += svgSprite(16, 59, .6, PLACE_CARD, PALETTE);
   s += svgSprite(0, 56, 1, HOST, HOST_PAL);
   if (S.tape === 'last') s += svgRect(10, 68, 4, 3, '#1b1e33') + svgRect(11, 68, 2, 1, '#f3efe2');   // Episode 1000, poking out of his pocket
-  return svgScene("A long table set for Christmas in a warm room, with friends, a snowman, a yeti and a goose squeezed in round it, and one chair pulled out at the near end with a place card on it. A child's crayon drawing of the same table is taped to the wall, and every chair in it is taken" + ({ first: '. A videotape sits on the shelf by the door, next to the board games', last: '. A videotape pokes out of his coat pocket' }[S.tape] || '') + (S.survey != null ? '. A hairbrush stands on the shelf, handle down' : ''), s);
+  return svgScene("A long table set for Christmas in a warm room, with friends, a snowman, a yeti and a goose squeezed in round it, Joy in the doorway in her black coat, and one chair pulled out at the near end with a place card on it. A child's crayon drawing of the same table is taped to the wall, and every chair in it is taken" + ({ first: '. A videotape sits on the shelf by the door, next to the board games', last: '. A videotape pokes out of his coat pocket' }[S.tape] || '') + (S.survey != null ? '. A hairbrush stands on the shelf, handle down' : ''), s);
 }
 
 function screenWin(){
