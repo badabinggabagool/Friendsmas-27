@@ -328,7 +328,7 @@ card: a king
 # Its owner is the man in the gold suit, the Jackpot King. Both choices knock Regis out, and he
 # wakes up in the back of a truck ([truck], below).
 title: Club Jackpot
-story: Club Jackpot: a hangar, bass in your chest, dollar bills raining down. A man in a gold suit waves you to the VIP room. A dancer at the bar holds out a drink with your name on it.
+story: Club Jackpot: bass in your chest, dollar bills raining down. A man in a gold suit waves you to the VIP room. A dancer at the bar holds out a drink with your name on it.
 # What the three things in the picture say when tapped, before you choose.
 look.bar: Your name on the glass, in lipstick. You've never been here in your life.
 look.bills: You snatch a bill out of the air. Not real money: a grinning man in a gold suit over IN JACKPOT WE TRUST.
@@ -620,7 +620,7 @@ skipped: The ad cuts off mid-sentence and the TV goes dark. Somewhere behind you
 # childhood flashback: somebody tells him to be nice, and grown-up Regis looks back on it.
 kind: Castle battle
 title: The Playroom
-story: A playroom from years ago. You're small again, in a clip-on gold tie. Two block castles face off across the rug, a kid in a paper crown behind the far one. The boy in the red coat watches.
+story: You're small again, in a clip-on gold tie. Two block castles face off across a playroom rug, a kid in a paper crown behind the far one. The boy in the red coat watches.
 first: Your shot: knock the kid's treasure chest over, or off its red square.
 again: Your shot.
 keys: Aim with the arrow keys or W A S D. Hold Space, then let go to fire.
@@ -1172,7 +1172,7 @@ trophy: The trophy! Best Host, five years running. You thanked everyone in the b
 fan: Then a light finds one person at the back, still clapping. {name}, from your very first show, in her good cardigan. She came to all thousand. You never looked up.
 # After The Blizzard Show too, this comes after "fan".
 fan.storm: Even the blizzard. She was the one in the red hat.
-done: The board is clear and the lights go wild. You won everything. You turn to tell somebody, and the stage is empty. Every prize on that board was a night you spent here instead.
+done: The board is clear. You won everything. You turn to tell somebody, and the stage is empty. Every prize up there was a night you spent here instead.
 
 [rerun]
 # Right after The Big Board: two old TVs on a cart, one playing The Pilot ([pilot]) and one the
@@ -1250,7 +1250,7 @@ picture.turned: The same apartment. The red light has stopped blinking, and the 
 # "good", "pale" (pulled too soon) or "dark" (too late). The pictures are drawn by darkSvg() in index.html.
 kind: Develop the prints
 title: The Darkroom
-story: The machine's light goes out. Another red light comes on: your bathroom is a darkroom. Three blank prints by the tray, and a note on the mirror in red crayon. DEVELOP ME.
+story: The machine's light goes out. Another red light comes on: your bathroom is a darkroom. Three blank prints by the tray. On the mirror, in red crayon: DEVELOP ME.
 start: Develop the first one
 pull: Pull it out
 next: Next print

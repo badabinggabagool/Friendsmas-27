@@ -2001,3 +2001,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 
 ## Round 221: twelve strikes
 - Straight after the knock, while the door opens on the table, a clock somewhere across town strikes midnight, twelve soft far-off bell strokes under the table's noise. The clock at the top of the screen already says midnight. Not when you come back from the credits. `midnightChime()` in index.html.
+
+## Round 222: four trims
+- Shorter openings for the Playroom (the "years ago" goes, the clip-on tie says it), Club Jackpot (the hangar goes, the bass stays), the Darkroom (the note just says DEVELOP ME), and the Big Board's last line ("the lights go wild" goes; the empty stage lands harder without it).
