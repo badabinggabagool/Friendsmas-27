@@ -1819,6 +1819,8 @@ picture.done: The same porch, the bulb lit and steady, the gate open, the path e
 kind: Hold and let go
 title: Five to Midnight
 story: Five to midnight. Their front yard. You lie down in the snow, just for a minute.
+# After The Porch Light.
+story.porch: Five to midnight. Their front yard, the porch light on. You lie down in the snow, just for a minute.
 sweep: Sweep
 keys: Hold Sweep (or Space) to raise your arms. Let go to bring them down.
 more: Again.
@@ -1987,6 +1989,7 @@ roommate: Your roommate | as the floor manager, thirty seconds to air
 pilot: {name} | won {prize}
 # Only after The Bell Choir ([bells]).
 star: A pair of big hands | holding you up
+porch: Whoever kept the porch light on | one of the friends
 mirror: Your reflection | as the first contestant
 bells: The church bell choir | and the kid with two bells
 # Only if you let the quiet be in Dead Air ([deadair]).

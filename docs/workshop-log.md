@@ -2211,3 +2211,7 @@ The frozen pond gets a low white moon, its light broken up in the ice, snow caug
 
 ## Round 273: new room, The Porch Light
 For once, the other side of the glass. Ten to midnight, you're one of the friends in their doorway, and the porch bulb is loose. Far down the snowy street, a small figure in a purple suit is walking towards the house. While the light's on he keeps coming; when it goes out he stops, and if it stays out too long he loses the house and drifts back. Jiggle the bulb to keep it lit. It flickers just before it goes. When he reaches the gate: "You leave the light on and go back in. Nobody asks who you were waiting for." Between The Finale and Five to Midnight; the clock reads 11:50.
+
+
+## Round 274: the porch light stays on
+After The Porch Light, Five to Midnight opens with the porch light still on, and the credits thank "Whoever kept the porch light on, one of the friends".

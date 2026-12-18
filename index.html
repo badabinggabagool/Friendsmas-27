@@ -1461,7 +1461,8 @@ function screenCredits(){
     .concat(S.star != null ? [words('credits.star')] : [])   // after The Star
     .concat(S.bells != null ? [words('credits.bells')] : [])   // after The Bell Choir
     .concat(S.deadair && S.deadair.best >= DEAD.need ? [words('credits.kid')] : [])   // the kid who waved, in Dead Air, if you let the quiet be
-    .concat(S.storm != null ? [words('credits.coats')] : []);   // the front row at The Blizzard Show
+    .concat(S.storm != null ? [words('credits.coats')] : [])
+    .concat(S.porch != null ? [words('credits.porch')] : []);   // after The Porch Light   // the front row at The Blizzard Show
   // the bloopers: tonight's mistakes, kept for the end of the roll
   const wrongSigns = S.warmup == null ? 0 : wordList('warmup.line').length - S.warmup;
   const bloopers = [].concat(S.rethinks ? [plural('credits.blooper.rope', S.rethinks)] : [], S.soaked ? [words('credits.blooper.pond')] : [],
@@ -3455,7 +3456,7 @@ GAMES.angel = (t, ui) => {
   cleanup = () => { removeEventListener('keyup', up); if (snd) snd.close(); };
   window.angelDebug = { get state(){ return Object.assign({}, st); } };
   draw();
-  ui.say(t.story);
+  ui.say(S.porch != null ? words('angel.story.porch') : t.story);   // after The Porch Light: the light they kept on is still on
   focus(btn);
 };
 
