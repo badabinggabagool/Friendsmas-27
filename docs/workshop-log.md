@@ -1724,3 +1724,11 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** The test with the envelope is the quietest moment in the game on purpose, so its sound is mostly the dark: a draught breathing up out of the crack, and the Void's low hum from the very first room under it. The cat yowls now and then; the pigeon flaps; the boy in the red coat makes no sound at all, because he doesn't call for help. Pull one-handed and grit trickles over the edge, a long way down. Let go, and the envelope whistles away into the dark, and far below there's a small flare and one high note. Each pull with both hands strains a little higher. Then the floor grinds shut, the draught and the hum stop, and something warm plays: a purr for the cat, a coo for the pigeon, three small bells for the boy.
 
 **How to change it.** `rescueSound()` in `index.html`, above `GAMES.rescue`.
+
+## Round 155: The table, out loud
+
+**Why.** The ending is the payoff of the whole night, and the room you finally walk into was silent. Now the first tap on the picture brings up the table: everyone talking over each other, forks on plates, a laugh going round now and then. Each place you tap answers in its own way. The friends laugh. The yeti grunts and passes the gravy. The goose honks, grudgingly. The window goes quiet with snow. Joy comes in with the bell on the door and a gust of cold. The cat purrs; the pigeon shuffles a deck. Your chair scrapes as you sit down, or, after The Speech, a glass gets tapped three times and the table claps for you.
+
+Also fixed: the music box's waltz kept going after you left the ending for the credits. Now it stops with the room.
+
+**How to change it.** `tableSound()` in `index.html`, above `screenWin()`. `SOUND` in `screenWin()` says which tap makes which sound.

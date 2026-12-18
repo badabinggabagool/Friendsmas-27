@@ -985,6 +985,59 @@ function endingSvg(o = {}){   // o.outside: the room through the window, before 
   return svgScene("A long table set for Christmas in a warm room, with friends, a snowman, a yeti and a goose squeezed in round it, Joy in the doorway in her black coat, and one chair pulled out at the near end with a place card on it. A child's crayon drawing of the same table is taped to the wall, and every chair in it is taken" + ({ first: '. A videotape sits on the shelf by the door, next to the board games', last: '. A videotape pokes out of his coat pocket' }[S.tape] || '') + (S.survey != null ? '. A hairbrush stands on the shelf, handle down' : '') + (S.dance != null ? '. A small music box sits open at the end of the shelf' : '') + (S.darkroom != null ? '. A cardboard cutout of him, in a party hat, is pinned to the wall' : ''), s);
 }
 
+function tableSound(){   // the friends' table: everyone talking at once, forks on plates, a laugh going round now and then
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .3; out.connect(ac.destination);
+  const room = ac.createDelay(1), rfb = ac.createGain(), rf = ac.createBiquadFilter();   // a small warm room
+  room.delayTime.value = .07; rfb.gain.value = .3; rf.type = 'lowpass'; rf.frequency.value = 2500; room.connect(rf); rf.connect(rfb); rfb.connect(room); rf.connect(out);
+  const noise = (t, len, vol, f0, f1, q, shape) => {
+    const n = Math.ceil(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * shape(i / n);
+    const src = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(); src.buffer = b; fl.type = 'bandpass'; fl.Q.value = q;
+    fl.frequency.setValueAtTime(f0, t); fl.frequency.linearRampToValueAtTime(f1, t + len); g.gain.value = vol;
+    src.connect(fl); fl.connect(g); g.connect(out); g.connect(room); src.start(t);
+  };
+  const tone = (type, f0, f1, t, len, vol) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + len); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g); g.connect(out); g.connect(room); o.start(t); o.stop(t + len + .05); };
+  const voice = (t, f, len, vol, vowel = 700 + Math.random() * 600) => {   // one syllable, somebody's
+    const o = ac.createOscillator(), fl = ac.createBiquadFilter(), g = ac.createGain();
+    o.type = 'sawtooth'; o.frequency.setValueAtTime(f, t); o.frequency.linearRampToValueAtTime(f * (.85 + Math.random() * .3), t + len);
+    fl.type = 'bandpass'; fl.frequency.value = vowel; fl.Q.value = 3;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .03); g.gain.linearRampToValueAtTime(0, t + len);
+    o.connect(fl); fl.connect(g); g.connect(out); g.connect(room); o.start(t); o.stop(t + len + .05);
+  };
+  const clink = (t, f = 2600 + Math.random() * 1400, vol = .04) => [1, 2.7].forEach((m, i) => tone('sine', f * m, f * m, t, .3 / (i + 1), vol / (i + 1)));
+  const laugh = (t, n = 3) => {                          // a few people laughing at once
+    for (let p = 0; p < n; p++){ const f = 150 + Math.random() * 150, d = Math.random() * .2; for (let i = 0; i < 5; i++) voice(t + d + i * .13, f * (1 - i * .04), .09, .025 - i * .003, 900); }
+  };
+  const timers = [];
+  const after = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const chatter = () => {                                // the table, talking over itself
+    const t = ac.currentTime + .02;
+    for (let i = 0, at = 0; i < 4 + Math.random() * 5; i++){ const len = .08 + Math.random() * .14; voice(t + at, 110 + Math.random() * 140, len, .012); at += len + Math.random() * .08; }
+    if (Math.random() < .25) clink(t + Math.random() * .8);
+    if (Math.random() < .06) laugh(t + .5, 2);
+    after(500 + Math.random() * 700, chatter);
+  };
+  chatter();
+  return {
+    laugh: () => laugh(ac.currentTime + .05, 5),
+    clink: () => { const t = ac.currentTime + .01; clink(t, 3100, .06); },
+    honk: () => { const t = ac.currentTime + .01; voice(t, 400, .18, .08, 1300); },   // a small, grudging honk
+    gravy: () => { const t = ac.currentTime + .01; voice(t, 85, .4, .05, 400); noise(t + .35, .12, .25, 500, 400, 3, x => 1 - x); },
+    hush: () => noise(ac.currentTime + .01, 2.4, .12, 700, 400, .7, x => Math.sin(Math.PI * x)),   // the snow outside
+    chair: () => { const t = ac.currentTime + .01; noise(t, .35, .35, 300, 700, 3, x => 1 - x * .5); noise(t + .4, .08, .4, 220, 180, 2, x => 1 - x); },
+    toast: () => { const t = ac.currentTime + .01; [0, .18, .36].forEach(d => clink(t + d, 3400, .06)); for (let i = 0; i < 40; i++) noise(t + 3 + Math.random() * 2.4, .04, .2, 1200 + Math.random() * 1600, 1000, 1.5, x => 1 - x); },   // a glass tapped for a speech, and the clapping after it
+    door: () => { const t = ac.currentTime + .01; [1568, 1318.5].forEach((f, i) => tone('triangle', f, f, t + i * .22, 1.2, .05)); noise(t, .8, .1, 1200, 600, .7, x => 1 - x); },   // the bell on the door, and a gust of cold
+    chime: () => { const t = ac.currentTime + .01; [1046.5, 1568, 2093].forEach((f, i) => tone('sine', f, f, t + i * .12, 1.6, .03)); },
+    purr: () => { const t = ac.currentTime + .01; noise(t, 1.4, .35, 140, 120, 2, x => Math.sin(Math.PI * x) * (.6 + .4 * Math.sin(x * 180))); },
+    shuffle: () => { const t = ac.currentTime + .01; for (let i = 0; i < 14; i++) noise(t + i * .035, .03, .3, 3000, 2400, 2, x => 1 - x); },
+    close: () => { timers.forEach(clearTimeout); try { ac.close(); } catch (e) {} }
+  };
+}
+
 function screenWin(){
   S.hatBack = S.mmo === 'take';   // the party hat Regis took in FriendScape goes back to the kid at the table
   S.monkeyBack = S.monkeyBack || S.items.includes('monkey');
@@ -1005,9 +1058,15 @@ function screenWin(){
   $('#credits').onclick = () => go('credits');
   let friends = 0;
   let box = null;   // the music box's sound, while it plays
+  let room = null;  // the table's own noise, from the first tap on the picture
+  cleanup = () => { if (box) box.close(); if (room) room.close(); box = room = null; };
+  const SOUND = { friend: 'laugh', snowman: 'clink', tim: 'laugh', yeti: 'gravy', goose: 'honk', window: 'hush', pie: 'clink', joy: 'door', spirit: 'chime', buddy: S.buddy === 'cat' ? 'purr' : 'shuffle', chair: S.speech ? 'toast' : 'chair' };
   document.querySelectorAll('.endart .hot').forEach(b => { b.onclick = () => {
-    $('.tablesay').textContent = endingLine(b.dataset.hot, b.dataset.hot === 'friend' ? friends++ : 0);
-    if (b.dataset.hot === 'musicbox'){ if (box) box.close(); box = danceSound(); if (box) dancePlay(box, box.now() + .2, 4); }   // the first four bars of their waltz
+    const id = b.dataset.hot;
+    $('.tablesay').textContent = endingLine(id, id === 'friend' ? friends++ : 0);
+    if (!room) room = tableSound();
+    if (room && SOUND[id]) room[SOUND[id]]();
+    if (id === 'musicbox'){ if (box) box.close(); box = danceSound(); if (box) dancePlay(box, box.now() + .2, 4); }   // the first four bars of their waltz
   }; });
   focus($('#again'));
 }
