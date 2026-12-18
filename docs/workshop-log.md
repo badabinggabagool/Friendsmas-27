@@ -2046,3 +2046,6 @@ Trimmed eight lines across the snow fort, the club, the portal and the survey ro
 
 ## Round 236: fewer words, opening lines
 Cut eleven more room openings and exits down, from the snow fort to the Big Board.
+
+## Round 237: The Shadow Show
+A new room between Ask a Hundred and FriendScape. Regis at eleven, Christmas Eve, in a power cut, makes shadow puppets on a bedsheet for three stuffed animals. Each hand throws half an animal, so most pairs make something odd. Get all three requests and a sleigh crosses the sheet, then the lights come back on.

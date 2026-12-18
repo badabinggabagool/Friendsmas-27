@@ -700,6 +700,35 @@ at.knobs.again: Click. A man in a gold suit and a crown: "Jackpot King Moving an
 at.knobs.done: A rule is a rule.
 at.drawing: Your drawing, half done, in red crayon: a man behind a desk, and a long table of people looking at him. You haven't decided which one is you.
 
+[shadows]
+# Between Ask a Hundred and FriendScape: Regis at eleven, Christmas Eve, in a power cut. Shadow puppets
+# on a bedsheet for three stuffed animals, his first audience. Each "ask" is one toy's request, in
+# order (bear, duck, elephant), and its "good" line plays when he makes it. The "animal" lines are the
+# four shadows, in the order of SHADOW.animals in index.html. "mixed" is a shadow with the back of one
+# animal and the front of another; "whole" is the right shape but not what was asked for.
+kind: A memory
+title: The Shadow Show
+story: Eleven, Christmas Eve, and the power's out. A flashlight, a sheet over two chairs, and your first audience: three stuffed animals.
+ask: The bear wants a goose.
+ask: The duck wants a rabbit.
+ask: The elephant wants a reindeer.
+animal: goose
+animal: rabbit
+animal: dog
+animal: reindeer
+left: Left hand
+right: Right hand
+keys: Change a hand to change the shadow: tap, or press 1 and 2.
+mixed: Half {back}, half {front}. Nobody claps.
+whole: A perfect {animal}. Wrong animal.
+good: The bear doesn't move. He's a bear. You can tell he loved it.
+good: The duck falls over. Best review you ever got.
+good: The elephant says nothing. Elephants never forget.
+sleigh: Then a shadow you didn't make crosses the sheet. Reindeer, a sleigh, gone.
+done: The lights come back on. Somebody downstairs cheers. You take a bow anyway.
+picture: A dark bedroom in a power cut: a bedsheet pegged between two chairs, a flashlight on the floor throwing a circle of light on it, two small hands in pyjama sleeves making a shadow animal, and a stuffed bear, a duck and an elephant watching from the front row
+picture.done: The same bedroom with the lights back on: the sheet plain and bright, the Christmas tree lit in the corner, and the three stuffed animals still in the front row
+
 [mmo]
 # Right after the Playroom: a memory from Regis's teens, up too late on an old online game, the
 # way they looked around 2005: blocky people, a black sky and yellow words over everybody's

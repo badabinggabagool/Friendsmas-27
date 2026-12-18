@@ -192,6 +192,16 @@ const PLAYERS = {
     await p.keyboard.press('2');
     for (let i = 0; i < 4 && !(await p.$('#next')); i++){ await p.click('[data-g=higher]'); }
   },
+  async shadows(g){                                // The Shadow Show: make each animal the toys ask for, then wait for the sleigh and the lights
+    const p = g.page;
+    for (let k = 0; k < 3; k++){
+      const [l, r] = await p.evaluate(() => window.shadowsDebug.need());
+      for (let i = 0; i < l; i++) await p.keyboard.press('1');
+      for (let i = 0; i < r; i++) await p.keyboard.press('2');
+      await p.waitForTimeout(1900);
+    }
+    await p.waitForSelector('#next', { timeout: 9000 });
+  },
   async commercial(g, t, run){                     // one run sits through the ad, the others wait out the countdown and chase Skip ad
     const p = g.page;
     if (run.right){ for (let n = 0; n < 10 && await p.$('#more'); n++) await p.click('#more'); return; }
