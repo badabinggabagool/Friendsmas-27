@@ -4435,9 +4435,23 @@ function machineSvg(m){
   s += svgRect(6, 81, 148, .5, '#1f2338') + svgRect(6, 98, 148, .5, '#1f2338');
   return svgScene(m.done ? words('machine.picture.done') : words('machine.picture'), s);
 }
+function machineSound(){   // the machine's own noises: a click and a tape hiss, then the long beep before each message
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .12; out.connect(ac.destination);
+  const tone = (hz, t, len, vol) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = hz; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.setValueAtTime(vol, t + len - .03); g.gain.linearRampToValueAtTime(0, t + len); o.connect(g); g.connect(out); o.start(t); o.stop(t + len + .02); };
+  const hiss = (t, len) => { const b = ac.createBuffer(1, Math.ceil(ac.sampleRate * len), ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * .08; const n = ac.createBufferSource(), f = ac.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 3000; n.buffer = b; n.connect(f); f.connect(out); n.start(t); };
+  return {
+    beep: () => { const t = ac.currentTime + .05; tone(1200, t, .06, .5); hiss(t + .08, .5); tone(1000, t + .6, .45, .6); },   // click, whirr, BEEP
+    erase: () => { const t = ac.currentTime + .02; hiss(t, .35); tone(220, t + .05, .12, .25); },
+    close: () => { try { ac.close(); } catch (e) {} }
+  };
+}
 GAMES.machine = (t, ui) => {
   const msgs = wordList('machine.msg'), marks = msgs.map(() => 'new');
-  let on = -1, done = false;
+  let on = -1, done = false, snd = null;
   const draw = () => ui.scene(`<div class="roombox"><div class="roomwrap pixel">${machineSvg({ lens: msgs.map(m => m.length), marks, on, done })}</div></div>`);
   const ask = () => {
     ui.controls(`<button class="btn" id="msave" type="button">${words('machine.save')}</button><button class="btn btn--alt" id="mdel" type="button">${words('machine.delete')}</button><p class="muted">${words('machine.keys')}</p>`);
@@ -4445,12 +4459,17 @@ GAMES.machine = (t, ui) => {
     onKey = e => { const k = e.key.toLowerCase(); if (k === 's') choose(true); if (k === 'd') choose(false); };
     focus($('#msave'));
   };
-  const play = i => { on = i; draw(); if (i === 0){ ui.say(words('machine.count')); sayMore($('#dialog'), msgs[i]); } else ui.say(msgs[i]); ask(); };
+  const play = i => {
+    if (!snd){ snd = machineSound(); if (snd) cleanup = () => snd.close(); }
+    if (snd) snd.beep();
+    on = i; draw(); if (i === 0){ ui.say(words('machine.count')); sayMore($('#dialog'), msgs[i]); } else ui.say(msgs[i]); ask(); };
   const choose = keep => {
     if (done || on < 0) return;
     marks[on] = keep ? 'saved' : 'deleted';
+    if (!keep && snd) snd.erase();
     if (on + 1 < msgs.length) return play(on + 1);
     done = true; on = -1; onKey = null;
+    if (snd){ const last = snd; cleanup = null; setTimeout(() => last.close(), 1500); }   // let the last sound ring out
     const kept = marks.filter(k => k === 'saved').length;
     S.machine = kept; draw();
     ui.finish(words('machine.end'));

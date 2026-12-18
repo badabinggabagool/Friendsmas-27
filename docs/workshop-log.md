@@ -1501,3 +1501,10 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** Monty's jokes and the room's reactions were written out twice over. Now each lands in one breath. About 390 words down to about 315; the floor manager's "watch the people" and Monty's "somebody ought to put it on camera" stay.
 
 **How to change it.** All in `[warmup]` in script.js.
+
+
+## Round 118: the answering machine sounds like one
+
+**Why.** The Answering Machine was silent. Now each message starts the way they used to: a click, a little tape hiss, then the long beep. Deleting one makes a short erase sound. All of it is made in the browser, like the music box, so there are no sound files.
+
+**How to change it.** `machineSound()` in index.html (the pitches and lengths are in `beep` and `erase`).
