@@ -1882,3 +1882,7 @@ In the laundromat, the lonely sock now goes round in its dryer, one turn for eve
 ## Round 185: the penguins dance
 
 At Doug's retirement party, the two penguins from Accounts now bob along to the music you hear through the wall, half a beat apart.
+
+## Round 186: what the memories leave in the dark
+
+In the opening void, each piece of Regis you catch now leaves a faint afterimage behind: the buzzer, glowing red; his gold tie, greying; a row of prize tiles; and last, five friends at a table, looking at each other and not at the money. By the time he falls, the dark is full of the show he lost.
