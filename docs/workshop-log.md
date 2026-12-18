@@ -1808,3 +1808,9 @@ Through the curtain the house gets louder the more light there is. When the last
 The speech room was silent. Now the mirror's bulbs buzz, a red marker squeaks through each word you cut, and a word you keep gets a little tap.
 
 When you read it, you hear it: one short voiced blip per word, each with its own vowel, a pause at every comma and full stop, and the pitch falling as a sentence ends, like a voice heard through a wall. If you found the true speech ("Thank you, I missed you. Can I stay?"), it isn't spoken, it's sung on the hidden tune: the six falling notes, then two steps back up, and it stops there, one note short of home, on the question. The window answers it at the very end. Then a knock: places.
+
+## Round 169: the Jackpot King has a jingle
+
+The commercial break was silent. Now the TV flickers on with a crackle and a hum, and before the Jackpot King says a word, his own jingle plays: brass and a cheap organ, bouncy and a little too pleased with itself (an original tune). His lines come out as big, confident voice blips through a tiny TV speaker, rising on the sell.
+
+The Skip button boops as it ducks away. Skipping cuts him off mid-word with a burst of static. Sitting through to the end gets a short reprise of the jingle. Either way the picture collapses to a dot with a falling zip, and behind you a door creaks open.

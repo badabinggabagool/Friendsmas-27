@@ -3715,12 +3715,76 @@ function commercialSvg(){
   s += svgText(80, 98.5, 2.6, '#7a4d2c', '*NOT RESPONSIBLE FOR JAGUARS');
   return svgScene('A TV commercial: the Jackpot King in a gold suit gives a thumbs up between his gold moving truck and a reward poster for the golden monkey statue, under a banner that says JACKPOT KING MOVING AND STORAGE', s);
 }
+function commercialSound(){   // a late-night local TV ad: the set humming on, the Jackpot King's own jingle (brass and a cheap organ,
+                              // an original tune), his voice as big confident blips, the Skip button ducking away with a boop, and
+                              // at the end the picture collapsing to a dot with a zip, and a door creaking somewhere behind you
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .28; out.connect(ac.destination);
+  const tv = ac.createBiquadFilter(); tv.type = 'bandpass'; tv.frequency.value = 1500; tv.Q.value = .45; tv.connect(out);   // a small TV speaker
+  const noise = (t, len, vol, f0, f1, q, shape, to) => {
+    const n = Math.ceil(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * shape(i / n);
+    const src = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(); src.buffer = b; fl.type = 'bandpass'; fl.Q.value = q;
+    fl.frequency.setValueAtTime(f0, t); fl.frequency.linearRampToValueAtTime(f1, t + len); g.gain.value = vol;
+    src.connect(fl); fl.connect(g); g.connect(to || out); src.start(t);
+  };
+  const tone = (type, f0, f1, t, len, vol, to) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + len); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.setValueAtTime(vol, t + len * .6); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g); g.connect(to || out); o.start(t); o.stop(t + len + .05); };
+  const hum = ac.createOscillator(), hg = ac.createGain(); hum.frequency.value = 60; hg.gain.value = 0; hum.connect(hg); hg.connect(out); hum.start();
+  hg.gain.setTargetAtTime(.02, ac.currentTime + .1, .2);
+  noise(ac.currentTime + .02, .35, .25, 6000, 3000, .8, x => 1 - x);   // the set flickers on
+  const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+  // the jingle: [midi, beats] for the tune, a chord root per bar under it. Bright, bouncy, a little too pleased with itself.
+  const JINGLE = [[67, .5], [69, .5], [72, 1], [76, .5], [74, .5], [72, 1], [69, .5], [72, .5], [79, 1.5], [0, .5], [77, .5], [76, .5], [74, .5], [72, .5], [74, 1], [72, 2]];
+  const ROOTS = [48, 53, 55, 48];
+  const jingle = (t, short) => {
+    const beat = .2; let at = 0;
+    (short ? JINGLE.slice(-6) : JINGLE).forEach(([m, b]) => { if (m){ tone('sawtooth', mtof(m), mtof(m), t + at, b * beat * .95, .05, tv); tone('square', mtof(m - 12), mtof(m - 12), t + at, b * beat * .9, .02, tv); } at += b * beat; });
+    const bars = Math.ceil(at / (4 * beat));
+    for (let i = 0; i < bars; i++){ const r = ROOTS[(short ? 3 : i) % ROOTS.length]; [0, 4, 7].forEach(k => tone('triangle', mtof(r + 12 + k), mtof(r + 12 + k), t + i * 4 * beat, 4 * beat * .9, .018, tv)); tone('sine', mtof(r - 12 + 12), mtof(r), t + i * 4 * beat, .3, .1, tv); }
+    return at;
+  };
+  const voice = (text, t) => {                           // his line as blips: deep, sure of itself, rising on the sell
+    const ws = text.replace(/^\w+:\s*/, '').split(/\s+/).filter(Boolean);
+    ws.forEach((w, i) => {
+      const len = .07 + Math.min(9, w.length) * .028, f = 105 * (1 + .18 * Math.sin(i * 1.3) + (w.endsWith('!') ? .3 : 0));
+      const o = ac.createOscillator(), a = ac.createBiquadFilter(), g = ac.createGain();
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(f * 1.08, t); o.frequency.exponentialRampToValueAtTime(f, t + len * .5);
+      a.type = 'bandpass'; a.frequency.value = [700, 550, 900, 450][w.length % 4]; a.Q.value = 5;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.3, t + .015); g.gain.linearRampToValueAtTime(0, t + len);
+      o.connect(a); a.connect(g); g.connect(tv); o.start(t); o.stop(t + len + .05);
+      t += len + (/[.,?!]$/.test(w) ? .2 : .05);
+    });
+  };
+  let first = true;
+  const off = () => {                                    // the picture collapses to a dot: a falling zip, then the room's quiet
+    const t = ac.currentTime + .05;
+    tone('sine', 4000, 60, t, .35, .06); hg.gain.setTargetAtTime(0, t + .2, .05);
+    const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(70, t + 1); o.frequency.linearRampToValueAtTime(95, t + 2.2);   // a door creaks open
+    const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 900; f.Q.value = 8;
+    g.gain.setValueAtTime(0, t + 1); g.gain.linearRampToValueAtTime(.07, t + 1.3); g.gain.linearRampToValueAtTime(.05, t + 2); g.gain.linearRampToValueAtTime(0, t + 2.3);
+    o.connect(f); f.connect(g); g.connect(out); o.start(t + 1); o.stop(t + 2.4);
+  };
+  return {
+    line: text => { const t = ac.currentTime + .05; if (first){ first = false; voice(text, t + jingle(t) + .2); } else voice(text, t); },
+    dodge: () => { const t = ac.currentTime + .01; tone('square', 880, 440, t, .08, .05); tone('square', 660, 1320, t + .09, .07, .04); },   // boop: it ducks away
+    skipped: () => { const t = ac.currentTime + .01; noise(t, .4, .35, 3000, 2000, .5, x => 1 - x * .7); off(); },   // cut off mid-word
+    end: () => { const t = ac.currentTime + .05, at = jingle(t, true); setTimeout(off, (at + .3) * 1000); },
+    close: () => { try { ac.close(); } catch (e) {} }
+  };
+}
+
 GAMES.commercial = (t, ui) => {
   const lines = wordList('commercial.ad');
   if (S.items.includes('monkey')) lines.splice(Math.max(0, lines.length - 1), 0, words('commercial.monkey'));   // Regis, with the statue in his bag
   const dodges = wordList('commercial.dodge');
   const spots = ['br', 'tl', 'tr', 'bl'];
   let said = 0, dodged = 0, left = COMMERCIAL.skipAfter;
+  const snd = commercialSound();                     // the press that brought you here starts it
+  if (snd) cleanup = () => snd.close();
+  const ending = text => { const keep = cleanup; cleanup = null; ui.finish(text); cleanup = keep; };   // the tail of the sound plays under Continue
   drawScene(ui, commercialSvg(), [], () => {},
     `<button class="skipad skipad--br" id="skip" type="button" disabled>${words('commercial.wait', { n: left })}</button>`);
   const skip = $('#skip');
@@ -3733,14 +3797,17 @@ GAMES.commercial = (t, ui) => {
     if (dodged < dodges.length){                      // it slips out from under your finger
       skip.className = 'skipad skipad--' + spots[(dodged + 1) % spots.length];
       skip.textContent = dodges[dodged++];
+      if (snd) snd.dodge();
       return focus(skip);
     }
     skip.remove();
-    ui.finish(words('commercial.skipped'));
+    if (snd) snd.skipped();
+    ending(words('commercial.skipped'));
   };
   const next = () => {
-    if (said > lines.length){ skip.remove(); return ui.finish(words('commercial.end')); }
+    if (said > lines.length){ skip.remove(); if (snd) snd.end(); return ending(words('commercial.end')); }
     ui.say(said ? lines[said - 1] : t.story);
+    if (snd && said && /^king:/.test(lines[said - 1])) snd.line(lines[said - 1]);   // only his lines get his voice
     said++;
     ui.controls(`<button class="btn" id="more">${words('commercial.more')}</button>`);
     $('#more').onclick = next;
