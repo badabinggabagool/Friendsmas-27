@@ -7745,6 +7745,7 @@ GAMES.void = (t, ui) => {
 
   // all of him is back: the voice in the dark, one tap at a time, then the fall
   const talk = wordList('void.talk');
+  try { if (localStorage.getItem('final-answer-home') === 'yes') talk[0] = words('void.again'); } catch (e) {}   // this browser has been to the table before, and he knows it
   let said = 0;
   const talkOn = () => {
     onKey = null;

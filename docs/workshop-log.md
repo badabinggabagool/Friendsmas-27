@@ -2031,3 +2031,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 
 ## Round 231: their wall clock
 - The friends' room now has a small wall clock between the wreath and the shelf, both hands straight up. It's the clock you heard ticking through the frost, and you can see it through the glass at the window too.
+
+## Round 232: there you are, again
+- Play a second game in a browser that has already been to the friends' table, and the voice in the Void notices: "There you are. Again." Word `again` in [void].

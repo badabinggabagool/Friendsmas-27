@@ -141,6 +141,8 @@ talk: spirit: There you are.
 talk: regis: Who said that? Show yourself! Do you know who I am?
 talk: spirit: Better than you do. One more game, Regis. One more shot at a grand prize.
 talk: regis.thinks: A grand prize. Money. It has to be money.
+# Instead of the first "talk" line, if this browser has already played a game through to the friends' table.
+again: spirit: There you are. Again.
 win: You snap back together all at once, gold tie and all, and fall. Down and down, toward a faint white glow far below.
 
 [snowman]
