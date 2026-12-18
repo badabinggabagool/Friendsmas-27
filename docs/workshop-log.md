@@ -1700,3 +1700,9 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** The jungle is the biggest picture in the game and it was silent. Now the waterfall roars behind the trees, insects swell and fall, and birds call all over the clearing: whistles, trills, a two-note call far off, a howler monkey very far away. The macaw squawks, and when it repeats what you said in the truck it does it in your voice, through a beak. The vine creaks. Then you lift the statue: stone scrapes, gold rings, and every bird stops at once. Only the leaves, rustling. Run, and you crash through them out above the lake, where the falls are far off, the water laps and a frog starts up. Wait, and the jaguar growls. Pet it and it purrs like an outboard motor, and the birds come back.
 
 **How to change it.** `jungleSound()` in `index.html`, above `GAMES.jungle`. `BIRDS` is the list of calls; add one as a function of start time.
+
+## Round 151: The truck and the jungle, trimmed
+
+**Why.** The ride and the clearing read like scene directions. Now they move: "Something is moving in the leaves. Coming this way. Run, or wait?" The vine is "strong enough for a grown game show host, probably." The macaw "has said what it came to say." The jaguar, the lake and the truck all lost a few words, and none of their jokes.
+
+**How to change it.** `[truck]`, `[jungle]`, `[jaguar]` and `[lake]` in `script.js`.

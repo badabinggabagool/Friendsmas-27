@@ -342,17 +342,17 @@ woke.king: regis: Ow. The back of my head. That was some handshake.
 woke.drink: regis: What did she put in that drink?
 story: You're in the back of a moving truck, wedged between crates stamped PROPERTY OF THE JACKPOT KING. Every pothole rattles your teeth.
 # What each thing says when tapped.
-door: Daylight leaks in around the roll-up door, and the road goes by underneath it, fast. Too fast to jump.
+door: Daylight leaks in around the door, and the road goes by fast underneath. Too fast to jump.
 bulb: The bulb swings with every pothole, and your shadow swings with it, a beat behind.
 photo: A photo of a golden monkey statue, circled in red. On the back, in gold pen: STILL MISSING. BRING IT HOME.
-clipboard: A job sheet from Jackpot King Moving and Storage. Pick up: one man in a gold tie, Chicago. Drop off: the jungle, near the monkey. Paid in full. The line for who paid is blank.
+clipboard: A job sheet from Jackpot King Moving and Storage. Pick up: one man in a gold tie, Chicago. Drop off: the jungle. Paid in full. Who paid is left blank.
 crates: You knock on a crate. Hollow. You knock on the next one. Hollow too.
-crates.again: Every crate in here is empty. The Jackpot King isn't delivering anything on this trip. He's collecting.
+crates.again: Every crate is empty. The Jackpot King isn't delivering on this trip. He's collecting.
 # The cat or the pigeon, whichever came along.
 cat: The cat has found the one strip of daylight in the truck and is not sharing it.
 pigeon: The pigeon is up on a crate with his hat pulled down over his eyes. "Wake me when we're somewhere."
 wait: Wait it out
-arrive: It drives for hours, and it gets hotter and hotter. When it finally stops, the door rolls up on blinding green light and birdsong. Somebody shoves you out, and the truck roars away.
+arrive: It drives for hours, hotter and hotter. When it stops, the door rolls up on blinding green and birdsong. Somebody shoves you out, and the truck roars away.
 
 [jungle]
 # Where the truck drops you: a full-screen jungle with three things to click. "name" is the
@@ -360,43 +360,43 @@ arrive: It drives for hours, and it gets hotter and hotter. When it finally stop
 # comes through the leaves. Every ending finds a stone ring that leads on to the portal room.
 kind: Point and click
 title: The Jungle
-story: The air turns warm and heavy. Sunlight spills through a gap in the canopy onto old stone steps, and somewhere behind the trees a waterfall roars. A few things here catch your eye.
+story: Warm, heavy air. Sunlight through a gap in the canopy onto old stone steps, and behind the trees, a waterfall. A few things catch your eye.
 idol.name: Monkey statue
 macaw.name: Scarlet macaw
-macaw: A scarlet macaw watches you from its branch with its head tilted, like it has heard all about you.
+macaw: A scarlet macaw tilts its head at you, like it has heard all about you.
 # Tap the macaw again and it repeats the last thing Regis said, in the back of the truck (one line
 # for each way he got in). Then it asks the show's question, and after that it is done with you.
 parrot.bin: The macaw clears its throat. "SMELLS LIKE A DUMPSTER," it shrieks. "OH. IT'S ME. IT'S ME."
 parrot.door: The macaw clears its throat. "A PIGEON TOLD ME TO," it shrieks. "THAT ONE'S ON ME."
 parrot.king: The macaw clears its throat. "OW. SOME HANDSHAKE," it shrieks. "SOME HANDSHAKE."
 parrot.drink: The macaw clears its throat. "WHAT DID SHE PUT IN THAT DRINK," it shrieks, and winks.
-parrot.final: The macaw leans down until its beak is almost touching your nose. "IS THAT YOUR FINAL ANSWER?" it whispers.
-parrot.done: The macaw turns its back on you. It has said everything it came here to say.
+parrot.final: The macaw leans in until its beak almost touches your nose. "IS THAT YOUR FINAL ANSWER?" it whispers.
+parrot.done: The macaw turns its back. It has said what it came to say.
 vine.name: Hanging vine
-vine: A thick vine hangs from the canopy, knotted into a loop at the bottom. It looks strong enough to hold a grown game show host.
+vine: A thick vine hangs from the canopy, knotted into a loop. Strong enough for a grown game show host, probably.
 # After taking the statue, and the two buttons (three, if you looked at the vine: see climb).
-take: You hear something moving in the leaves nearby. Something is coming. Do you run or wait for it to come?
+take: Something is moving in the leaves. Coming this way. Run, or wait?
 run: Run
 wait: Wait
 # A third button, only if you looked at the vine before taking the statue. It doesn't hold, and the
 # jaguar comes out just the same ([jaguar]).
 climb: Climb the vine
-climbed: You grab the knotted vine and climb. Halfway up, the knot comes undone. You slide all the way back down and land on your bottom in the leaves, face to face with whatever was coming.
+climbed: You climb the vine. Halfway up, the knot comes undone. You slide all the way down and land in the leaves, face to face with whatever was coming.
 
 [jaguar]
 # If you wait: a jaguar bounds out of the leaves. It is drawn like a five-minute job in
 # Paint on purpose. Pet it or leave it alone: either way, the waterfall leads on.
 title: The Jaguar
-appear: A jaguar steps out of the leaves, the deadliest hunter in the jungle. Do you pet the jaguar or leave it alone?
+appear: A jaguar steps out of the leaves, the deadliest hunter in the jungle. Pet it, or leave it alone?
 pet: Pet it
 leave: Leave it alone
-petted: You reach out and pet the jaguar. It purrs like a truck engine and walks you to the waterfall, where a stone ring hums with violet light. You step through.
-left: You leave the jaguar alone. It stares at you without blinking as you back away, straight through the waterfall and into a stone ring humming with violet light.
+petted: You pet the jaguar. It purrs like a truck engine and walks you to the waterfall, where a stone ring hums violet. You step through.
+left: You leave it alone. It stares, unblinking, as you back away, straight through the waterfall into a stone ring humming violet.
 
 [lake]
 # If you run: a lookout high above a lake, and the only way down.
 title: Above the Lake
-story: You run until the trees open up, and skid to a stop at the edge of a cliff. Far below, a wide, still lake glitters in the late sun, and a stone ring glows violet under the water. You jump.
+story: You run until the trees open up, and skid to a stop at a cliff edge. Far below, a still lake glitters, and a stone ring glows violet under the water. You jump.
 
 [portal]
 # The portal room. Each rune stone tunes the ring to a different place.
