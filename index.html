@@ -724,6 +724,7 @@ const ROOMS = [
   { id: 'pilot',        type: 'wheel' },         // the first night of his first show, at twenty-two: a pizza-box prize wheel
   { id: 'dance',        type: 'dance' },         // his wedding night, after the band went home: a music-box waltz with Joy
   { id: 'seating',      type: 'seating' },       // at thirty, his turn to host Friendsmas: a seating chart with every friend on it but him
+  { id: 'deadair',      type: 'quiet' },         // the Christmas special, live, and the teleprompter dies: say something, or don't
   { id: 'blizzard',     type: 'prompter' },      // show five hundred, at thirty-four: the blizzard ices over the teleprompter
   { id: 'bigboard',     type: 'match' },         // the thousandth show: six prizes on a board, and what each one cost
   { id: 'rerun',        type: 'diff' },          // the first show and the thousandth, side by side: what changed
@@ -884,7 +885,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -950,7 +951,7 @@ function show(){
 }
 function newRun(){
   forgetRun();
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, debug: !!S.debug };
   show();
 }
 
@@ -3592,6 +3593,133 @@ GAMES.cards = (t, ui) => {
   ui.controls(`<button class="btn" id="cgo" type="button">${words('cuecards.start')}</button>`);
   $('#cgo').onclick = () => { ui.say(words('cuecards.ask')); buttons(); };
   focus($('#cgo'));
+};
+
+/* --- Quiet: Dead Air, between The Seating Chart and The Blizzard Show. The Christmas special, live,
+   and the teleprompter has gone dark with DEAD.air seconds to the break. Say something (button, Space
+   or Enter) and Regis fills the air with one of his `fill` lines, the canned laugh plays, and the
+   audience snaps back to facing front. Say nothing, and the quiet grows: at each of DEAD.stages
+   seconds something happens in the room (its `stage` line, in order), and after DEAD.need seconds of
+   it in a row the break comes on its own. S.deadair: the longest quiet, in whole seconds. --- */
+const DEAD = { air: 45, need: 14, stages: [2, 4.5, 7, 9.5, 12], card: 3,
+  rows: [[86, [10, 22, 34, 46, 58, 102, 114, 126, 138, 150]], [95, [4, 16, 28, 40, 52, 64, 96, 108, 120, 132, 144, 156]]],
+  kid: [58, 86] };   // the kid who waves: front row, the seat nearest the stage
+function deadBack(){
+  let s = svgRect(0, 0, 160, 100, '#141830');
+  for (let x = 6; x < 160; x += 14) s += svgRect(x, 0, 1, 70, '#1a1f3a');
+  // a skylight in the studio roof, with the snow landing on it
+  s += svgRect(18, 2, 30, 9, '#2a3050') + svgRect(19, 3, 28, 7, '#0a0e20') + svgRect(32.5, 3, 1, 7, '#2a3050');
+  [[21, 8], [24, 5], [28, 9], [36, 6], [39, 9], [43, 4], [45, 8]].forEach(([x, y]) => { s += svgRect(x, y, 1, 1, '#e8eef8'); });
+  // the spotlight on the desk, and the desk
+  s += `<polygon points="74,0 86,0 104,66 56,66" fill="#fff3c4" opacity=".08"/>`;
+  s += svgSprite(68, 27, 1.5, HOST, HOST_PAL);
+  s += svgRect(54, 52, 52, 16, '#5a2e3a') + svgRect(54, 52, 52, 2, '#c2556a') + svgRect(62, 57, 36, 7, '#3e1f2a') + svgRect(78, 58, 4, 5, '#ffd166');
+  s += svgRect(52, 68, 56, 2, '#0b0d1c');
+  // the dead teleprompter on its stand, left
+  s += svgRect(26, 36, 16, 11, '#2a2a36') + svgRect(27.5, 37.5, 13, 8, '#05060c') + svgRect(33, 47, 2, 21, '#2a2a36') + svgRect(28, 67, 12, 2, '#2a2a36');
+  // the floor
+  s += svgRect(0, 70, 160, 30, '#1e1e2c') + svgRect(0, 70, 160, 1, '#34344a');
+  return s;
+}
+function deadPerson(x, y, k, st){   // one of the audience, from behind; k: their place in the row, so pairs can turn to each other
+  const turn = st.stage >= 4 && !st.snap ? (k % 2 ? -2 : 2) : 0;
+  const bob = (st.stage >= 1 && k === 3 && st.since < 3) || (st.stage >= 5 && k === 6) ? -1 : 0;
+  let s = svgRect(x - 5, y, 10, 100 - y, '#090b16') + svgDisc(x + turn, y - 3 + bob, 3.6, '#090b16') + svgRect(x + turn - 2, y - 6.6 + bob, 4, .8, '#3a4068');   // the stage light catching the tops of their heads
+  if (turn && k % 2 === 0) s += svgRect(x + 4.6, y - 10, 3, 2, '#f3efe2', .35);   // talking, a little warm breath between the two of them
+  return s;
+}
+function deadSvg(done){
+  return svgScene(esc(done ? words('deadair.picture.done') : words('deadair.picture')), deadBack() + '<g id="dadyn"></g>');
+}
+function deadDyn(st){
+  let s = '';
+  // the monitor on the right: seconds to the break
+  const left = Math.max(0, Math.ceil(DEAD.air - st.t));
+  s += svgRect(116, 20, 34, 20, '#2a2a36') + svgRect(118, 22, 30, 16, '#0b1a14') + svgText(133, 33.5, 9, st.done ? '#e5546a' : '#52b788', st.done ? 'BREAK' : `0:${String(left).padStart(2, '0')}`);
+  s += svgRect(131, 40, 4, 6, '#2a2a36');
+  // the camera, front left, and its red light; off once you're at the break
+  s += svgRect(4, 52, 22, 14, '#2e2e3c') + svgRect(24, 55, 6, 8, '#1a1a22') + svgRect(13, 66, 3, 20, '#2a2a36') + svgRect(5, 49, 3, 3, st.done ? '#3a2228' : '#e5546a');
+  // the floor manager, far right, with the card
+  if (st.fills >= DEAD.card && !st.done) s += svgRect(150, 50, 8, 20, '#22223a') + svgDisc(154, 46, 3.4, '#c58a62') + svgRect(139, 47, 17, 8, '#f3efe2') + svgText(147.5, 52.8, 3.6, '#1b1e33', 'BREATHE');
+  // Regis's hands: on the desk, gripping it, or folded when he's let the quiet be
+  s += st.since > 6 || st.done ? svgRect(74, 51, 12, 2, '#f0c3a0') : svgRect(66, 51, 3, 2, '#f0c3a0') + svgRect(91, 51, 3, 2, '#f0c3a0');
+  // the audience
+  DEAD.rows.forEach(([y, xs]) => xs.forEach((x, k) => { s += deadPerson(x, y, k, st); }));
+  if (st.stage >= 3 && !st.snap){ const [x, y] = DEAD.kid; s += svgDisc(x, y - 8, 3, '#090b16') + svgRect(x - 1.4, y - 11.6, 2.8, .8, '#3a4068') + svgRect(x + 2.6, y - 17, 2, 9, '#090b16') + svgRect(x + 2, y - 19.5, 3.2, 3, '#090b16') + svgRect(x + 2, y - 19.5, 3.2, .8, '#3a4068'); }   // a kid stands on the seat and waves
+  return s;
+}
+function deadAirSound(){   // the room's own quiet: the hum of the lights, then a cough, the snow, a kid, the murmur, a real laugh; and the canned laugh that wipes it all
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .3; out.connect(ac.destination);
+  const noise = len => { const b = ac.createBuffer(1, Math.ceil(ac.sampleRate * len), ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return b; };
+  const hum = ac.createOscillator(), hg = ac.createGain(); hum.frequency.value = 120; hg.gain.value = .012; hum.connect(hg); hg.connect(out); hum.start();
+  const mur = ac.createBufferSource(), mf = ac.createBiquadFilter(), mg = ac.createGain(); mur.buffer = noise(3); mur.loop = true; mf.type = 'bandpass'; mf.frequency.value = 420; mf.Q.value = 2; mg.gain.value = 0;
+  mur.connect(mf); mf.connect(mg); mg.connect(out); mur.start();
+  const burst = (t, hz, q, vol, len) => { const n = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); n.buffer = noise(len); f.type = 'bandpass'; f.frequency.value = hz; f.Q.value = q; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + len); n.connect(f); f.connect(g); g.connect(out); n.start(t); };
+  const tone = (f0, f1, t, len, vol) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + len); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g); g.connect(out); o.start(t); o.stop(t + len + .05); };
+  let snow = null;
+  const stopSnow = () => { if (snow){ clearInterval(snow); snow = null; } };
+  return {
+    stage: k => {
+      const t = ac.currentTime + .02;
+      if (k === 0) [0, .22].forEach(d => burst(t + d, 700, 1.5, .5, .12));                 // a cough
+      if (k === 1 && !snow) snow = setInterval(() => burst(ac.currentTime, 6000, 1, .05 + Math.random() * .05, .02), 230);   // snow ticking on the skylight
+      if (k === 2) [[520, 700], [700, 980]].forEach(([a, b], i) => tone(a, b, t + i * .14, .12, .08));   // "hi!"
+      if (k === 3) mg.gain.setTargetAtTime(.25, t, 1.2);                                    // they talk to each other
+      if (k === 4) [0, 1, 2, 3, 4].forEach(i => tone(330 - i * 18, 300 - i * 18, t + i * .17, .12, .09));   // a laugh, a real one
+    },
+    canned: () => {                                     // the laugh track, all at once and cut off clean, and the room's own sounds gone
+      const t = ac.currentTime + .01;
+      for (let i = 0; i < 9; i++) burst(t + i * .09, 1100 + (i % 3) * 300, .9, .35, .12);
+      mg.gain.cancelScheduledValues(t); mg.gain.setTargetAtTime(0, t, .05); stopSnow();
+    },
+    done: quiet => { const t = ac.currentTime + .1; stopSnow(); mg.gain.setTargetAtTime(quiet ? .12 : 0, t, .8); (quiet ? [262, 330, 392, 523] : [392, 262]).forEach((f, i) => tone(f, f, t + i * (quiet ? .25 : .12), quiet ? 2.4 : .3, .06)); },
+    close: () => { stopSnow(); try { ac.close(); } catch (e) {} }
+  };
+}
+GAMES.quiet = (t, ui) => {
+  const st = { t: 0, since: 0, stage: 0, fills: 0, best: 0, snap: false, done: false };
+  const fills = wordList('deadair.fill'), stages = wordList('deadair.stage');
+  let snd = null, last = 0, shown = '';
+  ui.scene(`<div class="roombox"><div class="roomwrap pixel">${deadSvg(false)}</div></div>`);
+  const draw = () => { const el = $('#dadyn'), html = deadDyn(st); if (el && html !== shown){ el.innerHTML = html; shown = html; } };
+  const end = quiet => {
+    st.done = true; S.deadair = Math.floor(st.best);
+    if (snd) snd.done(quiet);
+    const keep = cleanup; cleanup = null; ui.finish(quiet ? words('deadair.done.quiet') : words('deadair.done.filled')); cleanup = keep;   // the chord rings out under Continue
+    ui.scene(`<div class="roombox"><div class="roomwrap pixel">${deadSvg(true)}</div></div>`); shown = ''; draw();
+  };
+  const frame = now => {
+    const dt = last ? Math.min(.1, (now - last) / 1000) : 0; last = now;
+    st.t += dt; st.since += dt; st.best = Math.max(st.best, st.since);
+    while (st.stage < DEAD.stages.length && st.since >= DEAD.stages[st.stage]){ st.snap = false; if (snd) snd.stage(st.stage); sayMore($('#dialog'), stages[st.stage]); st.stage++; }
+    if (st.since >= DEAD.need) return end(true);
+    if (st.t >= DEAD.air) return end(false);
+    draw();
+    raf = requestAnimationFrame(frame);
+  };
+  const fill = () => {
+    if (st.done) return;
+    ui.say(fills[st.fills % fills.length]);
+    st.fills++; st.since = 0; st.stage = 0; st.snap = true;
+    if (snd) snd.canned();
+    if (st.fills === DEAD.card) sayMore($('#dialog'), words('deadair.card'));
+    draw();
+  };
+  ui.controls(`<button class="btn" id="dafill" type="button">${words('deadair.say')}</button><p class="muted">${words('deadair.keys')}</p>`);
+  const btn = $('#dafill');
+  btn.onclick = fill;
+  onKey = e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat && document.activeElement !== btn){ e.preventDefault(); fill(); } };
+  snd = deadAirSound();
+  if (snd) cleanup = () => snd.close();
+  window.deadDebug = { get state(){ return Object.assign({}, st); } };
+  draw();
+  ui.say(t.story);
+  raf = requestAnimationFrame(frame);
+  focus(btn);
 };
 
 /* ---------- The Blizzard Show (type "prompter") ----------

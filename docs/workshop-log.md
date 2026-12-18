@@ -2131,3 +2131,13 @@ After Five to Midnight, the ending's window shows the yard under the falling sno
 ## Round 256: trims
 
 Shorter lines in the laundromat, the truck, the maze, The Warm-Up, The Pilot, The Big Board (its ending and the fan at the back) and The Wings' ending. Same jokes, fewer words.
+
+## Round 257: new room, Dead Air
+
+New room between The Seating Chart and The Blizzard Show. The Christmas special, live, and the teleprompter dies with 45 seconds to the break. The only button is Say something. Press it and Regis fills the air ("And we're back!", "Folks, folks, folks."), the laugh track plays, and the audience snaps back to facing front. After three, the floor manager holds up a card: BREATHE.
+
+The way through is to do nothing. As the quiet grows, the room comes to life on its own, one short line at a time: a cough, snow landing on the skylight, a kid standing on a seat to wave, the audience turning to each other, then somebody laughing for real. Fourteen seconds of it and the break comes: "Nobody remembers the show. Everybody remembers that." Fill every second and the break still comes, with "Nobody will remember a word of it."
+
+The keys line ends "Or don't." That's the whole hint.
+
+Also caught: the new sound function first had the same name as the portal's dead-end sound, which would have silently replaced it. Renamed, and checked that no function name is declared twice.

@@ -1166,6 +1166,34 @@ done: Everybody's happy. Seven chairs. You count them twice. Hosts stand. You ma
 picture: A dining room set for Christmas: seven friends behind a long table with a turkey and two candles, a window at one end, a kitchen door at the other, and Regis standing at the window end with a clipboard
 picture.done: The same table, the candles lit and every friend smiling, and Regis standing at the end with the gravy, the only one without a chair
 
+[deadair]
+# After The Seating Chart, before The Blizzard Show: the Christmas special, live, with the
+# teleprompter dead. Each press of Say something plays the next "fill" line and resets the quiet.
+# Say nothing, and the "stage" lines come in order as the quiet grows. "card" comes with the third
+# fill. The timing is in DEAD in index.html.
+kind: Say nothing
+title: Dead Air
+story: The Christmas special, live. The teleprompter just went dark. Forty-five seconds to the break.
+say: Say something
+keys: Press Say something (or Space). Or don't.
+fill: regis: And we're back!
+fill: regis: What a crowd tonight!
+fill: regis: Don't touch that dial!
+fill: regis: Folks, folks, folks.
+fill: regis: Isn't this something?
+fill: regis: Happy holidays from all of us here!
+card: The floor manager holds up a card: BREATHE.
+stage: A cough.
+stage: Snow, landing on the roof.
+stage: A kid in the front row waves at you.
+stage: They turn to each other.
+stage: Somebody laughs. A real one.
+done.quiet: Break. Fourteen seconds of dead air, your longest ever. Nobody remembers the show. Everybody remembers that.
+done.filled: Break. You filled every second. Nobody will remember a word of it.
+# What the picture shows, for screen readers: on air, then at the break.
+picture: A TV studio, live: Regis behind a desk in a spotlight, a dark teleprompter, a camera with its red light on, a countdown on a monitor, and an audience in the dark
+picture.done: The same studio at the break: the camera's red light off, the audience turned to each other, talking
+
 [blizzard]
 # Between The Pilot and The Big Board: Regis at thirty-four, show number five hundred, on the night
 # of a blizzard. The loading door is stuck open and snow ices over one word of each line on the
