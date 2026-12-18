@@ -1514,3 +1514,9 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** In The Window, the cat or pigeon was still sitting at the party table inside, while Regis stood out in the snow. Now it's out on the sill with him, looking in.
 
 **How to change it.** In `index.html`, `frostFront()` has the `buddySvg` line for the sill position; `endingSvg` skips the indoor buddy when `o.outside` is set.
+
+## Round 120: The Blizzard Show, shorter
+
+**Why.** The room reads fast now: one beat per reaction, so the clock and the ice carry the tension. About 550 words down to about 450. The roommate and the church basement callbacks stay.
+
+**How to change it.** `[blizzard]` in `script.js`.
