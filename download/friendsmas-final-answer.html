@@ -733,6 +733,8 @@ top: Friendsmas 2027 · prototype
 heading: Final Answer
 story: Last Friendsmas, the friends beat Regis, the game show host in the gold tie, and he faded into smoke. You are Regis.
 start: Begin
+# Only if a game in this browser stopped part way through: picks it up at the start of the room it was in.
+resume: Pick up at {room}
 # Read out for the picture of Regis and his smoke, which plays a few notes of a music box when tapped.
 tune: Regis and his smoke. Tap for a tune
 
@@ -2854,6 +2856,7 @@ function show(){
   screenFor(S.phase)();
 }
 function newRun(){
+  forgetRun();
   S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, debug: !!S.debug };
   show();
 }
@@ -2888,13 +2891,16 @@ function titleTune(home){   // a music box, wound once: the six falling notes fr
 }
 
 function screenTitle(){
+  let saved = null;                                     // a game left part way through in this browser: pick it up at the room it was in
+  try { saved = JSON.parse(localStorage.getItem('final-answer-run') || 'null'); } catch (e) {}
+  if (!saved || !(saved.room > 0 && saved.room < ROOMS.length)) saved = null;
   stage.className = 'stage stage--card stage--title';
   stage.innerHTML = `
     <p class="eyebrow">${words('title.top')}</p>
     <div class="masthead"><h1>${words('title.heading')}</h1><div class="art">${spr(HOST, HOST_PAL, 'host')}${spr(SMOKE, PALETTE, 'smoke')}</div></div>
     <p class="lede">${words('title.story')}</p>
     <form class="controls" id="startform">
-      <button class="btn" type="submit">${words('title.start')}</button>
+      <button class="btn" type="submit">${words('title.start')}</button>${saved ? `<button class="btn btn--alt" type="button" id="resume">${esc(words('title.resume', { room: ROOMS[saved.room].title }))}</button>` : ''}
       <div class="titlelinks"><button class="btn btn--alt" type="button" id="toarena">Controller Room</button><button class="btn btn--alt" type="button" id="todebug">Room select (debug)</button></div>
     </form>`;
   $('#toarena').onclick = () => go('arena');
@@ -2913,11 +2919,14 @@ function screenTitle(){
   art.onclick = sing;
   art.onkeydown = e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); sing(); } };
   $('#startform').addEventListener('submit', e => { e.preventDefault(); newRun(); });
-  focus($('#startform [type=submit]'));
+  if (saved) $('#resume').onclick = () => { S = Object.assign(saved, { phase: 'play', debug: !!S.debug }); show(); };
+  focus($(saved ? '#resume' : '#startform [type=submit]'));
 }
 
+const forgetRun = () => { try { localStorage.removeItem('final-answer-run'); } catch (e) {} };
 function screenPlay(){
   const t = S.test ? TEST_ROOMS.find(x => x.id === S.test) : ROOMS[S.room];
+  if (!S.debug && !S.test && S.room > 0) try { localStorage.setItem('final-answer-run', JSON.stringify(S)); } catch (e) {}   // where this game is up to, as it stood when this room began, for the title's pick-up button
   stage.className = 'stage';
   stage.innerHTML = `
     <div><p class="eyebrow">${S.test ? 'Not on the path yet' : esc(t.kind)}</p><h2 id="roomtitle">${esc(t.title)}</h2></div>
@@ -3126,7 +3135,8 @@ function tableSound(){   // the friends' table: everyone talking at once, forks 
 }
 
 function screenWin(){
-  if (!S.debug) try { localStorage.setItem('final-answer-home', 'yes'); } catch (e) {}   // this browser has been to the table: the title's music box will finish its tune from now on
+  if (!S.debug) try { localStorage.setItem('final-answer-home', 'yes'); } catch (e) {}
+  if (!S.debug) forgetRun();                                      // the game is over: nothing to pick up   // this browser has been to the table: the title's music box will finish its tune from now on
   S.hatBack = S.mmo === 'take';   // the party hat Regis took in FriendScape goes back to the kid at the table
   S.monkeyBack = S.monkeyBack || S.items.includes('monkey');
   S.mittenBack = S.mittenBack || S.items.includes('mitten');   // the lucky mitten from the pond goes back to Joy: it was hers

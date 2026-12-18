@@ -73,6 +73,8 @@ top: Friendsmas 2027 · prototype
 heading: Final Answer
 story: Last Friendsmas, the friends beat Regis, the game show host in the gold tie, and he faded into smoke. You are Regis.
 start: Begin
+# Only if a game in this browser stopped part way through: picks it up at the start of the room it was in.
+resume: Pick up at {room}
 # Read out for the picture of Regis and his smoke, which plays a few notes of a music box when tapped.
 tune: Regis and his smoke. Tap for a tune
 

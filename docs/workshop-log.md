@@ -1977,3 +1977,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 
 ## Round 213: the door opens
 - Straight after the three knocks, the ending opens the way a door does: a thin line of warm light down the middle of the picture widens over the whole table and fades. Only after the knock, not when you come back from the credits, and not with reduced motion. The ending's first line now starts there too: "The door opens."
+
+## Round 214: pick up where you left off
+- If the page reloads or the laptop dies halfway through the night, the title screen now offers "Pick up at" the room the game was in, as it stood when that room began (items, companion, choices and all). Begin still starts fresh and forgets the old game; reaching the friends' table forgets it too. Saved in this browser only, and never while debugging. Word `resume` in [title].
