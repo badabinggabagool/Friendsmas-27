@@ -1556,6 +1556,8 @@ at.pie: The pie, cut so everyone gets a slice. You count twice.
 # Instead of "pie", if Regis still has the lucky coin from the alley or the playroom.
 at.pie.coin: Somebody bites down on something hard. Your lucky coin, baked right into the pie. They keep the luck.
 at.chair: Your name, on a card, on a chair. You sit down.
+# Instead, after The Answering Machine (and no speech): the seat from the last message.
+at.chair.saved: Your name, on a card, on a chair. They really did save you a seat.
 # Tapping the chair after The Speech: the speech he cut down, read out at the table ({speech}).
 at.chair.speech: Somebody taps a glass. Speech! You read your card: "{speech}" Everyone claps anyway.
 at.chair.poem: Somebody taps a glass. Speech! You read your card: "{speech}" Somebody says, "You can stay."
