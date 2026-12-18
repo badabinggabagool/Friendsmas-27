@@ -2165,3 +2165,7 @@ The credits add "The church bell choir | and the kid with two bells", and the bl
 ## Round 262: the kid from Dead Air at the Finale
 
 If you let the quiet be in Dead Air, the kid who stood on a seat to wave at you is in the Finale's audience, in the middle of the row, arm up. Ask the audience adds one line: "In the middle, a kid waves. This time you wave back." (On live TV, he couldn't.)
+
+## Round 263: your card, framed, in the ending
+
+After The Card, the drawing you made on it hangs in the ending, in a small gold frame on the wall under the clock: your own crayon squares, shrunk down. Tap it: "The card you made at ten. TO EVERYBODY. Somebody framed it." The picture description mentions it too.

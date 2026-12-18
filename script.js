@@ -1854,6 +1854,8 @@ at.joy.mitten: She's wearing one red mitten. You give her the other. "So that's 
 at.musicbox: Joy brought the old music box from your wedding. Not the gold one. It plays your song.
 at.stockings: Six stockings on hooks, and one empty hook with your name on a paper tag.
 at.stockings.sock: The lonely sock from the laundromat hangs on the last hook, under your name. It was a stocking all along.
+# After The Card: the card he drew at ten, framed on the wall.
+at.card: The card you made at ten. TO EVERYBODY. Somebody framed it.
 at.chart: The seating chart, in Joy's writing. Eight names. Yours is dead center.
 at.photo: The first Friendsmas. Seven of you on one kitchen chair. It broke right after.
 at.cutout: Cardboard you, pinned up on the wall in his party hat. Retired. He did his best.
