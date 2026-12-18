@@ -1132,32 +1132,32 @@ done: The board is clear and the lights go wild. You won everything. You turn to
 # is drawn by rerunSvg() in index.html.
 kind: Spot the difference
 title: The Rerun
-story: Past the Big Board, a dark room with two old TVs on a cart, side by side. One is playing your first show. The other is playing your thousandth. Same set-up, same host, same grin. Tap what changed.
+story: Past the Big Board, two old TVs on a cart. One plays your first show, one your thousandth. Same set-up, same host, same grin. Tap what changed.
 # What the picture shows, for screen readers.
 picture: Two old TVs on a cart. On the left, a church basement: a pizza-box prize wheel, a young host in a brown suit, a cardboard podium with a pie on it, a bare bulb, and five people leaning in. On the right, a big studio: a board of lights, the same host in a dark suit and a gold tie, a shiny podium with a little red car on it, a lit APPLAUSE sign, and a crowd too big to make out
 # The labels under the two TVs.
 tv.first: EPISODE 1
 tv.last: EPISODE 1000
 status: Found {n} of 5
-found.wheel: The wheel. You painted the first one on a pizza box. By the thousandth show it's a board of lights, and a crew of nine runs it from a booth you've never been inside.
-found.host: The brown suit is gone. The gold tie is real gold thread now. The grin is the same grin. You checked.
-found.prize: The prize. In the basement it was a pie, your own dinner. By the thousandth show it's a car, and nobody in the second picture looks hungry.
-found.light: In the basement, a bare bulb. By the thousandth show there's a sign that lights up APPLAUSE, so nobody has to watch you to know when.
-found.audience: Five folding chairs in the first one, and everybody in them is leaning in. A whole country in the second, and you can't make out a single face.
+found.wheel: The wheel. The first was a pizza box you painted. The thousandth is a board of lights, run by a crew of nine from a booth you've never been inside.
+found.host: The brown suit is gone. The tie is real gold thread now. The grin is the same grin.
+found.prize: The prize. In the basement, a pie, your own dinner. Later, a car, and nobody looks hungry.
+found.light: A bare bulb, then an APPLAUSE sign, so nobody has to watch you to know when.
+found.audience: Five folding chairs, everybody leaning in. Then a whole country, and not one face you can make out.
 # Added to the audience line after The Pilot. {name} is its first contestant.
-found.audience.fan: Except one, way at the back, in her good cardigan. {name}. She's in both.
+found.audience.fan: Except one at the back, in her good cardigan. {name}. She's in both.
 same: That's the same in both.
-same: Same in both. Some things didn't change.
+same: Same. Some things didn't change.
 same: No, that's the same. Look again.
 hint: Something on the right catches the light.
 more: ...
 # After the last one: "end", then "choose" and two buttons. The tape he keeps ("kept.") comes back
 # at the ending ([ending] "tape.").
-end: Both tapes run out at the same moment. In both, you wave at the camera and say, "See you next week!" Only one of you is looking at the people when he says it.
-choose: Both tapes pop out of the machines. There's room in your pocket for one.
+end: Both tapes end together. In both, you wave and say, "See you next week!" Only one of you is looking at the people.
+choose: Both tapes pop out. There's room in your pocket for one.
 keep.first: Take Episode 1
 keep.last: Take Episode 1000
-kept.first: You take the church basement. The label is in your own handwriting, and the tape is lighter than you remember.
+kept.first: You take the church basement. The label's in your own handwriting. The tape is lighter than you remember.
 kept.last: You take the thousandth show. It's heavier than it looks. You leave the basement in the machine.
 
 [machine]

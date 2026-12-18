@@ -1477,6 +1477,13 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 
 ## Round 114: The Big Board, trimmed
 
-**Why.** Each prize's cost lands harder in one line. About 375 words down to about 300, with the cardigan fan and "Every prize on that board was a night you spent here instead" kept.
+**Why.** Each prize's cost lands harder in one line. About 375 words down to about 325, with the cardigan fan and "Every prize on that board was a night you spent here instead" kept.
 
 **How to change it.** All in `[bigboard]` in script.js.
+
+
+## Round 115: The Rerun, trimmed
+
+**Why.** Each difference between the first show and the thousandth now says its point once. About 400 words down to about 330.
+
+**How to change it.** All in `[rerun]` in script.js.
