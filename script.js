@@ -1779,6 +1779,8 @@ at.drawing: Up close, the purple you has both hands free.
 # The window: "jaguar" once the golden monkey statue went back.
 at.window: Snow. Not the deep kind from tonight. The kind you watch from in here.
 at.window.jaguar: The windowsill is empty. The monkey went home.
+# After Five to Midnight, added to the window's line.
+at.window.angel: Out in the yard, your angel. Already filling in.
 # The shelf by the door: "tape" if Regis gave it the tape of his first show.
 at.shelf: Board games, most of them missing a piece. Nobody minds.
 at.shelf.tape: Your tape, between the board games, with a note stuck on it: MOVIE NIGHT?

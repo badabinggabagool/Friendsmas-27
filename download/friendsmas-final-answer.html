@@ -2462,6 +2462,8 @@ at.drawing: Up close, the purple you has both hands free.
 # The window: "jaguar" once the golden monkey statue went back.
 at.window: Snow. Not the deep kind from tonight. The kind you watch from in here.
 at.window.jaguar: The windowsill is empty. The monkey went home.
+# After Five to Midnight, added to the window's line.
+at.window.angel: Out in the yard, your angel. Already filling in.
 # The shelf by the door: "tape" if Regis gave it the tape of his first show.
 at.shelf: Board games, most of them missing a piece. Nobody minds.
 at.shelf.tape: Your tape, between the board games, with a note stuck on it: MOVIE NIGHT?
@@ -3203,6 +3205,7 @@ function endingLine(id, n){
   if (id === 'friend'){ const list = wordList('ending.at.friends'); return list[n % list.length]; }
   if (id === 'chair' && S.speech) return words('ending.at.chair.' + (S.speechPoem ? 'poem' : 'speech'), { speech: esc(S.speech) });   // the speech he cut down in The Speech
   if (id === 'joy' && S.mittenBack) return words('ending.at.' + key) + ' ' + words('ending.at.joy.mitten');   // the lucky mitten was hers
+  if (id === 'window' && S.angel) return words('ending.at.' + key) + ' ' + words('ending.at.window.angel');   // the snow angel, out in the yard
   if (id === 'stockings') return S.items.includes('sock') ? words('ending.at.stockings.sock') : words('ending.at.stockings');   // the lonely sock from the Laundromat was his stocking
   if (id === 'pie' && S.coinPie) return words('ending.at.pie.coin');   // the lucky coin, baked in
   if (id === 'chair' && S.machine != null) return words('ending.at.chair.saved');   // "We're still saving you a seat," from The Answering Machine
@@ -3219,6 +3222,8 @@ function endingSvg(o = {}){   // o.outside: the room through the window, before 
   s += svgRect(8, 8, 26, 24, '#ffd166') + svgRect(10, 10, 22, 20, '#1d2a52');
   const flakes = y0 => ENDING_SNOW.map(([x, y]) => svgRect(x, y + y0, 1, 1, '#f3efe2')).join('');   // snow falling past the glass, slowly: the kind you watch from in here
   s += `<svg x="10" y="10" width="22" height="20" viewBox="0 0 22 20"><g class="snowfall snowfall--slow">${flakes(0)}${flakes(-100)}</g></svg>`;
+  // the yard under the window, and out in it the snow angel he made at five to midnight
+  if (S.angel && !o.outside) s += svgRect(10, 26, 22, 4, '#c9d6ea') + svgRect(24, 26.6, 3, 2.6, '#9fb3d1') + svgRect(22.6, 26.8, 1.6, 1.2, '#9fb3d1') + svgRect(26.8, 26.8, 1.6, 1.2, '#9fb3d1') + svgRect(25, 26, 1, .8, '#9fb3d1');
   s += svgRect(10, 19, 22, 1, '#ffd166') + svgRect(20, 10, 1, 20, '#ffd166');
   // cardboard Regis from The Darkroom, pinned up on the wall between the window and the drawing, still in his party hat
   if (S.darkroom != null && !o.outside) s += `<g transform="rotate(4 38 24)">` + svgSprite(33.5, 22, 1, DK_CUTOUT, DK_REAL) + svgSprite(35.5, 19, 1, DK_HAT, { g: '#e5546a', w: '#ffd166' }) + svgRect(37, 23, 1, 1, '#e5546a') + '</g>';

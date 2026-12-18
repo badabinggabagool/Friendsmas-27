@@ -2123,3 +2123,7 @@ In The Seating Chart you can tap Regis himself: "Your name isn't on the chart. Y
 New room between The Finale and The Window. It's five to midnight, in the friends' front yard, seen from above. Regis lies down in the square of light from their window and makes a snow angel: hold Sweep (or Space) to raise his arms and spread his legs, let go to bring them down. Each sweep presses the shape deeper and rings a bell a step higher. After four, he stands up and only the angel is left, wings wide, with his footprints leading in. A shadow passes across the window light now and then, someone moving inside. The clock at the top reads 11:55 here.
 
 Words: story, keys, "Again.", done. Four short lines.
+
+## Round 255: the snow angel through the ending's window
+
+After Five to Midnight, the ending's window shows the yard under the falling snow, with his angel in it. Tapping the window adds one line: "Out in the yard, your angel. Already filling in."
