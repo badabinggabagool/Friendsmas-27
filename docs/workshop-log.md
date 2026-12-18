@@ -1652,3 +1652,9 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** The snowball fight is physics, so it should sound like physics. The candy-cane slingshot twangs, the fruitcake whooshes and thuds when it lands, and every piece of the fort sounds like what it's made of when something hits it: wood knocks, ice clinks, stone thuds, snowmen go soft. Things that break crack or shatter, and a snowman goes poof with a little pop as his hat flies. Hits are spaced out so a settling pile doesn't turn into a drum roll. A short tune for winning, a deflating one for running out of fruitcakes.
 
 **How to change it.** `flingSound()` in `index.html`. It starts with your first press or key in the room.
+
+## Round 143: The Shed, trimmed
+
+**Why.** Regis's Shed is one of the first rooms anyone plays, and it read long. About a fifth shorter now: "Your reflection tries his on you" instead of three sentences about the man in the glass, the goose's slow look at the key down to four beats, the plate over the door down to "Your name, polished. Somebody keeps it shiny. It isn't you." Every joke stayed.
+
+**How to change it.** `[shed]` in `script.js`.
