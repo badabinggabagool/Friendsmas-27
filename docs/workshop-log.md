@@ -1894,3 +1894,7 @@ Trimmed the alley, Ask a Hundred, the warm-up, the gift boxes, the wings, the po
 ## Round 188: the ring shivers
 
 Play all six rune stones left to right and now you see it as well as hear it: the whole portal room flushes bright and shifts colour for a moment, as if the ring recognised the tune. Still for players who ask for less motion.
+
+## Round 189: the friends' room gets a floor
+
+The ending's dining room stopped at an empty dark floor. Now there are floorboards, a worn red rug with a fringe under the table, the table's shadow, and two candles flickering in the gaps between chairs.

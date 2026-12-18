@@ -2974,6 +2974,7 @@ function endingSvg(o = {}){   // o.outside: the room through the window, before 
   s += svgRect(26, 53, 122, 3, '#f3efe2') + svgRect(26, 56, 122, 6, '#e6dcc8') + svgRect(30, 62, 4, 18, '#6b4a2e') + svgRect(140, 62, 4, 18, '#6b4a2e');
   seats.forEach((w, i) => { s += svgRect(36 + i * 12, 52, 6, 2, '#ffffff'); });
   s += svgRect(86, 49, 9, 4, '#e9b872') + svgRect(87, 48, 7, 1, '#c98b3a') + svgRect(89, 49, 1, 1, '#a0522d') + svgRect(92, 50, 1, 1, '#a0522d');   // the pie
+  [68, 104].forEach(x => { s += svgDisc(x + 1, 47, 6, 'rgba(255,209,102,.08)') + svgRect(x, 49, 2, 4, '#f3efe2') + svgRect(x - 1, 52, 4, 1, '#c98b3a') + `<g class="flicker">${svgRect(x, 47, 2, 2, '#ffd166') + svgRect(x + .5, 46, 1, 1, '#fff3c4')}</g>`; });   // two candles, in the gaps between chairs
   if (S.monkeyBack) s += svgRect(13, 24, 2, 1, '#e8d84a') + svgRect(17, 24, 2, 1, '#e8d84a');   // the jaguar, outside the window, come for its statue
   if (S.buddy === 'cat' && !o.outside) s += svgSprite(27, 48, 1, ['k...k', 'kkkkk', 'kgkgk', 'kkkkk', '.kkk.'], { k: '#3a3550', g: '#9be36b' });
   if (S.buddy === 'pigeon' && !o.outside) s += svgSprite(27, 48, 1, ['.ggg.', 'gwgg.', 'ggggo', '.ggg.', '..g..'], { g: '#8d93ad', w: '#f3efe2', o: '#ff9547' });
@@ -2992,6 +2993,10 @@ function endingSvg(o = {}){   // o.outside: the room through the window, before 
   }
   // the floor, the pulled-out chair at the near end with the place card on its seat, and Regis beside it
   s += svgRect(0, 80, 160, 20, '#2a1a22') + svgRect(0, 80, 160, 1, '#4a2e3a');
+  for (let y = 84, r = 0; y < 100; y += 4, r++) s += svgRect(0, y, 160, 1, '#24161d') + svgRect((r * 37) % 60 + 10, y - 3, 1, 3, '#24161d') + svgRect((r * 37) % 60 + 80, y - 3, 1, 3, '#24161d');   // floorboards
+  s += svgRect(34, 83, 104, 13, '#7a2a36') + svgRect(36, 85, 100, 9, '#8e3542') + svgRect(38, 87, 96, 5, '#7a2a36') + svgRect(40, 89, 92, 1, '#c98b3a', .5);   // a red rug, worn where the chairs go
+  for (let x = 36; x < 136; x += 4) s += svgRect(x, 96, 1, 1, '#c98b3a', .6);   // and its fringe
+  s += svgRect(26, 79, 122, 3, '#000', .18);   // the table's shadow
   s += svgRect(14, 50, 2, 30, '#6b4a2e') + svgRect(14, 63, 12, 3, '#8a5f3a') + svgRect(24, 66, 2, 14, '#6b4a2e') + svgRect(16, 66, 2, 14, '#6b4a2e');
   if (o.outside) return s + (S.darkroom != null ? svgSprite(16, 49, 1, DK_CUTOUT, DK_REAL) + svgSprite(18, 46, 1, DK_HAT, { g: '#e5546a', w: '#ffd166' }) : '');   // the card is in his pocket, and he's outside, looking in; cardboard him has the chair, the way he has every year
   s += svgSprite(16, 59, .6, PLACE_CARD, PALETTE);
