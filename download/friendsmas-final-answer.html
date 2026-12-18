@@ -2458,6 +2458,8 @@ phone.end: She hangs up before you say thank you. You were going to, this time.
 help: spirit: No rush. That's what lifelines are for.
 # Locking it in.
 final: spirit: Is that your final answer?
+# After The Rehearsal, under the question.
+final.pause: He holds the pause exactly as long as you do.
 final.yes: Final answer
 final.no: Let me think
 think: spirit: Take your time.
@@ -11724,6 +11726,7 @@ GAMES.finale = (t, ui) => {
     f.board = 'locked'; draw();
     if (snd) snd.lock();
     sayIn(box(), words('finale.final'), `<p class="q">${esc(q.options[i])}</p>`);
+    if (S.rehearsal != null) sayMore(box(), words('finale.final.pause'));   // after The Rehearsal: he knows how long the pause is
     choiceButtons(ui, [{ k: 'yes', label: esc(words('finale.final.yes')) }, { k: 'no', label: esc(words('finale.final.no')) }], k => {
       if (k === 'no'){ f.board = ''; draw(); if (snd) snd.unlock(); return ask(words('finale.think')); }
       lock(i);

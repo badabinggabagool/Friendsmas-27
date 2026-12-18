@@ -9504,6 +9504,7 @@ GAMES.finale = (t, ui) => {
     f.board = 'locked'; draw();
     if (snd) snd.lock();
     sayIn(box(), words('finale.final'), `<p class="q">${esc(q.options[i])}</p>`);
+    if (S.rehearsal != null) sayMore(box(), words('finale.final.pause'));   // after The Rehearsal: he knows how long the pause is
     choiceButtons(ui, [{ k: 'yes', label: esc(words('finale.final.yes')) }, { k: 'no', label: esc(words('finale.final.no')) }], k => {
       if (k === 'no'){ f.board = ''; draw(); if (snd) snd.unlock(); return ask(words('finale.think')); }
       lock(i);

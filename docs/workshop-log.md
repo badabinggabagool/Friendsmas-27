@@ -2195,3 +2195,7 @@ Shorter openings and lines in eight places: the small boy's stage after the port
 
 ## Round 269: new room, The Rehearsal
 Twenty-two, the night before the first show, at the bathroom mirror under a bare bulb. Hold Pause after "Is that your...", let go for "...final answer?". The tap drips once a beat while your reflection leans in and its eyebrows climb. Four drips is the pause that lands, and then the reflection answers: "Yes." Too quick "sounds like a receipt"; too long and the bulb starts to buzz. Between The First Friendsmas and The Cue Cards.
+
+
+## Round 270: the Spirit's pause
+After The Rehearsal, when the Christmas Spirit asks "Is that your final answer?" at the finale, a line follows: he holds the pause exactly as long as you do.

@@ -1772,6 +1772,8 @@ phone.end: She hangs up before you say thank you. You were going to, this time.
 help: spirit: No rush. That's what lifelines are for.
 # Locking it in.
 final: spirit: Is that your final answer?
+# After The Rehearsal, under the question.
+final.pause: He holds the pause exactly as long as you do.
 final.yes: Final answer
 final.no: Let me think
 think: spirit: Take your time.
