@@ -1526,3 +1526,9 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** The back of the truck was a dark box. Now the road outside shows up only as light: the door seams brighten and dim as the truck passes under trees, daylight spills across floorboards that run to the door, the bulb swings with the road and throws its cone with it, and dust turns in the beam. A ratchet strap and tie-down rails make it a real cargo hold. Hotspots are unchanged.
 
 **How to change it.** `truckSvg()` in `index.html`; the motion is the `.bulbswing`, `.roadlight` and `.mote` styles, all off under reduced motion.
+
+## Round 122: the portal room, redrawn
+
+**Why.** The hub you see twice was the flattest picture in the game. Now the ring is cut stone with runes that take the portal's color when you tune it, specks turn inside it, its light spills across new flagstones, the torch warms its patch of wall, and the vault door has rivets, hinges and a wheel. The edges fall away into the dark. Hotspots are unchanged.
+
+**How to change it.** `hubSvg()` in `index.html`.

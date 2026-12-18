@@ -5689,19 +5689,33 @@ function hubSvg(tuned){
   let s = svgRect(0, 0, 160, 66, '#262b45');
   for (let y = 11; y < 66; y += 11) s += svgRect(0, y, 160, 1, '#1e2238');
   for (let row = 0; row < 6; row++) for (let x = row % 2 ? 12 : 2; x < 160; x += 24) s += svgRect(x, row * 11, 1, 11, '#1e2238');
+  [[7, 12], [41, 1], [113, 12], [149, 34], [31, 45], [101, 1]].forEach(([x, y]) => { s += svgRect(x, y + 2, 9, 7, '#2c3150') + svgRect(x, y + 2, 9, 1, '#323858'); });   // a few stones sit proud of the wall
+  s += svgRect(116, 0, 1, 6, '#1e2238') + svgRect(117, 5, 1, 4, '#1e2238') + svgRect(116, 8, 1, 5, '#1e2238');   // a crack
   s += svgRect(0, 66, 160, 34, '#3a3f5c') + svgRect(0, 66, 160, 1, '#1e2238') + svgRect(0, 80, 160, 1, '#30344d') + svgRect(0, 92, 160, 1, '#30344d');
-  // torch
-  s += svgRect(24, 30, 2, 9, '#7d5528') + svgRect(23, 25, 4, 5, '#ff9547') + svgRect(24, 23, 2, 3, '#ffd166');
-  // vault door with two star sockets
+  for (const [y0, y1, off] of [[67, 80, 0], [81, 92, 9], [93, 100, 3]]) for (let x = off; x < 160; x += 18) s += svgRect(x, y0, 1, y1 - y0, '#30344d');   // flagstones
+  // whatever the ring holds, it lights the floor in front of it
+  s += `<g${tuned ? ' class="swirl"' : ''}><ellipse cx="80" cy="76" rx="46" ry="7" fill="${c[1]}" opacity="${tuned ? .3 : .14}"/><ellipse cx="80" cy="75" rx="26" ry="4" fill="${c[2]}" opacity="${tuned ? .25 : .08}"/></g>`;
+  // torch, and the warm patch of wall it lights
+  s += svgDisc(25, 27, 13, '#3a3452') + svgDisc(25, 27, 8, '#4a3e52');
+  s += svgRect(22, 38, 6, 2, '#4a4f66') + svgRect(24, 30, 2, 9, '#7d5528') + `<g class="flicker">${svgRect(23, 25, 4, 5, '#ff9547') + svgRect(24, 23, 2, 3, '#ffd166') + svgRect(24, 21, 1, 2, '#ffd166', .6)}</g>`;
+  // vault door with two star sockets, rivets, and a wheel to turn
   s += svgRect(124, 22, 28, 44, '#1e2238') + svgRect(126, 24, 24, 42, '#5a6594') + svgRect(126, 24, 24, 2, '#7482b8');
+  for (const y of [27, 44, 62]) s += svgRect(127, y, 1, 1, '#a9bfe6') + svgRect(148, y, 1, 1, '#a9bfe6');
+  s += svgRect(122, 28, 3, 5, '#41486b') + svgRect(122, 54, 3, 5, '#41486b');   // hinges
   for (let i = 0; i < 2; i++) s += svgRect(129 + i * 10, 31, 9, 9, '#1b1e33') + (S.shards > i ? svgSprite(130 + i * 10, 32, 1, STAR) : '');
-  s += svgRect(135, 48, 6, 6, '#a9bfe6') + svgRect(137, 50, 2, 2, '#1b1e33');
+  s += svgDisc(138, 52, 6, '#a9bfe6') + svgDisc(138, 52, 4, '#5a6594') + svgRect(132, 51, 12, 2, '#a9bfe6') + svgRect(137, 46, 2, 12, '#a9bfe6') + svgRect(137, 51, 2, 2, '#1b1e33');
   // the stone ring, with somebody peeking around it
   s += peekSvg('portal');
-  s += svgDisc(80, 38, 27, '#8d93ad') + svgDisc(80, 38, 23, '#1b1e33');
-  s += `<g${tuned ? ' class="swirl"' : ''}>` + svgDisc(80, 38, 22, c[0]) + svgDisc(80, 38, 15, c[1]) + svgDisc(80, 38, 8, c[2]) + '</g>';
+  s += svgDisc(80, 38, 27, '#8d93ad') + svgDisc(80, 38, 26, '#9aa0ba') + svgDisc(80, 38, 23, '#1b1e33');
+  for (let i = 0; i < 16; i++){   // the joints between the ring's stones, and a rune cut into every other one
+    const a = i * Math.PI / 8, x = Math.round(80 + Math.cos(a) * 24.5), y = Math.round(38 + Math.sin(a) * 24.5);
+    s += i % 2 ? svgRect(x, y, 1, 1, tuned ? c[2] : '#5b6078') : svgRect(Math.round(80 + Math.cos(a + .2) * 25), Math.round(38 + Math.sin(a + .2) * 25), 1, 2, '#6b728a');
+  }
+  s += `<g${tuned ? ' class="swirl"' : ''}>` + svgDisc(80, 38, 22, c[0]) + svgDisc(80, 38, 15, c[1]) + svgDisc(80, 38, 8, c[2]);
+  [[70, 26], [92, 31], [66, 46], [88, 50], [80, 20], [97, 42]].forEach(([x, y], i) => { s += svgRect(x, y, 1, 1, i % 2 ? c[2] : '#f3efe2', .7); });   // specks turning in it
+  s += '</g>';
   s += svgRect(78, 10, 4, 3, '#f3efe2') + svgRect(52, 36, 3, 4, '#f3efe2') + svgRect(105, 36, 3, 4, '#f3efe2');
-  s += svgRect(56, 65, 48, 5, '#6b728a') + svgRect(52, 70, 56, 3, '#565c75');
+  s += svgRect(56, 65, 48, 5, '#6b728a') + svgRect(56, 65, 48, 1, '#8d93ad') + svgRect(52, 70, 56, 3, '#565c75') + svgRect(52, 70, 56, 1, '#6b728a');
   // rune stones
   for (const id of Object.keys(DEST)){
     const d = DEST[id], seen = S.visited.includes(id);
@@ -5717,6 +5731,7 @@ function hubSvg(tuned){
     }
   }
   s += buddySvg({ cat: [110, 57, 1], pigeon: [132, 10, 1] });   // the cat by the ring, or the pigeon on top of the vault door
+  s += svgRect(0, 0, 160, 3, '#0c0e1a', .5) + svgRect(0, 0, 4, 100, '#0c0e1a', .35) + svgRect(156, 0, 4, 100, '#0c0e1a', .35) + svgRect(0, 97, 160, 3, '#0c0e1a', .35);   // the corners fall away into the dark
   return svgScene('The portal room: a stone ring, six rune stones and a vault door', s);
 }
 
