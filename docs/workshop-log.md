@@ -1780,3 +1780,7 @@ At the window, once the frost lets go, somebody inside winds a music box and pla
 The two TVs were silent. Now they play one in each ear. On the left, the church basement: tape hiss and a slightly out-of-tune upright piano drifting through a few chords. On the right, the thousandth show: tape hiss and a crowd you can't count.
 
 Each difference you find plays both versions of itself, small on the left and big on the right. The pizza-box wheel ticks to a stop while the board of lights races. A pie plate clinks, a car goes beep beep. A bare bulb buzzes, then the APPLAUSE sign clunks on and the room obeys. Five people clap, then everybody. The grin is the one thing that sounds the same in both ears at once. At the end, both tapes wind down together and pop out, and the one you keep clicks into your pocket.
+
+## Round 164: thirteen long lines, shorter
+
+A sweep of the longest lines left that aren't picture descriptions: the snow fort, Club Jackpot, three of the ring's side places (the retirement party, the laundromat, the waiting room), the playroom, the Big Board, the Rerun's wheel, the pigeon's goodbye, the cliff over the lake, the guest list, the truck's job sheet and the dropped cue cards. Each keeps its joke or its image and loses the words around it. About 80 words gone.
