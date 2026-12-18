@@ -2025,3 +2025,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 
 ## Round 229: snow past the glass
 - The friends' window at the ending now has snow falling past it, slowly, instead of eight flakes standing still. The kind you watch from in here. With reduced motion it stays still. `ENDING_SNOW` in index.html.
+
+## Round 230: the hands sweep
+- At each new room, the clock's hands now sweep forward from where they were to the new time, over a second and a half, so you see the night move on. At the knock, the last few minutes sweep to midnight. Still with reduced motion.

@@ -47,6 +47,10 @@ p{margin:0}
 .shards{display:flex;gap:.3rem}
 .clock{display:flex}
 .clock svg{width:1.6rem;height:1.6rem}
+.clock__hand{transform-box:view-box;transform-origin:10px 10px}
+.clock__hand.is-moving{animation:clockhand 1.6s cubic-bezier(.3,0,.2,1)}
+@keyframes clockhand{from{transform:rotate(var(--from))}to{transform:rotate(var(--to))}}
+@media (prefers-reduced-motion:reduce){.clock__hand.is-moving{animation:none}}
 .shards .spr{width:1.5rem}
 .bag{display:flex;gap:.5rem;flex-wrap:wrap}
 .chip{display:flex;align-items:center;gap:.4rem;padding:.15rem .5rem;border:2px solid var(--line);background:var(--panel);font-size:.85rem}
@@ -894,13 +898,16 @@ function renderHud(){
 }
 /* The night, on a small clock at the top of the screen: eight o'clock in the first room, a minute to
    midnight at the friends' window, and midnight at the table. The hands only move between rooms. */
+let clockWas = null;   // the minutes the clock showed last, so it can sweep on from there
 function nightClock(){
   const mins = S.phase === 'win' ? 24 * 60 : 20 * 60 + Math.round(S.room / Math.max(1, ROOMS.length - 1) * 239), h = Math.floor(mins / 60), m = mins % 60;
-  const hand = (deg, len, w, c) => { const a = (deg - 90) * Math.PI / 180; return `<line x1="10" y1="10" x2="${(10 + Math.cos(a) * len).toFixed(2)}" y2="${(10 + Math.sin(a) * len).toFixed(2)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`; };
+  const was = clockWas; clockWas = mins;
+  const sweep = was != null && was < mins;       // a new room: the hands sweep forward from where they were
+  const hand = (per, len, w, c) => `<g class="clock__hand${sweep ? ' is-moving' : ''}" style="transform:rotate(${mins * per}deg);--from:${(was || 0) * per}deg;--to:${mins * per}deg"><line x1="10" y1="10" x2="10" y2="${10 - len}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/></g>`;
   let ticks = '';
   for (let i = 0; i < 12; i++){ const a = i * Math.PI / 6; ticks += `<circle cx="${(10 + Math.cos(a) * 7).toFixed(2)}" cy="${(10 + Math.sin(a) * 7).toFixed(2)}" r="${i % 3 ? .45 : .8}" fill="#8d93ad"/>`; }
   const time = h === 24 ? words('room.midnight') : `${h % 12 || 12}:${String(m).padStart(2, '0')} PM`, label = esc(words('room.clock', { time }));
-  return `<span class="clock" role="img" aria-label="${label}" title="${label}"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#1b1e33" stroke="#ffd166" stroke-width="1.2"/>${ticks}${hand((h % 12) * 30 + m / 2, 4.6, 1.6, '#f3efe2')}${hand(m * 6, 6.6, 1, '#f3efe2')}<circle cx="10" cy="10" r="1" fill="#e5546a"/></svg></span>`;
+  return `<span class="clock" role="img" aria-label="${label}" title="${label}"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#1b1e33" stroke="#ffd166" stroke-width="1.2"/>${ticks}${hand(.5, 4.6, 1.6, '#f3efe2')}${hand(6, 6.6, 1, '#f3efe2')}<circle cx="10" cy="10" r="1" fill="#e5546a"/></svg></span>`;
 }
 const SPEAKER_ON  = ['...k....', '..kk..y.', 'kkkk.y.y', 'kkkk.y.y', '..kk..y.', '...k....'];
 const SPEAKER_OFF = ['...k....', '..kk....', 'kkkk.r.r', 'kkkk..r.', '..kk.r.r', '...k....'];
