@@ -2425,7 +2425,7 @@ function shadowsSvg(st){
   s += svgRect(4, 10, 12, 16, '#0c0e1c') + svgRect(4, 10, 12, 1, '#2a2438') + svgRect(9.5, 10, 1, 16, '#2a2438') + svgRect(4, 17.5, 12, 1, '#2a2438');
   s += [[6, 12], [12, 14], [7, 21], [13, 23], [10, 19]].map(([x, y]) => svgRect(x, y, 1, 1, '#f3efe2', .6)).join('');
   s += `<polygon points="151,26 159,60 143,60" fill="${lit ? '#2e5a3a' : '#16241c'}"/>` + svgRect(150, 60, 2, 4, '#3a2412');
-  if (lit) s += '<g class="twinkle">' + [[150, 34, '#e5546a'], [153, 41, '#ffd166'], [148, 46, '#7fd0e8'], [155, 51, '#e5546a'], [146, 55, '#ffd166'], [151, 57, '#7fd0e8']].map(([x, y, c]) => svgRect(x, y, 1, 1, c)).join('') + '</g>' + svgRect(150, 24, 2, 2, '#ffd166');
+  if (lit) s += '<g class="twinkle">' + [[150, 34, '#e5546a'], [153, 41, '#ffd166'], [148, 46, '#7fd0e8'], [155, 51, '#e5546a'], [146, 55, '#ffd166'], [151, 57, '#7fd0e8']].map(([x, y, c]) => svgRect(x, y, 1, 1, c)).join('') + '</g>' + treeTopStar(151, 24.8);   // the same star as The Star, three years on: still leaning
   // the sheet, pegged to a string between two chairs, with the floor and a rug in front of it
   s += svgRect(14, 4, 132, 1, '#5b6178') + svgRect(18, 5, 124, 59, lit ? '#d8d0bc' : '#2c2638');
   for (let x = 26; x < 142; x += 12) s += svgRect(x, 5, 1, 59, lit ? '#c6bea8' : '#251f30');
@@ -2928,7 +2928,7 @@ function chairsBack(){
   s += [[111, 13], [116, 17], [125, 12], [130, 18], [113, 26], [127, 27]].map(([x, y]) => svgRect(x, y, 1, 1, '#f3efe2', .7)).join('');
   s += '<g class="twinkle">' + Array.from({ length: 15 }, (_, i) => svgRect(4 + i * 10.5, 7 + Math.round(Math.sin(i * 1.1) * 2 + 2), 1.5, 1.5, ['#e5546a', '#ffd166', '#7fd0e8'][i % 3])).join('') + '</g>';
   s += `<polyline points="${Array.from({ length: 16 }, (_, i) => `${4 + i * 10.5},${7.5 + Math.round(Math.sin(i * 1.1) * 2 + 2)}`).join(' ')}" fill="none" stroke="#1b1420" stroke-width=".5"/>`;
-  s += `<polygon points="146,24 154,56 138,56" fill="#2e5a3a"/>` + svgRect(145, 56, 2, 3, '#3a2412') + svgRect(145, 22, 2, 2, '#ffd166');
+  s += `<polygon points="146,24 154,56 138,56" fill="#2e5a3a"/>` + svgRect(145, 56, 2, 3, '#3a2412') + treeTopStar(146, 22.8);   // his own tree, his own star; he puts it on at the angle it always was
   s += svgRect(6, 46, 18, 12, '#3d6cf0') + svgRect(7, 47, 16, 10, '#2b4fb8') + svgRect(5, 42, 20, 4, '#5a3a24') + `<ellipse cx="14" cy="42" rx="7" ry="1.6" fill="#1b1e33"/>` + svgRect(13.5, 41.4, 1, .6, '#e5546a') + svgRect(20, 38, 1, 4, '#8d93ad') + svgRect(17, 38, 4, .6, '#8d93ad');
   return s;
 }
@@ -3466,7 +3466,7 @@ function starOff(t){ const a = Math.min(TREE.most, TREE.base + TREE.grow * t); r
 function starShape(x, y, r, deg){   // a five-point gold star at x, y, turned deg degrees
   let p = '';
   for (let k = 0; k < 10; k++){ const a = (k * 36 + deg) * Math.PI / 180, rr = k % 2 ? r * .45 : r; p += `${(x + Math.sin(a) * rr).toFixed(2)},${(y - Math.cos(a) * rr).toFixed(2)} `; }
-  return svgDisc(x, y, r * 1.7, 'rgba(255,214,120,.12)') + `<polygon points="${p}" fill="#ffd166" stroke="#c9961a" stroke-width=".5"/>` + svgDisc(x - r * .25, y - r * .3, r * .16, 'rgba(255,255,255,.7)');
+  return (r >= 4 ? svgDisc(x, y, r * 1.7, 'rgba(255,214,120,.12)') : '') + `<polygon points="${p}" fill="#ffd166" stroke="#c9961a" stroke-width=".5"/>` + svgDisc(x - r * .25, y - r * .3, r * .16, 'rgba(255,255,255,.7)');
 }
 function starRoom(){   // the living room behind the tree: striped wallpaper, a snowy window, a clock on the wall
   let s = svgRect(-20, 0, 200, 100, '#4a2f3a');
@@ -3502,6 +3502,9 @@ function starHands(x){   // his own arms reaching up from the bottom of the pict
     s += svgRect(hx - 2.4, hy + 1, 4.8, 1.6, '#e9eef7') + svgDisc(hx, hy, 2.4, '#f0c3a0');
   });
   return s;
+}
+function treeTopStar(x, y){   // the star on top of a little tree in a later room: after The Star it leans the way he put it on at eight
+  return S.star == null ? svgRect(x - 1, y - 1.8, 2, 2, '#ffd166') : starShape(x, y, 2.4, S.star);
 }
 function starSvg(done){
   return svgScene(done ? words('star.picture.done') : words('star.picture'), '<g id="stardyn"></g>');

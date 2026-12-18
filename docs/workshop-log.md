@@ -2183,3 +2183,7 @@ Round 265 follow-up: the vault's screen reader description now mentions the hand
 
 ## Round 266: new room, The Star
 Regis at eight, lifted up by big hands to put the star on the tree. The hands sway, more as the arms tire ("Quick, kiddo. My arms."). Line the star up over the swinging tip and put it on. Miss and it slips into the branches. Get close and it goes on leaning by however far off you were: "Perfect," says somebody below. Nobody ever straightens it. The room behind sways a little slower than the tree, a record crackles, a picture on the wall hangs crooked too. Between The Playroom and the survey show.
+
+
+## Round 267: the star, still leaning
+The little gold square on top of two later trees is now the star from The Star, leaning exactly as far as you put it on at eight: the family tree in The Shadow Show three years later, and his own little tree at the first Friendsmas, where he's put it on at the same angle himself.
