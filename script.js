@@ -719,7 +719,13 @@ animal: reindeer
 left: Left hand
 right: Right hand
 keys: Change a hand to change the shadow: tap, or press 1 and 2.
-mixed: Half {back}, half {front}. Nobody claps.
+mixed: Half {back}, half {front}.
+# One of these after each "mixed" line, in turn.
+shrug: Nobody claps.
+shrug: The duck looks away.
+shrug: The bear isn't sure.
+shrug: The elephant has seen worse.
+shrug: Somebody's stuffing creaks.
 whole: A perfect {animal}. Wrong animal.
 good: The bear doesn't move. He's a bear. You can tell he loved it.
 good: The duck falls over. Best review you ever got.

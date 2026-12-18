@@ -2064,3 +2064,6 @@ A new room between FriendScape and The Warm-Up. Regis at sixteen tapes the Frida
 
 ## Round 242: the tape in the credits
 After The Countdown, the credits thank the DJ if any of his talking got on your tape, or the blank tape if none did. The code guide covers the new room.
+
+## Round 243: the toys react
+In The Shadow Show, a half-and-half shadow now gets a different shrug from the front row each time, so the room never repeats itself.

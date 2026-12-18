@@ -1393,7 +1393,13 @@ animal: reindeer
 left: Left hand
 right: Right hand
 keys: Change a hand to change the shadow: tap, or press 1 and 2.
-mixed: Half {back}, half {front}. Nobody claps.
+mixed: Half {back}, half {front}.
+# One of these after each "mixed" line, in turn.
+shrug: Nobody claps.
+shrug: The duck looks away.
+shrug: The bear isn't sure.
+shrug: The elephant has seen worse.
+shrug: Somebody's stuffing creaks.
 whole: A perfect {animal}. Wrong animal.
 good: The bear doesn't move. He's a bear. You can tell he loved it.
 good: The duck falls over. Best review you ever got.
@@ -4441,7 +4447,8 @@ function shadowsSound(){   // a house with the power out: the wind at the window
   };
 }
 GAMES.shadows = (t, ui) => {
-  const asks = wordList('shadows.ask'), goods = wordList('shadows.good'), names = wordList('shadows.animal');
+  const asks = wordList('shadows.ask'), goods = wordList('shadows.good'), names = wordList('shadows.animal'), shrugs = wordList('shadows.shrug');
+  let shrugged = 0;
   const st = { l: 0, r: 0, at: 0, hop: -1, busy: false, sleigh: false, lights: false };
   let snd = null;
   const draw = () => ui.scene(`<div class="roombox"><div class="roomwrap pixel">${shadowsSvg(st)}</div></div>`);
@@ -4458,7 +4465,7 @@ GAMES.shadows = (t, ui) => {
     if (snd) snd.click();
     const back = SHADOW.left[st.l], front = SHADOW.right[st.r], want = SHADOW.asks[st.at];
     let line;
-    if (back !== front) line = words('shadows.mixed', { back: names[back], front: names[front] });
+    if (back !== front) line = words('shadows.mixed', { back: names[back], front: names[front] }) + ' ' + shrugs[shrugged++ % shrugs.length];
     else if (back !== want) line = words('shadows.whole', { animal: names[back] });
     else {
       st.busy = true; st.hop = st.at; buzz([20, 60, 20]);
