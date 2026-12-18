@@ -5443,9 +5443,69 @@ function rerunSvg(found, glint){
   if (glint){ const d = RERUN.diffs.find(d => d.id === glint), { x, y } = RERUN.tv[1]; s += `<g class="twinkle">${svgSprite(x + d.x + d.w / 2 - 2, y + d.y + d.h / 2 - 2, 1, SPARK, { b: '#ffd166', w: '#fffbe0' })}</g>`; }
   return svgScene(words('rerun.picture'), s);
 }
+function rerunSound(){   // two old TVs on a cart, one in each ear: the church basement on the left (a tired upright piano, a handful of
+                         // people), the thousandth show on the right (a crowd you can't count). Both hiss like tape. Each difference
+                         // you find plays both versions of it, small on the left and big on the right, except the grin, which is the same.
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .28; out.connect(ac.destination);
+  const side = p => { const g = ac.createGain(), pan = ac.createStereoPanner ? ac.createStereoPanner() : null, tv = ac.createBiquadFilter();
+    tv.type = 'bandpass'; tv.frequency.value = 1400; tv.Q.value = .5;   // a little TV speaker each
+    g.connect(tv); if (pan){ pan.pan.value = p; tv.connect(pan); pan.connect(out); } else tv.connect(out); return g; };
+  const L = side(-.75), R = side(.75), C = side(0);
+  const buf = (len, fill) => { const n = Math.ceil(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate); fill(b.getChannelData(0), n); return b; };
+  const play = (b, t, vol, to, loop) => { const src = ac.createBufferSource(), g = ac.createGain(); src.buffer = b; src.loop = !!loop; g.gain.value = vol; src.connect(g); g.connect(to); src.start(t); return g; };
+  const tone = (type, f0, f1, t, len, vol, to) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + len); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g); g.connect(to); o.start(t); o.stop(t + len + .05); };
+  const hiss = buf(2, (d, n) => { for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; });
+  const beds = [play(hiss, ac.currentTime, .05, L, true), play(hiss, ac.currentTime + .37, .05, R, true)];
+  let last = 0;
+  const crowd = buf(3, (d, n) => { for (let i = 0; i < n; i++){ last = (last + .02 * (Math.random() * 2 - 1)) / 1.02; d[i] = last * 4; } });
+  beds.push(play(crowd, ac.currentTime, .5, R, true));                              // the thousandth show's house, always murmuring
+  const hum = ac.createOscillator(), humG = ac.createGain(); hum.frequency.value = 60; humG.gain.value = .015; hum.connect(humG); humG.connect(C); hum.start();
+  const claps = (to, many, len, vol, t) => play(buf(len, (d, n) => {
+    for (let k = 0; k < many; k++){ const at = Math.floor(Math.random() * n * .8), w = Math.floor(ac.sampleRate * .01); for (let i = 0; i < w && at + i < n; i++) d[at + i] += (Math.random() * 2 - 1) * (1 - i / w) ** 2; }
+  }), t, vol, to);
+  const piano = (to, notes, t, vol) => notes.forEach((f, i) => { tone('triangle', f, f * .997, t + i * .02, 1.6, vol, to); tone('sine', f * 2.003, f * 2, t + i * .02, .8, vol * .4, to); });   // a slightly out-of-tune upright
+  const timers = [];
+  const after = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const CHORDS = [[261.6, 329.6, 392], [220, 277.2, 329.6], [246.9, 293.7, 392], [196, 246.9, 293.7]];
+  let c = 0;
+  const noodle = () => { piano(L, CHORDS[c++ % CHORDS.length], ac.currentTime + .05, .03); after(3800 + Math.random() * 2500, noodle); };
+  after(800, noodle);
+  return {
+    same: () => { const t = ac.currentTime + .01; tone('sine', 1200, 1100, t, .05, .06, C); },   // a fingernail on the glass
+    found: id => {
+      const t = ac.currentTime + .05;
+      if (id === 'wheel'){                                                            // a cardboard wheel slowing down; a board of lights racing
+        for (let i = 0, at = 0; i < 9; i++){ at += .08 + i * i * .012; tone('square', 900, 700, t + at, .02, .05, L); }
+        for (let i = 0; i < 16; i++) tone('square', 660 * Math.pow(2, (i % 8) / 8), 660 * Math.pow(2, (i % 8) / 8), t + i * .06, .05, .04, R);
+      }
+      if (id === 'host') [523.3, 659.3, 784].forEach((f, i) => tone('sine', f, f, t + i * .12, .9, .06, C));   // the same grin, in both ears at once
+      if (id === 'prize'){ tone('sine', 2400, 2350, t, .6, .06, L); tone('sine', 3100, 3050, t + .02, .4, .03, L);   // a pie plate set down
+        [[349, 440], [349, 440]].forEach(([a, b], i) => { tone('sawtooth', a, a, t + .5 + i * .35, .25, .05, R); tone('sawtooth', b, b, t + .5 + i * .35, .25, .05, R); }); }   // beep beep
+      if (id === 'light'){ tone('sawtooth', 120, 120, t, .7, .025, L);                // a bare bulb buzzing
+        tone('sine', 90, 60, t + .6, .12, .2, R); claps(R, 160, 1.6, .5, t + .7); }   // the APPLAUSE sign clunks on, and the room obeys
+      if (id === 'audience'){ claps(L, 5, 1.2, .6, t); claps(R, 400, 2.5, .35, t + .1); }   // five people, then everybody
+    },
+    end: () => {                                         // both tapes wind down together, and pop out
+      const t = ac.currentTime + .05;
+      [L, R].forEach(to => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(392, t); o.frequency.exponentialRampToValueAtTime(60, t + 1.4); g.gain.setValueAtTime(.05, t); g.gain.linearRampToValueAtTime(0, t + 1.4); o.connect(g); g.connect(to); o.start(t); o.stop(t + 1.5); });
+      tone('sine', 140, 80, t + 1.5, .1, .25, L); tone('sine', 150, 85, t + 1.62, .1, .25, R);
+      beds.forEach(g => g.gain.setTargetAtTime(0, t + 1.2, .2));                     // and both screens go to quiet
+      timers.forEach(clearTimeout);
+    },
+    pocket: () => { const t = ac.currentTime + .02; tone('sine', 200, 120, t, .08, .2, C); },
+    close: () => { timers.forEach(clearTimeout); try { ac.close(); } catch (e) {} }
+  };
+}
+
 GAMES.diff = (t, ui) => {
   const found = [], same = wordList('rerun.same');
   let misses = 0, said = 0, glint = null;
+  const snd = rerunSound();                         // the press that brought you here starts it
+  if (snd) cleanup = () => snd.close();
   const pct = (v, of) => +(v / of * 100).toFixed(2);
   const hots = () => RERUN.tv.flatMap(({ x, y }, i) => [{ id: 'screen', label: i ? words('rerun.tv.last') : words('rerun.tv.first'), l: pct(x, 160), t: pct(y, 100), w: pct(RERUN.w, 160), h: pct(RERUN.h, 100) }]
     .concat(RERUN.diffs.filter(d => !found.includes(d.id)).map(d => ({ id: d.id, label: d.label + ', ' + (i ? words('rerun.tv.last') : words('rerun.tv.first')), l: pct(x + d.x, 160), t: pct(y + d.y, 100), w: pct(d.w, 160), h: pct(d.h, 100) }))));
@@ -5453,18 +5513,24 @@ GAMES.diff = (t, ui) => {
   const draw = () => drawScene(ui, rerunSvg(found, glint), found.length < RERUN.diffs.length ? hots() : [], tap);
   const tap = id => {
     if (id === 'screen'){
-      misses++;
+      misses++; if (snd) snd.same();
       if (misses >= RERUN.hint && !glint){ glint = RERUN.diffs.find(d => !found.includes(d.id)).id; draw(); return ui.say(words('rerun.hint')); }
       return ui.say(same[said++ % same.length]);
     }
     found.push(id); misses = 0; if (glint === id) glint = null;
+    if (snd) snd.found(id);
     draw(); ui.say(words('rerun.found.' + id) + (id === 'audience' && (S.pilot || []).length === 3 ? ' ' + words('rerun.found.audience.fan', { name: wordList('pilot.name')[0] }) : ''));   // after The Pilot, one face you can make out
     if (found.length < RERUN.diffs.length) return status();
     ui.controls(`<button class="btn" id="rmore" type="button">${words('rerun.more')}</button>`);
     $('#rmore').onclick = () => {
       // both tapes pop out, and there's room in his pocket for one: S.tape, for the ending
       ui.say(words('rerun.end') + ' ' + words('rerun.choose'));
-      choiceButtons(ui, [{ k: 'first', label: words('rerun.keep.first') }, { k: 'last', label: words('rerun.keep.last') }], k => { S.tape = k; ui.finish(words('rerun.kept.' + k)); }, 'choices--two');
+      if (snd) snd.end();
+      choiceButtons(ui, [{ k: 'first', label: words('rerun.keep.first') }, { k: 'last', label: words('rerun.keep.last') }], k => {
+        S.tape = k;
+        if (snd) snd.pocket();
+        const keep = cleanup; cleanup = null; ui.finish(words('rerun.kept.' + k)); cleanup = keep;   // let the click land
+      }, 'choices--two');
       focus($('.choices .btn'));
     };
     focus($('#rmore'));

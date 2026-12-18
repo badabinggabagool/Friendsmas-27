@@ -1774,3 +1774,9 @@ Each of the three memories plays two notes on a music box, and they are the same
 The six falling notes now run through the second half of the game. Under the Big Board's applause they play one at a time and nobody in the studio hears them. In the vault, the memories play them again, and the mirror plays them with holes in it.
 
 At the window, once the frost lets go, somebody inside winds a music box and plays the tune a last time, warm and whole, with a few low notes under it. And this time it doesn't stop on the low note. Three more notes climb back up to where it started and land on a full chord. Home. If the waltz from the wedding is playing too, it waits its turn.
+
+## Round 163: the Rerun in stereo
+
+The two TVs were silent. Now they play one in each ear. On the left, the church basement: tape hiss and a slightly out-of-tune upright piano drifting through a few chords. On the right, the thousandth show: tape hiss and a crowd you can't count.
+
+Each difference you find plays both versions of itself, small on the left and big on the right. The pizza-box wheel ticks to a stop while the board of lights races. A pie plate clinks, a car goes beep beep. A bare bulb buzzes, then the APPLAUSE sign clunks on and the room obeys. Five people clap, then everybody. The grin is the one thing that sounds the same in both ears at once. At the end, both tapes wind down together and pop out, and the one you keep clicks into your pocket.
