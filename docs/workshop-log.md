@@ -1508,3 +1508,9 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** The Answering Machine was silent. Now each message starts the way they used to: a click, a little tape hiss, then the long beep. Deleting one makes a short erase sound. All of it is made in the browser, like the music box, so there are no sound files.
 
 **How to change it.** `machineSound()` in index.html (the pitches and lengths are in `beep` and `erase`).
+
+## Round 119: whoever came along waits outside too
+
+**Why.** In The Window, the cat or pigeon was still sitting at the party table inside, while Regis stood out in the snow. Now it's out on the sill with him, looking in.
+
+**How to change it.** In `index.html`, `frostFront()` has the `buddySvg` line for the sill position; `endingSvg` skips the indoor buddy when `o.outside` is set.

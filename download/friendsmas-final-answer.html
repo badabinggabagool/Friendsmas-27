@@ -2806,8 +2806,8 @@ function endingSvg(o = {}){   // o.outside: the room through the window, before 
   seats.forEach((w, i) => { s += svgRect(36 + i * 12, 52, 6, 2, '#ffffff'); });
   s += svgRect(86, 49, 9, 4, '#e9b872') + svgRect(87, 48, 7, 1, '#c98b3a') + svgRect(89, 49, 1, 1, '#a0522d') + svgRect(92, 50, 1, 1, '#a0522d');   // the pie
   if (S.monkeyBack) s += svgRect(13, 24, 2, 1, '#e8d84a') + svgRect(17, 24, 2, 1, '#e8d84a');   // the jaguar, outside the window, come for its statue
-  if (S.buddy === 'cat') s += svgSprite(27, 48, 1, ['k...k', 'kkkkk', 'kgkgk', 'kkkkk', '.kkk.'], { k: '#3a3550', g: '#9be36b' });
-  if (S.buddy === 'pigeon') s += svgSprite(27, 48, 1, ['.ggg.', 'gwgg.', 'ggggo', '.ggg.', '..g..'], { g: '#8d93ad', w: '#f3efe2', o: '#ff9547' });
+  if (S.buddy === 'cat' && !o.outside) s += svgSprite(27, 48, 1, ['k...k', 'kkkkk', 'kgkgk', 'kkkkk', '.kkk.'], { k: '#3a3550', g: '#9be36b' });
+  if (S.buddy === 'pigeon' && !o.outside) s += svgSprite(27, 48, 1, ['.ggg.', 'gwgg.', 'ggggo', '.ggg.', '..g..'], { g: '#8d93ad', w: '#f3efe2', o: '#ff9547' });
   if (!o.outside){
     // Joy, just off her night shift on the rooftop, at the end of the table by the door: long pink hair with
     // snow still in it, the black coat with the gold buttons
@@ -4761,6 +4761,7 @@ function frostFront(){
   let s = svgRect(x - 4, y - 4, w + 8, 4, '#e8e0cc') + svgRect(x - 4, y + h, w + 8, 4, '#e8e0cc') + svgRect(x - 4, y, 4, h, '#e8e0cc') + svgRect(x + w, y, 4, h, '#e8e0cc');
   s += svgRect(x + w / 2 - 1, y, 2, h, '#e8e0cc') + svgRect(x, y + h / 2 - 1, w, 2, '#e8e0cc');
   s += svgRect(x - 8, y + h + 4, w + 16, 3, '#cfc6b0') + svgRect(x - 8, y + h + 7, w + 16, 1, '#8a8070');   // the sill
+  s += buddySvg({ cat: [x + w - 18, y + h - 5, 1], pigeon: [x + w - 16, y + h - 9, 1] });   // whoever came along waits out here with him, on the sill
   [[x - 6, 6], [x + 4, 9], [x + 20, 5], [x + 40, 11], [x + 58, 7], [x + 74, 10], [x + w - 2, 8]].forEach(([sx, sw]) => { s += svgRect(sx, y + h + 2, sw, 2, '#f3f6fb'); });   // snow along it
   [[12, 10], [20, 40], [8, 70], [146, 22], [150, 55], [140, 76], [26, 82], [136, 6], [70, 4], [104, 3]].forEach(([fx, fy]) => { s += svgRect(fx, fy, 1, 1, '#f3f6fb', .8); });
   return `<svg class="room frostfront" viewBox="0 0 160 100" shape-rendering="crispEdges" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">${s}</svg>`;
