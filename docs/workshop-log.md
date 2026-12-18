@@ -1814,3 +1814,9 @@ When you read it, you hear it: one short voiced blip per word, each with its own
 The commercial break was silent. Now the TV flickers on with a crackle and a hum, and before the Jackpot King says a word, his own jingle plays: brass and a cheap organ, bouncy and a little too pleased with itself (an original tune). His lines come out as big, confident voice blips through a tiny TV speaker, rising on the sell.
 
 The Skip button boops as it ducks away. Skipping cuts him off mid-word with a burst of static. Sitting through to the end gets a short reprise of the jingle. Either way the picture collapses to a dot with a falling zip, and behind you a door creaks open.
+
+## Round 170: four hundred people do what your sign says
+
+The Warm-Up was silent. Now you're just out of shot in Monty Silver's studio: the lights hum, and Monty's lines come out in warm, unhurried voice blips.
+
+Every sign you hold up, the room obeys, out loud. Applause roars. Laugh is a wave of "ha ha ha" from a crowd of voices. Aww is a soft falling "aww", like one very large grandmother. Quiet goes so still that the hum of the lights gets louder. Get it wrong and the room still does it, and somebody coughs into the silence afterwards. At the end, Monty's hand lands on your shoulder.

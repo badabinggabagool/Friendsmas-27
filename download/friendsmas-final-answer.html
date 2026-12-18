@@ -3992,14 +3992,78 @@ function warmupSvg(st){
   } else s += svgRect(140, 88, 18, 10, '#f3efe2') + svgRect(140, 90, 18, 1, '#c9cfdf');   // the stack of signs on his knees
   return svgScene(`Monty Silver's game show, from the side: a silver-haired host at his desk under a spotlight, the audience on the bleachers, and Regis at nineteen crouched in the corner${sign ? `, holding up a sign that says ${sign.toUpperCase()}` : st.manager ? ', and the floor manager in a headset beside him with the signs under her arm' : ' with a stack of signs'}`, s);
 }
+function warmupSound(){   // Monty Silver's studio from just out of shot: the lights humming, Monty's warm old-pro voice as blips, and
+                          // four hundred people doing exactly what your sign says: roaring, laughing like a wave on a pier, going
+                          // "aww" like one very large grandmother, or going so quiet the lights get loud. A wrong sign gets a cough after.
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .3; out.connect(ac.destination);
+  const hall = ac.createDelay(1), back = ac.createGain(), dull = ac.createBiquadFilter();
+  hall.delayTime.value = .21; back.gain.value = .3; dull.type = 'lowpass'; dull.frequency.value = 2000;
+  hall.connect(dull); dull.connect(back); back.connect(hall); dull.connect(out);
+  const buf = (len, fill) => { const n = Math.ceil(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate); fill(b.getChannelData(0), n); return b; };
+  const play = (b, t, vol, type, f, q) => { const src = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(); src.buffer = b; fl.type = type; fl.frequency.value = f; fl.Q.value = q; g.gain.value = vol; src.connect(fl); fl.connect(g); g.connect(out); g.connect(hall); src.start(t); };
+  const lights = ac.createOscillator(), lf = ac.createBiquadFilter(), lg = ac.createGain(); lights.type = 'sawtooth'; lights.frequency.value = 120; lf.type = 'bandpass'; lf.frequency.value = 1800; lf.Q.value = 5; lg.gain.value = .008;
+  lights.connect(lf); lf.connect(lg); lg.connect(out); lights.start();
+  const claps = (len, many) => buf(len, (d, n) => {
+    for (let k = 0; k < many * len; k++){ const at = Math.floor(n * Math.pow(Math.random(), 1.3)), w = Math.floor(ac.sampleRate * (.006 + Math.random() * .012)), v = .3 + Math.random() * .7;
+      for (let i = 0; i < w && at + i < n; i++) d[at + i] += (Math.random() * 2 - 1) * v * (1 - i / w) ** 2; }
+    for (let i = 0; i < n; i++) d[i] *= Math.min(1, i / (n * .04)) * (1 - i / n);
+  });
+  const voices = (t, len, many, f0, f1, form, vol, pulse) => {     // a lot of people on one vowel; pulse chops it into "ha ha ha"
+    for (let v = 0; v < many; v++){
+      const o = ac.createOscillator(), fl = ac.createBiquadFilter(), g = ac.createGain(), p = (f0 + Math.random() * f0 * .6), st = t + Math.random() * .15;
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(p, st); o.frequency.exponentialRampToValueAtTime(p * f1 / f0, st + len);
+      fl.type = 'bandpass'; fl.frequency.value = form; fl.Q.value = 4;
+      g.gain.setValueAtTime(0, st);
+      if (pulse){ const rate = 4.5 + Math.random() * 2; for (let k = 0; k < len * rate; k++){ const a = st + k / rate; g.gain.linearRampToValueAtTime(vol * (1 - k / (len * rate)), a + .03); g.gain.linearRampToValueAtTime(0, a + .12); } }
+      else { g.gain.linearRampToValueAtTime(vol, st + .2); g.gain.exponentialRampToValueAtTime(.001, st + len); }
+      o.connect(fl); fl.connect(g); g.connect(out); g.connect(hall); o.start(st); o.stop(st + len + .1);
+    }
+  };
+  const REACT = {
+    applause: t => play(claps(2.8, 420), t, .55, 'bandpass', 1700, .9),
+    laugh: t => voices(t, 1.6, 9, 180, 150, 800, .03, true),
+    aww: t => voices(t, 1.4, 10, 170, 125, 750, .025, false),
+    quiet: t => { lg.gain.setTargetAtTime(.03, t, .1); lg.gain.setTargetAtTime(.008, t + 2.2, .4); }   // so still the lights get loud
+  };
+  return {
+    monty: text => {                                     // his line, in warm unhurried blips
+      let t = ac.currentTime + .1;
+      text.replace(/^\w+:\s*/, '').split(/\s+/).filter(Boolean).forEach((w, i, all) => {
+        const len = .08 + Math.min(9, w.length) * .03, f = 118 * (1 + .12 * Math.sin(i * 1.1)) * (1 - .15 * i / all.length);
+        const o = ac.createOscillator(), a = ac.createBiquadFilter(), g = ac.createGain();
+        o.type = 'sawtooth'; o.frequency.setValueAtTime(f * 1.05, t); o.frequency.exponentialRampToValueAtTime(f, t + len * .5);
+        a.type = 'bandpass'; a.frequency.value = [650, 520, 880, 420, 760][w.length % 5]; a.Q.value = 5;
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.18, t + .02); g.gain.linearRampToValueAtTime(0, t + len);
+        o.connect(a); a.connect(g); g.connect(out); g.connect(hall); o.start(t); o.stop(t + len + .05);
+        t += len + (/[.,?!]$/.test(w) ? .22 : .05);
+      });
+    },
+    sign: (k, ok) => {                                   // the card goes up with a flap, and the room does what it says
+      const t = ac.currentTime + .02;
+      play(buf(.1, (d, n) => { for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / n); }), t, .25, 'bandpass', 900, 1);
+      REACT[k](t + .25);
+      if (!ok) play(buf(.25, (d, n) => { for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (i < n * .3 ? 1 : (1 - i / n) * .6); }), t + (k === 'quiet' ? 1.8 : 2.6), .4, 'bandpass', 500, 1.5);   // somebody coughs
+    },
+    pat: () => { const t = ac.currentTime + .05; [0, .18].forEach(d => play(buf(.04, (x, n) => { for (let i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 3; }), t + d, .5, 'lowpass', 700, .7)); },   // a hand on your shoulder
+    close: () => { try { ac.close(); } catch (e) {} }
+  };
+}
+
 GAMES.cue = (t, ui) => {
   const lines = wordList('warmup.line'), cues = wordList('warmup.cue'), labels = wordList('warmup.sign');
   const st = { sign: null, react: false, ok: true };
   let at = 0, right = 0;
+  const snd = warmupSound();                         // the press that brought you here starts it
+  if (snd) cleanup = () => snd.close();
   const draw = () => drawScene(ui, warmupSvg(st), [], () => {});
   const ask = () => {
     st.sign = null; st.react = false; draw();
     ui.say(lines[at]);
+    if (snd) snd.monty(lines[at]);
     ui.controls(`<div class="choices choices--two">${WARMUP.signs.map((k, i) =>
       `<button class="btn btn--alt" type="button" data-k="${k}"><span class="num">${i + 1}</span>${esc(labels[i])}</button>`).join('')}</div><p class="muted">${words('warmup.keys')}</p>`);
     const pick = k => {
@@ -4007,6 +4071,7 @@ GAMES.cue = (t, ui) => {
       const ok = k === cues[at];
       if (ok) right++;
       st.sign = k; st.react = true; st.ok = ok; draw();
+      if (snd) snd.sign(k, ok);
       sayMore($('#dialog'), ok ? words('warmup.right.' + k) : words('warmup.wrong.' + k));
       at++;
       if (at >= lines.length) return wrap();
@@ -4023,7 +4088,10 @@ GAMES.cue = (t, ui) => {
     ui.controls(`<button class="btn" id="wmore" type="button">${words('warmup.more')}</button>`);
     $('#wmore').onclick = () => {
       st.sign = null; st.react = false; st.manager = true; draw();
+      if (snd) snd.pat();
+      const keep = cleanup; cleanup = null;           // the pat on the shoulder lands under Continue
       ui.finish((right >= WARMUP.great ? words('warmup.end.great') : right >= WARMUP.ok ? words('warmup.end.ok') : words('warmup.end.bad')) + ' ' + words('warmup.farewell'));
+      cleanup = keep;
     };
     focus($('#wmore'));
   };
