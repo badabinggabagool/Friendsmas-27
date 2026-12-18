@@ -2587,6 +2587,7 @@ function blizzardSvg(st){
   s += svgRect(3, 20, 32, 52, '#3a3f55') + svgRect(5, 22, 28, 50, '#0a1022') + svgRect(5, 22, 28, 12, '#5a6078');
   for (let y = 24; y < 34; y += 3) s += svgRect(5, y, 28, 1, '#454b63');
   [[5, 68, 40, 4], [5, 65, 28, 3], [5, 62, 14, 3], [40, 70, 14, 2]].forEach(([x, y, w, h]) => { s += svgRect(x, y, w, h, '#e8eef8'); });
+  s += `<g transform="translate(9 51)">${spriteCells(GOOSE, Object.assign({}, PALETTE, { E: '#1b1e33' }))}</g>`;   // and in the doorway, out of the storm, a goose. Nobody saw it come in
   // Regis, centre stage, with snow on his shoulders
   s += svgSprite(64, 36, 1.5, HOST, HOST_PAL) + svgRect(66, 55, 3, 1, '#ffffff') + svgRect(83, 55, 3, 1, '#ffffff');
   // the camera, its red light, and the teleprompter glass in front of the lens, icing over

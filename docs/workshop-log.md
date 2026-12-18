@@ -1934,3 +1934,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 
 ## Round 199: they're there before the music
 - Fixed The First Dance: before you wound the music box, the pool of light was empty and the window had no snow, though the picture's description says Regis and Joy are dancing. Now the two of them stand in the light waiting for the music, with snow outside.
+
+## Round 200: the goose got in
+- The Blizzard Show: a goose now shelters from the storm in the stuck loading door. Nobody mentions it. ("The goose got in again," the friends say on the answering machine.)

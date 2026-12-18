@@ -1119,7 +1119,7 @@ clean: Every line, right through the ice.
 mixed: The ice got {n} lines. The three in coats will tell it for years.
 mixed.one: The ice got one line. The three in coats will tell it for years.
 call: Your old roommate, still your floor manager, wipes the prompter with a sleeve. "Same time next week."
-picture: A TV studio in a snowstorm: a 500 sign in bulbs, a loading door stuck open with snow drifting in, the host at centre stage with snow on his shoulders, a camera with its teleprompter glass icing over, and three people in coats in the front row
+picture: A TV studio in a snowstorm: a 500 sign in bulbs, a loading door stuck open with snow drifting in and a goose sheltering in it, the host at centre stage with snow on his shoulders, a camera with its teleprompter glass icing over, and three people in coats in the front row
 picture.done: The same studio after the show, the camera's red light off and the snow settled on the floor
 
 [bigboard]
