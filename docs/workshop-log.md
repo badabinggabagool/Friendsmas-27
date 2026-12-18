@@ -1574,3 +1574,9 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** The back of the truck now has the road under it: a low rumble that fades in like waking up, the engine leaning into hills, and every few seconds a bump with the crates rattling after it. When you wait it out, the engine dies away as the truck pulls up in the jungle.
 
 **How to change it.** `truckSound()` in `index.html`; the bumps are scheduled in `GAMES.truck`.
+
+## Round 130: The Blizzard Show, heard
+
+**Why.** The storm howls through the stuck loading door, and the howl climbs as each line's time runs out, so you can hear the ice winning. Ice ticks on the glass when a new line comes up, a right word gets three people clapping in mittens, and when the show ends the wind dies down: the snow has stopped.
+
+**How to change it.** `blizzSound()` in `index.html`; it starts on Roll camera.
