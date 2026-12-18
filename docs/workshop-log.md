@@ -1758,3 +1758,7 @@ The thousandth show was silent. Now the studio is a full house murmuring in the 
 Every pair gets the works: a ding ding, a brass stab from the band, a wave of applause. Under each round of applause, one quiet music-box note. Six pairs, six notes, falling, and together they make a little tune that sounds nothing like a game show.
 
 When the board is clear the room roars, then drains to nothing, and the tune's last note sounds in the empty studio. If the woman from The Pilot is there, one pair of hands keeps clapping at the back, slow and a little uneven.
+
+## Round 160: somebody really does live in the vault
+
+The vault's story says "Somebody lives here", but the room looked like a set. Now it looks lived in: faded wallpaper with a small gold diamond pattern, the vault's riveted steel showing along the top, and a string of fairy lights pinned up across it, twinkling. The candle throws a soft circle of warm light over the desk and shelf. A mug of cocoa with a cinnamon stick sits on the desk, still steaming, as if whoever lives here just stepped out (the room "smells like cinnamon"). The mirror got a gilded frame with a small carved crest and a shadow on the floor, and the floorboards got proper joints and a baseboard.

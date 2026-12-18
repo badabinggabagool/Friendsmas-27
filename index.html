@@ -6244,8 +6244,19 @@ const VAULT_HOTS = [
 function vaultSvg(v){
   let s = svgRect(0, 0, 160, 68, '#33294d');
   for (let x = 16; x < 160; x += 16) s += svgRect(x, 0, 1, 68, '#2a2140');
-  s += svgRect(0, 68, 160, 32, '#6b4f3a') + svgRect(0, 67, 160, 2, '#1b1a30');
+  // old wallpaper: a small gold diamond between each pair of stripes, faded almost to nothing
+  for (let y = 6; y < 64; y += 10) for (let x = 8 + (y % 20 === 6 ? 0 : 8) - 8; x < 160; x += 16) s += svgRect(x + 7, y, 1, 1, '#4a3d63') + svgRect(x + 6, y + 1, 3, 1, '#40345a') + svgRect(x + 7, y + 2, 1, 1, '#4a3d63');
+  // the vault's own wall shows at the top: riveted steel, and a string of fairy lights pinned along it
+  s += svgRect(0, 0, 160, 5, '#3c4156') + svgRect(0, 5, 160, 1, '#22263a');
+  for (let x = 4; x < 160; x += 12) s += svgRect(x, 2, 1, 1, '#6b7290');
+  let wire = '';
+  for (let x = 0; x < 160; x += 2) wire += svgRect(x, 7 + Math.round(2.2 * Math.sin(x / 9.5) + 2.2), 2, 1, '#1b1a30');
+  s += wire + `<g class="twinkle">${[4, 23, 42, 61, 80, 99, 118, 137, 156].map((x, i) => svgRect(x, 8 + Math.round(2.2 * Math.sin(x / 9.5) + 2.2), 2, 2, ['#ffd166', '#e5546a', '#52b788', '#6fa8dc'][i % 4])).join('')}</g>`;
+  s += svgRect(0, 68, 160, 32, '#6b4f3a') + svgRect(0, 67, 160, 2, '#1b1a30') + svgRect(0, 66, 160, 1, '#4a3a2e');   // baseboard
   for (let y = 77; y < 100; y += 9) s += svgRect(0, y, 160, 1, '#5a4130');
+  [[30, 69], [88, 69], [140, 69], [12, 78], [66, 78], [118, 78], [44, 87], [100, 87], [150, 87]].forEach(([x, y]) => { s += svgRect(x, y, 1, 8, '#5a4130'); });   // board ends
+  // the candle's warm light, spilling across the right half of the room
+  [42, 32, 23, 15].forEach(r => { s += svgDisc(139, 43, r, 'rgba(255,170,90,.03)'); });
   // rug
   s += svgRect(52, 82, 56, 10, '#e5546a') + svgRect(52, 84, 56, 1, '#ffd166') + svgRect(52, 89, 56, 1, '#ffd166');
   // spare scarf on a hook
@@ -6256,7 +6267,9 @@ function vaultSvg(v){
   ['#e5546a', '#52b788', '#5b8def', '#ff9547'].forEach((c, i) => { s += svgRect(44 + i * 4, 31, 2, 4, c); });
   s += svgRect(61, 33, 1, 2, '#8d93ad');
   // mirror, under a dust sheet until the mementos are found
-  s += svgRect(66, 12, 36, 56, '#c98e4f');
+  s += svgRect(66, 12, 36, 56, '#c98e4f') + svgRect(66, 12, 36, 1, '#e2b06e') + svgRect(66, 12, 1, 56, '#e2b06e') + svgRect(101, 12, 1, 56, '#8a5f30');
+  s += svgRect(81, 9, 6, 3, '#c98e4f') + svgRect(83, 7, 2, 2, '#e2b06e');   // a little carved crest on top
+  s += svgRect(64, 68, 40, 2, 'rgba(0,0,0,.25)');                            // its shadow on the floor
   // the man in the mirror: thinner than he remembers, see-through, his edges drifting off like smoke
   if (v.mirror) s += svgRect(68, 14, 32, 52, '#9db8e0') + svgRect(70, 16, 3, 12, '#d7f2ff') + `<g opacity=".5">${svgSprite(68, 17, 2, HOST, HOST_PAL)}</g>`
     + [[70, 30], [69, 44], [96, 26], [97, 40], [72, 58], [95, 54], [68, 36], [98, 48]].map(([x, y], i) => svgRect(x, y, 2, 2, `rgba(243,239,226,${.25 + (i % 3) * .1})`)).join('');
@@ -6264,6 +6277,9 @@ function vaultSvg(v){
     + svgRect(64, 10, 40, 58, '#d9d3c0') + svgRect(72, 10, 1, 58, '#bdb6a0') + svgRect(83, 10, 1, 58, '#bdb6a0') + svgRect(95, 10, 1, 58, '#bdb6a0') + svgRect(64, 68, 12, 2, '#d9d3c0') + svgRect(90, 68, 14, 1, '#d9d3c0') + '</g>';
   // desk with a recipe card and a candle
   s += svgRect(110, 52, 36, 4, '#a9793f') + svgRect(112, 56, 4, 12, '#7d5528') + svgRect(140, 56, 4, 12, '#7d5528');
+  // a mug of cocoa with a cinnamon stick in it, still steaming: whoever lives here just stepped away
+  s += svgRect(111, 47, 4, 5, '#e5546a') + svgRect(115, 48, 1, 2, '#e5546a') + svgRect(111, 47, 4, 1, '#5a3420') + svgRect(113, 44, 1, 4, '#9c5a2c');
+  s += `<g class="steam">${svgRect(112, 41, 1, 2, 'rgba(243,239,226,.45)') + svgRect(113, 38, 1, 2, 'rgba(243,239,226,.35)') + svgRect(112, 35, 1, 2, 'rgba(243,239,226,.25)')}</g>`;
   s += svgRect(116, 44, 16, 8, '#f3efe2') + svgRect(118, 46, 12, 1, '#8d93ad') + svgRect(118, 48, 9, 1, '#8d93ad') + svgRect(118, 50, 11, 1, '#8d93ad');
   s += svgRect(138, 45, 3, 7, '#f3efe2') + `<g class="flicker">${svgRect(136, 39, 7, 9, 'rgba(255,149,71,.1)') + svgRect(135, 40, 9, 7, 'rgba(255,149,71,.1)') + svgRect(138, 41, 3, 5, 'rgba(255,209,102,.16)') + svgRect(137, 42, 5, 3, 'rgba(255,209,102,.16)') + svgRect(139, 42, 1, 3, '#ff9547') + svgRect(139, 43, 1, 1, '#ffd166')}</g>`;
   // the Best Host trophy from the Big Board, on a shelf by itself, with a crayon note taped under it
