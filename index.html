@@ -3245,7 +3245,7 @@ GAMES.machine = (t, ui) => {
   const draw = () => {
     ui.scene(`<div class="roombox"><div class="roomwrap pixel">${machineSvg({ lens: msgs.map(m => m.length), marks, on, done })}${peekHots('machine').map(h => `<button class="hot" data-hot="peek" aria-label="${h.label}" style="left:${h.l}%;top:${h.t}%;width:${h.w}%;height:${h.h}%"></button>`).join('')}</div></div>`);
     const hot = $('.hot[data-hot="peek"]');
-    if (hot) hot.onclick = () => { if (!peekLeft('machine')) return; S.peeked = (S.peeked || []).concat('machine'); draw(); sayMore($('#dialog'), words('machine.peek')); };   // added under the message, so the message stays
+    if (hot) hot.onclick = () => { if (!peekLeft('machine')) return; peekChime(); S.peeked = (S.peeked || []).concat('machine'); draw(); sayMore($('#dialog'), words('machine.peek')); };   // added under the message, so the message stays
   };
   const ask = () => {
     ui.controls(`<button class="btn" id="msave" type="button">${words('machine.save')}</button><button class="btn btn--alt" id="mdel" type="button">${words('machine.delete')}</button><p class="muted">${words('machine.keys')}</p>`);
@@ -4533,8 +4533,26 @@ function peekHots(room){
   const p = PEEK[room];
   return peekLeft(room) ? [{ id: 'peek', label: 'A small face, peeking', l: (p.x - 2) / 1.6, t: p.y - 2, w: 16 / 1.6, h: p.rows + 4 }] : [];
 }
+function peekChime(){   // catching him: a little shake of sleigh bells, gone as fast as he is
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  let ac;
+  try { ac = new AC(); } catch (e) { return; }
+  const out = ac.createGain(); out.gain.value = .14; out.connect(ac.destination);
+  const t0 = ac.currentTime + .03;
+  for (let i = 0; i < 7; i++){
+    const t = t0 + i * .07 + Math.random() * .02, f = 2500 + Math.random() * 500, vol = 1 - i / 8;
+    [[1, 1], [2.76, .35], [5.4, .15]].forEach(([k, v]) => {
+      const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f * k;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * v * .4, t + .003); g.gain.exponentialRampToValueAtTime(.0005, t + .35 / k);
+      o.connect(g); g.connect(out); o.start(t); o.stop(t + .4);
+    });
+  }
+  setTimeout(() => { try { ac.close(); } catch (e) {} }, 1500);
+}
 function peekTap(ui, room, redraw){
   if (!peekLeft(room)) return;
+  peekChime();
   S.peeked = (S.peeked || []).concat(room);
   redraw();
   ui.say(words(room + '.peek'));

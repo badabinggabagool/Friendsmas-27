@@ -1928,3 +1928,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 ## Round 197: a fifth peek
 - The boy in the red coat now peeks in a fifth room: faint in the answering machine's night window, standing in the living room behind Regis's reflection. Tap him and a line is added under the message, so the message isn't lost.
 - The Finale's host and the credits now count to five, with a new line for four.
+
+## Round 198: sleigh bells
+- Catching the boy in the red coat now makes a quick shake of sleigh bells, in all five rooms he peeks from. It goes quiet with the speaker button like everything else.
