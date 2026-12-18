@@ -1694,3 +1694,9 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** The alley, the bin and Club Jackpot hadn't had a trim yet, and the club's lines ran longest in the game, about 25 words each. All three are about a fifth shorter now. "It's about you. They used the good picture." "Your name on the glass, in lipstick. You've never been here in your life." The Jackpot King: "Something heavy meets the back of your head. Lights out." Noir likes short sentences anyway.
 
 **How to change it.** `[alley]`, `[bin]` and `[club]` in `script.js`.
+
+## Round 150: The jungle goes quiet
+
+**Why.** The jungle is the biggest picture in the game and it was silent. Now the waterfall roars behind the trees, insects swell and fall, and birds call all over the clearing: whistles, trills, a two-note call far off, a howler monkey very far away. The macaw squawks, and when it repeats what you said in the truck it does it in your voice, through a beak. The vine creaks. Then you lift the statue: stone scrapes, gold rings, and every bird stops at once. Only the leaves, rustling. Run, and you crash through them out above the lake, where the falls are far off, the water laps and a frog starts up. Wait, and the jaguar growls. Pet it and it purrs like an outboard motor, and the birds come back.
+
+**How to change it.** `jungleSound()` in `index.html`, above `GAMES.jungle`. `BIRDS` is the list of calls; add one as a function of start time.
