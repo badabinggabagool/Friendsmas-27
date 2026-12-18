@@ -1610,3 +1610,9 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** The first room of the game was silent. Now the dark hums once you catch your first wisp, and each piece of Regis comes back with its own sound, far off and echoing: the buzzer he hated, the swish of his tie, a ding of prize money, a swell of applause, then wind. Each catch also adds one note of a warm chord over the hum, so by the last wisp he sounds whole. The voice in the dark arrives with a little shimmer, and the fall is a long falling whistle as the hum lets go.
 
 **How to change it.** `voidSound()` in `index.html`. `MEM` holds the five memory sounds in order and `CHORD` the notes they add.
+
+## Round 136: the ice cave, redrawn
+
+**Why.** The ice cave was flat blue boxes. Now the walls are big faceted slabs of ice with bubbles frozen in them, the tunnel goes back in rings lit gold from inside by the shard, the fish is frozen in a clear block still blowing bubbles, the icicles come in every length, mist lies along the floor, and the floor is a cracked mirror holding a faint upside-down yeti and the shard's glow. Warm against cold, so the shard is the first thing you see.
+
+**How to change it.** `caveSvg()` in `index.html`. The place has nothing to tap, so nothing else changed.

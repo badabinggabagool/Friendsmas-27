@@ -4415,29 +4415,51 @@ DEST.kitchen.svg = kitchenSvg;
 /* --- Place 2: the ice cave, with a yeti snoring somewhere down the tunnel. --- */
 const ZZZ = ['zzzzz', '...z.', '..z..', '.z...', 'zzzzz'];
 function caveSvg(){
-  let s = svgRect(0, 0, 160, 100, '#1f3a5f') + svgRect(0, 0, 160, 6, '#18304f');
-  s += svgRect(6, 30, 14, 20, '#25456f') + svgRect(40, 44, 10, 14, '#25456f') + svgRect(140, 28, 12, 22, '#25456f');
-  // the tunnel, and the yeti asleep in it on his side in striped pajamas and a nightcap, hugging his
-  // pillow, with the star shard glowing by his head for a night light
   const K = '#1b1e33';
-  s += svgDisc(82, 58, 22, '#2b4f7a') + svgDisc(82, 58, 18, '#0d1022');
-  s += svgDisc(93, 56, 8, 'rgba(255,209,102,.16)') + svgDisc(93, 56, 5, 'rgba(255,209,102,.3)') + svgSprite(90, 53, 1, STAR, PALETTE);
-  s += svgRect(66, 62, 10, 6, '#f3efe2') + svgRect(66, 67, 10, 1, '#d9d3c0');                                   // pillow
-  s += svgRect(82, 58, 10, 2, '#a9bfe6') + svgRect(79, 60, 16, 10, '#a9bfe6') + svgRect(82, 59, 10, 1, '#5b8def') + svgRect(79, 62, 16, 1, '#5b8def') + svgRect(79, 65, 16, 1, '#5b8def') + svgRect(79, 68, 16, 1, '#5b8def');   // pajamas
-  s += svgRect(95, 65, 4, 5, '#d7f2ff') + svgRect(95, 69, 5, 1, '#d7f2ff');                                     // a big foot
-  s += svgRect(70, 56, 10, 9, '#d7f2ff') + svgRect(72, 59, 6, 4, '#a9bfe6') + svgRect(72, 60, 2, 1, K) + svgRect(76, 60, 2, 1, K) + svgRect(75, 62, 1, 1, K);   // head, eyes shut
-  s += svgRect(70, 54, 9, 3, '#5b8def') + svgRect(66, 55, 4, 2, '#5b8def') + svgRect(64, 56, 2, 2, '#f3efe2');   // nightcap
-  s += svgRect(68, 64, 12, 2, '#d7f2ff');                                                                       // an arm round the pillow
+  // the cave goes darker the higher you look
+  let s = '';
+  [['#0c1830', 0], ['#10203c', 10], ['#142847', 22], ['#18304f', 36], ['#1d3a5d', 52]].forEach(([c, y]) => { s += svgRect(0, y, 160, 100 - y, c); });
+  // the tunnel, going back: rings of ice, each a little darker, lit gold from inside by the shard
+  s += svgDisc(82, 58, 30, '#24476f') + svgDisc(82, 58, 26, '#2b5682') + svgDisc(82, 58, 22, '#1e3c60') + svgDisc(82, 58, 18, '#0d1022');
+  s += '<ellipse cx="82" cy="58" rx="27" ry="27" fill="none" stroke="#9fd6ff" stroke-width=".6" opacity=".45"/><ellipse cx="82" cy="57" rx="22.5" ry="22.5" fill="none" stroke="#6fc3e8" stroke-width=".5" opacity=".4"/>';
+  s += '<ellipse cx="90" cy="56" rx="15" ry="13" fill="#ffd166" opacity=".08"/><ellipse cx="92" cy="56" rx="9" ry="8" fill="#ffd166" opacity=".1"/>';
+  s += svgRect(70, 50, 2, 4, '#ffd166', .12) + svgRect(97, 45, 2, 5, '#ffd166', .15) + svgRect(100, 52, 1, 6, '#ffd166', .12);   // the light catching the tunnel's ice
+  // ice walls, left and right, in big facets, with bubbles frozen in them
+  const facet = (pts, c, edge) => `<polygon points="${pts}" fill="${c}"/>` + (edge ? `<polyline points="${pts}" fill="none" stroke="${edge}" stroke-width=".5" opacity=".55"/>` : '');
+  s += facet('0,0 34,0 30,14 40,30 34,46 46,60 40,72 0,72', '#2a5583', '#6fc3e8') + facet('0,6 22,4 18,22 28,40 20,58 26,72 0,72', '#336494', '#9fd6ff') + facet('0,30 12,26 8,48 14,72 0,72', '#3c74a8', '#d7f2ff');
+  s += facet('160,0 126,0 132,12 120,28 128,44 116,58 124,72 160,72', '#2a5583', '#6fc3e8') + facet('160,4 140,6 146,24 136,42 144,60 138,72 160,72', '#336494', '#9fd6ff') + facet('160,28 150,32 154,52 148,72 160,72', '#3c74a8', '#d7f2ff');
+  s += '<polyline points="34,0 30,14 40,30 34,46 46,60" fill="none" stroke="#d7f2ff" stroke-width=".7" opacity=".5"/><polyline points="126,0 132,12 120,28 128,44 116,58" fill="none" stroke="#d7f2ff" stroke-width=".7" opacity=".5"/>';
+  [[8, 16, 1.2], [14, 30, .8], [20, 12, .7], [6, 52, 1], [24, 48, .6], [30, 24, .6], [150, 14, 1], [142, 34, .8], [154, 44, 1.2], [136, 22, .6], [146, 56, .7]].forEach(([x, y, r]) => { s += `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#d7f2ff" stroke-width=".4" opacity=".6"/>`; });
+  // the yeti, asleep on his side in striped pajamas and a nightcap, hugging his pillow, the shard glowing by his head for a night light
+  const yeti = svgRect(66, 62, 10, 6, '#f3efe2') + svgRect(66, 67, 10, 1, '#d9d3c0')                                   // pillow
+    + svgRect(82, 58, 10, 2, '#a9bfe6') + svgRect(79, 60, 16, 10, '#a9bfe6') + svgRect(82, 59, 10, 1, '#5b8def') + svgRect(79, 62, 16, 1, '#5b8def') + svgRect(79, 65, 16, 1, '#5b8def') + svgRect(79, 68, 16, 1, '#5b8def')   // pajamas
+    + svgRect(95, 65, 4, 5, '#d7f2ff') + svgRect(95, 69, 5, 1, '#d7f2ff')                                             // a big foot
+    + svgRect(70, 56, 10, 9, '#d7f2ff') + svgRect(72, 59, 6, 4, '#a9bfe6') + svgRect(72, 60, 2, 1, K) + svgRect(76, 60, 2, 1, K) + svgRect(75, 62, 1, 1, K)   // head, eyes shut
+    + svgRect(70, 54, 9, 3, '#5b8def') + svgRect(66, 55, 4, 2, '#5b8def') + svgRect(64, 56, 2, 2, '#f3efe2')          // nightcap
+    + svgRect(68, 64, 12, 2, '#d7f2ff');                                                                             // an arm round the pillow
+  const shard = svgDisc(93, 56, 8, 'rgba(255,209,102,.16)') + svgDisc(93, 56, 5, 'rgba(255,209,102,.3)') + svgSprite(90, 53, 1, STAR, PALETTE);
+  s += shard + yeti + svgRect(79, 60, 16, 1, '#ffd166', .25) + svgRect(94, 64, 1, 5, '#ffd166', .2);   // gold on the side of him nearest the shard
   [[68, 48, 0], [64, 43, 1.2], [60, 38, 2.4]].forEach(([x, y, d]) => { s += `<g class="snore" style="animation-delay:-${d}s">${svgSprite(x, y, 1, ZZZ, { z: '#d7f2ff' })}</g>`; });
-  // fish frozen in the wall
-  s += svgRect(118, 40, 26, 16, '#2b4f7a') + svgRect(118, 40, 26, 1, '#6fc3e8') + svgRect(124, 46, 9, 4, '#ff9547') + svgRect(133, 45, 3, 6, '#ff9547') + svgRect(125, 46, 2, 2, '#ffffff') + svgRect(126, 46, 1, 1, '#1b1e33') + svgRect(124, 48, 1, 1, '#1b1e33');   // wide eyes, mouth open
-  // ice floor and a snow pile
-  s += svgRect(0, 70, 160, 30, '#9db8e0') + svgRect(0, 70, 160, 2, '#d7f2ff') + svgRect(20, 82, 30, 1, '#d7f2ff') + svgRect(96, 88, 40, 1, '#d7f2ff') + svgRect(60, 94, 22, 1, '#d7f2ff');
-  s += svgRect(18, 64, 20, 4, '#f3efe2') + svgRect(13, 68, 30, 6, '#f3efe2') + svgRect(13, 74, 30, 1, '#d7f2ff');
-  // icicles, and a glint or two
-  for (const x of [8, 26, 44, 104, 124, 146]) s += svgRect(x, 0, 6, 9, '#d7f2ff') + svgRect(x + 1, 9, 4, 6, '#d7f2ff') + svgRect(x + 2, 15, 2, 5, '#d7f2ff');
-  s += `<g class="twinkle">${svgRect(46, 5, 1, 1, '#ffffff') + svgRect(126, 7, 1, 1, '#ffffff') + svgRect(10, 3, 1, 1, '#ffffff')}</g>`;
-  return svgScene('An ice cave: icicles, a snow pile, a frozen fish, and down the tunnel a yeti in striped pajamas asleep on his side, hugging his pillow, with a star shard glowing by his head', s);
+  // the fish, frozen mid-swim in a block of clear ice, bubbles still coming out of its mouth
+  s += facet('116,38 146,36 148,56 118,58', '#2b5682', '#9fd6ff') + '<polygon points="116,38 146,36 140,42 120,43" fill="#9fd6ff" opacity=".25"/>';
+  s += svgRect(124, 46, 9, 4, '#ff9547') + svgRect(125, 50, 7, 1, '#d9702c') + svgRect(133, 45, 3, 6, '#ff9547') + svgRect(134, 44, 1, 1, '#ff9547') + svgRect(134, 51, 1, 1, '#ff9547');
+  s += svgRect(125, 46, 2, 2, '#ffffff') + svgRect(126, 46, 1, 1, K) + svgRect(124, 48, 1, 1, K) + svgRect(128, 45, 2, 1, '#ffb27a');   // wide eyes, mouth open
+  s += '<circle cx="121.5" cy="46" r=".8" fill="none" stroke="#d7f2ff" stroke-width=".4"/><circle cx="119.5" cy="43.5" r="1.1" fill="none" stroke="#d7f2ff" stroke-width=".4"/><circle cx="120.5" cy="40.5" r=".6" fill="none" stroke="#d7f2ff" stroke-width=".4"/>';
+  s += svgRect(141, 39, 1, 14, '#ffffff', .3) + svgRect(143, 40, 1, 6, '#ffffff', .2);
+  // the ice floor: a mirror for everything above it, crazed with cracks
+  s += svgRect(0, 70, 160, 30, '#8eaed8') + svgRect(0, 70, 160, 2, '#d7f2ff') + svgRect(0, 86, 160, 14, '#7f9fcc');
+  s += `<g opacity=".2" transform="translate(0 140) scale(1 -1)">${yeti}${svgRect(90, 53, 7, 7, '#ffd166')}</g>`;
+  s += '<ellipse cx="92" cy="80" rx="12" ry="5" fill="#ffd166" opacity=".14"/>' + svgRect(91, 73, 3, 14, '#ffd166', .18);
+  s += '<polyline points="10,80 22,83 30,82 44,88" fill="none" stroke="#f3f9ff" stroke-width=".7" opacity=".8"/><polyline points="22,83 24,90 20,97" fill="none" stroke="#d7f2ff" stroke-width=".4"/><polyline points="104,92 118,89 130,93 150,90" fill="none" stroke="#f3f9ff" stroke-width=".7" opacity=".8"/><polyline points="118,89 122,82" fill="none" stroke="#d7f2ff" stroke-width=".4"/>';
+  // ice spikes coming up from the floor, and a snow pile
+  for (const [x, h] of [[4, 10], [9, 6], [146, 12], [152, 7], [138, 5]]) s += `<polygon points="${x},71 ${x + 2},${71 - h} ${x + 4},71" fill="#d7f2ff"/><polygon points="${x + 2},71 ${x + 2},${71 - h} ${x + 4},71" fill="#9fd6ff"/>`;
+  s += svgRect(18, 64, 20, 4, '#f3efe2') + svgRect(13, 68, 30, 6, '#f3efe2') + svgRect(13, 74, 30, 1, '#d7f2ff') + svgRect(15, 69, 26, 1, '#ffffff') + svgRect(30, 72, 12, 2, '#d9e6f5');
+  // mist lying along the floor
+  s += svgRect(0, 70, 60, 3, '#ffffff', .12) + svgRect(40, 72, 70, 2, '#ffffff', .08) + svgRect(100, 71, 60, 3, '#ffffff', .1);
+  // icicles of every length, a drop forming on one, and glints
+  for (const [x, h] of [[6, 12], [16, 7], [26, 16], [38, 9], [50, 5], [104, 6], [114, 11], [124, 18], [136, 8], [148, 14]]) s += `<polygon points="${x},0 ${x + 6},0 ${x + 3},${h + 6}" fill="#d7f2ff"/><polygon points="${x + 3},0 ${x + 6},0 ${x + 3},${h + 6}" fill="#9fd6ff"/>`;
+  s += `<g class="twinkle">${svgRect(29, 23, 1, 2, '#ffffff')}${svgRect(46, 5, 1, 1, '#ffffff')}${svgRect(126, 7, 1, 1, '#ffffff')}${svgRect(10, 3, 1, 1, '#ffffff')}${svgRect(36, 40, 1, 1, '#ffffff')}${svgRect(140, 30, 1, 1, '#ffffff')}</g>`;
+  return svgScene('An ice cave of faceted blue walls with bubbles frozen in them: icicles, a snow pile, a fish frozen in a block of ice, and down the tunnel a yeti in striped pajamas asleep on his side, hugging his pillow, a star shard glowing gold by his head and reflected in the ice floor', s);
 }
 DEST.cave.svg = caveSvg;
 
