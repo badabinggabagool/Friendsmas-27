@@ -2177,3 +2177,5 @@ After Five to Midnight, The Window opens with him just up out of the snow: "Back
 
 ## Round 265: the handbell in the vault
 After The Bell Choir, his high bell stands on the vault floor by the mirror. Tap it and it rings the choir's high F. "Your high bell. Property of the church. You never gave it back."
+
+Round 265 follow-up: the vault's screen reader description now mentions the handbell.
