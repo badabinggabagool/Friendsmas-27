@@ -1085,6 +1085,9 @@ look: Blue ice everywhere, and a fish frozen mid-swim, as surprised as you are. 
 # he's stirring (in turn, then round again). "took" is said once you have it.
 creep: Tiptoe
 hint: Hold to tiptoe. When the snoring stops, freeze.
+# The line under the button changes while you play: "hush" when the snoring stops, "snore" when it starts again.
+hush: The snoring stops. Freeze.
+snore: Snoring again. Go.
 slip: Squeak. Your shoe on the ice. He snorts, and you slide back.
 slip: He mumbles something about a goose. You slide back.
 slip: One eye opens. Closes. You slide back anyway.
@@ -6462,16 +6465,56 @@ DEST.cave.svg = caveSvg;
    while he's stirring squeaks your shoe on the ice and slides you back a bit. Nothing worse happens. */
 const TIPTOE = { walk: 4.5, nap: [1.6, 3.4], stir: [1.1, 1.9], grace: .3, slip: .3 };   // seconds to cross, how long he sleeps and stirs, the moment you get to stop, how far you slide back
 const tiptoeX = w => Math.round(4 + w * 62);
+function tiptoeSound(){   // the ice cave: a yeti snoring, that stops when he stirs; your steps; the squeak; the shard
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .3; out.connect(ac.destination);
+  const cave = ac.createDelay(1), cfb = ac.createGain(), cf = ac.createBiquadFilter();   // a cold little echo off the ice
+  cave.delayTime.value = .21; cfb.gain.value = .3; cf.type = 'lowpass'; cf.frequency.value = 2200; cave.connect(cf); cf.connect(cfb); cfb.connect(cave); cf.connect(out);
+  const noise = (t, len, vol, f0, f1, q, shape) => {
+    const n = Math.ceil(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * shape(i / n);
+    const src = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(); src.buffer = b; fl.type = 'bandpass'; fl.Q.value = q;
+    fl.frequency.setValueAtTime(f0, t); fl.frequency.linearRampToValueAtTime(f1, t + len); g.gain.value = vol;
+    src.connect(fl); fl.connect(g); g.connect(out); g.connect(cave); src.start(t);
+  };
+  const tone = (type, f0, f1, t, len, vol) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.linearRampToValueAtTime(f1, t + len); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g); g.connect(out); g.connect(cave); o.start(t); o.stop(t + len + .05); };
+  let asleep = true, timer = null;
+  const snore = () => {
+    if (asleep){
+      const t = ac.currentTime + .02;
+      noise(t, 1.1, .5, 260, 620, 1.2, x => Math.sin(Math.PI * x) * .7);                                    // in...
+      const o = ac.createOscillator(), g = ac.createGain(), l = ac.createBiquadFilter(), flut = ac.createOscillator(), fg = ac.createGain();
+      o.type = 'sawtooth'; o.frequency.value = 58; l.type = 'lowpass'; l.frequency.value = 420; flut.frequency.value = 23; fg.gain.value = .25;
+      g.gain.setValueAtTime(0, t + 1.15); g.gain.linearRampToValueAtTime(.45, t + 1.35); g.gain.linearRampToValueAtTime(0, t + 2.4);
+      flut.connect(fg); fg.connect(g.gain); o.connect(l); l.connect(g); g.connect(out); o.start(t + 1.1); o.stop(t + 2.5); flut.start(t + 1.1); flut.stop(t + 2.5);   // ...and out, rattling
+    }
+    timer = setTimeout(snore, 2700);
+  };
+  snore();
+  return {
+    sleep: on => { asleep = on; },
+    step: () => noise(ac.currentTime + .01, .05, .35, 3200, 2600, 2.5, x => 1 - x),
+    squeak: () => { const t = ac.currentTime + .01; tone('sine', 1700, 2700, t, .18, .25); tone('sine', 2400, 1900, t + .16, .12, .15); },
+    mumble: () => { const t = ac.currentTime + .25; [[150, 120], [170, 140], [130, 110]].forEach(([a, b], i) => tone('sawtooth', a, b, t + i * .2, .22, .12)); },
+    chime: () => { const t = ac.currentTime + .02; [1568, 2093, 2637, 3136].forEach((f, i) => tone('triangle', f, f, t + i * .07, 1.2, .14)); },
+    close: () => { clearTimeout(timer); try { ac.close(); } catch (e) {} }
+  };
+}
 function caveTiptoe(ui, d, done){
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let walk = 0, moving = false, stir = false, since = 0, over = false, last = performance.now(), slips = 0, nextAt = 0;
   const rand = ([a, b]) => a + Math.random() * (b - a);
-  let left = rand(TIPTOE.nap);
+  let left = rand(TIPTOE.nap), stepped = 0;
+  const snd = tiptoeSound();                        // started by the click that stepped through the portal
+  if (snd) cleanup = () => snd.close();
   const draw = () => drawScene(ui, caveSvg({ walk, stir, took: over }), [], () => {});
   const put = () => { const g = $('#tipreg'); if (g) g.setAttribute('transform', `translate(${tiptoeX(walk)} ${75 - (moving && !still && Math.floor(performance.now() / 160) % 2 ? 1 : 0)})`); };
   draw();
   ui.say(d.look);
-  ui.controls(`<button class="btn" id="creep" aria-describedby="creephint">${esc(words('cave.creep'))}</button><p class="muted" id="creephint">${esc(words('cave.hint'))}</p>`);
+  ui.controls(`<button class="btn" id="creep" aria-describedby="creephint">${esc(words('cave.creep'))}</button><p class="muted" id="creephint" aria-live="polite">${esc(words('cave.hint'))}</p>`);
   const btn = $('#creep');
   const go = on => { if (!over) moving = on; btn.classList.toggle('is-held', moving); };
   btn.onpointerdown = e => { e.preventDefault(); go(true); };
@@ -6486,21 +6529,29 @@ function caveTiptoe(ui, d, done){
     over = true; moving = false; walk = 1;
     cancelAnimationFrame(raf);
     draw();
+    if (snd) snd.chime();
+    const keep = cleanup; cleanup = null;          // let the chime ring out under the next screen
     done(words('cave.took'));
+    cleanup = keep;
   };
   window.tiptoeDebug = { win, state: () => ({ walk, stir, slips }) };
   const frame = now => {
     const dt = Math.min(.05, (now - last) / 1000); last = now;
     left -= dt;
-    if (left <= 0){ stir = !stir; since = 0; left = rand(stir ? TIPTOE.stir : TIPTOE.nap); draw(); put(); }
+    if (left <= 0){
+      stir = !stir; since = 0; left = rand(stir ? TIPTOE.stir : TIPTOE.nap); draw(); put();
+      if (snd) snd.sleep(!stir);
+      const hint = $('#creephint'); if (hint) hint.textContent = stir ? words('cave.hush') : words('cave.snore');   // said aloud too, for anyone who can't see the Zs
+    }
     since += dt;
     if (moving){
       if (stir && since > TIPTOE.grace && now > nextAt){
-        walk = Math.max(0, walk - TIPTOE.slip); slips++; moving = false; btn.classList.remove('is-held');
+        walk = Math.max(0, walk - TIPTOE.slip); stepped = walk; slips++; moving = false; btn.classList.remove('is-held');
         nextAt = now + 900;
+        if (snd){ snd.squeak(); snd.mumble(); }
         const lines = wordList('cave.slip');
         ui.say(lines[(slips - 1) % lines.length]);
-      } else if (!stir || since <= TIPTOE.grace) walk = Math.min(1, walk + dt / TIPTOE.walk);
+      } else if (!stir || since <= TIPTOE.grace){ walk = Math.min(1, walk + dt / TIPTOE.walk); if (snd && walk - stepped > .07){ stepped = walk; snd.step(); } }
       if (walk >= 1) return win();
     }
     put();

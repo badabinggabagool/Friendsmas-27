@@ -1634,3 +1634,9 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** The third real place gets its own moment, so all three are different: tiptoe in the cave, scratch the chest on the roof, and here, ice the star. Open the oven and the gingerbread star comes out plain on a baking tray next to an icing bag. Tap its five points in any order and the icing runs from each to the next. Go round the edge and you get an outline; jump across and you draw a star inside a star. Either way the icing sets and the shard glows through the cracks. Regis snaps off a point to get it out, and eats it. The mug and the cookie jar have a line each (the fingerprints are about the height of a boy in a red coat). The look line is shorter.
 
 **How to change it.** `ICING`, `KITCHEN_HOTS`, `icingSvg()` and `kitchenIcing()` in `index.html`. Words are in `[kitchen]`.
+
+## Round 140: the yeti, heard
+
+**Why.** The tiptoe game was eyes-only: you watched the Zs to know when to freeze. Now you can hear him. The yeti snores, in and then out with a rattle, off the walls of the cave, and the snoring really does stop when he stirs. Your steps tick on the ice, a slip squeaks and gets a sleepy mumble, and the shard rings when you lift it. The line under the Tiptoe button also changes to "The snoring stops. Freeze." and "Snoring again. Go.", and is read out, so it works without the picture or the sound.
+
+**How to change it.** `tiptoeSound()` in `index.html`; `hush` and `snore` in `[cave]`.

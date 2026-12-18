@@ -453,6 +453,9 @@ look: Blue ice everywhere, and a fish frozen mid-swim, as surprised as you are. 
 # he's stirring (in turn, then round again). "took" is said once you have it.
 creep: Tiptoe
 hint: Hold to tiptoe. When the snoring stops, freeze.
+# The line under the button changes while you play: "hush" when the snoring stops, "snore" when it starts again.
+hush: The snoring stops. Freeze.
+snore: Snoring again. Go.
 slip: Squeak. Your shoe on the ice. He snorts, and you slide back.
 slip: He mumbles something about a goose. You slide back.
 slip: One eye opens. Closes. You slide back anyway.
