@@ -1438,3 +1438,10 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** Every keepsake in the vault told its whole backstory. Now each is a line or two and lets the object do the talking (the wheel, the trophy with BEST AT WHAT? taped under it). About 495 words down to about 390.
 
 **How to change it.** All in `[vault]` in script.js.
+
+
+## Round 109: Both Hands, trimmed
+
+**Why.** The crack in the vault floor is the turning point of the night, and it reads harder with fewer words. About 420 words down to about 360, with the boy's "You let go of it" left on its own.
+
+**How to change it.** All in `[ledge]` in script.js.
