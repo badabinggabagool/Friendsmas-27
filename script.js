@@ -1798,7 +1798,7 @@ album: From the album
 album.now: This year
 # The curtain call near the end: tonight's cast in a row, bowing in turn.
 bow: Curtain call
-bow.picture: The snowman, the goose, whoever came along, Regis and the boy in the red coat in a row between red curtains, bowing one after another
+bow.picture: The snowman, the goose, whoever came along, Regis, Joy and the boy in the red coat in a row between red curtains, bowing one after another
 last: See you next Friendsmas.
 # After the last line, under a picture of the pizza-box wheel from The Pilot.
 sting: Later, in the empty vault, the pizza-box wheel ticks once, by itself, and stops on AGAIN!

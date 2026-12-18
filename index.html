@@ -1286,16 +1286,20 @@ function creditsSting(){
 /* The curtain call, near the end of the roll: tonight's cast in a row under a spotlight, between two red
    curtains, bowing one after another down the line and round again. Whoever came along stands in the middle.
    With reduced motion they stand still. */
+/* Joy for the curtain call, as she stands in the friends' doorway: pink hair with snow in it, the black coat with gold buttons, one red mitten. */
+const JOY_BOW = ['..PwPPP..', '..PPPPw..', 'PPsssssPP', 'PwsssssPP', 'PPsksksPP', 'PPssssswP', 'PPssmssPP', 'PPCCCCCPP', 'PCCCCCCPC', 'wCCyCyCPC', 'PCCCCCCPC', 'PCCCCCCPC', 'PCaaaarrC', 'PCaaaarrC', 'PCCCCCwwC', '.CCCCCC.C', '.CCyCyC.C', '.CCCCCC.C', '..CCCCC..', '..CCCCC..', '...a.a...', '...a.a...', '...a.a...', '...a.a...', '...a.a...', '..kk.kk..'];
+const JOY_BOW_PAL = { P: '#f4a6c0', s: '#f6d6c4', k: '#1b1e33', m: '#e58fa8', C: '#1d1824', a: '#2a2236', r: '#e5546a', w: '#f3efe2', y: '#e0b04a' };
 function creditsBow(){
   const buddy = { cat: [ALLEY_CAT.rows, ALLEY_CAT.pal], pigeon: [PIGEON, PIGEON_PAL] }[S.buddy];
   const cast = [[S.rope === 'love' ? SNOWMAN_LOOK : SNOWMAN, PALETTE], [GOOSE, PALETTE]]   // for the love, the snowman bows with his sunglasses down
-   .concat(buddy ? [buddy] : [], [[HOST, HOST_PAL], [SPIRIT, SPIRIT_PAL]]);
-  let x = buddy ? 11 : 17, s = svgRect(0, 0, 112, 31, '#0b0d1a') + `<ellipse cx="56" cy="29" rx="46" ry="3" fill="#ffd98a" opacity=".16"/>`
+   .concat(buddy ? [buddy] : [], [[HOST, HOST_PAL], [JOY_BOW, JOY_BOW_PAL], [SPIRIT, SPIRIT_PAL]]);
+  const gap = 3;
+  let x = Math.round((112 - cast.reduce((n, [rows]) => n + rows[0].length + gap, -gap)) / 2), s = svgRect(0, 0, 112, 31, '#0b0d1a') + `<ellipse cx="56" cy="29" rx="46" ry="3" fill="#ffd98a" opacity=".16"/>`
     + `<polygon points="30,0 82,0 104,29 8,29" fill="#ffd98a" opacity=".06"/>` + svgRect(0, 29, 112, 2, '#3a2a22');
   cast.forEach(([rows, pal], i) => {
     const w = rows[0].length, h = rows.length;
     s += `<g class="bow__one" style="animation-delay:${(i * .45).toFixed(2)}s"><g transform="translate(${x} ${29 - h})">${spriteCells(rows, pal)}</g></g>`;
-    x += w + 4;
+    x += w + gap;
   });
   for (let i = 0; i < 4; i++) s += svgRect(i * 2, 0, 2, 31, i % 2 ? '#7c1f33' : '#9e2f45') + svgRect(104 + i * 2, 0, 2, 31, i % 2 ? '#9e2f45' : '#7c1f33');
   s += svgRect(0, 0, 112, 3, '#7c1f33') + svgRect(0, 3, 112, 1, '#ffd166', .5);

@@ -2037,3 +2037,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 
 ## Round 233: you can feel the knocks
 - When you press Knock, the window picture jolts a little with each of the three knocks, in time with the sound and the buzz. Not with reduced motion.
+
+## Round 234: Joy takes a bow
+Joy now stands between Regis and the boy in the red coat in the curtain call.
