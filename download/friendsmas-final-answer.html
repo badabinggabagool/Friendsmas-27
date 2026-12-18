@@ -1064,7 +1064,17 @@ back: Step back through the portal
 # you get when you step inside.
 title: The Gingerbread Kitchen
 tease: The portal glows amber. You smell gingerbread, and something starting to burn.
-look: A gingerbread kitchen, far too quiet for a game show host. The cookie jar is empty, with smudged fingerprints on the lid. In the oven, a gingerbread star is baking with the shard inside. Ding. It slides out, slightly warm.
+look: A gingerbread kitchen, far too quiet. In the oven, a gingerbread star is baking with the shard inside.
+# Tapping things in the kitchen, then the oven door, and icing the star point by point.
+oven: Nearly done. It smells like Christmas, and slightly like smoke.
+mug: Cocoa, still warm. Whoever made it just left.
+jar: Empty. Small fingerprints on the lid, about the height of a boy in a red coat.
+open: Open the oven
+ding: Ding. It slides out warm, and there's an icing bag. Ice its five points.
+point: A point of the star
+iced: The icing sets. Through the cracks, the shard glows, as if it was waiting for this.
+take: Take the shard
+took: You snap off one point to get at the shard. You eat the point. Nobody saw.
 
 [cave]
 # Behind the snowflake rune stone: a real place, so you leave with its star shard.
@@ -6333,6 +6343,67 @@ function kitchenSvg(){
   return svgScene('A gingerbread kitchen with icing along the walls: an oven with a gingerbread star baking inside, a mug of cocoa, and an empty cookie jar with small fingerprints on the lid', s);
 }
 DEST.kitchen.svg = kitchenSvg;
+/* In the gingerbread kitchen the star comes out of the oven plain. There's an icing bag: tap the
+   star's five points, in any order, and the icing runs from one to the next. The fifth closes the
+   outline, the icing sets, and the shard inside lights up through the cracks. */
+const ICING = { c: [80, 51], R: 37, r: 15 };
+const icingPoint = i => { const a = -Math.PI / 2 + i * Math.PI * 2 / 5; return [ICING.c[0] + Math.cos(a) * ICING.R * 1.05, ICING.c[1] + Math.sin(a) * ICING.R]; };
+const KITCHEN_HOTS = [
+  { id: 'oven', label: 'Oven', l: 7.5, t: 32, w: 27.5, h: 40 },
+  { id: 'mug',  label: 'Mug of cocoa', l: 47, t: 35, w: 9.5, h: 20 },
+  { id: 'jar',  label: 'Empty cookie jar', l: 72, t: 32, w: 12, h: 23 }
+];
+function icingSvg(done, lit){   // the close-up: the star on a baking tray; done lists the points iced, in order
+  const pts = [0, 1, 2, 3, 4].map(icingPoint), [cx, cy] = ICING.c;
+  const star = [];
+  for (let i = 0; i < 10; i++){ const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? ICING.r : ICING.R; star.push([cx + Math.cos(a) * rr * 1.05, cy + Math.sin(a) * rr]); }
+  const P = list => list.map(([x, y]) => x.toFixed(1) + ',' + y.toFixed(1)).join(' ');
+  let s = svgRect(0, 0, 160, 100, '#3a2218') + svgRect(8, 4, 144, 94, '#6b6f82') + svgRect(10, 6, 140, 90, '#8d93ad') + svgRect(10, 6, 140, 1, '#c9cfdf');
+  s += svgRect(14, 9, 132, 84, '#efe3c4') + svgRect(14, 9, 132, 1, '#fff6dc');                                    // parchment
+  for (let i = 0; i < 26; i++){ const x = 18 + (i * 37) % 124, y = 12 + (i * 23) % 76; s += svgRect(x, y, 1, 1, '#c98e4f', .6); }   // crumbs
+  s += `<polygon points="${P(star.map(([x, y]) => [x + 1.5, y + 2]))}" fill="#7a4d2c" opacity=".35"/>`;           // its shadow
+  s += `<polygon points="${P(star)}" fill="#c98e4f" stroke="#8a5530" stroke-width="1.2" stroke-linejoin="round"/>`;
+  s += `<polygon points="${P(star.map(([x, y]) => [cx + (x - cx) * .8, cy + (y - cy) * .8]))}" fill="#d9a066"/>`;
+  [[72, 40], [90, 46], [78, 62], [66, 55], [94, 60], [84, 36]].forEach(([x, y]) => { s += svgRect(x, y, 1, 1, '#a86b3c'); });   // freckles of spice
+  // the shard inside, showing through the cracks once the icing is on
+  s += `<polyline points="74,48 80,52 77,58" fill="none" stroke="${lit ? '#ffd166' : '#8a5530'}" stroke-width=".8"/><polyline points="80,52 87,50" fill="none" stroke="${lit ? '#ffd166' : '#8a5530'}" stroke-width=".8"/>`;
+  if (lit) s += `<g class="twinkle"><circle cx="80" cy="52" r="12" fill="#ffd166" opacity=".18"/></g><circle cx="80" cy="52" r="6" fill="#ffd166" opacity=".25"/>` + svgSprite(76.5, 48.5, 1, STAR, PALETTE);
+  // the icing so far, from point to point in the order you tapped them
+  const iced = done.map(i => pts[i]);
+  if (done.length === 5) iced.push(pts[done[0]]);
+  if (iced.length > 1){
+    s += `<polyline points="${P(iced.map(([x, y]) => [x + .6, y + .8]))}" fill="none" stroke="#b9ae96" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+    s += `<polyline points="${P(iced)}" fill="none" stroke="#fffaf0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+  pts.forEach(([x, y], i) => { s += done.includes(i) ? `<circle cx="${x}" cy="${y}" r="2" fill="#fffaf0"/>` : `<circle cx="${x}" cy="${y}" r="1.6" fill="none" stroke="#fffaf0" stroke-width=".6" stroke-dasharray="1 1" opacity=".9"/>`; });
+  // the icing bag, waiting by the tray
+  s += '<polygon points="132,70 150,62 152,70 136,78" fill="#f3efe2" stroke="#c9cfdf" stroke-width=".6"/>' + svgRect(128, 73, 5, 3, '#c9cfdf') + svgRect(126, 74, 2, 1, '#fffaf0');
+  return svgScene(lit ? 'A gingerbread star on a baking tray, outlined in white icing, glowing gold from inside' : 'Close up: a big gingerbread star on a baking tray, fresh from the oven, and an icing bag', s);
+}
+function kitchenIcing(ui, d, done){
+  const order = [];
+  const kitchen = () => drawScene(ui, kitchenSvg(), KITCHEN_HOTS, id => ui.say(words('kitchen.' + id)));
+  kitchen();
+  ui.say(d.look);
+  ui.controls(`<button class="btn" id="ovenopen">${esc(words('kitchen.open'))}</button>`);
+  const close = () => {
+    const lit = order.length === 5;
+    const hots = lit ? [] : [0, 1, 2, 3, 4].filter(i => !order.includes(i)).map(i => { const [x, y] = icingPoint(i); return { id: 'p' + i, label: words('kitchen.point'), l: (x - 8) / 1.6, t: y - 8, w: 10, h: 16 }; });
+    drawScene(ui, icingSvg(order, lit), hots, id => { order.push(+id.slice(1)); close(); if (order.length === 5) finish(); });
+    if (!lit) focus($('.hot'));
+  };
+  const finish = () => {
+    ui.say(words('kitchen.iced'));
+    ui.controls(`<button class="btn" id="takeshard">${esc(words('kitchen.take'))}</button>`);
+    $('#takeshard').onclick = () => done(words('kitchen.took'));
+    focus($('#takeshard'));
+  };
+  $('#ovenopen').onclick = () => { ui.say(words('kitchen.ding')); ui.controls(''); close(); };
+  focus($('#ovenopen'));
+  window.icingDebug = { tap: i => { if (!order.includes(i)){ order.push(i); close(); if (order.length === 5) finish(); } }, order };
+}
+DEST.kitchen.play = kitchenIcing;
+
 
 /* --- Place 2: the ice cave, with a yeti snoring somewhere down the tunnel. --- */
 const ZZZ = ['zzzzz', '...z.', '..z..', '.z...', 'zzzzz'];

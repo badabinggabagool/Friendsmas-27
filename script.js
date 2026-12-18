@@ -432,7 +432,17 @@ back: Step back through the portal
 # you get when you step inside.
 title: The Gingerbread Kitchen
 tease: The portal glows amber. You smell gingerbread, and something starting to burn.
-look: A gingerbread kitchen, far too quiet for a game show host. The cookie jar is empty, with smudged fingerprints on the lid. In the oven, a gingerbread star is baking with the shard inside. Ding. It slides out, slightly warm.
+look: A gingerbread kitchen, far too quiet. In the oven, a gingerbread star is baking with the shard inside.
+# Tapping things in the kitchen, then the oven door, and icing the star point by point.
+oven: Nearly done. It smells like Christmas, and slightly like smoke.
+mug: Cocoa, still warm. Whoever made it just left.
+jar: Empty. Small fingerprints on the lid, about the height of a boy in a red coat.
+open: Open the oven
+ding: Ding. It slides out warm, and there's an icing bag. Ice its five points.
+point: A point of the star
+iced: The icing sets. Through the cracks, the shard glows, as if it was waiting for this.
+take: Take the shard
+took: You snap off one point to get at the shard. You eat the point. Nobody saw.
 
 [cave]
 # Behind the snowflake rune stone: a real place, so you leave with its star shard.

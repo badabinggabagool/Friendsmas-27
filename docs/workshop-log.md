@@ -1628,3 +1628,9 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** The second real place behind the portal now has something to do too. The chest in the snow has little feet and keyhole eyes. Tap it and it bites (it's mostly gums). Keep going and it turns out it only wanted a scratch: its eyes go ^ ^, hearts float up, a foot thumps, and it flops open like a happy dog with the shard inside. The moon and the telescope have a line each. The roof's look line is shorter.
 
 **How to change it.** `ROOF`, `ROOF_HOTS` and `roofChest()` in `index.html` (`ROOF.pets` is how many scratches it takes). Words are in `[roof]`: `moon`, `scope`, `bite`, `pet`, `open`, `take`, `took`.
+
+## Round 139: ice the gingerbread star
+
+**Why.** The third real place gets its own moment, so all three are different: tiptoe in the cave, scratch the chest on the roof, and here, ice the star. Open the oven and the gingerbread star comes out plain on a baking tray next to an icing bag. Tap its five points in any order and the icing runs from each to the next. Go round the edge and you get an outline; jump across and you draw a star inside a star. Either way the icing sets and the shard glows through the cracks. Regis snaps off a point to get it out, and eats it. The mug and the cookie jar have a line each (the fingerprints are about the height of a boy in a red coat). The look line is shorter.
+
+**How to change it.** `ICING`, `KITCHEN_HOTS`, `icingSvg()` and `kitchenIcing()` in `index.html`. Words are in `[kitchen]`.

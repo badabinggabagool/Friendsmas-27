@@ -102,6 +102,7 @@ async function checkScript(browser){
     Object.values(MAZE_DEAD_ENDS).forEach(k => used.add('maze.' + k));
     PILOT.wedges.forEach(id => ['wedge.' + id, id, 'won.' + id].forEach(k => used.add('pilot.' + k)));   // The Pilot's prize wheel
     BIN.junk.forEach(j => used.add('bin.' + j.id));                                                      // the garbage in the bin
+    KITCHEN_HOTS.forEach(h => used.add('kitchen.' + h.id));                                              // things to tap in the gingerbread kitchen
     TRUCK_HOTS.forEach(h => used.add('truck.' + h.id));                                                  // things to tap in the truck
     SHED_HOTS.forEach(h => h.id !== 'door' && used.add('shed.key.on.' + h.id)); used.add('shed.key.on.goose.awake');   // the shed's key, tried on the wrong thing
     RERUN.diffs.forEach(d => used.add('rerun.found.' + d.id)); used.add('rerun.found.audience.fan'); ['first', 'last'].forEach(k => { used.add('rerun.keep.' + k).add('rerun.kept.' + k).add('ending.tape.' + k).add('credits.tape.' + k); }); ['yeti.met', 'yeti.stranger', 'goose.bit', 'goose.slept', 'tim.keep', 'tim.take', 'window', 'window.jaguar', 'shelf', 'shelf.tape', 'shelf.brush', 'cat', 'pigeon', 'snowman', 'spirit', 'drawing', 'pie', 'chair', 'musicbox', 'cutout'].forEach(k => used.add('ending.at.' + k)); ['warmup', 'survey', 'cue', 'storm', 'wings', 'stash', 'dance', 'darkroom', 'detours'].forEach(k => used.add('credits.blooper.' + k).add('credits.blooper.' + k + '.one'));                                         // The Rerun, by what changed
@@ -280,6 +281,8 @@ const PLAYERS = {
       return;
     }
     await p.click('[data-hot=kitchen]'); await p.click('#enter');   // second visit: the kitchen
+    await p.click('#ovenopen'); for (const i of [0, 2, 4, 1, 3]) await p.click(`[data-hot=p${i}]`);   // ice the star, point to point
+    await p.click('#takeshard');
   },
   async dating(g, t, run){
     const p = g.page;
