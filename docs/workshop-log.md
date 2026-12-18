@@ -1321,3 +1321,11 @@ lighting board, dim at first and brighter as each light comes on, so the picture
 coming out of the dark, not just the stage.
 
 **How to change it.** `wingsSvg()` in index.html; `picture` and `picture.done` in `[wings]`.
+
+## Round 95: The Finale, cut by about 40%
+
+**Why.** The last room should hit, not read. Every line is shorter: the opening is four short
+sentences, the audience lines are one beat each, and the Spirit's reveals end on "Open your
+envelope." Same lines, same order, same jokes.
+
+**How to change it.** `[finale]` in script.js.
