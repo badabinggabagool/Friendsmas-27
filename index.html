@@ -63,6 +63,9 @@ p{margin:0}
 .art .smoke{width:5rem}
 .drum{animation:drum 1.4s steps(8) infinite}.drum--slow{animation-duration:5s;animation-direction:reverse}
 @keyframes drum{to{transform:rotate(360deg)}}
+.hop{animation:hop .5s steps(1) infinite}.hop--off{animation-delay:-.25s}
+@keyframes hop{50%{transform:translateY(-1px)}}
+@media (prefers-reduced-motion:reduce){.hop{animation:none}}
 @media (prefers-reduced-motion:reduce){.drum{animation:none}}
 .art--tune{cursor:pointer}
 .art--tune.is-singing .host{animation:bob .48s steps(2) 6}
@@ -5595,9 +5598,8 @@ Object.assign(DEST, {
       s += svgRect(64, 76, 34, 4, '#7d5528') + svgRect(64, 76, 34, 1, '#a9793f') + svgSprite(70, 52, 2, PENGUIN, pp) + svgRect(93, 56, 1, 20, '#8d93ad') + svgRect(91, 53, 5, 3, '#1b1e33');
       s += svgRect(100, 64, 9, 12, '#1b1e33') + svgDisc(104, 70, 3, '#5a6594');
       // two from Accounts, in party hats
-      s += svgSprite(114, 58, 2, PENGUIN, pp) + svgSprite(138, 58, 2, PENGUIN, pp);
-      s += svgRect(123, 52, 2, 2, '#ffd166') + svgRect(122, 54, 4, 2, '#e5546a') + svgRect(121, 56, 6, 2, '#e5546a');
-      s += svgRect(147, 52, 2, 2, '#ffd166') + svgRect(146, 54, 4, 2, '#52b788') + svgRect(145, 56, 6, 2, '#52b788');
+      s += '<g class="hop">' + svgSprite(114, 58, 2, PENGUIN, pp) + svgRect(123, 52, 2, 2, '#ffd166') + svgRect(122, 54, 4, 2, '#e5546a') + svgRect(121, 56, 6, 2, '#e5546a') + '</g>';   // they bob to the music, off the beat from each other
+      s += '<g class="hop hop--off">' + svgSprite(138, 58, 2, PENGUIN, pp) + svgRect(147, 52, 2, 2, '#ffd166') + svgRect(146, 54, 4, 2, '#52b788') + svgRect(145, 56, 6, 2, '#52b788') + '</g>';
       return svgScene('An office party: a retirement banner, a snack table, a penguin singing on a small stage, two penguins talking and a photocopier', s);
     }
   },

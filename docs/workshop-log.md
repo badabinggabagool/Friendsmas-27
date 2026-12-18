@@ -1878,3 +1878,7 @@ The three dead ends behind the rune stones now sound like themselves. The waitin
 ## Round 184: the dryers turn
 
 In the laundromat, the lonely sock now goes round in its dryer, one turn for every thump you hear, and the suds in the washer next to it swirl the other way. Both stay still for players who ask their device for less motion.
+
+## Round 185: the penguins dance
+
+At Doug's retirement party, the two penguins from Accounts now bob along to the music you hear through the wall, half a beat apart.
