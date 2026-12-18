@@ -3580,6 +3580,7 @@ function matchSvg(deck, up, done, won){
     + svgSprite(100, 89, 1, PILOT_PEOPLE[0].slice(0, 11), PILOT_PAL);
   return svgScene(fan ? words('bigboard.picture.fan') : won ? words('bigboard.picture.won') : words('bigboard.picture'), s);
 }
+const BOARD_TUNE = [659.3, 587.3, 523.3, 493.9, 440, 392];   // the Big Board's hidden tune; the vault plays it again
 function matchSound(){   // the thousandth show: a full house murmuring in the dark, tiles clacking over, the band stabbing every pair,
                          // and under each round of applause one quiet music-box note. The six notes add up to a little tune nobody
                          // in the studio hears. When the board is clear the room roars, then empties, and sometimes one person keeps clapping.
@@ -3609,7 +3610,7 @@ function matchSound(){   // the thousandth show: a full house murmuring in the d
   // the full house: a low wash of people, always there until the end
   const crowd = play(buf(3, (d, n) => { let l = 0; for (let i = 0; i < n; i++){ l = l * .97 + (Math.random() * 2 - 1) * .03; d[i] = l * 6; } }), ac.currentTime, .0, 'lowpass', 500, .7, false, true);
   crowd.g.gain.setTargetAtTime(.5, ac.currentTime, .8);
-  const TUNE = [659.3, 587.3, 523.3, 493.9, 440, 392];   // the six notes, one per pair, falling
+  const TUNE = BOARD_TUNE;                                // the six notes, one per pair, falling
   let pairs = 0, misses = 0;
   const timers = [];
   const after = (ms, fn) => timers.push(setTimeout(fn, ms));
@@ -6308,12 +6309,53 @@ function vaultSvg(v){
   return svgScene('A small tidy room: a homemade prize wheel in the corner, an APPLAUSE sign against the wall, a tie on a hook, a drawing, a tall mirror, a trophy on a shelf, a desk and three gift boxes' + (S.storm != null ? ', and a snapshot pinned to the wall' : ''), s);
 }
 
+function vaultSound(){   // the room behind the vault door: nearly silent, a candle fluttering, the fairy lights ticking as they cool.
+                         // Each memory plays two notes of the Big Board's hidden tune, on a music box this time.
+                         // Under the sheet the mirror plays it all, with notes missing, the way he is missing pieces.
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .3; out.connect(ac.destination);
+  const room = ac.createDelay(1), back = ac.createGain(), soft = ac.createBiquadFilter();   // a small room with carpet: a short, soft echo
+  room.delayTime.value = .09; back.gain.value = .25; soft.type = 'lowpass'; soft.frequency.value = 1800;
+  room.connect(soft); soft.connect(back); back.connect(room); soft.connect(out);
+  const noise = (t, len, vol, f0, f1, q, shape) => {
+    const n = Math.ceil(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * shape(i / n);
+    const src = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(); src.buffer = b; fl.type = 'bandpass'; fl.Q.value = q;
+    fl.frequency.setValueAtTime(f0, t); fl.frequency.linearRampToValueAtTime(f1, t + len); g.gain.value = vol;
+    src.connect(fl); fl.connect(g); g.connect(out); src.start(t);
+  };
+  const tone = (f, t, len, vol) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .005); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g); g.connect(out); g.connect(room); o.start(t); o.stop(t + len + .05); };
+  const box = (f, t, vol) => { tone(f, t, 1.8, vol); tone(f * 4.01, t, .4, vol * .3); tone(f * 2, t, .9, vol * .2); };   // a music-box tine
+  const timers = [];
+  const after = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const flutter = () => { noise(ac.currentTime + .01, .25 + Math.random() * .3, .05, 300, 200, .8, x => Math.sin(Math.PI * x)); after(900 + Math.random() * 2500, flutter); };
+  const tick = () => { tone(3000 + Math.random() * 2000, ac.currentTime + .01, .03, .012); after(2500 + Math.random() * 6000, tick); };
+  after(400, flutter); after(1500, tick);
+  return {
+    memory: n => { const t = ac.currentTime + .05; box(BOARD_TUNE[n * 2], t, .06); box(BOARD_TUNE[n * 2 + 1], t + .55, .06); },   // the nth memory found (0 to 2)
+    touch: () => noise(ac.currentTime + .01, .08, .12, 900, 600, 1.2, x => (1 - x) ** 2),   // picking something up that isn't a memory
+    mirror: () => {                                      // the sheet slides off, and the whole tune plays, slowly, with holes in it
+      const t = ac.currentTime + .02;
+      noise(t, .9, .2, 1200, 400, .7, x => Math.sin(Math.PI * x) * (1 - x * .5));
+      BOARD_TUNE.forEach((f, i) => { if (i !== 1 && i !== 4) box(f, t + .9 + i * .8, .055); });
+      box(BOARD_TUNE[5] / 2, t + .9 + 6 * .8, .04);
+    },
+    close: () => { timers.forEach(clearTimeout); try { ac.close(); } catch (e) {} }
+  };
+}
+
 GAMES.vault = (t, ui) => {
   const v = { seen: {}, mirror: false, stage: 'look' };
   const count = () => Object.keys(v.seen).length;
   const draw = () => drawScene(ui, vaultSvg(v), VAULT_HOTS.filter(h => h.id !== 'photo' || S.storm != null).concat(peekHots('vault')), tap);
   const status = () => ui.controls(`<p class="muted">${count() === 3 ? words('vault.status.done') : words('vault.status', { n: count() })}</p>`);
-  const note = (id, text) => { v.seen[id] = true; draw(); status(); ui.say(text); };
+  const snd = vaultSound();                         // started by the press that opened the vault
+  if (snd) cleanup = () => snd.close();
+  const note = (id, text) => { if (!v.seen[id] && snd) snd.memory(count()); v.seen[id] = true; draw(); status(); ui.say(text); };
+  const touch = () => { if (snd) snd.touch(); };
 
   const tap = id => {
     if (id === 'peek') return v.stage === 'look' ? peekTap(ui, 'vault', draw) : null;
@@ -6321,14 +6363,15 @@ GAMES.vault = (t, ui) => {
     if (id === 'scarf') return note('scarf', words('vault.tie'));
     if (id === 'drawing') return note('drawing', words('vault.drawing') + (S.survey != null ? ' ' + words('vault.drawing.kid') : ''));   // after Ask a Hundred: the drawings on the carpet
     if (id === 'recipe') return note('recipe', words('vault.recipe') + (S.cue != null ? ' ' + words('vault.recipe.cue') : ''));   // after Five Minutes to Air: the same handwriting
-    if (id === 'boxes') return ui.say(words('vault.boxes'));
-    if (id === 'wheel') return ui.say(words('vault.wheel'));     // from The Pilot; not one of the three memories
-    if (id === 'trophy') return ui.say(words('vault.trophy'));   // from The Big Board; not one of them either
-    if (id === 'sign') return ui.say(words('vault.sign'));       // from The Warm-Up; not one of them either
-    if (id === 'photo') return ui.say(words('vault.photo'));     // from The Blizzard Show; not one of them either
+    if (id === 'boxes') return touch(), ui.say(words('vault.boxes'));
+    if (id === 'wheel') return touch(), ui.say(words('vault.wheel'));     // from The Pilot; not one of the three memories
+    if (id === 'trophy') return touch(), ui.say(words('vault.trophy'));   // from The Big Board; not one of them either
+    if (id === 'sign') return touch(), ui.say(words('vault.sign'));       // from The Warm-Up; not one of them either
+    if (id === 'photo') return touch(), ui.say(words('vault.photo'));     // from The Blizzard Show; not one of them either
     if (id === 'mirror'){
       if (count() < 3) return ui.say(words('vault.mirror.wait'));
       v.mirror = true; v.stage = 'mirror'; draw();
+      if (snd) snd.mirror();
       ui.say(words('vault.mirror')
         + ({ cat: (' ' + words('vault.mirror.cat')), pigeon: (' ' + words('vault.mirror.pigeon')) }[S.buddy] || ''));
       ui.controls(`<button class="btn" id="remember">${words('vault.remember')}</button>`);

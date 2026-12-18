@@ -1762,3 +1762,9 @@ When the board is clear the room roars, then drains to nothing, and the tune's l
 ## Round 160: somebody really does live in the vault
 
 The vault's story says "Somebody lives here", but the room looked like a set. Now it looks lived in: faded wallpaper with a small gold diamond pattern, the vault's riveted steel showing along the top, and a string of fairy lights pinned up across it, twinkling. The candle throws a soft circle of warm light over the desk and shelf. A mug of cocoa with a cinnamon stick sits on the desk, still steaming, as if whoever lives here just stepped out (the room "smells like cinnamon"). The mirror got a gilded frame with a small carved crest and a shadow on the floor, and the floorboards got proper joints and a baseboard.
+
+## Round 161: the vault remembers the tune
+
+The vault was silent. Now it has a near-silent room tone: the candle fluttering, the fairy lights ticking now and then as they cool. Picking up things that aren't memories (the wheel, the trophy, the sign) gets a soft touch.
+
+Each of the three memories plays two notes on a music box, and they are the same notes as the hidden tune under the Big Board's applause. Three memories, six notes, the whole tune. When the sheet comes off the mirror, the music box plays it once more, slowly, with two notes missing, the way the man in the glass is missing pieces of himself.
