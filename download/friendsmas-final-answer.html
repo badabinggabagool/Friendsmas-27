@@ -2348,6 +2348,8 @@ heading: Final Answer
 starring: Starring
 regis: Regis | as the contestant
 spirit: The Christmas Spirit | as the host
+# Instead, if he slipped away from the friends' doorway before you rolled the credits.
+spirit.gone: The Christmas Spirit | as the host, who left before dessert
 # Joy's credit: the first if Regis used Phone a friend at the Finale, the second if not.
 joy: Joy | on the rooftop, and on the phone
 joy.rooftop: Joy | on the rooftop
@@ -3351,7 +3353,7 @@ function screenCredits(){
     <p class="eyebrow">${words('credits.top')}</p>
     <div class="credits"><div class="roll">
       <h2>${words('credits.heading')}</h2>
-      <p class="eyebrow">${words('credits.starring')}</p>${[words('credits.regis'), words('credits.spirit'), S.phoned ? words('credits.joy') : words('credits.joy.rooftop')].map(row).join('')}
+      <p class="eyebrow">${words('credits.starring')}</p>${[words('credits.regis'), S.spiritGone ? words('credits.spirit.gone') : words('credits.spirit'), S.phoned ? words('credits.joy') : words('credits.joy.rooftop')].map(row).join('')}
       <p class="eyebrow">${words('credits.with')}</p>${cast.map(row).join('')}
       <p class="eyebrow">${words('credits.thanks')}</p>${thanks.map(row).join('')}
       <p class="eyebrow">${words('credits.bloopers')}</p>${(bloopers.length ? bloopers : [words('credits.blooper.none')]).map(row).join('')}

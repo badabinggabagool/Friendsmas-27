@@ -1390,7 +1390,7 @@ function screenCredits(){
     <p class="eyebrow">${words('credits.top')}</p>
     <div class="credits"><div class="roll">
       <h2>${words('credits.heading')}</h2>
-      <p class="eyebrow">${words('credits.starring')}</p>${[words('credits.regis'), words('credits.spirit'), S.phoned ? words('credits.joy') : words('credits.joy.rooftop')].map(row).join('')}
+      <p class="eyebrow">${words('credits.starring')}</p>${[words('credits.regis'), S.spiritGone ? words('credits.spirit.gone') : words('credits.spirit'), S.phoned ? words('credits.joy') : words('credits.joy.rooftop')].map(row).join('')}
       <p class="eyebrow">${words('credits.with')}</p>${cast.map(row).join('')}
       <p class="eyebrow">${words('credits.thanks')}</p>${thanks.map(row).join('')}
       <p class="eyebrow">${words('credits.bloopers')}</p>${(bloopers.length ? bloopers : [words('credits.blooper.none')]).map(row).join('')}

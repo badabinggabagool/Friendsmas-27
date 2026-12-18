@@ -2013,3 +2013,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 
 ## Round 225: tick, tock
 - At the friends' window, under the party noise through the glass, a clock on their wall ticks: a minute to midnight. Muffled by the frost at first, clearer as you wipe it away. Then the knock, and the midnight strikes.
+
+## Round 226: left before dessert
+- If the boy in the red coat slipped away from the table before you rolled the credits, his credit says so: "as the host, who left before dessert".

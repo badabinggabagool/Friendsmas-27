@@ -1686,6 +1686,8 @@ heading: Final Answer
 starring: Starring
 regis: Regis | as the contestant
 spirit: The Christmas Spirit | as the host
+# Instead, if he slipped away from the friends' doorway before you rolled the credits.
+spirit.gone: The Christmas Spirit | as the host, who left before dessert
 # Joy's credit: the first if Regis used Phone a friend at the Finale, the second if not.
 joy: Joy | on the rooftop, and on the phone
 joy.rooftop: Joy | on the rooftop
