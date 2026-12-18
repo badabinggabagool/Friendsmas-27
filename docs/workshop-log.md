@@ -1646,3 +1646,9 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** All three real places behind the portal now have sound. On the roof the chest chomps, purrs when you scratch it, thumps a foot, pops open with a happy little rise, and licks your hand goodbye. In the kitchen the oven dings, the icing bag squeezes a little higher with each point, the icing sets with a run of bells, and the gingerbread crunches when Regis eats the point.
 
 **How to change it.** `placeSound()` in `index.html`; `roofChest()` and `kitchenIcing()` call it.
+
+## Round 142: the snow fort, heard
+
+**Why.** The snowball fight is physics, so it should sound like physics. The candy-cane slingshot twangs, the fruitcake whooshes and thuds when it lands, and every piece of the fort sounds like what it's made of when something hits it: wood knocks, ice clinks, stone thuds, snowmen go soft. Things that break crack or shatter, and a snowman goes poof with a little pop as his hat flies. Hits are spaced out so a settling pile doesn't turn into a drum roll. A short tune for winning, a deflating one for running out of fruitcakes.
+
+**How to change it.** `flingSound()` in `index.html`. It starts with your first press or key in the room.
