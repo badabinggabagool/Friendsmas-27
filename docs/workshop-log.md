@@ -2219,3 +2219,7 @@ After The Porch Light, Five to Midnight opens with the porch light still on, and
 
 ## Round 275: trims
 The Cue Cards now opens "The next night", following on from The Rehearsal. Shorter lines for the vault's opening, its crayon drawing and the gift-box trap.
+
+
+## Round 276: saves survive new rooms
+A game saved in the browser now remembers the room by name as well as by number, so "Pick up at" still lands in the right room after rooms are added or moved (as they have been all night).

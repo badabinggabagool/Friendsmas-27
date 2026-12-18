@@ -994,6 +994,7 @@ function titleTune(home){   // a music box, wound once: the six falling notes fr
 function screenTitle(){
   let saved = null;                                     // a game left part way through in this browser: pick it up at the room it was in
   try { saved = JSON.parse(localStorage.getItem('final-answer-run') || 'null'); } catch (e) {}
+  if (saved && saved.at){ const i = ROOMS.findIndex(r => r.id === saved.at); if (i > 0) saved.room = i; }   // by the room's name, so a save still lands right after rooms are added or moved
   if (!saved || !(saved.room > 0 && saved.room < ROOMS.length)) saved = null;
   let home = false;                                     // this browser has seen the game through to the friends' table
   try { home = localStorage.getItem('final-answer-home') === 'yes'; } catch (e) {}
@@ -1027,7 +1028,7 @@ function screenTitle(){
 const forgetRun = () => { try { localStorage.removeItem('final-answer-run'); } catch (e) {} };
 function screenPlay(){
   const t = S.test ? TEST_ROOMS.find(x => x.id === S.test) : ROOMS[S.room];
-  if (!S.debug && !S.test && S.room > 0) try { localStorage.setItem('final-answer-run', JSON.stringify(S)); } catch (e) {}   // where this game is up to, as it stood when this room began, for the title's pick-up button
+  if (!S.debug && !S.test && S.room > 0) try { S.at = ROOMS[S.room].id; localStorage.setItem('final-answer-run', JSON.stringify(S)); } catch (e) {}   // where this game is up to, as it stood when this room began, for the title's pick-up button
   stage.className = 'stage';
   stage.innerHTML = `
     <div><p class="eyebrow">${S.test ? 'Not on the path yet' : esc(t.kind)}</p><h2 id="roomtitle">${esc(t.title)}</h2></div>
