@@ -181,7 +181,7 @@ legend.perfect: Perfect
 stop: Stop!
 # "win" is thick ice, "perfect" is the gold strip, "lose" is thin ice.
 win: Solid ice. You glide across like you meant to.
-perfect: Dead center. You glide across. On a post at the far edge hangs a lucky mitten, as if someone left it there for you.
+perfect: Dead center. You glide across. On a post at the far edge hangs a lucky mitten, like someone left it for you.
 lose: Crack. Splash. You wade out soaked and shivering.
 
 [snowfort]
@@ -273,7 +273,7 @@ choice.club: Enter the club
 # Inside the bin: you dig through the garbage, one piece at a time, until the alley cat sits up,
 # climbs out and decides you belong to it. It follows you for the rest of the night.
 title: Inside the Bin
-story: You lift the lid. Garbage, wet and deep. Two green eyes blink up at you and sink out of sight. Tap the garbage to dig.
+story: You lift the lid. Wet garbage. Two green eyes blink up at you and sink. Tap the garbage to dig.
 # Printed across the top of the newspaper in the bin. Keep it short.
 headline: HOST MISSING
 # One line for each piece of garbage you lift off the pile.
@@ -373,7 +373,7 @@ crates.again: Every crate is empty. The Jackpot King isn't delivering on this tr
 cat: The cat has found the one strip of daylight in the truck and is not sharing it.
 pigeon: The pigeon is up on a crate with his hat pulled down over his eyes. "Wake me when we're somewhere."
 wait: Wait it out
-arrive: Hours of driving, hotter and hotter. The door rolls up on blinding green and birdsong. Somebody shoves you out, and the truck roars off.
+arrive: Hours later, the door rolls up on blinding green and birdsong. Somebody shoves you out. The truck roars off.
 
 [jungle]
 # Where the truck drops you: a full-screen jungle with three things to click. "name" is the
@@ -417,14 +417,14 @@ left: You leave it alone. It stares, unblinking, as you back away, straight thro
 [lake]
 # If you run: a lookout high above a lake, and the only way down.
 title: Above the Lake
-story: You run until the trees open onto a cliff edge. Far below, a still lake, and a stone ring glowing violet under the water. You jump.
+story: The trees open onto a cliff. Far below, a still lake, and a stone ring glowing violet under the water. You jump.
 
 [portal]
 # The portal room. Each rune stone tunes the ring to a different place.
 # Three places are real and each gives a star shard. The other three are dead ends.
 kind: Portal
 title: The Portal Room
-story: You land back in the portal room, dripping. Each rune stone tunes the ring somewhere else. The vault on the far wall needs two star shards.
+story: You land in the portal room, dripping. Each rune stone tunes the ring somewhere else. The vault on the far wall needs two star shards.
 fog: The ring hums but shows only fog. Tap a rune stone to tune it.
 # The boy in the red coat, peeking around the ring (only if you tap his face).
 peek: A small face in a red coat leans out from behind the stone ring. "Keep going," he whispers. Then the fog takes him.
@@ -1213,7 +1213,7 @@ done: The board is clear. You won everything. You turn to tell somebody, and the
 # is drawn by rerunSvg() in index.html.
 kind: Spot the difference
 title: The Rerun
-story: Past the Big Board, two old TVs on a cart: your first show and your thousandth. Same set-up, same host, same grin. Tap what changed.
+story: Two old TVs on a cart: your first show and your thousandth. Same host, same grin. Tap what changed.
 # What the picture shows, for screen readers.
 picture: Two old TVs on a cart. On the left, a church basement: a pizza-box prize wheel, a young host in a brown suit, a cardboard podium with a pie on it, a bare bulb, and five people leaning in. On the right, a big studio: a board of lights, the same host in a dark suit and a gold tie, a shiny podium with a little red car on it, a lit APPLAUSE sign, and a crowd too big to make out
 # The labels under the two TVs.
@@ -1384,7 +1384,7 @@ count: Memory {n} of {total}
 # The grand prize is in one of three gift boxes. The other two are snowball traps.
 kind: Pick a box
 title: The Stash
-story: Three gift boxes. One holds last Friendsmas's grand prize. You rigged the other two with snowballs so nobody could win, and you don't remember which is which.
+story: Three gift boxes. One holds last Friendsmas's grand prize. You rigged the other two so nobody could win. You don't remember which.
 green: Green
 blue: Blue
 plum: Plum
@@ -1497,7 +1497,7 @@ places: A small knock at the door. "Places."
 # that helps ({n}). The room ends with "done", then "clean" if no flip was wasted.
 kind: Lights
 title: The Wings
-story: Pitch dark in the wings. Nine lights over the stage, a switch for each by your hand. A few are on. You need all nine.
+story: Pitch dark in the wings. Nine lights, a switch for each. A few are on. You need all nine.
 keys: Flip a switch, or press 1 to 9.
 first: It flips, and so do the two beside it. Whoever wired this was in a hurry.
 lit: {n} lights on, out of nine.

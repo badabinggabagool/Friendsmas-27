@@ -2052,3 +2052,6 @@ A new room between Ask a Hundred and FriendScape. Regis at eleven, Christmas Eve
 
 ## Round 238: the bear comes to dinner
 After The Shadow Show, the stuffed bear sits on top of the board games at the ending table, gets a line when you look at the shelf, and a spot in the credits.
+
+## Round 239: fewer words, middle of the night
+Trimmed eight more lines: the stash, the rerun, the lake, the truck, the portal room, the wings, the pond and the bin.
