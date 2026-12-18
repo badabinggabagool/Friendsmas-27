@@ -249,6 +249,14 @@ const PLAYERS = {
     await p.click('#dafill');
     await p.waitForSelector('#next', { timeout: 20000 });
   },
+  async porch(g){                                  // The Porch Light: jiggle the bulb whenever it goes out, until he's at the gate
+    const p = g.page;
+    for (let n = 0; n < 200 && !(await p.$('#next')); n++){
+      if (!(await p.evaluate(() => window.porchDebug.state.on))) await p.keyboard.press(' ');
+      await p.waitForTimeout(150);
+    }
+    await p.waitForSelector('#next', { timeout: 3000 });
+  },
   async angel(g){                                  // Five to Midnight: hold Space to raise the arms, let go to bring them down, four times
     const p = g.page;
     for (let n = 0; n < 6 && !(await p.$('#next')); n++){

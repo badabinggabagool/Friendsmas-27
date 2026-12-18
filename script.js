@@ -1796,6 +1796,22 @@ card.right: For once, the answer and the prize are the same thing.
 card.other: You turn it over, looking for a number. There isn't one.
 outro: spirit: Congratulations. You're going home with a seat at the table.
 
+[porch]
+# After The Finale, before Five to Midnight: for once, the other side of the glass. One of the
+# friends, in their doorway at ten to midnight, keeping a loose porch bulb lit while somebody walks
+# up the street. Press Jiggle (or Space) when it goes out. Tuned in PORCH in index.html.
+kind: Quick hands
+title: The Porch Light
+story: Ten to midnight. You're one of the friends now, in the doorway. The porch bulb is loose. Somebody's coming up the street.
+jiggle: Jiggle the bulb
+keys: When the light goes out, press Jiggle (or Space).
+lost: He stops. Without the light, it's just another street.
+found: There. He's seen it again.
+done: He's at the gate. You leave the light on and go back in. Nobody asks who you were waiting for.
+# What the picture shows, for screen readers.
+picture: A front porch at night, seen from the open doorway: a bulb by the door, steps down to a snowy path, an open gate, and far down the street a small figure in a purple suit
+picture.done: The same porch, the bulb lit and steady, the gate open, the path empty
+
 [angel]
 # After The Finale, before The Window: the friends' front yard, seen from above. Hold Sweep (or
 # Space) to raise his arms through the snow, let go to bring them down. Four sweeps make the

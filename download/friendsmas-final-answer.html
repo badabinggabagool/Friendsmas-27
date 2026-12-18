@@ -2482,6 +2482,22 @@ card.right: For once, the answer and the prize are the same thing.
 card.other: You turn it over, looking for a number. There isn't one.
 outro: spirit: Congratulations. You're going home with a seat at the table.
 
+[porch]
+# After The Finale, before Five to Midnight: for once, the other side of the glass. One of the
+# friends, in their doorway at ten to midnight, keeping a loose porch bulb lit while somebody walks
+# up the street. Press Jiggle (or Space) when it goes out. Tuned in PORCH in index.html.
+kind: Quick hands
+title: The Porch Light
+story: Ten to midnight. You're one of the friends now, in the doorway. The porch bulb is loose. Somebody's coming up the street.
+jiggle: Jiggle the bulb
+keys: When the light goes out, press Jiggle (or Space).
+lost: He stops. Without the light, it's just another street.
+found: There. He's seen it again.
+done: He's at the gate. You leave the light on and go back in. Nobody asks who you were waiting for.
+# What the picture shows, for screen readers.
+picture: A front porch at night, seen from the open doorway: a bulb by the door, steps down to a snowy path, an open gate, and far down the street a small figure in a purple suit
+picture.done: The same porch, the bulb lit and steady, the gate open, the path empty
+
 [angel]
 # After The Finale, before The Window: the friends' front yard, seen from above. Hold Sweep (or
 # Space) to raise his arms through the snow, let go to bring them down. Four sweeps make the
@@ -2971,6 +2987,7 @@ const ROOMS = [
   { id: 'speech',       type: 'speech' },        // the speech taped to his mirror: cut it down to fit the card
   { id: 'wings',        type: 'lights' },        // the dark wings: turn the row of stage lights on, one tangled switch at a time
   { id: 'finale',       type: 'finale' },        // the Christmas Spirit asks the final question
+  { id: 'porch',        type: 'porch' },         // ten to midnight, from the other side: one of the friends, keeping a loose porch bulb lit
   { id: 'angel',        type: 'angel' },         // five to midnight: a snow angel in their front yard
   { id: 'frost',        type: 'frost' }          // outside the friends' window, wiping the frost off to look in
 ];
@@ -3117,7 +3134,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, bells: null, star: null, rehearsal: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, bells: null, star: null, rehearsal: null, porch: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -3157,7 +3174,7 @@ function renderHud(){
    their front yard, a minute to midnight at the friends' window, and midnight at the table. The hands only move between rooms. */
 let clockWas = null;   // the minutes the clock showed last, so it can sweep on from there
 function nightClock(){
-  const mins = S.phase === 'win' ? 24 * 60 : ROOMS[S.room] && ROOMS[S.room].id === 'angel' ? 23 * 60 + 55 : 20 * 60 + Math.round(S.room / Math.max(1, ROOMS.length - 1) * 239), h = Math.floor(mins / 60), m = mins % 60;
+  const mins = S.phase === 'win' ? 24 * 60 : ROOMS[S.room] && ROOMS[S.room].id === 'angel' ? 23 * 60 + 55 : ROOMS[S.room] && ROOMS[S.room].id === 'porch' ? 23 * 60 + 50 : 20 * 60 + Math.round(S.room / Math.max(1, ROOMS.length - 1) * 239), h = Math.floor(mins / 60), m = mins % 60;
   const was = clockWas; clockWas = mins;
   const sweep = was != null && was < mins;       // a new room: the hands sweep forward from where they were
   const hand = (per, len, w, c) => `<g class="clock__hand${sweep ? ' is-moving' : ''}" style="transform:rotate(${mins * per}deg);--from:${(was || 0) * per}deg;--to:${mins * per}deg"><line x1="10" y1="10" x2="10" y2="${10 - len}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/></g>`;
@@ -3183,7 +3200,7 @@ function show(){
 }
 function newRun(){
   forgetRun();
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, bells: null, star: null, rehearsal: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, bells: null, star: null, rehearsal: null, porch: null, debug: !!S.debug };
   show();
 }
 
@@ -5939,6 +5956,124 @@ GAMES.pause = (t, ui) => {
   addEventListener('keyup', up);
   cleanup = () => { removeEventListener('keyup', up); if (snd) snd.close(); };
   window.rehDebug = { get state(){ return Object.assign({}, st); }, press };
+  draw();
+  ui.say(t.story);
+  focus(btn);
+};
+
+/* --- Porch: The Porch Light, between The Finale and Five to Midnight. For once you're on the other side
+   of the glass: one of the friends, in their doorway at ten to midnight. The porch bulb is loose and keeps
+   going out, and far down the snowy street somebody in a purple suit is walking towards the house. While
+   the light is on he keeps coming; while it's out he stops, and if it stays out longer than PORCH.lost
+   he loses the house and drifts back. Press Jiggle (or Space) to get it lit again. It flickers just
+   before it goes. When he reaches the gate you go back in. S.porch: how many times you jiggled it. --- */
+const PORCH = { speed: .075, back: .05, lost: 1.2, gap: [1.2, 3], warn: .35, bulb: [18, 15],
+  path: [[150, 45, .3], [88, 47, .36], [80, 57, .55]] };
+function porchAt(p){   // where he is on his way to the gate (0 far down the street, 1 at the gate): x, y of his feet, and his size
+  const P = PORCH.path, seg = p < .7 ? 0 : 1, u = seg ? (p - .7) / .3 : p / .7;
+  return P[seg].map((v, i) => v + (P[seg + 1][i] - v) * Math.max(0, Math.min(1, u)));
+}
+function porchBack(){
+  let s = svgRect(0, 0, 160, 44, '#101536');
+  [[30, 6], [52, 14], [77, 5], [99, 11], [123, 7], [141, 16]].forEach(([x, y]) => { s += svgRect(x, y, 1, 1, '#a9bfe6'); });
+  // the houses across the street, mostly dark this late, and two streetlamps
+  [[24, 22, 20, 0], [50, 26, 16, 1], [70, 20, 24, 0], [100, 25, 18, 1], [124, 21, 22, 0]].forEach(([x, y, w, lit]) => {
+    s += svgRect(x, y, w, 44 - y, '#1b2150') + `<polygon points="${x - 1},${y} ${x + w / 2},${y - 6} ${x + w + 1},${y}" fill="#1b2150"/>` + svgRect(x - 1, y - .6, w + 2, .8, '#c7d3ea', .6);
+    s += svgRect(x + 3, y + 6, 3, 3, lit ? '#ffd98a' : '#141a40') + svgRect(x + w - 6, y + 6, 3, 3, '#141a40');
+  });
+  [[46, 30], [118, 30]].forEach(([x, y]) => { s += svgRect(x, y, 1, 14, '#2a3060') + svgRect(x - 1.5, y - 1, 4, 1.4, '#2a3060') + svgDisc(x + .5, y + 1, 5, 'rgba(255,217,138,.12)') + svgRect(x - .5, y + .4, 2, 1, '#ffd98a'); });
+  // the street, then their snowy yard, the fence with its gate open, and the path up to the porch
+  s += svgRect(0, 41, 160, 9, '#4a5378') + svgRect(0, 41, 160, 1, '#c7d3ea') + svgRect(0, 49, 160, 1, '#c7d3ea');
+  s += svgRect(0, 50, 160, 32, '#b3c0db');
+  s += `<polygon points="74,57 86,57 118,82 42,82" fill="#9aa8c6"/>`;
+  for (let x = 2; x < 158; x += 5) if (x < 72 || x > 88) s += svgRect(x, 52, 1.6, 6, '#6a5a4a') + svgRect(x, 51.4, 1.6, .6, '#f3efe2');
+  s += svgRect(0, 54, 72, 1, '#6a5a4a') + svgRect(88, 54, 72, 1, '#6a5a4a') + svgRect(66, 52.5, 1.6, 6, '#6a5a4a') + `<polygon points="72,52 76,50 76,57 72,58" fill="#6a5a4a"/>`;   // the gate, swung open
+  // the porch: floorboards, two steps, and the doorframe you're standing in
+  s += svgRect(0, 82, 160, 18, '#5a3a24') + svgRect(36, 80, 88, 3, '#6b4a2e') + svgRect(30, 83, 100, 2, '#7a5634');
+  for (let x = 0; x < 160; x += 12) s += svgRect(x, 86, .6, 14, '#4a2e1c');
+  return s + svgRect(13, 10, 10, 2, '#2a2236') + svgRect(16, 11, 4, 3, '#8d93ad');   // the fixture by the door
+}
+function porchFrame(){   // the doorframe you're standing in, over everything
+  return svgRect(0, 0, 12, 100, '#3a2230') + svgRect(148, 0, 12, 100, '#3a2230') + svgRect(0, 0, 160, 4, '#3a2230') + svgRect(11, 0, 1, 100, '#4a2e3a') + svgRect(148, 0, 1, 100, '#4a2e3a');
+}
+function porchLight(on, flick){   // the bulb, and the light it throws down the steps and the path, or the dark when it's out
+  const [bx, by] = PORCH.bulb;
+  if (!on) return svgRect(0, 0, 160, 100, 'rgba(6,8,26,.5)') + svgDisc(bx, by + 1.6, 2, '#5a5a6a');
+  return `<g${flick ? ' class="flicker"' : ''}><polygon points="74,57 86,57 118,82 42,82" fill="rgba(255,214,140,.12)"/><ellipse cx="62" cy="88" rx="62" ry="12" fill="rgba(255,214,140,.16)"/><ellipse cx="50" cy="86" rx="34" ry="7" fill="rgba(255,214,140,.12)"/>`
+
+    + svgDisc(bx, by + 1.6, 7, 'rgba(255,233,170,.25)') + svgDisc(bx, by + 1.6, 2.2, '#fff3c4') + '</g>';
+}
+function porchSvg(done){
+  return svgScene(done ? words('porch.picture.done') : words('porch.picture'), porchBack() + '<g id="porchdyn"></g>'
+    + `<g class="snowfall">${ANGEL_FLAKES.map(([x, y]) => svgRect(x, y, 1, 1, '#ffffff', .7)).join('')}${ANGEL_FLAKES.map(([x, y]) => svgRect(x, y - 100, 1, 1, '#ffffff', .7)).join('')}</g>` + porchFrame());
+}
+function porchSound(){   // the wind, the bulb's buzz while it's lit, the click and tink of the bulb in its socket, his steps in the snow
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .3; out.connect(ac.destination);
+  const n = Math.ceil(ac.sampleRate * 2), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+  const wind = ac.createBufferSource(), lp = ac.createBiquadFilter(), wg = ac.createGain();
+  wind.buffer = b; wind.loop = true; lp.type = 'lowpass'; lp.frequency.value = 500; wg.gain.value = .12; wind.connect(lp); lp.connect(wg); wg.connect(out); wind.start();
+  const hum = ac.createOscillator(), hg = ac.createGain(); hum.type = 'sawtooth'; hum.frequency.value = 120; hg.gain.value = .006; hum.connect(hg); hg.connect(out); hum.start();
+  const burst = (t, len, f, vol) => { const s2 = ac.createBufferSource(), bp = ac.createBiquadFilter(), g = ac.createGain(); s2.buffer = b; bp.type = 'bandpass'; bp.frequency.value = f; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + len); s2.connect(bp); bp.connect(g); g.connect(out); s2.start(t, Math.random()); s2.stop(t + len + .02); };
+  return {
+    light: on => hg.gain.setTargetAtTime(on ? .006 : 0, ac.currentTime, .01),
+    jiggle: () => { const t = ac.currentTime + .01; burst(t, .05, 3000, .4); burst(t + .07, .04, 3500, .3); const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 2400; g.gain.setValueAtTime(.05, t + .12); g.gain.exponentialRampToValueAtTime(.001, t + .5); o.connect(g); g.connect(out); o.start(t + .12); o.stop(t + .55); },
+    step: near => burst(ac.currentTime + .01, .09, 700, .05 + near * .15),
+    close: () => { try { ac.close(); } catch (e) {} }
+  };
+}
+GAMES.porch = (t, ui) => {
+  const st = { p: 0, on: true, next: 0, dark: 0, jiggles: 0, lost: false, done: false, clock: 0, step: 0 };
+  let snd = null, last = 0, started = false;
+  const gap = () => PORCH.gap[0] + Math.random() * (PORCH.gap[1] - PORCH.gap[0]);
+  ui.scene(`<div class="roombox"><div class="roomwrap pixel">${porchSvg(false)}</div></div>`);
+  const draw = () => {
+    const el = $('#porchdyn'); if (!el) return;
+    const [x, y, k] = porchAt(st.p);
+    el.innerHTML = svgSprite(x - 8 * k, y - 24 * k, k, HOST, HOST_PAL) + porchLight(st.on, st.on && st.next - st.clock < PORCH.warn);
+  };
+  const finish = () => {
+    st.done = true; S.porch = st.jiggles; st.on = true;
+    if (snd) snd.light(true);
+    const keep = cleanup; cleanup = null; ui.finish(words('porch.done')); cleanup = keep;
+    ui.scene(`<div class="roombox"><div class="roomwrap pixel">${porchSvg(true)}</div></div>`);
+    const el = $('#porchdyn'); if (el) el.innerHTML = porchLight(true, false);   // he's through the gate and out of sight round the side of the house; the light stays on
+  };
+  const jiggle = () => {
+    if (st.done) return;
+    begin();
+    st.jiggles++; if (snd) snd.jiggle();
+    if (!st.on){ st.on = true; st.dark = 0; st.next = st.clock + gap(); if (snd) snd.light(true); if (st.lost){ st.lost = false; ui.say(words('porch.found')); } }
+  };
+  const frame = now => {
+    const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
+    if (st.done) return;
+    st.clock += dt;
+    if (st.on){
+      st.p += PORCH.speed * dt;
+      if ((st.step += dt) > .5){ st.step = 0; if (snd) snd.step(st.p); }
+      if (st.clock >= st.next){ st.on = false; st.dark = 0; if (snd) snd.light(false); }
+    } else if ((st.dark += dt) > PORCH.lost){
+      if (!st.lost){ st.lost = true; ui.say(words('porch.lost')); }
+      st.p = Math.max(0, st.p - PORCH.back * dt);
+    }
+    if (st.p >= 1) return finish();
+    draw();
+    raf = requestAnimationFrame(frame);
+  };
+  const begin = () => { if (started) return; started = true; snd = porchSound(); if (snd && !st.on) snd.light(false); };   // the sound waits for a first press; the walk doesn't
+  ui.controls(`<button class="btn" id="porchjig" type="button">${words('porch.jiggle')}</button><p class="muted">${words('porch.keys')}</p>`);
+  const btn = $('#porchjig');
+  btn.onclick = jiggle;
+  onKey = e => { if (e.key === ' ' && e.target !== btn){ e.preventDefault(); if (!e.repeat) jiggle(); } };
+  cleanup = () => { if (snd) snd.close(); };
+  window.porchDebug = { get state(){ return Object.assign({}, st); }, jiggle };
+  st.next = 3.5;   // a moment to read before the first flicker
+  raf = requestAnimationFrame(frame);
   draw();
   ui.say(t.story);
   focus(btn);
