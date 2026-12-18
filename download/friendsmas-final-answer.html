@@ -2135,6 +2135,8 @@ at.shelf.tape: Your tape, between the board games, with a note stuck on it: MOVI
 # After Ask a Hundred, a hairbrush stands on the shelf too, and this is added to the shelf's line.
 at.shelf.brush: And a hairbrush, handle down, in case anyone needs a microphone.
 at.pie: The pie, cut so everyone gets a slice. You count twice.
+# Instead of "pie", if Regis still has the lucky coin from the alley or the playroom.
+at.pie.coin: Somebody bites down on something hard. Your lucky coin, baked right into the pie. They keep the luck.
 at.chair: Your name, on a card, on a chair. You sit down.
 # Tapping the chair after The Speech: the speech he cut down, read out at the table ({speech}).
 at.chair.speech: Somebody taps a glass. Speech! You read your card: "{speech}" Everyone claps anyway.
@@ -2144,6 +2146,8 @@ at.chair.poem: Somebody taps a glass. Speech! You read your card: "{speech}" Som
 at.joy: Joy, off shift, snow in her hair. She takes the chair next to yours.
 at.joy.phoned: Joy, off shift. "You called," she says. "You never call." She takes the chair next to yours.
 at.joy.dance: Joy, off shift, snow in her hair. Under the table, her foot keeps time. One, two, three.
+# Added to Joy's line if Regis still has the lucky mitten from the pond or the snow fort.
+at.joy.mitten: She's wearing one red mitten. You give her the other. "So that's where it went."
 # Whoever came along.
 at.cat: The cat has decided the table is also a chair. Nobody argues.
 at.pigeon: The pigeon deals a hand to anyone who'll sit still. Tonight the stakes are pie.
@@ -2559,7 +2563,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, route: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, route: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -2606,7 +2610,7 @@ function show(){
   screenFor(S.phase)();
 }
 function newRun(){
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, route: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, route: null, debug: !!S.debug };
   show();
 }
 
@@ -2693,6 +2697,8 @@ function endingLine(id, n){
   }[id] || id;
   if (id === 'friend'){ const list = wordList('ending.at.friends'); return list[n % list.length]; }
   if (id === 'chair' && S.speech) return words('ending.at.chair.' + (S.speechPoem ? 'poem' : 'speech'), { speech: esc(S.speech) });   // the speech he cut down in The Speech
+  if (id === 'joy' && S.mittenBack) return words('ending.at.' + key) + ' ' + words('ending.at.joy.mitten');   // the lucky mitten was hers
+  if (id === 'pie' && S.coinPie) return words('ending.at.pie.coin');   // the lucky coin, baked in
   if (id === 'shelf' && S.survey != null) return words('ending.at.' + key) + ' ' + words('ending.at.shelf.brush');   // the hairbrush from Ask a Hundred
   return words('ending.at.' + key);
 }
@@ -2745,6 +2751,8 @@ function endingSvg(){
   s += svgRect(139, 54, 5, 2, P) + svgRect(137, 56, 2, 13, P) + svgRect(144, 56, 2, 13, P) + svgRect(139, 56, 5, 5, '#f6d6c4');
   s += svgRect(140, 58, 1, 1, K) + svgRect(142, 58, 1, 1, K) + svgRect(141, 60, 1, 1, '#e58fa8');
   s += svgRect(139, 61, 5, 13, C) + svgRect(138, 62, 1, 10, C) + svgRect(145, 62, 1, 10, C) + svgRect(139, 66, 5, 2, '#2a2236');   // arms folded
+  s += svgRect(143, 66, 2, 2, '#e5546a') + svgRect(143, 68, 2, 1, '#f3efe2');   // one red mitten
+  if (S.mittenBack) s += svgRect(138, 66, 2, 2, '#e5546a') + svgRect(138, 68, 2, 1, '#f3efe2');   // and now the other, the lucky one from the pond
   [[140, 63], [142, 63], [140, 70], [142, 70]].forEach(([x, y]) => { s += svgRect(x, y, 1, 1, '#e0b04a'); });
   s += svgRect(140, 74, 1, 6, '#2a2236') + svgRect(142, 74, 1, 6, '#2a2236') + svgRect(139, 79, 2, 1, K) + svgRect(142, 79, 2, 1, K);
   [[138, 57], [144, 59], [140, 54], [143, 55], [137, 63]].forEach(([x, y]) => { s += svgRect(x, y, 1, 1, '#f3efe2'); });
@@ -2759,8 +2767,10 @@ function endingSvg(){
 
 function screenWin(){
   S.hatBack = S.mmo === 'take';   // the party hat Regis took in FriendScape goes back to the kid at the table
-  S.monkeyBack = S.monkeyBack || S.items.includes('monkey');   // and the golden monkey statue goes back to the jungle, by way of the windowsill
-  if ((S.hatBack && S.items.includes('partyhat')) || S.items.includes('monkey')){ S.items = S.items.filter(i => i !== 'monkey' && !(S.hatBack && i === 'partyhat')); renderHud(); }
+  S.monkeyBack = S.monkeyBack || S.items.includes('monkey');
+  S.mittenBack = S.mittenBack || S.items.includes('mitten');   // the lucky mitten from the pond goes back to Joy: it was hers
+  S.coinPie = S.coinPie || S.items.includes('coin');            // and the lucky coin ends up baked into the pie   // and the golden monkey statue goes back to the jungle, by way of the windowsill
+  if ((S.hatBack && S.items.includes('partyhat')) || ['monkey', 'mitten', 'coin'].some(i => S.items.includes(i))){ S.items = S.items.filter(i => !['monkey', 'mitten', 'coin'].includes(i) && !(S.hatBack && i === 'partyhat')); renderHud(); }
   const tally = S.detours ? plural('ending.detours', S.detours) : '';   // only wrong turns now: there are no hearts to lose
   stage.className = 'stage stage--card';
   stage.innerHTML = `

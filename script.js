@@ -1522,6 +1522,8 @@ at.shelf.tape: Your tape, between the board games, with a note stuck on it: MOVI
 # After Ask a Hundred, a hairbrush stands on the shelf too, and this is added to the shelf's line.
 at.shelf.brush: And a hairbrush, handle down, in case anyone needs a microphone.
 at.pie: The pie, cut so everyone gets a slice. You count twice.
+# Instead of "pie", if Regis still has the lucky coin from the alley or the playroom.
+at.pie.coin: Somebody bites down on something hard. Your lucky coin, baked right into the pie. They keep the luck.
 at.chair: Your name, on a card, on a chair. You sit down.
 # Tapping the chair after The Speech: the speech he cut down, read out at the table ({speech}).
 at.chair.speech: Somebody taps a glass. Speech! You read your card: "{speech}" Everyone claps anyway.
@@ -1531,6 +1533,8 @@ at.chair.poem: Somebody taps a glass. Speech! You read your card: "{speech}" Som
 at.joy: Joy, off shift, snow in her hair. She takes the chair next to yours.
 at.joy.phoned: Joy, off shift. "You called," she says. "You never call." She takes the chair next to yours.
 at.joy.dance: Joy, off shift, snow in her hair. Under the table, her foot keeps time. One, two, three.
+# Added to Joy's line if Regis still has the lucky mitten from the pond or the snow fort.
+at.joy.mitten: She's wearing one red mitten. You give her the other. "So that's where it went."
 # Whoever came along.
 at.cat: The cat has decided the table is also a chair. Nobody argues.
 at.pigeon: The pigeon deals a hand to anyone who'll sit still. Tonight the stakes are pie.
