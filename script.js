@@ -1249,7 +1249,7 @@ pale: Too soon. Faint as a ghost, but it's you.
 dark: Too long. Mostly shadow, but you'd know that grin anywhere.
 done: Three prints on the line, dripping.
 end: regis.thinks: They brought me anyway. Every year.
-picture: A bathroom turned darkroom under a red safelight: a print coming up in the developer tray, a timer with a crayon mark, DEVELOP ME in crayon on the mirror, and a line overhead for hanging prints
+picture: A bathroom turned darkroom under a red safelight: a print coming up in the developer tray, a timer with a crayon mark, DEVELOP ME in crayon on the mirror over Regis's faint reflection, and a line overhead for hanging prints
 picture.done: The same darkroom, three prints hanging on the line: the friends at Friendsmas, each with a cardboard cutout of Regis in his place
 
 [portal.again]

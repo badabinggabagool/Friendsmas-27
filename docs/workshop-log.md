@@ -1953,3 +1953,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 
 ## Round 205: lights up
 - Every room's picture now fades up out of the dark as you arrive, like a stage light coming on, instead of appearing all at once. Redrawing a room doesn't repeat it, and reduced motion turns it off.
+
+## Round 206: develop me
+- The Darkroom: Regis's reflection is now in the bathroom mirror, behind the crayon DEVELOP ME, barely there at first. Each print that comes out clear brings him up a little more, like a print in the tray, until after three he's plain to see.
