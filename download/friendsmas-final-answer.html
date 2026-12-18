@@ -2580,6 +2580,8 @@ monty: Monty Silver | who said somebody ought to put you on camera
 roommate: Your roommate | as the floor manager, thirty seconds to air
 # One line for each contestant on Regis's first show ([pilot]): {name}, and {prize}, what the wheel gave them.
 pilot: {name} | won {prize}
+# Only if you let the quiet be in Dead Air ([deadair]).
+kid: A kid in the front row | waving
 # Only after The Blizzard Show ([blizzard]).
 coats: Three people in their coats | the whole studio audience, show five hundred
 thanks: Special thanks
@@ -2633,6 +2635,8 @@ blooper.survey.one: Ask a Hundred | one big red X
 blooper.cue: Five Minutes to Air | {n} cue cards read too soon
 blooper.cue.one: Five Minutes to Air | one cue card read too soon
 # The lines the ice got at The Blizzard Show.
+blooper.deadair: Dead Air | the laugh track, {n} times
+blooper.deadair.one: Dead Air | the laugh track, once
 blooper.storm: The Blizzard Show | {n} lines lost to the ice, live
 blooper.storm.one: The Blizzard Show | one line lost to the ice, live
 # If Regis flipped more switches than he needed in The Wings.
@@ -3581,6 +3585,7 @@ function screenCredits(){
     .concat(S.warmup != null ? [words('credits.monty')] : [])
     .concat(S.cue != null ? [words('credits.roommate')] : [])   // after Five Minutes to Air
     .concat((S.pilot || []).map(c => words('credits.pilot', c)))
+    .concat(S.deadair && S.deadair.best >= DEAD.need ? [words('credits.kid')] : [])   // the kid who waved, in Dead Air, if you let the quiet be
     .concat(S.storm != null ? [words('credits.coats')] : []);   // the front row at The Blizzard Show
   // the bloopers: tonight's mistakes, kept for the end of the roll
   const wrongSigns = S.warmup == null ? 0 : wordList('warmup.line').length - S.warmup;
@@ -3589,6 +3594,7 @@ function screenCredits(){
     wrongSigns ? [plural('credits.blooper.warmup', wrongSigns)] : [],
     S.surveyStrikes ? [plural('credits.blooper.survey', S.surveyStrikes)] : [],
     S.cue ? [plural('credits.blooper.cue', S.cue)] : [],
+    S.deadair && S.deadair.fills ? [plural('credits.blooper.deadair', S.deadair.fills)] : [],   // every time he filled the air in Dead Air
     S.storm ? [plural('credits.blooper.storm', S.storm)] : [],
     S.lights ? [plural('credits.blooper.wings', S.lights)] : [],
     S.snowballs ? [plural('credits.blooper.stash', S.snowballs)] : [],
@@ -5742,7 +5748,8 @@ GAMES.cards = (t, ui) => {
    or Enter) and Regis fills the air with one of his `fill` lines, the canned laugh plays, and the
    audience snaps back to facing front. Say nothing, and the quiet grows: at each of DEAD.stages
    seconds something happens in the room (its `stage` line, in order), and after DEAD.need seconds of
-   it in a row the break comes on its own. S.deadair: the longest quiet, in whole seconds. --- */
+   it in a row the break comes on its own. S.deadair: the longest quiet in whole seconds (best) and the
+   presses of Say something (fills), for the credits. --- */
 const DEAD = { air: 45, need: 14, stages: [2, 4.5, 7, 9.5, 12], card: 3,
   rows: [[86, [10, 22, 34, 46, 58, 102, 114, 126, 138, 150]], [95, [4, 16, 28, 40, 52, 64, 96, 108, 120, 132, 144, 156]]],
   kid: [58, 86] };   // the kid who waves: front row, the seat nearest the stage
@@ -5829,7 +5836,7 @@ GAMES.quiet = (t, ui) => {
   ui.scene(`<div class="roombox"><div class="roomwrap pixel">${deadSvg(false)}</div></div>`);
   const draw = () => { const el = $('#dadyn'), html = deadDyn(st); if (el && html !== shown){ el.innerHTML = html; shown = html; } };
   const end = quiet => {
-    st.done = true; S.deadair = Math.floor(st.best);
+    st.done = true; S.deadair = { best: Math.floor(st.best), fills: st.fills };
     if (snd) snd.done(quiet);
     const keep = cleanup; cleanup = null; ui.finish(quiet ? words('deadair.done.quiet') : words('deadair.done.filled')); cleanup = keep;   // the chord rings out under Continue
     ui.scene(`<div class="roombox"><div class="roomwrap pixel">${deadSvg(true)}</div></div>`); shown = ''; draw();

@@ -2141,3 +2141,7 @@ The way through is to do nothing. As the quiet grows, the room comes to life on 
 The keys line ends "Or don't." That's the whole hint.
 
 Also caught: the new sound function first had the same name as the portal's dead-end sound, which would have silently replaced it. Renamed, and checked that no function name is declared twice.
+
+## Round 258: Dead Air in the credits
+
+If you let the quiet be in Dead Air, the cast list adds "A kid in the front row | waving". Every press of Say something shows up in the bloopers: "Dead Air | the laugh track, 3 times".

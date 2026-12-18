@@ -1897,6 +1897,8 @@ monty: Monty Silver | who said somebody ought to put you on camera
 roommate: Your roommate | as the floor manager, thirty seconds to air
 # One line for each contestant on Regis's first show ([pilot]): {name}, and {prize}, what the wheel gave them.
 pilot: {name} | won {prize}
+# Only if you let the quiet be in Dead Air ([deadair]).
+kid: A kid in the front row | waving
 # Only after The Blizzard Show ([blizzard]).
 coats: Three people in their coats | the whole studio audience, show five hundred
 thanks: Special thanks
@@ -1950,6 +1952,8 @@ blooper.survey.one: Ask a Hundred | one big red X
 blooper.cue: Five Minutes to Air | {n} cue cards read too soon
 blooper.cue.one: Five Minutes to Air | one cue card read too soon
 # The lines the ice got at The Blizzard Show.
+blooper.deadair: Dead Air | the laugh track, {n} times
+blooper.deadair.one: Dead Air | the laugh track, once
 blooper.storm: The Blizzard Show | {n} lines lost to the ice, live
 blooper.storm.one: The Blizzard Show | one line lost to the ice, live
 # If Regis flipped more switches than he needed in The Wings.
