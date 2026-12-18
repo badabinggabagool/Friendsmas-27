@@ -654,6 +654,28 @@ nogl: This room needs 3D graphics, and this browser has them turned off.
 skip: Skip ahead
 skipped: You skip the castle battle. The kid looks relieved.
 
+[star]
+# Between The Playroom and the survey show: Regis at eight, lifted up by a pair of big hands to put
+# the star on the tree. The hands sway, more as the arms tire. Move the star with the arrows, the
+# buttons or the pointer; place it with Space, the button or a tap on the picture. Close enough and it
+# goes on, leaning by how far off it was; too far and it slips into the branches. Tuned in TREE in index.html.
+kind: Hold steady
+title: The Star
+story: You're eight. Big hands lift you up to the top of the tree. The star is yours to put on.
+left: ←
+left.name: Left
+right: →
+right.name: Right
+place: Put it on
+keys: Move with the arrows, the buttons or the mouse. Space puts it on.
+arms: "Quick, kiddo. My arms."
+miss: It slips into the branches. Somebody fishes it out. Again.
+done.crooked: It's on. It leans. "Perfect," says somebody below. Nobody ever straightens it.
+done.straight: It's on, dead straight. "Perfect," says somebody below.
+# What the picture shows, for screen readers.
+picture: Up close to the top of a Christmas tree in a dim living room, two small hands in striped pyjama sleeves holding a gold star over the swaying tip
+picture.done: The top of a Christmas tree in a dim living room, lights twinkling, a gold star on the tip
+
 [survey]
 # Between the Playroom and FriendScape: Regis at nine, on the living-room carpet, playing along with
 # Monty Silver's survey show on TV (the same Monty as in The Warm-Up). Monty asks his question ("ask");

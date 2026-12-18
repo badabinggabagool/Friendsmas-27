@@ -2179,3 +2179,7 @@ After Five to Midnight, The Window opens with him just up out of the snow: "Back
 After The Bell Choir, his high bell stands on the vault floor by the mirror. Tap it and it rings the choir's high F. "Your high bell. Property of the church. You never gave it back."
 
 Round 265 follow-up: the vault's screen reader description now mentions the handbell.
+
+
+## Round 266: new room, The Star
+Regis at eight, lifted up by big hands to put the star on the tree. The hands sway, more as the arms tire ("Quick, kiddo. My arms."). Line the star up over the swinging tip and put it on. Miss and it slips into the branches. Get close and it goes on leaning by however far off you were: "Perfect," says somebody below. Nobody ever straightens it. The room behind sways a little slower than the tree, a record crackles, a picture on the wall hangs crooked too. Between The Playroom and the survey show.

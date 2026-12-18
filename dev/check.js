@@ -223,6 +223,12 @@ const PLAYERS = {
     }
     await p.waitForSelector('#next', { timeout: 3000 });
   },
+  async star(g){                                   // The Star: line the star up over the swaying tip, then put it on
+    const p = g.page;
+    await p.evaluate(() => window.starDebug.aim());
+    await p.keyboard.press(' ');
+    await p.waitForSelector('#next', { timeout: 3000 });
+  },
   async bells(g){                                  // The Bell Choir: press Ready, then ring each of Regis's notes as it reaches the line
     const p = g.page;
     await p.click('#belgo');

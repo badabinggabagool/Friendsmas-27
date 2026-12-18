@@ -1340,6 +1340,28 @@ nogl: This room needs 3D graphics, and this browser has them turned off.
 skip: Skip ahead
 skipped: You skip the castle battle. The kid looks relieved.
 
+[star]
+# Between The Playroom and the survey show: Regis at eight, lifted up by a pair of big hands to put
+# the star on the tree. The hands sway, more as the arms tire. Move the star with the arrows, the
+# buttons or the pointer; place it with Space, the button or a tap on the picture. Close enough and it
+# goes on, leaning by how far off it was; too far and it slips into the branches. Tuned in TREE in index.html.
+kind: Hold steady
+title: The Star
+story: You're eight. Big hands lift you up to the top of the tree. The star is yours to put on.
+left: ←
+left.name: Left
+right: →
+right.name: Right
+place: Put it on
+keys: Move with the arrows, the buttons or the mouse. Space puts it on.
+arms: "Quick, kiddo. My arms."
+miss: It slips into the branches. Somebody fishes it out. Again.
+done.crooked: It's on. It leans. "Perfect," says somebody below. Nobody ever straightens it.
+done.straight: It's on, dead straight. "Perfect," says somebody below.
+# What the picture shows, for screen readers.
+picture: Up close to the top of a Christmas tree in a dim living room, two small hands in striped pyjama sleeves holding a gold star over the swaying tip
+picture.done: The top of a Christmas tree in a dim living room, lights twinkling, a gold star on the tip
+
 [survey]
 # Between the Playroom and FriendScape: Regis at nine, on the living-room carpet, playing along with
 # Monty Silver's survey show on TV (the same Monty as in The Warm-Up). Monty asks his question ("ask");
@@ -2891,6 +2913,7 @@ const ROOMS = [
   },
   { id: 'commercial',   type: 'commercial' },    // the show cuts to an ad: the Jackpot King wants his monkey statue back
   { id: 'playroom',     type: 'castle' },
+  { id: 'star',         type: 'star' },          // at eight, lifted up to put the star on the tree, by big hands that sway
   { id: 'survey',       type: 'feud' },          // at nine, on the carpet, playing along with Monty Silver's survey show
   { id: 'card',         type: 'crayon' },        // at ten, a card for the class party, drawn in crayon; it comes back in the credits
   { id: 'shadows',      type: 'shadows' },       // at eleven, a power cut on Christmas Eve: shadow puppets for three stuffed animals
@@ -3064,7 +3087,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, bells: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, bells: null, star: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -3130,7 +3153,7 @@ function show(){
 }
 function newRun(){
   forgetRun();
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, bells: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, bells: null, star: null, debug: !!S.debug };
   show();
 }
 
@@ -5626,6 +5649,147 @@ GAMES.angel = (t, ui) => {
   draw();
   ui.say(t.story);
   focus(btn);
+};
+
+/* --- Star: The Star, between The Playroom and the survey show. Regis at eight, lifted up by a pair
+   of big hands to put the star on top of the tree. The hands holding him sway, so the tree top swings
+   about under the star, and the swing grows as the arms get tired (TREE.grow). Move the star with the
+   arrows, the buttons or the pointer, and place it with Space, the button or a tap on the picture.
+   Within TREE.tol of the tip it goes on, leaning by how far off it was; further off, it slips into the
+   branches and he tries again with rested arms, and the tip gets easier (TREE.easy) after two slips.
+   S.star: how far it leans, in degrees. --- */
+const TREE = { cx: 80, tip: 25, y: 14, speed: 30, base: 2.5, grow: .6, most: 13, tired: 7.5, tol: 4.5, easy: 7, lean: 5 };
+function starOff(t){ const a = Math.min(TREE.most, TREE.base + TREE.grow * t); return a * Math.sin(1.25 * t) + a * .45 * Math.sin(2.9 * t + 1.3); }
+function starShape(x, y, r, deg){   // a five-point gold star at x, y, turned deg degrees
+  let p = '';
+  for (let k = 0; k < 10; k++){ const a = (k * 36 + deg) * Math.PI / 180, rr = k % 2 ? r * .45 : r; p += `${(x + Math.sin(a) * rr).toFixed(2)},${(y - Math.cos(a) * rr).toFixed(2)} `; }
+  return svgDisc(x, y, r * 1.7, 'rgba(255,214,120,.12)') + `<polygon points="${p}" fill="#ffd166" stroke="#c9961a" stroke-width=".5"/>` + svgDisc(x - r * .25, y - r * .3, r * .16, 'rgba(255,255,255,.7)');
+}
+function starRoom(){   // the living room behind the tree: striped wallpaper, a snowy window, a clock on the wall
+  let s = svgRect(-20, 0, 200, 100, '#4a2f3a');
+  for (let x = -20; x < 180; x += 8) s += svgRect(x, 0, 3, 100, '#55363f');
+  s += svgRect(4, 18, 26, 34, '#e9d6a8') + svgRect(6, 20, 22, 30, '#16203d') + svgRect(16.5, 20, 1, 30, '#e9d6a8') + svgRect(6, 34, 22, 1, '#e9d6a8');
+  s += `<g class="snowfall">${[[9, 23], [22, 27], [13, 31], [25, 38], [8, 44], [19, 46], [11, 38], [23, 22]].map(([x, y]) => svgRect(x, y, 1, 1, '#f3efe2')).join('')}</g>`;
+  s += svgDisc(140, 22, 7, '#e9d6a8') + svgDisc(140, 22, 6, '#fffbe0') + `<line x1="140" y1="22" x2="139.8" y2="17" stroke="#2a2236" stroke-width=".8"/><line x1="140" y1="22" x2="137" y2="23.8" stroke="#2a2236" stroke-width="1"/>`;   // a minute to eight
+  s += `<g transform="rotate(-5 140 65)">${svgRect(128, 56, 24, 18, '#c9961a') + svgRect(130, 58, 20, 14, '#7fa7d9') + svgRect(130, 66, 20, 6, '#2a4a3a')}</g>`;   // a picture of somewhere sunny, hung crooked: it runs in the family
+  s += svgDisc(80, 70, 60, 'rgba(255,190,110,.07)') + svgDisc(80, 70, 38, 'rgba(255,190,110,.06)');   // the tree lights warming the wall
+  return s;
+}
+function starTree(){   // the top of the tree, from right up against it: three tiers, lights, baubles, tinsel
+  const c = TREE.cx, g = '#1f5a3a', g2 = '#2c7a4c';
+  let s = `<polygon points="${c},${TREE.tip} ${c - 22},${TREE.tip + 32} ${c + 22},${TREE.tip + 32}" fill="${g}"/>`
+    + `<polygon points="${c},${TREE.tip + 16} ${c - 34},${TREE.tip + 56} ${c + 34},${TREE.tip + 56}" fill="${g}"/>`
+    + `<polygon points="${c},${TREE.tip + 36} ${c - 48},${TREE.tip + 80} ${c + 48},${TREE.tip + 80}" fill="${g}"/>`;
+  [[0, 32, 22], [16, 56, 34], [36, 80, 48]].forEach(([top, bot, w]) => { for (let k = 1; k < 5; k++){ const y = TREE.tip + top + (bot - top) * k / 5; s += svgRect(c - w * k / 5 + 2, y, w * k / 5 * 2 - 4, 1, g2); } });
+  s += `<polyline points="${c - 14},${TREE.tip + 24} ${c - 4},${TREE.tip + 28} ${c + 8},${TREE.tip + 26} ${c + 18},${TREE.tip + 30}" fill="none" stroke="#e9d6a8" stroke-width=".8" stroke-dasharray="1.2 .8"/>`
+    + `<polyline points="${c - 28},${TREE.tip + 50} ${c - 10},${TREE.tip + 46} ${c + 12},${TREE.tip + 52} ${c + 30},${TREE.tip + 49}" fill="none" stroke="#e9d6a8" stroke-width=".8" stroke-dasharray="1.2 .8"/>`;
+  [[-8, 20, '#e5546a'], [10, 18, '#7fd0e8'], [-18, 44, '#ffd166'], [4, 40, '#e5546a'], [22, 46, '#7fd0e8'], [-30, 70, '#7fd0e8'], [-6, 64, '#ffd166'], [20, 70, '#e5546a'], [36, 74, '#ffd166']]
+    .forEach(([dx, dy, col]) => { s += svgDisc(c + dx, TREE.tip + dy, 2.2, col) + svgDisc(c + dx - .7, TREE.tip + dy - .7, .6, 'rgba(255,255,255,.7)'); });
+  const bulbs = [[-3, 10], [5, 14], [-12, 26], [14, 29], [-22, 38], [-2, 33], [26, 41], [-14, 52], [8, 55], [-36, 66], [32, 62], [-20, 76], [2, 74], [44, 78]];
+  s += bulbs.map(([dx, dy], i) => svgRect(c + dx, TREE.tip + dy, 1.4, 1.4, ['#e5546a', '#ffd166', '#7fd0e8'][i % 3])).join('');
+  s += `<g class="twinkle">${bulbs.filter((b, i) => i % 2).map(([dx, dy]) => svgRect(c + dx - .3, TREE.tip + dy - .3, 2, 2, 'rgba(255,251,224,.8)')).join('')}</g>`;
+  return s;
+}
+function starHands(x){   // his own arms reaching up from the bottom of the picture, striped pyjama sleeves, the star between his hands
+  let s = '';
+  [-1, 1].forEach(f => {
+    const hx = x + f * 4.5, hy = TREE.y + 5, bx = x + f * 40, by = 104;
+    s += `<polygon points="${bx - 5.5},${by} ${bx + 5.5},${by} ${hx + 2},${hy + 2} ${hx - 2},${hy + 2}" fill="#7fa7d9"/>`;
+    for (let k = 1; k < 6; k++){ const u = k / 6, cx = bx + (hx - bx) * u, cy = by + (hy + 2 - by) * u, w = 5.5 - 3.5 * u; s += `<line x1="${cx - w}" y1="${cy}" x2="${cx + w}" y2="${cy}" stroke="#e9eef7" stroke-width="1.4"/>`; }
+    s += svgRect(hx - 2.4, hy + 1, 4.8, 1.6, '#e9eef7') + svgDisc(hx, hy, 2.4, '#f0c3a0');
+  });
+  return s;
+}
+function starSvg(done){
+  return svgScene(done ? words('star.picture.done') : words('star.picture'), '<g id="stardyn"></g>');
+}
+function starSound(){   // a record crackling on the far side of the room, the tree rustling, a chime when the star goes on
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .3; out.connect(ac.destination);
+  const n = Math.ceil(ac.sampleRate * 2), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = Math.random() < .0015 ? Math.random() * 2 - 1 : (Math.random() * 2 - 1) * .02;
+  const src = ac.createBufferSource(), lp = ac.createBiquadFilter(), crackle = ac.createGain();
+  src.buffer = b; src.loop = true; lp.type = 'lowpass'; lp.frequency.value = 3000; crackle.gain.value = .25;
+  src.connect(lp); lp.connect(crackle); crackle.connect(out); src.start();
+  const tone = (f, t, len, vol) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g); g.connect(out); o.start(t); o.stop(t + len + .05); };
+  const rustle = (t, len) => { const s2 = ac.createBufferSource(), bp = ac.createBiquadFilter(), g = ac.createGain(), m = Math.ceil(ac.sampleRate * len), bb = ac.createBuffer(1, m, ac.sampleRate), dd = bb.getChannelData(0);
+    for (let i = 0; i < m; i++) dd[i] = (Math.random() * 2 - 1) * (1 - i / m);
+    s2.buffer = bb; bp.type = 'bandpass'; bp.frequency.value = 2600; bp.Q.value = .8; g.gain.value = .5; s2.connect(bp); bp.connect(g); g.connect(out); s2.start(t); };
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  return {
+    place: straight => { const t = ac.currentTime + .02; (straight ? [76, 79, 84, 88] : [76, 79, 83, 86]).forEach((m, i) => tone(hz(m), t + i * .09, 2.2, .06)); rustle(t, .25); },
+    miss: () => { const t = ac.currentTime + .02; rustle(t, .7); [90, 86, 93].forEach((m, i) => tone(hz(m), t + .1 + i * .13, .5, .03)); },
+    close: () => { try { ac.close(); } catch (e) {} }
+  };
+}
+GAMES.star = (t, ui) => {
+  const st = { sx: TREE.cx, dir: 0, t: 0, misses: 0, drop: 0, done: false, tilt: 0, said: false };
+  let snd = null, last = 0, started = false;
+  ui.scene(`<div class="roombox"><div class="roomwrap pixel">${starSvg(false)}</div></div>`);
+  const tipX = () => TREE.cx + starOff(st.t);
+  const draw = () => {
+    const el = $('#stardyn'); if (!el) return;
+    const off = st.done ? 0 : starOff(st.t);
+    let s = `<g transform="translate(${(off * .35).toFixed(2)},0)">${starRoom()}</g><g transform="translate(${off.toFixed(2)},0)">${starTree()}`;
+    if (st.done) s += starShape(TREE.cx, TREE.tip - 3, 6, st.tilt);
+    if (st.drop) s += starShape(st.dropX - off, TREE.tip + st.drop * 40, 5, st.drop * 200);
+    s += '</g>';
+    if (!st.done && !st.drop) s += starShape(st.sx, TREE.y, 6, 0) + starHands(st.sx);
+    el.innerHTML = s;
+  };
+  const finish = () => {
+    st.done = true; S.star = st.tilt;
+    const straight = Math.abs(st.tilt) <= 3;
+    if (snd) snd.place(straight);
+    draw();
+    const keep = cleanup; cleanup = null; ui.finish(straight ? words('star.done.straight') : words('star.done.crooked')); cleanup = keep;   // the chime rings out under Continue
+    ui.scene(`<div class="roombox"><div class="roomwrap pixel">${starSvg(true)}</div></div>`);
+    draw();
+  };
+  const place = () => {
+    if (st.done || st.drop) return;
+    begin();
+    const dx = st.sx - tipX(), tol = st.misses >= 2 ? TREE.easy : TREE.tol;
+    if (Math.abs(dx) <= tol){ st.tilt = Math.max(-25, Math.min(25, Math.round(dx * TREE.lean))); return finish(); }
+    st.misses++; st.drop = .01; st.dropX = st.sx; if (snd) snd.miss();
+    ui.say(words('star.miss'));
+  };
+  const frame = now => {
+    const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
+    if (st.done) return;
+    if (st.drop){ st.drop += dt * 1.6; if (st.drop >= 1){ st.drop = 0; st.t = 0; st.sx = TREE.cx; st.said = false; } }
+    else {
+      st.t += dt;
+      st.sx = Math.max(20, Math.min(140, st.sx + st.dir * TREE.speed * dt));
+      if (!st.said && TREE.base + TREE.grow * st.t >= TREE.tired){ st.said = true; ui.say(words('star.arms')); }
+    }
+    draw();
+    raf = requestAnimationFrame(frame);
+  };
+  const begin = () => { if (started) return; started = true; snd = starSound(); raf = requestAnimationFrame(frame); };
+  ui.controls(`<div class="choices choices--three"><button class="btn" id="starl" type="button" aria-label="${words('star.left.name')}">${words('star.left')}</button><button class="btn" id="starput" type="button">${words('star.place')}</button><button class="btn" id="starr" type="button" aria-label="${words('star.right.name')}">${words('star.right')}</button></div><p class="muted">${words('star.keys')}</p>`);
+  const hold = (id, d) => { const b = $(id); b.onpointerdown = e => { e.preventDefault(); begin(); st.dir = d; }; b.onpointerup = b.onpointerleave = b.onpointercancel = () => { if (st.dir === d) st.dir = 0; }; b.onclick = e => { if (e.detail === 0){ begin(); st.sx = Math.max(20, Math.min(140, st.sx + d * 3)); } }; };
+  hold('#starl', -1); hold('#starr', 1);
+  $('#starput').onclick = place;
+  const wrap = $('.roomwrap');
+  if (wrap){
+    wrap.onpointermove = e => { if (st.done || st.drop || e.pointerType === 'touch') return; const r = wrap.getBoundingClientRect(); if (r.width){ begin(); st.sx = Math.max(20, Math.min(140, (e.clientX - r.left) / r.width * 160)); } };
+    wrap.onclick = () => place();
+  }
+  onKey = e => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight'){ e.preventDefault(); begin(); st.dir = e.key === 'ArrowLeft' ? -1 : 1; }
+    else if (e.key === ' ' || e.key === 'Enter'){ if (e.target && e.target.tagName === 'BUTTON' && e.key === 'Enter') return; e.preventDefault(); place(); }
+  };
+  const up = e => { if ((e.key === 'ArrowLeft' && st.dir < 0) || (e.key === 'ArrowRight' && st.dir > 0)) st.dir = 0; };
+  addEventListener('keyup', up);
+  cleanup = () => { removeEventListener('keyup', up); if (snd) snd.close(); };
+  window.starDebug = { get state(){ return Object.assign({ tip: tipX() }, st); }, aim(){ st.sx = tipX(); }, place };
+  draw();
+  ui.say(t.story);
+  focus($('#starput'));
 };
 
 /* --- Bells: The Bell Choir, between The Shadow Show and FriendScape. Regis at twelve, Christmas Eve, in
