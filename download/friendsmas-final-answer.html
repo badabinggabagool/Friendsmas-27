@@ -541,6 +541,9 @@ input::placeholder{color:#7482b8}
 .jingle{animation:jingle .12s steps(2) 5}
 .toyhop{animation:toyhop .5s steps(2) 3}
 .camflash{animation:camflash .7s ease-out forwards}
+.sulk{animation:sulk 2.4s ease-in-out infinite}
+@keyframes sulk{50%{transform:translateY(-.8px)}}
+@media (prefers-reduced-motion:reduce){.sulk{animation:none}}
 @keyframes camflash{from{opacity:.95}to{opacity:0}}
 @media (prefers-reduced-motion:reduce){.camflash{animation:none;opacity:.35}}
 @keyframes toyhop{50%{transform:translateY(-2px)}}
@@ -1804,6 +1807,27 @@ after: Years later, you bought her a gold one. It played a different song.
 picture: An empty ballroom at night: a tall window with snow outside, a wedding cake on a table, a music box on the floor, and Regis and Joy dancing in a pool of warm light
 picture.done: The music box has stopped. Regis and Joy stand still in the light, her head on his shoulder
 
+[seating]
+# Right after The First Dance: Regis at thirty, his turn to host Friendsmas. Seven guests behind a
+# long table, each with one wish ("note"), said when you tap them. Swap two by tapping both. "left"
+# counts the guests still unhappy, then one of their notes; "done" when everybody's happy.
+kind: A memory
+title: The Seating Chart
+story: Thirty. Your turn to host Friendsmas, and the seating chart is a mess.
+keys: Tap two friends to swap their seats.
+note.joy: Joy: "By the kitchen door. You'll need a hand."
+note.yellow: Yellow: "Window seat, or I'm leaving."
+note.blue: Blue: "Next to Yellow. Obviously."
+note.sky: Sky: "Dead center. I want to hear everything."
+note.red: Red: "Not next to Green. We're not talking."
+note.green: Green: "Not next to Red. We're not talking."
+note.purple: Purple: "Anywhere but next to Blue. The puns."
+left: {n} still unhappy.
+left.one: One still unhappy.
+done: Everybody's happy. Seven chairs. You count them twice. Hosts stand. You made that rule up too.
+picture: A dining room set for Christmas: seven friends behind a long table with a turkey and two candles, a window at one end, a kitchen door at the other, and Regis standing at the window end with a clipboard
+picture.done: The same table, the candles lit and every friend smiling, and Regis standing at the end with the gravy, the only one without a chair
+
 [blizzard]
 # Between The Pilot and The Big Board: Regis at thirty-four, show number five hundred, on the night
 # of a blizzard. The loading door is stuck open and snow ices over one word of each line on the
@@ -2767,6 +2791,7 @@ const ROOMS = [
   { id: 'cuecards',     type: 'cards' },         // five minutes before The Pilot: his opening, dropped down the basement stairs
   { id: 'pilot',        type: 'wheel' },         // the first night of his first show, at twenty-two: a pizza-box prize wheel
   { id: 'dance',        type: 'dance' },         // his wedding night, after the band went home: a music-box waltz with Joy
+  { id: 'seating',      type: 'seating' },       // at thirty, his turn to host Friendsmas: a seating chart with every friend on it but him
   { id: 'blizzard',     type: 'prompter' },      // show five hundred, at thirty-four: the blizzard ices over the teleprompter
   { id: 'bigboard',     type: 'match' },         // the thousandth show: six prizes on a board, and what each one cost
   { id: 'rerun',        type: 'diff' },          // the first show and the thousandth, side by side: what changed
@@ -2924,7 +2949,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -2990,7 +3015,7 @@ function show(){
 }
 function newRun(){
   forgetRun();
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, debug: !!S.debug };
   show();
 }
 
@@ -5107,6 +5132,139 @@ GAMES.chairs = (t, ui) => {
   };
   focus($('#chgo'));
 };
+/* --- Seats: The Seating Chart, after The First Dance. Regis at thirty hosts Friendsmas, and the
+   seating chart is a mess: seven guests behind a long table, each with one wish (`seating.note.*`).
+   Tap two to swap them. A guest who isn't happy has a little cloud over their head; when nobody
+   does, the candles light and he counts the chairs. Seven, and none for him: hosts stand.
+   SEATING.start is the first arrangement, by guest (CHAIR_FOLK 1 to 6, and 7 for Joy), window end
+   first. SEATING.happy says whether a guest is happy in seat k of a row. S.seating: the swaps it took. --- */
+const SEATING = {
+  start: [7, 6, 1, 3, 2, 4, 5],
+  x0: 40, gap: 14, y: 49,
+  names: { 1: 'Blue', 2: 'Green', 3: 'Red', 4: 'Yellow', 5: 'Sky', 6: 'Purple', 7: 'Joy' },
+  happy: (row, k) => {
+    const g = row[k], by = h => row[k - 1] === h || row[k + 1] === h;
+    return { 7: k === row.length - 1, 4: k === 0, 1: by(4), 5: k === 3, 3: !by(2), 2: !by(3), 6: !by(1) }[g];
+  }
+};
+function seatGuest(g, x, y, glad){   // one guest behind the table, from the shoulders up: a friend from CHAIR_FOLK, or Joy with her long pink hair
+  const K = '#1b1e33';
+  let s;
+  if (g === 7){
+    const P = '#f4a6c0';
+    s = svgRect(x - 3.5, y - 18, 7, 2, P) + svgRect(x - 4, y - 16, 1.5, 9, P) + svgRect(x + 2.5, y - 16, 1.5, 9, P) + svgRect(x - 3, y - 11, 6, 8, '#1d1824') + svgRect(x - 2.5, y - 16, 5, 5.5, '#f6d6c4');
+    s += svgRect(x - .5, y - 10, 1, 1, '#e0b04a');
+  } else {
+    const [hair, skin, top] = CHAIR_FOLK[g];
+    s = svgRect(x - 3, y - 11, 6, 8, top) + svgRect(x - 2.5, y - 17, 5, 6, skin) + svgRect(x - 2.5, y - 18, 5, 2, hair);
+  }
+  s += svgRect(x - 1.5, y - 15, 1, 1, K) + svgRect(x + .5, y - 15, 1, 1, K);
+  s += glad ? svgRect(x - 1, y - 12.6, 2, .6, '#a05a3c') + svgRect(x - 1.5, y - 13.2, .6, .6, '#a05a3c') + svgRect(x + .9, y - 13.2, .6, .6, '#a05a3c')
+            : svgRect(x - 1, y - 13.2, 2, .6, '#a05a3c');
+  if (!glad) s += `<g class="sulk">${svgDisc(x - 1.6, y - 22, 1.6, '#5c6178') + svgDisc(x + .8, y - 22.6, 2, '#5c6178') + svgDisc(x + 2.6, y - 21.6, 1.3, '#5c6178') + svgRect(x - 2.8, y - 21.6, 6.6, 1.4, '#5c6178') + svgRect(x - .2, y - 19.6, .6, 1, '#7fd0e8')}</g>`;   // a little rain cloud
+  return s;
+}
+function seatingBack(){
+  let s = svgRect(0, 0, 160, 100, '#2f3a34');
+  for (let x = 0; x < 160; x += 8) s += svgRect(x, 0, 1, 78, '#283229');   // green wallpaper, thin stripes
+  s += svgRect(0, 60, 160, 1.5, '#5a3a24');   // a chair rail
+  // the window at the left end, snow outside, and the kitchen door at the right, ajar, with light round it
+  s += svgRect(4, 10, 22, 26, '#6b4a2e') + svgRect(6, 12, 18, 22, '#141c38') + svgRect(14.5, 12, 1, 22, '#6b4a2e') + svgRect(6, 22.5, 18, 1, '#6b4a2e');
+  s += [[8, 15], [12, 19], [18, 14], [21, 27], [9, 29], [17, 31]].map(([x, y]) => svgRect(x, y, 1, 1, '#f3efe2', .7)).join('');
+  s += svgRect(140, 14, 18, 64, '#4e3320') + svgRect(142, 16, 14, 62, '#6b4a2e') + svgRect(139, 14, 1.5, 64, 'rgba(255,233,170,.5)') + svgRect(153, 46, 1.5, 3, '#c9a06a');
+  // a garland along the top, and a little framed picture
+  for (let x = 2, i = 0; x < 160; x += 6, i++) s += svgDisc(x, 4 + (i % 2), 2.4, '#2e5a3a') + (i % 3 === 0 ? svgRect(x - .5, 5 + (i % 2), 1, 1, '#e5546a') : '');
+  s += svgRect(74, 12, 14, 10, '#c9a06a') + svgRect(75, 13, 12, 8, '#3a5a7a') + svgRect(75, 18, 12, 3, '#f3efe2');
+  // chair backs, one behind every seat
+  for (let k = 0; k < 7; k++){ const x = SEATING.x0 + k * SEATING.gap; s += svgRect(x - 4.5, 28, 9, 18, '#5a3a24') + svgRect(x - 3.5, 29, 7, 1, '#7a4d2c'); }
+  return s;
+}
+function seatingTable(lit){   // drawn over the guests: the cloth seen from a little above, a plate and a place card at every seat, the turkey, two candles
+  let s = svgRect(30, 45, 104, 7, '#f3efe2') + svgRect(30, 52, 104, 8, '#e6dcc8') + svgRect(30, 59, 104, 1, '#c9bda6') + svgRect(34, 60, 3, 18, '#5a3a24') + svgRect(127, 60, 3, 18, '#5a3a24');
+  for (let k = 0; k < 7; k++){ const x = SEATING.x0 + k * SEATING.gap; s += `<ellipse cx="${x}" cy="47.4" rx="3.4" ry="1.3" fill="#ffffff"/>` + svgRect(x - 1.5, 49.6, 3, 2, '#ffffff') + svgRect(x - 1, 50.3, 2, .5, '#8d93ad'); }
+  s += `<ellipse cx="82" cy="49.6" rx="7" ry="1.6" fill="#ffffff"/>` + svgRect(78, 46, 8, 3.6, '#b86a32') + svgRect(79, 45.2, 6, 1, '#d08a48') + svgRect(76.6, 47, 1.6, 1, '#f3efe2') + svgRect(85.8, 47, 1.6, 1, '#f3efe2');   // the turkey, on its platter
+  [61, 103].forEach(x => {
+    s += svgRect(x - .8, 42, 1.6, 6, '#f3efe2') + svgRect(x - 1.5, 47.6, 3, .8, '#c9a06a');
+    if (lit) s += svgDisc(x, 40, 5, 'rgba(255,209,102,.12)') + `<g class="flicker">${svgRect(x - .6, 40.2, 1.2, 1.8, '#ffd166') + svgRect(x - .3, 39.6, .6, .8, '#fff3c4')}</g>`;
+  });
+  s += svgRect(0, 78, 160, 22, '#3a2418') + svgRect(0, 78, 160, 1, '#5a3a24') + svgRect(28, 78, 108, 3, '#000', .18);
+  return s;
+}
+function seatingRegis(done){   // the host, standing at the window end with the seating chart on a clipboard; done, he holds the gravy boat instead
+  const x = 18, y = 78;
+  let s = chairPerson(0, x, y, false, false);
+  s += done ? `<polygon points="${x + 2},${y - 12} ${x + 8},${y - 12.6} ${x + 6.4},${y - 9.4} ${x + 3},${y - 9.4}" fill="#f3efe2"/>` + svgRect(x + 3, y - 12, 4.4, .8, '#8a5a34') + svgRect(x + 1.2, y - 11.6, 1, 1.6, '#f3efe2')
+            : svgRect(x + 2, y - 15, 5, 7, '#c9a06a') + svgRect(x + 2.6, y - 14, 3.8, 5.6, '#f3efe2') + svgRect(x + 3.6, y - 15.6, 1.8, 1, '#8d93ad') + [0, 1, 2, 3].map(i => svgRect(x + 3.1, y - 13 + i * 1.2, 2.8, .4, '#8d93ad')).join('');
+  return s;
+}
+function seatingSvg(row, pick, done){
+  const glad = row.map((g, k) => SEATING.happy(row, k));
+  let s = seatingBack();
+  row.forEach((g, k) => { const x = SEATING.x0 + k * SEATING.gap; if (k === pick) s += svgRect(x - 5.5, 26, 11, 21, '#ffd166', .35); s += seatGuest(g, x, SEATING.y, glad[k]); });
+  s += seatingTable(done) + seatingRegis(done);
+  return svgScene(done ? words('seating.picture.done') : words('seating.picture'), s);
+}
+function seatingSound(){   // a wood tick when you pick someone, two chair scrapes for a swap, a grumble, a little chime when a guest cheers up, and the candles
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .3; out.connect(ac.destination);
+  const tone = (type, f, t, len, vol, f2) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + len); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g); g.connect(out); o.start(t); o.stop(t + len + .02); };
+  const scrape = t => { const n = Math.ceil(ac.sampleRate * .22), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / n) * (.6 + .4 * Math.sin(i / 25)); const src = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(); src.buffer = b; fl.type = 'bandpass'; fl.frequency.value = 900; fl.Q.value = 2; g.gain.value = .35; src.connect(fl); fl.connect(g); g.connect(out); src.start(t); };
+  const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+  return {
+    pick: () => tone('triangle', 1400, ac.currentTime + .01, .05, .12),
+    swap: () => { const t = ac.currentTime + .01; scrape(t); scrape(t + .16); },
+    grumble: () => tone('sawtooth', 160, ac.currentTime + .25, .3, .05, 95),
+    glad: () => { const t = ac.currentTime + .25; tone('sine', mtof(84), t, .25, .07); tone('sine', mtof(88), t + .07, .3, .06); },
+    done: () => { const t = ac.currentTime + .3; [60, 64, 67, 72, 76].forEach((m, i) => tone('triangle', mtof(m), t + i * .09, 1.8 - i * .1, .06)); },
+    close: () => { try { ac.close(); } catch (e) {} }
+  };
+}
+GAMES.seating = (t, ui) => {
+  const row = SEATING.start.slice();
+  let pick = -1, swaps = 0, done = false, snd = null;
+  const draw = () => {
+    const was = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.seat : null;
+    ui.scene(`<div class="roombox"><div class="roomwrap pixel">${seatingSvg(row, pick, done)}${done ? '' : row.map((g, k) => `<button class="hot" data-seat="${k}" aria-label="${SEATING.names[g]}${k === pick ? ', picked' : ''}" style="left:${(SEATING.x0 + k * SEATING.gap - 6) / 1.6}%;top:24%;width:${12 / 1.6}%;height:26%"></button>`).join('')}</div></div>`);
+    document.querySelectorAll('.hot[data-seat]').forEach(b => { b.onclick = () => tap(+b.dataset.seat); });
+    if (was != null) focus($(`.hot[data-seat="${was}"]`));   // keep keyboard focus on the seat you just used
+  };
+  const note = g => ({ 1: words('seating.note.blue'), 2: words('seating.note.green'), 3: words('seating.note.red'), 4: words('seating.note.yellow'), 5: words('seating.note.sky'), 6: words('seating.note.purple'), 7: words('seating.note.joy') })[g];
+  const glum = () => row.filter((g, k) => !SEATING.happy(row, k)).length;
+  const tap = k => {
+    if (done) return;
+    if (!snd){ snd = seatingSound(); if (snd) cleanup = () => snd.close(); }
+    if (pick < 0 || pick === k){
+      pick = pick === k ? -1 : k;
+      if (snd) snd.pick();
+      ui.say(pick < 0 ? words('seating.keys') : note(row[k]));
+      return draw();
+    }
+    const before = glum();
+    [row[pick], row[k]] = [row[k], row[pick]]; swaps++;
+    pick = -1;
+    if (snd) snd.swap();
+    const n = glum();
+    if (!n){
+      done = true; S.seating = swaps; draw();
+      if (snd) snd.done(); buzz([20, 60, 20]);
+      const keep = cleanup; cleanup = null; ui.finish(words('seating.done')); cleanup = keep;   // the chord rings on under Continue
+      return;
+    }
+    if (snd){ if (n < before) snd.glad(); else snd.grumble(); }
+    const sulky = row.find((g, j) => !SEATING.happy(row, j));
+    ui.say(plural('seating.left', n) + ' ' + note(sulky));
+    draw();
+  };
+  window.seatingDebug = { get state(){ return { row: row.slice(), pick, swaps, done }; } };
+  draw();
+  ui.say(t.story);
+  ui.controls(`<p class="muted">${words('seating.keys')}</p>`);
+  focus($('.hot[data-seat="0"]'));
+};
+
 /* --- Cards: Five Minutes to Air, right before The Pilot. Regis at twenty-two drops the six index
    cards with his opening on them down the church basement's stairs. Tap them back into order: the
    right card is read out to the folding chairs with its "read." line in [cuecards], and a card picked

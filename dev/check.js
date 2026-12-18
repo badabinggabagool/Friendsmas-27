@@ -213,6 +213,16 @@ const PLAYERS = {
     }
     await p.waitForSelector('#next', { timeout: 9000 });
   },
+  async seating(g){                                // The Seating Chart: swap the guests into a seating that makes all seven happy
+    const p = g.page, goal = [4, 1, 3, 5, 6, 2, 7];
+    for (let k = 0; k < 7; k++){
+      const row = await p.evaluate(() => seatingDebug.state.row);
+      if (row[k] === goal[k]) continue;
+      await p.click(`[data-seat="${k}"]`); await p.click(`[data-seat="${row.indexOf(goal[k])}"]`);
+      if (await p.$('#next')) break;
+    }
+    await p.waitForSelector('#next', { timeout: 3000 });
+  },
   async shadows(g){                                // The Shadow Show: make each animal the toys ask for, then wait for the sleigh and the lights
     const p = g.page;
     for (let k = 0; k < 3; k++){

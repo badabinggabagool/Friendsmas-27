@@ -2082,3 +2082,8 @@ After The First Friendsmas, the photo from the pile is pinned above the shelf in
 ## Round 246: shorter openings
 
 Trimmed the snowman's, the snow fort's, FriendScape's and the darkroom's openings, and the vault drawing.
+
+
+## Round 247: The Seating Chart
+
+New room after The First Dance. Regis at thirty, his turn to host. Seven guests behind a long table, each with one wish ("Not next to Green. We're not talking."). Tap two to swap them; anyone unhappy has a little rain cloud. When all seven are happy, the candles light and he counts the chairs. Hosts stand. He made that rule up too.

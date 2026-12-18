@@ -1127,6 +1127,27 @@ after: Years later, you bought her a gold one. It played a different song.
 picture: An empty ballroom at night: a tall window with snow outside, a wedding cake on a table, a music box on the floor, and Regis and Joy dancing in a pool of warm light
 picture.done: The music box has stopped. Regis and Joy stand still in the light, her head on his shoulder
 
+[seating]
+# Right after The First Dance: Regis at thirty, his turn to host Friendsmas. Seven guests behind a
+# long table, each with one wish ("note"), said when you tap them. Swap two by tapping both. "left"
+# counts the guests still unhappy, then one of their notes; "done" when everybody's happy.
+kind: A memory
+title: The Seating Chart
+story: Thirty. Your turn to host Friendsmas, and the seating chart is a mess.
+keys: Tap two friends to swap their seats.
+note.joy: Joy: "By the kitchen door. You'll need a hand."
+note.yellow: Yellow: "Window seat, or I'm leaving."
+note.blue: Blue: "Next to Yellow. Obviously."
+note.sky: Sky: "Dead center. I want to hear everything."
+note.red: Red: "Not next to Green. We're not talking."
+note.green: Green: "Not next to Red. We're not talking."
+note.purple: Purple: "Anywhere but next to Blue. The puns."
+left: {n} still unhappy.
+left.one: One still unhappy.
+done: Everybody's happy. Seven chairs. You count them twice. Hosts stand. You made that rule up too.
+picture: A dining room set for Christmas: seven friends behind a long table with a turkey and two candles, a window at one end, a kitchen door at the other, and Regis standing at the window end with a clipboard
+picture.done: The same table, the candles lit and every friend smiling, and Regis standing at the end with the gravy, the only one without a chair
+
 [blizzard]
 # Between The Pilot and The Big Board: Regis at thirty-four, show number five hundred, on the night
 # of a blizzard. The loading door is stuck open and snow ices over one word of each line on the
