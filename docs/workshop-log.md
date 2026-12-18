@@ -1538,3 +1538,9 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** Right after The Answering Machine, the same night. The machine's red light goes out and a safelight comes on: his bathroom is a darkroom, and three blank prints wait by the tray. Each one comes up in the developer on its own, and you pull it out when it's clear (someone marked the timer in red crayon). They're the friends' Friendsmas photos from the years he missed, and in every one there's a cardboard Regis in his chair: at the table, hit by a snowball with his arm taped back on, and last year in a party hat with his own slice of pie. Too soon and a print stays ghostly, too late and it goes dark, but every one gets hung on the line. Then, through The Window, cardboard Regis has his chair; at the ending he's pinned to the wall in his party hat, retired, with a line of his own and a credit.
 
 **How to change it.** `GAMES.darkroom`, `darkSvg()` and `darkPhoto()` in `index.html` (timing in `DARK`); words in `[darkroom]` in `script.js`. `S.darkroom` is how many prints came out clear.
+
+## Round 124: the darkroom, heard, and its blooper
+
+**Why.** The darkroom now sounds like one: the tray sloshes as each print goes in, the timer ticks while it develops, the tap drips now and then, and a pulled print drips onto the counter. Prints pulled too soon or too late get a line in the bloopers.
+
+**How to change it.** `darkSound()` in `index.html`; `blooper.darkroom` in `[credits]`.

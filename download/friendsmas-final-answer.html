@@ -2341,6 +2341,8 @@ blooper.stash.one: The Stash | one snowball from your own trap
 # The steps he missed in The First Dance (out of 16).
 blooper.dance: The First Dance | {n} stepped-on toes
 blooper.dance.one: The First Dance | one stepped-on toe
+blooper.darkroom: The Darkroom | {n} prints a little too ghostly, or a little too dark
+blooper.darkroom.one: The Darkroom | one print a little too ghostly, or a little too dark
 # Wrong turns, all night.
 blooper.detours: Every wrong turn | all {n} of them, cut for time
 blooper.detours.one: The wrong turn | cut for time
@@ -2938,6 +2940,7 @@ function screenCredits(){
     S.lights ? [plural('credits.blooper.wings', S.lights)] : [],
     S.snowballs ? [plural('credits.blooper.stash', S.snowballs)] : [],
     S.dance != null && S.dance < DANCE.tune.length ? [plural('credits.blooper.dance', DANCE.tune.length - S.dance)] : [],   // the steps he missed in The First Dance
+    S.darkroom != null && S.darkroom < 3 ? [plural('credits.blooper.darkroom', 3 - S.darkroom)] : [],   // prints pulled too soon or too late in The Darkroom
     S.detours ? [plural('credits.blooper.detours', S.detours)] : []);
   const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(S.tape ? [words('credits.tape.' + S.tape)] : [], words('credits.sponsor'), S.cue != null ? [words('credits.urn')] : [], words('credits.makeup'), S.lights != null ? [words('credits.lighting')] : [], S.dance != null ? [words('credits.musicbox')] : [], S.speech != null ? [words('credits.card')] : [], S.machine != null ? [words('credits.machine')] : [], S.darkroom != null ? [words('credits.darkroom')] : [], words('credits.prizes'), words('credits.audience'));
   stage.className = 'stage stage--card';
@@ -4601,9 +4604,26 @@ function darkSvg(st){
   }
   return svgScene(st.hung.length === 3 ? words('darkroom.picture.done') : words('darkroom.picture'), s);
 }
+function darkSound(){   // the darkroom's own noises: the timer ticking, the tray sloshing, water dripping off a print
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .14; out.connect(ac.destination);
+  const noise = (t, len, type, hz, vol) => { const b = ac.createBuffer(1, Math.ceil(ac.sampleRate * len), ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length); const n = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); f.type = type; f.frequency.value = hz; g.gain.value = vol; n.buffer = b; n.connect(f); f.connect(g); g.connect(out); n.start(t); };
+  const drop = (t, vol) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(1100 + Math.random() * 300, t); o.frequency.exponentialRampToValueAtTime(380, t + .07); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + .09); o.connect(g); g.connect(out); o.start(t); o.stop(t + .1); };
+  let odd = false;
+  return {
+    tick: () => { odd = !odd; noise(ac.currentTime + .01, .02, 'bandpass', odd ? 3200 : 2600, .5); },
+    slosh: () => noise(ac.currentTime + .02, .5, 'lowpass', 700, .9),
+    drip: () => drop(ac.currentTime + .01, .35),
+    pull: () => { const t = ac.currentTime + .02; noise(t, .25, 'lowpass', 900, .7); [.25, .5, .9, 1.4].forEach(d => drop(t + d, .3)); },
+    close: () => { try { ac.close(); } catch (e) {} }
+  };
+}
 GAMES.darkroom = (t, ui) => {
   const st = { n: -1, d: 0, out: false, hung: [] };
-  let iv = null;
+  let iv = null, snd = null, ticks = 0;
   const draw = () => ui.scene(`<div class="roombox"><div class="roomwrap pixel">${darkSvg(st)}</div></div>`);
   const stop = () => { if (iv){ clearInterval(iv); iv = null; } };
   const show = () => {   // only the picture, the shadow and the hand move while a print develops
@@ -4617,12 +4637,19 @@ GAMES.darkroom = (t, ui) => {
     ui.controls(`<button class="btn" id="dkpull" type="button">${words('darkroom.pull')}</button><p class="muted">${words('darkroom.keys')}</p>`);
     $('#dkpull').onclick = pull; focus($('#dkpull'));
     onKey = e => { if (e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); if (!e.repeat) pull(); } };
-    stop(); iv = setInterval(() => { st.d += DARK.rate[st.n] * DARK.tick / 1000; if (st.d >= DARK.max){ st.d = DARK.max; pull(); } else show(); }, DARK.tick);
-    cleanup = stop;
+    if (!snd) snd = darkSound();
+    if (snd) snd.slosh();
+    stop(); iv = setInterval(() => {
+      st.d += DARK.rate[st.n] * DARK.tick / 1000;
+      if (snd && ++ticks % 6 === 0){ snd.tick(); if (Math.random() < .08) snd.drip(); }   // the timer, and now and then the tap
+      if (st.d >= DARK.max){ st.d = DARK.max; pull(); } else show();
+    }, DARK.tick);
+    cleanup = () => { stop(); if (snd) snd.close(); };
   };
   const pull = () => {
     if (st.n < 0 || st.out) return;
     stop(); onKey = null;
+    if (snd) snd.pull();
     const q = st.d < DARK.good[0] ? 'pale' : st.d > DARK.good[1] ? 'dark' : 'good';
     st.hung.push(q); st.out = true; draw();
     ui.say(wordAt('darkroom.caption', st.n)); sayMore($('#dialog'), words('darkroom.' + q));
@@ -4631,6 +4658,7 @@ GAMES.darkroom = (t, ui) => {
       $('#dknext').onclick = dip; later(() => focus($('#dknext')), 300);   // not at once, so a held key can't press it
       return;
     }
+    if (snd){ const last = snd; snd = null; cleanup = null; setTimeout(() => last.close(), 2000); }   // let the drips finish
     S.darkroom = st.hung.filter(k => k === 'good').length;
     ui.finish(words('darkroom.done'));
     sayMore($('#dialog'), words('darkroom.end'));

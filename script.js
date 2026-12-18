@@ -1721,6 +1721,8 @@ blooper.stash.one: The Stash | one snowball from your own trap
 # The steps he missed in The First Dance (out of 16).
 blooper.dance: The First Dance | {n} stepped-on toes
 blooper.dance.one: The First Dance | one stepped-on toe
+blooper.darkroom: The Darkroom | {n} prints a little too ghostly, or a little too dark
+blooper.darkroom.one: The Darkroom | one print a little too ghostly, or a little too dark
 # Wrong turns, all night.
 blooper.detours: Every wrong turn | all {n} of them, cut for time
 blooper.detours.one: The wrong turn | cut for time
