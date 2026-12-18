@@ -1998,3 +1998,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 
 ## Round 220: the night on a clock
 - A small clock now sits at the top of the screen beside the speaker. It reads eight o'clock in the first room and creeps forward a little with every room, to a minute to midnight at the friends' window. At the table, after the knock, it's midnight. Read out as "The night so far". `nightClock()` in index.html; words `clock` and `midnight` in [room].
+
+## Round 221: twelve strikes
+- Straight after the knock, while the door opens on the table, a clock somewhere across town strikes midnight, twelve soft far-off bell strokes under the table's noise. The clock at the top of the screen already says midnight. Not when you come back from the credits. `midnightChime()` in index.html.
