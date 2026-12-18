@@ -5586,6 +5586,47 @@ function pondSvg(z, end, at){
     : 'The pond with a skate mark straight across it, and Regis on the far bank' + (end === 'perfect' ? ' holding the lucky mitten' : ''), s);
 }
 
+function pondSound(){   // the frozen pond: blades scraping each way across it, and the ice itself singing the way real lake ice does,
+                        // a long falling "pew" that runs off under the surface; then a clean stop, or a crack and a splash
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .3; out.connect(ac.destination);
+  const noise = (t, len, vol, f0, f1, q, shape) => {
+    const n = Math.ceil(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * shape(i / n);
+    const src = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(); src.buffer = b; fl.type = 'bandpass'; fl.Q.value = q;
+    fl.frequency.setValueAtTime(f0, t); fl.frequency.linearRampToValueAtTime(f1, t + len); g.gain.value = vol;
+    src.connect(fl); fl.connect(g); g.connect(out); src.start(t);
+  };
+  const tone = (type, f0, f1, t, len, vol) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + len); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g); g.connect(out); o.start(t); o.stop(t + len + .05); };
+  const timers = [];
+  const after = (ms, fn) => timers.push(setTimeout(fn, ms));
+  let skating = true;
+  const sing = () => {                                   // pew: lake ice, a long way off
+    if (skating){ const t = ac.currentTime + .02, f = 1800 + Math.random() * 1500; tone('sine', f, f / 5, t, .9 + Math.random() * .6, .035); tone('sine', f * 1.5, f / 4, t + .02, .7, .015); }
+    after(2500 + Math.random() * 4000, sing);
+  };
+  after(1200, sing);
+  return {
+    stroke: len => { if (skating) noise(ac.currentTime + .01, len, .22, 3800, 5200, 2.5, x => Math.sin(Math.PI * x) * .8); },   // one push across, the length of the marker's sweep
+    stop: how => {
+      skating = false;
+      const t = ac.currentTime + .01;
+      noise(t, .4, .45, 5200, 2600, 2, x => 1 - x);                          // the blades turned sideways, a spray of ice
+      if (how === 'perfect') [1568, 2093, 2637, 3136, 4186].forEach((f, i) => tone('triangle', f, f, t + .35 + i * .06, 1, .05));
+      if (how === 'win') tone('sine', 520, 500, t + .35, .5, .05);
+      if (how === 'lose'){                                // a crack running out, then the water
+        tone('sine', 2600, 300, t + .3, .25, .1); noise(t + .3, .15, .6, 1500, 600, 2, x => 1 - x);
+        noise(t + .55, .9, .7, 900, 300, .8, x => (1 - x) ** 1.5);
+        for (let i = 0; i < 8; i++) tone('sine', 600 + Math.random() * 900, 1200 + Math.random() * 600, t + .9 + Math.random() * .8, .06, .05);   // bubbles
+      }
+    },
+    close: () => { timers.forEach(clearTimeout); try { ac.close(); } catch (e) {} }
+  };
+}
+
 GAMES.timing = (t, ui) => {
   const thick = 28, perfect = 8;                       // widths, in percent of the bar
   const left = 12 + Math.random() * 48;                // the zone moves each game
@@ -5608,10 +5649,14 @@ GAMES.timing = (t, ui) => {
   ui.say(t.story);
   ui.controls(`<button class="btn" id="stop">${words('pond.stop')}</button>`);
   const marker = $('#marker'), skater = $('#skater'), period = 2200, t0 = performance.now();
-  let pos = 0, running = true;
+  let pos = 0, running = true, half = -1;
+  const snd = pondSound();                          // started by the press that brought you here
+  if (snd) cleanup = () => snd.close();
   const frame = now => {
     if (!running) return;
     const p = ((now - t0) % period) / period;
+    const h = Math.floor((now - t0) / (period / 2));
+    if (h !== half){ half = h; if (snd) snd.stroke(period / 2000); }   // a push each way across the ice
     pos = p < .5 ? p * 2 : 2 - p * 2;
     marker.style.left = (pos * 100) + '%';
     if (skater) skater.setAttribute('transform', `translate(${pondX(pos)} 0)`);   // Regis skates along with the marker
@@ -5625,9 +5670,12 @@ GAMES.timing = (t, ui) => {
     const x = pos * 100;
     const end = x >= pLeft && x <= pLeft + perfect ? 'perfect' : x >= left && x <= left + thick ? 'win' : 'lose';
     $('#pondpic').innerHTML = pondSvg(zones, end, pos);
+    if (snd) snd.stop(end);
+    const keep = cleanup; cleanup = null;          // let the ice finish its sound under the last line
     if (end === 'perfect'){ S.items.push('mitten'); renderHud(); ui.finish(t.perfect); }
     else if (end === 'win') ui.finish(t.win);
     else { S.soaked = true; ui.finish(t.lose); }        // thin ice costs no heart, but the snowmen at the fort notice
+    cleanup = keep;
   };
   focus(stop);
 };

@@ -1738,3 +1738,9 @@ Also fixed: the music box's waltz kept going after you left the ending for the c
 **Why.** The snowman at the rope is the first person Regis meets, and it was silent. Now there's wind over the snow, and far off, past the pond, a party in the little house: just a bass line and a kick drum, through walls and across a field. The snowman's voice is a low grunt with ice in it. Tap the guest list and a page flips and a pen runs down it. When you answer, the hook comes off the rope, brass on brass, the rope drops in the snow, and the party gets a little louder, because now you're allowed in.
 
 **How to change it.** `bouncerSound()` in `index.html`, above `GAMES.bouncer`. `BASS` is the party's bass line.
+
+## Round 157: The pond sings
+
+**Why.** Real lake ice makes a strange sound when it shifts: a long, falling "pew," like a toy laser, that runs off under the surface. Now the frozen pond does that now and then while Regis skates, and his blades scrape each way across in time with the marker. Stop on the gold and the ice sparkles. Stop on thick ice for a clean sideways skid. Stop on thin ice and a crack runs out from under you, then the water, then bubbles.
+
+**How to change it.** `pondSound()` in `index.html`, above `GAMES.timing`.
