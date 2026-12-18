@@ -1874,3 +1874,7 @@ The credits used to roll in silence. Now they have their own piece: the six fall
 ## Round 183: the dead ends make noise
 
 The three dead ends behind the rune stones now sound like themselves. The waiting room: humming lights, a ticking clock, and a NOW SERVING chime that never calls you. The office party: music through the wall, a microphone tapped until it squeals, the odd delighted penguin. The laundromat: a dryer turning over, one sock thumping round in it, and something in the sheets going "ooo". Each fades in as the portal's rush dies away, and stops when you step back.
+
+## Round 184: the dryers turn
+
+In the laundromat, the lonely sock now goes round in its dryer, one turn for every thump you hear, and the suds in the washer next to it swirl the other way. Both stay still for players who ask their device for less motion.

@@ -206,6 +206,9 @@ p{margin:0}
 .art .host{width:4.6rem}
 .art .prize{width:4.5rem}
 .art .smoke{width:5rem}
+.drum{animation:drum 1.4s steps(8) infinite}.drum--slow{animation-duration:5s;animation-direction:reverse}
+@keyframes drum{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.drum{animation:none}}
 .art--tune{cursor:pointer}
 .art--tune.is-singing .host{animation:bob .48s steps(2) 6}
 .art--tune.is-singing .smoke{animation:smokeup 3.2s ease-out}
@@ -7550,8 +7553,8 @@ Object.assign(DEST, {
         s += svgRect(x, 24, 26, 36, '#f3efe2') + svgRect(x, 24, 26, 6, '#d9d3c0') + svgRect(x + 3, 26, 4, 2, '#e5546a') + svgRect(x + 9, 26, 8, 2, '#8d93ad');
         s += svgDisc(x + 13, 44, 10, '#8d93ad') + svgDisc(x + 13, 44, 8, ['#6fc3e8', '#2a304b', '#1b1e33'][i]);
       });
-      s += svgRect(64, 40, 4, 3, '#f3efe2') + svgRect(70, 45, 5, 3, '#f3efe2') + svgRect(66, 48, 3, 2, '#d7f2ff') + svgRect(73, 39, 2, 2, '#d7f2ff');
-      s += svgRect(95, 41, 3, 6, '#e5546a') + svgRect(95, 47, 6, 3, '#e5546a') + svgRect(95, 41, 3, 1, '#f3efe2');
+      s += '<g class="drum drum--slow" style="transform-origin:69px 44px">' + svgRect(64, 40, 4, 3, '#f3efe2') + svgRect(70, 45, 5, 3, '#f3efe2') + svgRect(66, 48, 3, 2, '#d7f2ff') + svgRect(73, 39, 2, 2, '#d7f2ff') + '</g>';   // suds, going round
+      s += '<g class="drum" style="transform-origin:97px 44px">' + svgRect(95, 41, 3, 6, '#e5546a') + svgRect(95, 47, 6, 3, '#e5546a') + svgRect(95, 41, 3, 1, '#f3efe2') + '</g>';   // the one sock, round and round, in time with its thump
       s += svgRect(119, 40, 12, 7, '#ffd166') + svgRect(121, 42, 8, 1, '#1b1e33') + svgRect(121, 44, 6, 1, '#1b1e33') + svgRect(114, 31, 8, 4, '#ffd166') + svgRect(128, 53, 8, 4, '#ffd166');
       // vending machine with one item
       s += svgRect(142, 18, 16, 42, '#e5546a') + svgRect(144, 21, 9, 18, '#1b1e33') + svgRect(147, 28, 3, 4, '#9dff8a') + svgRect(155, 22, 2, 6, '#f3efe2') + svgRect(144, 48, 12, 5, '#1b1e33');
