@@ -1442,6 +1442,13 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 
 ## Round 109: Both Hands, trimmed
 
-**Why.** The crack in the vault floor is the turning point of the night, and it reads harder with fewer words. About 420 words down to about 360, with the boy's "You let go of it" left on its own.
+**Why.** The crack in the vault floor is the turning point of the night, and it reads harder with fewer words. About 420 words down to about 375, with the boy's "You let go of it" left on its own.
 
 **How to change it.** All in `[ledge]` in script.js.
+
+
+## Round 110: Both Hands, redrawn
+
+**Why.** The crack in the vault floor is the turning point, and its picture was mostly empty wall. Now it's clearly the same vault: the crayon drawing, the trophy and the pizza-box wheel are still there, under one bare bulb. Cracks run out across the floor from the edges, smoke comes up through the gap, and the envelope glows in his fist until he lets it go.
+
+**How to change it.** `rescueSvg()` in index.html.

@@ -4614,6 +4614,15 @@ function rescueSvg(r){
   // the three gift boxes from the Stash, green, blue and plum, lids off, and the vault door, round and heavy, at the far end
   [[2, 58, '#52b788'], [10, 60, '#5b8def'], [18, 59, '#a66bd4']].forEach(([x, y, c]) => { s += svgRect(x, y, 7, fy - y, c) + svgRect(x + 3, y, 2, fy - y, '#ffd166') + svgRect(x + 1, y, 5, 1, '#1b1a30'); });
   s += svgDisc(140, 40, 18, '#6f6a86') + svgDisc(140, 40, 15, '#4c4766') + svgRect(138, 26, 4, 28, '#8d93ad') + svgRect(126, 38, 28, 4, '#8d93ad');
+  // the vault's own things, still where they were: the crayon drawing, the trophy, the pizza-box wheel
+  s += svgRect(0, 50, 122, 1, '#2a2140') + svgRect(28, 14, 16, 12, '#f3efe2') + svgRect(30, 21, 12, 1, '#7a4d2c');
+  ['#e5546a', '#52b788', '#5b8def'].forEach((c, i) => { s += svgRect(31 + i * 4, 18, 2, 3, c); });
+  s += svgRect(41, 19, 1, 2, '#1b1a30');   // the extra chair at the end, nobody in it yet
+  s += svgRect(76, 30, 16, 1, '#6b4a2e') + svgRect(80, 27, 8, 1, '#8a6a1a') + svgRect(83, 23, 2, 4, '#c9a227') + svgRect(80, 17, 8, 6, '#e0b84a') + svgRect(81, 18, 1, 3, '#fff1b8', .6);
+  s += svgRect(103, 52, 2, fy - 52, '#c9a26b') + svgDisc(100, 54, 7, '#8a6234') + svgDisc(100, 54, 6, '#ffd166');
+  s += svgRect(96, 50, 3, 3, '#e5546a') + svgRect(101, 50, 3, 3, '#6fa8dc') + svgRect(96, 55, 3, 3, '#52b788') + svgRect(101, 55, 3, 3, '#e5546a') + svgRect(94, 54, 12, .6, '#1b1e33') + svgRect(99.7, 48, .6, 12, '#1b1e33');
+  // one bare bulb on a cord, and the warm cone it throws
+  s += svgRect(59.5, 0, 1, 13, '#1b1a30') + svgRect(58, 13, 4, 3, '#ffe6a0') + `<polygon points="58,16 62,16 80,${fy} 40,${fy}" fill="#ffe6a0" opacity=".06"/>`;
   if (r.stage === 'up'){
     // the crack has closed to a seam, and the envelope lies flat by the door
     s += svgRect(cx0, fy + 1, cx1 - cx0, 1, '#3e2c20') + svgRect(cx0 + 9, fy + 2, 12, 1, '#3e2c20');
@@ -4623,6 +4632,10 @@ function rescueSvg(r){
     s += svgRect(cx0 - 6, 20, cx1 - cx0 + 12, fy - 20, '#8c7fb8', .05) + svgRect(cx0 - 2, 40, cx1 - cx0 + 4, fy - 40, '#8c7fb8', .06);   // a cold glow off the dark
     s += svgRect(cx0, fy - 1, cx1 - cx0, 101 - fy, '#0b0818');
     [[fy + 4, 3], [fy + 11, 5], [fy + 20, 2], [fy + 26, 4]].forEach(([y, d]) => { s += svgRect(cx0, y, d, 4, '#6b4f3a') + svgRect(cx1 - 5 + d % 3, y + 3, 5 - d % 3, 4, '#6b4f3a'); });   // ragged sides
+    // cracks running out across the floor from the edges
+    [[cx0, -1], [cx1, 1]].forEach(([x0, d]) => { let x = x0, y = fy + 1; for (let i = 0; i < 9; i++){ s += svgRect(d < 0 ? x - 2 : x, y, 2, .7, '#2a1d14'); x += d * 2; y += [1, 0, 1, -1, 1, 0, 2, -1, 1][i] * .8; } });
+    // smoke from the dark, coming up through the gap
+    [[cx0 + 9, fy - 4, 4, .22], [cx0 + 15, fy - 11, 5, .16], [cx0 + 22, fy - 6, 3.5, .2], [cx0 + 27, fy - 16, 4.5, .1], [cx0 + 12, fy - 20, 3, .08]].forEach(([x, y, rr, o]) => { s += `<circle cx="${x}" cy="${y}" r="${rr}" fill="#b9b0dc" opacity="${o}"/>`; });
     s += `<g class="twinkle">${svgRect(cx0 + 6, 86, 3, 1, '#8c7fb8', .7) + svgRect(cx0 + 18, 80, 4, 1, '#8c7fb8', .6) + svgRect(cx0 + 24, 93, 3, 1, '#8c7fb8', .5)}</g>`;
     if (r.stage === 'free') s += svgSprite(cx0 + 12, 88, 1, PRIZE, PALETTE).replace('<g ', '<g opacity=".45" ') + svgRect(cx0 + 15, 82, 2, 4, '#c9cfdf', .35) + svgRect(cx0 + 17, 78, 2, 4, '#c9cfdf', .25);   // the envelope, falling, going up in smoke
   }
@@ -4637,7 +4650,7 @@ function rescueSvg(r){
   }
   // Regis at the edge, the envelope in his fist until he lets it go; once he reaches, an arm goes down
   s += svgSprite(48, fy - 24, 1, HOST, HOST_PAL);
-  if (r.stage === 'hang' || r.stage === 'one') s += svgSprite(60, fy - 15, 1, PRIZE, PALETTE);
+  if (r.stage === 'hang' || r.stage === 'one') s += `<circle cx="66" cy="${fy - 12.5}" r="7" fill="#ffd166" opacity=".14"/>` + svgSprite(60, fy - 15, 1, PRIZE, PALETTE);   // the envelope, glowing in his fist
   if (r.stage !== 'hang' && r.stage !== 'up') for (let i = 0; i < 11; i++) s += svgRect(64 + Math.round(i * 1.2), fy - 12 + i, 2, 2, '#f0c3a0');   // his free arm, reaching down
   const label = r.stage === 'up' ? words('ledge.picture.after') : words('ledge.picture.' + who);
   return svgScene(label, s);
