@@ -1750,3 +1750,11 @@ Also fixed: the music box's waltz kept going after you left the ending for the c
 The maze had no sound at all, and its help line already said "the hum is coming from..." So now there is a hum. The portal drones low and gets louder as you close in, and it sits in the left or right speaker depending on where it is from the way you face. Headphones turn it into a real way to navigate.
 
 Around it: your footsteps on stone with a long dungeon echo, a thud when you walk into a wall, water dripping somewhere, torches that crackle as you pass them, a door-shut sigh at each dead end, parchment when you open the map, a meow or two coos when you ask the cat or the pigeon. Stepping into the swirl lifts everything up a few notes and rings out into the vault.
+
+## Round 159: the Big Board plays a tune nobody in the studio hears
+
+The thousandth show was silent. Now the studio is a full house murmuring in the dark. Tiles whir and clack when they turn, and every miss gets the audience's long falling "aww".
+
+Every pair gets the works: a ding ding, a brass stab from the band, a wave of applause. Under each round of applause, one quiet music-box note. Six pairs, six notes, falling, and together they make a little tune that sounds nothing like a game show.
+
+When the board is clear the room roars, then drains to nothing, and the tune's last note sounds in the empty studio. If the woman from The Pilot is there, one pair of hands keeps clapping at the back, slow and a little uneven.

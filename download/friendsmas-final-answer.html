@@ -5509,12 +5509,90 @@ function matchSvg(deck, up, done, won){
     + svgSprite(100, 89, 1, PILOT_PEOPLE[0].slice(0, 11), PILOT_PAL);
   return svgScene(fan ? words('bigboard.picture.fan') : won ? words('bigboard.picture.won') : words('bigboard.picture'), s);
 }
+function matchSound(){   // the thousandth show: a full house murmuring in the dark, tiles clacking over, the band stabbing every pair,
+                         // and under each round of applause one quiet music-box note. The six notes add up to a little tune nobody
+                         // in the studio hears. When the board is clear the room roars, then empties, and sometimes one person keeps clapping.
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .3; out.connect(ac.destination);
+  const hall = ac.createDelay(1), back = ac.createGain(), dull = ac.createBiquadFilter();   // a big studio's slap back
+  hall.delayTime.value = .27; back.gain.value = .3; dull.type = 'lowpass'; dull.frequency.value = 2200;
+  hall.connect(dull); dull.connect(back); back.connect(hall); dull.connect(out);
+  const buf = (len, fill) => { const n = Math.ceil(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate); fill(b.getChannelData(0), n); return b; };
+  const play = (b, t, vol, type, f, q, wet, loop) => {
+    const src = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(); src.buffer = b; src.loop = !!loop;
+    fl.type = type; fl.frequency.value = f; fl.Q.value = q; g.gain.value = vol;
+    src.connect(fl); fl.connect(g); g.connect(out); if (wet) g.connect(hall); src.start(t); return { src, g };
+  };
+  const tone = (type, f0, f1, t, len, vol, wet) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + len); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g); g.connect(out); if (wet) g.connect(hall); o.start(t); o.stop(t + len + .05); };
+  // a crowd clapping: lots of short bright cracks at random, thick in the middle and thinning out
+  const claps = (len, many) => buf(len, (d, n) => {
+    for (let k = 0; k < many * len; k++){
+      const at = Math.floor(n * Math.pow(Math.random(), 1.4)), w = Math.floor(ac.sampleRate * (.006 + Math.random() * .012)), v = .3 + Math.random() * .7;
+      for (let i = 0; i < w && at + i < n; i++) d[at + i] += (Math.random() * 2 - 1) * v * (1 - i / w) ** 2;
+    }
+    for (let i = 0; i < n; i++) d[i] *= Math.min(1, i / (n * .05)) * (1 - i / n);
+  });
+  // the full house: a low wash of people, always there until the end
+  const crowd = play(buf(3, (d, n) => { let l = 0; for (let i = 0; i < n; i++){ l = l * .97 + (Math.random() * 2 - 1) * .03; d[i] = l * 6; } }), ac.currentTime, .0, 'lowpass', 500, .7, false, true);
+  crowd.g.gain.setTargetAtTime(.5, ac.currentTime, .8);
+  const TUNE = [659.3, 587.3, 523.3, 493.9, 440, 392];   // the six notes, one per pair, falling
+  let pairs = 0, misses = 0;
+  const timers = [];
+  const after = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const box = (f, t, vol) => { tone('sine', f, f, t, 1.6, vol, true); tone('sine', f * 4.01, f * 4, t, .5, vol * .25, true); };
+  return {
+    wake: () => { if (ac.state === 'suspended') ac.resume(); },
+    flip: () => {                                        // the tile turns: a little motor, then it lands
+      const t = ac.currentTime + .01;
+      play(buf(.12, (d, n) => { for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / n); }), t, .12, 'bandpass', 2400, 1.5);
+      tone('square', 900, 600, t + .1, .03, .05); tone('sine', 180, 120, t + .1, .06, .12);
+    },
+    miss: () => {                                        // the audience groans: lots of voices on one falling "aww"
+      const t = ac.currentTime + .05, f = [1, .94, .9][misses++ % 3];
+      for (let v = 0; v < 7; v++){
+        const o = ac.createOscillator(), fl = ac.createBiquadFilter(), g = ac.createGain(), p = (150 + v * 23) * f;
+        o.type = 'sawtooth'; o.frequency.setValueAtTime(p * 1.15, t); o.frequency.exponentialRampToValueAtTime(p * .8, t + 1);
+        fl.type = 'bandpass'; fl.frequency.value = 750; fl.Q.value = 4;
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.025, t + .15 + v * .02); g.gain.exponentialRampToValueAtTime(.001, t + 1.1);
+        o.connect(fl); fl.connect(g); g.connect(out); g.connect(hall); o.start(t); o.stop(t + 1.2);
+      }
+    },
+    flipBack: () => { const t = ac.currentTime + .01; tone('sine', 160, 110, t, .06, .1); tone('sine', 150, 100, t + .07, .06, .1); },
+    pair: () => {                                        // ding ding, the band, the crowd, and underneath, the night it cost
+      const t = ac.currentTime + .02, note = TUNE[pairs++ % TUNE.length];
+      tone('sine', 1568, 1568, t, .4, .1); tone('sine', 2093, 2093, t + .14, .5, .1);
+      [261.6, 329.6, 392, 523.3].forEach(f => { tone('sawtooth', f, f, t + .3, .45, .035, true); tone('sawtooth', f * 1.005, f, t + .3, .45, .02); });
+      play(claps(2.6, 260), t + .3, .55, 'bandpass', 1700, .9, true);
+      box(note, t + 2.6, .045);
+    },
+    done: fan => {                                       // the room roars, then empties. If she's there, one pair of hands keeps going.
+      const t = ac.currentTime + .02;
+      timers.forEach(clearTimeout);
+      [[523.3, 659.3, 784], [587.3, 740, 880], [659.3, 830.6, 987.8, 1318.5]].forEach((ch, i) => ch.forEach(f => tone('sawtooth', f, f, t + .3 + i * .22, i === 2 ? 1.4 : .2, .03, true)));
+      play(claps(4.5, 520), t + .3, .7, 'bandpass', 1700, .9, true);
+      crowd.g.gain.setTargetAtTime(.8, t, .2);
+      crowd.g.gain.setTargetAtTime(0, t + 3.2, .6);                      // and then nobody
+      box(TUNE[TUNE.length - 1], t + 4.3, .045); box(TUNE[TUNE.length - 1] / 2, t + 5.5, .04);   // the last note of the tune, in the empty room
+      if (fan) for (let i = 0; i < 9; i++){                             // one person at the back, slow, a little uneven
+        const at = t + 6.5 + i * .62 + (i % 2) * .04;
+        play(buf(.03, (d, n) => { for (let j = 0; j < n; j++) d[j] = (Math.random() * 2 - 1) * (1 - j / n) ** 2; }), at, .5 - i * .03, 'bandpass', 1500, 1.2, true);
+      }
+    },
+    close: () => { timers.forEach(clearTimeout); try { ac.close(); } catch (e) {} }
+  };
+}
+
 GAMES.match = (t, ui) => {
   const deck = MATCH.prizes.concat(MATCH.prizes);
   for (let i = deck.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
   matchDebug.deck = deck;
   const up = new Set(), done = new Set();
   let busy = false, misses = 0;
+  const snd = matchSound();                         // the press that brought you here starts it
+  if (snd) cleanup = () => snd.close();
   const hots = () => deck.map((id, i) => ({ id: 't' + i, label: up.has(i) || done.has(i) ? words('bigboard.name.' + id) : words('bigboard.tile', { n: i + 1 }),
     l: (MATCH.x + (i % MATCH.cols) * (MATCH.w + MATCH.gap)) / 1.6, t: MATCH.y + Math.floor(i / MATCH.cols) * (MATCH.h + MATCH.gap), w: MATCH.w / 1.6, h: MATCH.h }));
   const draw = () => drawScene(ui, matchSvg(deck, up, done, done.size === deck.length), hots(), tap);
@@ -5522,17 +5600,27 @@ GAMES.match = (t, ui) => {
     const i = +hot.slice(1);
     if (busy || up.has(i) || done.has(i)) return;
     up.add(i); draw();
+    if (snd){ snd.wake(); snd.flip(); }
     if (up.size < 2) return;
     const [a, b] = [...up];
     if (deck[a] === deck[b]){
       up.clear(); done.add(a); done.add(b); draw();
-      if (done.size === deck.length) return ui.finish(words('bigboard.' + deck[a]) + ' ' + words('bigboard.done')
-        + ((S.pilot || []).length === 3 ? ' ' + words('bigboard.fan', { name: S.pilot[0].name }) + (S.storm != null ? ' ' + words('bigboard.fan.storm') : '') : ''));   // only after The Pilot, and the blizzard too
+      const fan = (S.pilot || []).length === 3;      // only after The Pilot
+      if (done.size === deck.length){
+        if (snd) snd.done(fan);
+        const keep = cleanup; cleanup = null;         // let the roar, the quiet and the one clapper play out into the next room
+        ui.finish(words('bigboard.' + deck[a]) + ' ' + words('bigboard.done')
+          + (fan ? ' ' + words('bigboard.fan', { name: S.pilot[0].name }) + (S.storm != null ? ' ' + words('bigboard.fan.storm') : '') : ''));   // and the blizzard too
+        cleanup = keep;
+        return;
+      }
+      if (snd) snd.pair();
       return ui.say(words('bigboard.' + deck[a]));
     }
     busy = true;
     const miss = wordList('bigboard.miss'); ui.say(miss[misses++ % miss.length]);   // the miss lines take turns
-    later(() => { up.clear(); busy = false; draw(); }, MATCH.back);
+    if (snd) snd.miss();
+    later(() => { up.clear(); busy = false; draw(); if (snd) snd.flipBack(); }, MATCH.back);
   };
   draw();
   ui.controls(`<p class="muted">${words('bigboard.keys')}</p>`);
