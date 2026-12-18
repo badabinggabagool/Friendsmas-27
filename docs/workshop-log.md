@@ -1902,3 +1902,7 @@ The ending's dining room stopped at an empty dark floor. Now there are floorboar
 ## Round 190: snow on the title screen
 
 Snow now falls slowly behind the title, in two layers drifting at different speeds, so the game opens on a winter night. It stays still for players who ask for less motion.
+
+## Round 191: the speaker button, done properly
+
+The speaker button used to pause each room's sound outright, which meant anything a room kept scheduling while paused would all play at once when sound came back. Now it turns a volume knob down in front of every room's speakers instead, so sounds carry on silently and come back smoothly.

@@ -517,17 +517,28 @@ span.mmo__slot{cursor:default}
 
 /* ---------- one switch for every sound ----------
    Each room makes its own sounds. Every one of them goes through the
-   AudioContext below, which keeps a list, so the speaker at the top of
-   the screen can hush them all at once, and new ones start hushed. */
+   AudioContext below, which slips a volume knob in front of the speakers
+   and keeps a list, so the speaker at the top of the screen can turn them
+   all down at once, and new ones start quiet. The sounds keep running
+   underneath, so nothing piles up while they're off. */
 let soundOn = true;
 try { soundOn = localStorage.getItem('final-answer-sound') !== 'off'; } catch (e) {}
 const LIVE_AUDIO = new Set();
 (() => {
   const Base = window.AudioContext || window.webkitAudioContext;
   if (!Base) return;
+  const speakers = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(Base.prototype), 'destination') || Object.getOwnPropertyDescriptor(Base.prototype, 'destination');
+  if (!speakers || !speakers.get) return;
   class Hushable extends Base {
-    constructor(...a){ super(...a); LIVE_AUDIO.add(this); if (!soundOn) super.suspend(); }
-    resume(){ return soundOn ? super.resume() : Promise.resolve(); }   // a room waking its sound on a tap stays quiet while it's off
+    constructor(...a){
+      super(...a);
+      const knob = this.createGain();
+      knob.gain.value = soundOn ? 1 : 0;
+      knob.connect(speakers.get.call(this));
+      this.knob = knob;
+      LIVE_AUDIO.add(this);
+    }
+    get destination(){ return this.knob || speakers.get.call(this); }
     close(){ LIVE_AUDIO.delete(this); return super.close(); }
   }
   window.AudioContext = Hushable;
@@ -536,7 +547,7 @@ const LIVE_AUDIO = new Set();
 function setSound(on){
   soundOn = on;
   try { localStorage.setItem('final-answer-sound', on ? 'on' : 'off'); } catch (e) {}
-  LIVE_AUDIO.forEach(c => { try { on ? c.resume() : c.suspend(); } catch (e) {} });
+  LIVE_AUDIO.forEach(c => { try { c.knob.gain.setTargetAtTime(on ? 1 : 0, c.currentTime, .05); if (on && c.state === 'suspended') c.resume(); } catch (e) {} });
 }
 
 /* ---------- reading the script ----------
