@@ -87,6 +87,10 @@ last: Knock
 # The little speaker at the top of the screen, which hushes every room's sound or brings it back.
 sound.on: Sound on
 sound.off: Sound off
+# The small clock at the top of the screen, read out: the night runs from eight o'clock in the first room to a minute to midnight at the window.
+clock: The night so far: {time}
+# What the clock says at the friends' table.
+midnight: midnight
 
 [items]
 # Things you can carry. The name shows in the bag at the top of the screen,

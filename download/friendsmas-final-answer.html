@@ -190,6 +190,8 @@ p{margin:0}
 .hud{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;min-height:2rem}
 .hudleft{display:flex;align-items:center;gap:.9rem}
 .shards{display:flex;gap:.3rem}
+.clock{display:flex}
+.clock svg{width:1.6rem;height:1.6rem}
 .shards .spr{width:1.5rem}
 .bag{display:flex;gap:.5rem;flex-wrap:wrap}
 .chip{display:flex;align-items:center;gap:.4rem;padding:.15rem .5rem;border:2px solid var(--line);background:var(--panel);font-size:.85rem}
@@ -747,6 +749,10 @@ last: Knock
 # The little speaker at the top of the screen, which hushes every room's sound or brings it back.
 sound.on: Sound on
 sound.off: Sound off
+# The small clock at the top of the screen, read out: the night runs from eight o'clock in the first room to a minute to midnight at the window.
+clock: The night so far: {time}
+# What the clock says at the friends' table.
+midnight: midnight
 
 [items]
 # Things you can carry. The name shows in the bag at the top of the screen,
@@ -2841,8 +2847,18 @@ function renderHud(){
   const buddy = S.buddy ? `<span class="chip chip--buddy" title="${esc(words('companions.hint'))}">${spr(BUDDY[S.buddy].rows, BUDDY[S.buddy].pal)}${BUDDY[S.buddy].name}</span>` : '';
   const speaker = spr(soundOn ? SPEAKER_ON : SPEAKER_OFF, { k: '#f3efe2', y: '#ffd166', r: '#e5546a' });
   const label = soundOn ? words('room.sound.on') : words('room.sound.off');
-  hud.innerHTML = `<div class="hudleft"><button class="chip chip--sound" type="button" id="soundbtn" aria-pressed="${soundOn}" aria-label="${label}" title="${label}">${speaker}</button>${shards}</div><div class="bag">${buddy}${bag}</div>`;
+  hud.innerHTML = `<div class="hudleft"><button class="chip chip--sound" type="button" id="soundbtn" aria-pressed="${soundOn}" aria-label="${label}" title="${label}">${speaker}</button>${(S.phase === 'play' && !S.test) || S.phase === 'win' ? nightClock() : ''}${shards}</div><div class="bag">${buddy}${bag}</div>`;
   $('#soundbtn').onclick = () => { setSound(!soundOn); renderHud(); };
+}
+/* The night, on a small clock at the top of the screen: eight o'clock in the first room, a minute to
+   midnight at the friends' window, and midnight at the table. The hands only move between rooms. */
+function nightClock(){
+  const mins = S.phase === 'win' ? 24 * 60 : 20 * 60 + Math.round(S.room / Math.max(1, ROOMS.length - 1) * 239), h = Math.floor(mins / 60), m = mins % 60;
+  const hand = (deg, len, w, c) => { const a = (deg - 90) * Math.PI / 180; return `<line x1="10" y1="10" x2="${(10 + Math.cos(a) * len).toFixed(2)}" y2="${(10 + Math.sin(a) * len).toFixed(2)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`; };
+  let ticks = '';
+  for (let i = 0; i < 12; i++){ const a = i * Math.PI / 6; ticks += `<circle cx="${(10 + Math.cos(a) * 7).toFixed(2)}" cy="${(10 + Math.sin(a) * 7).toFixed(2)}" r="${i % 3 ? .45 : .8}" fill="#8d93ad"/>`; }
+  const time = h === 24 ? words('room.midnight') : `${h % 12 || 12}:${String(m).padStart(2, '0')} PM`, label = esc(words('room.clock', { time }));
+  return `<span class="clock" role="img" aria-label="${label}" title="${label}"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#1b1e33" stroke="#ffd166" stroke-width="1.2"/>${ticks}${hand((h % 12) * 30 + m / 2, 4.6, 1.6, '#f3efe2')}${hand(m * 6, 6.6, 1, '#f3efe2')}<circle cx="10" cy="10" r="1" fill="#e5546a"/></svg></span>`;
 }
 const SPEAKER_ON  = ['...k....', '..kk..y.', 'kkkk.y.y', 'kkkk.y.y', '..kk..y.', '...k....'];
 const SPEAKER_OFF = ['...k....', '..kk....', 'kkkk.r.r', 'kkkk..r.', '..kk.r.r', '...k....'];

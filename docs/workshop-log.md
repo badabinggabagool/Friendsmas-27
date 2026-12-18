@@ -1995,3 +1995,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 
 ## Round 219: the smoke is a place card now
 - Once a game has been played through to the friends' table in this browser, the title screen changes too: the puff of smoke at Regis's feet is gone, and in its place is the place card with his name on it in red crayon. Same moment the title's music box learns to finish its tune.
+
+## Round 220: the night on a clock
+- A small clock now sits at the top of the screen beside the speaker. It reads eight o'clock in the first room and creeps forward a little with every room, to a minute to midnight at the friends' window. At the table, after the knock, it's midnight. Read out as "The night so far". `nightClock()` in index.html; words `clock` and `midnight` in [room].
