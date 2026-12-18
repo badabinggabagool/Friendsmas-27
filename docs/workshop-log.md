@@ -1974,3 +1974,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 
 ## Round 212: final answer?
 - The Snowman Bouncer now asks Regis his own question back. After "The money" or "The love", he tips his sunglasses down: "Is that your final answer?" Final answer lifts the rope; Let me think goes back to the two options. The first room now rhymes with the Finale. Words `final`, `lock` and `rethink` in [snowman]; dev/check.js presses Final answer.
+
+## Round 213: the door opens
+- Straight after the three knocks, the ending opens the way a door does: a thin line of warm light down the middle of the picture widens over the whole table and fades. Only after the knock, not when you come back from the credits, and not with reduced motion. The ending's first line now starts there too: "The door opens."

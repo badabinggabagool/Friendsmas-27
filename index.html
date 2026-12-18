@@ -81,6 +81,9 @@ p{margin:0}
 .endart{position:relative;width:100%;max-width:34rem}
 .tablesay{max-width:40ch;min-height:3em;margin:0}
 .endart svg{display:block;width:100%;height:auto}
+.doorlight{position:absolute;inset:0;pointer-events:none;background:#ffe3a0;animation:doorlight 2s ease-out forwards}
+@keyframes doorlight{0%{clip-path:inset(0 49.5%);opacity:1}40%{clip-path:inset(0 0);opacity:.95}100%{clip-path:inset(0 0);opacity:0}}
+@media (prefers-reduced-motion:reduce){.doorlight{display:none}}
 .credits{width:100%;max-width:30rem;height:min(24rem,55vh);overflow:hidden;position:relative;mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
 .roll{display:grid;gap:.55rem;justify-items:center;text-align:center;animation:roll 38s linear forwards}
 .roll .eyebrow{margin-top:1.2rem}
@@ -987,7 +990,7 @@ function screenPlay(){
       ui.controls(`<button class="btn" id="next">${last ? words('room.last') : words('room.next')}</button>`);
       const b = $('#next');
       stage.scrollTop = stage.scrollHeight;
-      b.onclick = last ? () => { if (b.disabled) return; b.disabled = true; knock(); buzz([25, 240, 25, 240, 25]); later(ui.next, 1300); } : ui.next;   // the last button knocks on the friends' door
+      b.onclick = last ? () => { if (b.disabled) return; b.disabled = true; S.knocked = true; knock(); buzz([25, 240, 25, 240, 25]); later(ui.next, 1300); } : ui.next;   // the last button knocks on the friends' door
       focus(b);
     }
   };
@@ -1180,12 +1183,13 @@ function screenWin(){
   S.mittenBack = S.mittenBack || S.items.includes('mitten');   // the lucky mitten from the pond goes back to Joy: it was hers
   S.coinPie = S.coinPie || S.items.includes('coin');            // and the lucky coin ends up baked into the pie   // and the golden monkey statue goes back to the jungle, by way of the windowsill
   if ((S.hatBack && S.items.includes('partyhat')) || ['monkey', 'mitten', 'coin'].some(i => S.items.includes(i))){ S.items = S.items.filter(i => !['monkey', 'mitten', 'coin'].includes(i) && !(S.hatBack && i === 'partyhat')); renderHud(); }
+  const door = S.knocked; S.knocked = false;   // straight after the knocks, the door opens: a slit of warm light that widens over the picture
   const tally = S.detours ? plural('ending.detours', S.detours) : '';   // only wrong turns now: there are no hearts to lose
   stage.className = 'stage stage--card';
   stage.innerHTML = `
     <p class="eyebrow">${words('ending.top')}</p>
     <h1>${words('ending.heading')}</h1>
-    <div class="endart pixel">${endingSvg()}${endingHots().map(h => `<button class="hot" data-hot="${h.id}" aria-label="${h.label}" style="left:${h.l}%;top:${h.t}%;width:${h.w}%;height:${h.h}%"></button>`).join('')}</div>
+    <div class="endart pixel">${endingSvg()}${endingHots().map(h => `<button class="hot" data-hot="${h.id}" aria-label="${h.label}" style="left:${h.l}%;top:${h.t}%;width:${h.w}%;height:${h.h}%"></button>`).join('')}${door ? '<div class="doorlight" aria-hidden="true"></div>' : ''}</div>
     <p class="muted tablesay" aria-live="polite">${words('ending.at.hint')}</p>
     <p class="lede">${words('ending.story')} ${WHO[S.self] || ''}${{ cat: ' ' + words('ending.with.cat'), pigeon: ' ' + words('ending.with.pigeon') }[S.buddy] || ''}${S.hatBack ? ' ' + words('ending.hat') : ''}${S.monkeyBack ? ' ' + words('ending.monkey') : ''}${S.tape ? ' ' + words('ending.tape.' + S.tape) : ''} ${words('ending.drawing')}</p>
     ${tally ? `<p class="muted">${words('ending.finished', { list: tally })}</p>` : ''}

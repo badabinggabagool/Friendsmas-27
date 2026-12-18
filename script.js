@@ -1591,7 +1591,7 @@ picture.done: The window wiped clear: inside, a long table of friends with one e
 title: The Ending
 top: The end
 heading: Final answer
-story: You carry the place card to the friends' door and knock. Somebody reads your name and pulls up a chair.
+story: The door opens. Somebody reads your place card and pulls up a chair.
 # Then one of these, from his answer in the vault to "What were you, really?"
 self.guest: You wanted a seat at the table. Now you have one.
 self.planner: You always had to win. Next year, maybe just play.
