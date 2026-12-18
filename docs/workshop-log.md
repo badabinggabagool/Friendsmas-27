@@ -1946,3 +1946,7 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 
 ## Round 203: five for five
 - The ending: if you caught the boy in the red coat in all five rooms, tapping the Christmas Spirit in the doorway gets its own line. He holds up five fingers and grins.
+
+## Round 204: every tap at the table makes a sound
+- The ending: the crayon drawing and cardboard Regis now rustle when tapped, and the shelf rattles like a board game box. They were the only silent taps at the table.
+- If you caught the boy peeking every time, tapping the Spirit in the doorway rings his sleigh bells.

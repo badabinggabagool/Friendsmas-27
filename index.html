@@ -1138,6 +1138,8 @@ function tableSound(){   // the friends' table: everyone talking at once, forks 
     chime: () => { const t = ac.currentTime + .01; [1046.5, 1568, 2093].forEach((f, i) => tone('sine', f, f, t + i * .12, 1.6, .03)); },
     purr: () => { const t = ac.currentTime + .01; noise(t, 1.4, .35, 140, 120, 2, x => Math.sin(Math.PI * x) * (.6 + .4 * Math.sin(x * 180))); },
     shuffle: () => { const t = ac.currentTime + .01; for (let i = 0; i < 14; i++) noise(t + i * .035, .03, .3, 3000, 2400, 2, x => 1 - x); },
+    paper: () => { const t = ac.currentTime + .01; noise(t, .25, .25, 2200, 3400, 1.2, x => (1 - x) * (.5 + .5 * Math.random())); },   // a drawing lifted off its pin, a cardboard cutout flexing
+    games: () => { const t = ac.currentTime + .01; for (let i = 0; i < 6; i++) tone('triangle', 700 + Math.random() * 500, 600, t + .05 + i * .05 + Math.random() * .03, .05, .04); noise(t, .2, .3, 400, 300, 2, x => 1 - x); },   // a game box pulled out, its pieces rattling
     close: () => { timers.forEach(clearTimeout); try { ac.close(); } catch (e) {} }
   };
 }
@@ -1164,12 +1166,13 @@ function screenWin(){
   let box = null;   // the music box's sound, while it plays
   let room = null;  // the table's own noise, from the first tap on the picture
   cleanup = () => { if (box) box.close(); if (room) room.close(); box = room = null; };
-  const SOUND = { friend: 'laugh', snowman: 'clink', tim: 'laugh', yeti: 'gravy', goose: 'honk', window: 'hush', pie: 'clink', joy: 'door', spirit: 'chime', buddy: S.buddy === 'cat' ? 'purr' : 'shuffle', chair: S.speech ? 'toast' : 'chair' };
+  const SOUND = { friend: 'laugh', snowman: 'clink', tim: 'laugh', yeti: 'gravy', goose: 'honk', window: 'hush', pie: 'clink', joy: 'door', spirit: 'chime', drawing: 'paper', cutout: 'paper', shelf: 'games', buddy: S.buddy === 'cat' ? 'purr' : 'shuffle', chair: S.speech ? 'toast' : 'chair' };
   document.querySelectorAll('.endart .hot').forEach(b => { b.onclick = () => {
     const id = b.dataset.hot;
     $('.tablesay').textContent = endingLine(id, id === 'friend' ? friends++ : 0);
     if (!room) room = tableSound();
-    if (room && SOUND[id]) room[SOUND[id]]();
+    if (id === 'spirit' && (S.peeked || []).length >= Object.keys(PEEK).length) peekChime();   // five for five: his sleigh bells
+    else if (room && SOUND[id]) room[SOUND[id]]();
     if (id === 'musicbox'){ if (box) box.close(); box = danceSound(); if (box) dancePlay(box, box.now() + .2, 4); }   // the first four bars of their waltz
   }; });
   focus($('#again'));
