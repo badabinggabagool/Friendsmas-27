@@ -153,6 +153,8 @@ option: The love
 final: He tips his sunglasses down. "Is that your final answer?"
 lock: Final answer
 rethink: Let me think
+# Instead of "think", once Regis has gone back to think twice.
+patient: He leans on the rope. "Take your time. I'm a snowman. I've got till March."
 reply: He snorts. "Honest, at least." He lifts the rope and waves you through.
 reply: He lowers his sunglasses and looks at you for a long moment. "We'll see." He lifts the rope.
 # The guest list on his clipboard, which you can tap in the picture: its name for screen readers, then what it says.

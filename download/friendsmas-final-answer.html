@@ -813,6 +813,8 @@ option: The love
 final: He tips his sunglasses down. "Is that your final answer?"
 lock: Final answer
 rethink: Let me think
+# Instead of "think", once Regis has gone back to think twice.
+patient: He leans on the rope. "Take your time. I'm a snowman. I've got till March."
 reply: He snorts. "Honest, at least." He lifts the rope and waves you through.
 reply: He lowers his sunglasses and looks at you for a long moment. "We'll see." He lifts the rope.
 # The guest list on his clipboard, which you can tap in the picture: its name for screen readers, then what it says.
@@ -3820,7 +3822,7 @@ function bouncerSound(){   // the rope: wind over the snow, a party far off behi
 
 GAMES.bouncer = (t, ui) => {
   const b = { open: false, look: false };
-  let snd = null;                                    // the first press starts the sound, as browsers ask
+  let snd = null, rethought = 0;                                    // the first press starts the sound, as browsers ask
   const hear = () => { if (!snd && (snd = bouncerSound())) cleanup = () => snd.close(); };
   // the guest list on his stick arm can be read at any time
   const draw = () => drawScene(ui, snowmanSvg(b), b.open ? [] : [{ id: 'list', label: words('snowman.list.label'), l: 57.5, t: 57, w: 10, h: 18 }], () => { hear(); if (snd) snd.list(); ui.say(words('snowman.list')); });
@@ -3830,7 +3832,7 @@ GAMES.bouncer = (t, ui) => {
   const ask = () => {
     const options = wordList('snowman.option'), replies = wordList('snowman.reply');
     hear(); if (snd) snd.speak();
-    ui.say(words('snowman.think'));
+    ui.say(rethought >= 2 ? words('snowman.patient') : words('snowman.think'));   // after two Let me thinks, he settles in
     ui.controls(`<div class="options">${options.map((o, i) =>
       `<button class="btn btn--alt" data-i="${i}"><span class="num">${i + 1}</span>${esc(o)}</button>`).join('')}</div>`);
     const pick = i => {                            // he asks Regis's own question back: is that your final answer?
@@ -3839,7 +3841,7 @@ GAMES.bouncer = (t, ui) => {
       ui.say(words('snowman.final'));
       ui.controls(`<div class="options"><button class="btn" id="lock">${esc(words('snowman.lock'))}</button><button class="btn btn--alt" id="rethink">${esc(words('snowman.rethink'))}</button></div>`);
       $('#lock').onclick = () => open(i);
-      $('#rethink').onclick = ask;
+      $('#rethink').onclick = () => { rethought++; ask(); };
       focus($('#lock'));
     };
     const open = i => {
