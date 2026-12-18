@@ -2061,3 +2061,6 @@ After The Shadow Show, the stuffed bear takes the last seat in the Finale audien
 
 ## Round 241: The Countdown
 A new room between FriendScape and The Warm-Up. Regis at sixteen tapes the Friday night radio countdown off a boombox: hold Record through the songs, let go when the DJ talks. A strip along the desk shows what is coming, and the tape ends up clean, talky or mostly hiss. Three short original songs and a blippy DJ play through the little speaker.
+
+## Round 242: the tape in the credits
+After The Countdown, the credits thank the DJ if any of his talking got on your tape, or the blank tape if none did. The code guide covers the new room.

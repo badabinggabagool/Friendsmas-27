@@ -1800,6 +1800,9 @@ lighting: Lighting | nine lights on one board, wired in a hurry
 musicbox: A music box | one waltz, wound by hand
 # Only after The Shadow Show.
 bear: A stuffed bear | for watching the whole show
+# Only after The Countdown: the DJ if any of his talking got on the tape, the tape if not.
+dj: The DJ | talking over the good part
+mixtape: One blank tape | Friday Mix
 # Only after The Speech.
 card: One index card | cut to fit
 # Only after The Answering Machine.

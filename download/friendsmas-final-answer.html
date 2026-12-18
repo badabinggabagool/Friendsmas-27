@@ -2474,6 +2474,9 @@ lighting: Lighting | nine lights on one board, wired in a hurry
 musicbox: A music box | one waltz, wound by hand
 # Only after The Shadow Show.
 bear: A stuffed bear | for watching the whole show
+# Only after The Countdown: the DJ if any of his talking got on the tape, the tape if not.
+dj: The DJ | talking over the good part
+mixtape: One blank tape | Friday Mix
 # Only after The Speech.
 card: One index card | cut to fit
 # Only after The Answering Machine.
@@ -3429,7 +3432,7 @@ function screenCredits(){
     S.dance != null && S.dance < DANCE.tune.length ? [plural('credits.blooper.dance', DANCE.tune.length - S.dance)] : [],   // the steps he missed in The First Dance
     S.darkroom != null && S.darkroom < 3 ? [plural('credits.blooper.darkroom', 3 - S.darkroom)] : [],   // prints pulled too soon or too late in The Darkroom
     S.detours ? [plural('credits.blooper.detours', S.detours)] : []);
-  const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(S.tape ? [words('credits.tape.' + S.tape)] : [], S.runes ? [words('credits.runes')] : [], words('credits.sponsor'), S.cue != null ? [words('credits.urn')] : [], words('credits.makeup'), S.lights != null ? [words('credits.lighting')] : [], S.dance != null ? [words('credits.musicbox')] : [], S.shadows ? [words('credits.bear')] : [], S.speech != null ? [words('credits.card')] : [], S.machine != null ? [words('credits.machine')] : [], S.darkroom != null ? [words('credits.darkroom')] : [], words('credits.prizes'), words('credits.audience'));
+  const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(S.tape ? [words('credits.tape.' + S.tape)] : [], S.runes ? [words('credits.runes')] : [], words('credits.sponsor'), S.cue != null ? [words('credits.urn')] : [], words('credits.makeup'), S.lights != null ? [words('credits.lighting')] : [], S.dance != null ? [words('credits.musicbox')] : [], S.shadows ? [words('credits.bear')] : [], S.mixtape ? [S.mixtape.k > 0 ? words('credits.dj') : words('credits.mixtape')] : [], S.speech != null ? [words('credits.card')] : [], S.machine != null ? [words('credits.machine')] : [], S.darkroom != null ? [words('credits.darkroom')] : [], words('credits.prizes'), words('credits.audience'));
   stage.className = 'stage stage--card';
   stage.innerHTML = `
     <p class="eyebrow">${words('credits.top')}</p>
