@@ -2016,3 +2016,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 
 ## Round 226: left before dessert
 - If the boy in the red coat slipped away from the table before you rolled the credits, his credit says so: "as the host, who left before dessert".
+
+## Round 227: a check for picking up
+- dev/check.js's order check now reloads the page in the first room and makes sure the title offers "Pick up at" that room, and that it opens there. (Not run here: this machine has no browser for the checks.)

@@ -419,6 +419,12 @@ async function checkOrder(browser){
   expect('order', 'Continue goes on to The Void, and from there straight into the first room, with its kind above its title',
     b.id === 'void' && b.title === await w('void.title') && b.top === await w('void.kind') && b.button === await w('room.next')
     && c.phase === 'play' && c.id === first.id && c.top === first.kind && c.title === first.title, JSON.stringify({ b, c }));
+  await p.reload(); await p.waitForTimeout(300);                        // the page reloads part way through: the title offers to pick the game up
+  const pick = await g.txt('#resume');
+  await p.click('#resume'); await p.waitForTimeout(80);
+  const c2 = await look();
+  expect('order', 'after a reload, the title offers to pick the game up at the room it was in, and does',
+    pick === await w('title.resume', { room: first.title }) && c2.phase === 'play' && c2.id === first.id, JSON.stringify({ pick, c2 }));
 
   await g.jump('stash');
   for (let i = 0; i < 3 && !(await p.$('#next')); i++){ const box = await p.$('.giftbtn[data-i]'); if (box) await box.click(); await p.waitForTimeout(60); }
