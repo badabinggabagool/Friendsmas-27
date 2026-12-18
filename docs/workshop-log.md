@@ -1862,3 +1862,7 @@ The warm-up's audience was rows of identical grey shapes. Now every seat holds s
 ## Round 180: the darkroom's mirror
 
 The darkroom's opening mentions a note on the mirror, but there was no mirror. Now there is: DEVELOP ME scrawled in red crayon, the safelight caught in the glass, a little shelf under it. A pair of tongs rests on the developer tray.
+
+## Round 181: small trims, and a note that matches its picture
+
+Shorter lines for the cat in the bin, the truck's arrival and job sheet, and the boy peeking in the vault. The dressing room's opening now says the note is taped to the glass, which is how it's drawn.
