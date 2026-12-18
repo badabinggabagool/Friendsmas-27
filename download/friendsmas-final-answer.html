@@ -737,6 +737,8 @@ start: Begin
 resume: Pick up at {room}
 # Read out for the picture of Regis and his smoke, which plays a few notes of a music box when tapped.
 tune: Regis and his smoke. Tap for a tune
+# The same, once this browser has seen a game through to the friends' table: the smoke is now his place card.
+tune.home: Regis and his place card. Tap for a tune
 
 [room]
 # The button at the end of every room, and on the last one (the friends' window), which knocks on their door.
@@ -2896,10 +2898,12 @@ function screenTitle(){
   let saved = null;                                     // a game left part way through in this browser: pick it up at the room it was in
   try { saved = JSON.parse(localStorage.getItem('final-answer-run') || 'null'); } catch (e) {}
   if (!saved || !(saved.room > 0 && saved.room < ROOMS.length)) saved = null;
+  let home = false;                                     // this browser has seen the game through to the friends' table
+  try { home = localStorage.getItem('final-answer-home') === 'yes'; } catch (e) {}
   stage.className = 'stage stage--card stage--title';
   stage.innerHTML = `
     <p class="eyebrow">${words('title.top')}</p>
-    <div class="masthead"><h1>${words('title.heading')}</h1><div class="art">${spr(HOST, HOST_PAL, 'host')}${spr(SMOKE, PALETTE, 'smoke')}</div></div>
+    <div class="masthead"><h1>${words('title.heading')}</h1><div class="art">${spr(HOST, HOST_PAL, 'host')}${home ? spr(PLACE_CARD, PALETTE, 'smoke') : spr(SMOKE, PALETTE, 'smoke')}</div></div>
     <p class="lede">${words('title.story')}</p>
     <form class="controls" id="startform">
       <button class="btn" type="submit">${words('title.start')}</button>${saved ? `<button class="btn btn--alt" type="button" id="resume">${esc(words('title.resume', { room: ROOMS[saved.room].title }))}</button>` : ''}
@@ -2908,12 +2912,10 @@ function screenTitle(){
   $('#toarena').onclick = () => go('arena');
   $('#todebug').onclick = openRoomSelect;
   const art = $('.masthead .art');                      // Regis and his smoke hum the tune the whole game keeps coming back to
-  art.classList.add('art--tune'); art.tabIndex = 0; art.setAttribute('role', 'button'); art.setAttribute('aria-label', words('title.tune'));
+  art.classList.add('art--tune'); art.tabIndex = 0; art.setAttribute('role', 'button'); art.setAttribute('aria-label', home ? words('title.tune.home') : words('title.tune'));   // after a finished game, his smoke is a place card
   let box = null;
   const sing = () => {
     if (box) box.close();
-    let home = false;
-    try { home = localStorage.getItem('final-answer-home') === 'yes'; } catch (e) {}
     box = titleTune(home);
     if (box) cleanup = () => box.close();
     art.classList.remove('is-singing'); void art.offsetWidth; art.classList.add('is-singing');

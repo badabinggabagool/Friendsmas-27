@@ -77,6 +77,8 @@ start: Begin
 resume: Pick up at {room}
 # Read out for the picture of Regis and his smoke, which plays a few notes of a music box when tapped.
 tune: Regis and his smoke. Tap for a tune
+# The same, once this browser has seen a game through to the friends' table: the smoke is now his place card.
+tune.home: Regis and his place card. Tap for a tune
 
 [room]
 # The button at the end of every room, and on the last one (the friends' window), which knocks on their door.
