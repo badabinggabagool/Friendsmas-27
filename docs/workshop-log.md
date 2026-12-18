@@ -1906,3 +1906,7 @@ Snow now falls slowly behind the title, in two layers drifting at different spee
 ## Round 191: the speaker button, done properly
 
 The speaker button used to pause each room's sound outright, which meant anything a room kept scheduling while paused would all play at once when sound came back. Now it turns a volume knob down in front of every room's speakers instead, so sounds carry on silently and come back smoothly.
+
+## Round 192: the credits thank the rune stones
+
+If somebody plays the six rune stones left to right in the portal room, the credits now remember it: "Six rune stones, who knew the tune before you did."

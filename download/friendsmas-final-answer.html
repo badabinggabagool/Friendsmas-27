@@ -2359,6 +2359,8 @@ coats: Three people in their coats | the whole studio audience, show five hundre
 thanks: Special thanks
 # Only if you caught the boy in the red coat peeking. {n} is how many times, out of 4.
 peeked: Everyone on the couch who spotted the boy in the red coat | {n} of 4
+# Only if someone played the six rune stones left to right in the portal room, which is the music box tune.
+runes: Six rune stones | who knew the tune before you did
 # Always: the ad in the Commercial Break.
 sponsor: Jackpot King Moving and Storage | for moving the show along
 # Only after Five Minutes to Air: the sponsor of his very first show.
@@ -2757,7 +2759,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -2809,7 +2811,7 @@ function show(){
   screenFor(S.phase)();
 }
 function newRun(){
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, debug: !!S.debug };
   show();
 }
 
@@ -3217,7 +3219,7 @@ function screenCredits(){
     S.dance != null && S.dance < DANCE.tune.length ? [plural('credits.blooper.dance', DANCE.tune.length - S.dance)] : [],   // the steps he missed in The First Dance
     S.darkroom != null && S.darkroom < 3 ? [plural('credits.blooper.darkroom', 3 - S.darkroom)] : [],   // prints pulled too soon or too late in The Darkroom
     S.detours ? [plural('credits.blooper.detours', S.detours)] : []);
-  const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(S.tape ? [words('credits.tape.' + S.tape)] : [], words('credits.sponsor'), S.cue != null ? [words('credits.urn')] : [], words('credits.makeup'), S.lights != null ? [words('credits.lighting')] : [], S.dance != null ? [words('credits.musicbox')] : [], S.speech != null ? [words('credits.card')] : [], S.machine != null ? [words('credits.machine')] : [], S.darkroom != null ? [words('credits.darkroom')] : [], words('credits.prizes'), words('credits.audience'));
+  const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(S.tape ? [words('credits.tape.' + S.tape)] : [], S.runes ? [words('credits.runes')] : [], words('credits.sponsor'), S.cue != null ? [words('credits.urn')] : [], words('credits.makeup'), S.lights != null ? [words('credits.lighting')] : [], S.dance != null ? [words('credits.musicbox')] : [], S.speech != null ? [words('credits.card')] : [], S.machine != null ? [words('credits.machine')] : [], S.darkroom != null ? [words('credits.darkroom')] : [], words('credits.prizes'), words('credits.audience'));
   stage.className = 'stage stage--card';
   stage.innerHTML = `
     <p class="eyebrow">${words('credits.top')}</p>
@@ -7476,6 +7478,7 @@ GAMES.portal = (t, ui) => {
     if (DEST[id]) heard = heard.concat(id).slice(-6);
     if (DEST[id] && heard.join() === runeOrder().join()){   // the six stones, left to right, are the music box tune, and the ring knows it
       if (snd) snd.whole();
+      S.runes = true;                                 // and the credits remember who played it
       const sc = $('#scene'); sc.classList.remove('shiver'); void sc.offsetWidth; sc.classList.add('shiver');
       later(() => sc.classList.remove('shiver'), 4000);
     }

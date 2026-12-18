@@ -1708,6 +1708,8 @@ coats: Three people in their coats | the whole studio audience, show five hundre
 thanks: Special thanks
 # Only if you caught the boy in the red coat peeking. {n} is how many times, out of 4.
 peeked: Everyone on the couch who spotted the boy in the red coat | {n} of 4
+# Only if someone played the six rune stones left to right in the portal room, which is the music box tune.
+runes: Six rune stones | who knew the tune before you did
 # Always: the ad in the Commercial Break.
 sponsor: Jackpot King Moving and Storage | for moving the show along
 # Only after Five Minutes to Air: the sponsor of his very first show.
