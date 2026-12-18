@@ -1604,3 +1604,9 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** The alley was the flattest picture left on the main path. Now there's a purple city behind the L with a radio mast blinking, bricks that aren't all the same, pink light leaking round the club sign, someone's eyes behind the door slot, the back door's light falling across the wet street, a drainpipe running over, and puddles that hold the doors and the neon, rippling in the rain. A torn poster by the bin has the same face as the one in the bin. Hotspots didn't move.
 
 **How to change it.** `alleySvg()` in `index.html`; the ripples are `.ripple` in the CSS.
+
+## Round 135: the Void, heard
+
+**Why.** The first room of the game was silent. Now the dark hums once you catch your first wisp, and each piece of Regis comes back with its own sound, far off and echoing: the buzzer he hated, the swish of his tie, a ding of prize money, a swell of applause, then wind. Each catch also adds one note of a warm chord over the hum, so by the last wisp he sounds whole. The voice in the dark arrives with a little shimmer, and the fall is a long falling whistle as the hum lets go.
+
+**How to change it.** `voidSound()` in `index.html`. `MEM` holds the five memory sounds in order and `CHORD` the notes they add.

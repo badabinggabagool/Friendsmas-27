@@ -5520,10 +5520,63 @@ function voidSvg(back, total){
   return svgScene('Darkness, with a few far lights. In the middle, a faint shape of smoke in the outline of a man in a gold tie', s);
 }
 
+function voidSound(){   // the dark Regis wakes in: a low hum, and each piece of him comes back with its own sound, far off and echoing, and one more note of a chord
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .22; out.connect(ac.destination);
+  // the echo: everything from far away goes round a dark feedback loop
+  const far = ac.createGain(), dly = ac.createDelay(1), fb = ac.createGain(), dark = ac.createBiquadFilter();
+  far.gain.value = .8; dly.delayTime.value = .38; fb.gain.value = .45; dark.type = 'lowpass'; dark.frequency.value = 1500;
+  far.connect(out); far.connect(dly); dly.connect(dark); dark.connect(fb); fb.connect(dly); dark.connect(out);
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  const tone = (type, f, t, len, vol, dest = far) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g); g.connect(dest); o.start(t); o.stop(t + len + .05); return o; };
+  const noise = (t, len, vol, f0, f1, q = 1.5, env) => {
+    const n = Math.ceil(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (env ? env(i / n) : 1);
+    const src = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(); src.buffer = b; fl.type = 'bandpass'; fl.Q.value = q;
+    fl.frequency.setValueAtTime(f0, t); fl.frequency.exponentialRampToValueAtTime(f1, t + len); g.gain.value = vol;
+    src.connect(fl); fl.connect(g); g.connect(far); src.start(t);
+  };
+  // the hum underneath, and the chord that fills in as he comes back
+  const hum = ac.createGain(), low = ac.createBiquadFilter(); hum.gain.value = 0; low.type = 'lowpass'; low.frequency.value = 380; low.connect(hum); hum.connect(out);
+  const lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = .09; lg.gain.value = 120; lfo.connect(lg); lg.connect(low.frequency); lfo.start();
+  [55, 82.4, 55.3].forEach(f => { const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.connect(low); o.start(); });
+  hum.gain.linearRampToValueAtTime(.5, ac.currentTime + 3);
+  const pad = ac.createGain(); pad.gain.value = .06; pad.connect(out);
+  const CHORD = [50, 57, 62, 66, 69, 74];
+  let held = 0;
+  // what each memory sounds like, in order: the buzzer, the tie, the money, their faces, the smoke
+  const MEM = [
+    t => { tone('square', 110, t, .9, .22); tone('sawtooth', 116, t, .9, .14); },
+    t => noise(t, .7, .5, 700, 3200, 2, x => Math.sin(Math.PI * x)),
+    t => { tone('triangle', 2093, t, .8, .2); tone('triangle', 2637, t + .05, 1, .16); tone('sine', 4186, t + .05, .4, .05); },
+    t => { for (let i = 0; i < 70; i++){ const at = t + Math.random() * 1.8, v = Math.sin(Math.PI * (at - t) / 1.8); noise(at, .02, .5 * v, 1800 + Math.random() * 1400, 2000, 3); } },
+    t => noise(t, 2.2, .5, 300, 900, .7, x => Math.sin(Math.PI * x) * .8)
+  ];
+  return {
+    piece: i => {
+      const t = ac.currentTime + .03;
+      (MEM[i] || MEM[2])(t);
+      const m = CHORD[Math.min(held++, CHORD.length - 1)], o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'triangle'; o.frequency.value = hz(m); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + 2.5); o.connect(g); g.connect(pad); o.start(t);
+    },
+    voice: () => { const t = ac.currentTime + .03; [86, 90, 93, 98].forEach((m, i) => tone('sine', hz(m), t + i * .11, 1.4, .07)); },
+    fall: () => {
+      const t = ac.currentTime + .03;
+      const o = tone('sine', 700, t, 3.2, .25); o.frequency.exponentialRampToValueAtTime(60, t + 3);
+      noise(t, 3, .6, 2500, 200, .8, x => Math.min(1, x * 3) * (1 - x));
+      hum.gain.setTargetAtTime(0, t + .5, .8); pad.gain.setTargetAtTime(0, t + 1.5, 1);
+    },
+    close: () => { try { ac.close(); } catch (e) {} }
+  };
+}
 GAMES.void = (t, ui) => {
   const memories = wordList('void.memory'), total = memories.length;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let back = 0, helped = false;
+  let back = 0, helped = false, snd = null;
+  const hear = () => { if (!snd){ snd = voidSound(); if (snd) cleanup = () => { if (snd) snd.close(); snd = null; }; } };
   // where each wisp starts, spread round the edges, and which way it drifts
   const wisps = memories.map((m, i) => {
     const a = i / total * Math.PI * 2 + .4;
@@ -5546,6 +5599,7 @@ GAMES.void = (t, ui) => {
     const w = wisps[i], b = $(`.void__wisp[data-w="${i}"]`);
     if (!w.on || !b) return;
     w.on = false; back++;
+    hear(); if (snd) snd.piece(back - 1);
     b.classList.add('is-caught'); b.disabled = true;
     b.style.left = '50%'; b.style.top = '52%';
     later(() => b.remove(), 600);
@@ -5570,8 +5624,11 @@ GAMES.void = (t, ui) => {
     onKey = null;
     ui.controls(`<button class="btn" id="more">${esc(words('void.more'))}</button>`);
     $('#more').onclick = () => {
-      if (said < talk.length){ ui.say(talk[said++]); focus($('#more')); return; }
+      if (said < talk.length){ if (!said && snd) snd.voice(); ui.say(talk[said++]); focus($('#more')); return; }
+      if (snd) snd.fall();
+      const keep = cleanup; cleanup = null;          // the fall plays on under the next screen, until you leave it
       ui.finish(t.win);
+      cleanup = keep;
     };
     focus($('#more'));
   };
