@@ -276,6 +276,7 @@ const PLAYERS = {
     if (!run.portals++){                            // first visit: a dead end and back out, then the cave
       await p.click('[data-hot=party]'); await p.click('#enter'); await p.click('#back');
       await p.click('[data-hot=cave]'); await p.click('#enter');
+      await p.waitForSelector('#creep'); await p.evaluate(() => tiptoeDebug.win());   // the tiptoe over the ice, skipped
       return;
     }
     await p.click('[data-hot=kitchen]'); await p.click('#enter');   // second visit: the kitchen

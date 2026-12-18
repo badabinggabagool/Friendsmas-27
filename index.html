@@ -100,6 +100,8 @@ p{margin:0}
 .btn{font-family:var(--font-display);font-size:1.6rem;line-height:1;min-height:3.25rem;padding:.7rem 1rem;border:0;border-radius:0;color:var(--night);background:var(--ember);cursor:pointer;
   box-shadow:-4px 0 0 0 var(--ember),4px 0 0 0 var(--ember),0 -4px 0 0 var(--ember),0 4px 0 0 var(--ember),0 9px 0 0 rgba(0,0,0,.5);margin:4px 4px 9px}
 .btn:active{transform:translateY(4px)}
+.btn.is-held{transform:translateY(4px)}
+#creep{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .btn--alt{display:flex;align-items:center;gap:.6rem;text-align:left;color:var(--snow);background:var(--panel);
   box-shadow:-4px 0 0 0 var(--line),4px 0 0 0 var(--line),0 -4px 0 0 var(--line),0 4px 0 0 var(--line),0 9px 0 0 rgba(0,0,0,.5)}
 .btn--alt:hover{background:#28315c}
@@ -4226,6 +4228,7 @@ GAMES.portal = (t, ui) => {
     S.visited.push(tuned);
     ui.title(d.title);
     drawScene(ui, d.svg(), [], () => {});                 // the place's picture, with nothing in it to tap
+    if (!d.dead && d.play) return d.play(ui, d, text => leave(ui, text));   // a place with something to do first
     if (!d.dead) return leave(ui, d.look);                 // a real place: one look, and on with its star shard
     S.detours++;                                           // a dead end: one look, then back to pick another rune
     if (d.item && !S.items.includes(d.item)){ S.items.push(d.item); renderHud(); }   // the one thing a dead end gives you
@@ -4414,7 +4417,7 @@ DEST.kitchen.svg = kitchenSvg;
 
 /* --- Place 2: the ice cave, with a yeti snoring somewhere down the tunnel. --- */
 const ZZZ = ['zzzzz', '...z.', '..z..', '.z...', 'zzzzz'];
-function caveSvg(){
+function caveSvg(o = {}){   // o.walk: Regis tiptoeing in (0 to 1); o.stir: the snoring has stopped; o.took: the shard is gone
   const K = '#1b1e33';
   // the cave goes darker the higher you look
   let s = '';
@@ -4438,8 +4441,9 @@ function caveSvg(){
     + svgRect(70, 54, 9, 3, '#5b8def') + svgRect(66, 55, 4, 2, '#5b8def') + svgRect(64, 56, 2, 2, '#f3efe2')          // nightcap
     + svgRect(68, 64, 12, 2, '#d7f2ff');                                                                             // an arm round the pillow
   const shard = svgDisc(93, 56, 8, 'rgba(255,209,102,.16)') + svgDisc(93, 56, 5, 'rgba(255,209,102,.3)') + svgSprite(90, 53, 1, STAR, PALETTE);
-  s += shard + yeti + svgRect(79, 60, 16, 1, '#ffd166', .25) + svgRect(94, 64, 1, 5, '#ffd166', .2);   // gold on the side of him nearest the shard
-  [[68, 48, 0], [64, 43, 1.2], [60, 38, 2.4]].forEach(([x, y, d]) => { s += `<g class="snore" style="animation-delay:-${d}s">${svgSprite(x, y, 1, ZZZ, { z: '#d7f2ff' })}</g>`; });
+  s += (o.took ? svgDisc(93, 56, 5, 'rgba(255,209,102,.08)') : shard) + yeti + (o.took ? svgRect(80, 63, 3, 2, '#d7f2ff') : svgRect(79, 60, 16, 1, '#ffd166', .25) + svgRect(94, 64, 1, 5, '#ffd166', .2));   // gold on the side of him nearest the shard; once it's gone, he hugs the pillow tighter
+  if (o.stir) s += svgRect(66, 50, 1, 1, '#d7f2ff') + svgRect(69, 50, 1, 1, '#d7f2ff') + svgRect(72, 50, 1, 1, '#d7f2ff') + svgRect(71, 57, 3, 1, K);   // the snoring stops, and one eyebrow goes up
+  else [[68, 48, 0], [64, 43, 1.2], [60, 38, 2.4]].forEach(([x, y, d]) => { s += `<g class="snore" style="animation-delay:-${d}s">${svgSprite(x, y, 1, ZZZ, { z: '#d7f2ff' })}</g>`; });
   // the fish, frozen mid-swim in a block of clear ice, bubbles still coming out of its mouth
   s += facet('116,38 146,36 148,56 118,58', '#2b5682', '#9fd6ff') + '<polygon points="116,38 146,36 140,42 120,43" fill="#9fd6ff" opacity=".25"/>';
   s += svgRect(124, 46, 9, 4, '#ff9547') + svgRect(125, 50, 7, 1, '#d9702c') + svgRect(133, 45, 3, 6, '#ff9547') + svgRect(134, 44, 1, 1, '#ff9547') + svgRect(134, 51, 1, 1, '#ff9547');
@@ -4458,10 +4462,64 @@ function caveSvg(){
   s += svgRect(0, 70, 60, 3, '#ffffff', .12) + svgRect(40, 72, 70, 2, '#ffffff', .08) + svgRect(100, 71, 60, 3, '#ffffff', .1);
   // icicles of every length, a drop forming on one, and glints
   for (const [x, h] of [[6, 12], [16, 7], [26, 16], [38, 9], [50, 5], [104, 6], [114, 11], [124, 18], [136, 8], [148, 14]]) s += `<polygon points="${x},0 ${x + 6},0 ${x + 3},${h + 6}" fill="#d7f2ff"/><polygon points="${x + 3},0 ${x + 6},0 ${x + 3},${h + 6}" fill="#9fd6ff"/>`;
+  if (o.walk != null) s += `<g id="tipreg" transform="translate(${tiptoeX(o.walk)} 75)"><ellipse cx="6" cy="18.5" rx="6" ry="1" fill="#5f7fae" opacity=".6"/>${svgSprite(0, 0, .75, HOST, HOST_PAL)}${o.took ? svgSprite(9, 1, .6, STAR, PALETTE) : ''}</g>`;   // Regis, on tiptoe, and then with the shard held up
   s += `<g class="twinkle">${svgRect(29, 23, 1, 2, '#ffffff')}${svgRect(46, 5, 1, 1, '#ffffff')}${svgRect(126, 7, 1, 1, '#ffffff')}${svgRect(10, 3, 1, 1, '#ffffff')}${svgRect(36, 40, 1, 1, '#ffffff')}${svgRect(140, 30, 1, 1, '#ffffff')}</g>`;
   return svgScene('An ice cave of faceted blue walls with bubbles frozen in them: icicles, a snow pile, a fish frozen in a block of ice, and down the tunnel a yeti in striped pajamas asleep on his side, hugging his pillow, a star shard glowing gold by his head and reflected in the ice floor', s);
 }
 DEST.cave.svg = caveSvg;
+/* The ice cave isn't just a look: the shard is by a sleeping yeti's head, and Regis has to tiptoe
+   over the ice to borrow it. Hold Tiptoe (or Space) to creep; when the snoring stops, let go. Moving
+   while he's stirring squeaks your shoe on the ice and slides you back a bit. Nothing worse happens. */
+const TIPTOE = { walk: 4.5, nap: [1.6, 3.4], stir: [1.1, 1.9], grace: .3, slip: .3 };   // seconds to cross, how long he sleeps and stirs, the moment you get to stop, how far you slide back
+const tiptoeX = w => Math.round(4 + w * 62);
+function caveTiptoe(ui, d, done){
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let walk = 0, moving = false, stir = false, since = 0, over = false, last = performance.now(), slips = 0, nextAt = 0;
+  const rand = ([a, b]) => a + Math.random() * (b - a);
+  let left = rand(TIPTOE.nap);
+  const draw = () => drawScene(ui, caveSvg({ walk, stir, took: over }), [], () => {});
+  const put = () => { const g = $('#tipreg'); if (g) g.setAttribute('transform', `translate(${tiptoeX(walk)} ${75 - (moving && !still && Math.floor(performance.now() / 160) % 2 ? 1 : 0)})`); };
+  draw();
+  ui.say(d.look);
+  ui.controls(`<button class="btn" id="creep" aria-describedby="creephint">${esc(words('cave.creep'))}</button><p class="muted" id="creephint">${esc(words('cave.hint'))}</p>`);
+  const btn = $('#creep');
+  const go = on => { if (!over) moving = on; btn.classList.toggle('is-held', moving); };
+  btn.onpointerdown = e => { e.preventDefault(); go(true); };
+  btn.onpointerup = btn.onpointerleave = btn.onpointercancel = () => go(false);
+  btn.onkeydown = e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat){ e.preventDefault(); go(true); } };
+  btn.onkeyup = e => { if (e.key === ' ' || e.key === 'Enter') go(false); };
+  btn.onclick = e => e.preventDefault();
+  btn.oncontextmenu = e => e.preventDefault();
+  onKey = e => { if (e.key === ' ' && document.activeElement !== btn && !e.repeat){ go(true); addEventListener('keyup', function up(k){ if (k.key === ' '){ go(false); removeEventListener('keyup', up); } }); } };
+  focus(btn);
+  const win = () => {
+    over = true; moving = false; walk = 1;
+    cancelAnimationFrame(raf);
+    draw();
+    done(words('cave.took'));
+  };
+  window.tiptoeDebug = { win, state: () => ({ walk, stir, slips }) };
+  const frame = now => {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    left -= dt;
+    if (left <= 0){ stir = !stir; since = 0; left = rand(stir ? TIPTOE.stir : TIPTOE.nap); draw(); put(); }
+    since += dt;
+    if (moving){
+      if (stir && since > TIPTOE.grace && now > nextAt){
+        walk = Math.max(0, walk - TIPTOE.slip); slips++; moving = false; btn.classList.remove('is-held');
+        nextAt = now + 900;
+        const lines = wordList('cave.slip');
+        ui.say(lines[(slips - 1) % lines.length]);
+      } else if (!stir || since <= TIPTOE.grace) walk = Math.min(1, walk + dt / TIPTOE.walk);
+      if (walk >= 1) return win();
+    }
+    put();
+    raf = requestAnimationFrame(frame);
+  };
+  raf = requestAnimationFrame(frame);
+}
+DEST.cave.play = caveTiptoe;
+
 
 /* --- Place 3: the roof, with a star shard in a chest in the snow. --- */
 function roofSvg(){

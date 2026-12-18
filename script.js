@@ -438,7 +438,15 @@ look: A gingerbread kitchen, far too quiet for a game show host. The cookie jar 
 # Behind the snowflake rune stone: a real place, so you leave with its star shard.
 title: The Ice Cave
 tease: The portal turns pale blue. Cold air pours out. Far away, something is snoring.
-look: Blue ice in every direction, and a fish frozen mid-swim, looking as surprised as you are. Down the tunnel, a yeti is asleep with a star shard for a night light. You borrow it. He doesn't wake up, but he hugs his pillow a little tighter.
+look: Blue ice everywhere, and a fish frozen mid-swim, as surprised as you are. Down the tunnel, a yeti sleeps with a star shard for a night light.
+# Tiptoeing over to borrow it: the button, the hint under it, and what happens if you move while
+# he's stirring (in turn, then round again). "took" is said once you have it.
+creep: Tiptoe
+hint: Hold to tiptoe. When the snoring stops, freeze.
+slip: Squeak. Your shoe on the ice. He snorts, and you slide back.
+slip: He mumbles something about a goose. You slide back.
+slip: One eye opens. Closes. You slide back anyway.
+took: You borrow the shard. He doesn't wake, but hugs his pillow a little tighter.
 
 [roof]
 # Behind the moon rune stone: a real place, so you leave with its star shard.

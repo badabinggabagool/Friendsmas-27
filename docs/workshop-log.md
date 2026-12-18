@@ -1616,3 +1616,9 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** The ice cave was flat blue boxes. Now the walls are big faceted slabs of ice with bubbles frozen in them, the tunnel goes back in rings lit gold from inside by the shard, the fish is frozen in a clear block still blowing bubbles, the icicles come in every length, mist lies along the floor, and the floor is a cracked mirror holding a faint upside-down yeti and the shard's glow. Warm against cold, so the shard is the first thing you see.
 
 **How to change it.** `caveSvg()` in `index.html`. The place has nothing to tap, so nothing else changed.
+
+## Round 137: tiptoe in the ice cave
+
+**Why.** The real places behind the portal were one look and a free shard. In the ice cave you now have to earn it: hold Tiptoe (or Space) to creep across the ice toward the sleeping yeti, and freeze when the snoring stops. Move while he's stirring and your shoe squeaks, he mumbles, and you slide back a little. Nobody loses; it's just a held breath. You come away holding the shard up, and he hugs his pillow tighter. The cave's look line is shorter now, and the borrowing moved to the end.
+
+**How to change it.** `TIPTOE` and `caveTiptoe()` in `index.html` (crossing time, how long he sleeps and stirs, how far you slide). Words are in `[cave]`: `creep`, `hint`, `slip` (three, in turn) and `took`. A place gets a game of its own by setting `DEST.<place>.play`. `dev/check.js` skips the walk with `tiptoeDebug.win()`.
