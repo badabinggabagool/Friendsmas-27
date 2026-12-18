@@ -360,6 +360,7 @@ input::placeholder{color:#7482b8}
 .twinkle{animation:twinkle 1.6s steps(2) infinite}
 .peek{animation:peek 5s steps(1) infinite}
 .snowfall{animation:snowfall 14s steps(140) infinite}
+.snowfall--slow{animation-duration:36s;animation-timing-function:steps(360)}
 .gust{animation:gust 6s steps(80) infinite}
 @keyframes gust{to{transform:translate(60px,100px)}}
 .prompter{background:#0b0f1e;border:2px solid #3a3f55;padding:.35rem .6rem;margin:0 0 .35rem;color:#e8eef8}
@@ -1062,13 +1063,15 @@ function endingLine(id, n){
   return words('ending.at.' + key);
 }
 
+const ENDING_SNOW = [[3, 3], [10, 6], [17, 2], [5, 12], [14, 15], [19, 10], [2, 18], [9, 18], [7, 62], [26, 9], [23, 81], [18, 83], [2, 78], [26, 54], [24, 53], [23, 6], [21, 56], [11, 1], [27, 82], [15, 32], [4, 78], [10, 78], [20, 29], [22, 67], [4, 12], [12, 96], [9, 95], [25, 4], [24, 87], [16, 10], [5, 58], [22, 19], [8, 69], [1, 22]];   // where the flakes are in the ending's window, over a 100-high strip that slides down
 function endingSvg(o = {}){   // o.outside: the room through the window, before Regis comes in (no Regis, no Joy yet, no card on the chair); o.body: just the drawing, no <svg> around it
   const K = '#1b1e33';
   let s = svgRect(0, 0, 160, 100, '#3a2230');
   for (let x = 0; x < 160; x += 10) s += svgRect(x, 0, 5, 80, '#41283a');   // striped wallpaper
   // the window, with snow outside
   s += svgRect(8, 8, 26, 24, '#ffd166') + svgRect(10, 10, 22, 20, '#1d2a52');
-  [[13, 13], [20, 16], [27, 12], [15, 22], [24, 25], [29, 20], [12, 27], [19, 28]].forEach(([x, y]) => { s += svgRect(x, y, 1, 1, '#f3efe2'); });
+  const flakes = y0 => ENDING_SNOW.map(([x, y]) => svgRect(x, y + y0, 1, 1, '#f3efe2')).join('');   // snow falling past the glass, slowly: the kind you watch from in here
+  s += `<svg x="10" y="10" width="22" height="20" viewBox="0 0 22 20"><g class="snowfall snowfall--slow">${flakes(0)}${flakes(-100)}</g></svg>`;
   s += svgRect(10, 19, 22, 1, '#ffd166') + svgRect(20, 10, 1, 20, '#ffd166');
   // cardboard Regis from The Darkroom, pinned up on the wall between the window and the drawing, still in his party hat
   if (S.darkroom != null && !o.outside) s += `<g transform="rotate(4 38 24)">` + svgSprite(33.5, 22, 1, DK_CUTOUT, DK_REAL) + svgSprite(35.5, 19, 1, DK_HAT, { g: '#e5546a', w: '#ffd166' }) + svgRect(37, 23, 1, 1, '#e5546a') + '</g>';

@@ -2022,3 +2022,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 
 ## Round 228: a blooper at the rope
 - Every Let me think at the Snowman Bouncer now makes the credits' bloopers: "The Snowman Bouncer | one round of Let me think, in the cold".
+
+## Round 229: snow past the glass
+- The friends' window at the ending now has snow falling past it, slowly, instead of eight flakes standing still. The kind you watch from in here. With reduced motion it stays still. `ENDING_SNOW` in index.html.
