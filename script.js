@@ -109,6 +109,8 @@ partyhat: Blue party hat
 partyhat.hint: The rarest hat in an old online game
 ticket: Ticket 9,412
 ticket.hint: From the waiting room behind the portal. Hold on to it
+sock: Lonely sock
+sock.hint: Red, with a white top. A little big for a foot
 
 [previously]
 # PLACEHOLDER. The game opens with it, right after Start: a recap of last year's
@@ -515,7 +517,7 @@ look: A retirement party in an office break room, full of penguins in ties. HAPP
 # Dead end, behind the ring rune stone: the laundromat. One look, then back out to pick another rune.
 title: The Laundromat
 tease: The portal goes mint green. Warm air, a steady hum, and the smell of lavender.
-look: A laundromat at three in the morning. A ghost is trying to fold a fitted sheet. The ghost may be the fitted sheet. One sock tumbles alone in a dryer.
+look: A laundromat at three in the morning. A ghost is trying to fold a fitted sheet. The ghost may be the fitted sheet. One sock tumbles alone in a dryer. You take it. Nobody else will.
 
 [rooftop]
 # The anime dating sim on a rooftop at sunset. The scene itself is in
@@ -1784,6 +1786,8 @@ at.joy.dance: Joy, off shift, snow in her hair. Under the table, her foot keeps 
 at.joy.mitten: She's wearing one red mitten. You give her the other. "So that's where it went."
 # The music box on the shelf, after The First Dance. Tapping it plays the start of the waltz.
 at.musicbox: Joy brought the old music box from your wedding. Not the gold one. It plays your song.
+at.stockings: Six stockings on hooks, and one empty hook with your name on a paper tag.
+at.stockings.sock: The lonely sock from the laundromat hangs on the last hook, under your name. It was a stocking all along.
 at.chart: The seating chart, in Joy's writing. Eight names. Yours is dead center.
 at.photo: The first Friendsmas. Seven of you on one kitchen chair. It broke right after.
 at.cutout: Cardboard you, pinned up on the wall in his party hat. Retired. He did his best.

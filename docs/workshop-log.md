@@ -2107,3 +2107,8 @@ After The Countdown, the tape is on the desk in the vault, next to the candle. T
 ## Round 251: The Card
 
 New room after Ask a Hundred. Regis at ten, a box of crayons, a red card for the class party. You draw whatever you like on the front, with the pointer or the keys. Fold it: inside, in his best letters, TO EVERYBODY. Your drawing comes back at the very end, in the credits' album: "Card art by you, age ten."
+
+
+## Round 252: the lonely sock
+
+The Laundromat was a dead end with nothing to keep. Now you leave with its lonely sock (red, white top). In the ending, seven hooks hang under the shelf: six stockings, and one hook with his name on a tag. With the sock, it hangs there. "It was a stocking all along."

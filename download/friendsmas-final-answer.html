@@ -790,6 +790,8 @@ partyhat: Blue party hat
 partyhat.hint: The rarest hat in an old online game
 ticket: Ticket 9,412
 ticket.hint: From the waiting room behind the portal. Hold on to it
+sock: Lonely sock
+sock.hint: Red, with a white top. A little big for a foot
 
 [previously]
 # PLACEHOLDER. The game opens with it, right after Start: a recap of last year's
@@ -1196,7 +1198,7 @@ look: A retirement party in an office break room, full of penguins in ties. HAPP
 # Dead end, behind the ring rune stone: the laundromat. One look, then back out to pick another rune.
 title: The Laundromat
 tease: The portal goes mint green. Warm air, a steady hum, and the smell of lavender.
-look: A laundromat at three in the morning. A ghost is trying to fold a fitted sheet. The ghost may be the fitted sheet. One sock tumbles alone in a dryer.
+look: A laundromat at three in the morning. A ghost is trying to fold a fitted sheet. The ghost may be the fitted sheet. One sock tumbles alone in a dryer. You take it. Nobody else will.
 
 [rooftop]
 # The anime dating sim on a rooftop at sunset. The scene itself is in
@@ -2465,6 +2467,8 @@ at.joy.dance: Joy, off shift, snow in her hair. Under the table, her foot keeps 
 at.joy.mitten: She's wearing one red mitten. You give her the other. "So that's where it went."
 # The music box on the shelf, after The First Dance. Tapping it plays the start of the waltz.
 at.musicbox: Joy brought the old music box from your wedding. Not the gold one. It plays your song.
+at.stockings: Six stockings on hooks, and one empty hook with your name on a paper tag.
+at.stockings.sock: The lonely sock from the laundromat hangs on the last hook, under your name. It was a stocking all along.
 at.chart: The seating chart, in Joy's writing. Eight names. Yours is dead center.
 at.photo: The first Friendsmas. Seven of you on one kitchen chair. It broke right after.
 at.cutout: Cardboard you, pinned up on the wall in his party hat. Retired. He did his best.
@@ -2848,6 +2852,7 @@ const HEART = ['.rr.rr.','rrrrrrr','rrrrrrr','.rrrrr.','..rrr..','...r...'];
 const KEY = ['.yyy.....','y...yyyyy','y...y.y.y','.yyy.....'];
 const BELL = ['...k...','..yyy..','.ywyyy.','.ywyyy.','.yyyyy.','yyyyyyy','...o...'];
 const MITTEN = ['..rrrr.','.rrrrrr','.rrrrrr','rrrrrrr','rrrrrrr','.rrrrrr','.wwwwww','.wwwwww'];
+const SOCK = ['.wwww', '.wwww', '.rrrr', '.rrrr', '.rrrr', 'rrrrr', 'rrrrr', 'rrrr.'];   // the lonely sock from the Laundromat: a stocking, really
 const TICKET = ['wwwwwwwww','wrrwkkkkw','wwwwwwwww','wrrwkkwkw','wwwwwwwww'];   // a paper ticket from the Waiting Room
 const PRIZE = ['yyyyyyyyyyyy','ycyyyyyyyycy','yyccyyyyccyy','yyyyccccyyyy','yyyyyrryyyyy','yyyyyrryyyyy','yyyyyyyyyyyy','cccccccccccc'];   // the gold GRAND PRIZE envelope, with a red seal
 /* A puff of grey smoke: what Regis faded into at the end of last year's game. */
@@ -2933,7 +2938,8 @@ const ITEMS = {
   memory: { name: words('items.memory'), hint: words('items.memory.hint'), rows: SPARK },
   monkey: { name: words('items.monkey'), hint: words('items.monkey.hint'), rows: MONKEY },
   partyhat: { name: words('items.partyhat'), hint: words('items.partyhat.hint'), rows: PARTY_HAT },
-  ticket: { name: words('items.ticket'), hint: words('items.ticket.hint'), rows: TICKET }
+  ticket: { name: words('items.ticket'), hint: words('items.ticket.hint'), rows: TICKET },
+  sock:   { name: words('items.sock'), hint: words('items.sock.hint'), rows: SOCK }
 };
 
 function spriteCells(rows, pal){
@@ -3157,6 +3163,7 @@ function endingHots(){
       { id: 'pie',     label: 'Pie',                    l: 52.5,  t: 46, w: 8,     h: 8 },
       { id: 'chair',   label: 'Your chair, with the place card', l: 8.5, t: 56, w: 8.5, h: 12 }])
     .concat(S.dance != null ? [{ id: 'musicbox', label: 'Music box', l: 60, t: 16, w: 5, h: 12 }] : [])   // after The First Dance
+    .concat([{ id: 'stockings', label: 'Stockings under the shelf', l: 66.5, t: 31, w: 12, h: 4 }])
     .concat(S.seating != null ? [{ id: 'chart', label: 'Seating chart', l: 80.5, t: 8, w: 4.5, h: 10 }] : [])   // after The Seating Chart
     .concat(S.chairs != null ? [{ id: 'photo', label: 'Snapshot', l: 73, t: 4, w: 8, h: 11 }] : [])   // after The First Friendsmas
     .concat(S.darkroom != null ? [{ id: 'cutout', label: 'Cardboard Regis', l: 21, t: 18, w: 5.5, h: 18 }] : [])   // after The Darkroom
@@ -3176,6 +3183,7 @@ function endingLine(id, n){
   if (id === 'friend'){ const list = wordList('ending.at.friends'); return list[n % list.length]; }
   if (id === 'chair' && S.speech) return words('ending.at.chair.' + (S.speechPoem ? 'poem' : 'speech'), { speech: esc(S.speech) });   // the speech he cut down in The Speech
   if (id === 'joy' && S.mittenBack) return words('ending.at.' + key) + ' ' + words('ending.at.joy.mitten');   // the lucky mitten was hers
+  if (id === 'stockings') return S.items.includes('sock') ? words('ending.at.stockings.sock') : words('ending.at.stockings');   // the lonely sock from the Laundromat was his stocking
   if (id === 'pie' && S.coinPie) return words('ending.at.pie.coin');   // the lucky coin, baked in
   if (id === 'chair' && S.machine != null) return words('ending.at.chair.saved');   // "We're still saving you a seat," from The Answering Machine
   if (id === 'shelf' && (S.survey != null || S.shadows)) return [words('ending.at.' + key)].concat(S.survey != null ? [words('ending.at.shelf.brush')] : [], S.shadows ? [words('ending.at.shelf.bear')] : []).join(' ');   // the hairbrush from Ask a Hundred, the bear from The Shadow Show
@@ -3235,6 +3243,14 @@ function endingSvg(o = {}){   // o.outside: the room through the window, before 
   if (S.seating != null){   // after The Seating Chart: this year's chart, pinned by the door, in Joy's writing; eight names, and the purple one in the middle is his
     s += svgRect(129.5, 9, 5.5, 8, '#f3efe2') + svgRect(131.7, 8.4, 1, 1, '#5b8def');
     for (let i = 0; i < 8; i++) s += svgRect(130.3, 10.2 + i * .8, i === 4 ? 3.6 : 2.4 + (i * 7 % 3) * .5, .4, i === 4 ? '#6a4c9c' : '#8d93ad');
+  }
+  // stockings on hooks under the shelf, one for each friend and one more hook with a name tag; after the Laundromat, the lonely sock hangs on it
+  for (let i = 0; i < 7; i++){
+    const x = 108.4 + i * 2.4;
+    s += svgRect(x + .6, 28, .5, 1, '#c9a06a');
+    if (i < 6) s += svgRect(x, 29, 1.6, 1, '#f3efe2') + svgRect(x, 30, 1.6, 3, ['#5b8def', '#52b788', '#e5546a', '#ffd166', '#a9bfe6', '#b28dff'][i]) + svgRect(x - .6, 32, 1, 1.2, ['#5b8def', '#52b788', '#e5546a', '#ffd166', '#a9bfe6', '#b28dff'][i]);
+    else if (S.items.includes('sock')) s += svgRect(x, 29, 1.6, 1, '#f3efe2') + svgRect(x, 30, 1.6, 3, '#e5546a') + svgRect(x - .6, 32, 1, 1.2, '#e5546a');
+    else s += svgRect(x + .1, 29.2, 1.4, .9, '#f3efe2');   // an empty hook with a paper tag
   }
   if (S.survey != null) s += svgRect(115, 19, 3, 3, '#3a2a20') + svgRect(115, 19, 3, 1, '#c98b3a') + svgRect(116, 22, 1, 4, '#c98b3a');   // the hairbrush from Ask a Hundred, handle down, in case anyone needs a microphone
   // the Christmas Spirit, standing in the doorway; after a while at the table he slips away, and leaves his plate on the step
@@ -8734,7 +8750,7 @@ Object.assign(DEST, {
   },
 
   laundro: {
-    dead: true, rune: 'Ring rune stone', x: 132, y: 70,
+    dead: true, item: 'sock', rune: 'Ring rune stone', x: 132, y: 70,   // you leave with the lonely sock, and it turns up at the friends' house
     glyph: ['.xxx.', 'x...x', 'x.x.x', 'x...x', '.xxx.'], colors: ['#2f7d68', '#7fe0c0', '#dffaf0'],
     svg: () => {
       let s = svgRect(0, 0, 160, 60, '#9ed3c0');
