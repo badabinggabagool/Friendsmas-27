@@ -965,6 +965,28 @@ end.bad: The floor manager takes the signs back, one at a time. "Never mind Mont
 # Always last.
 farewell: Monty claps you on the shoulder on his way past. "You've got a face for this, kid. Somebody ought to put it on camera."
 
+[chairs]
+# Between The Warm-Up and Five Minutes to Air: Regis at twenty throws the first Friendsmas in his
+# apartment, and they play musical chairs. "got" then "out" when a friend is left standing; "gave"
+# when the friends beat him to every chair and one gives up a seat. After CHAIRS.rounds in
+# index.html, one chair and "pile".
+kind: A memory
+title: The First Friendsmas
+story: Twenty. Your apartment, six friends, six chairs. You put the record on.
+start: Drop the needle
+sit: Sit!
+keys: When the music stops, sit: tap, or press Space.
+early: Too soon. Everybody laughs. Keep walking.
+got: You got a chair.
+out: Somebody's out. They cheer from the couch.
+gave: No chairs left. Somebody stands up: "Sit. You're the host."
+round: The record goes back on. One less chair.
+again: Next round
+lastgo: Last round
+pile: One chair left. Everybody piles on anyway. Nobody's out at Friendsmas. That was the rule. You made it up.
+picture: A small apartment at Christmas: string lights, a little tree, snow at the window, a record player on a milk crate, a couch, and a row of kitchen chairs with Regis at twenty and six friends walking round them
+picture.done: Seven people piled onto one kitchen chair in a small apartment, grinning, as a camera flash goes off
+
 [cuecards]
 # Right before The Pilot: Regis at twenty-two, five minutes before his very first show, drops the
 # six index cards with his opening on them down the church basement's stairs. Put them back in

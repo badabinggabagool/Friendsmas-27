@@ -2067,3 +2067,8 @@ After The Countdown, the credits thank the DJ if any of his talking got on your 
 
 ## Round 243: the toys react
 In The Shadow Show, a half-and-half shadow now gets a different shrug from the front row each time, so the room never repeats itself.
+
+
+## Round 244: The First Friendsmas
+
+New room after The Warm-Up. Regis at twenty, his first apartment, six friends, six chairs and a record. Musical chairs: sit when the music stops. A friend goes to the couch each round, and if you're too slow somebody gives you their chair. The last round is one chair with everybody piled on it and a camera flash. Nobody's out at Friendsmas.

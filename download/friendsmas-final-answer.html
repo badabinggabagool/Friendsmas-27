@@ -540,6 +540,9 @@ input::placeholder{color:#7482b8}
 @keyframes snore{0%{opacity:0;transform:translate(0,0)}15%,80%{opacity:1}100%{opacity:0;transform:translate(9px,-20px)}}
 .jingle{animation:jingle .12s steps(2) 5}
 .toyhop{animation:toyhop .5s steps(2) 3}
+.camflash{animation:camflash .7s ease-out forwards}
+@keyframes camflash{from{opacity:.95}to{opacity:0}}
+@media (prefers-reduced-motion:reduce){.camflash{animation:none;opacity:.35}}
 @keyframes toyhop{50%{transform:translateY(-2px)}}
 .sleighpass{animation:sleighpass 3.4s linear forwards}
 @keyframes sleighpass{from{transform:translateX(90px)}to{transform:translateX(-110px)}}
@@ -1639,6 +1642,28 @@ end.bad: The floor manager takes the signs back, one at a time. "Never mind Mont
 # Always last.
 farewell: Monty claps you on the shoulder on his way past. "You've got a face for this, kid. Somebody ought to put it on camera."
 
+[chairs]
+# Between The Warm-Up and Five Minutes to Air: Regis at twenty throws the first Friendsmas in his
+# apartment, and they play musical chairs. "got" then "out" when a friend is left standing; "gave"
+# when the friends beat him to every chair and one gives up a seat. After CHAIRS.rounds in
+# index.html, one chair and "pile".
+kind: A memory
+title: The First Friendsmas
+story: Twenty. Your apartment, six friends, six chairs. You put the record on.
+start: Drop the needle
+sit: Sit!
+keys: When the music stops, sit: tap, or press Space.
+early: Too soon. Everybody laughs. Keep walking.
+got: You got a chair.
+out: Somebody's out. They cheer from the couch.
+gave: No chairs left. Somebody stands up: "Sit. You're the host."
+round: The record goes back on. One less chair.
+again: Next round
+lastgo: Last round
+pile: One chair left. Everybody piles on anyway. Nobody's out at Friendsmas. That was the rule. You made it up.
+picture: A small apartment at Christmas: string lights, a little tree, snow at the window, a record player on a milk crate, a couch, and a row of kitchen chairs with Regis at twenty and six friends walking round them
+picture.done: Seven people piled onto one kitchen chair in a small apartment, grinning, as a camera flash goes off
+
 [cuecards]
 # Right before The Pilot: Regis at twenty-two, five minutes before his very first show, drops the
 # six index cards with his opening on them down the church basement's stairs. Put them back in
@@ -2737,6 +2762,7 @@ const ROOMS = [
   { id: 'mmo',          type: 'mmo' },           // FriendScape: a memory from his teens, one cracker and one newbie
   { id: 'mixtape',      type: 'mixtape' },       // at sixteen, taping the radio countdown: the songs, not the DJ
   { id: 'warmup',       type: 'cue' },           // at nineteen, the kid with the signs at Monty Silver's show
+  { id: 'chairs',       type: 'chairs' },        // at twenty, the first Friendsmas: musical chairs in his apartment
   { id: 'cuecards',     type: 'cards' },         // five minutes before The Pilot: his opening, dropped down the basement stairs
   { id: 'pilot',        type: 'wheel' },         // the first night of his first show, at twenty-two: a pizza-box prize wheel
   { id: 'dance',        type: 'dance' },         // his wedding night, after the band went home: a music-box waltz with Joy
@@ -2897,7 +2923,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -2963,7 +2989,7 @@ function show(){
 }
 function newRun(){
   forgetRun();
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, debug: !!S.debug };
   show();
 }
 
@@ -4874,6 +4900,205 @@ function pilotWheel(angle){
   for (let i = 0; i < n; i++){ const [px, py] = xy(i * step + step / 2, r - 1.5); s += `<circle cx="${px}" cy="${py}" r=".9" fill="#f3efe2"/>`; }   // the pegs
   return s + `<circle cx="${x}" cy="${y}" r="3.2" fill="#8d93ad"/><circle cx="${x}" cy="${y}" r="1.4" fill="#f3efe2"/></g>`;
 }
+/* --- The First Friendsmas: between The Warm-Up and Five Minutes to Air, Regis at twenty throws the
+   first one, in his apartment: musical chairs, seven people, six chairs. He walks round with the
+   friends while the record plays; when it stops, sit (Sit or Space). Too soon gets "early". Whoever
+   is slowest is out, but it's never him: if the friends beat him to every chair, one stands up and
+   gives him theirs ("gave"). CHAIRS.rounds is the chairs in each round; then one chair and
+   everybody piles on ("pile"), and a flash goes off. The looks are the friends' from the ending
+   table (CHAIR_FOLK). S.chairs: how many times he sat in time. --- */
+const CHAIRS = { rounds: [6, 5, 4], walk: [3.2, 5.6], speed: .085, grab: [.32, .5], wait: 3, gap: 12, cy: 70 };
+const CHAIR_FOLK = [['#3a2a20', '#f0c3a0', '#6a4c9c', true], ['#2a1a12', '#e0b089', '#5b8def'], ['#c98b3a', '#f0c3a0', '#52b788'], ['#1b1e33', '#9a6a48', '#e5546a'],
+  ['#7a4d2c', '#f0c3a0', '#ffd166'], ['#4a2a1a', '#c58a62', '#a9bfe6'], ['#e9d6a8', '#f0c3a0', '#b28dff']];   // Regis first, in his one good jacket and a gold tie
+function chairsBack(){
+  let s = svgRect(0, 0, 160, 100, '#2a2236') + svgRect(0, 58, 160, 42, '#4a3426');
+  for (let x = 0; x < 160; x += 10) s += svgRect(x, 58, 1, 42, '#3e2b20');
+  s += svgRect(0, 58, 160, 1, '#1b1420');
+  // a window with snow, string lights, a little tree, and the record player on a milk crate
+  s += svgRect(108, 10, 26, 22, '#121a33') + svgRect(108, 20.5, 26, 1, '#3a3148') + svgRect(120.5, 10, 1, 22, '#3a3148');
+  s += [[111, 13], [116, 17], [125, 12], [130, 18], [113, 26], [127, 27]].map(([x, y]) => svgRect(x, y, 1, 1, '#f3efe2', .7)).join('');
+  s += '<g class="twinkle">' + Array.from({ length: 15 }, (_, i) => svgRect(4 + i * 10.5, 7 + Math.round(Math.sin(i * 1.1) * 2 + 2), 1.5, 1.5, ['#e5546a', '#ffd166', '#7fd0e8'][i % 3])).join('') + '</g>';
+  s += `<polyline points="${Array.from({ length: 16 }, (_, i) => `${4 + i * 10.5},${7.5 + Math.round(Math.sin(i * 1.1) * 2 + 2)}`).join(' ')}" fill="none" stroke="#1b1420" stroke-width=".5"/>`;
+  s += `<polygon points="146,24 154,56 138,56" fill="#2e5a3a"/>` + svgRect(145, 56, 2, 3, '#3a2412') + svgRect(145, 22, 2, 2, '#ffd166');
+  s += svgRect(6, 46, 18, 12, '#3d6cf0') + svgRect(7, 47, 16, 10, '#2b4fb8') + svgRect(5, 42, 20, 4, '#5a3a24') + `<ellipse cx="14" cy="42" rx="7" ry="1.6" fill="#1b1e33"/>` + svgRect(13.5, 41.4, 1, .6, '#e5546a') + svgRect(20, 38, 1, 4, '#8d93ad') + svgRect(17, 38, 4, .6, '#8d93ad');
+  return s;
+}
+const chairSpot = (n, j) => ({ x: 80 + (j - (n - 1) / 2) * CHAIRS.gap, y: CHAIRS.cy });
+function chairSvg(x, y, flip){   // a kitchen chair, side on, facing left or right
+  const b = flip ? x + 3 : x - 4;
+  return svgRect(x - 4, y - 1, 8, 2, '#8a5a34') + svgRect(b, y - 9, 1.5, 9, '#6b4a2e') + svgRect(x - 3.5, y + 1, 1, 6, '#5a3a24') + svgRect(x + 2.5, y + 1, 1, 6, '#5a3a24');
+}
+function chairPerson(i, x, y, sitting, dim){
+  const [hair, skin, top, host] = CHAIR_FOLK[i], K = '#1b1e33', h = sitting ? 4 : 0;
+  let s = svgRect(x - 3, y - 15 + h, 6, 8, top) + svgRect(x - 2.5, y - 21 + h, 5, 6, skin) + svgRect(x - 2.5, y - 22 + h, 5, 2, hair) + svgRect(x - 1.5, y - 19 + h, 1, 1, K) + svgRect(x + .5, y - 19 + h, 1, 1, K);
+  if (host) s += svgRect(x - .5, y - 14 + h, 1, 4, '#ffd166');
+  s += sitting ? svgRect(x - 3, y - 7 + h, 6, 2, '#2a2236') : svgRect(x - 2.5, y - 7, 2, 7, '#2a2236') + svgRect(x + .5, y - 7, 2, 7, '#2a2236');
+  return dim ? `<g opacity=".55">${s}</g>` : s;
+}
+function chairsSvg(done){
+  return svgScene(done ? words('chairs.picture.done') : words('chairs.picture'), chairsBack() + '<g id="chdyn"></g>');
+}
+function chairsSound(){   // a record on a cheap player: a bouncy original tune, crackle, the needle dragged off when the music stops,
+                          // a thump for every seat taken, the couch cheering, and the flash
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .3; out.connect(ac.destination);
+  const rec = ac.createGain(); rec.gain.value = 0; rec.connect(out);
+  const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+  const tone = (type, f, t, len, vol, to = rec) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g); g.connect(to); o.start(t); o.stop(t + len + .05); };
+  const noise = (t, len, vol, f, q, shape) => { const n = Math.ceil(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * shape(i / n); const src = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(); src.buffer = b; fl.type = 'bandpass'; fl.frequency.value = f; fl.Q.value = q; g.gain.value = vol; src.connect(fl); fl.connect(g); g.connect(out); src.start(t); };
+  // the tune: an oompah on a party record. [midi, beats]; the bass walks root and fifth under it
+  const TUNE = [[67, 1], [72, 1], [71, .5], [72, .5], [74, 1], [76, 1], [74, 1], [72, 2], [69, 1], [71, 1], [72, .5], [71, .5], [69, 1], [67, 2]];
+  let next = 0, playing = false;
+  const sched = () => {
+    if (!playing) return;
+    const beat = .22;
+    while (next < ac.currentTime + .6){
+      let at = next;
+      TUNE.forEach(([m, b], i) => { tone('triangle', mtof(m), at, b * beat * .9, .1); if (i % 2 === 0) tone('sine', mtof(i % 4 ? 43 : 48), at, beat * .8, .14); at += b * beat; });
+      next = at;
+    }
+    timer = setTimeout(sched, 200);
+  };
+  let timer = 0;
+  return {
+    play: () => { playing = true; next = ac.currentTime + .08; rec.gain.cancelScheduledValues(ac.currentTime); rec.gain.setValueAtTime(1, ac.currentTime); sched(); noise(ac.currentTime, .08, .15, 3000, 1, x => 1 - x); },
+    stop: () => {   // the needle dragged across the record, and the room goes quiet
+      playing = false; clearTimeout(timer);
+      const t = ac.currentTime; rec.gain.cancelScheduledValues(t); rec.gain.setValueAtTime(1, t); rec.gain.linearRampToValueAtTime(0, t + .12);
+      const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(900, t); o.frequency.exponentialRampToValueAtTime(80, t + .3); g.gain.setValueAtTime(.06, t); g.gain.exponentialRampToValueAtTime(.001, t + .32); o.connect(g); g.connect(out); o.start(t); o.stop(t + .35);
+    },
+    sit: () => tone('sine', 90, ac.currentTime + .01, .12, .25, out),
+    cheer: big => noise(ac.currentTime + .02, big ? 1.6 : .9, big ? .5 : .3, 1400, .6, x => Math.sin(Math.PI * x) * (1 + .4 * Math.sin(x * 60))),
+    flash: () => { const t = ac.currentTime + .01; tone('square', 3200, t, .06, .05, out); noise(t + .03, .25, .2, 5000, .7, x => 1 - x); },
+    close: () => { playing = false; clearTimeout(timer); try { ac.close(); } catch (e) {} }
+  };
+}
+GAMES.chairs = (t, ui) => {
+  const st = { round: 0, phase: 'intro', people: [0, 1, 2, 3, 4, 5, 6], out: [], seat: {}, moving: {}, t0: 0, stopAt: 0, sat: 0, early: 0, flash: false };
+  let snd = null, last = 0, T = 0;
+  ui.scene(`<div class="roombox"><div class="roomwrap pixel">${chairsSvg(false)}</div></div>`);
+  const n = () => st.phase === 'pile' || st.phase === 'end' ? 1 : CHAIRS.rounds[st.round];
+  const track = (k, of) => {   // where walker k of `of` is on the loop round the chairs: across the front, back along the back
+    const p = ((T * CHAIRS.speed + k / of) % 1 + 1) % 1, rx = n() * CHAIRS.gap / 2 + 8, a = p * Math.PI * 2;
+    return { x: 80 + Math.cos(a) * rx, y: CHAIRS.cy + 7 + Math.sin(a) * 7, back: Math.sin(a) < 0 };
+  };
+  const draw = () => {
+    const el = $('#chdyn'); if (!el) return;
+    const N = n(), back = [], front = [];
+    let s = '';
+    // the friends who are out, on the couch, cheering
+    s += svgRect(126, 74, 32, 8, '#7a3a4a') + svgRect(126, 70, 32, 4, '#8a4858') + svgRect(125, 70, 2, 12, '#6a2a3a') + svgRect(157, 70, 2, 12, '#6a2a3a');
+    if (st.phase !== 'pile') st.out.forEach((i, k) => { s += chairPerson(i, 131 + k * 7, 80 - ((st.phase === 'res' || st.phase === 'pile') && Math.floor(T * 4 + k) % 2 ? 1 : 0), true, false); });
+    const walkers = st.people.filter(i => st.seat[i] == null);
+    walkers.forEach((i, k) => {
+      let pos = track(st.people.indexOf(i), st.people.length);
+      const mv = st.moving[i];
+      if (mv){ const a = Math.min(1, (T - mv.t) / .35), c = chairSpot(N, mv.j); pos = { x: mv.x + (c.x - mv.x) * a, y: mv.y + (c.y - mv.y) * a, back: false }; }
+      (pos.back ? back : front).push(chairPerson(i, pos.x, pos.y, false, pos.back));
+    });
+    s += back.join('');
+    for (let j = 0; j < N; j++){ const c = chairSpot(N, j); s += chairSvg(c.x, c.y, j % 2); }
+    Object.entries(st.seat).forEach(([i, j]) => { const c = chairSpot(N, j); s += chairPerson(+i, c.x, c.y, true, false); });
+    if (st.phase === 'pile'){   // everybody on the one chair, stacked and grinning
+      const c = chairSpot(1, 0);
+      [5, 6, 3, 4, 1, 2, 0].forEach((i, k) => { s += chairPerson(i, c.x + [-3, 3, -11, 11, -6, 6, 0][k], c.y - [9, 9, 3, 3, 1, 1, 0][k], k > 3, false); });   // Regis last, in front, on the chair itself
+    }
+    s += front.join('');
+    if (st.flash) s += `<rect class="camflash" x="0" y="0" width="160" height="100" fill="#fff"/>`;
+    el.innerHTML = s;
+  };
+  const frame = now => {
+    const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
+    if (st.phase === 'walk' || st.phase === 'grab' || st.phase === 'res' || st.phase === 'pile') T += st.phase === 'walk' ? dt : dt * (st.phase === 'grab' ? 1 : .5);
+    if (st.phase === 'walk' && T >= st.stopAt) stopMusic();
+    if (st.phase === 'grab') grabTick();
+    draw();
+    raf = requestAnimationFrame(frame);
+  };
+  const free = () => { const N = n(), taken = Object.values(st.seat).concat(Object.values(st.moving).map(m => m.j)); return Array.from({ length: N }, (_, j) => j).filter(j => !taken.includes(j)); };
+  const claim = i => {
+    const f = free(); if (!f.length) return false;
+    const pos = track(st.people.indexOf(i), st.people.length);
+    const j = f.reduce((b, j) => Math.abs(chairSpot(n(), j).x - pos.x) < Math.abs(chairSpot(n(), b).x - pos.x) ? j : b, f[0]);
+    st.moving[i] = { j, x: pos.x, y: pos.y, t: T };
+    later(() => { if (st.moving[i]){ st.seat[i] = st.moving[i].j; delete st.moving[i]; if (snd) snd.sit(); } }, 350);
+    return true;
+  };
+  let grabs = [];
+  const stopMusic = () => {
+    st.phase = 'grab'; st.stopAt = T;
+    if (snd) snd.stop();
+    const [a, b] = CHAIRS.grab;
+    grabs = st.people.filter(i => i !== 0).map((i, k) => ({ i, at: T + a + Math.random() * b + k * .03 })).sort((x, y) => x.at - y.at);
+    buttons();
+  };
+  const grabTick = () => {
+    while (grabs.length && grabs[0].at <= T){ claim(grabs.shift().i); }
+    if (st.seat[0] == null && !st.moving[0] && T - st.stopAt > CHAIRS.wait) sit();   // he'd have sat eventually
+    const standing = st.people.filter(i => st.seat[i] == null && !st.moving[i]);
+    if (!free().length && !Object.keys(st.moving).length && standing.length === 1 && standing[0] !== 0) settle(standing[0]);   // a friend is left standing
+  };
+  let gave = false;
+  const sit = () => {
+    if (st.phase === 'walk'){ st.early++; ui.say(words('chairs.early')); return; }
+    if (st.phase !== 'grab' || st.seat[0] != null || st.moving[0]) return;
+    if (claim(0)){ st.sat++; return; }
+    // every chair's gone: somebody gets up for him
+    const seated = Object.keys(st.seat).map(Number);
+    const giver = seated[Math.floor(Math.random() * seated.length)];
+    st.seat[0] = st.seat[giver]; delete st.seat[giver]; gave = true;
+    if (snd) snd.sit();
+    settle(giver);
+  };
+  const settle = i => {
+    st.phase = 'res';
+    st.out.push(i); st.people = st.people.filter(p => p !== i);
+    if (snd) snd.cheer(false);
+    ui.say(gave ? words('chairs.gave') : words('chairs.got') + ' ' + words('chairs.out'));
+    gave = false;
+    ui.controls(`<button class="btn" id="chnext" type="button">${st.round + 1 < CHAIRS.rounds.length ? words('chairs.again') : words('chairs.lastgo')}</button>`);
+    $('#chnext').onclick = nextRound; focus($('#chnext'));
+  };
+  const nextRound = () => {
+    st.seat = {}; st.moving = {};
+    if (++st.round < CHAIRS.rounds.length){ ui.say(words('chairs.round')); return walk(); }
+    // one chair, and everybody back from the couch
+    st.phase = 'pile'; st.people = []; ui.controls('');
+    if (snd){ snd.play(); later(() => snd.stop(), 1600); }
+    later(() => {
+      st.flash = true; if (snd){ snd.cheer(true); snd.flash(); } buzz([20, 40, 60]);
+      S.chairs = st.sat;
+      later(() => { st.flash = false; draw(); const keep = cleanup; cleanup = null; ui.finish(words('chairs.pile')); cleanup = keep; }, 700);   // the cheer rings on under Continue
+    }, 2000);
+  };
+  const buttons = () => {
+    ui.controls(`<button class="btn" id="chsit" type="button">${words('chairs.sit')}</button><p class="muted">${words('chairs.keys')}</p>`);
+    const b = $('#chsit');
+    b.onpointerdown = e => { e.preventDefault(); sit(); };
+    b.onclick = e => { if (e.detail === 0) sit(); };
+    focus(b);
+  };
+  const walk = () => {
+    st.phase = 'walk';
+    const [a, b] = CHAIRS.walk; st.stopAt = T + a + Math.random() * (b - a);
+    if (snd) snd.play();
+    buttons();
+  };
+  onKey = e => { if ((e.key === ' ' || e.key === 'Enter') && (st.phase === 'walk' || st.phase === 'grab') && !e.repeat){ e.preventDefault(); sit(); } };
+  window.chairsDebug = { get state(){ return Object.assign({}, st, { T }); }, sit, stop: () => { st.stopAt = T; } };
+  draw();
+  ui.say(t.story);
+  ui.controls(`<button class="btn" id="chgo" type="button">${words('chairs.start')}</button>`);
+  $('#chgo').onclick = () => {
+    snd = chairsSound(); if (snd) cleanup = () => snd.close();
+    raf = requestAnimationFrame(frame);
+    walk();
+  };
+  focus($('#chgo'));
+};
 /* --- Cards: Five Minutes to Air, right before The Pilot. Regis at twenty-two drops the six index
    cards with his opening on them down the church basement's stairs. Tap them back into order: the
    right card is read out to the folding chairs with its "read." line in [cuecards], and a card picked

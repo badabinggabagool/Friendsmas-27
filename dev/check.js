@@ -203,6 +203,16 @@ const PLAYERS = {
     }
     await p.keyboard.up(' ');
   },
+  async chairs(g){                                 // The First Friendsmas: stop the record, sit, and go again until everybody piles on
+    const p = g.page;
+    await p.click('#chgo');
+    for (let n = 0; n < 40 && !(await p.$('#next')); n++){
+      if (await p.$('#chnext')){ await p.click('#chnext'); continue; }
+      if (await p.$('#chsit')){ await p.evaluate(() => chairsDebug.stop()); await p.waitForTimeout(150); await p.keyboard.press(' '); }
+      await p.waitForTimeout(500);
+    }
+    await p.waitForSelector('#next', { timeout: 9000 });
+  },
   async shadows(g){                                // The Shadow Show: make each animal the toys ask for, then wait for the sleigh and the lights
     const p = g.page;
     for (let k = 0; k < 3; k++){
