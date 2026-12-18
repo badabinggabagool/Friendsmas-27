@@ -1794,7 +1794,7 @@ function commercialSound(){   // a late-night local TV ad: the set humming on, t
   let ac;
   try { ac = new AC(); } catch (e) { return null; }
   const out = ac.createGain(); out.gain.value = .28; out.connect(ac.destination);
-  const tv = ac.createBiquadFilter(); tv.type = 'bandpass'; tv.frequency.value = 1500; tv.Q.value = .45; tv.connect(out);   // a small TV speaker
+  const speaker = ac.createBiquadFilter(), tv = ac.createGain(); speaker.type = 'bandpass'; speaker.frequency.value = 1500; speaker.Q.value = .45; tv.connect(speaker); speaker.connect(out);   // a small TV speaker; tv is what's on it
   const noise = (t, len, vol, f0, f1, q, shape, to) => {
     const n = Math.ceil(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
     for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * shape(i / n);
@@ -1829,8 +1829,9 @@ function commercialSound(){   // a late-night local TV ad: the set humming on, t
       t += len + (/[.,?!]$/.test(w) ? .2 : .05);
     });
   };
-  let first = true;
-  const off = () => {                                    // the picture collapses to a dot: a falling zip, then the room's quiet
+  let first = true, closed = false;
+  const off = () => {
+    if (closed) return;                                    // the picture collapses to a dot: a falling zip, then the room's quiet
     const t = ac.currentTime + .05;
     tone('sine', 4000, 60, t, .35, .06); hg.gain.setTargetAtTime(0, t + .2, .05);
     const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(70, t + 1); o.frequency.linearRampToValueAtTime(95, t + 2.2);   // a door creaks open
@@ -1841,9 +1842,9 @@ function commercialSound(){   // a late-night local TV ad: the set humming on, t
   return {
     line: text => { const t = ac.currentTime + .05; if (first){ first = false; voice(text, t + jingle(t) + .2); } else voice(text, t); },
     dodge: () => { const t = ac.currentTime + .01; tone('square', 880, 440, t, .08, .05); tone('square', 660, 1320, t + .09, .07, .04); },   // boop: it ducks away
-    skipped: () => { const t = ac.currentTime + .01; noise(t, .4, .35, 3000, 2000, .5, x => 1 - x * .7); off(); },   // cut off mid-word
+    skipped: () => { const t = ac.currentTime + .01; tv.gain.setValueAtTime(0, t); noise(t, .4, .35, 3000, 2000, .5, x => 1 - x * .7); off(); },   // cut off mid-word
     end: () => { const t = ac.currentTime + .05, at = jingle(t, true); setTimeout(off, (at + .3) * 1000); },
-    close: () => { try { ac.close(); } catch (e) {} }
+    close: () => { closed = true; try { ac.close(); } catch (e) {} }
   };
 }
 
