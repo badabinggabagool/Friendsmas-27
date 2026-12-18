@@ -36,8 +36,8 @@
 #  cave, roof, waiting, party, laundro, rooftop, rooftop.scene,
 #  rooftop.festival, rooftop.train, rooftop.pie, triviaroom, commercial,
 #  playroom, survey, mmo, warmup, cuecards, pilot, dance, blizzard, bigboard, rerun,
-#  machine, portal.again, maze, vault, flashback, stash, ledge, greenroom, speech, wings, finale,
-#  ending, credits.
+#  machine, darkroom, portal.again, maze, vault, flashback, stash, ledge, greenroom, speech, wings,
+#  finale, frost, ending, credits.
 # ===========================================================================
 
 [voices]
@@ -1191,6 +1191,28 @@ saved.none: "Message deleted," seven times, in exactly the same voice.
 picture: A dark apartment high above a city at night. An answering machine blinks red on a low table, and a man stands at the window with his back to the room. Along the bottom, the tape is laid out as seven waveforms, getting shorter, all but the last
 picture.done: The same apartment. The red light has stopped blinking
 
+[darkroom]
+# Right after The Answering Machine, the same night. Three prints develop one at a time; pull each
+# when it's clear (the timer has a crayon mark). "caption" is said for each print, in order, then
+# "good", "pale" (pulled too soon) or "dark" (too late). The pictures are drawn by darkSvg() in index.html.
+kind: Develop the prints
+title: The Darkroom
+story: The light on the machine goes out. Another red light comes on. Your bathroom is a darkroom now: three blank prints by the tray, and a note on the mirror in red crayon. DEVELOP ME.
+start: Develop the first one
+pull: Pull it out
+next: Next print
+keys: Pull it when the picture is clear (or press Space). Somebody marked the timer in crayon.
+caption: Friendsmas. Everybody at the table, and a cardboard you in your chair.
+caption: The snowball fight. Cardboard you took one to the chest. Somebody taped his arm back on.
+caption: Last year. Cardboard you, in a party hat, with his own slice of pie.
+good: Sharp as the day it was taken.
+pale: Too soon. Faint as a ghost, but it's you.
+dark: Too long. Mostly shadow, but you'd know that grin anywhere.
+done: Three prints on the line, dripping.
+end: regis.thinks: They brought me anyway. Every year.
+picture: A bathroom turned darkroom under a red safelight: a print coming up in the developer tray, a timer on the wall with a crayon mark, and a line overhead for hanging prints
+picture.done: The same darkroom, three prints hanging on the line: the friends at Friendsmas, each with a cardboard cutout of Regis in his place
+
 [portal.again]
 # Back in the portal room. Anything not given here comes from [portal].
 story: Back in the portal room, with one socket left to fill. Pick a rune you have not tried yet.
@@ -1587,6 +1609,7 @@ at.joy.dance: Joy, off shift, snow in her hair. Under the table, her foot keeps 
 at.joy.mitten: She's wearing one red mitten. You give her the other. "So that's where it went."
 # The music box on the shelf, after The First Dance. Tapping it plays the start of the waltz.
 at.musicbox: Joy brought the old music box from your wedding. Not the gold one. It plays your song.
+at.cutout: Cardboard you, pinned up on the wall in his party hat. Retired. He did his best.
 # Whoever came along.
 at.cat: The cat has decided the table is also a chair. Nobody argues.
 at.pigeon: The pigeon deals a hand to anyone who'll sit still. Tonight the stakes are pie.
@@ -1666,6 +1689,7 @@ musicbox: A music box | one waltz, wound by hand
 card: One index card | cut to fit
 # Only after The Answering Machine.
 machine: The answering machine | for taking every message
+darkroom: Cardboard Regis | for filling in
 # Always: the prizes on the Big Board.
 prizes: Prizes on the Big Board | paid for in full
 audience: The studio audience | everyone you met tonight

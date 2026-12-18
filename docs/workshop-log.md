@@ -1532,3 +1532,9 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** The hub you see twice was the flattest picture in the game. Now the ring is cut stone with runes that take the portal's color when you tune it, specks turn inside it, its light spills across new flagstones, the torch warms its patch of wall, and the vault door has rivets, hinges and a wheel. The edges fall away into the dark. Hotspots are unchanged.
 
 **How to change it.** `hubSvg()` in `index.html`.
+
+## Round 123: new room, The Darkroom
+
+**Why.** Right after The Answering Machine, the same night. The machine's red light goes out and a safelight comes on: his bathroom is a darkroom, and three blank prints wait by the tray. Each one comes up in the developer on its own, and you pull it out when it's clear (someone marked the timer in red crayon). They're the friends' Friendsmas photos from the years he missed, and in every one there's a cardboard Regis in his chair: at the table, hit by a snowball with his arm taped back on, and last year in a party hat with his own slice of pie. Too soon and a print stays ghostly, too late and it goes dark, but every one gets hung on the line. Then, through The Window, cardboard Regis has his chair; at the ending he's pinned to the wall in his party hat, retired, with a line of his own and a credit.
+
+**How to change it.** `GAMES.darkroom`, `darkSvg()` and `darkPhoto()` in `index.html` (timing in `DARK`); words in `[darkroom]` in `script.js`. `S.darkroom` is how many prints came out clear.

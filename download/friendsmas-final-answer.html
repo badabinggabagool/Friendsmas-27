@@ -656,8 +656,8 @@ span.mmo__slot{cursor:default}
 #  cave, roof, waiting, party, laundro, rooftop, rooftop.scene,
 #  rooftop.festival, rooftop.train, rooftop.pie, triviaroom, commercial,
 #  playroom, survey, mmo, warmup, cuecards, pilot, dance, blizzard, bigboard, rerun,
-#  machine, portal.again, maze, vault, flashback, stash, ledge, greenroom, speech, wings, finale,
-#  ending, credits.
+#  machine, darkroom, portal.again, maze, vault, flashback, stash, ledge, greenroom, speech, wings,
+#  finale, frost, ending, credits.
 # ===========================================================================
 
 [voices]
@@ -1811,6 +1811,28 @@ saved.none: "Message deleted," seven times, in exactly the same voice.
 picture: A dark apartment high above a city at night. An answering machine blinks red on a low table, and a man stands at the window with his back to the room. Along the bottom, the tape is laid out as seven waveforms, getting shorter, all but the last
 picture.done: The same apartment. The red light has stopped blinking
 
+[darkroom]
+# Right after The Answering Machine, the same night. Three prints develop one at a time; pull each
+# when it's clear (the timer has a crayon mark). "caption" is said for each print, in order, then
+# "good", "pale" (pulled too soon) or "dark" (too late). The pictures are drawn by darkSvg() in index.html.
+kind: Develop the prints
+title: The Darkroom
+story: The light on the machine goes out. Another red light comes on. Your bathroom is a darkroom now: three blank prints by the tray, and a note on the mirror in red crayon. DEVELOP ME.
+start: Develop the first one
+pull: Pull it out
+next: Next print
+keys: Pull it when the picture is clear (or press Space). Somebody marked the timer in crayon.
+caption: Friendsmas. Everybody at the table, and a cardboard you in your chair.
+caption: The snowball fight. Cardboard you took one to the chest. Somebody taped his arm back on.
+caption: Last year. Cardboard you, in a party hat, with his own slice of pie.
+good: Sharp as the day it was taken.
+pale: Too soon. Faint as a ghost, but it's you.
+dark: Too long. Mostly shadow, but you'd know that grin anywhere.
+done: Three prints on the line, dripping.
+end: regis.thinks: They brought me anyway. Every year.
+picture: A bathroom turned darkroom under a red safelight: a print coming up in the developer tray, a timer on the wall with a crayon mark, and a line overhead for hanging prints
+picture.done: The same darkroom, three prints hanging on the line: the friends at Friendsmas, each with a cardboard cutout of Regis in his place
+
 [portal.again]
 # Back in the portal room. Anything not given here comes from [portal].
 story: Back in the portal room, with one socket left to fill. Pick a rune you have not tried yet.
@@ -2207,6 +2229,7 @@ at.joy.dance: Joy, off shift, snow in her hair. Under the table, her foot keeps 
 at.joy.mitten: She's wearing one red mitten. You give her the other. "So that's where it went."
 # The music box on the shelf, after The First Dance. Tapping it plays the start of the waltz.
 at.musicbox: Joy brought the old music box from your wedding. Not the gold one. It plays your song.
+at.cutout: Cardboard you, pinned up on the wall in his party hat. Retired. He did his best.
 # Whoever came along.
 at.cat: The cat has decided the table is also a chair. Nobody argues.
 at.pigeon: The pigeon deals a hand to anyone who'll sit still. Tonight the stakes are pie.
@@ -2286,6 +2309,7 @@ musicbox: A music box | one waltz, wound by hand
 card: One index card | cut to fit
 # Only after The Answering Machine.
 machine: The answering machine | for taking every message
+darkroom: Cardboard Regis | for filling in
 # Always: the prizes on the Big Board.
 prizes: Prizes on the Big Board | paid for in full
 audience: The studio audience | everyone you met tonight
@@ -2474,6 +2498,7 @@ const ROOMS = [
   { id: 'bigboard',     type: 'match' },         // the thousandth show: six prizes on a board, and what each one cost
   { id: 'rerun',        type: 'diff' },          // the first show and the thousandth, side by side: what changed
   { id: 'machine',      type: 'machine' },       // home that night: seven messages from the friends, one a year, getting shorter
+  { id: 'darkroom',     type: 'darkroom' },      // the same night: three Friendsmas photos come up in the tray, each with a cardboard Regis
   { id: 'portal.again', type: 'portal' },
   { id: 'maze',         type: 'maze' },
   { id: 'vault',        type: 'vault' },
@@ -2626,7 +2651,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, route: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, route: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -2673,7 +2698,7 @@ function show(){
   screenFor(S.phase)();
 }
 function newRun(){
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, route: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, route: null, debug: !!S.debug };
   show();
 }
 
@@ -2747,6 +2772,7 @@ function endingHots(){
       { id: 'pie',     label: 'Pie',                    l: 52.5,  t: 46, w: 8,     h: 8 },
       { id: 'chair',   label: 'Your chair, with the place card', l: 8.5, t: 56, w: 8.5, h: 12 }])
     .concat(S.dance != null ? [{ id: 'musicbox', label: 'Music box', l: 60, t: 16, w: 5, h: 12 }] : [])   // after The First Dance
+    .concat(S.darkroom != null ? [{ id: 'cutout', label: 'Cardboard Regis', l: 21, t: 18, w: 5.5, h: 18 }] : [])   // after The Darkroom
     .concat(S.buddy ? [{ id: 'buddy', label: S.buddy === 'cat' ? 'The cat' : 'The pigeon', l: 16, t: 46, w: 5, h: 8 }] : []);
 }
 function endingLine(id, n){
@@ -2776,6 +2802,8 @@ function endingSvg(o = {}){   // o.outside: the room through the window, before 
   s += svgRect(8, 8, 26, 24, '#ffd166') + svgRect(10, 10, 22, 20, '#1d2a52');
   [[13, 13], [20, 16], [27, 12], [15, 22], [24, 25], [29, 20], [12, 27], [19, 28]].forEach(([x, y]) => { s += svgRect(x, y, 1, 1, '#f3efe2'); });
   s += svgRect(10, 19, 22, 1, '#ffd166') + svgRect(20, 10, 1, 20, '#ffd166');
+  // cardboard Regis from The Darkroom, pinned up on the wall between the window and the drawing, still in his party hat
+  if (S.darkroom != null && !o.outside) s += `<g transform="rotate(4 38 24)">` + svgSprite(33.5, 22, 1, DK_CUTOUT, DK_REAL) + svgSprite(35.5, 19, 1, DK_HAT, { g: '#e5546a', w: '#ffd166' }) + svgRect(37, 23, 1, 1, '#e5546a') + '</g>';
   // a wreath, and a string of lights across the top
   s += svgDisc(80, 16, 7, '#2f6b45') + svgDisc(80, 16, 4, '#3a2230') + svgRect(77, 22, 6, 2, '#e5546a');
   for (let x = 4, i = 0; x < 160; x += 9, i++) s += svgRect(x, 3 + (i % 2), 2, 2, ['#e5546a', '#ffd166', '#5b8def', '#52b788'][i % 4]);
@@ -2831,12 +2859,12 @@ function endingSvg(o = {}){   // o.outside: the room through the window, before 
   // the floor, the pulled-out chair at the near end with the place card on its seat, and Regis beside it
   s += svgRect(0, 80, 160, 20, '#2a1a22') + svgRect(0, 80, 160, 1, '#4a2e3a');
   s += svgRect(14, 50, 2, 30, '#6b4a2e') + svgRect(14, 63, 12, 3, '#8a5f3a') + svgRect(24, 66, 2, 14, '#6b4a2e') + svgRect(16, 66, 2, 14, '#6b4a2e');
-  if (o.outside) return s;   // the card is in his pocket, and he's outside, looking in
+  if (o.outside) return s + (S.darkroom != null ? svgSprite(16, 49, 1, DK_CUTOUT, DK_REAL) + svgSprite(18, 46, 1, DK_HAT, { g: '#e5546a', w: '#ffd166' }) : '');   // the card is in his pocket, and he's outside, looking in; cardboard him has the chair, the way he has every year
   s += svgSprite(16, 59, .6, PLACE_CARD, PALETTE);
   s += svgSprite(0, 56, 1, HOST, HOST_PAL);
   if (S.tape === 'last') s += svgRect(10, 68, 4, 3, '#1b1e33') + svgRect(11, 68, 2, 1, '#f3efe2');   // Episode 1000, poking out of his pocket
   if (o.body) return s;
-  return svgScene("A long table set for Christmas in a warm room, with friends, a snowman, a yeti and a goose squeezed in round it, Joy in the doorway in her black coat, and one chair pulled out at the near end with a place card on it. A child's crayon drawing of the same table is taped to the wall, and every chair in it is taken" + ({ first: '. A videotape sits on the shelf by the door, next to the board games', last: '. A videotape pokes out of his coat pocket' }[S.tape] || '') + (S.survey != null ? '. A hairbrush stands on the shelf, handle down' : '') + (S.dance != null ? '. A small music box sits open at the end of the shelf' : ''), s);
+  return svgScene("A long table set for Christmas in a warm room, with friends, a snowman, a yeti and a goose squeezed in round it, Joy in the doorway in her black coat, and one chair pulled out at the near end with a place card on it. A child's crayon drawing of the same table is taped to the wall, and every chair in it is taken" + ({ first: '. A videotape sits on the shelf by the door, next to the board games', last: '. A videotape pokes out of his coat pocket' }[S.tape] || '') + (S.survey != null ? '. A hairbrush stands on the shelf, handle down' : '') + (S.dance != null ? '. A small music box sits open at the end of the shelf' : '') + (S.darkroom != null ? '. A cardboard cutout of him, in a party hat, is pinned to the wall' : ''), s);
 }
 
 function screenWin(){
@@ -2911,7 +2939,7 @@ function screenCredits(){
     S.snowballs ? [plural('credits.blooper.stash', S.snowballs)] : [],
     S.dance != null && S.dance < DANCE.tune.length ? [plural('credits.blooper.dance', DANCE.tune.length - S.dance)] : [],   // the steps he missed in The First Dance
     S.detours ? [plural('credits.blooper.detours', S.detours)] : []);
-  const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(S.tape ? [words('credits.tape.' + S.tape)] : [], words('credits.sponsor'), S.cue != null ? [words('credits.urn')] : [], words('credits.makeup'), S.lights != null ? [words('credits.lighting')] : [], S.dance != null ? [words('credits.musicbox')] : [], S.speech != null ? [words('credits.card')] : [], S.machine != null ? [words('credits.machine')] : [], words('credits.prizes'), words('credits.audience'));
+  const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(S.tape ? [words('credits.tape.' + S.tape)] : [], words('credits.sponsor'), S.cue != null ? [words('credits.urn')] : [], words('credits.makeup'), S.lights != null ? [words('credits.lighting')] : [], S.dance != null ? [words('credits.musicbox')] : [], S.speech != null ? [words('credits.card')] : [], S.machine != null ? [words('credits.machine')] : [], S.darkroom != null ? [words('credits.darkroom')] : [], words('credits.prizes'), words('credits.audience'));
   stage.className = 'stage stage--card';
   stage.innerHTML = `
     <p class="eyebrow">${words('credits.top')}</p>
@@ -4488,6 +4516,131 @@ GAMES.machine = (t, ui) => {
   ui.controls(`<button class="btn" id="mplay" type="button">${words('machine.start')}</button>`);
   $('#mplay').onclick = () => play(0);
   focus($('#mplay'));
+};
+
+/* --- The Darkroom: right after The Answering Machine, the same night. The machine's red light goes
+   out and a safelight comes on: his bathroom is a darkroom, with three blank prints by the tray.
+   Each print develops on its own in the tray. Pull it out when the picture is clear: the timer on
+   the wall has a red crayon mark where that is (DARK.good). Too soon and it stays pale; too long and
+   it goes dark. Every print still gets hung on the line, whichever it is. They are the friends'
+   Friendsmas photos from the years he missed, and in every one there's a cardboard Regis (the kind
+   a TV station props up in a lobby) in his chair. S.darkroom is how many came out clear; the ending
+   has the cutout by the coats (`at.cutout`). The photos are drawn by darkPhoto(), the room by darkSvg(). --- */
+const DARK = { rate: [.26, .32, .4], good: [.82, 1.18], max: 2.2, tick: 80, print: { x: 46, y: 50, w: 52, h: 34 } };
+const DK = { paper: '#e9a69c', ink: '#2a0505', mid: '#7a1d17', soft: '#b65a4f' };   // everything under the safelight is red
+const DK_PAL = { k: '#2a0505', f: '#e9a69c', e: '#2a0505', w: '#fbe9e5', d: '#3d0a08', g: '#c96a5c', m: '#7a1d17', h: '#2a0505', o: '#d9775a' };
+const DK_FRIEND = ['..h..', '.hhh.', '.kkk.', 'kfffk', '.fff.', '.mmm.', 'mmmmm', 'mmmmm', 'mmmmm'];
+const DK_CUTOUT = ['..kkkk...', '.kkkkkk..', '.kffffk.f', '.fefeff.f', '.ffffff.f', '.fwwwwf.d', '..ffff.dd', '.ddgdddd.', 'dddgdddd.', 'dddgddd..', 'ddddddd..', 'ddddddd..', '.dd.dd...', '.dd.dd...'];
+const DK_HAT = ['..g..', '.ggg.', 'gwgwg'];
+const DK_REAL = { k: '#2b2233', f: '#f2c9a0', e: '#1b1e33', w: '#f3efe2', d: '#6b4bb0', g: '#f2c14e' };   // the same cutout, out of the red light
+const DK_GOOSE = ['.ww.', 'wwwo', '.ww.', '.ww.', '.ww.', 'wwww', 'wwww'];
+function darkPhoto(n){
+  const { ink, mid, soft } = DK, r = svgRect;
+  const friend = (x, y, hat) => svgSprite(x, y, 1, hat ? DK_FRIEND : DK_FRIEND.map((row, i) => i < 2 ? '.....' : row), DK_PAL);
+  // cardboard Regis, flat and grinning, one thumb up: the kind of stand-up a TV station keeps in its lobby
+  const cut = (x, y, k, tilt, hat) => `<g transform="rotate(${tilt} ${x + 4 * k} ${y + 14 * k})">` + r(x + 5 * k, y + 6 * k, k, 9 * k, mid) + svgSprite(x, y, k, DK_CUTOUT, DK_PAL) + (hat ? svgSprite(x + 2 * k, y - 3 * k, k, DK_HAT, DK_PAL) : '') + '</g>';
+  let s = '';
+  if (n === 0){   // Friendsmas at the table: everybody in party hats, and cardboard Regis in his chair at the end
+    s += r(0, 0, 52, 34, '#c7766c') + r(36, 3, 11, 8, mid) + r(37, 4, 9, 6, soft) + r(41, 4, 1, 6, mid);   // the wall, and a window
+    [[3, 11], [10, 9], [17, 11], [24, 10]].forEach(([x, y]) => { s += friend(x, y, true); });
+    s += r(39, 13, 9, 12, mid) + cut(39, 9, 1, 5);   // his chair, and him in it
+    s += r(1, 20, 37, 3, ink) + r(3, 23, 2, 11, ink) + r(34, 23, 2, 11, ink) + r(8, 19, 4, 1, '#f6d6cf') + r(22, 19, 4, 1, '#f6d6cf') + r(30, 18, 3, 2, DK.soft);   // the table, plates, a cup
+  } else if (n === 1){   // the snowball fight: cardboard Regis took one to the chest, and his arm is taped back on
+    s += r(0, 0, 52, 34, '#d58f85') + r(0, 25, 52, 9, '#f3c4bb') + r(0, 24, 52, 1, soft) + r(4, 19, 14, 6, '#f3c4bb') + r(4, 19, 14, 1, '#fbe9e5');   // snow, and a fort
+    s += friend(6, 12, false) + r(11, 14, 3, 1, mid) + r(13, 12, 1, 2, mid) + friend(27, 15, false) + r(25, 17, 2, 1, mid);
+    [[16, 9], [21, 7], [26, 11], [36, 14]].forEach(([x, y]) => { s += r(x, y, 2, 2, '#fbe9e5') + r(x, y + 2, 2, 1, soft); });
+    s += cut(38, 10, 1, -9) + `<g transform="rotate(-9 42 24)">${r(40, 18, 4, 3, '#fbe9e5') + r(41, 21, 2, 1, '#fbe9e5') + r(45, 13, 3, 1, '#f6d6cf') + r(45, 15, 3, 1, '#f6d6cf')}</g>`;   // the splat, and the tape
+  } else {   // last year, close up: cardboard Regis in a party hat, a slice of pie in front of him, arms round him, and the goose
+    s += r(0, 0, 52, 34, '#c7766c') + r(0, 27, 52, 7, ink) + r(0, 26, 52, 1, mid);
+    s += r(0, 15, 13, 4, mid) + r(36, 16, 16, 4, mid);   // the friends' arms, round his shoulders
+    s += cut(14, 4, 2, 0, true);
+    s += r(17, 27, 14, 2, '#f6d6cf') + r(19, 24, 9, 3, soft) + r(19, 24, 9, 1, '#f6d6cf') + r(26, 24, 2, 3, '#f6d6cf');   // a plate, and a slice
+    s += svgSprite(40, 19, 1, DK_GOOSE, DK_PAL) + r(40, 20, 1, 1, ink);   // the goose, leaning in
+  }
+  return s;
+}
+const darkNest = (n, x, y, w, h, inner) => `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 52 34" preserveAspectRatio="none">${inner}</svg>`;
+function darkSvg(st){
+  const P = DARK.print;
+  let s = svgRect(0, 0, 160, 100, '#170404');
+  for (let y = 4; y < 64; y += 8) s += svgRect(0, y, 160, 1, '#210707');   // bathroom tiles, barely there
+  for (let y = 0, row = 0; y < 64; y += 8, row++) for (let x = row % 2 ? 4 : 0; x < 160; x += 8) s += svgRect(x, y, 1, 8, '#210707');
+  // the safelight, and its red glow over everything
+  s += svgDisc(20, 13, 18, '#3a0b09') + svgDisc(20, 13, 10, '#4d0f0b');
+  s += svgRect(14, 4, 12, 3, '#0d0202') + svgRect(13, 7, 14, 10, '#2a0605') + svgRect(15, 9, 10, 6, '#e23b2c') + svgRect(16, 10, 4, 2, '#ff8a70');
+  // the line across, with a peg for each print, and the prints already hung
+  s += `<path d="M44 16 Q100 22 156 15" stroke="#8a2b22" stroke-width=".6" fill="none"/>`;
+  st.hung.forEach((q, i) => {
+    const x = 54 + i * 34, y = 19 + (i === 1 ? 1 : 0);
+    s += svgRect(x + 1, y + 1, 26, 18, '#000', .35) + svgRect(x, y, 26, 18, DK.paper);
+    s += `<g opacity="${q === 'pale' ? .38 : 1}">${darkNest(i, x + 1, y + 1, 24, 16, darkPhoto(i))}</g>` + (q === 'dark' ? svgRect(x + 1, y + 1, 24, 16, DK.ink, .72) : '');
+    s += svgRect(x + 11, y - 3, 3, 5, '#8a2b22') + svgRect(x + 3, y + 18, 1, 2, DK.soft, .7) + svgRect(x + 19, y + 18, 1, 1, DK.soft, .7);   // a peg, and drips
+  });
+  // the timer on the wall: a luminous hand, and a red crayon mark where the print is ready
+  const T = { x: 140, y: 52, r: 11 }, ang = d => -90 + d / DARK.max * 360, pt = (d, rr) => [T.x + Math.cos(ang(d) * Math.PI / 180) * rr, T.y + Math.sin(ang(d) * Math.PI / 180) * rr];
+  s += svgDisc(T.x, T.y, T.r + 2, '#3a0b09') + svgDisc(T.x, T.y, T.r, '#0d0202');
+  for (let k = 0; k < 12; k++){ const [x, y] = pt(k / 12 * DARK.max, T.r - 2); s += svgRect(Math.round(x), Math.round(y), 1, 1, '#c96a5c'); }
+  const [ax, ay] = pt(DARK.good[0], T.r - 1), [bx, by] = pt(DARK.good[1], T.r - 1);
+  s += `<path d="M${ax.toFixed(1)} ${ay.toFixed(1)} A${T.r - 1} ${T.r - 1} 0 0 1 ${bx.toFixed(1)} ${by.toFixed(1)}" stroke="#ff4a3a" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".85"/>`;   // the crayon mark
+  s += `<g id="dkhand" transform="rotate(${(st.d / DARK.max * 360).toFixed(1)} ${T.x} ${T.y})">${svgRect(T.x - .5, T.y - T.r + 2, 1, T.r - 2, '#ffd0b8')}</g>` + svgRect(T.x - 1, T.y - 1, 2, 2, '#ffd0b8');
+  // the counter, three trays: developer, stop, fix
+  s += svgRect(0, 64, 160, 36, '#2a0605') + svgRect(0, 64, 160, 2, '#4d0f0b') + svgRect(0, 66, 160, 1, '#0d0202');
+  s += svgRect(P.x - 8, P.y - 6, P.w + 16, P.h + 13, '#0d0202') + svgRect(P.x - 6, P.y - 4, P.w + 12, P.h + 9, '#3a0b09');
+  s += svgRect(P.x - 5, P.y - 3, P.w + 10, 1, '#6e1a16', .6);   // the shine on the developer
+  s += svgRect(110, 74, 22, 18, '#0d0202') + svgRect(112, 76, 18, 14, '#3a0b09') + svgRect(136, 74, 22, 18, '#0d0202') + svgRect(138, 76, 18, 14, '#3a0b09');
+  s += svgText(121, 97, 4, '#7a1d17', 'STOP') + svgText(147, 97, 4, '#7a1d17', 'FIX');
+  // the prints still waiting, blank, at the left
+  for (let i = 0; i < 3 - st.hung.length - (st.n >= 0 && !st.out ? 1 : 0); i++) s += svgRect(6 + i, 74 - i * 2, 26, 18, DK.paper) + svgRect(6 + i, 74 - i * 2, 26, 1, '#f6c8bf');
+  // the print in the tray, the picture coming up through it
+  if (st.n >= 0 && !st.out){
+    const img = Math.min(1, Math.pow(st.d / DARK.good[0], 1.6)), dark = Math.max(0, Math.min(.88, (st.d - DARK.good[1]) * 1.1));
+    s += svgRect(P.x, P.y, P.w, P.h, DK.paper);
+    s += `<g id="dkimg" opacity="${img.toFixed(2)}">${darkNest(st.n, P.x + 1, P.y + 1, P.w - 2, P.h - 2, darkPhoto(st.n))}</g>`;
+    s += `<rect id="dkdark" x="${P.x}" y="${P.y}" width="${P.w}" height="${P.h}" fill="${DK.ink}" opacity="${dark.toFixed(2)}"/>`;
+    s += svgRect(P.x, P.y + P.h - 3, P.w, 3, '#3a0b09', .55);   // the near edge, under the liquid
+  }
+  return svgScene(st.hung.length === 3 ? words('darkroom.picture.done') : words('darkroom.picture'), s);
+}
+GAMES.darkroom = (t, ui) => {
+  const st = { n: -1, d: 0, out: false, hung: [] };
+  let iv = null;
+  const draw = () => ui.scene(`<div class="roombox"><div class="roomwrap pixel">${darkSvg(st)}</div></div>`);
+  const stop = () => { if (iv){ clearInterval(iv); iv = null; } };
+  const show = () => {   // only the picture, the shadow and the hand move while a print develops
+    const P = DARK.print, img = $('#dkimg'), dk = $('#dkdark'), hand = $('#dkhand');
+    if (img) img.setAttribute('opacity', Math.min(1, Math.pow(st.d / DARK.good[0], 1.6)).toFixed(2));
+    if (dk) dk.setAttribute('opacity', Math.max(0, Math.min(.88, (st.d - DARK.good[1]) * 1.1)).toFixed(2));
+    if (hand) hand.setAttribute('transform', `rotate(${(st.d / DARK.max * 360).toFixed(1)} 140 52)`);
+  };
+  const dip = () => {
+    st.n = st.hung.length; st.d = 0; st.out = false; draw();
+    ui.controls(`<button class="btn" id="dkpull" type="button">${words('darkroom.pull')}</button><p class="muted">${words('darkroom.keys')}</p>`);
+    $('#dkpull').onclick = pull; focus($('#dkpull'));
+    onKey = e => { if (e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); if (!e.repeat) pull(); } };
+    stop(); iv = setInterval(() => { st.d += DARK.rate[st.n] * DARK.tick / 1000; if (st.d >= DARK.max){ st.d = DARK.max; pull(); } else show(); }, DARK.tick);
+    cleanup = stop;
+  };
+  const pull = () => {
+    if (st.n < 0 || st.out) return;
+    stop(); onKey = null;
+    const q = st.d < DARK.good[0] ? 'pale' : st.d > DARK.good[1] ? 'dark' : 'good';
+    st.hung.push(q); st.out = true; draw();
+    ui.say(wordAt('darkroom.caption', st.n)); sayMore($('#dialog'), words('darkroom.' + q));
+    if (st.hung.length < 3){
+      ui.controls(`<button class="btn" id="dknext" type="button">${words('darkroom.next')}</button>`);
+      $('#dknext').onclick = dip; later(() => focus($('#dknext')), 300);   // not at once, so a held key can't press it
+      return;
+    }
+    S.darkroom = st.hung.filter(k => k === 'good').length;
+    ui.finish(words('darkroom.done'));
+    sayMore($('#dialog'), words('darkroom.end'));
+  };
+  window.darkDebug = { dip, pull, at: d => { st.d = d; show(); }, state: () => ({ n: st.n, d: st.d, out: st.out, hung: st.hung.slice() }) };
+  draw();
+  ui.say(t.story);
+  ui.controls(`<button class="btn" id="dkstart" type="button">${words('darkroom.start')}</button>`);
+  $('#dkstart').onclick = dip;
+  focus($('#dkstart'));
 };
 
 /* --- The Speech: right after the Green Room, before The Wings. Taped to the dressing-room mirror is
