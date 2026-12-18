@@ -1796,3 +1796,9 @@ The right box slides out its gold envelope with a cash register's ka-ching. The 
 The dressing room was silent. Now the bulbs round the mirror buzz, the house warms up through the wall, and the powder puff makes a soft breath as you rub.
 
 You are a chord. While you're barely there, it's one thin low note. Every bit of powder brings in another voice and opens the chord up, warmer and brighter, until all six notes ring and the reflection is solid. Then two knocks on the door: five minutes.
+
+## Round 167: the stage lights each have a note
+
+The wings were silent. Now every switch on the old board throws with a heavy clack, and each light it flips answers: a hot filament ping as it comes on, each light its own note from low on the left to high on the right, or a dull tick as it dies. So you can hear the row as you solve it.
+
+Through the curtain the house gets louder the more light there is. When the last light comes on, all nine notes ring together, the house goes completely quiet, everybody out there holding their breath, and a soft drum roll builds under the Continue button.
