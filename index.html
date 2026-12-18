@@ -592,6 +592,7 @@ const ROOMS = [
   { id: 'warmup',       type: 'cue' },           // at nineteen, the kid with the signs at Monty Silver's show
   { id: 'cuecards',     type: 'cards' },         // five minutes before The Pilot: his opening, dropped down the basement stairs
   { id: 'pilot',        type: 'wheel' },         // the first night of his first show, at twenty-two: a pizza-box prize wheel
+  { id: 'dance',        type: 'dance' },         // his wedding night, after the band went home: a music-box waltz with Joy
   { id: 'blizzard',     type: 'prompter' },      // show five hundred, at thirty-four: the blizzard ices over the teleprompter
   { id: 'bigboard',     type: 'match' },         // the thousandth show: six prizes on a board, and what each one cost
   { id: 'rerun',        type: 'diff' },          // the first show and the thousandth, side by side: what changed
@@ -746,7 +747,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, route: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, route: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -793,7 +794,7 @@ function show(){
   screenFor(S.phase)();
 }
 function newRun(){
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, route: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, route: null, debug: !!S.debug };
   show();
 }
 
@@ -2309,6 +2310,163 @@ GAMES.makeup = (t, ui) => {
     if (c != null) powder(c % 16 + .5, Math.floor(c / 16) + .5 + MAKEUP.dab * .6, MAKEUP.dab);
   };
   ui.say(t.story);
+};
+
+/* --- The First Dance: between The Pilot and The Blizzard Show. A memory with almost no words: the
+   night of Regis's wedding, after the band has gone home, a music box plays a waltz and he dances
+   with Joy. A gold ring closes in on the couple once a bar; step on the ONE as it closes (Step, a
+   tap on the picture, Space or Enter). A step on time throws gold at their feet and warms the
+   light; a step off the beat puffs a little grey smoke instead. Nothing is lost either way, and
+   the song plays to the end whether he steps or not. The waltz is an original tune, played by the
+   page itself (Web Audio, no files): DANCE.tune is one bar per entry, [note, beats] pairs as MIDI
+   numbers, and DANCE.chord is each bar's chord. Without sound the ring still keeps time.
+   S.dance keeps how many steps landed. The words are in [dance]. --- */
+const DANCE = {
+  bpm: 96, lead: 1, window: .18,       // beats a minute, bars of count-in, and how close to the ONE a step must land (seconds)
+  at: { x: 80, y: 76 },                // where the couple turns on the floor
+  tune: [
+    [[72, 2], [76, 1]], [[79, 2], [76, 1]], [[77, 1], [76, 1], [74, 1]], [[76, 3]],
+    [[69, 2], [72, 1]], [[77, 2], [76, 1]], [[74, 1], [72, 1], [71, 1]], [[72, 3]],
+    [[76, 2], [79, 1]], [[84, 2], [83, 1]], [[81, 1], [79, 1], [77, 1]], [[76, 3]],
+    [[77, 2], [74, 1]], [[76, 2], [72, 1]], [[74, 1], [71, 1], [67, 1]], [[72, 3]]
+  ],
+  chord: [[48, 0], [48, 0], [53, 0], [48, 0], [45, 1], [53, 0], [43, 0], [48, 0], [48, 0], [45, 1], [53, 0], [48, 0], [50, 1], [45, 1], [43, 0], [48, 0]]   // root, and 1 for a minor chord
+};
+const danceBar = () => 3 * 60 / DANCE.bpm;
+function danceSound(){
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .2; out.connect(ac.destination);
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  // one tine of a music box: a bright ping that rings away, with a faint metal overtone
+  const tine = (m, t, vol, ring) => [[1, 1], [2.76, .12], [5.4, .04]].forEach(([k, v]) => {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine'; o.frequency.value = hz(m) * k;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * v, t + .004); g.gain.exponentialRampToValueAtTime(.0004, t + ring / k);
+    o.connect(g); g.connect(out); o.start(t); o.stop(t + ring / k + .05);
+  });
+  return { ac, tine, now: () => ac.currentTime, close: () => { try { ac.close(); } catch (e) {} } };
+}
+function dancePlay(snd, t0){                 // the whole waltz, scheduled up front from t0 (audio seconds)
+  const beat = 60 / DANCE.bpm, bar = danceBar(), last = DANCE.tune.length - 1;
+  for (let b = 0; b < 3; b++) snd.tine(103, t0 + b * beat, .25, .08);   // the key winding: three ticks
+  DANCE.tune.forEach((notes, n) => {
+    const start = t0 + (DANCE.lead + n) * bar, [root, minor] = DANCE.chord[n], slow = n === last ? 1.6 : 1;
+    snd.tine(root, start, .5, 2.2 * slow);
+    [1, 2].forEach(b => { if (n < last) [root + 12 + 7, root + 12 + (minor ? 3 : 4)].forEach(m => snd.tine(m, start + b * beat, .14, .9)); });
+    let at = 0;
+    notes.forEach(([m, beats]) => { snd.tine(m, start + at * beat * slow, .55, n === last ? 3 : 1.6); at += beats; });
+  });
+}
+// the couple, drawn as silhouettes with the light catching their tops; turn: 1 or -1, tilt: her head on his shoulder
+function danceCouple(turn, tilt){
+  const D = '#120c1c', J = '#24132e', W = '#e4dcea', L = '#ffd166';
+  let s = `<g transform="scale(${turn} 1)">`;
+  // a rim of warm light first, a hair above, then the dark shapes over it
+  const him = (c, dy) => svgRect(-7, -12 + dy, 2, 12, c) + svgRect(-4, -12 + dy, 2, 12, c) + svgRect(-8, -25 + dy, 8, 14, c) + `<circle cx="-3.5" cy="${-28.5 + dy}" r="3.6" fill="${c}"/>`;
+  const gown = (c, dy) => `<polygon points="0,${-23 + dy} 5,${-23 + dy} 10,${0 + dy} -2,${0 + dy}" fill="${c}"/>` + svgRect(0, -25 + dy, 5, 4, c);
+  const head = (c, dy) => `<circle cx="${3 - tilt * 1.6}" cy="${-28 + dy + tilt}" r="3.2" fill="${c}"/><circle cx="${5.6 - tilt * 1.6}" cy="${-30 + dy + tilt}" r="1.9" fill="${c}"/>`;
+  s += `<polygon points="${6 - tilt * 1.6},${-30 + tilt} ${8 - tilt},${-29 + tilt} 13,-6 9,-3" fill="#f3efe2" opacity=".35"/>`;   // her veil, trailing down her back
+  s += him(L, -.7) + head(L, -.7) + him(D, 0) + gown(W, 0) + svgRect(0, -25, 5, 1, '#fff8e8') + `<polygon points="5,-23 6,-23 10,0 8,0" fill="#b9aec4"/>` + head(J, 0);
+  s += svgRect(-4, -24, 1, 5, L) + svgRect(-4.5, -24.5, 2, 1, '#e0a93a');   // his gold tie, the one thing that shines
+  s += svgRect(-1, -21, 5, 1.6, D) + svgRect(-5, -25, 7, 1.4, W);           // his hand at her back, hers on his shoulder
+  s += svgRect(-1.5, -24.5, 1, 1, '#f3efe2', .8);                          // a ring catching the light
+  return s + '</g>';
+}
+function danceSvg(lit, done){
+  const { x: cx, y: cy } = DANCE.at;
+  let s = svgRect(0, 0, 160, 100, '#0d0a18') + svgRect(0, 0, 160, 62, '#151024');
+  for (let x = 4; x < 160; x += 12) s += svgRect(x, 0, 1, 62, '#1a1430');
+  // the tall window at the back, with the moon and the snow outside (the snow moves, in #dsnow)
+  s += svgRect(64, 6, 32, 52, '#2a2140') + svgRect(66, 8, 28, 48, '#1d2a52') + svgDisc(87, 17, 4, '#f3efe2') + svgDisc(88, 16, 3, '#e9e4cf');
+  s += '<g id="dsnow"></g>';
+  s += svgRect(79, 8, 2, 48, '#2a2140') + svgRect(66, 30, 28, 2, '#2a2140') + svgRect(62, 56, 36, 3, '#2a2140');
+  // the floor, polished, with the window and the moon in it
+  s += svgRect(0, 62, 160, 38, '#1a1326') + svgRect(0, 62, 160, 1, '#2a2140');
+  s += svgRect(66, 64, 28, 26, '#9fb7e0', .06) + svgRect(86, 66, 3, 10, '#f3efe2', .08);
+  // a string of lights swagged across the top
+  for (let x = 2; x < 160; x += 7){ const y = 4 + Math.round(10 * Math.sin(Math.PI * ((x % 80) / 80))); s += svgRect(x, y, 2, 1, '#3a3050') + svgRect(x, y + 1, 2, 2, ['#ffd166', '#ff9547', '#f3efe2'][x % 3], .5 + lit * .5); }
+  // the cake on its table, left, and the music box, right, lid up
+  s += `<ellipse cx="22" cy="74" rx="15" ry="3" fill="#e9e4cf" opacity=".22"/>` + svgRect(8, 74, 28, 12, '#e9e4cf', .14) + svgRect(20, 86, 4, 8, '#120c1c');
+  s += svgRect(16, 66, 12, 5, '#e9e4cf', .55) + svgRect(18, 61, 8, 5, '#e9e4cf', .6) + svgRect(20, 57, 4, 4, '#e9e4cf', .65) + svgRect(21, 54, 1, 3, '#120c1c') + svgRect(22, 54, 1, 3, '#e4dcea');   // a two-figure topper
+  s += svgRect(126, 82, 14, 7, '#6b3f24') + svgRect(126, 82, 14, 1, '#8a5a34') + `<polygon points="126,82 140,82 142,75 128,75" fill="#4e2c18"/>` + svgRect(129, 84, 8, 1, '#ffd166', .7);
+  // the light: one warm cone from above, and a pool on the floor that warms as the steps land
+  s += `<polygon points="72,0 88,0 ${cx + 26},92 ${cx - 26},92" fill="#ffe6aa" opacity="${(.04 + lit * .05).toFixed(3)}"/>`;
+  s += `<ellipse cx="${cx}" cy="${cy}" rx="27" ry="7" fill="#ffd166" opacity="${(.08 + lit * .14).toFixed(3)}"/>`;
+  s += `<ellipse cx="${cx}" cy="${cy}" rx="11" ry="3.4" fill="none" stroke="#ffd166" stroke-width=".5" opacity="${done ? 0 : .35}" stroke-dasharray="1.5 1.5"/>`;
+  s += done ? `<g transform="translate(${cx} ${cy})">${danceCouple(1, 1)}</g>` : '<g id="ddyn"></g>';
+  return svgScene(done ? words('dance.picture.done') : words('dance.picture'), s);
+}
+GAMES.dance = (t, ui) => {
+  const bar = danceBar(), bars = DANCE.tune.length, end = (DANCE.lead + bars + 1.2) * bar;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hit = new Set(), puffs = [];
+  const flakes = Array.from({ length: 18 }, (_, i) => ({ x: (i * 37) % 28, y: (i * 53) % 48, v: 3 + (i % 5) }));
+  let snd = null, t0 = 0, clock = () => 0, stumbles = 0, over = false;
+  ui.scene(`<div class="roombox"><div class="roomwrap pixel dance">${danceSvg(0, false)}</div></div>`);
+  const dyn = $('#ddyn'), snow = $('#dsnow'), room = $('.dance');
+  const frame = now => {
+    const T = clock(), beatPos = T / bar, ring = [];
+    // the ring for the next ONE closes in over the bar before it
+    const k = Math.ceil(beatPos - .1) - DANCE.lead;
+    if (k >= 0 && k < bars){
+      const p = 1 - ((DANCE.lead + k) - beatPos);
+      if (p >= 0 && p <= 1.1) ring.push(`<ellipse cx="${DANCE.at.x}" cy="${DANCE.at.y}" rx="${(40 - 29 * Math.min(p, 1)).toFixed(2)}" ry="${((40 - 29 * Math.min(p, 1)) / 3.2).toFixed(2)}" fill="none" stroke="${hit.has(k) ? '#f3efe2' : '#ffd166'}" stroke-width=".9" opacity="${p > 1 ? (1.1 - p) * 10 : Math.min(1, p * 3)}"/>`);
+    }
+    const turnT = T < DANCE.lead * bar ? 0 : (T - DANCE.lead * bar) / bar, th = still ? 0 : turnT * Math.PI / 2;
+    const x = DANCE.at.x + 6 * Math.cos(th) - 6, y = DANCE.at.y + 1.6 * Math.sin(th), bob = still ? 0 : Math.abs(Math.sin(beatPos * Math.PI * 3)) * -.6;
+    let s = ring.join('') + `<g transform="translate(${x.toFixed(2)} ${(y + bob).toFixed(2)})">${danceCouple(Math.floor(turnT) % 2 ? -1 : 1, 0)}</g>`;
+    puffs.forEach(f => {
+      const a = (T - f.t) / (f.gold ? .6 : 1.2);
+      if (a < 0 || a > 1) return;
+      if (f.gold) for (let i = 0; i < 6; i++){ const ang = i * Math.PI / 3; s += svgRect((f.x + Math.cos(ang) * (4 + a * 10)).toFixed(1), (f.y + Math.sin(ang) * (1.5 + a * 3)).toFixed(1), 1, 1, '#ffd166', (1 - a).toFixed(2)); }
+      else for (let i = 0; i < 4; i++) s += svgRect((f.x - 6 + i * 2 + Math.sin(a * 6 + i) * 1.5).toFixed(1), (f.y - 2 - a * 12 - i).toFixed(1), 2, 2, '#8d93ad', ((1 - a) * .7).toFixed(2));
+    });
+    // little notes rising off the music box while it plays
+    if (T > 0 && T < (DANCE.lead + bars) * bar) for (let i = 0; i < 2; i++){ const a = ((beatPos + i * .5) % 1); s += svgRect(131 + i * 4, 74 - a * 12, 1, 2, '#ffd166', (1 - a).toFixed(2)) + svgRect(132 + i * 4, 74 - a * 12, 1, 1, '#ffd166', (1 - a).toFixed(2)); }
+    if (dyn) dyn.innerHTML = s;
+    if (snow && !still) snow.innerHTML = flakes.map(f => svgRect(66 + (f.x + Math.sin((T + f.y) * .7) * 1.5 + 28) % 28, 8 + (f.y + T * f.v) % 48, 1, 1, '#f3efe2', .7)).join('');
+    // the light warms with every step that lands
+    const lit = Math.min(1, hit.size / bars * 1.4);
+    room.querySelectorAll('ellipse[rx="27"]').forEach(e => e.setAttribute('opacity', (.08 + lit * .14).toFixed(3)));
+    if (T >= end) return finish();
+    raf = requestAnimationFrame(frame);
+  };
+  const step = () => {
+    if (!snd && !t0 || over) return;
+    const T = clock(), n = Math.round(T / bar) - DANCE.lead, off = Math.abs(T - (DANCE.lead + n) * bar);
+    const x = DANCE.at.x, y = DANCE.at.y;
+    if (n >= 0 && n < bars && off <= DANCE.window && !hit.has(n)){ hit.add(n); puffs.push({ t: T, x, y, gold: true }); }
+    else { stumbles++; puffs.push({ t: T, x: x - 3, y, gold: false }); }
+  };
+  const finish = () => {
+    if (over) return;
+    over = true; S.dance = hit.size;
+    cancelAnimationFrame(raf);
+    ui.scene(`<div class="roombox"><div class="roomwrap pixel dance">${danceSvg(Math.min(1, hit.size / bars * 1.4), true)}</div></div>`);
+    ui.finish(words('dance.done'));
+    sayMore($('#dialog'), words('dance.after'));
+  };
+  const begin = () => {
+    snd = danceSound();
+    if (snd){ t0 = snd.now() + .25; dancePlay(snd, t0); clock = () => snd.now() - t0; cleanup = () => snd.close(); }
+    else { t0 = performance.now() + 250; clock = () => (performance.now() - t0) / 1000; }
+    ui.controls(`<button class="btn" id="dstep" type="button">${words('dance.step')}</button><p class="muted">${words('dance.keys')}</p>`);
+    const b = $('#dstep');
+    b.onpointerdown = e => { e.preventDefault(); step(); };
+    b.onclick = e => { if (e.detail === 0) step(); };       // a click with no pointer: a screen reader or a test
+    room.onpointerdown = e => { e.preventDefault(); step(); };
+    onKey = e => { if (e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); if (!e.repeat) step(); } };
+    focus(b);
+    raf = requestAnimationFrame(frame);
+  };
+  window.danceDebug = { get state(){ return { t: clock(), hit: [...hit], stumbles, over }; }, step, finish, begin };
+  ui.say(t.story);
+  ui.controls(`<button class="btn" id="dstart" type="button">${words('dance.start')}</button><p class="muted">${words('dance.keys')}</p>`);
+  $('#dstart').onclick = begin;
+  focus($('#dstart'));
 };
 
 /* --- The Speech: right after the Green Room, before The Wings. Taped to the dressing-room mirror is

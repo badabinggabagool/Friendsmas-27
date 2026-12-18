@@ -256,6 +256,7 @@ const PLAYERS = {
     await p.evaluate(() => { MATCH.back = 50; }); await p.waitForTimeout(1100);
     for (const id of new Set(deck)){ for (const i of deck.map((d, i) => d === id ? i : -1).filter(i => i >= 0)) await p.click(`[data-hot=t${i}]`); }
   },
+  async dance(g){ await g.page.click('#dstart'); await g.page.evaluate(() => danceDebug.finish()); },   // The First Dance: wind it up, then let the waltz end
   async speech(g){ await g.page.evaluate(() => speechDebug.cutAllBut(speechDebug.poem())); await g.page.click('#readit'); },   // The Speech: cut down to the hidden poem, then read it
   async lights(g){ for (const i of await g.page.evaluate(() => wingsDebug.solve())) await g.page.click(`#controls [data-i="${i}"]`); },   // The Wings: the switches that light the whole row
   async makeup(g){ for (let i = 0; i < 40 && !(await g.page.$('#next')); i++) await g.page.click('#mpowder'); },   // the Green Room: powder until he's all there   // Regis wakes up in the back, waits out the ride, then Continue

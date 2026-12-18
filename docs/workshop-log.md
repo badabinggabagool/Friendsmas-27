@@ -1352,3 +1352,19 @@ and the hint time; the card is `speechSvg()`. The checks know the new room (`PLA
 and every reaction is one beat, so the clock and the ice carry the room. The jokes stay.
 
 **How to change it.** `[blizzard]` in script.js.
+
+## Round 98: new room, The First Dance
+
+**Why.** The game had never shown Regis and Joy together, and nothing in it played music. Between
+The Pilot and The Blizzard Show is his wedding night, after the band has gone home: a tall window
+with snow outside, the cake, a music box, and the two of them as silhouettes in one pool of light.
+The music box plays an original waltz, made by the page itself (no sound files). Step on the ONE
+of each bar as a gold ring closes in: a step on time throws gold at their feet and warms the
+light; a step off the beat puffs a little grey smoke. The song plays to the end either way.
+
+It has almost no words on purpose. One line in, two lines out: "The music box winds down. She
+doesn't let go yet." Then: "Years later, you bought her a gold one. It played a different song."
+
+**How to change it.** `[dance]` in script.js. In index.html, `DANCE` holds the tempo, the timing
+window and the tune (one bar per line, as note numbers); the picture is `danceSvg()` and the couple
+`danceCouple()`. `S.dance` keeps how many steps landed, for later rooms.

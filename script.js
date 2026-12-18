@@ -35,7 +35,7 @@
 #  club, companions, truck, jungle, jaguar, lake, portal, places, kitchen,
 #  cave, roof, waiting, party, laundro, rooftop, rooftop.scene,
 #  rooftop.festival, rooftop.train, rooftop.pie, triviaroom, commercial,
-#  playroom, survey, mmo, warmup, cuecards, pilot, bigboard, rerun,
+#  playroom, survey, mmo, warmup, cuecards, pilot, dance, blizzard, bigboard, rerun,
 #  portal.again, maze, vault, flashback, stash, ledge, greenroom, speech, wings, finale,
 #  ending, credits.
 # ===========================================================================
@@ -984,6 +984,21 @@ more: ...
 end: regis: That's our show! Thank you for coming out in the snow. You were all wonderful, and you all won. Goodnight!
 end: The red light on the camera clicks off. Nobody got rich tonight. Everybody went home with something.
 end: regis.thinks: I made that wheel out of a pizza box. I gave away my own dinner. I'd forgotten I used to do it like that.
+
+[dance]
+# Between The Pilot and The Blizzard Show: Regis's wedding night, after the band has gone home. A music
+# box plays a waltz (DANCE in index.html, an original tune) and he dances with Joy. Almost no words on
+# purpose: step on the ONE of each bar as the gold ring closes in. "done" and "after" end it.
+kind: A memory
+title: The First Dance
+story: Your wedding. The band has gone home. One music box, one dance.
+start: Wind it up
+step: Step
+keys: Step on the ONE, as the ring closes: tap, or press Space.
+done: The music box winds down. She doesn't let go yet.
+after: Years later, you bought her a gold one. It played a different song.
+picture: An empty ballroom at night: a tall window with snow outside, a wedding cake on a table, a music box on the floor, and Regis and Joy dancing in a pool of warm light
+picture.done: The music box has stopped. Regis and Joy stand still in the light, her head on his shoulder
 
 [blizzard]
 # Between The Pilot and The Big Board: Regis at thirty-four, show number five hundred, on the night
