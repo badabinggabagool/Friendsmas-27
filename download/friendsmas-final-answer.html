@@ -3666,12 +3666,25 @@ function surveySvg(st){
   return svgScene(words(st.done ? 'survey.picture.done' : 'survey.picture'), s);
 }
 
+function feudSound(){   // Ask a Hundred, through a 1980s TV speaker: a ding when an answer turns over, the buzzer for a big red X
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(), tv = ac.createBiquadFilter(); out.gain.value = .16; tv.type = 'bandpass'; tv.frequency.value = 1400; tv.Q.value = .5; tv.connect(out); out.connect(ac.destination);
+  const tone = (type, hz, t, len, vol) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = hz; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .008); g.gain.setValueAtTime(vol, t + len * .7); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g); g.connect(tv); o.start(t); o.stop(t + len + .02); };
+  return {
+    ding: () => { const t = ac.currentTime + .02; tone('triangle', 1319, t, .35, .9); tone('triangle', 1760, t + .1, .6, .8); },
+    buzz: () => { const t = ac.currentTime + .02; tone('square', 98, t, .75, .7); tone('sawtooth', 147, t, .75, .4); },
+    close: () => { try { ac.close(); } catch (e) {} }
+  };
+}
 GAMES.feud = (t, ui) => {
   const pts = Object.fromEntries(SURVEY.board), ids = SURVEY.board.map(b => b[0]);
   const order = ids.concat(SURVEY.decoys);
   for (let i = order.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
   const st = { open: [], got: [], tried: [], x: 0, done: false };
-  let strikes = 0, score = 0;
+  let strikes = 0, score = 0, snd = null;
   let knob = 0;
   const look = id => {
     if (id !== 'knobs' || !knob++) return ui.say(words('survey.at.' + id));
@@ -3691,8 +3704,8 @@ GAMES.feud = (t, ui) => {
     if (st.tried.includes(k)) return;
     st.tried.push(k);
     ui.say(words('survey.ask'));
-    if (pts[k] != null){ st.open.push(k); st.got.push(k); score += pts[k]; st.x = 0; draw(); sayMore($('#dialog'), words('survey.found.' + k, { n: pts[k] })); }
-    else { strikes++; st.x = strikes; draw(); sayMore($('#dialog'), words('survey.wrong.' + k)); }
+    if (pts[k] != null){ st.open.push(k); st.got.push(k); score += pts[k]; st.x = 0; draw(); sayMore($('#dialog'), words('survey.found.' + k, { n: pts[k] })); if (snd) snd.ding(); }
+    else { strikes++; st.x = strikes; draw(); sayMore($('#dialog'), words('survey.wrong.' + k)); if (snd) snd.buzz(); }
     if (st.got.length === ids.length) return end('clear');
     if (strikes >= SURVEY.strikes) return end('out');
     buttons();
@@ -3710,7 +3723,7 @@ GAMES.feud = (t, ui) => {
   draw();
   ui.say(t.story);
   ui.controls(`<button class="btn" id="sgo" type="button">${words('survey.start')}</button>`);
-  $('#sgo').onclick = () => { ui.say(words('survey.ask')); buttons(); };
+  $('#sgo').onclick = () => { if (!snd){ snd = feudSound(); if (snd) cleanup = () => { if (snd) snd.close(); snd = null; }; } ui.say(words('survey.ask')); buttons(); };
   focus($('#sgo'));
 };
 

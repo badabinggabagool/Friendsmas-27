@@ -1586,3 +1586,9 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** The pizza-box wheel now clacks on every peg as it spins, slowing down with the wheel so you can hear where it's going to stop. A prize gets a bicycle bell; AGAIN! gets a sad kazoo.
 
 **How to change it.** `pilotSound()` in `index.html`; the pegs are counted in `GAMES.wheel`'s spin.
+
+## Round 132: Ask a Hundred, heard
+
+**Why.** Played along on the carpet at nine, it now sounds like the TV it's on: a bright ding when an answer turns over and the buzzer for every big red X, both squeezed through an old set's speaker.
+
+**How to change it.** `feudSound()` in `index.html`; it starts with the first question.
