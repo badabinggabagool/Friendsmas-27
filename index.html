@@ -605,7 +605,8 @@ const ROOMS = [
   { id: 'greenroom',    type: 'makeup' },        // his dressing room: powder himself back into view before the show
   { id: 'speech',       type: 'speech' },        // the speech taped to his mirror: cut it down to fit the card
   { id: 'wings',        type: 'lights' },        // the dark wings: turn the row of stage lights on, one tangled switch at a time
-  { id: 'finale',       type: 'finale' }         // the Christmas Spirit asks the final question
+  { id: 'finale',       type: 'finale' },        // the Christmas Spirit asks the final question
+  { id: 'frost',        type: 'frost' }          // outside the friends' window, wiping the frost off to look in
 ];
 ROOMS.forEach(t => Object.assign(t, roomWords(t.id)));
 
@@ -890,7 +891,7 @@ function endingLine(id, n){
   return words('ending.at.' + key);
 }
 
-function endingSvg(){
+function endingSvg(o = {}){   // o.outside: the room through the window, before Regis comes in (no Regis, no Joy yet, no card on the chair); o.body: just the drawing, no <svg> around it
   const K = '#1b1e33';
   let s = svgRect(0, 0, 160, 100, '#3a2230');
   for (let x = 0; x < 160; x += 10) s += svgRect(x, 0, 5, 80, '#41283a');   // striped wallpaper
@@ -937,23 +938,27 @@ function endingSvg(){
   if (S.monkeyBack) s += svgRect(13, 24, 2, 1, '#e8d84a') + svgRect(17, 24, 2, 1, '#e8d84a');   // the jaguar, outside the window, come for its statue
   if (S.buddy === 'cat') s += svgSprite(27, 48, 1, ['k...k', 'kkkkk', 'kgkgk', 'kkkkk', '.kkk.'], { k: '#3a3550', g: '#9be36b' });
   if (S.buddy === 'pigeon') s += svgSprite(27, 48, 1, ['.ggg.', 'gwgg.', 'ggggo', '.ggg.', '..g..'], { g: '#8d93ad', w: '#f3efe2', o: '#ff9547' });
-  // Joy, just off her night shift on the rooftop, at the end of the table by the door: long pink hair with
-  // snow still in it, the black coat with the gold buttons
-  const P = '#f4a6c0', C = '#1d1824';
-  s += svgRect(139, 54, 5, 2, P) + svgRect(137, 56, 2, 13, P) + svgRect(144, 56, 2, 13, P) + svgRect(139, 56, 5, 5, '#f6d6c4');
-  s += svgRect(140, 58, 1, 1, K) + svgRect(142, 58, 1, 1, K) + svgRect(141, 60, 1, 1, '#e58fa8');
-  s += svgRect(139, 61, 5, 13, C) + svgRect(138, 62, 1, 10, C) + svgRect(145, 62, 1, 10, C) + svgRect(139, 66, 5, 2, '#2a2236');   // arms folded
-  s += svgRect(143, 66, 2, 2, '#e5546a') + svgRect(143, 68, 2, 1, '#f3efe2');   // one red mitten
-  if (S.mittenBack) s += svgRect(138, 66, 2, 2, '#e5546a') + svgRect(138, 68, 2, 1, '#f3efe2');   // and now the other, the lucky one from the pond
-  [[140, 63], [142, 63], [140, 70], [142, 70]].forEach(([x, y]) => { s += svgRect(x, y, 1, 1, '#e0b04a'); });
-  s += svgRect(140, 74, 1, 6, '#2a2236') + svgRect(142, 74, 1, 6, '#2a2236') + svgRect(139, 79, 2, 1, K) + svgRect(142, 79, 2, 1, K);
-  [[138, 57], [144, 59], [140, 54], [143, 55], [137, 63]].forEach(([x, y]) => { s += svgRect(x, y, 1, 1, '#f3efe2'); });
+  if (!o.outside){
+    // Joy, just off her night shift on the rooftop, at the end of the table by the door: long pink hair with
+    // snow still in it, the black coat with the gold buttons
+    const P = '#f4a6c0', C = '#1d1824';
+    s += svgRect(139, 54, 5, 2, P) + svgRect(137, 56, 2, 13, P) + svgRect(144, 56, 2, 13, P) + svgRect(139, 56, 5, 5, '#f6d6c4');
+    s += svgRect(140, 58, 1, 1, K) + svgRect(142, 58, 1, 1, K) + svgRect(141, 60, 1, 1, '#e58fa8');
+    s += svgRect(139, 61, 5, 13, C) + svgRect(138, 62, 1, 10, C) + svgRect(145, 62, 1, 10, C) + svgRect(139, 66, 5, 2, '#2a2236');   // arms folded
+    s += svgRect(143, 66, 2, 2, '#e5546a') + svgRect(143, 68, 2, 1, '#f3efe2');   // one red mitten
+    if (S.mittenBack) s += svgRect(138, 66, 2, 2, '#e5546a') + svgRect(138, 68, 2, 1, '#f3efe2');   // and now the other, the lucky one from the pond
+    [[140, 63], [142, 63], [140, 70], [142, 70]].forEach(([x, y]) => { s += svgRect(x, y, 1, 1, '#e0b04a'); });
+    s += svgRect(140, 74, 1, 6, '#2a2236') + svgRect(142, 74, 1, 6, '#2a2236') + svgRect(139, 79, 2, 1, K) + svgRect(142, 79, 2, 1, K);
+    [[138, 57], [144, 59], [140, 54], [143, 55], [137, 63]].forEach(([x, y]) => { s += svgRect(x, y, 1, 1, '#f3efe2'); });
+  }
   // the floor, the pulled-out chair at the near end with the place card on its seat, and Regis beside it
   s += svgRect(0, 80, 160, 20, '#2a1a22') + svgRect(0, 80, 160, 1, '#4a2e3a');
   s += svgRect(14, 50, 2, 30, '#6b4a2e') + svgRect(14, 63, 12, 3, '#8a5f3a') + svgRect(24, 66, 2, 14, '#6b4a2e') + svgRect(16, 66, 2, 14, '#6b4a2e');
+  if (o.outside) return s;   // the card is in his pocket, and he's outside, looking in
   s += svgSprite(16, 59, .6, PLACE_CARD, PALETTE);
   s += svgSprite(0, 56, 1, HOST, HOST_PAL);
   if (S.tape === 'last') s += svgRect(10, 68, 4, 3, '#1b1e33') + svgRect(11, 68, 2, 1, '#f3efe2');   // Episode 1000, poking out of his pocket
+  if (o.body) return s;
   return svgScene("A long table set for Christmas in a warm room, with friends, a snowman, a yeti and a goose squeezed in round it, Joy in the doorway in her black coat, and one chair pulled out at the near end with a place card on it. A child's crayon drawing of the same table is taped to the wall, and every chair in it is taken" + ({ first: '. A videotape sits on the shelf by the door, next to the board games', last: '. A videotape pokes out of his coat pocket' }[S.tape] || '') + (S.survey != null ? '. A hairbrush stands on the shelf, handle down' : '') + (S.dance != null ? '. A small music box sits open at the end of the shelf' : ''), s);
 }
 
@@ -2842,6 +2847,98 @@ GAMES.rescue = (t, ui) => {
   draw();
   ui.say(t.story + ' ' + words('ledge.fall.' + who));
   ask([{ k: 'reach', label: words('ledge.reach') }]);
+};
+
+/* --- The Window: after The Finale, before the ending. Regis outside the friends' house in the
+   snow, and their window frosted over. Wipe the glass (drag across it, or press Wipe) and the room
+   inside shows through: the same table as the ending, with his chair still empty. The frost is a
+   canvas over the glass that creeps back where you stop; once FROST.clear of it is gone the rest
+   melts and the room ends. His own face shows faintly in the glass where it's clear. Words are
+   in [frost]. --- */
+const FROST = { glass: { x: 32, y: 12, w: 96, h: 66 }, px: 2, brush: 9, clear: .55, creep: .012, swipes: 5 };
+function frostBack(){
+  const { x, y, w, h } = FROST.glass;
+  let s = svgRect(0, 0, 160, 100, '#141a33');
+  for (let yy = 2; yy < 86; yy += 6) s += svgRect(0, yy, 160, 5, '#3a2638') + svgRect(0, yy + 5, 160, 1, '#2a1a28');   // the siding, dark red in the dark
+  s += svgRect(0, 86, 160, 14, '#dfe6f2') + svgRect(0, 86, 160, 1, '#f3f6fb');
+  s += `<polygon points="${x},86 ${x + w},86 ${x + w + 16},100 ${x - 16},100" fill="#ffb35c" opacity=".16"/>`;   // the window's light out on the snow
+  s += `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="8 6 150 94" preserveAspectRatio="xMidYMid slice">${endingSvg({ outside: true, body: true })}</svg>`;
+  s += svgRect(x, y, w, h, '#ffb35c', .08);   // the warm air in there
+  s += `<g opacity=".13">${svgSprite(x + w / 2 - 12, y + 14, 1.5, HOST, HOST_PAL)}</g>`;   // his own face, faint in the glass
+  return s;
+}
+function frostFront(){
+  const { x, y, w, h } = FROST.glass;
+  let s = svgRect(x - 4, y - 4, w + 8, 4, '#e8e0cc') + svgRect(x - 4, y + h, w + 8, 4, '#e8e0cc') + svgRect(x - 4, y, 4, h, '#e8e0cc') + svgRect(x + w, y, 4, h, '#e8e0cc');
+  s += svgRect(x + w / 2 - 1, y, 2, h, '#e8e0cc') + svgRect(x, y + h / 2 - 1, w, 2, '#e8e0cc');
+  s += svgRect(x - 8, y + h + 4, w + 16, 3, '#cfc6b0') + svgRect(x - 8, y + h + 7, w + 16, 1, '#8a8070');   // the sill
+  [[x - 6, 6], [x + 4, 9], [x + 20, 5], [x + 40, 11], [x + 58, 7], [x + 74, 10], [x + w - 2, 8]].forEach(([sx, sw]) => { s += svgRect(sx, y + h + 2, sw, 2, '#f3f6fb'); });   // snow along it
+  [[12, 10], [20, 40], [8, 70], [146, 22], [150, 55], [140, 76], [26, 82], [136, 6], [70, 4], [104, 3]].forEach(([fx, fy]) => { s += svgRect(fx, fy, 1, 1, '#f3f6fb', .8); });
+  return `<svg class="room frostfront" viewBox="0 0 160 100" shape-rendering="crispEdges" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">${s}</svg>`;
+}
+function frostPaint(cx, cw, ch, a){   // a frosted pane: milky white, speckled, with fern-like crystals growing in from the edges
+  cx.save(); cx.globalAlpha = a; cx.fillStyle = 'rgba(214,226,240,.93)'; cx.fillRect(0, 0, cw, ch);
+  cx.fillStyle = 'rgba(255,255,255,.5)';
+  for (let i = 0; i < cw * ch / 40; i++) cx.fillRect(Math.random() * cw, Math.random() * ch, 1, 1);
+  cx.strokeStyle = 'rgba(255,255,255,.55)'; cx.lineWidth = .6;
+  const fern = (x, y, ang, len, d) => {
+    if (d > 3 || len < 3) return;
+    const x2 = x + Math.cos(ang) * len, y2 = y + Math.sin(ang) * len;
+    cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x2, y2); cx.stroke();
+    for (let k = 1; k < 4; k++){ const t = k / 4, bx = x + (x2 - x) * t, by = y + (y2 - y) * t; fern(bx, by, ang + .7, len * .4, d + 1); fern(bx, by, ang - .7, len * .4, d + 1); }
+  };
+  if (a > .5) for (let i = 0; i < 14; i++){ const side = i % 4, x = side === 1 ? cw : side === 3 ? 0 : Math.random() * cw, y = side === 0 ? 0 : side === 2 ? ch : Math.random() * ch; fern(x, y, Math.atan2(ch / 2 - y, cw / 2 - x) + (Math.random() - .5), 14 + Math.random() * 16, 0); }
+  cx.restore();
+}
+GAMES.frost = (t, ui) => {
+  const { x, y, w, h } = FROST.glass, P = FROST.px, cw = w * P, ch = h * P;
+  let done = false, swipe = 0, last = null, cx = null, cv = null;
+  const finish = () => {
+    if (done) return;
+    done = true; onKey = null;
+    if (cv) cv.style.opacity = '0';
+    $('.roomwrap svg.room').setAttribute('aria-label', words('frost.picture.done'));
+    ui.finish(words('frost.done'));
+  };
+  ui.scene(`<div class="roombox"><div class="roomwrap pixel frost">${svgScene(words('frost.picture'), frostBack())}<canvas id="frostpane" width="${cw}" height="${ch}" style="position:absolute;left:${x / 1.6}%;top:${y}%;width:${w / 1.6}%;height:${h}%;touch-action:none;cursor:pointer;transition:opacity 1.6s"></canvas>${frostFront()}</div></div>`);
+  cv = $('#frostpane');
+  try { cx = cv.getContext('2d'); } catch (e) {}
+  if (cx && cx.fillRect) frostPaint(cx, cw, ch, 1);
+  const wipe = (ax, ay, bx, by, r) => {
+    if (!cx || done) return;
+    cx.save(); cx.globalCompositeOperation = 'destination-out'; cx.lineCap = 'round'; cx.lineWidth = r * 2;
+    cx.beginPath(); cx.moveTo(ax, ay); cx.lineTo(bx, by); cx.stroke(); cx.restore();
+  };
+  const at = e => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * cw, (e.clientY - b.top) / b.height * ch]; };
+  cv.onpointerdown = e => { if (done) return; try { cv.setPointerCapture(e.pointerId); } catch (er) {} last = at(e); wipe(...last, ...last, FROST.brush * P); };
+  cv.onpointermove = e => { if (!last || done) return; const p = at(e); wipe(...last, ...p, FROST.brush * P); last = p; };
+  cv.onpointerup = cv.onpointercancel = () => { last = null; };
+  const sweep = () => {   // one pass of a sleeve across the glass
+    if (done) return;
+    const band = ch / FROST.swipes, yy = band * (swipe % FROST.swipes) + band / 2;
+    wipe(4, yy, cw - 4, yy + (swipe % 2 ? -6 : 6), band * .75);
+    swipe++;
+  };
+  const cleared = () => {
+    try {
+      const d = cx.getImageData(0, 0, cw, ch).data; let n = 0, all = 0;
+      for (let i = 3; i < d.length; i += 4 * 7){ all++; if (d[i] < 90) n++; }
+      return all ? n / all : 0;
+    } catch (e) { return 0; }
+  };
+  const tick = () => {
+    if (done) return;
+    if (cx && cx.fillRect){ cx.save(); cx.globalAlpha = FROST.creep; cx.fillStyle = 'rgb(214,226,240)'; cx.fillRect(0, 0, cw, ch); cx.restore(); }   // it creeps back
+    if (cleared() >= FROST.clear) return finish();
+    later(tick, 140);
+  };
+  later(tick, 400);
+  ui.say(t.story);
+  ui.controls(`<button class="btn" id="fwipe" type="button">${words('frost.wipe')}</button><p class="muted">${words('frost.keys')}</p>`);
+  $('#fwipe').onclick = () => { sweep(); if (swipe >= FROST.swipes) later(() => { if (!done && cleared() < FROST.clear) sweep(); }, 60); };
+  onKey = e => { if (e.key === ' ' || e.key === 'Enter'){ if (e.target && e.target.id === 'fwipe') return; e.preventDefault(); sweep(); } };
+  window.frostDebug = { finish, sweep, cleared };
+  focus($('#fwipe'));
 };
 
 /* --- The Rerun: right after The Big Board, two TVs on a cart play The Pilot (left) and the

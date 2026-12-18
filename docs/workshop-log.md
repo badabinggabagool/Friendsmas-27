@@ -1487,3 +1487,10 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** Each difference between the first show and the thousandth now says its point once. About 400 words down to about 330.
 
 **How to change it.** All in `[rerun]` in script.js.
+
+
+## Round 116: new room, The Window
+
+**Why.** The Finale handed Regis a place card, and the ending opened with him already knocking. Between them there was no moment of looking in. Now there is, and it's nearly wordless: outside the friends' house in the snow, their window frosted over. You wipe the glass with your finger (or press Wipe), the frost creeps back where you stop, and through the clear patches you see the ending's own table, drawn from the same picture, with his chair still empty. His face shows faintly in the glass. Once enough is clear, the rest of the frost melts away.
+
+**How to change it.** Words are in `[frost]` in script.js. In index.html, `GAMES.frost` is the room, `FROST` sets how much needs wiping and how fast it creeps back, and the picture is `frostBack()` (the room inside is `endingSvg({ outside: true })`) and `frostFront()` (the frame and sill over the frost). It sits after `finale` in `ROOMS`, so the Finale's button now says Continue and The Window's says See the ending; dev/check.js's order check knows.

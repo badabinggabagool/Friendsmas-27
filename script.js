@@ -1504,6 +1504,21 @@ card.right: For once, the answer and the prize are the same thing.
 card.other: You turn it over, looking for a number. There isn't one.
 outro: spirit: Congratulations. You're going home with a seat at the table.
 
+[frost]
+# After The Finale, before the ending: outside the friends' house in the snow, with their window
+# frosted over. Wipe the glass (drag across it, or press Wipe) to see in. The frost creeps back
+# where you stop. The room inside is the ending's table, his chair still empty. The picture and
+# how much needs wiping are in FROST in index.html.
+kind: Wipe the glass
+title: The Window
+story: The friends' house, in the snow. Warm light inside, and the window all frosted over. The place card is in your pocket.
+keys: Drag across the glass to wipe it (or press Wipe).
+wipe: Wipe
+done: Inside, a long table, everyone talking at once. At the near end, one chair, pulled out. Nobody in it. Yet.
+# What the picture shows, for screen readers: frosted, then wiped clear.
+picture: Night, outside a house in the snow. A big window glows warm, but it's frosted over
+picture.done: The window wiped clear: inside, a long table of friends with one empty chair at the near end, and Regis's own face faint in the glass
+
 [ending]
 # The last screen, at the end of every path. "title" is its name on the path map and in
 # the room select; the screen itself shows "top" and "heading".

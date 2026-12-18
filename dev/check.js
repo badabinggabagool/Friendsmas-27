@@ -258,6 +258,7 @@ const PLAYERS = {
   },
   async dance(g){ await g.page.click('#dstart'); await g.page.evaluate(() => danceDebug.finish()); },   // The First Dance: wind it up, then let the waltz end
   async machine(g){ await g.page.click('#mplay'); await g.page.evaluate(() => machineDebug.all(true)); },   // The Answering Machine: play them all and save every one
+  async frost(g){ await g.page.evaluate(() => frostDebug.finish()); },   // The Window: wipe the frost off
   async speech(g){ await g.page.evaluate(() => speechDebug.cutAllBut(speechDebug.poem())); await g.page.click('#readit'); },   // The Speech: cut down to the hidden poem, then read it
   async lights(g){ for (const i of await g.page.evaluate(() => wingsDebug.solve())) await g.page.click(`#controls [data-i="${i}"]`); },   // The Wings: the switches that light the whole row
   async makeup(g){ for (let i = 0; i < 40 && !(await g.page.$('#next')); i++) await g.page.click('#mpowder'); },   // the Green Room: powder until he's all there   // Regis wakes up in the back, waits out the ride, then Continue
@@ -437,10 +438,14 @@ async function checkOrder(browser){
   await PLAYERS.finale(g, {}, {});                                   // The Finale has one question to answer first
   const e = Object.assign(await look(), { top: e0.top, title: e0.title, id: e0.id });
   await p.click('#next'); await p.waitForTimeout(80);
+  const fr0 = await look();
+  await PLAYERS.frost(g);                                             // The Window: wipe the frost and look in
+  const fr = Object.assign(await look(), { top: fr0.top, title: fr0.title, id: fr0.id });
+  await p.click('#next'); await p.waitForTimeout(80);
   const end = await g.phase();
-  expect('order', 'the Stash leads into Both Hands, then the Green Room, The Speech, The Wings and The Finale, and The Finale into the ending',
+  expect('order', 'the Stash leads into Both Hands, then the Green Room, The Speech, The Wings, The Finale and The Window, and The Window into the ending',
     d.id === 'stash' && d.button === await w('room.next') && le.id === 'ledge' && le.title === await w('ledge.title') && le.button === await w('room.next') && gr.id === 'greenroom' && gr.title === await w('greenroom.title') && gr.button === await w('room.next') && sp.id === 'speech' && sp.title === await w('speech.title') && sp.button === await w('room.next') && wi.id === 'wings' && wi.title === await w('wings.title') && wi.button === await w('room.next') && e.id === 'finale' && e.top === await w('finale.kind') && e.title === await w('finale.title')
-    && e.button === await w('room.last') && end === 'win', JSON.stringify({ d, le, gr, sp, wi, e, end }));
+    && e.button === await w('room.next') && fr.id === 'frost' && fr.title === await w('frost.title') && fr.button === await w('room.last') && end === 'win', JSON.stringify({ d, le, gr, sp, wi, e, fr, end }));
   await p.click('#again'); await p.waitForTimeout(80);
   const f = await look();
   expect('order', 'Play again starts over at Previously on Friendsmas', f.phase === 'play' && f.id === 'previously', JSON.stringify(f));
