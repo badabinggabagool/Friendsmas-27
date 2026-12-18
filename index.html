@@ -3210,6 +3210,11 @@ function darkSvg(st){
   // the safelight, and its red glow over everything
   s += svgDisc(20, 13, 18, '#3a0b09') + svgDisc(20, 13, 10, '#4d0f0b');
   s += svgRect(14, 4, 12, 3, '#0d0202') + svgRect(13, 7, 14, 10, '#2a0605') + svgRect(15, 9, 10, 6, '#e23b2c') + svgRect(16, 10, 4, 2, '#ff8a70');
+  // the bathroom mirror, and the note on it in red crayon
+  s += svgRect(4, 33, 32, 28, '#0d0202') + svgRect(6, 35, 28, 24, '#1f0605') + svgDisc(13, 40, 4, '#4d0f0b') + svgRect(12, 39, 2, 2, '#c33326');   // the safelight, again, in the glass
+  s += `<path d="M9 57 L31 37 M14 58 L32 42" stroke="#3a0b09" stroke-width="1.2"/>`;   // shine on the glass
+  s += `<g transform="rotate(-6 20 47)">${svgText(20, 46, 5, '#ff4a3a', 'DEVELOP')}${svgText(21, 53, 5, '#ff4a3a', 'ME')}</g>` + svgRect(26, 54, 1, 2, '#ff4a3a', .6);   // a crayon that pressed too hard
+  s += svgRect(16, 61, 8, 2, '#2a0605');   // the little shelf under it
   // the line across, with a peg for each print, and the prints already hung
   s += `<path d="M44 16 Q100 22 156 15" stroke="#8a2b22" stroke-width=".6" fill="none"/>`;
   st.hung.forEach((q, i) => {
@@ -3229,6 +3234,7 @@ function darkSvg(st){
   s += svgRect(0, 64, 160, 36, '#2a0605') + svgRect(0, 64, 160, 2, '#4d0f0b') + svgRect(0, 66, 160, 1, '#0d0202');
   s += svgRect(P.x - 8, P.y - 6, P.w + 16, P.h + 13, '#0d0202') + svgRect(P.x - 6, P.y - 4, P.w + 12, P.h + 9, '#3a0b09');
   s += svgRect(P.x - 5, P.y - 3, P.w + 10, 1, '#6e1a16', .6);   // the shine on the developer
+  s += `<path d="M101 79 L108 60 M103 80 L110 61" stroke="#8a2b22" stroke-width="1" stroke-linecap="round"/>` + svgRect(108, 58, 3, 3, '#8a2b22');   // the tongs, resting on the tray
   s += svgRect(110, 74, 22, 18, '#0d0202') + svgRect(112, 76, 18, 14, '#3a0b09') + svgRect(136, 74, 22, 18, '#0d0202') + svgRect(138, 76, 18, 14, '#3a0b09');
   s += svgText(121, 97, 4, '#7a1d17', 'STOP') + svgText(147, 97, 4, '#7a1d17', 'FIX');
   // the prints still waiting, blank, at the left

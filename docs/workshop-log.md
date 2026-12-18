@@ -1858,3 +1858,7 @@ Tap Regis and his smoke on the title screen and a music box winds up and plays t
 ## Round 179: Monty Silver's audience becomes people
 
 The warm-up's audience was rows of identical grey shapes. Now every seat holds someone different: skin tones, hair, a few woolly hats, a bald head catching the light, and the stage light on the side of each face. The house lights come up when the room reacts and drop right down for QUIET. A studio camera stands in front, its red light on while you hold up a sign.
+
+## Round 180: the darkroom's mirror
+
+The darkroom's opening mentions a note on the mirror, but there was no mirror. Now there is: DEVELOP ME scrawled in red crayon, the safelight caught in the glass, a little shelf under it. A pair of tongs rests on the developer tray.
