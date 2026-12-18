@@ -570,7 +570,7 @@ skipped: The ad cuts off mid-sentence and the TV goes dark. Somewhere behind you
 # childhood flashback: somebody tells him to be nice, and grown-up Regis looks back on it.
 kind: Castle battle
 title: The Playroom
-story: Behind the stage is a playroom from years ago. You are small again, in a clip-on gold tie. Two toy-block castles face off across the rug, and a kid in a paper crown guards the far one. The boy in the red coat sits in the corner, watching.
+story: Behind the stage, a playroom from years ago. You're small again, in a clip-on gold tie. Two block castles face off across the rug, and a kid in a paper crown guards the far one. The boy in the red coat watches from the corner.
 first: Your shot: knock the kid's treasure chest over, or off its red square.
 again: Your shot.
 keys: Aim with the arrow keys or W A S D. Hold Space, then let go to fire.

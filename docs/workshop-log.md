@@ -1556,3 +1556,9 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** After The Darkroom, the credits end with a little row of photos: the three red prints from the line, cardboard Regis in each, and then one more in full colour, captioned This year. It's tonight's table, with the real Regis by his chair and the cardboard one pinned up on the wall behind him.
 
 **How to change it.** `creditsAlbum()` in `index.html` (the `.album` styles sit with the credits styles); `album` and `album.now` in `[credits]`.
+
+## Round 127: the album keeps your mistakes, and a shorter playroom
+
+**Why.** The prints in the credits album now look exactly as they came out of the tray: a ghostly one stays ghostly, a dark one stays dark. The Playroom's opening is a little shorter.
+
+**How to change it.** `S.darkPrints` is set in `GAMES.darkroom` and read in `creditsAlbum()`; the playroom story is in `[playroom]`.

@@ -1194,7 +1194,7 @@ skipped: The ad cuts off mid-sentence and the TV goes dark. Somewhere behind you
 # childhood flashback: somebody tells him to be nice, and grown-up Regis looks back on it.
 kind: Castle battle
 title: The Playroom
-story: Behind the stage is a playroom from years ago. You are small again, in a clip-on gold tie. Two toy-block castles face off across the rug, and a kid in a paper crown guards the far one. The boy in the red coat sits in the corner, watching.
+story: Behind the stage, a playroom from years ago. You're small again, in a clip-on gold tie. Two block castles face off across the rug, and a kid in a paper crown guards the far one. The boy in the red coat watches from the corner.
 first: Your shot: knock the kid's treasure chest over, or off its red square.
 again: Your shot.
 keys: Aim with the arrow keys or W A S D. Hold Space, then let go to fire.
@@ -2659,7 +2659,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, route: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -2706,7 +2706,7 @@ function show(){
   screenFor(S.phase)();
 }
 function newRun(){
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, route: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, debug: !!S.debug };
   show();
 }
 
@@ -2919,7 +2919,8 @@ function creditsSting(){
 function creditsAlbum(){   // after The Darkroom: the three prints from the line, and one more, in colour, from tonight
   if (S.darkroom == null) return '';
   const tilt = ['-3deg', '2deg', '-1.5deg', '2.5deg'];
-  const prints = [0, 1, 2].map(i => `<figure style="--r:${tilt[i]}"><svg viewBox="0 0 52 34" shape-rendering="crispEdges" aria-hidden="true">${svgRect(0, 0, 52, 34, DK.paper)}${darkPhoto(i)}</svg><figcaption></figcaption></figure>`);
+  const how = S.darkPrints || [];
+  const prints = [0, 1, 2].map(i => `<figure style="--r:${tilt[i]}"><svg viewBox="0 0 52 34" shape-rendering="crispEdges" aria-hidden="true">${svgRect(0, 0, 52, 34, DK.paper)}<g opacity="${how[i] === 'pale' ? .38 : 1}">${darkPhoto(i)}</g>${how[i] === 'dark' ? svgRect(0, 0, 52, 34, DK.ink, .72) : ''}</svg><figcaption></figcaption></figure>`);   // just as they came out of the tray
   const now = `<figure style="--r:${tilt[3]}"><svg viewBox="0 16 108 70" shape-rendering="crispEdges" role="img" aria-label="${esc(words('credits.album.now'))}">${endingSvg({ body: true })}</svg><figcaption>${words('credits.album.now')}</figcaption></figure>`;
   return `<p class="eyebrow">${words('credits.album')}</p><div class="album">${prints.join('') + now}</div>`;
 }
@@ -4674,6 +4675,7 @@ GAMES.darkroom = (t, ui) => {
     }
     if (snd){ const last = snd; snd = null; cleanup = null; setTimeout(() => last.close(), 2000); }   // let the drips finish
     S.darkroom = st.hung.filter(k => k === 'good').length;
+    S.darkPrints = st.hung.slice();   // how each one came out, for the album at the end of the credits
     ui.finish(words('darkroom.done'));
     sayMore($('#dialog'), words('darkroom.end'));
   };
