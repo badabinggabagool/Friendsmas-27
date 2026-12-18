@@ -663,7 +663,7 @@ at.drawing: Your drawing, half done, in red crayon: a man in a tie behind a desk
 # {you} is your username, just below. {tim} is the newbie's username, from [voices].
 kind: Old online game
 title: FriendScape
-story: Years pass in a blink. You're fourteen, it's two in the morning, and the family computer glows in the dark. The world on it goes blocky: a little polygon town under a black sky, where strangers shout in yellow letters. Your bag holds an axe, a tinderbox and a Christmas cracker, but not one coin. A yellow arrow bobs over a newbie by the trees.
+story: You're fourteen. It's 2 a.m., and the family computer glows. A blocky town, strangers shouting in yellow letters, and a newbie by the trees. In your bag: an axe, a tinderbox, a Christmas cracker. No coins.
 username: Final Answer
 welcome: Welcome to FriendScape.
 
@@ -708,7 +708,7 @@ examine.fire: Warm, crackly and free. The best things in this game are.
 examine.ditch: The edge of the Wilderness. Nothing good is on the other side.
 examine.house: Somebody's house. The door doesn't open. Hardly any doors here do.
 examine.cracker: It takes two people to pull a cracker.
-examine.axe: A bronze axe. It has seen better days, and so have you.
+examine.axe: A bronze axe. It has seen better days. So have you.
 examine.tinderbox: Useful for lighting a fire.
 examine.logs: Logs, freshly cut.
 
@@ -716,13 +716,13 @@ examine.logs: Logs, freshly cut.
 nothing: Nothing interesting happens.
 cant: You can't reach that.
 busy: {name} is too busy fishing to answer.
-report: Thank you. Your report has been received, and someone will look at it in a year or two.
-alone: You can't pull a cracker on your own. Use it on another player: click it in your bag, then click them.
-pine.chop: You raise your axe, and the whole town gasps. You lower your axe.
+report: Thank you. Someone will look at your report in a year or two.
+alone: It takes two to pull a cracker. Click it in your bag, then click a player.
+pine.chop: You raise your axe. The whole town gasps. You lower your axe.
 
 # The newbie, {tim}. First he's cold.
 tim.cold: tim: hi... im new. its so cold here. do u know how 2 make a fire?
-tim.how: You do, as it happens. Chop down a tree for some logs, then light them with your tinderbox.
+tim.how: You do, as it happens. Chop a tree, then light the logs.
 tim.wait: tim: the trees r right there i think. brrr
 tim.hands: tim: my hands r 2 cold 2 pull anything :(
 tim.trade: tim: i dont have anything 2 trade. i dont even have a fire
@@ -733,17 +733,17 @@ tim.chat: tim: hello?? any1??
 # Once there's a fire, he comes over to it.
 tim.fire: tim: wave: a fire!!! can i sit here?? ty {you}!!
 tim.warm: tim: so warm :) i never pulled a cracker b4
-tim.hint: He's warming his hands by your fire. Now pull your cracker with him: click it in your bag, then click him.
+tim.hint: He's warming his hands by your fire. Click the cracker in your bag, then click him.
 
 # Chopping and lighting.
 chop: You swing your axe at the tree.
 chop.logs: You get some logs.
-chop.level: Congratulations, you've just advanced a Woodcutting level! You are now level 2.
+chop.level: Congratulations, you've just advanced a Woodcutting level!
 chop.more: You get some more logs.
 chop.hint: Logs! Click them in your bag to light them.
 light: You crouch down and strike your tinderbox.
 light.done: The fire catches, and the logs begin to burn.
-light.level: Congratulations, you've just advanced a Firemaking level! You are now level 2.
+light.level: Congratulations, you've just advanced a Firemaking level!
 light.taken: There's already a fire here.
 
 # Pulling the cracker.
@@ -762,12 +762,12 @@ take: Take the hat
 # If you let him keep it.
 kept: tim: wave: god bless us every 1!!!
 kept.friend: {tim} has been added to your friends list.
-kept.end: One fire, one newbie, one name on your friends list. You've had bigger wins. You can't think of a better one.
+kept.end: One fire, one newbie, one friend. You've had bigger wins. Not better ones.
 # If you take it.
-took: You put on the rarest hat in the game. Every player in town wants to trade you.
+took: You put on the rarest hat in the game. Everyone in town wants to trade you.
 took.tim: tim: np! merry friendsmas :)
 took.gone: {tim} has logged out.
-took.end: The rarest hat in the game, and a crowd of strangers who want it. Somehow your head has never felt colder.
+took.end: The rarest hat in the game, and a crowd who want it. Your head has never felt colder.
 
 # The scroll at the end.
 quest.done: Quest complete!
@@ -781,13 +781,13 @@ reward.take: 1 blue party hat
 reward.take: A cold head
 
 # The Wilderness, north of the ditch.
-wild.warn: WARNING! Past this ditch is the Wilderness, where other players can attack you. Cross it anyway?
+wild.warn: WARNING! Past this ditch, other players can attack you. Cross anyway?
 wild.go: Cross the ditch
 wild.stay: Stay here
 wild.stayed: Probably wise.
 wild.attack: pker: red: SIT
 dead: Oh dear, you are dead!
-dead.back: You wake up under the Christmas tree with all your things. This game is kinder than most.
+dead.back: You wake under the Christmas tree with all your things. This game is kinder than most.
 dead.taunt: pker: wave: gf
 
 # Everybody else, when you talk to them, trade with them or use your cracker on them.
@@ -797,7 +797,7 @@ rich.cracker: rich: i have 6 party hats. still lonely tho
 doubler.talk: doubler: flash1: DOUBLING MONEY!! trade me
 doubler.trade: You have 0 coins. Doubled, that's still 0.
 doubler.cracker: doubler: hand it over, ill pull it 4 u. trust me
-doubler.cracker.no: You've met this kind of player before. You've hosted this kind of player before.
+doubler.cracker.no: You've met this kind of player before. You've hosted this kind of player.
 pker.talk: pker: 1v1 me wildy
 pker.trade: pker: trade? meet me past the ditch
 pker.cracker: pker: wildy. now. bring the cracker

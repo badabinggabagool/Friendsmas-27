@@ -1368,3 +1368,10 @@ doesn't let go yet." Then: "Years later, you bought her a gold one. It played a 
 **How to change it.** `[dance]` in script.js. In index.html, `DANCE` holds the tempo, the timing
 window and the tune (one bar per line, as note numbers); the picture is `danceSvg()` and the couple
 `danceCouple()`. `S.dance` keeps how many steps landed, for later rooms.
+
+## Round 99: FriendScape, trimmed
+
+**Why.** The chat jokes were already short; the narration around them wasn't. The opening is now
+four quick sentences, the how-to lines are one step each, and the two endings are a line apiece.
+
+**How to change it.** `[mmo]` in script.js.
