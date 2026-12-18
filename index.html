@@ -707,6 +707,7 @@ const ROOMS = [
   { id: 'survey',       type: 'feud' },          // at nine, on the carpet, playing along with Monty Silver's survey show
   { id: 'shadows',      type: 'shadows' },       // at eleven, a power cut on Christmas Eve: shadow puppets for three stuffed animals
   { id: 'mmo',          type: 'mmo' },           // FriendScape: a memory from his teens, one cracker and one newbie
+  { id: 'mixtape',      type: 'mixtape' },       // at sixteen, taping the radio countdown: the songs, not the DJ
   { id: 'warmup',       type: 'cue' },           // at nineteen, the kid with the signs at Monty Silver's show
   { id: 'cuecards',     type: 'cards' },         // five minutes before The Pilot: his opening, dropped down the basement stairs
   { id: 'pilot',        type: 'wheel' },         // the first night of his first show, at twenty-two: a pizza-box prize wheel
@@ -868,7 +869,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -934,7 +935,7 @@ function show(){
 }
 function newRun(){
   forgetRun();
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, debug: !!S.debug };
   show();
 }
 
@@ -2458,6 +2459,176 @@ GAMES.shadows = (t, ui) => {
   ui.say(t.story + ' ' + asks[0]);
   buttons();
   focus($('#shleft'));
+};
+
+/* --- The Countdown: between FriendScape and The Warm-Up, Regis at sixteen tapes the Friday night
+   radio countdown off the air. Hold Record (or Space) while a song plays and let go when the DJ
+   talks. MIX.segs is the broadcast in order, in seconds; the strip along the bottom of the picture
+   scrolls it past the tape head so you can see what's coming. Songs are gold, talk is grey, and
+   whatever you taped is marked red under it. The ending is "clean", "talky" or "thin", by how much
+   of the songs and of the talk got on the tape; "after" follows. S.mixtape: { m, k }, the share of
+   the music and of the talk on the tape, in percent. --- */
+const MIX = { lead: 1.6, px: 9, head: 44, segs: [['talk', 3], ['song', 6], ['talk', 2.5], ['song', 6], ['talk', 3], ['song', 7], ['talk', 2.5]], clean: [75, 12], thin: 50,
+  // three original songs for the radio: [midi notes, seconds a note], 0 a rest. Bubblegum, a slow one, and something with guitars
+  songs: [[[72, 74, 76, 79, 76, 74, 72, 0, 76, 76, 74, 72, 71, 72, 74, 0], .25], [[67, 0, 72, 71, 69, 0, 67, 64, 65, 67, 69, 0, 67, 0, 0, 0], .375], [[64, 64, 67, 64, 69, 67, 64, 62, 64, 64, 67, 64, 71, 69, 67, 0], .25]] };
+const mixAt = T => { let a = MIX.lead; for (const [kind, len] of MIX.segs){ if (T >= a && T < a + len) return kind; a += len; } return null; };
+const mixEnd = () => MIX.lead + MIX.segs.reduce((n, [, len]) => n + len, 0);
+function mixtapeSvg(done){
+  let s = svgRect(0, 0, 160, 100, '#1c1830') + svgRect(0, 70, 160, 30, '#3e2818') + svgRect(0, 70, 160, 3, '#5a3a24') + svgRect(0, 73, 160, 1, '#2a1a10');
+  // the window, a streetlight outside, and a poster of Monty Silver's show over the desk
+  s += svgRect(122, 8, 30, 28, '#0f1226') + `<circle cx="146" cy="13" r="6" fill="#ffb347" opacity=".08"/><circle cx="146" cy="13" r="3.5" fill="#ffb347" opacity=".14"/>` + svgRect(145, 12, 2, 2, '#ffd98a') + svgRect(145.5, 14, 1, 22, '#2a2d38');
+  s += svgRect(122, 8, 30, 1, '#3a3148') + svgRect(136.5, 8, 1, 28, '#3a3148') + svgRect(122, 21.5, 30, 1, '#3a3148');
+  s += svgRect(10, 10, 22, 28, '#2e3a66') + svgRect(11, 11, 20, 4, '#e5546a') + svgText(21, 14, 2.3, '#ffd166', esc(words('survey.title').toUpperCase())) + svgSprite(15, 17, 1, HOST.slice(0, 12), MONTY_PAL) + svgRect(10, 10, 22, 1, '#f3efe2', .2);
+  s += svgRect(20.5, 9, 1, 2, '#e5546a');   // a thumbtack
+  // the boombox: handle, speakers, the radio dial, the tape deck
+  s += svgRect(52, 32, 56, 2, '#5b6178') + svgRect(52, 32, 2, 7, '#5b6178') + svgRect(106, 32, 2, 7, '#5b6178');
+  s += svgRect(32, 38, 96, 32, '#2a2d38') + svgRect(32, 38, 96, 1, '#4a4f60') + svgRect(32, 69, 96, 1, '#16181f');
+  for (const cx of [47, 113]){
+    s += `<circle cx="${cx}" cy="56" r="11" fill="#16181f"/><circle cx="${cx}" cy="56" r="9" fill="#23252f"/><circle cx="${cx}" cy="56" r="3" fill="#3a3d4a"/>`;
+    for (let a = 0; a < 6; a++) s += svgRect(cx + Math.round(Math.cos(a) * 6) - .5, 56 + Math.round(Math.sin(a) * 6) - .5, 1, 1, '#3a3d4a');
+  }
+  s += svgRect(62, 41, 36, 4, '#16181f') + [64, 68, 72, 76, 80, 84, 88, 92, 96].map(x => svgRect(x, 42, .5, 2, '#8d93ad')).join('') + svgRect(83, 41, 1, 4, '#e5546a');   // the dial, on the countdown station
+  s += svgRect(64, 47, 32, 19, '#16181f') + svgRect(66, 49, 28, 14, '#0c0e14');
+  s += svgRect(67, 50, 26, 12, '#e8e4da') + svgRect(67, 50, 26, 3, '#e5546a') + svgRect(71, 55, 18, 5, '#2a2d38');   // the cassette, its window
+  s += svgRect(70, 35.5, 4, 2.5, '#5b6178') + svgRect(76, 35.5, 4, 2.5, '#5b6178') + svgRect(82, 35.5, 4, 2.5, '#5b6178') + svgRect(88, 35.5, 4, 2.5, '#c0392b');   // play, stop, rewind, record
+  if (done) s += svgText(80, 52.6, 2.6, '#1b1e33', esc(words('mixtape.label')));   // the label, in marker
+  // the strip of what's on the air, along the desk, under everything that moves
+  s += svgRect(6, 80, 148, 16, '#120c08') + svgRect(6, 80, 148, 1, '#2a1a10');
+  s += '<g id="mxdyn"></g>';
+  return svgScene(done ? words('mixtape.picture.done') : words('mixtape.picture'), s);
+}
+function mixtapeDyn(T, recs, rec){
+  let s = '';
+  const spin = rec ? T * 240 : 0;
+  for (const cx of [75, 85]){
+    s += `<circle cx="${cx}" cy="57.5" r="2.2" fill="#f3efe2"/><g transform="rotate(${spin.toFixed(1)} ${cx} 57.5)">${svgRect(cx - 2, 57.25, 4, .5, '#1b1e33') + svgRect(cx - .25, 55.5, .5, 4, '#1b1e33')}</g>`;
+  }
+  if (rec) s += `<circle cx="90" cy="34" r="1" fill="#ff3b3b"/>`;   // the red light
+  const kind = mixAt(T);
+  if (kind === 'song') for (let i = 0; i < 2; i++){ const a = (T * 1.2 + i * .5) % 1; s += [47, 113].map(cx => svgRect(cx - 3 + i * 5, 44 - a * 10, 1, 2, '#ffd166', (1 - a).toFixed(2)) + svgRect(cx - 2 + i * 5, 44 - a * 10, 1, 1, '#ffd166', (1 - a).toFixed(2))).join(''); }
+  if (kind === 'talk') s += [47, 113].map(cx => svgRect(cx - 4, 42 - (T * 7 % 3), 8, 1, '#8d93ad', .7)).join('');
+  // the strip: everything on the air, sliding left past the tape head
+  let a = MIX.lead, out = '';
+  const X = t => MIX.head + (t - T) * MIX.px;
+  for (const [k, len] of MIX.segs){
+    const x0 = Math.max(7, X(a)), x1 = Math.min(153, X(a + len));
+    if (x1 > x0){
+      if (k === 'song'){ out += svgRect(x0, 84, x1 - x0, 4, '#ffd166', a + len < T ? .35 : .9); for (let n = Math.ceil(a * 2); n < (a + len) * 2; n++){ const x = X(n / 2); if (x > 7 && x < 153) out += svgRect(x, 83 + (n % 3), 1, 1, '#1b1e33', .6); } }
+      else for (let x = x0; x < x1; x += 2) out += svgRect(x, 85 + ((Math.round(x) / 2) % 2), 1.6, 1, '#8d93ad', a + len < T ? .35 : .8);
+    }
+    a += len;
+  }
+  for (const [r0, r1] of recs){ const x0 = Math.max(7, X(r0)), x1 = Math.min(153, X(r1)); if (x1 > x0) out += svgRect(x0, 90, x1 - x0, 2, '#e5546a'); }
+  out += svgRect(MIX.head, 81, 1, 14, '#f3efe2', .8);
+  return s + out;
+}
+function mixtapeSound(){   // a boombox in a bedroom: the station through a small speaker, the DJ as quick bright blips,
+                           // three songs, the clunk of the record key and the hiss of tape running
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .3; out.connect(ac.destination);
+  const radio = ac.createBiquadFilter(), rg = ac.createGain(); radio.type = 'bandpass'; radio.frequency.value = 1300; radio.Q.value = .5; rg.gain.value = 1.4; radio.connect(rg); rg.connect(out);
+  const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+  const tone = (type, f, t, len, vol, to = radio) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.setValueAtTime(vol, t + len * .7); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g); g.connect(to); o.start(t); o.stop(t + len + .05); };
+  const song = ([notes, step], t, len, i) => {
+    for (let n = 0, at = 0; at < len - .05; n++, at += step){
+      const m = notes[n % notes.length];
+      if (m) tone(i === 1 ? 'sine' : i === 2 ? 'square' : 'triangle', mtof(m), t + at, step * .9, i === 2 ? .04 : .09);
+      if (n % 4 === 0) tone('sine', mtof([48, 53, 55, 50][(n / 4) % 4] - (i === 1 ? 12 : 0)), t + at, step * 3.6, .12);
+      if (i !== 1 && n % 2 === 0) tone('square', 90, t + at, .04, .05);   // a drum machine, cheaply
+    }
+  };
+  const talk = (t, len) => {   // the DJ: fast, up, pleased with himself
+    for (let at = 0; at < len - .1;){
+      const w = .06 + Math.random() * .14, f = 150 * (1 + .25 * Math.sin(at * 5));
+      const o = ac.createOscillator(), a = ac.createBiquadFilter(), g = ac.createGain();
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(f * 1.1, t + at); o.frequency.exponentialRampToValueAtTime(f, t + at + w);
+      a.type = 'bandpass'; a.frequency.value = [800, 600, 1100, 500][Math.floor(Math.random() * 4)]; a.Q.value = 5;
+      g.gain.setValueAtTime(0, t + at); g.gain.linearRampToValueAtTime(.3, t + at + .012); g.gain.linearRampToValueAtTime(0, t + at + w);
+      o.connect(a); a.connect(g); g.connect(radio); o.start(t + at); o.stop(t + at + w + .05);
+      at += w + (Math.random() < .2 ? .18 : .03);
+    }
+  };
+  const n = ac.sampleRate, hb = ac.createBuffer(1, n, n), hd = hb.getChannelData(0);
+  for (let i = 0; i < n; i++) hd[i] = Math.random() * 2 - 1;
+  const hiss = ac.createBufferSource(), hf = ac.createBiquadFilter(), hg = ac.createGain(); hiss.buffer = hb; hiss.loop = true; hf.type = 'highpass'; hf.frequency.value = 5000; hg.gain.value = 0;
+  hiss.connect(hf); hf.connect(hg); hg.connect(out); hiss.start();
+  return {
+    now: () => ac.currentTime,
+    air: t0 => { let a = MIX.lead, k = 0; for (const [kind, len] of MIX.segs){ if (kind === 'song') song(MIX.songs[k], t0 + a, len, k++); else talk(t0 + a, len); a += len; } },
+    rec: on => { const t = ac.currentTime + .01; tone('square', on ? 180 : 140, t, .05, .08, out); hg.gain.setTargetAtTime(on ? .012 : 0, t, .05); },
+    close: () => { try { ac.close(); } catch (e) {} }
+  };
+}
+GAMES.mixtape = (t, ui) => {
+  const end = mixEnd(), recs = [];
+  let snd = null, clock = () => 0, held = false, over = false;
+  ui.scene(`<div class="roombox"><div class="roomwrap pixel">${mixtapeSvg(false)}</div></div>`);
+  const dyn = () => $('#mxdyn');
+  if (dyn()) dyn().innerHTML = mixtapeDyn(0, recs, false);
+  const press = on => {
+    if (over || !t0set || on === held) return;
+    held = on;
+    if (on) recs.push([clock(), clock()]);
+    if (snd) snd.rec(on);
+    const b = $('#mxrec'); if (b) b.classList.toggle('is-held', on);
+  };
+  let t0set = false;
+  const score = () => {
+    let a = MIX.lead, m = 0, k = 0, M = 0, K = 0;
+    for (const [kind, len] of MIX.segs){
+      const got = recs.reduce((n, [r0, r1]) => n + Math.max(0, Math.min(r1, a + len) - Math.max(r0, a)), 0);
+      if (kind === 'song'){ m += got; M += len; } else { k += got; K += len; }
+      a += len;
+    }
+    return { m: Math.round(m / M * 100), k: Math.round(k / K * 100) };
+  };
+  const finish = () => {
+    if (over) return;
+    over = true; cancelAnimationFrame(raf);
+    if (held && snd) snd.rec(false);
+    held = false;
+    S.mixtape = score();
+    const how = S.mixtape.m < MIX.thin ? 'thin' : S.mixtape.k > MIX.clean[1] ? 'talky' : 'clean';
+    ui.scene(`<div class="roombox"><div class="roomwrap pixel">${mixtapeSvg(true)}</div></div>`);
+    const keep = cleanup; cleanup = null;
+    ui.finish(how === 'thin' ? words('mixtape.thin') : how === 'talky' ? words('mixtape.talky') : words('mixtape.clean'));
+    cleanup = keep;
+    sayMore($('#dialog'), words('mixtape.after'));
+  };
+  const frame = () => {
+    const T = clock();
+    if (held && recs.length) recs[recs.length - 1][1] = T;
+    if (dyn()) dyn().innerHTML = mixtapeDyn(T, recs, held);
+    if (T >= end) return finish();
+    raf = requestAnimationFrame(frame);
+  };
+  const begin = () => {
+    snd = mixtapeSound();
+    if (snd){ const t0 = snd.now() + .2; snd.air(t0); clock = () => snd.now() - t0; cleanup = () => snd.close(); }
+    else { const t0 = performance.now() + 200; clock = () => (performance.now() - t0) / 1000; }
+    t0set = true;
+    ui.controls(`<button class="btn" id="mxrec" type="button">${words('mixtape.record')}</button><p class="muted">${words('mixtape.keys')}</p>`);
+    const b = $('#mxrec');
+    b.onpointerdown = e => { e.preventDefault(); b.setPointerCapture && b.setPointerCapture(e.pointerId); press(true); };
+    b.onpointerup = b.onpointercancel = () => press(false);
+    b.onclick = e => { if (e.detail === 0) press(!held); };    // a click with no pointer (a screen reader, a test) toggles it
+    focus(b);
+    raf = requestAnimationFrame(frame);
+  };
+  onKey = e => { if (e.key === ' ' && t0set){ e.preventDefault(); if (!e.repeat) press(true); } };
+  const onUp = e => { if (e.key === ' ' && t0set){ e.preventDefault(); press(false); } };   // and no click from the button the Space was on
+  addEventListener('keyup', onUp);
+  const tidy = () => removeEventListener('keyup', onUp);
+  const wrap = () => { const was = cleanup; cleanup = () => { tidy(); if (was) was(); }; };
+  window.mixDebug = { get state(){ return { t: clock(), held, recs: recs.map(r => r.slice()), over }; }, press, finish, score };
+  ui.say(t.story);
+  ui.controls(`<button class="btn" id="mxgo" type="button">${words('mixtape.start')}</button>`);
+  cleanup = tidy;
+  $('#mxgo').onclick = () => { begin(); wrap(); };
+  focus($('#mxgo'));
 };
 
 /* --- The Warm-Up: between FriendScape and The Pilot, Regis at nineteen is the kid with the signs at

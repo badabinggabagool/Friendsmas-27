@@ -2058,3 +2058,6 @@ Trimmed eight more lines: the stash, the rerun, the lake, the truck, the portal 
 
 ## Round 240: the bear at the Finale
 After The Shadow Show, the stuffed bear takes the last seat in the Finale audience, and Ask the audience gets one short line for him.
+
+## Round 241: The Countdown
+A new room between FriendScape and The Warm-Up. Regis at sixteen tapes the Friday night radio countdown off a boombox: hold Record through the songs, let go when the DJ talks. A strip along the desk shows what is coming, and the tape ends up clean, talky or mostly hiss. Three short original songs and a blippy DJ play through the little speaker.

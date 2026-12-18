@@ -895,6 +895,24 @@ chat: bot: purple: scroll: BEST PRICES! TRUST US!
 chat: rich: red: selling nothing. buying friends
 chat: pker: cyan: shake: sit
 
+[mixtape]
+# Between FriendScape and The Warm-Up: Regis at sixteen tapes the Friday night radio countdown. Hold
+# Record while the songs play, let go when the DJ talks. The ending is "clean", "talky" or "thin"
+# (MIX in index.html says where the lines fall), then "after". "label" is written on the cassette.
+kind: A memory
+title: The Countdown
+story: Sixteen, Friday night, the radio countdown. Tape the songs. Not the DJ.
+start: Turn it on
+record: Record
+keys: Hold Record, or hold Space, while a song plays.
+clean: Three songs, not one word of DJ. A perfect tape.
+talky: You got the songs. You got the DJ too, more than once.
+thin: Mostly hiss. There's a song in there somewhere.
+after: Years later, the DJ's bits are the ones you rewind to.
+label: FRIDAY MIX
+picture: A teenager's bedroom at night: a boombox on the desk with a blank tape in the deck, a poster of Monty Silver's game show on the wall, a streetlight outside the window, and a strip along the desk showing the songs and the talking coming up on the radio
+picture.done: The same bedroom, the countdown over, and the tape in the deck labelled FRIDAY MIX
+
 [warmup]
 # Between FriendScape and The Pilot: Regis at nineteen, the kid with the signs at somebody else's
 # game show. Monty Silver says a line, and you hold up the sign that tells the audience what to do:

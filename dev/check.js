@@ -192,6 +192,17 @@ const PLAYERS = {
     await p.keyboard.press('2');
     for (let i = 0; i < 4 && !(await p.$('#next')); i++){ await p.click('[data-g=higher]'); }
   },
+  async mixtape(g){                                // The Countdown: hold Space through the songs and let go for the DJ, until the broadcast ends
+    const p = g.page;
+    await p.click('#mxgo');
+    for (let n = 0; n < 500 && !(await p.$('#next')); n++){
+      const [song, held] = await p.evaluate(() => [mixAt(mixDebug.state.t) === 'song', mixDebug.state.held]);
+      if (song && !held) await p.keyboard.down(' ');
+      if (!song && held) await p.keyboard.up(' ');
+      await p.waitForTimeout(100);
+    }
+    await p.keyboard.up(' ');
+  },
   async shadows(g){                                // The Shadow Show: make each animal the toys ask for, then wait for the sleigh and the lights
     const p = g.page;
     for (let k = 0; k < 3; k++){
