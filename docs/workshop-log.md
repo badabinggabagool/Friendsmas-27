@@ -1580,3 +1580,9 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** The storm howls through the stuck loading door, and the howl climbs as each line's time runs out, so you can hear the ice winning. Ice ticks on the glass when a new line comes up, a right word gets three people clapping in mittens, and when the show ends the wind dies down: the snow has stopped.
 
 **How to change it.** `blizzSound()` in `index.html`; it starts on Roll camera.
+
+## Round 131: The Pilot's wheel, heard
+
+**Why.** The pizza-box wheel now clacks on every peg as it spins, slowing down with the wheel so you can hear where it's going to stop. A prize gets a bicycle bell; AGAIN! gets a sad kazoo.
+
+**How to change it.** `pilotSound()` in `index.html`; the pegs are counted in `GAMES.wheel`'s spin.

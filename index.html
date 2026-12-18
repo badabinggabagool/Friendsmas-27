@@ -2201,13 +2201,29 @@ function pilotSvg(angle, who, on){
   for (const [hx, c] of [[8, '#1b1e33'], [62, '#22263d'], [96, '#1b1e33'], [128, '#22263d'], [156, '#1b1e33']]) s += svgDisc(hx, 101, 7, c);
   return svgScene(esc(on ? words('pilot.picture') : words('pilot.picture.off')), s);
 }
+function pilotSound(){   // the pizza-box wheel: a cardboard flap clacking on every peg, a bicycle bell for a prize, a kazoo for AGAIN!
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .2; out.connect(ac.destination);
+  const tap = ac.createBuffer(1, Math.ceil(ac.sampleRate * .03), ac.sampleRate), d = tap.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+  const tone = (type, hz, t, len, vol, to) => { const o = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter(); o.type = type; o.frequency.setValueAtTime(hz, t); if (to) o.frequency.linearRampToValueAtTime(to, t + len); f.type = 'lowpass'; f.frequency.value = type === 'sine' ? 8000 : 1400; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(f); f.connect(g); g.connect(out); o.start(t); o.stop(t + len + .05); };
+  return {
+    peg: () => { const n = ac.createBufferSource(), f = ac.createBiquadFilter(); n.buffer = tap; f.type = 'bandpass'; f.frequency.value = 1100 + Math.random() * 200; f.Q.value = 2; n.connect(f); f.connect(out); n.start(); },
+    bell: () => { const t = ac.currentTime + .02; [0, .14].forEach(k => { tone('sine', 2093, t + k, .9, .35); tone('sine', 2637, t + k, .6, .12); }); },
+    again: () => { const t = ac.currentTime + .02; tone('sawtooth', 392, t, .22, .3, 370); tone('sawtooth', 330, t + .25, .45, .3, 300); },
+    close: () => { try { ac.close(); } catch (e) {} }
+  };
+}
 GAMES.wheel = (t, ui) => {
   const names = wordList('pilot.name'), intros = wordList('pilot.intro');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const n = PILOT.wedges.length, step = 360 / n;
   const landed = {};                                           // how many times each wedge has come up
   S.pilot = [];
-  let who = 0, angle = 0, agains = 0, state = 'wait', charging = false, charge = 0, idle = 0;
+  let who = 0, angle = 0, agains = 0, state = 'wait', charging = false, charge = 0, idle = 0, snd = null;
   const draw = () => drawScene(ui, pilotSvg(angle, who < names.length ? who : null, state !== 'done'), [], () => {});
   const powerNow = () => 0.12 + 0.88 * (0.5 - 0.5 * Math.cos(2 * Math.PI * charge / PILOT.chargeTime));
   const lerp = (a, p) => a[0] + p * (a[1] - a[0]);
@@ -2226,6 +2242,8 @@ GAMES.wheel = (t, ui) => {
   const letGo = () => {
     if (!charging || state !== 'aim') return;
     charging = false; state = 'spin';
+    if (!snd){ snd = pilotSound(); if (snd) cleanup = () => { if (snd) snd.close(); snd = null; }; }
+    let peg = Math.floor((angle + step / 2) / step);
     const p = powerNow(), from = angle, by = 360 * lerp(PILOT.turns, p);
     const ms = (still ? 0.6 : lerp(PILOT.seconds, p)) * 1000, t0 = performance.now();
     ui.controls(`<p class="muted aimkeys">${words('pilot.spinning')}</p>`);
@@ -2234,6 +2252,8 @@ GAMES.wheel = (t, ui) => {
       const u = Math.min(1, (now - t0) / ms);
       angle = from + by * (1 - Math.pow(1 - u, 3));
       if (wheel) wheel.setAttribute('transform', `rotate(${angle.toFixed(2)} ${x} ${y})`);
+      const at = Math.floor((angle + step / 2) / step);
+      if (at !== peg){ peg = at; if (snd) snd.peg(); }
       const frac = (((angle + step / 2) % step) + step) % step / step;   // the pointer flicks as each peg goes by
       if (pointer) pointer.setAttribute('transform', `rotate(${(-22 * Math.max(0, 1 - frac * 5) * (1 - u)).toFixed(2)} ${x} ${y - r - 4})`);
       if (u < 1) raf = requestAnimationFrame(frame); else land();
@@ -2248,6 +2268,7 @@ GAMES.wheel = (t, ui) => {
     const id = PILOT.wedges[i];
     const line = wordAt('pilot.' + id, landed[id] || 0, { name: names[who] });
     landed[id] = (landed[id] || 0) + 1;
+    if (snd) snd[id === 'again' ? 'again' : 'bell']();
     if (id === 'again'){ agains++; ui.say(line); state = 'aim'; return spinPad(); }
     S.pilot.push({ name: names[who], prize: words('pilot.won.' + id) });
     ui.say(line);
