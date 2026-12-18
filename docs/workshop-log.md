@@ -2043,3 +2043,6 @@ Joy now stands between Regis and the boy in the red coat in the curtain call.
 
 ## Round 235: fewer words, early rooms
 Trimmed eight lines across the snow fort, the club, the portal and the survey room.
+
+## Round 236: fewer words, opening lines
+Cut eleven more room openings and exits down, from the snow fort to the Big Board.
