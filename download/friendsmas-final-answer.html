@@ -499,6 +499,9 @@ input::placeholder{color:#7482b8}
 .jingle{animation:jingle .12s steps(2) 5}
 @keyframes jingle{50%{transform:translateX(1px)}}
 .steam{animation:steam 1.4s steps(2) infinite}
+.ripple{transform-box:fill-box;transform-origin:center;animation:ripple 2.4s linear infinite}
+@keyframes ripple{0%{transform:scale(.3);opacity:.7}100%{transform:scale(2.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.ripple{animation:none}}
 @keyframes steam{50%{transform:translateY(-1px);opacity:.55}}
 @media (prefers-reduced-motion:reduce){.swirl,.flashin .room,.rain,.train,.neon,.twinkle,.peek,.snowfall,.gust,.stashpic .rattlebox,.stir,.flicker,.jingle,.steam{animation:none}.snore{animation:none;opacity:1}}
 @media (max-width:26rem){.btn{font-size:1.4rem}.art .host{width:3.8rem}.art .prize{width:3.6rem}.art .smoke{width:4rem}}
@@ -5587,42 +5590,83 @@ const ALLEY_HOTS = [
   { id: 'sign',   label: 'Neon sign',                l: 78, t: 18, w: 20,  h: 24 }
 ];
 function alleySvg(){
-  let s = svgRect(0, 0, 160, 100, '#0a0c16') + svgRect(0, 18, 160, 54, '#171a2b');
-  for (let y = 22; y < 72; y += 5) s += svgRect(0, y, 160, 1, '#1f2338');
-  for (let row = 0, y = 18; y < 72; y += 5, row++) for (let x = row % 2 ? 7 : 0; x < 160; x += 14) s += svgRect(x, y, 1, 4, '#1f2338');
+  let k = 7;
+  const rnd = () => (k = (k * 9301 + 49297) % 233280) / 233280;          // the same bricks every time
+  // the city behind the L: rooftops against a sky the streetlights have turned purple
+  let s = svgRect(0, 0, 160, 100, '#0a0c16') + svgRect(0, 9, 160, 9, '#151229') + svgRect(0, 14, 160, 4, '#2a1f3a', .7);
+  [[0, 8, 14], [14, 5, 9], [23, 10, 16], [39, 7, 11], [50, 3, 8], [58, 9, 20], [78, 6, 12], [90, 4, 10], [100, 8, 18], [118, 5, 12], [130, 2, 7], [137, 7, 23]].forEach(([x, top, w]) => {
+    s += svgRect(x, top + 4, w, 14 - top, '#0d0f1c');
+    for (let wx = x + 2; wx < x + w - 1; wx += 3) for (let wy = top + 6; wy < 16; wy += 3) if (rnd() < .22) s += svgRect(wx, wy, 1, 1, rnd() < .7 ? '#ffd98a' : '#9fd6ff', .7);
+  });
+  s += svgRect(103, 6, 1, 6, '#0d0f1c') + svgRect(102, 5, 3, 1, '#0d0f1c') + svgRect(103, 4, 1, 1, '#ff5d5d');   // a radio mast, blinking red on top
+  // the wall: bricks that aren't all the same, with mortar between
+  s += svgRect(0, 18, 160, 54, '#171a2b');
+  for (let row = 0, y = 18; y < 72; y += 5, row++){
+    s += svgRect(0, y + 4, 160, 1, '#1f2338');
+    for (let x = row % 2 ? -7 : 0; x < 160; x += 14){
+      s += svgRect(x + 13, y, 1, 4, '#1f2338');
+      const r = rnd();
+      if (r < .14) s += svgRect(x + 1, y, 12, 4, '#1d2136'); else if (r < .24) s += svgRect(x + 1, y, 12, 4, '#121524'); else if (r < .28) s += svgRect(x + 3, y + 1, 4, 1, '#232842');
+    }
+  }
+  s += svgRect(0, 18, 160, 4, '#0a0c16', .45) + svgRect(0, 66, 160, 6, '#0a0c16', .35);     // the top and the foot of the wall in shadow
   // the L: a train that passes now and then, on girders
-  s += `<g class="train">${svgRect(0, 3, 84, 9, '#11131f')}${[0, 1, 2, 3, 4, 5, 6, 7].map(i => svgRect(4 + i * 10, 5, 7, 3, '#ffd98a')).join('')}</g>`;
-  s += svgRect(0, 12, 160, 3, '#1c2030') + svgRect(0, 15, 160, 1, '#0a0c16');
-  for (let x = 6; x < 160; x += 12) s += svgRect(x, 15, 2, 3, '#1c2030');
-  // the club door: a neon sign, pink light leaking out, and a velvet rope in front
-  s += svgRect(5, 21, 36, 11, '#1c1020') + '<g class="neon"><rect x="5.5" y="21.5" width="35" height="10" fill="none" stroke="#ff5fa2" stroke-width="1"/>'
+  s += `<g class="train">${svgRect(0, 3, 84, 9, '#11131f')}${[0, 1, 2, 3, 4, 5, 6, 7].map(i => svgRect(4 + i * 10, 5, 7, 3, '#ffd98a')).join('')}${svgRect(0, 12, 84, 2, '#ffd98a', .12)}</g>`;
+  s += svgRect(0, 12, 160, 3, '#1c2030') + svgRect(0, 12, 160, 1, '#2a304b') + svgRect(0, 15, 160, 1, '#0a0c16');
+  for (let x = 6; x < 160; x += 12) s += svgRect(x, 15, 2, 3, '#1c2030') + svgRect(x + 2, 16, 4, 1, '#151829') + svgRect(x + 6, 17, 4, 1, '#151829');
+  // the club door: pink light on the bricks, a neon sign, a velvet rope in front
+  s += `<g class="neon"><ellipse cx="23" cy="27" rx="27" ry="13" fill="#ff5fa2" opacity=".09"/><ellipse cx="23" cy="27" rx="20" ry="8" fill="#ff5fa2" opacity=".08"/>`
+    + svgRect(5, 21, 36, 11, '#1c1020') + '<rect x="5.5" y="21.5" width="35" height="10" fill="none" stroke="#ff5fa2" stroke-width="1"/>'
     + '<text x="23" y="29.5" text-anchor="middle" font-size="7" fill="#ffd166" style="font-family:var(--font-display)">JACKPOT</text></g>';
   s += svgRect(11, 34, 24, 38, '#07080f') + svgRect(13, 36, 20, 36, '#2a1638') + svgRect(13, 36, 20, 1, '#ff5fa2', .7) + svgRect(13, 36, 1, 36, '#ff5fa2', .45);
-  s += svgRect(19, 41, 8, 5, '#ff5fa2') + svgRect(20, 42, 6, 3, '#ff8fc8') + svgRect(29, 54, 2, 4, '#c9cfdf') + svgRect(13, 71, 20, 1, '#ff5fa2', .9);
-  for (const x of [5, 38]) s += svgRect(x, 63, 2, 9, '#ffd166') + svgRect(x - 1, 62, 4, 2, '#ffe08a') + svgRect(x - 1, 71, 4, 1, '#b8941f');
-  [[7, 64], [12, 65], [18, 66], [24, 66], [30, 65], [35, 64]].forEach(([x, y], i, a) => { s += svgRect(x, y, (a[i + 1] ? a[i + 1][0] : 38) - x, 1, '#b3123a'); });
-  // fire escape, up over the bin
+  s += svgRect(15, 48, 16, 1, '#3a1f4c') + svgRect(15, 60, 16, 1, '#3a1f4c');
+  s += svgRect(19, 41, 8, 5, '#ff5fa2') + svgRect(20, 42, 6, 3, '#ff8fc8') + svgRect(21, 43, 1, 1, '#07080f') + svgRect(24, 43, 1, 1, '#07080f');   // the slot, and someone's eyes behind it
+  s += svgRect(29, 54, 2, 4, '#c9cfdf') + svgRect(13, 71, 20, 1, '#ff5fa2', .9);
+  for (const x of [5, 38]) s += svgRect(x, 63, 2, 9, '#ffd166') + svgRect(x - 1, 62, 4, 2, '#ffe08a') + svgRect(x - 1, 71, 4, 1, '#b8941f') + svgRect(x, 63, 1, 8, '#fff2b8', .5);
+  [[7, 64], [12, 65], [18, 66], [24, 66], [30, 65], [35, 64]].forEach(([x, y], i, a) => { s += svgRect(x, y, (a[i + 1] ? a[i + 1][0] : 38) - x, 1, '#b3123a') + svgRect(x, y + 1, (a[i + 1] ? a[i + 1][0] : 38) - x, 1, '#5e0a20'); });
+  // fire escape, up over the bin, with its ladder pulled up
   s += peekSvg('alley');
-  s += svgRect(46, 36, 32, 2, '#07080f') + svgRect(46, 28, 32, 1, '#07080f') + [46, 56, 66, 77].map(x => svgRect(x, 28, 1, 8, '#07080f')).join('');
+  s += svgRect(46, 36, 32, 2, '#07080f') + svgRect(46, 38, 32, 1, '#2a304b', .6) + svgRect(46, 28, 32, 1, '#07080f');
+  for (let x = 46; x <= 77; x += 3) s += svgRect(x, 29, 1, 7, '#07080f', x % 2 ? 1 : .7);
+  s += svgRect(46, 28, 32, 1, '#3b4366', .35);
   s += svgRect(59, 38, 1, 8, '#07080f') + svgRect(64, 38, 1, 8, '#07080f');
   for (let y = 40; y < 46; y += 3) s += svgRect(59, y, 6, 1, '#07080f');
-  // back door, open a crack, warm light behind it
-  s += svgRect(92, 32, 26, 40, '#07080f') + svgRect(94, 34, 22, 38, '#ffd98a') + svgRect(98, 34, 18, 38, '#232842') + svgRect(98, 34, 1, 38, '#3b4366') + svgRect(112, 52, 2, 3, '#8d93ad');
-  s += svgRect(102, 26, 6, 3, '#3b4366') + svgRect(103, 29, 4, 2, '#ffd98a');
+  s += svgRect(47, 38, 1, 6, '#07080f') + svgRect(48, 44, 4, 1, '#07080f');                 // a bracket into the wall
+  // a poster, half peeled: the same face as the one in the bin
+  s += `<g transform="rotate(-4 85 45)">${svgRect(81, 39, 9, 12, '#c9c2a8')}${svgRect(81, 39, 9, 2, '#b3123a')}${svgRect(83, 42, 5, 4, '#8d93ad')}${svgRect(84, 43, 3, 2, '#c9cfdf')}${svgRect(84, 45, 3, 1, '#ffd166')}${svgRect(82, 47, 7, 1, '#8d8670')}${svgRect(82, 49, 5, 1, '#8d8670')}<polygon points="86,51 90,51 90,47" fill="#171a2b"/>${svgRect(88, 48, 2, 1, '#e8e1c6')}</g>`;
+  // back door, open a crack, warm light behind it and spilling out
+  s += '<polygon points="94,72 98,72 112,100 66,100" fill="#ffd98a" opacity=".1"/><polygon points="94,72 98,72 104,100 78,100" fill="#ffd98a" opacity=".08"/>';
+  s += svgRect(92, 32, 26, 40, '#07080f') + svgRect(94, 34, 22, 38, '#ffd98a') + svgRect(94, 34, 2, 38, '#fff2b8') + svgRect(98, 34, 18, 38, '#232842') + svgRect(98, 34, 1, 38, '#3b4366') + svgRect(112, 52, 2, 3, '#8d93ad');
+  s += svgRect(99, 40, 15, 12, '#1d2238') + svgRect(99, 56, 15, 13, '#1d2238');
+  s += '<polygon points="94,34 89,30 89,74 94,72" fill="#ffd98a" opacity=".07"/>';
+  s += svgRect(102, 26, 6, 3, '#3b4366') + svgRect(103, 29, 4, 2, '#ffd98a') + '<ellipse cx="105" cy="31" rx="6" ry="3" fill="#ffd98a" opacity=".12"/>';
+  // a drainpipe, and the rain coming out of the bottom of it
+  s += svgRect(121, 18, 3, 51, '#2a304b') + svgRect(121, 18, 1, 51, '#3b4366') + [26, 44, 62].map(y => svgRect(120, y, 5, 1, '#1c2030')).join('');
+  s += svgRect(121, 69, 5, 2, '#2a304b') + svgRect(125, 70, 2, 3, '#a9bfe6', .35) + svgRect(124, 73, 5, 1, '#a9bfe6', .25);
   // neon sign
-  s += svgRect(126, 20, 28, 14, '#1c1020') + '<g class="neon"><rect x="126.5" y="20.5" width="27" height="13" fill="none" stroke="#ff5fa2" stroke-width="1"/><text x="140" y="31" text-anchor="middle" font-size="10" fill="#ff5fa2" style="font-family:var(--font-display)">JAZZ</text></g>';
-  // wet pavement, door light and neon in the puddles
-  s += svgRect(0, 72, 160, 28, '#0f1220') + svgRect(0, 72, 160, 1, '#232842');
-  s += svgRect(90, 73, 12, 2, '#ffd98a', .55) + svgRect(86, 75, 18, 3, '#ffd98a', .35) + svgRect(80, 78, 26, 4, '#ffd98a', .18);
-  s += svgRect(128, 78, 22, 1, '#ff5fa2', .6) + svgRect(132, 82, 14, 1, '#ff5fa2', .4) + svgRect(130, 87, 18, 1, '#ff5fa2', .25);
-  s += svgRect(10, 75, 26, 1, '#ff5fa2', .55) + svgRect(14, 79, 18, 2, '#ff5fa2', .35) + svgRect(8, 84, 24, 1, '#ff5fa2', .2);
-  s += svgRect(8, 84, 26, 1, '#232842') + svgRect(52, 93, 30, 1, '#232842') + svgRect(112, 95, 22, 1, '#232842');
+  s += `<g class="neon"><ellipse cx="140" cy="27" rx="22" ry="14" fill="#ff5fa2" opacity=".1"/>` + svgRect(126, 20, 28, 14, '#1c1020') + '<rect x="126.5" y="20.5" width="27" height="13" fill="none" stroke="#ff5fa2" stroke-width="1"/><text x="140" y="31" text-anchor="middle" font-size="10" fill="#ff5fa2" style="font-family:var(--font-display)">JAZZ</text></g>';
+  s += svgRect(132, 34, 1, 3, '#07080f') + svgRect(147, 34, 1, 3, '#07080f');
+  // wet pavement: a gutter, cobbles, and puddles holding the door light and the neon
+  s += svgRect(0, 72, 160, 28, '#0f1220') + svgRect(0, 72, 160, 1, '#232842') + svgRect(0, 73, 160, 1, '#07080f', .6);
+  for (let i = 0; i < 60; i++){ const x = Math.floor(rnd() * 158), y = 75 + Math.floor(rnd() * 24); s += svgRect(x, y, 2, 1, rnd() < .5 ? '#151a2c' : '#0c0e1a'); }
+  const puddle = (cx, cy, rx, ry, body) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#0a0c18"/><clipPath id="pd${cx}"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/></clipPath><g clip-path="url(#pd${cx})">${body}</g><ellipse cx="${cx}" cy="${cy - .5}" rx="${rx}" ry=".6" fill="#2a304b" opacity=".5"/>`;
+  s += puddle(23, 81, 19, 5, svgRect(13, 76, 20, 9, '#2a1638', .7) + svgRect(13, 76, 1, 9, '#ff5fa2', .35) + svgRect(19, 79, 8, 3, '#ff5fa2', .35) + svgRect(12, 77, 22, 1, '#ff5fa2', .25) + svgRect(7, 77, 2, 6, '#ffd166', .35) + svgRect(38, 77, 2, 6, '#ffd166', .35));
+  s += puddle(92, 80, 15, 4, svgRect(93, 76, 2, 8, '#fff2b8', .35) + svgRect(95, 76, 3, 8, '#ffd98a', .2) + svgRect(91, 76, 1, 8, '#ffd98a', .12));
+  s += puddle(140, 85, 17, 5, svgRect(127, 81, 26, 7, '#1c1020', .8) + svgRect(127, 81, 26, 1, '#ff5fa2', .4) + svgRect(132, 83, 5, 2, '#ff5fa2', .3) + svgRect(139, 84, 4, 2, '#ff5fa2', .25) + svgRect(145, 83, 4, 2, '#ff5fa2', .2));
+  s += puddle(64, 94, 11, 3, svgRect(55, 92, 18, 1, '#ffd98a', .15) + svgRect(58, 94, 12, 1, '#9fd6ff', .12));
+  s += [[23, 81, 0], [140, 85, .9], [92, 80, 1.6], [64, 94, .5]].map(([x, y, d]) => `<ellipse class="ripple" style="animation-delay:${d}s" cx="${x - 5}" cy="${y}" rx="3" ry="1" fill="none" stroke="#a9bfe6" stroke-width=".4" opacity="0"/>`).join('');
   // garbage bin: lid not quite shut, and something watching from inside
-  s += svgRect(48, 58, 30, 22, '#3b4366') + svgRect(48, 58, 30, 1, '#59638c') + [54, 62, 70].map(x => svgRect(x, 60, 1, 19, '#2a304b')).join('');
+  s += '<ellipse cx="63" cy="80" rx="18" ry="2.5" fill="#05060c" opacity=".7"/>';
+  s += svgRect(48, 58, 30, 22, '#3b4366') + svgRect(48, 58, 30, 1, '#59638c') + svgRect(48, 58, 2, 22, '#4a5478') + svgRect(75, 58, 3, 22, '#2a304b') + [54, 62, 70].map(x => svgRect(x, 60, 1, 19, '#2a304b')).join('');
+  s += svgRect(65, 66, 4, 3, '#323a5a') + svgRect(51, 71, 7, 4, '#c9cfdf', .25) + svgRect(52, 72, 5, 1, '#3b4366', .6) + svgRect(48, 78, 30, 2, '#2a304b');
   s += svgRect(46, 52, 34, 4, '#4a5478') + svgRect(46, 52, 34, 1, '#6b76a3') + svgRect(48, 56, 30, 2, '#07080f') + svgRect(57, 56, 1, 1, '#9dff8a') + svgRect(61, 56, 1, 1, '#9dff8a') + svgRect(61, 49, 4, 3, '#4a5478');
+  s += svgRect(56, 55, 7, 3, '#9dff8a', .08);
   // steam from a grate
-  s += svgRect(104, 91, 18, 2, '#07080f') + svgRect(108, 85, 8, 4, '#a9bfe6', .16) + svgRect(111, 79, 7, 4, '#a9bfe6', .1) + svgRect(107, 74, 6, 3, '#a9bfe6', .06);
-  return svgScene('A rainy alley at night: elevated train tracks, a club door behind a velvet rope, a fire escape, a garbage bin, a back door open a crack and a neon sign', s);
+  s += svgRect(104, 91, 18, 2, '#07080f') + [106, 110, 114, 118].map(x => svgRect(x, 91, 1, 2, '#2a304b')).join('');
+  s += `<g class="steam">${svgRect(108, 85, 8, 4, '#a9bfe6', .16)}${svgRect(111, 79, 7, 4, '#a9bfe6', .1)}${svgRect(107, 74, 6, 3, '#a9bfe6', .06)}</g>`;
+  // the edges of the picture fall away into the dark
+  s += svgRect(0, 0, 3, 100, '#05060c', .5) + svgRect(157, 0, 3, 100, '#05060c', .5) + svgRect(0, 96, 160, 4, '#05060c', .45);
+  return svgScene('A rainy alley at night under the elevated train: a club door behind a velvet rope, a fire escape, a garbage bin, a torn poster, a back door open a crack, a drainpipe, a neon sign and puddles full of light', s);
 }
 
 GAMES.alley = (t, ui) => {

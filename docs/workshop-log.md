@@ -1598,3 +1598,9 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** The 2 a.m. town was silent. Now it plays a music-box tune in three with a long rest between, like those games did, and everything you do makes its noise: axe thunks, a little level-up jingle, the tinderbox scratch, a fire that keeps crackling, the cracker's bang, a low sting at the ditch, two thuds and a falling tune when the player killer gets you, and a quest-complete flourish. The tune keeps going behind Continue.
 
 **How to change it.** `mmoSound()` in `index.html`; `TUNE` and `BASS` are the town tune. It starts on your first click or key in the room.
+
+## Round 134: the alley, redrawn
+
+**Why.** The alley was the flattest picture left on the main path. Now there's a purple city behind the L with a radio mast blinking, bricks that aren't all the same, pink light leaking round the club sign, someone's eyes behind the door slot, the back door's light falling across the wet street, a drainpipe running over, and puddles that hold the doors and the neon, rippling in the rain. A torn poster by the bin has the same face as the one in the bin. Hotspots didn't move.
+
+**How to change it.** `alleySvg()` in `index.html`; the ripples are `.ripple` in the CSS.
