@@ -2092,3 +2092,8 @@ New room after The First Dance. Regis at thirty, his turn to host. Seven guests 
 ## Round 248: the chart by the door
 
 After The Seating Chart, this year's chart is pinned by the friends' door in the ending, in Joy's writing. Eight names, one in purple. Tap it: "Yours is dead center."
+
+
+## Round 249: tighter basement
+
+Five Minutes to Air drops "You read it to" from its five early-card lines, and The Pilot and The Warm-Up lose a few words each.
