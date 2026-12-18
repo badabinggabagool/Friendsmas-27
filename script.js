@@ -158,7 +158,7 @@ list: There's one line on the guest list: your name. Next to it, somebody has cr
 # Thin ice costs nothing.
 kind: Timing
 title: The Frozen Pond
-story: Past the rope, a frozen pond lies between you and the lights on the far side. Stop the marker on the thick ice to cross safely.
+story: Past the rope, a frozen pond lies between you and the lights beyond. Stop the marker on thick ice to cross.
 legend.thin: Thin ice
 legend.thick: Thick ice
 legend.perfect: Perfect
@@ -240,7 +240,7 @@ win: The key turns. Behind the door, a stone ring hums with violet light. You le
 # A rainy back alley in Chicago. Look around, then pick the bin, the back door or the club door.
 kind: Noir
 title: Chicago. Night.
-story: The fog lets go. Chicago, a back alley, rain coming down like it's paid by the drop. A bin. A back door. A club door. A case like this, you only get to pick one.
+story: The fog lets go. Chicago, a back alley, rain like it's paid by the drop. A bin, a back door, a club door. A case like this, you only get to pick one.
 train: The L rattles overhead and shakes the rain sideways. Nobody up there is looking down.
 escape: A fire escape, slick with rain. Up is not the way out.
 # The boy in the red coat, up on the fire escape (only if you tap his face).
@@ -365,7 +365,7 @@ arrive: Hours of driving, hotter and hotter. The door rolls up on blinding green
 # comes through the leaves. Every ending finds a stone ring that leads on to the portal room.
 kind: Point and click
 title: The Jungle
-story: Warm, heavy air. Sunlight through a gap in the canopy onto old stone steps, and behind the trees, a waterfall. A few things catch your eye.
+story: Warm, heavy air. Sun through the canopy onto old stone steps, and a waterfall behind the trees. A few things catch your eye.
 idol.name: Monkey statue
 macaw.name: Scarlet macaw
 macaw: A scarlet macaw tilts its head at you, like it has heard all about you.
@@ -645,7 +645,7 @@ skipped: You skip the castle battle. The kid looks relieved.
 # The picture is drawn by surveySvg() in index.html; "picture" and "picture.done" describe it.
 kind: Play along
 title: Ask a Hundred
-story: The toy castles fold away into the living-room carpet. You're nine, much too close to the TV. Saturday night: Monty Silver asks a hundred people a question, and you guess what they said.
+story: The toy castles fold into the living-room carpet. You're nine, too close to the TV. Saturday night: Monty Silver asks a hundred people a question, and you guess what they said.
 start: Turn it up
 more: ...
 ask: monty: We asked a hundred people: what makes a good party?
@@ -859,7 +859,7 @@ chat: pker: cyan: shake: sit
 # warmupSvg() in index.html.
 kind: The sign kid
 title: The Warm-Up
-story: Nineteen, in a borrowed blazer, crouched just out of shot at Monty Silver's game show with an armful of signs. Your whole job: tell four hundred people what to feel, and when.
+story: Nineteen, in a borrowed blazer, crouched out of shot at Monty Silver's game show with an armful of signs. Your job: tell four hundred people what to feel, and when.
 # Added to the story after Ask a Hundred ([survey]).
 survey: You know this show by heart. You used to answer it from the living-room carpet.
 start: Places
@@ -1168,7 +1168,7 @@ done: The board is clear and the lights go wild. You won everything. You turn to
 # is drawn by rerunSvg() in index.html.
 kind: Spot the difference
 title: The Rerun
-story: Past the Big Board, two old TVs on a cart. One plays your first show, one your thousandth. Same set-up, same host, same grin. Tap what changed.
+story: Past the Big Board, two old TVs on a cart: your first show and your thousandth. Same set-up, same host, same grin. Tap what changed.
 # What the picture shows, for screen readers.
 picture: Two old TVs on a cart. On the left, a church basement: a pizza-box prize wheel, a young host in a brown suit, a cardboard podium with a pie on it, a bare bulb, and five people leaning in. On the right, a big studio: a board of lights, the same host in a dark suit and a gold tie, a shiny podium with a little red car on it, a lit APPLAUSE sign, and a crowd too big to make out
 # The labels under the two TVs.
@@ -1279,7 +1279,7 @@ goose: Dead end. The guard goose is in the way. You decide not to argue.
 sign: Dead end. The sign is very clear about it.
 painting: A painting of you, gold tie, perfect hair, under studio lights. You don't remember sitting for it. Dead end.
 cruel: Dead end, one corridor away from the way out. Cruel.
-win: You walk into the swirl. The corridors fold away like a screensaver switching off, and you are standing in front of the vault with both shards.
+win: You walk into the swirl. The corridors fold away like a screensaver switching off, and you're at the vault with both shards.
 
 [vault]
 # A small, tidy room behind the vault door. Three things to remember, then the mirror.
@@ -1336,7 +1336,7 @@ count: Memory {n} of {total}
 # The grand prize is in one of three gift boxes. The other two are snowball traps.
 kind: Pick a box
 title: The Stash
-story: Three gift boxes. One holds the grand prize from last Friendsmas. You rigged the other two with snowballs so nobody could beat you, and you don't remember which is which.
+story: Three gift boxes. One holds last Friendsmas's grand prize. You rigged the other two with snowballs so nobody could win, and you don't remember which is which.
 green: Green
 blue: Blue
 plum: Plum
@@ -1449,7 +1449,7 @@ places: A small knock at the door. "Places."
 # that helps ({n}). The room ends with "done", then "clean" if no flip was wasted.
 kind: Lights
 title: The Wings
-story: Pitch dark in the wings. Nine lights hang over the stage, a switch for each by your hand. A few are on. You need all nine.
+story: Pitch dark in the wings. Nine lights over the stage, a switch for each by your hand. A few are on. You need all nine.
 keys: Flip a switch, or press 1 to 9.
 first: It flips, and so do the two beside it. Whoever wired this was in a hurry.
 lit: {n} lights on, out of nine.

@@ -1886,3 +1886,7 @@ At Doug's retirement party, the two penguins from Accounts now bob along to the 
 ## Round 186: what the memories leave in the dark
 
 In the opening void, each piece of Regis you catch now leaves a faint afterimage behind: the buzzer, glowing red; his gold tie, greying; a row of prize tiles; and last, five friends at a table, looking at each other and not at the money. By the time he falls, the dark is full of the show he lost.
+
+## Round 187: nine more openings, shorter
+
+Trimmed the alley, Ask a Hundred, the warm-up, the gift boxes, the wings, the pond, the jungle, the maze's exit and the rerun TVs. Same scenes, fewer words to read before you can play.
