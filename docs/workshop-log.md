@@ -1520,3 +1520,9 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** The room reads fast now: one beat per reaction, so the clock and the ice carry the tension. About 550 words down to about 450. The roommate and the church basement callbacks stay.
 
 **How to change it.** `[blizzard]` in `script.js`.
+
+## Round 121: the truck, redrawn
+
+**Why.** The back of the truck was a dark box. Now the road outside shows up only as light: the door seams brighten and dim as the truck passes under trees, daylight spills across floorboards that run to the door, the bulb swings with the road and throws its cone with it, and dust turns in the beam. A ratchet strap and tie-down rails make it a real cargo hold. Hotspots are unchanged.
+
+**How to change it.** `truckSvg()` in `index.html`; the motion is the `.bulbswing`, `.roadlight` and `.mote` styles, all off under reduced motion.
