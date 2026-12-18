@@ -1278,10 +1278,12 @@ count: Memory {n} of {total}
 # The grand prize is in one of three gift boxes. The other two are snowball traps.
 kind: Pick a box
 title: The Stash
-story: Three gift boxes, each wrapped with suspicious care. One holds the grand prize from last Friendsmas. You rigged the other two with snowballs so nobody could beat you, and you do not remember which is which.
+story: Three gift boxes. One holds the grand prize from last Friendsmas. You rigged the other two with snowballs so nobody could beat you, and you don't remember which is which.
 green: Green
 blue: Blue
 plum: Plum
+# The gift tag on every box, in the picture. Keep it short: it's tiny.
+tag: TO: ME
 box: {color} box
 pie: The prize!
 trap: Snowball trap

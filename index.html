@@ -4904,6 +4904,8 @@ function stashSvg(b, colors){
   s += svgRect(0, 64, 160, 36, '#6b4f3a') + svgRect(0, 63, 160, 2, '#1b1a30');
   for (let y = 73; y < 100; y += 9) s += svgRect(0, y, 160, 1, '#5a4130');
   s += svgRect(12, 82, 136, 14, '#e5546a') + svgRect(12, 84, 136, 1, '#ffd166') + svgRect(12, 93, 136, 1, '#ffd166');
+  // the bare bulb from Both Hands, hanging over the rug
+  s += svgRect(39.5, 0, 1, 9, '#1b1a30') + svgRect(38, 9, 4, 3, '#ffe6a0') + `<polygon points="38,12 42,12 70,64 10,64" fill="#ffe6a0" opacity=".05"/>`;
   // the candle from the desk, out of focus behind him
   s += svgRect(132, 30, 4, 10, '#f3efe2') + `<g class="flicker">${svgRect(129, 22, 10, 12, 'rgba(255,149,71,.1)') + svgRect(133, 25, 2, 4, '#ff9547') + svgRect(133, 26, 2, 2, '#ffd166')}</g>`;
   // Regis, standing behind the boxes, with snow on his face for every trap he opened
@@ -4918,7 +4920,8 @@ function stashSvg(b, colors){
       s += svgSprite(x, y + 9, 3, GIFT_OPEN, pal);
       if (i === b.pie) s += `<g class="twinkle">${svgSprite(x - 4, y - 8, 1, SPARK, { b: '#ffd166', w: '#fffbe0' }) + svgSprite(x + 34, y - 2, 1, SPARK, { b: '#ffd166', w: '#fffbe0' })}</g>` + svgSprite(x + 6, y - 6, 2, PRIZE, PALETTE);
       else s += svgRect(x + 17, y + 2, 2, 7, '#c9cfdf') + svgRect(x + 15, y + 4, 6, 1, '#c9cfdf') + svgRect(x + 15, y + 7, 6, 1, '#c9cfdf') + [[11, -1], [16, -4], [22, 0], [19, -7], [13, -6], [24, -5]].map(([dx, dy]) => svgRect(x + dx, y + dy, 2, 2, '#f3efe2')).join('');   // a spent spring, and bits of snowball
-    } else s += `<g${b.mark[i] ? ' class="rattlebox"' : ''}>${svgSprite(x, y, 3, GIFT, pal)}</g>`;
+    } else s += `<g${b.mark[i] ? ' class="rattlebox"' : ''}>${svgSprite(x, y, 3, GIFT, pal)}`
+      + svgRect(x + 20, y + 7, .6, 6, '#f3efe2') + `<g transform="rotate(${[-8, 6, -4][i]} ${x + 26} ${y + 15})">${svgRect(x + 19, y + 12, 15, 7, '#f6f1e2') + svgRect(x + 20, y + 13, 1, 1, '#c9a23a') + svgText(x + 27.5, y + 17.4, 4, '#9e2f45', words('stash.tag'))}</g></g>`;   // a gift tag on each, in his own writing
   });
   s += buddySvg({ cat: [4, 48, 2], pigeon: [92, 27, 1] });   // the cat keeping watch by the wall, or the pigeon perched on Regis's hand
   return svgScene('Regis behind three gift boxes on a rug: green, blue and plum'

@@ -1459,3 +1459,10 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** The shed was a few boxes on a blank wall. Now it feels lived in and a little spooky at night: moonlight slants from the window across the floor, a saw, a trowel and a coiled hose hang on nails, there's a shelf of flowerpots, a paint can and an old lantern over the goose, the goose sleeps on a bed of straw, and a cobweb hangs in the corner. Nothing you tap moved.
 
 **How to change it.** `shedSvg()` in index.html.
+
+
+## Round 112: TO: ME
+
+**Why.** A small joke that says a lot about Regis without a word of dialogue: every box in the Stash now has a gift tag in his own writing that reads TO: ME. The bare bulb from Both Hands hangs over the rug too, so the two vault rooms look like the same place. The story line lost a few words.
+
+**How to change it.** The tag's words are `tag` in `[stash]` in script.js (keep it tiny). The tags and the bulb are in `stashSvg()` in index.html.
