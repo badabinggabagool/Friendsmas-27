@@ -1870,3 +1870,7 @@ Shorter lines for the cat in the bin, the truck's arrival and job sheet, and the
 ## Round 182: the credits get their music
 
 The credits used to roll in silence. Now they have their own piece: the six falling notes the night kept stopping on, played at last as a whole tune on a slow warm piano over soft chords, and every phrase lands home. It loops for as long as the names roll, with a music box joining in every other time round.
+
+## Round 183: the dead ends make noise
+
+The three dead ends behind the rune stones now sound like themselves. The waiting room: humming lights, a ticking clock, and a NOW SERVING chime that never calls you. The office party: music through the wall, a microphone tapped until it squeals, the odd delighted penguin. The laundromat: a dryer turning over, one sock thumping round in it, and something in the sheets going "ooo". Each fades in as the portal's rush dies away, and stops when you step back.
