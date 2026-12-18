@@ -1937,3 +1937,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 
 ## Round 200: the goose got in
 - The Blizzard Show: a goose now shelters from the storm in the stuck loading door. Nobody mentions it. ("The goose got in again," the friends say on the answering machine.)
+
+## Round 201: the squeak
+- The Window: the grin drawn in the breath on the glass now squeaks as it's drawn, two dots and a curve, under the music box.
