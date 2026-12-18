@@ -1917,3 +1917,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 
 ## Round 194: he turns round
 - Answering machine: once the tape is done, if Regis kept even one message, the man at the window has turned round to face the room, and his gold tie shows. Delete them all and he stays turned away.
+
+## Round 195: voices on the tape
+- Answering machine: after each beep you now hear the message itself, a murmur down a phone line too small to make out, one syllable per syllable of the words. Each friend has their own pitch, and you can hear the messages get shorter until the last one is just "Saturday."
