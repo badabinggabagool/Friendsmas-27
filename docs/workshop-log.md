@@ -2203,3 +2203,7 @@ After The Rehearsal, when the Christmas Spirit asks "Is that your final answer?"
 
 ## Round 271: the star and the mirror in the credits
 The credits now thank "A pair of big hands, holding you up" after The Star, and "Your reflection, as the first contestant" when the mirror answered in The Rehearsal. A crooked star goes in the bloopers: "The Star, 17 degrees off straight".
+
+
+## Round 272: the pond, by moonlight
+The frozen pond gets a low white moon, its light broken up in the ice, snow caught on the pines, and cattails poking through the banks with little caps of snow.
