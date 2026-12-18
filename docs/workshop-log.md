@@ -1986,3 +1986,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 
 ## Round 216: the snowman's heartbeat
 - When the snowman asks "Is that your final answer?", the party behind him goes quiet and you hear two heartbeats, the same as at the Finale. Either answer brings the party back.
+
+## Round 217: sunglasses down
+- If Regis told the snowman he was here for the love, the snowman takes his bow in the curtain call with his sunglasses pushed down, the way he looked at Regis at the rope.
