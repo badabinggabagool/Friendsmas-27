@@ -2055,3 +2055,6 @@ After The Shadow Show, the stuffed bear sits on top of the board games at the en
 
 ## Round 239: fewer words, middle of the night
 Trimmed eight more lines: the stash, the rerun, the lake, the truck, the portal room, the wings, the pond and the bin.
+
+## Round 240: the bear at the Finale
+After The Shadow Show, the stuffed bear takes the last seat in the Finale audience, and Ask the audience gets one short line for him.
