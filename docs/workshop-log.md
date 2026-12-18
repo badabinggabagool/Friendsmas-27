@@ -2112,3 +2112,8 @@ New room after Ask a Hundred. Regis at ten, a box of crayons, a red card for the
 ## Round 252: the lonely sock
 
 The Laundromat was a dead end with nothing to keep. Now you leave with its lonely sock (red, white top). In the ending, seven hooks hang under the shelf: six stockings, and one hook with his name on a tag. With the sock, it hangs there. "It was a stocking all along."
+
+
+## Round 253: the host, tapped
+
+In The Seating Chart you can tap Regis himself: "Your name isn't on the chart. You're the host. Somebody has to carry the gravy."

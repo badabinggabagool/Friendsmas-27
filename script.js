@@ -1158,6 +1158,8 @@ note.sky: Sky: "Dead center. I want to hear everything."
 note.red: Red: "Not next to Green. We're not talking."
 note.green: Green: "Not next to Red. We're not talking."
 note.purple: Purple: "Anywhere but next to Blue. The puns."
+host.label: You, with the clipboard
+host: Your name isn't on the chart. You're the host. Somebody has to carry the gravy.
 left: {n} still unhappy.
 left.one: One still unhappy.
 done: Everybody's happy. Seven chairs. You count them twice. Hosts stand. You made that rule up too.

@@ -3176,8 +3176,8 @@ GAMES.seating = (t, ui) => {
   let pick = -1, swaps = 0, done = false, snd = null;
   const draw = () => {
     const was = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.seat : null;
-    ui.scene(`<div class="roombox"><div class="roomwrap pixel">${seatingSvg(row, pick, done)}${done ? '' : row.map((g, k) => `<button class="hot" data-seat="${k}" aria-label="${SEATING.names[g]}${k === pick ? ', picked' : ''}" style="left:${(SEATING.x0 + k * SEATING.gap - 6) / 1.6}%;top:24%;width:${12 / 1.6}%;height:26%"></button>`).join('')}</div></div>`);
-    document.querySelectorAll('.hot[data-seat]').forEach(b => { b.onclick = () => tap(+b.dataset.seat); });
+    ui.scene(`<div class="roombox"><div class="roomwrap pixel">${seatingSvg(row, pick, done)}${done ? '' : row.map((g, k) => `<button class="hot" data-seat="${k}" aria-label="${SEATING.names[g]}${k === pick ? ', picked' : ''}" style="left:${(SEATING.x0 + k * SEATING.gap - 6) / 1.6}%;top:24%;width:${12 / 1.6}%;height:26%"></button>`).join('') + `<button class="hot" data-seat="host" aria-label="${words('seating.host.label')}" style="left:${12 / 1.6}%;top:56%;width:${12 / 1.6}%;height:22%"></button>`}</div></div>`);
+    document.querySelectorAll('.hot[data-seat]').forEach(b => { b.onclick = () => b.dataset.seat === 'host' ? (pick = -1, ui.say(words('seating.host')), draw()) : tap(+b.dataset.seat); });   // Regis himself isn't on the chart
     if (was != null) focus($(`.hot[data-seat="${was}"]`));   // keep keyboard focus on the seat you just used
   };
   const note = g => ({ 1: words('seating.note.blue'), 2: words('seating.note.green'), 3: words('seating.note.red'), 4: words('seating.note.yellow'), 5: words('seating.note.sky'), 6: words('seating.note.purple'), 7: words('seating.note.joy') })[g];
