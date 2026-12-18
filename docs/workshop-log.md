@@ -1790,3 +1790,9 @@ A sweep of the longest lines left that aren't picture descriptions: the snow for
 The three boxes were silent. Now every box you open tears its wrapping paper. A trap lets go with a wobbling spring and a snowball splat, then little bits of snow landing. Ringing the jingle bell gets an answer: something spring-loaded rattles back. Trying to remember makes the room go quiet, then you hear the small click of wiring you did years ago.
 
 The right box slides out its gold envelope with a cash register's ka-ching. The small room holds on to the echo a little too long, the way a win sounds when nobody's there to share it.
+
+## Round 166: in the green room you can hear yourself come back
+
+The dressing room was silent. Now the bulbs round the mirror buzz, the house warms up through the wall, and the powder puff makes a soft breath as you rub.
+
+You are a chord. While you're barely there, it's one thin low note. Every bit of powder brings in another voice and opens the chord up, warmer and brighter, until all six notes ring and the reflection is solid. Then two knocks on the door: five minutes.

@@ -4429,12 +4429,62 @@ function makeupSvg(on){
   s += '<g id="mpuff" opacity="0">' + svgDisc(0, 0, 4, '#fbe9ee') + svgRect(-3, -1, 6, 1, '#ffffff') + '</g>';
   return svgScene('A dressing room: a mirror ringed with bulbs, and in it Regis, faded almost to nothing. A rack of gold ties, a powder puff and a note taped to the glass', s);
 }
+function makeupSound(){   // the dressing room: the mirror's bulbs buzzing, the house warming up through the wall, the puff's soft breath,
+                          // and you, as a chord: one thin note while you're barely there, more notes as the powder brings you back
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .3; out.connect(ac.destination);
+  const buf = (len, fill) => { const n = Math.ceil(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate); fill(b.getChannelData(0), n); return b; };
+  const loop = (b, type, f, q, vol) => { const src = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(); src.buffer = b; src.loop = true; fl.type = type; fl.frequency.value = f; fl.Q.value = q; g.gain.value = vol; src.connect(fl); fl.connect(g); g.connect(out); src.start(); return g; };
+  let last = 0;
+  loop(buf(3, (d, n) => { for (let i = 0; i < n; i++){ last = (last + .02 * (Math.random() * 2 - 1)) / 1.02; d[i] = last * 4; } }), 'lowpass', 280, .7, .5);   // the house, through the wall
+  const buzz = ac.createOscillator(), bf = ac.createBiquadFilter(), bg = ac.createGain(); buzz.type = 'sawtooth'; buzz.frequency.value = 120; bf.type = 'bandpass'; bf.frequency.value = 2400; bf.Q.value = 6; bg.gain.value = .012;
+  buzz.connect(bf); bf.connect(bg); bg.connect(out); buzz.start();   // the bulbs round the mirror
+  // him: a warm chord, one voice at a time
+  const warm = ac.createBiquadFilter(); warm.type = 'lowpass'; warm.frequency.value = 500; warm.connect(out);
+  const voices = [130.8, 196, 261.6, 329.6, 392, 523.3].map((f, i) => {
+    const o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o2.type = 'sine';
+    o.frequency.value = f; o2.frequency.value = f * 1.003; g.gain.value = i ? 0 : .03;
+    o.connect(g); o2.connect(g); g.connect(warm); o.start(); o2.start(); return g;
+  });
+  const tone = (f0, f1, t, len, vol) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + len); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .005); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g); g.connect(out); o.start(t); o.stop(t + len + .05); };
+  const knock = t => { tone(160, 90, t, .09, .35); const n = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); n.buffer = buf(.05, (d, k) => { for (let i = 0; i < k; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / k) ** 3; }); f.type = 'lowpass'; f.frequency.value = 900; g.gain.value = .5; n.connect(f); f.connect(g); g.connect(out); n.start(t); };
+  let lastPuff = 0;
+  return {
+    wake: () => { if (ac.state === 'suspended') ac.resume(); },
+    puff: () => {                                        // the puff's soft breath, no more than a few times a second
+      const t = ac.currentTime;
+      if (t - lastPuff < .12) return; lastPuff = t;
+      const n = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+      n.buffer = buf(.18, (d, k) => { for (let i = 0; i < k; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / k); });
+      f.type = 'bandpass'; f.frequency.value = 1800 + Math.random() * 1500; f.Q.value = .8; g.gain.value = .14; n.connect(f); f.connect(g); g.connect(out); n.start(t);
+    },
+    solid: r => {                                        // how much of him is back (0 to 1): more voices, a warmer, brighter chord
+      const t = ac.currentTime;
+      voices.forEach((g, i) => g.gain.setTargetAtTime(r * voices.length > i ? .03 : 0, t, .4));
+      warm.frequency.setTargetAtTime(500 + r * 2500, t, .5);
+    },
+    done: () => {                                        // all of him, and two knocks on the door: five minutes
+      const t = ac.currentTime + .05;
+      voices.forEach(g => g.gain.setTargetAtTime(.04, t, .2)); warm.frequency.setTargetAtTime(4000, t, .3);
+      [784, 987.8, 1175, 1568].forEach((f, i) => tone(f, f, t + i * .07, 1.2, .04));
+      knock(t + 1.6); knock(t + 1.85);
+      voices.forEach(g => g.gain.setTargetAtTime(0, t + 2.6, 1));
+    },
+    close: () => { try { ac.close(); } catch (e) {} }
+  };
+}
+
 GAMES.makeup = (t, ui) => {
   const { x: ox, y: oy, k } = MAKEUP.at;
   const cells = [];                                             // every pixel of him that has a colour
   HOST.forEach((row, j) => [...row].forEach((ch, i) => { if (HOST_PAL[ch]) cells.push(j * 16 + i); }));
   const on = new Set();
   let step = 0, over = false;
+  const snd = makeupSound();                         // the press that brought you here starts it
+  if (snd) cleanup = () => snd.close();
   ui.scene(`<div class="roombox"><div class="roomwrap pixel makeup">${makeupSvg(on)}</div></div>`);
   const svg = $('.makeup svg'), puff = $('#mpuff');
   const share = () => on.size / cells.length;
@@ -4445,11 +4495,14 @@ GAMES.makeup = (t, ui) => {
       on.add(c); const el = svg.querySelector(`[data-m="${c}"]`); if (el) el.setAttribute('opacity', 1);
     });
     if (over) return;
+    if (snd) snd.solid(share());
     if (share() >= MAKEUP.done){
       over = true;
       cells.forEach(c => { on.add(c); const el = svg.querySelector(`[data-m="${c}"]`); if (el) el.setAttribute('opacity', 1); });
       puff.setAttribute('opacity', 0);
-      return ui.finish(words('greenroom.done'));
+      if (snd) snd.done();
+      const keep = cleanup; cleanup = null; ui.finish(words('greenroom.done')); cleanup = keep;   // the knock comes under Continue
+      return;
     }
     while (step < MAKEUP.steps.length && share() >= MAKEUP.steps[step]){
       ui.say(step ? words('greenroom.step2') + (S.cue != null ? ' ' + words('greenroom.tie') : '') : words('greenroom.step1')); step++;   // after Five Minutes to Air, the tie
@@ -4464,6 +4517,7 @@ GAMES.makeup = (t, ui) => {
   let rubbing = false;
   const rub = e => {
     const p = at(e); if (!p || over) return;
+    if (snd){ snd.wake(); snd.puff(); }
     puff.setAttribute('transform', `translate(${p.x} ${p.y})`); puff.setAttribute('opacity', .9);
     powder((p.x - ox) / k, (p.y - oy) / k, MAKEUP.rub);
   };
@@ -4477,6 +4531,7 @@ GAMES.makeup = (t, ui) => {
   $('#mpowder').onclick = () => {
     if (over) return;
     const c = cells.find(n => !on.has(n));
+    if (snd){ snd.wake(); snd.puff(); }
     if (c != null) powder(c % 16 + .5, Math.floor(c / 16) + .5 + MAKEUP.dab * .6, MAKEUP.dab);
   };
   ui.say(t.story);
