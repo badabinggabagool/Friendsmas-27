@@ -2102,3 +2102,8 @@ Five Minutes to Air drops "You read it to" from its five early-card lines, and T
 ## Round 250: the Friday Mix in the vault
 
 After The Countdown, the tape is on the desk in the vault, next to the candle. Tap it and the slow song plays on the music box. If he taped the DJ: "The DJ still talks over the good part."
+
+
+## Round 251: The Card
+
+New room after Ask a Hundred. Regis at ten, a box of crayons, a red card for the class party. You draw whatever you like on the front, with the pointer or the keys. Fold it: inside, in his best letters, TO EVERYBODY. Your drawing comes back at the very end, in the credits' album: "Card art by you, age ten."

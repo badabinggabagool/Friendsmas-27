@@ -223,6 +223,12 @@ const PLAYERS = {
     }
     await p.waitForSelector('#next', { timeout: 3000 });
   },
+  async crayon(g){                                 // The Card: pick a crayon, draw a line with Shift and the arrows, then fold it
+    const p = g.page;
+    await p.keyboard.press('1');
+    for (let i = 0; i < 14; i++) await p.keyboard.press('Shift+ArrowRight');
+    await p.click('#cardfold');
+  },
   async shadows(g){                                // The Shadow Show: make each animal the toys ask for, then wait for the sleigh and the lights
     const p = g.page;
     for (let k = 0; k < 3; k++){

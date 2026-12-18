@@ -700,6 +700,20 @@ at.knobs.again: Click. A man in a gold suit and a crown: "Jackpot King Moving an
 at.knobs.done: A rule is a rule.
 at.drawing: Your drawing, half done, in red crayon: a man behind a desk, and a long table of people looking at him. You haven't decided which one is you.
 
+[card]
+# Between Ask a Hundred and The Shadow Show: Regis at ten draws a card for the class party, in crayon.
+# The drawing is the player's own, and it comes back in the credits' album ("credits.album.card").
+kind: A memory
+title: The Card
+story: Ten. A box of crayons, a sheet of red paper folded in half, and the class party tomorrow.
+keys: Pick a crayon, then draw on the card. Or use the arrows and Space, with 1 to 7 for the crayons and the eraser.
+crayon: {color} crayon
+eraser: Eraser
+fold: Fold it
+done: Inside, in your best letters: TO EVERYBODY. You didn't want to leave anybody out.
+picture: A school desk from above: an open box of crayons, a pink eraser, safety scissors, a glue stick, and a card of red paper folded in half, open to draw on
+picture.done: The same desk, the card drawn on and finished with a gold star sticker
+
 [shadows]
 # Between Ask a Hundred and FriendScape: Regis at eleven, Christmas Eve, in a power cut. Shadow puppets
 # on a bedsheet for three stuffed animals, his first audience. Each "ask" is one toy's request, in
@@ -1904,6 +1918,7 @@ blooper.detours.one: The wrong turn | cut for time
 blooper.none: No bloopers tonight | the editors find this suspicious
 album: From the album
 album.now: This year
+album.card: Card art by you, age ten
 # The curtain call near the end: tonight's cast in a row, bowing in turn.
 bow: Curtain call
 bow.picture: The snowman, the goose, whoever came along, Regis, Joy and the boy in the red coat in a row between red curtains, bowing one after another

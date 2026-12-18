@@ -396,6 +396,7 @@ input::placeholder{color:#7482b8}
 .jingle{animation:jingle .12s steps(2) 5}
 .toyhop{animation:toyhop .5s steps(2) 3}
 .camflash{animation:camflash .7s ease-out forwards}
+.cardpad{position:absolute;cursor:crosshair;touch-action:none;-webkit-user-select:none;user-select:none}
 .sulk{animation:sulk 2.4s ease-in-out infinite}
 @keyframes sulk{50%{transform:translateY(-.8px)}}
 @media (prefers-reduced-motion:reduce){.sulk{animation:none}}
@@ -711,6 +712,7 @@ const ROOMS = [
   { id: 'commercial',   type: 'commercial' },    // the show cuts to an ad: the Jackpot King wants his monkey statue back
   { id: 'playroom',     type: 'castle' },
   { id: 'survey',       type: 'feud' },          // at nine, on the carpet, playing along with Monty Silver's survey show
+  { id: 'card',         type: 'crayon' },        // at ten, a card for the class party, drawn in crayon; it comes back in the credits
   { id: 'shadows',      type: 'shadows' },       // at eleven, a power cut on Christmas Eve: shadow puppets for three stuffed animals
   { id: 'mmo',          type: 'mmo' },           // FriendScape: a memory from his teens, one cracker and one newbie
   { id: 'mixtape',      type: 'mixtape' },       // at sixteen, taping the radio countdown: the songs, not the DJ
@@ -877,7 +879,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -943,7 +945,7 @@ function show(){
 }
 function newRun(){
   forgetRun();
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, debug: !!S.debug };
   show();
 }
 
@@ -1333,13 +1335,15 @@ function creditsBow(){
   s += svgRect(0, 0, 112, 3, '#7c1f33') + svgRect(0, 3, 112, 1, '#ffd166', .5);
   return `<p class="eyebrow">${words('credits.bow')}</p><svg class="bow" viewBox="0 0 112 31" shape-rendering="crispEdges" role="img" aria-label="${esc(words('credits.bow.picture'))}">${s}</svg>`;
 }
-function creditsAlbum(){   // after The Darkroom: the three prints from the line, and one more, in colour, from tonight
-  if (S.darkroom == null) return '';
+function creditsAlbum(){   // after The Darkroom: the three prints from the line, and one more, in colour, from tonight;
+                           // after The Card, the card he drew at ten goes in too
+  const card = S.card ? `<figure style="--r:-2deg"><svg viewBox="0 0 52 36" shape-rendering="crispEdges" role="img" aria-label="${esc(words('credits.album.card'))}">${svgRect(0, 0, 52, 36, '#c8323f') + svgRect(1.5, 1.5, 49, 33, CARD.paper) + cardArt(S.card, 2, 2, 2)}</svg><figcaption>${words('credits.album.card')}</figcaption></figure>` : '';
+  if (S.darkroom == null) return card ? `<p class="eyebrow">${words('credits.album')}</p><div class="album">${card}</div>` : '';
   const tilt = ['-3deg', '2deg', '-1.5deg', '2.5deg'];
   const how = S.darkPrints || [];
   const prints = [0, 1, 2].map(i => `<figure style="--r:${tilt[i]}"><svg viewBox="0 0 52 34" shape-rendering="crispEdges" aria-hidden="true">${svgRect(0, 0, 52, 34, DK.paper)}<g opacity="${how[i] === 'pale' ? .38 : 1}">${darkPhoto(i)}</g>${how[i] === 'dark' ? svgRect(0, 0, 52, 34, DK.ink, .72) : ''}</svg><figcaption></figcaption></figure>`);   // just as they came out of the tray
   const now = `<figure style="--r:${tilt[3]}"><svg viewBox="0 16 108 70" shape-rendering="crispEdges" role="img" aria-label="${esc(words('credits.album.now'))}">${endingSvg({ body: true })}</svg><figcaption>${words('credits.album.now')}</figcaption></figure>`;
-  return `<p class="eyebrow">${words('credits.album')}</p><div class="album">${prints.join('') + now}</div>`;
+  return `<p class="eyebrow">${words('credits.album')}</p><div class="album">${card + prints.join('') + now}</div>`;
 }
 function creditsSound(){   // the credits' own music, original: the six falling notes the whole night kept stopping on (the title screen,
                            // the Big Board, the vault, the speech, the rune stones) played at last as a whole tune, a slow warm piano
@@ -3196,6 +3200,119 @@ GAMES.seating = (t, ui) => {
   ui.say(t.story);
   ui.controls(`<p class="muted">${words('seating.keys')}</p>`);
   focus($('.hot[data-seat="0"]'));
+};
+
+/* --- Crayons: The Card, between Ask a Hundred and The Shadow Show. Regis at ten makes a card for
+   the class party: pick a crayon from the box and draw on the front, with the pointer or with the
+   arrows and Space (1 to 6 pick a crayon, 7 the eraser). Fold it once there's enough on it
+   (CARD.least). Whatever is drawn is kept in S.card, one character per square, and comes back at the
+   very end: in the credits' album, as the card art. --- */
+const CARD = { w: 24, h: 16, x0: 56, y0: 30, cell: 2, least: 12,
+  crayons: [['red', '#d63b3b'], ['green', '#2f8f4e'], ['gold', '#e6b422'], ['blue', '#3b6fd6'], ['brown', '#7a4d2c'], ['black', '#26283a']], paper: '#f6f0dc' };
+function cardArt(cells, x0, y0, cell){   // the drawing itself, crayon-rough: each square a touch uneven, with a lighter fleck where the wax skipped
+  let s = '';
+  for (let i = 0; i < cells.length; i++){
+    const c = +cells[i]; if (!c) continue;
+    const x = x0 + (i % CARD.w) * cell, y = y0 + Math.floor(i / CARD.w) * cell, col = CARD.crayons[c - 1][1];
+    s += svgRect(x, y, cell, cell, col, .88 + ((i * 7) % 3) * .04);
+    if ((i * 13) % 5 === 0) s += svgRect(x + cell * ((i % 2) ? .5 : .1), y + cell * .3, cell * .3, cell * .3, '#fffbe8', .35);
+  }
+  return s;
+}
+function cardBack(){
+  let s = svgRect(0, 0, 160, 100, '#b07a48');
+  for (let y = 3; y < 100; y += 7) s += svgRect(0, y, 160, .6, '#9e6a3c') + svgRect((y * 37) % 140, y + 2, 18, .4, '#c08a58');   // the desk's grain
+  s += svgRect(4, 4, 152, 1.2, '#8a5a34', .5) + svgRect(30, 6, 22, 1, '#3b6fd6', .5) + svgRect(30, 6, 1, 1, '#d63b3b', .5);   // a pencil groove, and somebody's initials scratched in
+  // the crayon box, open, at the left
+  s += svgRect(10, 26, 30, 46, '#e6b422') + svgRect(10, 26, 30, 3, '#f2cf55') + svgRect(11.5, 29, 27, 24, '#4a2e1c');
+  // safety scissors, and a glue stick with its cap off, at the right
+  s += svgDisc(124, 72, 3, '#3b6fd6') + svgDisc(124, 72, 1.6, '#b07a48') + svgDisc(130, 72, 3, '#3b6fd6') + svgDisc(130, 72, 1.6, '#b07a48') + `<polygon points="126,70 128,70 133,52 131,52" fill="#c9cfdf"/>`;
+  s += svgRect(138, 40, 6, 20, '#f3efe2') + svgRect(138, 40, 6, 4, '#7a4d2c') + svgRect(139, 36, 4, 4, '#e9e2c9') + svgRect(146, 56, 6, 5, '#7a4d2c');
+  // the card: red construction paper, folded, with the front open to draw on; a shadow under it
+  s += svgRect(53, 27, 56, 40, '#000', .18) + svgRect(51, 25, 54, 38, '#c8323f') + svgRect(52.5, 26.5, 51, 35, CARD.paper);
+  s += svgRect(51, 25, 1.2, 38, '#a12534');   // the fold
+  return s;
+}
+function cardCrayon(k, x, y, picked){   // one crayon standing in the box; the one in your hand sticks up higher
+  const [, col] = CARD.crayons[k], up = picked ? 6 : 0;
+  return svgRect(x, y - up, 3, 22, col) + `<polygon points="${x},${y - up} ${x + 3},${y - up} ${x + 1.5},${y - up - 3}" fill="${col}"/>` + svgRect(x, y - up + 5, 3, 2, '#1b1e33', .25) + svgRect(x + .6, y - up + 2, .6, 16, '#ffffff', .25);
+}
+function cardSvg(cells, pick, cur, done){
+  let s = cardBack();
+  for (let k = 0; k < 6; k++) s += cardCrayon(k, 12.5 + k * 4.3, 36, k === pick);
+  s += svgRect(10, 50, 30, 22, '#e6b422') + svgRect(10, 50, 30, 1, '#f2cf55') + svgRect(12, 60, 26, 7, '#3b6fd6') + svgRect(13, 62, 24, 2, '#f6f0dc');   // the box's front, over the crayons' feet
+  // the eraser, pink and worn, in front of the box
+  s += svgRect(26, 74, 9, 5, pick === 6 ? '#ff9fb2' : '#f4a6c0') + svgRect(26, 78, 9, 1, '#c97a8c') + (pick === 6 ? svgRect(25, 80, 11, .8, '#ffd166') : '');
+  s += cardArt(cells, CARD.x0, CARD.y0, CARD.cell);
+  if (cur != null && !done){ const x = CARD.x0 + (cur % CARD.w) * CARD.cell, y = CARD.y0 + Math.floor(cur / CARD.w) * CARD.cell; s += `<rect x="${x - .3}" y="${y - .3}" width="${CARD.cell + .6}" height="${CARD.cell + .6}" fill="none" stroke="#1b1e33" stroke-width=".5" stroke-dasharray="1 .6"/>`; }
+  if (done) s += `<g class="twinkle">${svgSprite(98, 54, 1, SPARK, { b: '#ffd166', w: '#fffbe0' })}</g>` + `<polygon points="94.0,53.1 94.8,55.4 97.2,55.4 95.3,56.9 96.0,59.3 94.0,57.9 92.0,59.3 92.7,56.9 90.8,55.4 93.2,55.4" fill="#e6b422" stroke="#c9961a" stroke-width=".3"/>`;   // a gold star sticker in the corner
+  return svgScene(done ? words('card.picture.done') : words('card.picture'), s);
+}
+function cardSound(){   // crayon on paper, a wax scrape for each square; a click for picking up a crayon; a rub for the eraser; the fold
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .3; out.connect(ac.destination);
+  const noise = (t, len, vol, f, q, shape) => { const n = Math.ceil(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * shape(i / n); const src = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(); src.buffer = b; fl.type = 'bandpass'; fl.frequency.value = f; fl.Q.value = q; g.gain.value = vol; src.connect(fl); fl.connect(g); g.connect(out); src.start(t); };
+  const tone = (f, t, len, vol) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g); g.connect(out); o.start(t); o.stop(t + len + .02); };
+  let lastScratch = 0;
+  return {
+    scratch: () => { const t = ac.currentTime; if (t - lastScratch < .05) return; lastScratch = t; noise(t + .005, .06, .25, 2600 + Math.random() * 1400, 1.4, x => Math.sin(Math.PI * x)); },
+    rub: () => { const t = ac.currentTime; if (t - lastScratch < .05) return; lastScratch = t; noise(t + .005, .08, .2, 700, .8, x => Math.sin(Math.PI * x)); },
+    pick: () => tone(900, ac.currentTime + .01, .05, .08),
+    fold: () => { const t = ac.currentTime + .02; noise(t, .35, .3, 1200, .6, x => Math.sin(Math.PI * x) * (1 - x * .4)); [72, 76, 79, 84].forEach((m, i) => tone(440 * Math.pow(2, (m - 69) / 12), t + .4 + i * .1, .6, .06)); },
+    close: () => { try { ac.close(); } catch (e) {} }
+  };
+}
+GAMES.crayon = (t, ui) => {
+  const cells = Array(CARD.w * CARD.h).fill(0);
+  let pick = 0, cur = Math.floor(CARD.h / 2) * CARD.w + Math.floor(CARD.w / 2), done = false, snd = null, down = false;
+  const art = () => cells.filter(Boolean).length;
+  const pctX = x => x / 1.6;
+  ui.scene(`<div class="roombox"><div class="roomwrap pixel"><div id="cardart">${cardSvg(cells, pick, null, false)}</div>`
+    + CARD.crayons.map(([name], k) => `<button class="hot" data-crayon="${k}" aria-label="${words('card.crayon', { color: name })}" style="left:${pctX(12 + k * 4.3)}%;top:27%;width:${pctX(4)}%;height:32%"></button>`).join('')
+    + `<button class="hot" data-crayon="6" aria-label="${words('card.eraser')}" style="left:${pctX(25)}%;top:72%;width:${pctX(11)}%;height:9%"></button>`
+    + `<div class="cardpad" id="cardpad" style="left:${pctX(CARD.x0)}%;top:${CARD.y0}%;width:${pctX(CARD.w * CARD.cell)}%;height:${CARD.h * CARD.cell}%"></div></div></div>`);
+  const draw = () => { const el = $('#cardart'); if (el) el.innerHTML = cardSvg(cells, pick, done ? null : cur, done); };
+  const start = () => { if (!snd){ snd = cardSound(); if (snd) cleanup = () => snd.close(); } };
+  const ink = i => {
+    if (done || i < 0 || i >= cells.length) return;
+    const v = pick === 6 ? 0 : pick + 1;
+    if (cells[i] === v) return;
+    cells[i] = v; start(); if (snd) (v ? snd.scratch() : snd.rub());
+    draw(); controls();
+  };
+  const choose = k => { pick = k; start(); if (snd) snd.pick(); draw(); };
+  const controls = () => {
+    const ok = art() >= CARD.least;
+    if ($('#cardfold')){ $('#cardfold').disabled = !ok; return; }
+    ui.controls(`<button class="btn" id="cardfold" type="button"${ok ? '' : ' disabled'}>${words('card.fold')}</button><p class="muted">${words('card.keys')}</p>`);
+    $('#cardfold').onclick = fold;
+  };
+  const fold = () => {
+    if (done || art() < CARD.least) return;
+    done = true; S.card = cells.join(''); draw();
+    if (snd) snd.fold();
+    const keep = cleanup; cleanup = null; ui.finish(words('card.done')); cleanup = keep;
+  };
+  document.querySelectorAll('.hot[data-crayon]').forEach(b => { b.onclick = () => choose(+b.dataset.crayon); });
+  const pad = $('#cardpad');
+  const at = e => { const r = pad.getBoundingClientRect(); const x = Math.floor((e.clientX - r.left) / r.width * CARD.w), y = Math.floor((e.clientY - r.top) / r.height * CARD.h); return x >= 0 && x < CARD.w && y >= 0 && y < CARD.h ? y * CARD.w + x : -1; };
+  pad.onpointerdown = e => { e.preventDefault(); down = true; try { pad.setPointerCapture(e.pointerId); } catch (_) {} const i = at(e); if (i >= 0){ cur = i; ink(i); } };
+  pad.onpointermove = e => { if (!down) return; const i = at(e); if (i >= 0){ cur = i; ink(i); } };
+  pad.onpointerup = pad.onpointercancel = () => { down = false; };
+  onKey = e => {
+    if (done) return;
+    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -CARD.w, ArrowDown: CARD.w }[e.key];
+    if (step){ e.preventDefault(); const n = cur + step; if (n >= 0 && n < cells.length && !(Math.abs(step) === 1 && Math.floor(n / CARD.w) !== Math.floor(cur / CARD.w))) cur = n; if (e.shiftKey) ink(cur); else draw(); return; }
+    if (e.key === ' '){ e.preventDefault(); ink(cur); return; }
+    const n = +e.key; if (n >= 1 && n <= 7) choose(n - 1);
+  };
+  window.cardDebug = { get state(){ return { cells: cells.join(''), pick, cur, done }; }, ink, choose };
+  draw();
+  ui.say(t.story);
+  controls();
 };
 
 /* --- Cards: Five Minutes to Air, right before The Pilot. Regis at twenty-two drops the six index
