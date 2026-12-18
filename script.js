@@ -1227,31 +1227,31 @@ win: You walk into the swirl. The corridors fold away like a screensaver switchi
 # A small, tidy room behind the vault door. Three things to remember, then the mirror.
 kind: Story
 title: The Vault
-story: Both shards click in and the vault swings open. No treasure. Just a small, tidy room that smells like cinnamon. Somebody lives here.
+story: Both shards click in and the vault swings open. No treasure. A small, tidy room that smells like cinnamon. Somebody lives here.
 status: Tap around the room. Memories stirring: {n} of 3
-status.done: All three memories are stirring. The mirror is waiting under its sheet.
-tie: A spare gold tie on a hook, still in its dry-cleaning bag from the studio.
-drawing: A crayon drawing of the Friendsmas table. Every chair has a name on it. At the end is one extra chair, pushed back from the table, with no name at all. You've seen it before, scrawled on a wall in the maze, at about the height of a small boy.
+status.done: All three memories are stirring. The mirror waits under its sheet.
+tie: A spare gold tie on a hook, still in its dry-cleaning bag.
+drawing: A crayon drawing of the Friendsmas table. Every chair has a name, except one at the end, pushed back. You saw it in the maze too, scrawled at the height of a small boy.
 # Only after Ask a Hundred, added to the end of "drawing".
-drawing.kid: You used to draw tables like this on the living-room carpet when you were nine, back when you hadn't decided which one was you. You picked the desk.
-recipe: A cue card from last Friendsmas. It says "And the grand prize goes to..." The rest is scorched.
+drawing.kid: You drew tables like this on the carpet when you were nine. You hadn't decided which one was you. You picked the desk.
+recipe: A cue card from last Friendsmas: "And the grand prize goes to..." The rest is scorched.
 # After Five Minutes to Air, this is added to "recipe".
-recipe.cue: It's the same handwriting as the six cards you dropped down the basement stairs, only neater. You never dropped a card again.
-boxes: Three gift boxes, each wrapped with suspicious care. They can wait a minute.
+recipe.cue: Same handwriting as the cards you dropped down the basement stairs, only neater.
+boxes: Three gift boxes, wrapped with suspicious care. They can wait.
 # The prize wheel from Regis's first show ([pilot]), in the corner. It isn't one of the three memories.
-wheel: The pizza-box prize wheel from your very first show, leaning in the corner. Somebody kept it all these years. The high five is still painted over BANKRUPT.
+wheel: The pizza-box wheel from your first show. Somebody kept it. The high five is still painted over BANKRUPT.
 # The Best Host trophy from the Big Board ([bigboard]), on a shelf. It isn't one of the three memories either.
-trophy: Your Best Host trophy, on a shelf by itself. Somebody keeps it polished. Taped under it, in red crayon: BEST AT WHAT?
+trophy: Your Best Host trophy, polished. Taped under it, in red crayon: BEST AT WHAT?
 # The APPLAUSE sign from The Warm-Up ([warmup]), against the wall. Not one of the three memories.
-sign: The APPLAUSE sign from Monty Silver's show, the night you were nineteen. You took it home on your last night as the sign kid. You never once needed it again.
+sign: The APPLAUSE sign from Monty Silver's show. You took it home at nineteen. You never needed it again.
 # Only after The Blizzard Show: a snapshot pinned to the wall by the shelf.
-photo: A snapshot from show five hundred: three people in coats and hats, waving under the 500 sign. On the back, in your old roommate's writing: SAME TIME NEXT WEEK. You never went back to that studio.
+photo: Show five hundred: three people in coats, waving under the 500 sign. On the back: SAME TIME NEXT WEEK.
 # The boy in the red coat, crouched behind the boxes (only if you tap his face).
-peek: The boy in the red coat is crouched behind the gift boxes, shaking one next to his ear. He sees you, puts it back very carefully, and is gone.
-mirror.wait: A tall mirror under a dust sheet. Your hand stops halfway. Not yet. Look around first.
-mirror: You pull the sheet away. The man in the mirror is thinner than you remember, a little see-through at the edges, like smoke.
+peek: The boy in the red coat is behind the gift boxes, shaking one by his ear. He sees you, puts it back very carefully, and is gone.
+mirror.wait: A tall mirror under a dust sheet. Not yet. Look around first.
+mirror: You pull the sheet away. The man in the mirror is thinner than you remember, see-through at the edges, like smoke.
 # Added to the mirror line when that companion is with you.
-mirror.cat: The cat presses against your leg and stays close.
+mirror.cat: The cat presses against your leg.
 mirror.pigeon: The pigeon coughs. "You look like you've seen a ghost."
 remember: Remember
 # After the flashback: what was he, really? The answer also changes the ending.
@@ -1260,7 +1260,7 @@ guest: "The one who wanted a seat at the table."
 planner: "The one who always had to win."
 bandit: "A showman. The grin stays on."
 guest.after: You say it out loud. It feels like setting down something heavy.
-planner.after: It starts coming back. Three boxes. Two traps. You set those traps yourself, years ago, so nobody could beat you. You can almost remember which is which, and you hold on to that faint memory.
+planner.after: It starts coming back. Three boxes, two traps. You set them yourself, years ago, so nobody could beat you. You almost remember which is which.
 bandit.after: You straighten your tie. The show must go on, so you pull a lucky mitten out of your own pocket.
 
 [flashback]

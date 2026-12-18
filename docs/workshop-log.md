@@ -1431,3 +1431,10 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** The last message on the answering machine is "We're still saving you a seat." Now, after that room, tapping your chair at the ending says they really did. It pays off whether he saved the message or deleted it.
 
 **How to change it.** `at.chair.saved` in `[ending]` in script.js; `endingLine()` in index.html picks it (The Speech's line still wins if he gave one).
+
+
+## Round 108: The Vault, trimmed
+
+**Why.** Every keepsake in the vault told its whole backstory. Now each is a line or two and lets the object do the talking (the wheel, the trophy with BEST AT WHAT? taped under it). About 495 words down to about 390.
+
+**How to change it.** All in `[vault]` in script.js.
