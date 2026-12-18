@@ -63,6 +63,9 @@ p{margin:0}
 .art .smoke{width:5rem}
 .drum{animation:drum 1.4s steps(8) infinite}.drum--slow{animation-duration:5s;animation-direction:reverse}
 @keyframes drum{to{transform:rotate(360deg)}}
+.scene.shiver svg{animation:shiver 2.8s ease-in-out .9s}
+@keyframes shiver{25%{filter:brightness(1.45) hue-rotate(35deg)}55%{filter:brightness(1.2) hue-rotate(-25deg)}}
+@media (prefers-reduced-motion:reduce){.scene.shiver svg{animation:none}}
 .hop{animation:hop .5s steps(1) infinite}.hop--off{animation-delay:-.25s}
 @keyframes hop{50%{transform:translateY(-1px)}}
 @media (prefers-reduced-motion:reduce){.hop{animation:none}}
@@ -5518,7 +5521,11 @@ GAMES.portal = (t, ui) => {
     if (id === 'vault') return snd && snd.vault(), ui.say(plural('portal.vault', S.shards));
     if (id === 'portal') return tuned ? enter() : (snd && snd.fog(), ui.say(words('portal.fog')));
     if (DEST[id]) heard = heard.concat(id).slice(-6);
-    if (snd && DEST[id] && heard.join() === runeOrder().join()) snd.whole();   // the six stones, left to right, are the music box tune
+    if (DEST[id] && heard.join() === runeOrder().join()){   // the six stones, left to right, are the music box tune, and the ring knows it
+      if (snd) snd.whole();
+      const sc = $('#scene'); sc.classList.remove('shiver'); void sc.offsetWidth; sc.classList.add('shiver');
+      later(() => sc.classList.remove('shiver'), 4000);
+    }
     if (S.visited.includes(id)) return snd && snd.dark(runeOrder().indexOf(id)), ui.say(DEST[id].dead
       ? words('portal.crossed', { place: DEST[id].title })
       : words('portal.dark'));

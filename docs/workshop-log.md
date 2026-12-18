@@ -1890,3 +1890,7 @@ In the opening void, each piece of Regis you catch now leaves a faint afterimage
 ## Round 187: nine more openings, shorter
 
 Trimmed the alley, Ask a Hundred, the warm-up, the gift boxes, the wings, the pond, the jungle, the maze's exit and the rerun TVs. Same scenes, fewer words to read before you can play.
+
+## Round 188: the ring shivers
+
+Play all six rune stones left to right and now you see it as well as hear it: the whole portal room flushes bright and shifts colour for a moment, as if the ring recognised the tune. Still for players who ask for less motion.
