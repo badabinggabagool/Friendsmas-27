@@ -4057,6 +4057,8 @@ function frostSound(){   // the party through the glass: a murmur, a laugh now a
   loop(brown, room, roomG);   // everybody talking at once
   const wind = ac.createBiquadFilter(), windG = ac.createGain(); wind.type = 'bandpass'; wind.frequency.value = 900; wind.Q.value = .4; windG.gain.value = .25; windG.connect(out);
   loop(buf(3, d => { for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }), wind, windG);   // and the wind out here
+  const clock = ac.createBiquadFilter(), clockG = ac.createGain(); clock.type = 'bandpass'; clock.frequency.value = 2600; clock.Q.value = 2; clockG.gain.value = .9; clockG.connect(inside);
+  loop(buf(2, d => { const n = Math.ceil(.012 * ac.sampleRate); for (let i = 0; i < n; i++){ const e = Math.pow(1 - i / n, 3); d[i] = (Math.random() * 2 - 1) * e; d[i + d.length / 2 | 0] = (Math.random() * 2 - 1) * e * .7; } }), clock, clockG);   // the clock on their wall, a minute to midnight: tick, tock
   const lfo = ac.createOscillator(), lfoG = ac.createGain(); lfo.frequency.value = .13; lfoG.gain.value = 500; lfo.connect(lfoG); lfoG.connect(wind.frequency); lfo.start();
   const burst = (t, hz, vol) => { const n = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); n.buffer = buf(.12, d => { for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / d.length); }); f.type = 'bandpass'; f.frequency.value = hz; f.Q.value = 3; g.gain.value = vol; n.connect(f); f.connect(g); g.connect(inside); n.start(t); };
   const hz = m => 440 * Math.pow(2, (m - 69) / 12);

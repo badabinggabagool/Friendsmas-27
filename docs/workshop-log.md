@@ -2010,3 +2010,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 
 ## Round 224: bells as he goes
 - When the boy in the red coat slips away from the doorway, you hear his sleigh bells once, the same bells as every time you caught him peeking. If you're not looking at the doorway, that's your clue to look.
+
+## Round 225: tick, tock
+- At the friends' window, under the party noise through the glass, a clock on their wall ticks: a minute to midnight. Muffled by the frost at first, clearer as you wipe it away. Then the knock, and the midnight strikes.
