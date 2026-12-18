@@ -1345,3 +1345,10 @@ end of The Speech.
 **How to change it.** `[speech]` in script.js (the card's lines, the poem, the replies);
 `at.chair.speech` and `at.chair.poem` in `[ending]`. In index.html, `SPEECH` sets the word limit
 and the hint time; the card is `speechSvg()`. The checks know the new room (`PLAYERS.speech`).
+
+## Round 97: The Blizzard Show, trimmed
+
+**Why.** Each line used to arrive with a paragraph of reaction. Now the opening is three sentences
+and every reaction is one beat, so the clock and the ice carry the room. The jokes stay.
+
+**How to change it.** `[blizzard]` in script.js.

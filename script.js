@@ -995,9 +995,9 @@ end: regis.thinks: I made that wheel out of a pizza box. I gave away my own dinn
 # plays the next "late" line. The order of the lines is BLIZZ in index.html.
 kind: Read the prompter
 title: The Blizzard Show
-story: Years pass. You're thirty-four, and tonight is show number five hundred. The blizzard of the decade has shut the whole city down, so the studio audience is three people in their coats. The loading door is stuck open, and the snow is blowing straight onto the teleprompter. The words are icing over as they scroll.
+story: Show five hundred, at thirty-four. A blizzard has shut down the city: your audience is three people in coats. The loading door is stuck open, and snow is icing over the teleprompter.
 start: Roll camera
-keys: Pick the word under the ice before the line scrolls away, or press 1 to 3.
+keys: Pick the word under the ice, or press 1 to 3.
 more: ...
 said: regis: {line}
 
@@ -1005,69 +1005,69 @@ line.open: Good evening, and welcome to {word} number five hundred!
 word.open: show
 fake.open: snow
 fake.open: shoe
-good.open: Three people in coats clap. One of them has mittens on, so it sounds like two and a half.
-oops.open: One of the three people in coats laughs. In fairness, it is mostly snow tonight.
+good.open: Three people in coats clap. In mittens, it sounds like two and a half.
+oops.open: One of them laughs. It is mostly snow tonight.
 oops.open: The camera operator mouths: shoe? You smile like you meant it.
 
 line.prize: Tonight, one lucky contestant drives home in a brand-new {word}!
 word.prize: car
 fake.prize: cat
 fake.prize: cart
-good.prize: The turntable creaks round under the car. Somebody out there whistles.
-oops.prize: All three heads in the front row turn toward the prize door, hopeful.
-oops.prize: The model on the turntable glances down at the car, then back at you.
+good.prize: The turntable creaks round. Somebody whistles.
+oops.prize: Three heads turn toward the prize door, hopeful.
+oops.prize: The model glances at the car, then back at you.
 
 line.drive: Our first contestant drove four hours through the {word} to be here.
 word.drive: storm
 fake.drive: stork
 fake.drive: stone
 good.drive: She waves from the front row, still in her scarf.
-oops.drive: She nods slowly, as if that's exactly what happened. Maybe it is.
-oops.drive: It sounds heroic. She sits up a little straighter.
+oops.drive: She nods slowly. Maybe that's what happened.
+oops.drive: It sounds heroic. She sits up straighter.
 
 line.hand: Let's give her a big {word} of applause!
 word.hand: round
 fake.hand: mound
 fake.hand: hound
-good.hand: Three people give it everything they've got. It almost sounds like a crowd.
-oops.hand: They clap anyway. Three people can make a surprising amount of noise.
-oops.hand: Somewhere in the building, a dog barks once, right on cue.
+good.hand: Three people give it everything. It almost sounds like a crowd.
+oops.hand: They clap anyway.
+oops.hand: Somewhere in the building, a dog barks once, on cue.
 
 line.home: And to everyone watching at home tonight: stay {word} out there.
 word.home: warm
 fake.home: worm
 fake.home: warn
-good.home: Out in the dark city, a few thousand kitchens with the TV on and the power still holding.
-oops.home: You hold the smile. Five hundred shows have taught you how to hold a smile.
-oops.home: It comes out like a weather alert. To be fair, it is one.
+good.home: Out in the dark city, a few thousand TVs, still on.
+oops.home: You hold the smile. Five hundred shows taught you how.
+oops.home: It comes out like a weather alert. It is one.
 
 line.break: We'll be right {word} after these messages!
 word.break: back
 fake.break: black
 fake.break: bark
-good.break: The red light blinks off. The floor manager gives you a thumbs-up with a frozen thumb.
-oops.break: The red light blinks off. For once, the timing is perfect.
-oops.break: Somewhere in the building, a dog barks back. You have a co-host now.
+good.break: The red light blinks off. The floor manager gives you a frozen thumbs-up.
+oops.break: The red light blinks off. Perfect timing, for once.
+oops.break: A dog barks back. You have a co-host now.
 
 # Tap around the studio at any time. A look doesn't stop the clock.
-at.door: The loading door has been stuck open since the first flake. Two stagehands tried. The snow won.
-at.sign: Five hundred, in light bulbs. Somebody ordered it months ago, before anybody knew about the snow.
-at.prompter: The teleprompter glass. Frost creeps in from the edges every time the wind comes through the door.
-at.row: Three people in coats and hats, the whole studio audience. They came anyway.
+at.door: Stuck open since the first flake. Two stagehands tried. The snow won.
+at.sign: Five hundred, in light bulbs. Ordered months ago, before the snow.
+at.prompter: Frost creeps in from the edges with every gust.
+at.row: Three people in coats. The whole audience. They came anyway.
 
 # Too late: the line scrolls off before you pick. One each time, in order.
-late: The line scrolls off the top before you can read it. You fill the gap with a joke about the weather. Everyone laughs. The weather doesn't.
-late: Gone again. You tell the camera the prompter has frozen solid, which is true, and the front row cheers you on.
-late: You make up the rest of the line yourself. It comes out sounding warmer than the script.
-late: Another one lost to the ice. You lean in to the lens and just talk, the way you did in the church basement.
-late: You wing it. Nobody at home can tell. Your producer, watching on a frozen monitor, can.
-late: The last of the words are gone under the ice. You say goodnight in your own words instead.
+late: The line scrolls away. You fill the gap with a weather joke. Everyone laughs. The weather doesn't.
+late: Gone again. You tell the camera the prompter froze. The front row cheers.
+late: You make up the rest. It comes out warmer than the script.
+late: Lost to the ice. You lean in and just talk, like in the church basement.
+late: You wing it. Nobody at home can tell.
+late: The last words vanish. You say goodnight in your own words.
 
-done: Show five hundred is over, and the snow has finally stopped at the door.
-clean: You read every line right through the ice. Nobody watching at home will ever know how close it was.
-mixed: The ice got the better of {n} lines, and the three people in coats will tell the story for years. It's the one show of yours people still ask about.
-mixed.one: The ice got the better of one line, and the three people in coats will tell the story for years. It's the one show of yours people still ask about.
-call: Your old roommate, still your floor manager after five hundred shows, sweeps the ice off the prompter with one sleeve. "Same time next week."
+done: Show five hundred is over. The snow has stopped.
+clean: Every line, right through the ice. Nobody at home will know how close it was.
+mixed: The ice got {n} lines. The three in coats will tell the story for years.
+mixed.one: The ice got one line. The three in coats will tell the story for years.
+call: Your old roommate, still your floor manager, wipes the prompter with a sleeve. "Same time next week."
 picture: A TV studio in a snowstorm: a 500 sign in bulbs, a loading door stuck open with snow drifting in, the host at centre stage with snow on his shoulders, a camera with its teleprompter glass icing over, and three people in coats in the front row
 picture.done: The same studio after the show, the camera's red light off and the snow settled on the floor
 
