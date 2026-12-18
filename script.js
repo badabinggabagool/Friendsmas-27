@@ -1483,6 +1483,8 @@ sign: The APPLAUSE sign from Monty Silver's show. You took it home at nineteen a
 # Only after The Blizzard Show: a snapshot pinned to the wall by the shelf.
 # Only after The Countdown: the tape on the desk. It plays the slow song. "dj" if he taped any talk.
 tape: Your Friday Mix, label in marker. Somebody kept it.
+# Only after The Bell Choir: the handbell on the floor.
+bell: Your high bell. Property of the church. You never gave it back.
 tape.dj: The DJ still talks over the good part.
 photo: Show five hundred: three people in coats, waving under the 500 sign. On the back: SAME TIME NEXT WEEK.
 # The boy in the red coat, crouched behind the boxes (only if you tap his face).

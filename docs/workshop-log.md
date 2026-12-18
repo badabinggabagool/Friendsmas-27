@@ -2173,3 +2173,7 @@ After The Card, the drawing you made on it hangs in the ending, in a small gold 
 ## Round 264: from the snow angel to the window
 
 After Five to Midnight, The Window opens with him just up out of the snow: "Back on your feet, snow down your collar. Their window glows, frosted over. The place card is in your pocket." Without the angel room, its story is as before.
+
+
+## Round 265: the handbell in the vault
+After The Bell Choir, his high bell stands on the vault floor by the mirror. Tap it and it rings the choir's high F. "Your high bell. Property of the church. You never gave it back."
