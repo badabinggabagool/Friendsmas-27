@@ -2007,3 +2007,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 
 ## Round 223: he slips away
 - Stay at the friends' table for a minute and a half and the boy in the red coat is quietly gone from the doorway. Where he stood, a plate on the step. Tap it: "The doorway's empty. On the step, his plate, licked clean." He stays gone if you go to the credits and come back. Word `at.spirit.gone` in [ending].
+
+## Round 224: bells as he goes
+- When the boy in the red coat slips away from the doorway, you hear his sleigh bells once, the same bells as every time you caught him peeking. If you're not looking at the doorway, that's your clue to look.

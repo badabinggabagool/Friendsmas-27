@@ -3200,6 +3200,7 @@ function screenWin(){
   let bell = door ? midnightChime() : null;   // straight after the knock, the clock strikes midnight
   if (!S.spiritGone) later(() => {   // a minute and a half at the table, and the boy in the red coat is gone from the doorway
     S.spiritGone = true;
+    peekChime();                                   // his sleigh bells, once, as he goes
     const pic = $('.endart svg'); if (pic) pic.outerHTML = endingSvg();
   }, 90000);
   cleanup = () => { if (box) box.close(); if (room) room.close(); if (bell) bell.close(); box = room = bell = null; };
