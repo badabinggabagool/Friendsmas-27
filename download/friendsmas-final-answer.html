@@ -437,6 +437,10 @@ input::placeholder{color:#7482b8}
 .choices--two{grid-template-columns:1fr 1fr}
 .choices--three{grid-template-columns:1fr 1fr 1fr}
 /* The Wings: nine switches in a row, each with a lamp that's lit when its light is on */
+.speechwords{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem;max-width:56rem;margin:0 auto}
+.speechwords .sword{min-height:2.4rem;padding:.3rem .55rem;font-size:1.25rem}
+.sword.is-cut{opacity:.4;text-decoration:line-through;text-decoration-color:#d83a3a;text-decoration-thickness:3px}
+.sword.is-circled{box-shadow:0 0 0 2px #d83a3a}
 .switches{display:grid;grid-template-columns:repeat(9,minmax(0,1fr))}
 .switches .switch{flex-direction:column;justify-content:center;gap:.35rem;min-width:0;min-height:3.4rem;padding:.4rem 0;margin:4px 4px 9px;font-size:1.2rem;text-align:center}
 .switch__lamp{width:.65rem;height:.65rem;background:#3a3550}
@@ -645,7 +649,7 @@ span.mmo__slot{cursor:default}
 #  cave, roof, waiting, party, laundro, rooftop, rooftop.scene,
 #  rooftop.festival, rooftop.train, rooftop.pie, triviaroom, commercial,
 #  playroom, survey, mmo, warmup, cuecards, pilot, bigboard, rerun,
-#  portal.again, maze, vault, flashback, stash, ledge, greenroom, finale,
+#  portal.again, maze, vault, flashback, stash, ledge, greenroom, speech, wings, finale,
 #  ending, credits.
 # ===========================================================================
 
@@ -1902,17 +1906,48 @@ after: The crack closes up as if it was never there. Your envelope is lying by t
 # "step1" and "step2" come in as he fills in, and "done" when he's all there.
 kind: Makeup
 title: The Green Room
-story: Behind the boxes, a door with a gold star on it. Your dressing room: bulbs round the mirror, a rack of gold ties, a powder puff on the counter. Out on the pond, the ice only showed half of you. In the mirror you are barely there at all. A note is taped to the glass, in red crayon: YOU'RE ON IN FIVE. THEY WILL WANT TO SEE YOU.
+story: A door with a gold star: your dressing room. In the mirror you're barely there. A note on the glass, in red crayon: YOU'RE ON IN FIVE. THEY WILL WANT TO SEE YOU.
 powder: Powder
 keys: Rub the puff over your reflection, or press Powder.
-step1: Bit by bit, you come back. Some hair. Some grin. Not the whole grin yet.
-step2: The tie. The shoulders. The face looking back is tired. Tired is fine. Tired shows up on camera.
+step1: Some hair. Some grin. Not the whole grin yet.
+step2: The tie. The shoulders. A tired face. Tired shows up on camera.
 # After Five Minutes to Air, this comes after "step2".
-tie: You straighten the tie without being told. Somebody told you once, thirty seconds before your first show, and it stuck.
-done: There you are. Solid enough to stand at a podium, for one more show at least. Someone small knocks on the door. "Places."
+tie: You straighten the tie without being told.
+done: There you are. Solid enough for one more show.
+
+[speech]
+# Right after the Green Room: the speech Regis wrote for when he wins, taped to the mirror, far too
+# long for its cue card. Tap words to cut them until SPEECH.fits (12) or fewer are left, then read
+# it. Each "line" is one line on the card, in order. Hidden in it, word by word and in order, is the
+# "poem" line; after 30 seconds red crayon circles those words. If you change the lines, keep every
+# word of the poem in them, in the same order.
+kind: Edit
+title: The Speech
+story: Taped to the mirror: the speech you wrote for when you win. It won't fit on the card.
+line: Thank you, thank you. Really,
+line: I earned this. I'd like to thank
+line: my money, and me. I never missed
+line: a show. I never missed a cent.
+line: I counted every one, and never
+line: counted on you. Can I go now?
+line: Why would I stay?
+poem: Thank you, I missed you. Can I stay?
+keys: Tap a word to cut it. Tap it again to keep it.
+read: Read it
+count: {n} words. The card fits twelve.
+fits: {n} words. It fits.
+fits.one: One word. It fits.
+hint: Someone has circled a few words in red crayon.
+# After you read it: "poem" if what's left is the poem, "money" if the money made the cut,
+# "other" for anything else, and "empty" (instead of reading) if you cut every word.
+after.poem: The shortest speech you ever wrote. The first true one.
+after.money: The money made the cut. Of course it did.
+after.other: Short. It's a start.
+empty: You cut every word. You'll just have to say hi.
+places: A small knock at the door. "Places."
 
 [wings]
-# Between the Green Room and The Finale: the dark wings beside the stage. A row of nine lights hangs
+# Between The Speech and The Finale: the dark wings beside the stage. A row of nine lights hangs
 # over the stage, on an old board where each switch flips its own light and the two beside it.
 # Turn all nine on. How many switches start out wrong is set in WINGS in index.html; the picture is
 # drawn by wingsSvg(). "first" plays after the first flip, then "lit" after each one ({n} is how
@@ -1920,13 +1955,13 @@ done: There you are. Solid enough to stand at a podium, for one more show at lea
 # that helps ({n}). The room ends with "done", then "clean" if no flip was wasted.
 kind: Lights
 title: The Wings
-story: You step out of the dressing room into the wings, and it's pitch dark. Out past the curtain, somewhere, is the podium. Over the stage hangs a row of nine lights, and by your hand is the old lighting board, one switch for each. A few of them are on. You need all nine.
+story: Pitch dark in the wings. Nine lights hang over the stage, a switch for each by your hand. A few are on. You need all nine.
 keys: Flip a switch, or press 1 to 9.
-first: The light flips, and so do the two beside it. Whoever wired this board was in a hurry.
+first: It flips, and so do the two beside it. Whoever wired this was in a hurry.
 lit: {n} lights on, out of nine.
 lit.one: One light on, out of nine.
 hint: There's a note taped to the board, in red crayon: TRY {n}.
-done: The last light comes on, and the row is full: nine bright circles on the floor, all the way out to the podium. Last Friendsmas, the lights went out on you. This time you turned them on yourself.
+done: The last light comes on: nine circles on the floor, all the way to the podium. Last Friendsmas the lights went out on you. This time you turned them on.
 clean: You didn't waste a single flip.
 picture: The dark wings of a studio: Regis by the edge of a red curtain at an old lighting board, and a row of nine stage lights over an empty podium, {n} of them on
 picture.done: The wings of a studio: Regis by a red curtain at an old lighting board, and all nine stage lights on, lighting a path to the podium
@@ -2085,6 +2120,9 @@ at.shelf.tape: Your tape sits on the shelf between the board games. Somebody has
 at.shelf.brush: And a hairbrush, handle down, in case anyone needs a microphone.
 at.pie: The pie, cut into enough slices for everyone. You count twice to make sure.
 at.chair: Your name, on a card, on a chair. You sit down.
+# Tapping the chair after The Speech: the speech he cut down, read out at the table ({speech}).
+at.chair.speech: Somebody taps a glass. Speech! You read your card: "{speech}" Everyone claps anyway.
+at.chair.poem: Somebody taps a glass. Speech! You read your card: "{speech}" Somebody says, "You can stay."
 # Whoever came along.
 at.cat: The cat has decided the table is also a chair. Nobody argues with the cat.
 at.pigeon: The pigeon is dealing a hand to anyone who'll sit still. Tonight the stakes are pie.
@@ -2347,6 +2385,7 @@ const ROOMS = [
   { id: 'stash',        type: 'stash' },
   { id: 'ledge',        type: 'rescue' },        // the test: the floor cracks, a friend goes over, and he has to let go of the envelope
   { id: 'greenroom',    type: 'makeup' },        // his dressing room: powder himself back into view before the show
+  { id: 'speech',       type: 'speech' },        // the speech taped to his mirror: cut it down to fit the card
   { id: 'wings',        type: 'lights' },        // the dark wings: turn the row of stage lights on, one tangled switch at a time
   { id: 'finale',       type: 'finale' }         // the Christmas Spirit asks the final question
 ];
@@ -2491,7 +2530,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, surveyStrikes: 0, snowballs: 0, detours: 0, route: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, route: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -2538,7 +2577,7 @@ function show(){
   screenFor(S.phase)();
 }
 function newRun(){
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, surveyStrikes: 0, snowballs: 0, detours: 0, route: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, route: null, debug: !!S.debug };
   show();
 }
 
@@ -2622,6 +2661,7 @@ function endingLine(id, n){
     buddy: S.buddy
   }[id] || id;
   if (id === 'friend'){ const list = wordList('ending.at.friends'); return list[n % list.length]; }
+  if (id === 'chair' && S.speech) return words('ending.at.chair.' + (S.speechPoem ? 'poem' : 'speech'), { speech: esc(S.speech) });   // the speech he cut down in The Speech
   if (id === 'shelf' && S.survey != null) return words('ending.at.' + key) + ' ' + words('ending.at.shelf.brush');   // the hairbrush from Ask a Hundred
   return words('ending.at.' + key);
 }
@@ -3963,7 +4003,7 @@ GAMES.wheel = (t, ui) => {
    with bulbs, and in it Regis, barely there. Rub the powder puff over his reflection (drag on the picture)
    to bring him back, cell by cell; the Powder button, or Space on it, dabs some on for you. The lines in
    [greenroom] come in as he fills in (MAKEUP.steps, a share of him each), and at MAKEUP.done the rest
-   fills in and the boy knocks: "Places." --- */
+   fills in. (The knock, "Places.", comes at the end of The Speech.) --- */
 const MAKEUP = {
   at: { x: 64, y: 14, k: 2 },          // where the HOST sprite stands in the mirror, and its scale
   faded: .16,                          // how much of him shows before any powder
@@ -4053,6 +4093,95 @@ GAMES.makeup = (t, ui) => {
     if (c != null) powder(c % 16 + .5, Math.floor(c / 16) + .5 + MAKEUP.dab * .6, MAKEUP.dab);
   };
   ui.say(t.story);
+};
+
+/* --- The Speech: right after the Green Room, before The Wings. Taped to the dressing-room mirror is
+   the speech Regis wrote for when he wins, and it is far too long for its cue card. Tap words to
+   cut them (tap again to keep one) until SPEECH.fits or fewer are left, then read what's left.
+   It's an erasure poem: hidden in the bragging, in order, is "Thank you, I missed you. Can I
+   stay?" (the `poem` line in [speech]). After SPEECH.hintAfter seconds, red crayon circles those
+   words. S.speech keeps what he read, and S.speechPoem whether it was the poem; the ending's
+   chair reads it back (`at.chair.speech`, `at.chair.poem`). The card is drawn by speechSvg(),
+   each word at its own place with textLength, so the cuts line up with the words. --- */
+const SPEECH = { fits: 12, hintAfter: 30, card: { x: 22, y: 9, w: 116, h: 66 }, size: 6, lead: 7.6, cw: 2.45 };
+const speechWords = () => wordList('speech.line').map(line => line.split(/\s+/).filter(Boolean));
+const speechNorm = w => w.toLowerCase().replace(/[^a-z']/g, '');
+function speechPoemAt(lines){            // the places of the poem's words, read in order through the speech
+  const poem = words('speech.poem').split(/\s+/).map(speechNorm), at = [];
+  let n = 0;
+  lines.flat().forEach((w, i) => { if (n < poem.length && speechNorm(w) === poem[n]){ at.push(i); n++; } });
+  return n === poem.length ? at : [];
+}
+function speechSvg(lines, cut, circled, done){
+  const { x: cx, y: cy, w: cw, h: ch } = SPEECH.card, K = SPEECH.cw;
+  let s = svgRect(0, 0, 160, 100, '#2a1830');
+  for (let x = 0; x < 160; x += 10) s += svgRect(x, 0, 1, 100, '#321d39');
+  // the mirror, close up, its bulbs round the edge
+  s += svgRect(8, 2, 144, 84, '#14101c') + svgRect(12, 5, 136, 78, '#1d2436');
+  for (let x = 14; x <= 142; x += 10) s += svgRect(x, 2, 4, 2, '#ffe6a0');
+  for (let y = 8; y <= 76; y += 10) s += svgRect(8, y, 2, 4, '#ffe6a0') + svgRect(150, y, 2, 4, '#ffe6a0');
+  // the cue card, taped up crooked, with its blue lines and red margin
+  s += `<g transform="rotate(-1.2 80 42)">` + svgRect(cx + 1, cy + 1, cw, ch, '#000', .35) + svgRect(cx, cy, cw, ch, '#f6f1e2');
+  for (let y = cy + 10; y < cy + ch - 2; y += SPEECH.lead) s += svgRect(cx + 2, y + 1.2, cw - 4, .4, '#9fb7e0', .8);
+  s += svgRect(cx + 7, cy, .5, ch, '#e58a96') + svgRect(cx + cw / 2 - 8, cy - 2, 16, 4, '#e9e4cf', .85);
+  let i = 0;
+  lines.forEach((line, r) => {
+    let x = cx + 10;
+    const y = cy + 10 + r * SPEECH.lead;
+    line.forEach(w => {
+      const len = w.length * K, gone = cut.has(i), ring = circled && circled.includes(i) && !gone;
+      if (!(done && gone)) s += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" textLength="${len.toFixed(1)}" lengthAdjust="spacingAndGlyphs" font-family="'Jersey 20', 'Pixelify Sans', monospace" font-size="${SPEECH.size}" fill="${done ? '#1b1e33' : '#2b2f4a'}"${gone ? ' opacity=".35"' : ''}>${esc(w)}</text>`;
+      if (gone && !done) s += svgRect(x - .5, y - 2, len + 1, .9, '#d83a3a');
+      if (ring) s += `<ellipse cx="${(x + len / 2).toFixed(1)}" cy="${(y - 2).toFixed(1)}" rx="${(len / 2 + 1.6).toFixed(1)}" ry="3.6" fill="none" stroke="#d83a3a" stroke-width=".55"/>`;
+      x += len + K * 1.1; i++;
+    });
+  });
+  s += '</g>';
+  // the counter, the red pencil, and whoever came along
+  s += svgRect(0, 86, 160, 14, '#5a3a20') + svgRect(0, 86, 160, 1, '#8a5f38') + svgRect(0, 99, 160, 1, '#22140c');
+  s += svgRect(52, 90, 26, 2, '#d83a3a') + svgRect(78, 90, 3, 2, '#f0c3a0') + svgRect(81, 90.5, 1, 1, '#1b1e33') + svgRect(50, 90, 2, 2, '#f6d9e0');
+  s += buddySvg({ cat: [128, 70, 2], pigeon: [132, 74, 1] });
+  return svgScene(done ? 'The cue card on the mirror, cut down to the words Regis kept' : 'A cue card taped to the dressing-room mirror, covered in a speech that is far too long, and a red pencil on the counter', s);
+}
+GAMES.speech = (t, ui) => {
+  const lines = speechWords(), all = lines.flat(), poem = speechPoemAt(lines), cut = new Set();
+  let circled = null, done = false;
+  const left = () => all.length - cut.size;
+  const draw = () => ui.scene(`<div class="roombox"><div class="roomwrap pixel">${speechSvg(lines, cut, circled, done)}</div></div>`);
+  const board = () => {
+    const n = left();
+    ui.controls(`<div class="speechwords">${all.map((w, i) => `<button class="btn btn--alt sword${cut.has(i) ? ' is-cut' : ''}${circled && circled.includes(i) ? ' is-circled' : ''}" type="button" data-i="${i}" aria-pressed="${cut.has(i)}">${esc(w)}</button>`).join('')}</div>`
+      + `<p class="muted">${words('speech.keys')}</p><button class="btn" id="readit" type="button"${n > SPEECH.fits ? ' disabled' : ''}>${words('speech.read')}</button>`);
+    document.querySelectorAll('#controls [data-i]').forEach(b => { b.onclick = () => toggle(+b.dataset.i); });
+    $('#readit').onclick = read;
+  };
+  const count = () => { const n = left(); return n > SPEECH.fits ? plural('speech.count', n) : plural('speech.fits', n); };
+  const toggle = i => {
+    if (done) return;
+    cut.has(i) ? cut.delete(i) : cut.add(i);
+    draw(); board();
+    ui.say(count());
+    if (circled) sayMore($('#dialog'), words('speech.hint'));
+    focus($(`#controls [data-i="${i}"]`));
+  };
+  const read = () => {
+    if (done || left() > SPEECH.fits) return;
+    done = true;
+    const kept = all.filter((w, i) => !cut.has(i)), said = kept.join(' ');
+    const isPoem = kept.map(speechNorm).join(' ') === words('speech.poem').split(/\s+/).map(speechNorm).join(' ');   // the poem, whichever "I" or "you" he kept
+    S.speech = said; S.speechPoem = isPoem;
+    draw();
+    const after = isPoem ? 'poem' : !kept.length ? 'empty' : kept.some(w => speechNorm(w) === 'money') ? 'money' : 'other';
+    ui.finish(kept.length ? 'regis: ' + esc(said) : words('speech.empty'));
+    if (kept.length) sayMore($('#dialog'), words('speech.after.' + after));
+    sayMore($('#dialog'), words('speech.places'));
+  };
+  later(() => { if (done || !poem.length) return; circled = poem; draw(); board(); ui.say(count()); sayMore($('#dialog'), words('speech.hint')); }, SPEECH.hintAfter * 1000);
+  window.speechDebug = { read, poem: () => poem.slice(), words: () => all.slice(), cutAllBut: keep => { all.forEach((w, i) => { if (!keep.includes(i)) cut.add(i); else cut.delete(i); }); draw(); board(); ui.say(count()); }, hint: () => { circled = poem; draw(); board(); } };
+  draw();
+  ui.say(t.story);
+  board();
+  focus($('#controls [data-i]'));
 };
 
 /* --- The Wings: between the Green Room and The Finale. Out of the dressing room, the wings are

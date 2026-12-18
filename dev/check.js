@@ -255,6 +255,7 @@ const PLAYERS = {
     await p.evaluate(() => { MATCH.back = 50; }); await p.waitForTimeout(1100);
     for (const id of new Set(deck)){ for (const i of deck.map((d, i) => d === id ? i : -1).filter(i => i >= 0)) await p.click(`[data-hot=t${i}]`); }
   },
+  async speech(g){ await g.page.evaluate(() => speechDebug.cutAllBut(speechDebug.poem())); await g.page.click('#readit'); },   // The Speech: cut down to the hidden poem, then read it
   async lights(g){ for (const i of await g.page.evaluate(() => wingsDebug.solve())) await g.page.click(`#controls [data-i="${i}"]`); },   // The Wings: the switches that light the whole row
   async makeup(g){ for (let i = 0; i < 40 && !(await g.page.$('#next')); i++) await g.page.click('#mpowder'); },   // the Green Room: powder until he's all there   // Regis wakes up in the back, waits out the ride, then Continue
   async jungle(g, t, run){                          // take the statue, then run, or wait and pet the jaguar or leave it
@@ -421,6 +422,10 @@ async function checkOrder(browser){
   await PLAYERS.makeup(g);                                            // the Green Room: powder him back in
   const gr = Object.assign(await look(), { top: gr0.top, title: gr0.title, id: gr0.id });
   await p.click('#next'); await p.waitForTimeout(80);
+  const sp0 = await look();
+  await PLAYERS.speech(g);                                            // The Speech: cut it down and read it
+  const sp = Object.assign(await look(), { top: sp0.top, title: sp0.title, id: sp0.id });
+  await p.click('#next'); await p.waitForTimeout(80);
   const wi0 = await look();
   await PLAYERS.lights(g);                                            // The Wings: light the row
   const wi = Object.assign(await look(), { top: wi0.top, title: wi0.title, id: wi0.id });
@@ -430,9 +435,9 @@ async function checkOrder(browser){
   const e = Object.assign(await look(), { top: e0.top, title: e0.title, id: e0.id });
   await p.click('#next'); await p.waitForTimeout(80);
   const end = await g.phase();
-  expect('order', 'the Stash leads into Both Hands, then the Green Room, The Wings and The Finale, and The Finale into the ending',
-    d.id === 'stash' && d.button === await w('room.next') && le.id === 'ledge' && le.title === await w('ledge.title') && le.button === await w('room.next') && gr.id === 'greenroom' && gr.title === await w('greenroom.title') && gr.button === await w('room.next') && wi.id === 'wings' && wi.title === await w('wings.title') && wi.button === await w('room.next') && e.id === 'finale' && e.top === await w('finale.kind') && e.title === await w('finale.title')
-    && e.button === await w('room.last') && end === 'win', JSON.stringify({ d, le, gr, wi, e, end }));
+  expect('order', 'the Stash leads into Both Hands, then the Green Room, The Speech, The Wings and The Finale, and The Finale into the ending',
+    d.id === 'stash' && d.button === await w('room.next') && le.id === 'ledge' && le.title === await w('ledge.title') && le.button === await w('room.next') && gr.id === 'greenroom' && gr.title === await w('greenroom.title') && gr.button === await w('room.next') && sp.id === 'speech' && sp.title === await w('speech.title') && sp.button === await w('room.next') && wi.id === 'wings' && wi.title === await w('wings.title') && wi.button === await w('room.next') && e.id === 'finale' && e.top === await w('finale.kind') && e.title === await w('finale.title')
+    && e.button === await w('room.last') && end === 'win', JSON.stringify({ d, le, gr, sp, wi, e, end }));
   await p.click('#again'); await p.waitForTimeout(80);
   const f = await look();
   expect('order', 'Play again starts over at Previously on Friendsmas', f.phase === 'play' && f.id === 'previously', JSON.stringify(f));

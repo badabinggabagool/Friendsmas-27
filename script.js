@@ -36,7 +36,7 @@
 #  cave, roof, waiting, party, laundro, rooftop, rooftop.scene,
 #  rooftop.festival, rooftop.train, rooftop.pie, triviaroom, commercial,
 #  playroom, survey, mmo, warmup, cuecards, pilot, bigboard, rerun,
-#  portal.again, maze, vault, flashback, stash, ledge, greenroom, finale,
+#  portal.again, maze, vault, flashback, stash, ledge, greenroom, speech, wings, finale,
 #  ending, credits.
 # ===========================================================================
 
@@ -1293,17 +1293,48 @@ after: The crack closes up as if it was never there. Your envelope is lying by t
 # "step1" and "step2" come in as he fills in, and "done" when he's all there.
 kind: Makeup
 title: The Green Room
-story: Behind the boxes, a door with a gold star on it. Your dressing room: bulbs round the mirror, a rack of gold ties, a powder puff on the counter. Out on the pond, the ice only showed half of you. In the mirror you are barely there at all. A note is taped to the glass, in red crayon: YOU'RE ON IN FIVE. THEY WILL WANT TO SEE YOU.
+story: A door with a gold star: your dressing room. In the mirror you're barely there. A note on the glass, in red crayon: YOU'RE ON IN FIVE. THEY WILL WANT TO SEE YOU.
 powder: Powder
 keys: Rub the puff over your reflection, or press Powder.
-step1: Bit by bit, you come back. Some hair. Some grin. Not the whole grin yet.
-step2: The tie. The shoulders. The face looking back is tired. Tired is fine. Tired shows up on camera.
+step1: Some hair. Some grin. Not the whole grin yet.
+step2: The tie. The shoulders. A tired face. Tired shows up on camera.
 # After Five Minutes to Air, this comes after "step2".
-tie: You straighten the tie without being told. Somebody told you once, thirty seconds before your first show, and it stuck.
-done: There you are. Solid enough to stand at a podium, for one more show at least. Someone small knocks on the door. "Places."
+tie: You straighten the tie without being told.
+done: There you are. Solid enough for one more show.
+
+[speech]
+# Right after the Green Room: the speech Regis wrote for when he wins, taped to the mirror, far too
+# long for its cue card. Tap words to cut them until SPEECH.fits (12) or fewer are left, then read
+# it. Each "line" is one line on the card, in order. Hidden in it, word by word and in order, is the
+# "poem" line; after 30 seconds red crayon circles those words. If you change the lines, keep every
+# word of the poem in them, in the same order.
+kind: Edit
+title: The Speech
+story: Taped to the mirror: the speech you wrote for when you win. It won't fit on the card.
+line: Thank you, thank you. Really,
+line: I earned this. I'd like to thank
+line: my money, and me. I never missed
+line: a show. I never missed a cent.
+line: I counted every one, and never
+line: counted on you. Can I go now?
+line: Why would I stay?
+poem: Thank you, I missed you. Can I stay?
+keys: Tap a word to cut it. Tap it again to keep it.
+read: Read it
+count: {n} words. The card fits twelve.
+fits: {n} words. It fits.
+fits.one: One word. It fits.
+hint: Someone has circled a few words in red crayon.
+# After you read it: "poem" if what's left is the poem, "money" if the money made the cut,
+# "other" for anything else, and "empty" (instead of reading) if you cut every word.
+after.poem: The shortest speech you ever wrote. The first true one.
+after.money: The money made the cut. Of course it did.
+after.other: Short. It's a start.
+empty: You cut every word. You'll just have to say hi.
+places: A small knock at the door. "Places."
 
 [wings]
-# Between the Green Room and The Finale: the dark wings beside the stage. A row of nine lights hangs
+# Between The Speech and The Finale: the dark wings beside the stage. A row of nine lights hangs
 # over the stage, on an old board where each switch flips its own light and the two beside it.
 # Turn all nine on. How many switches start out wrong is set in WINGS in index.html; the picture is
 # drawn by wingsSvg(). "first" plays after the first flip, then "lit" after each one ({n} is how
@@ -1311,13 +1342,13 @@ done: There you are. Solid enough to stand at a podium, for one more show at lea
 # that helps ({n}). The room ends with "done", then "clean" if no flip was wasted.
 kind: Lights
 title: The Wings
-story: You step out of the dressing room into the wings, and it's pitch dark. Out past the curtain, somewhere, is the podium. Over the stage hangs a row of nine lights, and by your hand is the old lighting board, one switch for each. A few of them are on. You need all nine.
+story: Pitch dark in the wings. Nine lights hang over the stage, a switch for each by your hand. A few are on. You need all nine.
 keys: Flip a switch, or press 1 to 9.
-first: The light flips, and so do the two beside it. Whoever wired this board was in a hurry.
+first: It flips, and so do the two beside it. Whoever wired this was in a hurry.
 lit: {n} lights on, out of nine.
 lit.one: One light on, out of nine.
 hint: There's a note taped to the board, in red crayon: TRY {n}.
-done: The last light comes on, and the row is full: nine bright circles on the floor, all the way out to the podium. Last Friendsmas, the lights went out on you. This time you turned them on yourself.
+done: The last light comes on: nine circles on the floor, all the way to the podium. Last Friendsmas the lights went out on you. This time you turned them on.
 clean: You didn't waste a single flip.
 picture: The dark wings of a studio: Regis by the edge of a red curtain at an old lighting board, and a row of nine stage lights over an empty podium, {n} of them on
 picture.done: The wings of a studio: Regis by a red curtain at an old lighting board, and all nine stage lights on, lighting a path to the podium
@@ -1476,6 +1507,9 @@ at.shelf.tape: Your tape sits on the shelf between the board games. Somebody has
 at.shelf.brush: And a hairbrush, handle down, in case anyone needs a microphone.
 at.pie: The pie, cut into enough slices for everyone. You count twice to make sure.
 at.chair: Your name, on a card, on a chair. You sit down.
+# Tapping the chair after The Speech: the speech he cut down, read out at the table ({speech}).
+at.chair.speech: Somebody taps a glass. Speech! You read your card: "{speech}" Everyone claps anyway.
+at.chair.poem: Somebody taps a glass. Speech! You read your card: "{speech}" Somebody says, "You can stay."
 # Whoever came along.
 at.cat: The cat has decided the table is also a chair. Nobody argues with the cat.
 at.pigeon: The pigeon is dealing a hand to anyone who'll sit still. Tonight the stakes are pie.

@@ -1329,3 +1329,19 @@ sentences, the audience lines are one beat each, and the Spirit's reveals end on
 envelope." Same lines, same order, same jokes.
 
 **How to change it.** `[finale]` in script.js.
+
+## Round 96: new room, The Speech
+
+**Why.** A new kind of play, and a quiet one before the big finish. Right after the Green Room,
+taped to the mirror, is the speech Regis wrote for when he wins: 43 words of bragging on a card
+that fits twelve. Tap words to cut them, then read what's left. Hidden in the bragging, word by word,
+is an erasure poem: "Thank you, I missed you. Can I stay?" After 30 seconds, red crayon circles
+those words. Whatever he reads comes back at the end: tap his chair at the table and he gives the
+speech. If it was the poem, somebody answers, "You can stay."
+
+The Green Room and The Wings were trimmed in the same pass, and the "Places." knock moved to the
+end of The Speech.
+
+**How to change it.** `[speech]` in script.js (the card's lines, the poem, the replies);
+`at.chair.speech` and `at.chair.poem` in `[ending]`. In index.html, `SPEECH` sets the word limit
+and the hint time; the card is `speechSvg()`. The checks know the new room (`PLAYERS.speech`).
