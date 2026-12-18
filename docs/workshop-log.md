@@ -2169,3 +2169,7 @@ If you let the quiet be in Dead Air, the kid who stood on a seat to wave at you 
 ## Round 263: your card, framed, in the ending
 
 After The Card, the drawing you made on it hangs in the ending, in a small gold frame on the wall under the clock: your own crayon squares, shrunk down. Tap it: "The card you made at ten. TO EVERYBODY. Somebody framed it." The picture description mentions it too.
+
+## Round 264: from the snow angel to the window
+
+After Five to Midnight, The Window opens with him just up out of the snow: "Back on your feet, snow down your collar. Their window glows, frosted over. The place card is in your pocket." Without the angel room, its story is as before.

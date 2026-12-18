@@ -1770,6 +1770,8 @@ picture.done: From above: a snow angel pressed into the yard, wings wide, in the
 kind: Wipe the glass
 title: The Window
 story: The friends' house, in the snow. Warm light inside, and the window all frosted over. The place card is in your pocket.
+# Instead, after Five to Midnight.
+story.angel: Back on your feet, snow down your collar. Their window glows, frosted over. The place card is in your pocket.
 keys: Drag across the glass to wipe it (or press Wipe).
 wipe: Wipe
 done: Inside, a long table, everyone talking at once. At the near end, one chair, pulled out. Nobody in it. Yet.

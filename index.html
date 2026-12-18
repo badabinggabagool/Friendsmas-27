@@ -5376,7 +5376,7 @@ GAMES.frost = (t, ui) => {
     later(breathe, 3400 + Math.random() * 1200);
   };
   later(breathe, 2600);
-  ui.say(t.story);
+  ui.say(S.angel ? words('frost.story.angel') : t.story);   // straight up out of the snow angel
   ui.controls(`<button class="btn" id="fwipe" type="button">${words('frost.wipe')}</button><p class="muted">${words('frost.keys')}</p>`);
   $('#fwipe').onclick = () => { sweep(); if (swipe >= FROST.swipes) later(() => { if (!done && cleared() < FROST.clear) sweep(); }, 60); };
   onKey = e => { if (e.key === ' ' || e.key === 'Enter'){ if (e.target && e.target.id === 'fwipe') return; e.preventDefault(); sweep(); } };

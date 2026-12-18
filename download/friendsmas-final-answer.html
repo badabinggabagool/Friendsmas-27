@@ -2456,6 +2456,8 @@ picture.done: From above: a snow angel pressed into the yard, wings wide, in the
 kind: Wipe the glass
 title: The Window
 story: The friends' house, in the snow. Warm light inside, and the window all frosted over. The place card is in your pocket.
+# Instead, after Five to Midnight.
+story.angel: Back on your feet, snow down your collar. Their window glows, frosted over. The place card is in your pocket.
 keys: Drag across the glass to wipe it (or press Wipe).
 wipe: Wipe
 done: Inside, a long table, everyone talking at once. At the near end, one chair, pulled out. Nobody in it. Yet.
@@ -7547,7 +7549,7 @@ GAMES.frost = (t, ui) => {
     later(breathe, 3400 + Math.random() * 1200);
   };
   later(breathe, 2600);
-  ui.say(t.story);
+  ui.say(S.angel ? words('frost.story.angel') : t.story);   // straight up out of the snow angel
   ui.controls(`<button class="btn" id="fwipe" type="button">${words('frost.wipe')}</button><p class="muted">${words('frost.keys')}</p>`);
   $('#fwipe').onclick = () => { sweep(); if (swipe >= FROST.swipes) later(() => { if (!done && cleared() < FROST.clear) sweep(); }, 60); };
   onKey = e => { if (e.key === ' ' || e.key === 'Enter'){ if (e.target && e.target.id === 'fwipe') return; e.preventDefault(); sweep(); } };
