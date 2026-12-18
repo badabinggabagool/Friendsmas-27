@@ -1826,3 +1826,7 @@ Every sign you hold up, the room obeys, out loud. Applause roars. Laugh is a wav
 The basement was silent. Now a clock ticks, a little fast, the coffee urn gurgles now and then, and boots stamp snow off upstairs. Looking around plays each thing: the stamping at the door, the urn, the clock ticking louder, the ON AIR switch flicked on and off, a metal chair scraping.
 
 Each card swishes up off the floor. You read the right ones in quick, slightly high, nervous voice blips. A card read out of order rings round the empty folding chairs with much more echo, because there's nobody there yet to hear it. When the six are back in order, they square up in your hand and the ON AIR light's switch goes on for real.
+
+## Round 172: wooden blocks that sound like wooden blocks
+
+The playroom's castle battle was silent. Now the toy cannons go pop like a cork leaving a bottle, and the kid giggles after every shot of theirs. Every block that gets hit knocks with a real wooden sound, worked out from the 3D physics: harder hits are louder, bigger blocks are lower, so a tower coming down plays like a tumbling xylophone of wood. At the end a toy xylophone runs up if you win and down if you lose, and a draw gets the nap-time bell, three soft rings.
