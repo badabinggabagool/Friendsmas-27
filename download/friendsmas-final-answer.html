@@ -6369,8 +6369,10 @@ function pondSvg(z, end, at){
   // a post at the far edge, with the lucky mitten on it until somebody takes it
   s += svgRect(135, 56, 2, 20, '#7d5528') + svgRect(134, 55, 4, 1, '#a9793f');
   if (end !== 'perfect') s += svgRect(136, 57, 1, 3, '#f3efe2') + svgSprite(133, 60, 1, MITTEN, PALETTE);
+  // the same snow as at the rope, still coming down (two copies stacked, so it falls without a jump)
+  const flakes = y0 => SNOWFLAKES.map(([fx, fy]) => svgRect(fx, fy + y0, 1, 1, '#ffffff', .75)).join(''), snow = `<g class="snowfall">${flakes(0)}${flakes(-100)}</g>`;
   if (!end) return svgScene('A frozen pond at night: thin cracked ice, a stretch of thick ice with a gold strip, a lit house on the far side, and Regis skating, his reflection faint and patchy in the ice', s
-    + `<g id="skater">${svgSprite(-8, y - 7, 1, HOST, HOST_PAL)}<g opacity=".35">${svgSprite(-8, y + 17, 1, pondReflection(y + h - (y + 17)), HOST_PAL)}</g></g>`);
+    + `<g id="skater">${svgSprite(-8, y - 7, 1, HOST, HOST_PAL)}<g opacity=".35">${svgSprite(-8, y + 17, 1, pondReflection(y + h - (y + 17)), HOST_PAL)}</g></g>` + snow);
   // after the stop: skate marks to where he stopped, a hole if it was thin ice, and Regis on the far bank
   const stop = pondX(at);
   s += svgRect(x, y + 17, stop - x, 1, '#e4f3ff', .5);
@@ -6380,7 +6382,7 @@ function pondSvg(z, end, at){
   if (end === 'lose') s += svgRect(140, 77, 1, 2, '#7fb0e6') + svgRect(145, 80, 1, 2, '#7fb0e6') + svgRect(153, 76, 1, 2, '#7fb0e6') + svgRect(142, 88, 12, 1, '#7fb0e6', .6);
   if (end === 'perfect') s += svgSprite(152, 59, 1, MITTEN, PALETTE);   // held up high
   return svgScene(end === 'lose' ? 'The pond with a hole in the thin ice, and Regis dripping on the far bank'
-    : 'The pond with a skate mark straight across it, and Regis on the far bank' + (end === 'perfect' ? ' holding the lucky mitten' : ''), s);
+    : 'The pond with a skate mark straight across it, and Regis on the far bank' + (end === 'perfect' ? ' holding the lucky mitten' : ''), s + snow);
 }
 
 function pondSound(){   // the frozen pond: blades scraping each way across it, and the ice itself singing the way real lake ice does,

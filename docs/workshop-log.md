@@ -1962,3 +1962,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 
 ## Round 208: the music box remembers
 - Once a browser has played the game through to the friends' table, the title screen's music box (tap Regis) no longer stops on the low note. It climbs back up and comes home, the way it does at the frost window. Debug room jumps don't count.
+
+## Round 209: still snowing
+- The pond now has the same snow falling as the bouncer's rope just before it, so the two outdoor scenes match. It stops with reduced motion, like the rest.
