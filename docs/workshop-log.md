@@ -1854,3 +1854,7 @@ With a sound in every room now, there's a small pixel speaker at the top left of
 ## Round 178: the tune starts on the title screen
 
 Tap Regis and his smoke on the title screen and a music box winds up and plays the six falling notes from the Big Board, Regis bobbing and the smoke lifting. It stops on the low note, unfinished. The same tune turns up in the Big Board, the vault, the speech, the rune stones, and only comes home at the frost window.
+
+## Round 179: Monty Silver's audience becomes people
+
+The warm-up's audience was rows of identical grey shapes. Now every seat holds someone different: skin tones, hair, a few woolly hats, a bald head catching the light, and the stage light on the side of each face. The house lights come up when the room reacts and drop right down for QUIET. A studio camera stands in front, its red light on while you hold up a sign.

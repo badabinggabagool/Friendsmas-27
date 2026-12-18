@@ -4047,14 +4047,27 @@ function warmupSvg(st){
   s += svgRect(102, 46, 36, 14, '#2e3a66') + svgRect(102, 46, 36, 1, '#c9cfdf') + svgRect(104, 49, 32, 8, '#24305a') + svgRect(102, 60, 36, 2, '#c9cfdf');
   // the bleachers, and four hundred people (or about thirty of them) doing what the sign says
   s += svgRect(0, 58, 100, 42, '#0c0918') + [62, 72, 82, 92].map(y => svgRect(0, y + 6, 100, 1, '#1a1433')).join('');
-  const quiet = react && sign === 'quiet', tone = quiet ? '#1d1734' : react && sign === 'aww' ? '#5e4478' : react ? '#4a3f78' : '#2e2650';
+  const quiet = react && sign === 'quiet';
+  const SKIN = ['#8a5a44', '#b07a5c', '#6b4434', '#c99474'], HAIR = ['#1b1e33', '#3a2a20', '#6b4a2a', '#8d93ad', '#a8462e', '#c9a35a', '#1b1e33'];
+  const SHIRT = ['#3d3a6e', '#5a2e4a', '#2e4a5a', '#4a4030', '#5e3a2a', '#34465e', '#6b2a2a'];
   for (let row = 0; row < 4; row++) for (let i = 0; i < 9; i++){
-    const x = 6 + i * 11 + (row % 2) * 5, y = 63 + row * 10;
-    const up = react && sign === 'laugh' && (i + row) % 2 ? -1 : 0, tilt = react && sign === 'aww' ? 1 : 0;
-    s += svgDisc(x + tilt, y + up, 3, tone) + svgRect(x - 4, y + 3, 9, 4, tone);
+    const x = 6 + i * 11 + (row % 2) * 5, y = 63 + row * 10, h = (i * 7 + row * 13 + i * row * 3) % 97;   // h: a different person in every seat
+    const up = react && sign === 'laugh' && (i + row) % 2 ? -1 : 0, tilt = react && sign === 'aww' ? 1 : 0, hx = x + tilt, hy = y + up;
+    s += svgRect(x - 4, y + 3, 9, 4, SHIRT[h % SHIRT.length]) + svgDisc(hx, hy, 3, SKIN[h % SKIN.length]);
+    const hair = HAIR[(h >> 2) % HAIR.length];
+    if (h % 5 === 0) s += svgRect(hx - 3, hy - 3, 7, 2, '#9e2f45') + svgRect(hx - 2, hy - 4, 5, 1, '#9e2f45');   // a woolly hat, it's December
+    else if (h % 4 === 1) s += svgRect(hx - 3, hy - 3, 7, 2, hair) + svgRect(hx - 4, hy - 1, 1, 4, hair) + svgRect(hx + 4, hy - 1, 1, 4, hair);   // long hair
+    else if (h % 7 !== 3) s += svgRect(hx - 2, hy - 3, 5, 2, hair);   // and the odd bald head catching the light
+    s += svgRect(hx + 2, hy - 1, 1, 3, '#fff3c4', .22 - row * .03);   // the stage light on the side of every face
     if (up) s += svgRect(x - 5, y - 1, 1, 1, '#8f84c4') + svgRect(x + 5, y - 2, 1, 1, '#8f84c4');   // shaking with laughter
     if (react && sign === 'applause' && (i + row) % 3 !== 1) s += svgRect(x - 4, y - 5, 1, 3, '#d39a7c') + svgRect(x + 4, y - 5, 1, 3, '#d39a7c');
   }
+  s += svgRect(0, 58, 100, 42, '#0c0918', quiet ? .7 : react ? .12 : .42);   // the house lights: up when the room does something, right down when it's quiet
+  if (react && sign === 'aww') s += svgRect(0, 58, 100, 42, '#e5546a', .08);
+  // a studio camera from behind, its red light on while the show is on air
+  s += svgRect(101, 94, 14, 2, '#2e2650') + svgRect(101, 96, 2, 2, '#0c0918') + svgRect(113, 96, 2, 2, '#0c0918') + svgRect(107, 80, 2, 14, '#3a3460');
+  s += svgRect(102, 70, 12, 10, '#2a2448') + svgRect(102, 70, 12, 1, '#4a4280') + svgRect(104, 72, 8, 5, '#14102a') + svgRect(105, 73, 6, 3, '#3b6a8a', .6);
+  s += svgRect(98, 77, 5, 1, '#4a4280') + svgRect(113, 77, 5, 1, '#4a4280') + svgRect(107, 68, 2, 2, sign ? '#ff5f6d' : '#4a2030');
   // Regis at nineteen, crouched out of shot in the corner, with the sign he's holding up
   s += svgSprite(138, 70, 1, HOST, PILOT_REGIS);
   if (sign){
