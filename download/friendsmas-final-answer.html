@@ -7116,13 +7116,85 @@ function hubSvg(tuned){
   return svgScene('The portal room: a stone ring, six rune stones and a vault door', s);
 }
 
+function portalSound(){   // the portal room: the stone ring hums to itself, with a cold wind from somewhere else blowing through it. Each rune
+                          // stone, tuned, grinds into place and the ring takes up that stone's note, and the six stones between them hold
+                          // the same six notes as the Big Board's music box. Stepping through is a rush of air up and away; a dead end
+                          // leaves the room muffled behind you until you step back.
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  let closed = false;
+  const out = ac.createGain(), muff = ac.createBiquadFilter();
+  out.gain.value = .3; muff.type = 'lowpass'; muff.frequency.value = 9000;
+  out.connect(muff); muff.connect(ac.destination);
+  const cave = ac.createDelay(1), back = ac.createGain(), dull = ac.createBiquadFilter();
+  cave.delayTime.value = .31; back.gain.value = .45; dull.type = 'lowpass'; dull.frequency.value = 1400;
+  cave.connect(dull); dull.connect(back); back.connect(cave); dull.connect(out);
+  const buf = (len, fill) => { const n = Math.ceil(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate); fill(b.getChannelData(0), n); return b; };
+  const hiss = buf(2, (d, n) => { for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; });
+  const noise = (type, f0, f1, t, len, vol, q) => {
+    const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = hiss; s.loop = true; f.type = type; f.Q.value = q || 1;
+    f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + len);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + len * .4); g.gain.linearRampToValueAtTime(0, t + len);
+    s.connect(f); f.connect(g); g.connect(out); g.connect(cave); s.start(t); s.stop(t + len + .05);
+  };
+  const tone = (type, f0, f1, t, len, vol, wet) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + len); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g); g.connect(out); if (wet) g.connect(cave); o.start(t); o.stop(t + len + .05); };
+  // the ring's hum: two slow sines that beat against each other, an octave below whatever stone is tuned
+  const hum = ac.createGain(); hum.gain.value = .08; hum.connect(out);
+  const ring = [ac.createOscillator(), ac.createOscillator()];
+  ring[0].frequency.value = 98; ring[1].frequency.value = 98.6;
+  ring.forEach(o => { o.type = 'sine'; o.connect(hum); o.start(); });
+  // the wind from the other side, never quite still
+  const wind = ac.createBufferSource(), wf = ac.createBiquadFilter(), wg = ac.createGain(), lfo = ac.createOscillator(), lg = ac.createGain();
+  wind.buffer = hiss; wind.loop = true; wf.type = 'bandpass'; wf.Q.value = 3; wf.frequency.value = 500; wg.gain.value = .05;
+  lfo.frequency.value = .11; lg.gain.value = 260; lfo.connect(lg); lg.connect(wf.frequency);
+  wind.connect(wf); wf.connect(wg); wg.connect(out); wind.start(); lfo.start();
+  const grind = t => { noise('lowpass', 300, 120, t, .35, .25); tone('square', 70, 50, t, .12, .05); };
+  const close = () => { if (closed) return; closed = true; try { ac.close(); } catch (e) {} };
+  return {
+    tune: i => {                                         // stone i grinds round and the ring sings its note
+      const t = ac.currentTime + .01, f = BOARD_TUNE[i % BOARD_TUNE.length];
+      grind(t);
+      ring[0].frequency.setTargetAtTime(f / 4, t + .2, .3); ring[1].frequency.setTargetAtTime(f / 4 * 1.006, t + .2, .3);
+      hum.gain.setTargetAtTime(.13, t + .2, .4);
+      tone('sine', f, f, t + .25, 2.6, .05, true); tone('sine', f * 1.5, f * 1.5, t + .4, 2, .02, true); tone('sine', f * 4, f * 4, t + .25, .5, .01);
+    },
+    fog: () => { const t = ac.currentTime + .01; noise('bandpass', 400, 250, t, 1.2, .18, 2); },   // a hand into grey nothing
+    dark: () => { const t = ac.currentTime + .01; grind(t); tone('sine', 110, 104, t + .1, .5, .06); },   // a stone that will not turn again
+    vault: () => { const t = ac.currentTime + .01; tone('triangle', 82, 80, t, .9, .12, true); tone('sine', 1250, 1240, t + .02, .25, .02); },   // knuckles on a very thick door
+    go: dead => {                                        // through: the hum climbs, air rushes past, then you are somewhere else
+      const t = ac.currentTime + .01;
+      ring.forEach(o => o.frequency.exponentialRampToValueAtTime(o.frequency.value * 4, t + 1));
+      hum.gain.setTargetAtTime(.2, t, .2); hum.gain.setTargetAtTime(0, t + 1, .15);
+      noise('bandpass', 200, 3000, t, 1.3, .5, 1.5); noise('lowpass', 800, 200, t + .9, .9, .25);
+      wg.gain.setTargetAtTime(0, t + .8, .2);
+      if (!dead) return setTimeout(close, 2600);          // a real place has sounds of its own
+      muff.frequency.setTargetAtTime(300, t + 1, .3);     // a dead end: the room is still there, faintly, behind you
+      hum.gain.setTargetAtTime(.1, t + 1.6, .5); wg.gain.setTargetAtTime(.05, t + 1.6, .5);
+    },
+    back: () => {                                        // back out: the rush the other way, and the room comes clear
+      const t = ac.currentTime + .01;
+      noise('bandpass', 3000, 250, t, 1, .4, 1.5);
+      muff.frequency.setTargetAtTime(9000, t + .6, .2);
+      ring[0].frequency.setTargetAtTime(98, t + .6, .3); ring[1].frequency.setTargetAtTime(98.6, t + .6, .3);
+      hum.gain.setTargetAtTime(.08, t + .6, .4);
+    },
+    close
+  };
+}
+
 GAMES.portal = (t, ui) => {
   // safety net: if every real place has been used up, open everything again
   if (realPlaces().every(id => S.visited.includes(id))) S.visited = [];
   let tuned = null;
+  const snd = portalSound();                          // the click that came in starts it
+  if (snd) cleanup = () => snd.close();
   const enter = () => {
     const d = DEST[tuned];
     S.visited.push(tuned);
+    if (snd) snd.go(d.dead);
     ui.title(d.title);
     drawScene(ui, d.svg(), [], () => {});                 // the place's picture, with nothing in it to tap
     if (!d.dead && d.play) return d.play(ui, d, text => leave(ui, text));   // a place with something to do first
@@ -7134,6 +7206,7 @@ GAMES.portal = (t, ui) => {
     const back = $('#back');
     back.onclick = () => {
       tuned = null;
+      if (snd) snd.back();
       ui.title(t.title);
       draw();
       ui.say(words('portal.returned'));
@@ -7149,12 +7222,13 @@ GAMES.portal = (t, ui) => {
   };
   const tap = id => {
     if (id === 'peek') return peekTap(ui, 'portal', draw);
-    if (id === 'vault') return ui.say(plural('portal.vault', S.shards));
-    if (id === 'portal') return tuned ? enter() : ui.say(words('portal.fog'));
-    if (S.visited.includes(id)) return ui.say(DEST[id].dead
+    if (id === 'vault') return snd && snd.vault(), ui.say(plural('portal.vault', S.shards));
+    if (id === 'portal') return tuned ? enter() : (snd && snd.fog(), ui.say(words('portal.fog')));
+    if (S.visited.includes(id)) return snd && snd.dark(), ui.say(DEST[id].dead
       ? words('portal.crossed', { place: DEST[id].title })
       : words('portal.dark'));
     tuned = id; draw(); ui.say(DEST[id].tease);
+    if (snd) snd.tune(Object.keys(DEST).indexOf(id));
   };
   draw();
   ui.say(t.story + (S.buddy && S.room === FIRST_PORTAL ? ' ' + BUDDY[S.buddy].arrive : ''));

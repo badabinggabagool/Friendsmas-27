@@ -1834,3 +1834,7 @@ The playroom's castle battle was silent. Now the toy cannons go pop like a cork 
 ## Round 173: the rooftop gets its sunset music
 
 The dating-sim rooftop was silent. Now there's a breeze and a slow, warm electric-piano loop (an original four-chord tune), the kind these games play under every sunset. Words type out with little blips: bright and quick for Joy, a soft hush for the narration. Picking an answer fills the hearts with a sparkle. When the pixels start creeping back in at the edges, the piano drops out and a square-wave version of the melody falls away in 8 bits.
+
+## Round 174: the portal room hums
+
+The stone ring now hums, with a cold wind blowing through it. Tuning a rune stone grinds it round and the ring sings that stone's note. The six stones hold the six notes of the Big Board's music box, so the tune is hiding in the portal room too. Stepping through is a rush of air; a dead end leaves the room muffled behind you until you step back.
