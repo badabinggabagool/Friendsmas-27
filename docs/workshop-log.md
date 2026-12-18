@@ -2127,3 +2127,7 @@ Words: story, keys, "Again.", done. Four short lines.
 ## Round 255: the snow angel through the ending's window
 
 After Five to Midnight, the ending's window shows the yard under the falling snow, with his angel in it. Tapping the window adds one line: "Out in the yard, your angel. Already filling in."
+
+## Round 256: trims
+
+Shorter lines in the laundromat, the truck, the maze, The Warm-Up, The Pilot, The Big Board (its ending and the fan at the back) and The Wings' ending. Same jokes, fewer words.

@@ -363,7 +363,7 @@ woke.bin: regis: Something in here smells like a dumpster. Oh. It's me.
 woke.door: regis.thinks: I climbed in here because a pigeon told me to. That one's on me.
 woke.king: regis: Ow. The back of my head. That was some handshake.
 woke.drink: regis: What did she put in that drink?
-story: You're in the back of a moving truck, wedged between crates stamped PROPERTY OF THE JACKPOT KING. Every pothole rattles your teeth.
+story: The back of a moving truck, wedged between crates stamped PROPERTY OF THE JACKPOT KING. Every pothole rattles your teeth.
 # What each thing says when tapped.
 door: Daylight leaks in around the door, and the road goes by fast underneath. Too fast to jump.
 bulb: The bulb swings with every pothole, and your shadow swings with it, a beat behind.
@@ -517,7 +517,7 @@ look: A retirement party in an office break room, full of penguins in ties. HAPP
 # Dead end, behind the ring rune stone: the laundromat. One look, then back out to pick another rune.
 title: The Laundromat
 tease: The portal goes mint green. Warm air, a steady hum, and the smell of lavender.
-look: A laundromat at three in the morning. A ghost is trying to fold a fitted sheet. The ghost may be the fitted sheet. One sock tumbles alone in a dryer. You take it. Nobody else will.
+look: A laundromat at 3 AM. A ghost folds a fitted sheet, or is one. One sock tumbles alone in a dryer. You take it. Nobody else will.
 
 [rooftop]
 # The anime dating sim on a rooftop at sunset. The scene itself is in
@@ -944,7 +944,7 @@ picture.done: The same bedroom, the countdown over, and the tape in the deck lab
 # warmupSvg() in index.html.
 kind: The sign kid
 title: The Warm-Up
-story: Nineteen, in a borrowed blazer, crouched out of shot on Monty Silver's show with an armful of signs. Your job: tell four hundred people what to feel.
+story: Nineteen, crouched out of shot on Monty Silver's show with an armful of signs. Your job: tell four hundred people what to feel.
 # Added to the story after Ask a Hundred ([survey]).
 survey: You know this show by heart. You used to answer it from the living-room carpet.
 start: Places
@@ -1060,7 +1060,7 @@ picture.done: The same basement at eight o'clock, with every index card picked u
 # let go. More power spins it further. The story shows first, then "start".
 kind: Prize wheel
 title: The Pilot
-story: Your first show, in a church basement that smells like coffee. The prize wheel is a pizza box on a broom handle. You painted it yourself.
+story: Your first show, in a church basement. The prize wheel is a pizza box on a broom handle. You painted it yourself.
 # After the story, only if Regis held up the signs in The Warm-Up: "read" if five or more were right, "learn" if not.
 signs.read: Nobody down here holds up signs. You don't need them.
 signs.learn: Nobody down here holds up signs. Watch the folding chairs, like the floor manager said.
@@ -1285,10 +1285,10 @@ watch: A gold watch! Perfect time. You were still late to everything that wasn't
 sofa: A living room set! Eight chairs. Nobody ever sat in them.
 trophy: The trophy! Best Host, five years running. You thanked everyone in the business, and nobody else.
 # Then this, if you played The Pilot tonight: {name} is its first contestant.
-fan: Then a light finds one person at the back, still clapping. {name}, from your very first show, in her good cardigan. She came to all thousand. You never looked up.
+fan: A light finds one person at the back, still clapping. {name}, from your first show. She came to all thousand. You never looked up.
 # After The Blizzard Show too, this comes after "fan".
 fan.storm: Even the blizzard. She was the one in the red hat.
-done: The board is clear. You won everything. You turn to tell somebody, and the stage is empty. Every prize up there was a night you spent here instead.
+done: The board is clear. You won everything. You turn to tell somebody, and the stage is empty. Every prize was a night spent here instead.
 
 [rerun]
 # Right after The Big Board: two old TVs on a cart, one playing The Pilot ([pilot]) and one the
@@ -1391,7 +1391,7 @@ story: Back in the portal room, with one socket left to fill. Pick a rune you ha
 # and on the panel under the view are part of the pictures, so they stay in the code.
 kind: 3D maze
 title: The Maze
-story: The floor tilts. Torch-lit dungeon corridors, a low ceiling, and everything looks a bit 1996. Somewhere down here is a portal out.
+story: The floor tilts. Torch-lit corridors, a low ceiling, everything a bit 1996. Somewhere down here is a way out.
 map: Map
 keys: Arrow keys or W A S D: walk and turn. Q, E: sidestep. M: map. A controller stick works too.
 # A help button appears after a while. Who helps depends on who is with you.
@@ -1591,7 +1591,7 @@ first: It flips, and so do the two beside it. Whoever wired this was in a hurry.
 lit: {n} lights on, out of nine.
 lit.one: One light on, out of nine.
 hint: There's a note taped to the board, in red crayon: TRY {n}.
-done: The last light comes on: nine circles on the floor, all the way to the podium. Last Friendsmas the lights went out on you. This time you turned them on.
+done: The last light comes on, all the way to the podium. Last Friendsmas the lights went out on you. This time you turned them on.
 clean: You didn't waste a single flip.
 picture: The dark wings of a studio: Regis by the edge of a red curtain at an old lighting board, and a row of nine stage lights over an empty podium, {n} of them on
 picture.done: The wings of a studio: Regis by a red curtain at an old lighting board, and all nine stage lights on, lighting a path to the podium
