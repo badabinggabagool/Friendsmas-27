@@ -152,7 +152,7 @@ win: You snap back together all at once, gold tie and all, and fall. Down and do
 # "kind" is the small line above the title, and "title" is the room's heading.
 kind: A question
 title: The Snowman Bouncer
-story: You drop out of the dark into deep snow. A snowman in sunglasses guards a velvet rope. "Before you go in. Here for the money, or for the love?"
+story: You drop into deep snow. A snowman in sunglasses guards a velvet rope. "Here for the money, or for the love?"
 more: ...
 think: regis.thinks: I'm never on the side that gets asked the questions... I'M the game show host...
 option: The money
@@ -191,7 +191,7 @@ lose: Crack. Splash. You wade out soaked and shivering.
 # ends, Regis has the last word ("after").
 kind: Slingshot
 title: The Snow Fort
-story: Three snowmen peer over a snow fort. "Our cousin says you host game shows. Play for once." By your feet: a candy-cane slingshot and four fruitcakes nobody was going to eat.
+story: Three snowmen behind a snow fort. "Our cousin says you host game shows. Play for once." At your feet: a candy-cane slingshot, four fruitcakes nobody wanted.
 # Added to the story if Regis went through the ice on the Frozen Pond.
 soaked: The middle snowman points at your wet trousers. "He fell in the pond!" One laughs so hard he loses his nose.
 first: Knock all three snowmen down.
@@ -424,7 +424,7 @@ story: The trees open onto a cliff. Far below, a still lake, and a stone ring gl
 # Three places are real and each gives a star shard. The other three are dead ends.
 kind: Portal
 title: The Portal Room
-story: You land in the portal room, dripping. Each rune stone tunes the ring somewhere else. The vault on the far wall needs two star shards.
+story: You land in the portal room, dripping. Each rune stone sends the ring somewhere else. The vault on the far wall needs two star shards.
 fog: The ring hums but shows only fog. Tap a rune stone to tune it.
 # The boy in the red coat, peeking around the ring (only if you tap his face).
 peek: A small face in a red coat leans out from behind the stone ring. "Keep going," he whispers. Then the fog takes him.
@@ -750,7 +750,7 @@ picture.done: The same bedroom with the lights back on: the sheet plain and brig
 # {you} is your username, just below. {tim} is the newbie's username, from [voices].
 kind: Old online game
 title: FriendScape
-story: Fourteen, 2 a.m., the family computer glowing. A blocky town, strangers yelling in yellow, a newbie by the trees. In your bag: an axe, a tinderbox, a cracker. No coins.
+story: Fourteen, 2 a.m., the family computer. A blocky town, strangers yelling, a newbie by the trees. In your bag: an axe, a tinderbox, a cracker. No coins.
 username: Final Answer
 welcome: Welcome to FriendScape.
 
@@ -1327,7 +1327,7 @@ picture.turned: The same apartment. The red light has stopped blinking, and the 
 # "good", "pale" (pulled too soon) or "dark" (too late). The pictures are drawn by darkSvg() in index.html.
 kind: Develop the prints
 title: The Darkroom
-story: The machine's light goes out. Another red light comes on: your bathroom is a darkroom. Three blank prints by the tray. On the mirror, in red crayon: DEVELOP ME.
+story: The machine's light goes out. Another red light: your bathroom is a darkroom. Three blank prints by the tray. On the mirror, in red crayon: DEVELOP ME.
 start: Develop the first one
 pull: Pull it out
 next: Next print
@@ -1383,7 +1383,7 @@ story: Both shards click in and the vault swings open. No treasure. A small, tid
 status: Tap around the room. Memories stirring: {n} of 3
 status.done: All three memories are stirring. The mirror waits under its sheet.
 tie: A spare gold tie on a hook, still in its dry-cleaning bag.
-drawing: A crayon drawing of the Friendsmas table. Every chair has a name but one, at the end, pushed back. You saw it in the maze too, at a small boy's height.
+drawing: A crayon drawing of the Friendsmas table. Every chair has a name but one, at the end. You saw it in the maze too, at a small boy's height.
 # Only after Ask a Hundred, added to the end of "drawing".
 drawing.kid: You drew tables like this when you were nine. You never picked a chair. You picked the desk.
 recipe: A cue card from last Friendsmas: "And the grand prize goes to..." The rest is scorched.

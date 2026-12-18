@@ -2077,3 +2077,8 @@ New room after The Warm-Up. Regis at twenty, his first apartment, six friends, s
 ## Round 245: the snapshot
 
 After The First Friendsmas, the photo from the pile is pinned above the shelf in the ending: seven people on one chair, washed out by the flash. Tap it: "Seven of you on one kitchen chair. It broke right after."
+
+
+## Round 246: shorter openings
+
+Trimmed the snowman's, the snow fort's, FriendScape's and the darkroom's openings, and the vault drawing.
