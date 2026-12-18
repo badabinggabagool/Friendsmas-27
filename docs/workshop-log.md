@@ -1664,3 +1664,9 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** The shed was silent, and it's one of the first rooms anyone plays. Now winter leans on the boards and whistles through a gap, and the goose snores on its straw: a thin whistle in, a flutter out. The crate lid creaks and the jingle bell comes out jingling. The key clinks onto the floorboards from under the rug and jangles when you hold it up, and tinks off anything that isn't the door. The goose HONKs, flaps, and stops snoring for good. The locked door rattles. When the key finally turns, the lock clunks and the stone ring behind the door starts to hum, and keeps humming into the next screen.
 
 **How to change it.** `shedSound()` in `index.html`, just above `GAMES.shed`. Sound starts on the first tap, as everywhere else.
+
+## Round 145: The Vault and Both Hands, trimmed
+
+**Why.** Small cuts in the two rooms that carry the most weight late in the game, so the big beats land faster. "You never picked a chair. You picked the desk." The envelope just "goes up in smoke." The cat "won't look at you. From a cat, that's thank you." Last Friendsmas ends on "Never one for you." No line lost its joke or its turn.
+
+**How to change it.** `[vault]`, `[flashback]` and `[ledge]` in `script.js`.
