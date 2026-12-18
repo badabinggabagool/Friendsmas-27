@@ -115,7 +115,9 @@ p{margin:0}
 .scene{flex:1 0 auto;min-height:7rem;display:grid;place-items:center}
 .scene{animation:roomin .8s ease-out both}   /* each new room comes up out of the dark, like a stage light */
 @keyframes roomin{from{opacity:0}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.scene{animation:none}}
+.scene.is-knocked{animation:knocked .86s linear both}   /* the last room shakes a little with each knock on the friends' door */
+@keyframes knocked{0%,4%,33%,37%,64%,68%{transform:translate(1.5px,.5px)}5%,32%,38%,63%,69%,100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.scene,.scene.is-knocked{animation:none}}
 .dialog{background:var(--panel);padding:.75rem 1rem;min-height:4.4em;display:grid;gap:.5rem;align-content:start}
 .dialog .q{color:var(--gold);font-weight:600}
 /* who is talking: a name tag over the words for any voice with one in the script's [voices]. The box
@@ -1017,7 +1019,7 @@ function screenPlay(){
       ui.controls(`<button class="btn" id="next">${last ? words('room.last') : words('room.next')}</button>`);
       const b = $('#next');
       stage.scrollTop = stage.scrollHeight;
-      b.onclick = last ? () => { if (b.disabled) return; b.disabled = true; S.knocked = true; knock(); buzz([25, 240, 25, 240, 25]); later(ui.next, 1300); } : ui.next;   // the last button knocks on the friends' door
+      b.onclick = last ? () => { if (b.disabled) return; b.disabled = true; S.knocked = true; knock(); $('#scene').classList.add('is-knocked'); buzz([25, 240, 25, 240, 25]); later(ui.next, 1300); } : ui.next;   // the last button knocks on the friends' door
       focus(b);
     }
   };

@@ -2034,3 +2034,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 
 ## Round 232: there you are, again
 - Play a second game in a browser that has already been to the friends' table, and the voice in the Void notices: "There you are. Again." Word `again` in [void].
+
+## Round 233: you can feel the knocks
+- When you press Knock, the window picture jolts a little with each of the three knocks, in time with the sound and the buzz. Not with reduced motion.
