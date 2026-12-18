@@ -1593,19 +1593,74 @@ function snowmanSvg(b){
   return svgScene('Deep snow at night. A snowman in sunglasses with a clipboard guards a velvet rope; past it lie a frozen pond and a small house with its windows lit', s);
 }
 
+function bouncerSound(){   // the rope: wind over the snow, a party far off behind the snowman, his voice like ice in a glass, the rope coming down
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .3; out.connect(ac.destination);
+  const noise = (t, len, vol, f0, f1, q, shape) => {
+    const n = Math.ceil(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * shape(i / n);
+    const src = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(); src.buffer = b; fl.type = 'bandpass'; fl.Q.value = q;
+    fl.frequency.setValueAtTime(f0, t); fl.frequency.linearRampToValueAtTime(f1, t + len); g.gain.value = vol;
+    src.connect(fl); fl.connect(g); g.connect(out); src.start(t);
+  };
+  const tone = (type, f0, f1, t, len, vol, to = out) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + len); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g); g.connect(to); o.start(t); o.stop(t + len + .05); };
+  const timers = [];
+  const after = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const wind = () => { const len = 3 + Math.random() * 3; noise(ac.currentTime + .02, len, .28, 350 + Math.random() * 250, 600 + Math.random() * 300, .7, x => Math.sin(Math.PI * x) ** 2); after(len * 1000 + Math.random() * 2500, wind); };
+  // the party in the little house past the pond: a bass line and a kick, through walls and across snow
+  const far = ac.createBiquadFilter(), fg = ac.createGain(); far.type = 'lowpass'; far.frequency.value = 320; fg.gain.value = .9; far.connect(fg); fg.connect(out);
+  const BASS = [55, 55, 65.4, 73.4, 55, 55, 82.4, 73.4];
+  let step = 0, party = null;
+  const groove = () => {
+    const t = ac.currentTime + .02;
+    tone('sine', 110, 40, t, .2, .2, far);
+    tone('sawtooth', BASS[step % BASS.length], BASS[step % BASS.length], t, .3, .08, far);
+    step++; party = setTimeout(groove, 420);
+  };
+  wind(); groove();
+  const ice = (t, f, vol) => [1, 2.4, 4.1].forEach((m, i) => tone('sine', f * m, f * m * .99, t, .25 / (i + 1), vol / (i + 1)));
+  return {
+    speak: () => {                                       // the snowman says something: a low grunt with ice in it
+      const t = ac.currentTime + .02;
+      [0, .16, .3].forEach((d, i) => { tone('sawtooth', 95 - i * 8, 85 - i * 8, t + d, .14, .04); });
+      ice(t + .1, 2900, .03);
+    },
+    list: () => { const t = ac.currentTime + .01; noise(t, .12, .3, 2500, 3200, 2, x => 1 - x); for (let i = 0; i < 4; i++) noise(t + .15 + i * .08, .05, .25, 4000, 3500, 4, x => 1 - x); },   // a page flipped, a pen running down it
+    rope: () => {                                        // the hook unclipped, brass on brass, and the rope in the snow; the party a little louder
+      const t = ac.currentTime + .01;
+      [1600, 2140].forEach((f, i) => ice(t + i * .07, f, .05));
+      noise(t + .25, .3, .4, 700, 300, 1, x => 1 - x);
+      far.frequency.setTargetAtTime(700, t + .3, .5);
+    },
+    close: () => { timers.forEach(clearTimeout); clearTimeout(party); try { ac.close(); } catch (e) {} }
+  };
+}
+
 GAMES.bouncer = (t, ui) => {
   const b = { open: false, look: false };
+  let snd = null;                                    // the first press starts the sound, as browsers ask
+  const hear = () => { if (!snd && (snd = bouncerSound())) cleanup = () => snd.close(); };
   // the guest list on his stick arm can be read at any time
-  const draw = () => drawScene(ui, snowmanSvg(b), b.open ? [] : [{ id: 'list', label: words('snowman.list.label'), l: 57.5, t: 57, w: 10, h: 18 }], () => ui.say(words('snowman.list')));
+  const draw = () => drawScene(ui, snowmanSvg(b), b.open ? [] : [{ id: 'list', label: words('snowman.list.label'), l: 57.5, t: 57, w: 10, h: 18 }], () => { hear(); if (snd) snd.list(); ui.say(words('snowman.list')); });
   draw();
   ui.say(t.story);
   ui.controls(`<button class="btn" id="more">${words('snowman.more')}</button>`);
   const ask = () => {
     const options = wordList('snowman.option'), replies = wordList('snowman.reply');
+    hear(); if (snd) snd.speak();
     ui.say(words('snowman.think'));
     ui.controls(`<div class="options">${options.map((o, i) =>
       `<button class="btn btn--alt" data-i="${i}"><span class="num">${i + 1}</span>${esc(o)}</button>`).join('')}</div>`);
-    const pick = i => { onKey = null; b.open = true; b.look = i === 1; S.rope = i === 1 ? 'love' : 'money'; draw(); ui.finish(replies[Math.min(i, replies.length - 1)]); };   // the rope drops; for the love, the sunglasses come down too. S.rope: the Finale remembers
+    const pick = i => {
+      onKey = null; b.open = true; b.look = i === 1; S.rope = i === 1 ? 'love' : 'money'; draw();
+      if (snd){ snd.speak(); snd.rope(); }
+      const keep = cleanup; cleanup = null;        // the party plays on under his answer
+      ui.finish(replies[Math.min(i, replies.length - 1)]);
+      cleanup = keep;
+    };   // the rope drops; for the love, the sunglasses come down too. S.rope: the Finale remembers
     document.querySelectorAll('.options .btn').forEach(b => { b.onclick = () => pick(+b.dataset.i); });
     onKey = e => { const n = +e.key; if (n >= 1 && n <= options.length) pick(n - 1); };
     focus($('.options .btn'));

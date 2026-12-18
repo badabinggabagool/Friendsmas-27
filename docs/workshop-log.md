@@ -1732,3 +1732,9 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 Also fixed: the music box's waltz kept going after you left the ending for the credits. Now it stops with the room.
 
 **How to change it.** `tableSound()` in `index.html`, above `screenWin()`. `SOUND` in `screenWin()` says which tap makes which sound.
+
+## Round 156: The velvet rope, out loud
+
+**Why.** The snowman at the rope is the first person Regis meets, and it was silent. Now there's wind over the snow, and far off, past the pond, a party in the little house: just a bass line and a kick drum, through walls and across a field. The snowman's voice is a low grunt with ice in it. Tap the guest list and a page flips and a pen runs down it. When you answer, the hook comes off the rope, brass on brass, the rope drops in the snow, and the party gets a little louder, because now you're allowed in.
+
+**How to change it.** `bouncerSound()` in `index.html`, above `GAMES.bouncer`. `BASS` is the party's bass line.
