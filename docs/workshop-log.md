@@ -1744,3 +1744,9 @@ Also fixed: the music box's waltz kept going after you left the ending for the c
 **Why.** Real lake ice makes a strange sound when it shifts: a long, falling "pew," like a toy laser, that runs off under the surface. Now the frozen pond does that now and then while Regis skates, and his blades scrape each way across in time with the marker. Stop on the gold and the ice sparkles. Stop on thick ice for a clean sideways skid. Stop on thin ice and a crack runs out from under you, then the water, then bubbles.
 
 **How to change it.** `pondSound()` in `index.html`, above `GAMES.timing`.
+
+## Round 158: you can find the portal by ear
+
+The maze had no sound at all, and its help line already said "the hum is coming from..." So now there is a hum. The portal drones low and gets louder as you close in, and it sits in the left or right speaker depending on where it is from the way you face. Headphones turn it into a real way to navigate.
+
+Around it: your footsteps on stone with a long dungeon echo, a thud when you walk into a wall, water dripping somewhere, torches that crackle as you pass them, a door-shut sigh at each dead end, parchment when you open the map, a meow or two coos when you ask the cat or the pigeon. Stepping into the swirl lifts everything up a few notes and rings out into the vault.
