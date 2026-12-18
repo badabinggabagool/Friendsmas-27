@@ -1989,3 +1989,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 
 ## Round 217: sunglasses down
 - If Regis told the snowman he was here for the love, the snowman takes his bow in the curtain call with his sunglasses pushed down, the way he looked at Regis at the rope.
+
+## Round 218: number keys at the rope
+- The snowman's "final answer?" buttons now carry numbers like every other choice in the game, and 1 or 2 on a keyboard answers them.

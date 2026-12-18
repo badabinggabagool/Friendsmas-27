@@ -1893,9 +1893,10 @@ GAMES.bouncer = (t, ui) => {
       onKey = null;
       if (snd){ snd.speak(); snd.final(); }
       ui.say(words('snowman.final'));
-      ui.controls(`<div class="options"><button class="btn" id="lock">${esc(words('snowman.lock'))}</button><button class="btn btn--alt" id="rethink">${esc(words('snowman.rethink'))}</button></div>`);
+      ui.controls(`<div class="options"><button class="btn" id="lock"><span class="num">1</span>${esc(words('snowman.lock'))}</button><button class="btn btn--alt" id="rethink"><span class="num">2</span>${esc(words('snowman.rethink'))}</button></div>`);
       $('#lock').onclick = () => { if (snd) snd.resume(); open(i); };
       $('#rethink').onclick = () => { rethought++; if (snd) snd.resume(); ask(); };
+      onKey = e => { if (e.key === '1') $('#lock').click(); if (e.key === '2') $('#rethink').click(); };
       focus($('#lock'));
     };
     const open = i => {
