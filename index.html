@@ -1373,7 +1373,7 @@ function screenCredits(){
     .concat(S.storm != null ? [words('credits.coats')] : []);   // the front row at The Blizzard Show
   // the bloopers: tonight's mistakes, kept for the end of the roll
   const wrongSigns = S.warmup == null ? 0 : wordList('warmup.line').length - S.warmup;
-  const bloopers = [].concat(S.soaked ? [words('credits.blooper.pond')] : [],
+  const bloopers = [].concat(S.rethinks ? [plural('credits.blooper.rope', S.rethinks)] : [], S.soaked ? [words('credits.blooper.pond')] : [],
     S.goose ? [words('credits.blooper.goose')] : [],
     wrongSigns ? [plural('credits.blooper.warmup', wrongSigns)] : [],
     S.surveyStrikes ? [plural('credits.blooper.survey', S.surveyStrikes)] : [],
@@ -1935,7 +1935,7 @@ GAMES.bouncer = (t, ui) => {
       focus($('#lock'));
     };
     const open = i => {
-      onKey = null; b.open = true; b.look = i === 1; S.rope = i === 1 ? 'love' : 'money'; draw();
+      onKey = null; b.open = true; b.look = i === 1; S.rope = i === 1 ? 'love' : 'money'; S.rethinks = rethought; draw();   // S.rethinks: for the credits' bloopers
       if (snd){ snd.speak(); snd.rope(); }
       const keep = cleanup; cleanup = null;        // the party plays on under his answer
       ui.finish(replies[Math.min(i, replies.length - 1)]);

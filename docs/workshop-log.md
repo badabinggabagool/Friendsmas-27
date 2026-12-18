@@ -2019,3 +2019,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 
 ## Round 227: a check for picking up
 - dev/check.js's order check now reloads the page in the first room and makes sure the title offers "Pick up at" that room, and that it opens there. (Not run here: this machine has no browser for the checks.)
+
+## Round 228: a blooper at the rope
+- Every Let me think at the Snowman Bouncer now makes the credits' bloopers: "The Snowman Bouncer | one round of Let me think, in the cold".

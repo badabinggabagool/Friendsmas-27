@@ -1758,6 +1758,9 @@ audience: The studio audience | everyone you met tonight
 # The bloopers, after the thanks: tonight's mistakes, one line each, only for what happened.
 # {n} is how many; ".one" lines are used when it's 1. "none" if nothing went wrong.
 bloopers: Bloopers
+# If Regis pressed Let me think at the Snowman Bouncer: how many times.
+blooper.rope: The Snowman Bouncer | {n} rounds of Let me think, in the cold
+blooper.rope.one: The Snowman Bouncer | one round of Let me think, in the cold
 # If Regis went through the ice on the Frozen Pond.
 blooper.pond: The Frozen Pond | take two, in dry socks
 # If he woke the goose in the shed.
