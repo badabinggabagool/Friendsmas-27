@@ -868,6 +868,7 @@ function endingHots(){
       { id: 'joy',     label: 'Joy, in the doorway',    l: 85,    t: 52, w: 6,     h: 28 },
       { id: 'pie',     label: 'Pie',                    l: 52.5,  t: 46, w: 8,     h: 8 },
       { id: 'chair',   label: 'Your chair, with the place card', l: 8.5, t: 56, w: 8.5, h: 12 }])
+    .concat(S.dance != null ? [{ id: 'musicbox', label: 'Music box', l: 60, t: 16, w: 5, h: 12 }] : [])   // after The First Dance
     .concat(S.buddy ? [{ id: 'buddy', label: S.buddy === 'cat' ? 'The cat' : 'The pigeon', l: 16, t: 46, w: 5, h: 8 }] : []);
 }
 function endingLine(id, n){
@@ -921,6 +922,11 @@ function endingSvg(){
   s += svgRect(104, 26, 24, 2, '#6b4a2e') + svgRect(105, 28, 2, 3, '#4e3320') + svgRect(125, 28, 2, 3, '#4e3320');
   s += svgRect(105, 21, 9, 5, '#5b8def') + svgRect(106, 17, 8, 4, '#e5546a') + svgRect(107, 18, 6, 1, '#ffd166') + svgRect(106, 22, 7, 1, '#f3efe2');
   if (S.tape === 'first') s += svgRect(118, 20, 7, 6, '#1b1e33') + svgRect(119, 21, 5, 2, '#f3efe2') + svgRect(120, 22, 3, 1, '#5b8def');   // Episode 1, labelled in his own hand
+  if (S.dance != null){   // the music box from The First Dance, on a bit more shelf, lid up, with a dancer on top
+    s += svgRect(96, 26, 8, 2, '#6b4a2e') + svgRect(97, 28, 2, 3, '#4e3320');
+    s += `<polygon points="97,22 103,22 104,17 98,17" fill="#4e2c18"/>` + svgRect(97, 22, 6, 4, '#6b3f24') + svgRect(97, 22, 6, .6, '#8a5a34') + svgRect(98, 24, 4, .6, '#ffd166', .8);
+    s += svgRect(99.6, 17.2, .8, .8, '#f0c3a0') + svgRect(99.7, 18, .6, 2, '#f3efe2') + svgRect(98.9, 17, .4, 1.2, '#f0c3a0') + svgRect(100.7, 17, .4, 1.2, '#f0c3a0') + svgRect(98.6, 19.8, 2.8, .8, '#f4a6c0') + svgRect(99.8, 20.6, .4, 1.4, '#f3efe2');
+  }
   if (S.survey != null) s += svgRect(115, 19, 3, 3, '#3a2a20') + svgRect(115, 19, 3, 1, '#c98b3a') + svgRect(116, 22, 1, 4, '#c98b3a');   // the hairbrush from Ask a Hundred, handle down, in case anyone needs a microphone
   // the Christmas Spirit, standing in the doorway
   s += svgSprite(146, 62, 1, SPIRIT, SPIRIT_PAL);
@@ -948,7 +954,7 @@ function endingSvg(){
   s += svgSprite(16, 59, .6, PLACE_CARD, PALETTE);
   s += svgSprite(0, 56, 1, HOST, HOST_PAL);
   if (S.tape === 'last') s += svgRect(10, 68, 4, 3, '#1b1e33') + svgRect(11, 68, 2, 1, '#f3efe2');   // Episode 1000, poking out of his pocket
-  return svgScene("A long table set for Christmas in a warm room, with friends, a snowman, a yeti and a goose squeezed in round it, Joy in the doorway in her black coat, and one chair pulled out at the near end with a place card on it. A child's crayon drawing of the same table is taped to the wall, and every chair in it is taken" + ({ first: '. A videotape sits on the shelf by the door, next to the board games', last: '. A videotape pokes out of his coat pocket' }[S.tape] || '') + (S.survey != null ? '. A hairbrush stands on the shelf, handle down' : ''), s);
+  return svgScene("A long table set for Christmas in a warm room, with friends, a snowman, a yeti and a goose squeezed in round it, Joy in the doorway in her black coat, and one chair pulled out at the near end with a place card on it. A child's crayon drawing of the same table is taped to the wall, and every chair in it is taken" + ({ first: '. A videotape sits on the shelf by the door, next to the board games', last: '. A videotape pokes out of his coat pocket' }[S.tape] || '') + (S.survey != null ? '. A hairbrush stands on the shelf, handle down' : '') + (S.dance != null ? '. A small music box sits open at the end of the shelf' : ''), s);
 }
 
 function screenWin(){
@@ -970,7 +976,11 @@ function screenWin(){
   $('#again').onclick = () => newRun();
   $('#credits').onclick = () => go('credits');
   let friends = 0;
-  document.querySelectorAll('.endart .hot').forEach(b => { b.onclick = () => { $('.tablesay').textContent = endingLine(b.dataset.hot, b.dataset.hot === 'friend' ? friends++ : 0); }; });
+  let box = null;   // the music box's sound, while it plays
+  document.querySelectorAll('.endart .hot').forEach(b => { b.onclick = () => {
+    $('.tablesay').textContent = endingLine(b.dataset.hot, b.dataset.hot === 'friend' ? friends++ : 0);
+    if (b.dataset.hot === 'musicbox'){ if (box) box.close(); box = danceSound(); if (box) dancePlay(box, box.now() + .2, 4); }   // the first four bars of their waltz
+  }; });
   focus($('#again'));
 }
 
@@ -2369,10 +2379,11 @@ function danceSound(){
   });
   return { ac, tine, now: () => ac.currentTime, close: () => { try { ac.close(); } catch (e) {} } };
 }
-function dancePlay(snd, t0){                 // the whole waltz, scheduled up front from t0 (audio seconds)
-  const beat = 60 / DANCE.bpm, bar = danceBar(), last = DANCE.tune.length - 1;
+function dancePlay(snd, t0, bars){           // the waltz (or its first few bars), scheduled up front from t0 (audio seconds)
+  const beat = 60 / DANCE.bpm, bar = danceBar(), last = (bars || DANCE.tune.length) - 1;
   for (let b = 0; b < 3; b++) snd.tine(103, t0 + b * beat, .25, .08);   // the key winding: three ticks
   DANCE.tune.forEach((notes, n) => {
+    if (n > last) return;
     const start = t0 + (DANCE.lead + n) * bar, [root, minor] = DANCE.chord[n], slow = n === last ? 1.6 : 1;
     snd.tine(root, start, .5, 2.2 * slow);
     [1, 2].forEach(b => { if (n < last) [root + 12 + 7, root + 12 + (minor ? 3 : 4)].forEach(m => snd.tine(m, start + b * beat, .14, .9)); });

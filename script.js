@@ -1570,6 +1570,8 @@ at.joy.phoned: Joy, off shift. "You called," she says. "You never call." She tak
 at.joy.dance: Joy, off shift, snow in her hair. Under the table, her foot keeps time. One, two, three.
 # Added to Joy's line if Regis still has the lucky mitten from the pond or the snow fort.
 at.joy.mitten: She's wearing one red mitten. You give her the other. "So that's where it went."
+# The music box on the shelf, after The First Dance. Tapping it plays the start of the waltz.
+at.musicbox: Joy brought the old music box from your wedding. Not the gold one. It plays your song.
 # Whoever came along.
 at.cat: The cat has decided the table is also a chair. Nobody argues.
 at.pigeon: The pigeon deals a hand to anyone who'll sit still. Tonight the stakes are pie.

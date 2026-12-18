@@ -1466,3 +1466,10 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** A small joke that says a lot about Regis without a word of dialogue: every box in the Stash now has a gift tag in his own writing that reads TO: ME. The bare bulb from Both Hands hangs over the rug too, so the two vault rooms look like the same place. The story line lost a few words.
 
 **How to change it.** The tag's words are `tag` in `[stash]` in script.js (keep it tiny). The tags and the bulb are in `stashSvg()` in index.html.
+
+
+## Round 113: the music box at the ending
+
+**Why.** The First Dance ends with "Years later, you bought her a gold one. It played a different song." Now, after that room, the old wooden music box from the wedding sits open on the friends' shelf, with a tiny dancer on top. Tap it and Joy's line says she brought it, and it plays the first four bars of their waltz, the same tune from the dance.
+
+**How to change it.** `at.musicbox` in `[ending]` in script.js. In index.html the box is drawn in `endingSvg()`, its tap spot is in `endingHots()`, and the tap that plays it is in `screenWin()`; `dancePlay()` now takes how many bars to play.
