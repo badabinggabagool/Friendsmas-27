@@ -1943,3 +1943,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 
 ## Round 202: feel it
 - On phones that can vibrate, a few moments now buzz in the hand: the goose's bite, falling through the pond, a perfect pond stop, each step that lands in The First Dance, each pull in Both Hands (stronger each time), and the rune stones' tune. The speaker button turns the buzz off along with the sound. (iPhones don't support this, so they stay as they were.)
+
+## Round 203: five for five
+- The ending: if you caught the boy in the red coat in all five rooms, tapping the Christmas Spirit in the doorway gets its own line. He holds up five fingers and grins.

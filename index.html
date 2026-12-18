@@ -999,6 +999,7 @@ function endingLine(id, n){
     window: S.monkeyBack ? 'window.jaguar' : 'window',
     shelf: S.tape === 'first' ? 'shelf.tape' : 'shelf',
     buddy: S.buddy,
+    spirit: (S.peeked || []).length >= Object.keys(PEEK).length ? 'spirit.all' : 'spirit',   // you caught him every time
     joy: S.phoned ? 'joy.phoned' : S.dance >= 12 ? 'joy.dance' : 'joy'   // whether he called her at the Finale, and how well they danced
   }[id] || id;
   if (id === 'friend'){ const list = wordList('ending.at.friends'); return list[n % list.length]; }

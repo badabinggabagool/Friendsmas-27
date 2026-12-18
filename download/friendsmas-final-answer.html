@@ -2258,6 +2258,8 @@ drawing: On the wall hangs a crayon drawing of this table. Somebody has drawn yo
 # Under the picture: tap anyone (or anything) at the table for one of these. "hint" shows first.
 at.hint: Tap anyone at the table.
 at.spirit: The Christmas Spirit stays in the doorway, like a host at the side of the stage. Somebody brings a plate over anyway.
+# Instead, if you caught the boy peeking in all five rooms.
+at.spirit.all: The Christmas Spirit stays in the doorway. He holds up five fingers at you and grins. Somebody brings him a plate.
 at.snowman: The Snowman Bouncer, sunglasses pushed up. In this house, nobody checks a list.
 # The yeti: "met" if the portal took Regis to the Ice Cave, "stranger" if not.
 at.yeti.met: The yeti is awake this time. He passes you the gravy.
@@ -2939,6 +2941,7 @@ function endingLine(id, n){
     window: S.monkeyBack ? 'window.jaguar' : 'window',
     shelf: S.tape === 'first' ? 'shelf.tape' : 'shelf',
     buddy: S.buddy,
+    spirit: (S.peeked || []).length >= Object.keys(PEEK).length ? 'spirit.all' : 'spirit',   // you caught him every time
     joy: S.phoned ? 'joy.phoned' : S.dance >= 12 ? 'joy.dance' : 'joy'   // whether he called her at the Finale, and how well they danced
   }[id] || id;
   if (id === 'friend'){ const list = wordList('ending.at.friends'); return list[n % list.length]; }
