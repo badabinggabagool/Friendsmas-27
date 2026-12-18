@@ -1718,3 +1718,9 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** The FriendScape check in `dev/check.js` still expected Continue to land in the portal room, from back when FriendScape came right before it. Rooms have moved since, so that check would have failed on a game that works. It now asks the game which room comes after FriendScape and expects that one, so it won't go stale again when rooms move.
 
 **How to change it.** The `mmo` checks in `dev/check.js`.
+
+## Round 154: Both Hands, out loud
+
+**Why.** The test with the envelope is the quietest moment in the game on purpose, so its sound is mostly the dark: a draught breathing up out of the crack, and the Void's low hum from the very first room under it. The cat yowls now and then; the pigeon flaps; the boy in the red coat makes no sound at all, because he doesn't call for help. Pull one-handed and grit trickles over the edge, a long way down. Let go, and the envelope whistles away into the dark, and far below there's a small flare and one high note. Each pull with both hands strains a little higher. Then the floor grinds shut, the draught and the hum stop, and something warm plays: a purr for the cat, a coo for the pigeon, three small bells for the boy.
+
+**How to change it.** `rescueSound()` in `index.html`, above `GAMES.rescue`.
