@@ -452,7 +452,17 @@ took: You borrow the shard. He doesn't wake, but hugs his pillow a little tighte
 # Behind the moon rune stone: a real place, so you leave with its star shard.
 title: The Starlit Roof
 tease: The portal goes deep violet. You see stars, and a long way down.
-look: A snowy rooftop under a huge moon, big, round and gold, like a prize coin. You checked. It isn't one. A chest in the snow bites your finger, then pops open anyway. Inside is a star shard, cold as the sky.
+look: A snowy rooftop under a huge gold moon. A chest sits in the snow, gold light leaking between its teeth.
+# Tapping things: the moon, the telescope, the chest. The chest bites the first time ("bite"),
+# then each scratch says the next "pet" line, and the last one rolls it open ("open").
+moon: Big, round and gold, like a prize coin. You check. It isn't one.
+scope: Pointed at the moon. Someone up here has been checking too.
+bite: Chomp. It doesn't hurt. It's mostly gums.
+pet: You scratch the lid. A rumble, like purring.
+pet: It leans into your hand. One foot thumps the snow.
+open: It flops open, tongue out, like a happy dog. Shard inside.
+take: Take the shard
+took: The shard is cold as the sky. The chest licks your hand goodbye.
 
 [waiting]
 # Dead end, behind the hourglass rune stone: one look, then back out to pick another rune. You keep

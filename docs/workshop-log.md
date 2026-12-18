@@ -1622,3 +1622,9 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** The real places behind the portal were one look and a free shard. In the ice cave you now have to earn it: hold Tiptoe (or Space) to creep across the ice toward the sleeping yeti, and freeze when the snoring stops. Move while he's stirring and your shoe squeaks, he mumbles, and you slide back a little. Nobody loses; it's just a held breath. You come away holding the shard up, and he hugs his pillow tighter. The cave's look line is shorter now, and the borrowing moved to the end.
 
 **How to change it.** `TIPTOE` and `caveTiptoe()` in `index.html` (crossing time, how long he sleeps and stirs, how far you slide). Words are in `[cave]`: `creep`, `hint`, `slip` (three, in turn) and `took`. A place gets a game of its own by setting `DEST.<place>.play`. `dev/check.js` skips the walk with `tiptoeDebug.win()`.
+
+## Round 138: the chest on the roof just wants a scratch
+
+**Why.** The second real place behind the portal now has something to do too. The chest in the snow has little feet and keyhole eyes. Tap it and it bites (it's mostly gums). Keep going and it turns out it only wanted a scratch: its eyes go ^ ^, hearts float up, a foot thumps, and it flops open like a happy dog with the shard inside. The moon and the telescope have a line each. The roof's look line is shorter.
+
+**How to change it.** `ROOF`, `ROOF_HOTS` and `roofChest()` in `index.html` (`ROOF.pets` is how many scratches it takes). Words are in `[roof]`: `moon`, `scope`, `bite`, `pet`, `open`, `take`, `took`.
