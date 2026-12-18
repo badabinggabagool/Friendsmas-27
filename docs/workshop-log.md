@@ -1670,3 +1670,9 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** Small cuts in the two rooms that carry the most weight late in the game, so the big beats land faster. "You never picked a chair. You picked the desk." The envelope just "goes up in smoke." The cat "won't look at you. From a cat, that's thank you." Last Friendsmas ends on "Never one for you." No line lost its joke or its turn.
 
 **How to change it.** `[vault]`, `[flashback]` and `[ledge]` in `script.js`.
+
+## Round 146: Rain in the alley
+
+**Why.** The alley is the noir room, and noir is mostly sound. Now it rains on everything, with drips plinking into the puddles and the neon buzzing. The L goes over left to right, clacking on the joints, in time with the train in the picture. Every so often two bars of blues saxophone come through the wall of the jazz club. Then each way out sounds different: the bin lid clanks, the junk rustles and the cat meows on its way out; the back door creaks and shuts the rain out to a murmur; Club Jackpot muffles the rain and a bass drum thumps through the floor until the lights go out.
+
+**How to change it.** `alleySound()` in `index.html`, above `GAMES.alley`. `SAX` is the saxophone phrase, as MIDI note numbers and lengths in seconds. The train follows the `.train` animation (11 seconds a loop).

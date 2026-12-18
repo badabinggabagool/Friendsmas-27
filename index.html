@@ -3847,8 +3847,94 @@ function alleySvg(){
   return svgScene('A rainy alley at night under the elevated train: a club door behind a velvet rope, a fire escape, a garbage bin, a torn poster, a back door open a crack, a drainpipe, a neon sign and puddles full of light', s);
 }
 
+function alleySound(){   // Chicago in the rain: rain on everything, drips into the puddles, the neon's buzz, the L going over
+                         // when the picture's train does, and a saxophone through the wall of the jazz club now and then
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .3; out.connect(ac.destination);
+  const wall = ac.createBiquadFilter(); wall.type = 'lowpass'; wall.frequency.value = 9000; wall.connect(out);   // the outside, which a door can shut
+  const pan = x => { if (!ac.createStereoPanner) return null; const p = ac.createStereoPanner(); p.pan.value = x; return p; };
+  const loop = (len, color) => {
+    const n = Math.ceil(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+    let last = 0;
+    for (let i = 0; i < n; i++){ const w = Math.random() * 2 - 1; last = color ? (last + .02 * w) / 1.02 : w; d[i] = color ? last * 3.5 : w; }
+    const src = ac.createBufferSource(); src.buffer = b; src.loop = true; return src;
+  };
+  const noise = (t, len, vol, f0, f1, q, shape, to = wall, type = 'bandpass') => {
+    const n = Math.ceil(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * shape(i / n);
+    const src = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(); src.buffer = b; fl.type = type; fl.Q.value = q;
+    fl.frequency.setValueAtTime(f0, t); fl.frequency.linearRampToValueAtTime(f1, t + len); g.gain.value = vol;
+    src.connect(fl); fl.connect(g); g.connect(to); src.start(t);
+  };
+  const tone = (type, f0, f1, t, len, vol, to = wall) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.linearRampToValueAtTime(f1, t + len); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g); g.connect(to); o.start(t); o.stop(t + len + .05); };
+  // the rain: a hiss on top, a softer roar under it, both always there
+  const hiss = loop(2.3), hf = ac.createBiquadFilter(), hg = ac.createGain(); hf.type = 'highpass'; hf.frequency.value = 2500; hg.gain.value = .12; hiss.connect(hf); hf.connect(hg); hg.connect(wall); hiss.start();
+  const roar = loop(3.1, true), rf = ac.createBiquadFilter(), rg = ac.createGain(); rf.type = 'lowpass'; rf.frequency.value = 900; rg.gain.value = .22; roar.connect(rf); rf.connect(rg); rg.connect(wall); roar.start();
+  // the neon, buzzing
+  const buzz = ac.createOscillator(), bf = ac.createBiquadFilter(), bg = ac.createGain(); buzz.type = 'sawtooth'; buzz.frequency.value = 120; bf.type = 'lowpass'; bf.frequency.value = 500; bg.gain.value = .008;
+  buzz.connect(bf); bf.connect(bg); bg.connect(wall); buzz.start();
+  const timers = [];
+  const after = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const drip = () => {                                   // plink, into a puddle
+    const t = ac.currentTime + .01, f = 1400 + Math.random() * 1400;
+    tone('sine', f, f * .55, t, .09, .05 + Math.random() * .05);
+    after(250 + Math.random() * 900, drip);
+  };
+  const train = () => {                                  // the L, left to right over the alley, clacking on the joints
+    const t = ac.currentTime + .02, p = pan(-.8), g = ac.createGain(); g.gain.value = 1;
+    if (p){ p.pan.setValueAtTime(-.8, t); p.pan.linearRampToValueAtTime(.8, t + 4.2); g.connect(p); p.connect(wall); } else g.connect(wall);
+    noise(t, 4.6, 1.1, 90, 140, .7, x => Math.sin(Math.PI * x) ** 1.5, g, 'lowpass');
+    noise(t, 4.6, .25, 1800, 2400, 2, x => Math.sin(Math.PI * x) ** 3, g);   // wheels squealing on the bend
+    for (let i = 0; i < 14; i++) [0, .09].forEach(d => noise(t + .5 + i * .26 + d, .04, .35 * Math.sin(Math.PI * (i + 1) / 15), 600, 500, 3, x => 1 - x, g));
+  };
+  const nextTrain = () => {                              // in time with the train in the picture, if it's there to follow
+    const el = document.querySelector('.train'), an = el && el.getAnimations && el.getAnimations()[0];
+    let wait = 11000;
+    if (an && an.currentTime != null){ wait = 11000 - (an.currentTime % 11000) - 400; if (wait < 300) wait += 11000; }
+    after(wait, () => { train(); after(1500, nextTrain); });
+  };
+  const SAX = [[72, .5], [75, .35], [77, .35], [78, .2], [77, .6], [75, .4], [72, 1.4], [0, .5], [70, .35], [72, .35], [75, 1.8]];
+  const sax = () => {                                    // two bars of blues through the wall of the jazz club
+    let t = ac.currentTime + .05;
+    const lp = ac.createBiquadFilter(), p = pan(.6); lp.type = 'lowpass'; lp.frequency.value = 1100;
+    if (p){ lp.connect(p); p.connect(wall); } else lp.connect(wall);
+    SAX.forEach(([m, len]) => {
+      if (m){
+        const f = 440 * 2 ** ((m - 69) / 12), o = ac.createOscillator(), v = ac.createOscillator(), vg = ac.createGain(), g = ac.createGain();
+        o.type = 'sawtooth'; o.frequency.setValueAtTime(f * .97, t); o.frequency.linearRampToValueAtTime(f, t + .06);   // scooped up into each note
+        v.frequency.value = 5.2; vg.gain.value = f * .012; v.connect(vg); vg.connect(o.frequency);
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.05, t + .05); g.gain.setValueAtTime(.045, t + len * .7); g.gain.linearRampToValueAtTime(0, t + len);
+        o.connect(g); g.connect(lp); o.start(t); o.stop(t + len + .05); v.start(t); v.stop(t + len + .05);
+      }
+      t += len;
+    });
+    after(16000 + Math.random() * 12000, sax);
+  };
+  drip(); nextTrain(); after(4000, sax);
+  let thump = null;
+  return {
+    inside: on => { wall.frequency.setTargetAtTime(on ? 600 : 9000, ac.currentTime, .15); },   // a door shuts on the rain
+    lid: () => { const t = ac.currentTime + .01; noise(t, .25, .6, 700, 500, 6, x => (1 - x) ** 2); tone('triangle', 330, 320, t, .5, .06); tone('triangle', 517, 510, t, .4, .04); },
+    rustle: () => { const t = ac.currentTime + .01; noise(t, .35, .45, 1500, 2600, 1.2, x => Math.random() < .4 ? 1 - x : .2, out); },
+    meow: () => { const t = ac.currentTime + .1; tone('sawtooth', 600, 900, t, .18, .06, out); tone('sawtooth', 900, 560, t + .15, .35, .07, out); },
+    creak: () => { const t = ac.currentTime + .01; tone('sawtooth', 70, 110, t, .7, .05, out); noise(t, .6, .25, 600, 900, 10, x => Math.sin(Math.PI * x), out); },
+    club: () => {                                        // a bass drum through the floor of Club Jackpot
+      const beat = () => { const t = ac.currentTime + .01; tone('sine', 120, 45, t, .25, .35, out); thump = setTimeout(beat, 520); };
+      beat();
+    },
+    close: () => { timers.forEach(clearTimeout); clearTimeout(thump); try { ac.close(); } catch (e) {} }
+  };
+}
+let ALLEY_SND = null;   // shared by the alley and the three ways out of it
+
 GAMES.alley = (t, ui) => {
   $('#dialog').classList.add('dialog--noir');
+  const hear = () => { if (!ALLEY_SND) ALLEY_SND = alleySound(); };   // the first touch or key starts the rain, as browsers ask
+  addEventListener('pointerdown', hear); addEventListener('keydown', hear);
+  cleanup = () => { removeEventListener('pointerdown', hear); removeEventListener('keydown', hear); if (ALLEY_SND) ALLEY_SND.close(); ALLEY_SND = null; };
   const draw = () => drawScene(ui, alleySvg(), ALLEY_HOTS.concat(peekHots('alley')), tap, '<div class="rain"></div>');
   const tap = id => {
     if (id === 'peek') return peekTap(ui, 'alley', draw);
@@ -3867,7 +3953,7 @@ GAMES.alley = (t, ui) => {
     { k: 'bin',  label: words('alley.choice.bin') },
     { k: 'door', label: words('alley.choice.door') },
     { k: 'club', label: words('alley.choice.club') }
-  ], k => branch[k](ui), 'choices--three');
+  ], k => { hear(); branch[k](ui); }, 'choices--three');
 };
 
 /* --- Branch 1, the bin: lift the lid and dig. Two green eyes look up out of the garbage and sink
@@ -3928,12 +4014,17 @@ function binMoment(ui){
     if (id === 'eyes') return ui.say(gone.length ? words('bin.eyes.near') : words('bin.eyes'));
     if (gone.includes(id)) return;
     gone.push(id);
+    if (ALLEY_SND) ALLEY_SND.rustle();
     if (gone.length < BIN.lift){ draw(); return ui.say(words('bin.' + id) + ' ' + words('bin.dig')); }
     out = true; draw();
     S.buddy = 'cat'; S.truck = 'bin'; renderHud();
+    if (ALLEY_SND) ALLEY_SND.meow();
+    const keep = cleanup; cleanup = null;          // the cat gets its say before the rain stops
     ui.finish(words('bin.' + id) + ' ' + words('bin.found') + ' ' + words('bin.out'));
+    cleanup = keep;
   };
   ui.controls('');                                               // the alley's three choices go; the garbage is the only way on
+  if (ALLEY_SND) ALLEY_SND.lid();
   draw();
   ui.say(words('bin.story'));
 }
@@ -3968,6 +4059,7 @@ function backRoomSvg(card, tell){
 }
 function backRoom(ui){
   ui.title(words('backroom.title'));
+  if (ALLEY_SND){ ALLEY_SND.creak(); ALLEY_SND.inside(true); }
   const deal = () => 1 + Math.floor(Math.random() * 13);
   let card = deal(), next = deal(), you = 0, house = 0;     // he has already peeked at the next card
   const WAY_BACK = (' ' + words('backroom.out'));
@@ -4086,6 +4178,7 @@ function clubSvg(){
 }
 function clubMoment(ui){
   ui.title(words('club.title'));
+  if (ALLEY_SND){ ALLEY_SND.inside(true); ALLEY_SND.club(); }
   const look = { bar: words('club.look.bar'), bills: words('club.look.bills'), king: words('club.look.king') };
   drawScene(ui, clubSvg(), CLUB_HOTS, id => ui.say(look[id]));
   ui.say(words('club.story'));
