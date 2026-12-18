@@ -544,6 +544,8 @@ const LIVE_AUDIO = new Set();
   window.AudioContext = Hushable;
   if (window.webkitAudioContext) window.webkitAudioContext = Hushable;
 })();
+// a buzz in the hand on a phone that can, for the moments you should feel: off with the speaker, like the sound
+const buzz = pattern => { if (soundOn && navigator.vibrate) try { navigator.vibrate(pattern); } catch (e) {} };
 function setSound(on){
   soundOn = on;
   try { localStorage.setItem('final-answer-sound', on ? 'on' : 'off'); } catch (e) {}
@@ -3114,7 +3116,7 @@ GAMES.dance = (t, ui) => {
     if (!snd && !t0 || over) return;
     const T = clock(), n = Math.round(T / bar) - DANCE.lead, off = Math.abs(T - (DANCE.lead + n) * bar);
     const x = DANCE.at.x, y = DANCE.at.y;
-    if (n >= 0 && n < bars && off <= DANCE.window && !hit.has(n)){ hit.add(n); puffs.push({ t: T, x, y, gold: true }); }
+    if (n >= 0 && n < bars && off <= DANCE.window && !hit.has(n)){ hit.add(n); buzz(12); puffs.push({ t: T, x, y, gold: true }); }
     else { stumbles++; puffs.push({ t: T, x: x - 3, y, gold: false }); }
   };
   const finish = () => {
@@ -3858,7 +3860,7 @@ GAMES.rescue = (t, ui) => {
       return ask([{ k: 'pull', label: words('ledge.pull') }]);
     }
     if (k === 'pull'){
-      r.heave++;
+      r.heave++; buzz(40 + r.heave * 30);
       if (snd) snd.heave(r.heave);
       if (r.heave < RESCUE.heaves){ draw(); ui.say(words('ledge.heave')); return ask([{ k: 'pull', label: words('ledge.pull') }]); }
       r.stage = 'up'; S.letGo = true; draw();   // the Finale's host has heard about it
@@ -4505,9 +4507,9 @@ GAMES.timing = (t, ui) => {
     $('#pondpic').innerHTML = pondSvg(zones, end, pos);
     if (snd) snd.stop(end);
     const keep = cleanup; cleanup = null;          // let the ice finish its sound under the last line
-    if (end === 'perfect'){ S.items.push('mitten'); renderHud(); ui.finish(t.perfect); }
+    if (end === 'perfect'){ S.items.push('mitten'); buzz(25); renderHud(); ui.finish(t.perfect); }
     else if (end === 'win') ui.finish(t.win);
-    else { S.soaked = true; ui.finish(t.lose); }        // thin ice costs no heart, but the snowmen at the fort notice
+    else { S.soaked = true; buzz([30, 30, 30, 30, 220]); ui.finish(t.lose); }        // thin ice costs no heart, but the snowmen at the fort notice
     cleanup = keep;
   };
   focus(stop);
@@ -4744,7 +4746,7 @@ GAMES.shed = (t, ui) => {
     if (id === 'goose'){
       if (r.goose) return ui.say(words('shed.goose.again'));
       r.goose = true; S.goose = true; draw();
-      if (snd) snd.honk();   // the goose remembers, all the way to the Finale
+      buzz([90, 40, 160]); if (snd) snd.honk();   // the goose remembers, all the way to the Finale
       return ui.say(words('shed.goose'));                    // the bite costs no heart
     }
     if (id === 'door'){
@@ -5620,7 +5622,7 @@ GAMES.portal = (t, ui) => {
     if (id === 'portal') return tuned ? enter() : (snd && snd.fog(), ui.say(words('portal.fog')));
     if (DEST[id]) heard = heard.concat(id).slice(-6);
     if (DEST[id] && heard.join() === runeOrder().join()){   // the six stones, left to right, are the music box tune, and the ring knows it
-      if (snd) snd.whole();
+      if (snd) snd.whole(); buzz([20, 80, 20, 80, 20, 80, 20, 80, 20, 80, 300]);
       S.runes = true;                                 // and the credits remember who played it
       const sc = $('#scene'); sc.classList.remove('shiver'); void sc.offsetWidth; sc.classList.add('shiver');
       later(() => sc.classList.remove('shiver'), 4000);

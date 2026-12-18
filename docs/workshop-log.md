@@ -1940,3 +1940,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 
 ## Round 201: the squeak
 - The Window: the grin drawn in the breath on the glass now squeaks as it's drawn, two dots and a curve, under the music box.
+
+## Round 202: feel it
+- On phones that can vibrate, a few moments now buzz in the hand: the goose's bite, falling through the pond, a perfect pond stop, each step that lands in The First Dance, each pull in Both Hands (stronger each time), and the rune stones' tune. The speaker button turns the buzz off along with the sound. (iPhones don't support this, so they stay as they were.)
