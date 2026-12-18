@@ -1688,3 +1688,9 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** The kitchen behind the cookie rune stone was a flat brown wall with an oven on it. Now it's a storybook kitchen that somebody left in a hurry. Candy-cane posts at the edges, a gumdrop garland sagging across the top, icing piped along the rail, a snowy window with sugar-glass panes. The oven is an old black range with a chimney pipe, brass knobs, a fire under it and a wisp of smoke, because the tease says something is starting to burn. On the counter, rolled-out dough with one boy-shaped hole cut out of it. On the wall, cookie cutters on nails, and an empty nail. On the floor, small floury footprints walking off to the right. The boy in the red coat was here a minute ago, and nobody says so.
 
 **How to change it.** `kitchenSvg()` in `index.html`. The hotspots and the icing game are as they were.
+
+## Round 149: Chicago, trimmed
+
+**Why.** The alley, the bin and Club Jackpot hadn't had a trim yet, and the club's lines ran longest in the game, about 25 words each. All three are about a fifth shorter now. "It's about you. They used the good picture." "Your name on the glass, in lipstick. You've never been here in your life." The Jackpot King: "Something heavy meets the back of your head. Lights out." Noir likes short sentences anyway.
+
+**How to change it.** `[alley]`, `[bin]` and `[club]` in `script.js`.

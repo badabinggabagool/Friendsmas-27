@@ -235,15 +235,15 @@ win: The key turns. Behind the door, a stone ring hums with violet light. You le
 # A rainy back alley in Chicago. Look around, then pick the bin, the back door or the club door.
 kind: Noir
 title: Chicago. Night.
-story: The fog lets go. A back alley in Chicago, and rain coming down like it is paid by the drop. A garbage bin. A back door, open a crack. A club door thumping behind a velvet rope. A case like this, you only get to pick one.
+story: The fog lets go. Chicago, a back alley, rain coming down like it's paid by the drop. A bin. A back door. A club door. A case like this, you only get to pick one.
 train: The L rattles overhead and shakes the rain sideways. Nobody up there is looking down.
 escape: A fire escape, slick with rain. Up is not the way out.
 # The boy in the red coat, up on the fire escape (only if you tap his face).
-peek: A kid in a red coat stands up on the fire escape, out in the rain with no umbrella. He gives you a little wave. The L thunders past, and when it's gone, so is he.
+peek: A kid in a red coat on the fire escape, no umbrella. He waves. The L thunders past, and when it's gone, so is he.
 sign: The sign says JAZZ. About half the letters mean it.
 bin: A garbage bin, lid not quite shut. Something inside shifts its weight.
-door: A back door, open a crack. Warm light, a walking bass line, the smell of something frying. Doors like that are open for a reason.
-club: A steel door behind a velvet rope, under a neon sign that says JACKPOT. The bass comes through the wall like a heartbeat. Nobody is checking names tonight.
+door: A back door, open a crack. Warm light, a bass line, something frying. Doors like that are open for a reason.
+club: A steel door under a JACKPOT sign. The bass comes through the wall like a heartbeat. Nobody's checking names tonight.
 choice.bin: Dig into the bin
 choice.door: Enter the back door
 choice.club: Enter the club
@@ -252,23 +252,23 @@ choice.club: Enter the club
 # Inside the bin: you dig through the garbage, one piece at a time, until the alley cat sits up,
 # climbs out and decides you belong to it. It follows you for the rest of the night.
 title: Inside the Bin
-story: You lift the lid. Garbage, wet and deep. Two green eyes look up at you from somewhere in the middle of it, blink once, and sink out of sight. Tap the garbage to dig.
+story: You lift the lid. Garbage, wet and deep. Two green eyes blink up at you and sink out of sight. Tap the garbage to dig.
 # Printed across the top of the newspaper in the bin. Keep it short.
 headline: HOST MISSING
 # One line for each piece of garbage you lift off the pile.
-paper: Yesterday's paper. HOST STILL MISSING, it says, over a photo of a man in a very good gold tie. You read it twice. It's about you, and they used the good picture.
-box: A pizza box. Someone has drawn a wheel on the lid in marker, eight slices, one of them marked AGAIN! You don't know why that makes your chest hurt.
-carton: Takeout. The fortune cookie is still in the carton, unopened. You crack it. "You will make a friend tonight. You will not get a say."
+paper: Yesterday's paper: HOST STILL MISSING, over a man in a very good gold tie. It's about you. They used the good picture.
+box: A pizza box with a wheel drawn on the lid, one slice marked AGAIN! You don't know why that hurts.
+carton: Takeout, with the fortune cookie still in it. You crack it. "You will make a friend tonight. You will not get a say."
 ticket: A scratch ticket. JACKPOT, JACKPOT, and a lemon. Somebody in this town came very close.
 fish: A fish skeleton, picked clean with real care. Whatever lives in here eats well.
 # Added after a piece of garbage, until the cat comes out.
 dig: Something shifts underneath.
 eyes: The eyes blink, slowly, and sink a little deeper. You'll have to dig.
-eyes.near: The eyes are right there now. Something down there is purring, and it isn't a friendly purr yet.
+eyes.near: The eyes are right there now. Something is purring. Not a friendly purr yet.
 # When enough has come off the pile.
-found: The pile slides, and there's the cat: an alley cat, thin and grey, sitting on the last of the garbage like it's a throne. It climbs out, sniffs your gold tie, and decides you belong to it now.
+found: The pile slides, and there's the cat, thin and grey, on the last of the garbage like it's a throne. It sniffs your tie and decides you belong to it now.
 # Added at the end: how you end up in the truck.
-out: Then the whole bin lifts off the ground. Two big men in gold jackets heave it into the back of a truck, with you and the cat still inside.
+out: Then the whole bin lifts. Two big men in gold jackets heave it into a truck, with you and the cat inside.
 
 [backroom]
 # Behind the back door: higher or lower against a pigeon in a fedora. First to two.
@@ -309,15 +309,15 @@ card: a king
 # Its owner is the man in the gold suit, the Jackpot King. Both choices knock Regis out, and he
 # wakes up in the back of a truck ([truck], below).
 title: Club Jackpot
-story: The door swings open and the bass hits you in the chest. Club Jackpot is the size of an aircraft hangar, and it is raining dollar bills. A man in a gold suit waves you toward the VIP room. At the bar, a dancer holds out a drink with your name on it.
+story: The bass hits you in the chest. Club Jackpot is the size of a hangar, and it's raining dollar bills. A man in a gold suit waves you toward the VIP room. At the bar, a dancer holds out a drink with your name on it.
 # What the three things in the picture say when tapped, before you choose.
-look.bar: The glass she's holding out has your name on it, written in lipstick. You have never been here in your life.
-look.bills: You snatch a bill out of the air. It isn't real money. Every one has the same grinning face on it, a man in a gold suit, over the words IN JACKPOT WE TRUST.
-look.king: Gold suit, gold rings, gold teeth. Pinned to his lapel is a tiny golden monkey. He sees you looking at it, and his smile gets wider. "Famous face," he calls. "Just the man I was hoping for."
+look.bar: Your name on the glass, in lipstick. You've never been here in your life.
+look.bills: You snatch a bill out of the air. Not real money: a grinning man in a gold suit over IN JACKPOT WE TRUST.
+look.king: Gold suit, gold rings, gold teeth, a tiny golden monkey on his lapel. He sees you looking, and smiles wider. "Famous face," he calls. "Just the man I was hoping for."
 choice.king: Follow the man in the gold suit
 choice.drink: Have a drink with the dancer
-king: The VIP room is gold from floor to ceiling. "They call me the Jackpot King," he says, shaking your hand a little too long. Something heavy meets the back of your head, and the lights go out.
-drink: She clinks her glass against yours. "To game show hosts." The room tilts, slowly, then all at once. The last thing you see is her wink.
+king: The VIP room is gold, floor to ceiling. "They call me the Jackpot King," he says, shaking your hand too long. Something heavy meets the back of your head. Lights out.
+drink: She clinks your glass. "To game show hosts." The room tilts, slowly, then all at once. The last thing you see is her wink.
 
 [companions]
 # Whoever you meet in Chicago follows you for the rest of the night.
