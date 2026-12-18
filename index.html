@@ -142,6 +142,9 @@ p{margin:0}
 .btn--alt{display:flex;align-items:center;gap:.6rem;text-align:left;color:var(--snow);background:var(--panel);
   box-shadow:-4px 0 0 0 var(--line),4px 0 0 0 var(--line),0 -4px 0 0 var(--line),0 4px 0 0 var(--line),0 9px 0 0 rgba(0,0,0,.5)}
 .btn--alt:hover{background:#28315c}
+.bellbtn{display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:4.5rem;touch-action:manipulation;user-select:none}
+.bellbtn--lo{background:#e5546a}
+.bellbtn--hi{background:#ffd166}
 .btn--alt .spr{width:1.6rem;flex:none}
 .btn[aria-pressed="true"]{box-shadow:-4px 0 0 0 var(--gold),4px 0 0 0 var(--gold),0 -4px 0 0 var(--gold),0 4px 0 0 var(--gold),0 9px 0 0 rgba(0,0,0,.5)}
 button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:6px}
@@ -716,6 +719,7 @@ const ROOMS = [
   { id: 'survey',       type: 'feud' },          // at nine, on the carpet, playing along with Monty Silver's survey show
   { id: 'card',         type: 'crayon' },        // at ten, a card for the class party, drawn in crayon; it comes back in the credits
   { id: 'shadows',      type: 'shadows' },       // at eleven, a power cut on Christmas Eve: shadow puppets for three stuffed animals
+  { id: 'bells',        type: 'bells' },         // at twelve, the church bell choir on Christmas Eve: two bells, twelve notes
   { id: 'mmo',          type: 'mmo' },           // FriendScape: a memory from his teens, one cracker and one newbie
   { id: 'mixtape',      type: 'mixtape' },       // at sixteen, taping the radio countdown: the songs, not the DJ
   { id: 'warmup',       type: 'cue' },           // at nineteen, the kid with the signs at Monty Silver's show
@@ -885,7 +889,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, bells: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -951,7 +955,7 @@ function show(){
 }
 function newRun(){
   forgetRun();
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, bells: null, debug: !!S.debug };
   show();
 }
 
@@ -3434,6 +3438,143 @@ GAMES.angel = (t, ui) => {
   draw();
   ui.say(t.story);
   focus(btn);
+};
+
+/* --- Bells: The Bell Choir, between The Shadow Show and FriendScape. Regis at twelve, Christmas Eve, in
+   the church handbell choir. An original carol scrolls along the score at the top of the picture,
+   right to left, towards the gold line. The other kids ring their notes on their own; Regis has two
+   bells, low and high (F and J, or 1 and 2, or the two buttons), and his notes are the big red (low)
+   and gold (high) ones. Ring as one crosses the line, within BELLS.window seconds. The tune is
+   BELLS.tune, [beat, midi note, who]: who 0 is the other kids, 1 his low bell, 2 his high bell.
+   S.bells: how many of his notes he rang. --- */
+const BELLS = { bpm: 96, lead: 2.6, window: .19, line: 32, speed: 28, low: 72, high: 77,
+  tune: [[0, 69, 0], [1, 72, 1], [2, 77, 2], [3, 76, 0], [4.5, 74, 0], [5, 72, 1], [6, 70, 0], [7, 69, 0], [8, 67, 0], [9, 69, 0],
+    [12, 69, 0], [13, 72, 1], [14, 77, 2], [15, 79, 0], [16.5, 77, 2], [17, 76, 0], [18, 74, 0], [19, 72, 1], [20, 70, 0], [21, 72, 1],
+    [24, 74, 0], [25, 74, 0], [26, 72, 1], [27, 70, 0], [28, 69, 0], [29, 67, 0], [30, 69, 0], [31, 72, 1], [32, 77, 2], [33, 77, 2]],
+  long: { 9: 3, 21: 3, 33: 3 },   // the held notes, in beats, by their place in the tune: they ring on and show a tail
+  kids: [[22, '#2a1a12', '#e0b089'], [40, '#c98b3a', '#f0c3a0'], [58, '#1b1e33', '#9a6a48'], [102, '#7a4d2c', '#f0c3a0'], [120, '#4a2a1a', '#c58a62'], [138, '#e9d6a8', '#f0c3a0']] };
+const BELL_STEP = { 64: 0, 65: 1, 67: 2, 69: 3, 70: 4, 72: 5, 74: 6, 76: 7, 77: 8, 79: 9 };   // F major, counted up the staff from the bottom line
+function bellsBack(){
+  let s = svgRect(0, 0, 160, 100, '#2b2030');
+  // a tall arched window with snow behind it, and two candles
+  s += svgRect(70, 34, 20, 20, '#ffd166') + svgDisc(80, 34, 10, '#ffd166') + svgRect(72, 35, 16, 19, '#16203d') + svgDisc(80, 35, 8, '#16203d') + svgRect(79.5, 27, 1, 27, '#ffd166') + svgRect(72, 42, 16, 1, '#ffd166');
+  [[74, 37], [84, 31], [77, 47], [86, 45], [75, 40]].forEach(([x, y]) => { s += svgRect(x, y, 1, 1, '#f3efe2', .8); });
+  [31, 129].forEach(x => { s += svgRect(x, 44, 2, 12, '#f3efe2') + `<polygon points="${x + 1},40 ${x + 2.2},43 ${x + 1},44.4 ${x - .2},43" fill="#ffb347" class="flicker"/>`; });
+  // the score on its long music stand along the top: five lines and the gold line where you ring
+  s += svgRect(6, 3, 148, 21, '#f3efe2') + svgRect(6, 24, 148, 1, '#8a6a4a');
+  for (let k = 0; k < 5; k++) s += svgRect(8, 20 - k * 3, 144, .4, '#8d93ad');
+  s += svgRect(BELLS.line - .6, 4, 1.2, 19, '#e0a800') + svgRect(BELLS.line - 2, 3, 4, 1, '#e0a800') + svgRect(BELLS.line - 2, 23, 4, 1, '#e0a800');
+  // the bell table, under its white cloth, and the floor
+  s += svgRect(0, 82, 160, 18, '#3e2b20') + svgRect(10, 72, 140, 4, '#f3efe2') + svgRect(10, 76, 140, 10, '#e6dcc8');
+  return s;
+}
+function bellKid(x, hair, skin, up, look){   // one of the choir, in a red robe with a white collar, a bell in each hand; up: ringing just now
+  let s = svgRect(x - 6, 58, 12, 18, '#b0303f') + svgRect(x - 3, 58, 6, 2, '#f3efe2') + svgDisc(x, 53, 4.2, skin) + svgRect(x - 4.2, 48.4, 8.4, 3, hair);
+  s += svgRect(x - 2 + (look || 0), 53, 1, 1, '#1b1e33') + svgRect(x + 1 + (look || 0), 53, 1, 1, '#1b1e33');
+  const bell = (bx, by) => `<polygon points="${bx - 1.6},${by + 2.4} ${bx + 1.6},${by + 2.4} ${bx + 1},${by} ${bx - 1},${by}" fill="#e0b040"/>` + svgRect(bx - .4, by - 2.4, .8, 2.4, '#5a3424');
+  s += bell(x - 7, up ? 56 : 66) + bell(x + 7, up ? 56 : 66);
+  return s;
+}
+function bellRegis(lo, hi, done){   // Regis at twelve, centre, a clip-on gold tie over his robe; his low bell red-handled, his high bell gold
+  const x = 80;
+  let s = svgRect(x - 6, 58, 12, 18, '#b0303f') + svgRect(x - 3, 58, 6, 2, '#f3efe2') + svgRect(x - .6, 59, 1.2, 5, '#ffd166');
+  s += svgDisc(x, 53, 4.2, '#f0c3a0') + svgRect(x - 4.2, 48.4, 8.4, 3, '#2b2238') + svgRect(x - 2, 53, 1, 1, '#1b1e33') + svgRect(x + 1, 53, 1, 1, '#1b1e33') + svgRect(x - 1, 55.6, 2, .7, done ? '#9e2f45' : '#5a3424');
+  const bell = (bx, by, c) => `<polygon points="${bx - 2},${by + 3} ${bx + 2},${by + 3} ${bx + 1.2},${by} ${bx - 1.2},${by}" fill="#e0b040"/>` + svgRect(bx - .5, by - 3, 1, 3, c);
+  s += bell(x - 8, lo ? 54 : 65, '#e5546a') + bell(x + 8, hi ? 54 : 65, '#ffd166');
+  return s;
+}
+function bellsDyn(st){
+  const beat = 60 / BELLS.bpm;
+  let s = '';
+  BELLS.tune.forEach(([b, m, who], i) => {
+    const t = BELLS.lead + b * beat, x = BELLS.line + (t - st.t) * BELLS.speed, tail = (BELLS.long[i] || 0) * beat * BELLS.speed;
+    if (x + tail < 6 || x > 156) return;
+    const y = 20 - BELL_STEP[m] * 1.5, j = st.judged[i];
+    const c = who === 0 ? '#5a5f78' : j === 'miss' ? '#b9bccb' : who === 1 ? '#e5546a' : '#e0a800', r = who ? 2.1 : 1.3;
+    if (tail) s += svgRect(Math.max(8, x), y - .5, Math.min(tail, 152 - x), 1, c, .5);
+    const age = st.t - t, glow = .45 - age * .7;
+    if (j === 'hit'){ if (glow > 0) s += svgDisc(Math.max(x, BELLS.line), y, r + 1 + age * 8, `rgba(255,209,102,${glow.toFixed(2)})`); }   // rung: a ring that spreads and fades
+    else if (x >= 7) s += svgDisc(x, y, r, c);
+  });
+  BELLS.kids.forEach(([x, hair, skin], k) => { s += bellKid(x, hair, skin, st.ring[k] > st.t, st.glare > st.t && (k === 2 || k === 3) ? (k === 2 ? 1 : -1) : 0); });
+  s += bellRegis(st.lo > st.t, st.hi > st.t, st.done);
+  // the director, from behind, bottom left: arms up while it plays, down at the end
+  s += svgRect(6, 84, 14, 16, '#1b1e33') + svgDisc(13, 80, 4, '#6b6b6b');
+  s += st.done ? svgRect(4, 88, 3, 8, '#1b1e33') + svgRect(19, 88, 3, 8, '#1b1e33') : svgRect(3, 76 + Math.sin(st.t * 6.5) * 2, 3, 9, '#1b1e33') + svgRect(20, 76 - Math.sin(st.t * 6.5) * 2, 3, 9, '#1b1e33');
+  return s;
+}
+function bellsSvg(done){
+  return svgScene(esc(done ? words('bells.picture.done') : words('bells.picture')), bellsBack() + '<g id="bldyn"></g>');
+}
+function bellsSound(){   // handbells, struck: a bright partial over the note and a long hum under it, all in a stone church's echo
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .25; out.connect(ac.destination);
+  const echo = ac.createDelay(1), fb = ac.createGain(), lp = ac.createBiquadFilter(), wet = ac.createGain();   // the church
+  echo.delayTime.value = .23; fb.gain.value = .45; lp.type = 'lowpass'; lp.frequency.value = 1800; wet.gain.value = .35;
+  echo.connect(lp); lp.connect(fb); fb.connect(echo); lp.connect(wet); wet.connect(out);
+  const ring = (midi, vol, len) => {
+    const f = 440 * Math.pow(2, (midi - 69) / 12), t = ac.currentTime + .005;
+    [[1, 1, len], [3, .32, len * .45], [4.2, .14, len * .25], [5.4, .08, .4]].forEach(([p, v, l]) => {
+      const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f * p;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * v, t + .004); g.gain.exponentialRampToValueAtTime(.0005, t + l);
+      o.connect(g); g.connect(out); g.connect(echo); o.start(t); o.stop(t + l + .05);
+    });
+  };
+  return {
+    note: (midi, mine, held) => ring(midi, mine ? .3 : .16, held ? 3.2 : 1.6),
+    stray: midi => ring(midi, .12, .8),   // a bell rung at nothing
+    close: () => { try { ac.close(); } catch (e) {} }
+  };
+}
+GAMES.bells = (t, ui) => {
+  const beat = 60 / BELLS.bpm, times = BELLS.tune.map(([b]) => BELLS.lead + b * beat), end = times[times.length - 1] + 3.5 * beat;
+  const st = { t: 0, judged: {}, hits: 0, lo: 0, hi: 0, ring: BELLS.kids.map(() => 0), glare: 0, played: {}, done: false, started: false };
+  let snd = null, last = 0;
+  ui.scene(`<div class="roombox"><div class="roomwrap pixel">${bellsSvg(false)}</div></div>`);
+  const draw = () => { const el = $('#bldyn'); if (el) el.innerHTML = bellsDyn(st); };
+  const mine = BELLS.tune.map((n, i) => n[2] ? i : -1).filter(i => i >= 0);
+  const finish = () => {
+    st.done = true; S.bells = st.hits;
+    const line = st.hits === mine.length ? words('bells.done.all') : st.hits >= mine.length / 2 ? words('bells.done.most') : words('bells.done.few');
+    const keep = cleanup; cleanup = null; ui.finish(line); cleanup = keep;   // the last bell rings on in the echo
+    ui.scene(`<div class="roombox"><div class="roomwrap pixel">${bellsSvg(true)}</div></div>`); draw();
+  };
+  const strike = who => {   // 1 low, 2 high
+    if (!st.started || st.done) return;
+    if (who === 1) st.lo = st.t + .18; else st.hi = st.t + .18;
+    let best = -1, gap = BELLS.window;
+    mine.forEach(i => { if (BELLS.tune[i][2] === who && !st.judged[i] && Math.abs(times[i] - st.t) <= gap){ gap = Math.abs(times[i] - st.t); best = i; } });
+    if (best >= 0){ st.judged[best] = 'hit'; st.hits++; if (snd) snd.note(BELLS.tune[best][1], true, !!BELLS.long[best]); }
+    else if (snd) snd.stray(who === 1 ? BELLS.low : BELLS.high);
+  };
+  const frame = now => {
+    const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
+    st.t += dt;
+    BELLS.tune.forEach(([b, m, who], i) => {
+      if (!who && !st.played[i] && st.t >= times[i]){ st.played[i] = true; st.ring[i % BELLS.kids.length] = st.t + .2; if (snd) snd.note(m, false, !!BELLS.long[i]); }
+      if (who && !st.judged[i] && st.t > times[i] + BELLS.window){ st.judged[i] = 'miss'; st.glare = st.t + .8; }
+    });
+    if (st.t >= end) return finish();
+    draw();
+    raf = requestAnimationFrame(frame);
+  };
+  const play = () => {
+    st.started = true;
+    ui.controls(`<div class="choices choices--two"><button class="btn bellbtn bellbtn--lo" id="bello" type="button"><span class="num">F</span>${words('bells.low')}</button><button class="btn bellbtn bellbtn--hi" id="belhi" type="button"><span class="num">J</span>${words('bells.high')}</button></div><p class="muted">${words('bells.keys')}</p>`);
+    [['#bello', 1], ['#belhi', 2]].forEach(([id, who]) => { const b = $(id); b.onpointerdown = e => { e.preventDefault(); strike(who); }; b.onclick = e => { if (e.detail === 0) strike(who); }; });
+    onKey = e => { if (e.repeat) return; const k = e.key.toLowerCase(); if (k === 'f' || k === '1'){ e.preventDefault(); strike(1); } if (k === 'j' || k === '2'){ e.preventDefault(); strike(2); } };
+    raf = requestAnimationFrame(frame);
+    focus($('#bello'));
+  };
+  ui.controls(`<button class="btn" id="belgo" type="button">${words('bells.go')}</button><p class="muted">${words('bells.keys')}</p>`);
+  $('#belgo').onclick = () => { snd = bellsSound(); if (snd) cleanup = () => snd.close(); play(); };
+  window.bellsDebug = { get state(){ return Object.assign({}, st); }, times, mine, strike };
+  draw();
+  ui.say(t.story);
+  focus($('#belgo'));
 };
 
 /* --- Cards: Five Minutes to Air, right before The Pilot. Regis at twenty-two drops the six index

@@ -751,6 +751,23 @@ done: The lights come back on. Somebody downstairs cheers. You take a bow anyway
 picture: A dark bedroom in a power cut: a bedsheet pegged between two chairs, a flashlight on the floor throwing a circle of light on it, two small hands in pyjama sleeves making a shadow animal, and a stuffed bear, a duck and an elephant watching from the front row
 picture.done: The same bedroom with the lights back on: the sheet plain and bright, the Christmas tree lit in the corner, and the three stuffed animals still in the front row
 
+[bells]
+# After The Shadow Show, before FriendScape: the church bell choir, Christmas Eve. Ring the low or
+# high bell as your note reaches the gold line. The tune and the timing are in BELLS in index.html.
+kind: Ring on time
+title: The Bell Choir
+story: Twelve. The church bell choir, Christmas Eve. Two bells, twelve notes. Don't think about the twelve notes.
+go: Ready
+low: Low bell
+high: High bell
+keys: Ring as your note reaches the gold line: F for the red one, J for the gold (or the buttons).
+done.all: Every note. The director lowers her hands and looks right at you. One nod.
+done.most: A few notes went missing. The carol didn't mind. Neither did the back pew.
+done.few: Your bells stayed quiet most of the night. Somebody's grandpa hums your part, loud.
+# What the picture shows, for screen readers: playing, then the last note ringing out.
+picture: A church on Christmas Eve: a row of kids in red robes at a bell table, Regis in the middle with a gold tie, a score scrolling on a long music stand, and the director's raised hands
+picture.done: The same church, the last note ringing out: the director's hands down, the choir still holding their bells
+
 [mmo]
 # Right after the Playroom: a memory from Regis's teens, up too late on an old online game, the
 # way they looked around 2005: blocky people, a black sky and yellow words over everybody's

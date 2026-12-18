@@ -223,6 +223,16 @@ const PLAYERS = {
     }
     await p.waitForSelector('#next', { timeout: 3000 });
   },
+  async bells(g){                                  // The Bell Choir: press Ready, then ring each of Regis's notes as it reaches the line
+    const p = g.page;
+    await p.click('#belgo');
+    await p.evaluate(() => new Promise(done => {
+      const D = window.bellsDebug, left = D.mine.slice();
+      const tick = () => { while (left.length && D.state.t >= D.times[left[0]]) D.strike(BELLS.tune[left.shift()][2]); if (left.length) requestAnimationFrame(tick); else done(); };
+      tick();
+    }));
+    await p.waitForSelector('#next', { timeout: 9000 });
+  },
   async quiet(g){                                  // Dead Air: say something once, then say nothing until the break
     const p = g.page;
     await p.click('#dafill');
