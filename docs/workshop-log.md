@@ -2145,3 +2145,7 @@ Also caught: the new sound function first had the same name as the portal's dead
 ## Round 258: Dead Air in the credits
 
 If you let the quiet be in Dead Air, the cast list adds "A kid in the front row | waving". Every press of Say something shows up in the bloopers: "Dead Air | the laugh track, 3 times".
+
+## Round 259: what the pictures say, for screen readers
+
+The ending's picture description now mentions the stockings (with the lonely sock, if he found it) and the snow angel through the window. The vault's mentions the Friday Mix cassette when it's there. These were added in pictures this week but never in the words read out for them. Also checked the whole page for two functions with the same name, two keyframes with the same name, or a debug hook set twice: none.
