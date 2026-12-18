@@ -1931,3 +1931,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 
 ## Round 198: sleigh bells
 - Catching the boy in the red coat now makes a quick shake of sleigh bells, in all five rooms he peeks from. It goes quiet with the speaker button like everything else.
+
+## Round 199: they're there before the music
+- Fixed The First Dance: before you wound the music box, the pool of light was empty and the window had no snow, though the picture's description says Regis and Joy are dancing. Now the two of them stand in the light waiting for the music, with snow outside.

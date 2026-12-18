@@ -3079,6 +3079,9 @@ GAMES.dance = (t, ui) => {
   let snd = null, t0 = 0, clock = () => 0, stumbles = 0, over = false;
   ui.scene(`<div class="roombox"><div class="roomwrap pixel dance">${danceSvg(0, false)}</div></div>`);
   const dyn = $('#ddyn'), snow = $('#dsnow'), room = $('.dance');
+  // before the box is wound: the two of them already standing in the light, waiting for the music, and the snow outside
+  if (dyn) dyn.innerHTML = `<g transform="translate(${DANCE.at.x} ${DANCE.at.y})">${danceCouple(1, 0)}</g>`;
+  if (snow) snow.innerHTML = flakes.map(f => svgRect(66 + f.x, 8 + f.y, 1, 1, '#f3efe2', .7)).join('');
   const frame = now => {
     const T = clock(), beatPos = T / bar, ring = [];
     // the ring for the next ONE closes in over the bar before it
