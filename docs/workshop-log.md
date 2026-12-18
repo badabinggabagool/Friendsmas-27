@@ -2072,3 +2072,8 @@ In The Shadow Show, a half-and-half shadow now gets a different shrug from the f
 ## Round 244: The First Friendsmas
 
 New room after The Warm-Up. Regis at twenty, his first apartment, six friends, six chairs and a record. Musical chairs: sit when the music stops. A friend goes to the couch each round, and if you're too slow somebody gives you their chair. The last round is one chair with everybody piled on it and a camera flash. Nobody's out at Friendsmas.
+
+
+## Round 245: the snapshot
+
+After The First Friendsmas, the photo from the pile is pinned above the shelf in the ending: seven people on one chair, washed out by the flash. Tap it: "Seven of you on one kitchen chair. It broke right after."
