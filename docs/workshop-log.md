@@ -1866,3 +1866,7 @@ The darkroom's opening mentions a note on the mirror, but there was no mirror. N
 ## Round 181: small trims, and a note that matches its picture
 
 Shorter lines for the cat in the bin, the truck's arrival and job sheet, and the boy peeking in the vault. The dressing room's opening now says the note is taped to the glass, which is how it's drawn.
+
+## Round 182: the credits get their music
+
+The credits used to roll in silence. Now they have their own piece: the six falling notes the night kept stopping on, played at last as a whole tune on a slow warm piano over soft chords, and every phrase lands home. It loops for as long as the names roll, with a music box joining in every other time round.
