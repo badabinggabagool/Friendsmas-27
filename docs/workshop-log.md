@@ -1568,3 +1568,9 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** The Window was silent. Now you hear the party the way you would from outside: a muffled murmur, a laugh now and then, a glass clinking, the wind on your side. The more frost you wipe away, the clearer it gets, and when the glass clears the sound opens right up and the wind drops. If you danced at the wedding, the music box at the table is playing your waltz. The party keeps going under the Continue button until you go in.
 
 **How to change it.** `frostSound()` in `index.html`; `hear()` in `GAMES.frost` starts it on the first wipe.
+
+## Round 129: the truck, heard
+
+**Why.** The back of the truck now has the road under it: a low rumble that fades in like waking up, the engine leaning into hills, and every few seconds a bump with the crates rattling after it. When you wait it out, the engine dies away as the truck pulls up in the jungle.
+
+**How to change it.** `truckSound()` in `index.html`; the bumps are scheduled in `GAMES.truck`.

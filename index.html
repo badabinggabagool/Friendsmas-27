@@ -3978,10 +3978,39 @@ function truckSvg(){
   s += [[52, 76, 0], [57, 62, 1.3], [101, 74, 2.6], [88, 71, 3.9], [97, 78, .7], [106, 64, 5.2], [64, 54, 4.4], [93, 58, 2]].map(([x, y, d]) => `<rect class="mote" x="${x}" y="${y}" width="1" height="1" fill="#ffe9a0" style="animation-delay:-${d}s"/>`).join('');   // dust, turning in the daylight   // the cat in the light by the door, or the pigeon up on a crate; everything loose rocks with the road
   return svgScene('The back of a truck: a roll-up door with daylight through its seams and spilling across the floor, a swinging bare bulb, dust in the light, a clipboard on a nail, and crates stamped JACKPOT, one with a photo of a golden monkey statue pinned to it', s);
 }
+function truckSound(){   // the road under the floor: a low rumble, the engine, a bump now and then and the crates rattling after it
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = 0; out.gain.setTargetAtTime(.25, ac.currentTime, 1.2); out.connect(ac.destination);   // fades in, like waking up
+  let last = 0;
+  const b = ac.createBuffer(1, ac.sampleRate * 4, ac.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < d.length; i++){ last = (last + .02 * (Math.random() * 2 - 1)) / 1.02; d[i] = last * 3.5; }
+  const road = ac.createBufferSource(), lp = ac.createBiquadFilter(), rg = ac.createGain();
+  road.buffer = b; road.loop = true; lp.type = 'lowpass'; lp.frequency.value = 160; rg.gain.value = 2.2; road.connect(lp); lp.connect(rg); rg.connect(out); road.start();
+  const eng = ac.createOscillator(), el = ac.createBiquadFilter(), eg = ac.createGain();
+  eng.type = 'sawtooth'; eng.frequency.value = 46; el.type = 'lowpass'; el.frequency.value = 140; eg.gain.value = .12; eng.connect(el); el.connect(eg); eg.connect(out); eng.start();
+  const wob = ac.createOscillator(), wg = ac.createGain(); wob.frequency.value = .21; wg.gain.value = 3; wob.connect(wg); wg.connect(eng.frequency); wob.start();   // the engine leaning into the hills
+  const knock = (t, hz, vol, len) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(hz, t); o.frequency.exponentialRampToValueAtTime(hz * .5, t + len); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g); g.connect(out); o.start(t); o.stop(t + len + .02); };
+  return {
+    bump: () => { const t = ac.currentTime + .02; knock(t, 70, 1.1, .25); knock(t + .03, 62, .7, .3); [.09, .14, .22, .3].forEach((k, i) => knock(t + k, 300 + i * 70 + Math.random() * 60, .18, .05)); },
+    resume: () => { try { if (ac.state === 'suspended') ac.resume(); } catch (e) {} },
+    stop: () => { const t = ac.currentTime; out.gain.setTargetAtTime(0, t, .5); setTimeout(() => { try { ac.close(); } catch (e) {} }, 2500); },   // the engine cuts out
+    close: () => { try { ac.close(); } catch (e) {} }
+  };
+}
 GAMES.truck = (t, ui) => {
   const hots = TRUCK_HOTS.concat(S.buddy && TRUCK_BUDDY[S.buddy] ? [Object.assign({ id: 'buddy', label: BUDDY[S.buddy].name }, TRUCK_BUDDY[S.buddy])] : []);
   const looked = new Set();
+  let snd = truckSound();
+  if (snd){
+    cleanup = () => { if (snd) snd.close(); snd = null; };
+    const road = () => { if (!snd) return; snd.bump(); later(road, 3800 + Math.random() * 5200); };
+    later(road, 2500);
+  }
   const tap = id => {
+    if (snd) snd.resume();
     const line = id === 'buddy' ? (S.buddy === 'cat' ? words('truck.cat') : words('truck.pigeon'))
       : looked.has(id) && id === 'crates' ? words('truck.crates.again') : words('truck.' + id);
     looked.add(id);
@@ -3994,6 +4023,7 @@ GAMES.truck = (t, ui) => {
   sayMore($('#dialog'), t.story);
   ui.controls(`<button class="btn" id="truckwait" type="button">${words('truck.wait')}</button>`);
   $('#truckwait').onclick = () => {
+    if (snd){ const engine = snd; snd = null; cleanup = null; engine.stop(); }   // the truck pulls up and the engine dies away
     drawScene(ui, truckSvg(), [], () => {});
     ui.finish(words('truck.arrive'));
     stage.scrollTop = stage.scrollHeight;   // so the Continue button is still in view
