@@ -1074,7 +1074,7 @@ function endingLine(id, n){
   if (id === 'joy' && S.mittenBack) return words('ending.at.' + key) + ' ' + words('ending.at.joy.mitten');   // the lucky mitten was hers
   if (id === 'pie' && S.coinPie) return words('ending.at.pie.coin');   // the lucky coin, baked in
   if (id === 'chair' && S.machine != null) return words('ending.at.chair.saved');   // "We're still saving you a seat," from The Answering Machine
-  if (id === 'shelf' && S.survey != null) return words('ending.at.' + key) + ' ' + words('ending.at.shelf.brush');   // the hairbrush from Ask a Hundred
+  if (id === 'shelf' && (S.survey != null || S.shadows)) return [words('ending.at.' + key)].concat(S.survey != null ? [words('ending.at.shelf.brush')] : [], S.shadows ? [words('ending.at.shelf.bear')] : []).join(' ');   // the hairbrush from Ask a Hundred, the bear from The Shadow Show
   return words('ending.at.' + key);
 }
 
@@ -1121,6 +1121,7 @@ function endingSvg(o = {}){   // o.outside: the room through the window, before 
     s += `<polygon points="97,22 103,22 104,17 98,17" fill="#4e2c18"/>` + svgRect(97, 22, 6, 4, '#6b3f24') + svgRect(97, 22, 6, .6, '#8a5a34') + svgRect(98, 24, 4, .6, '#ffd166', .8);
     s += svgRect(99.6, 17.2, .8, .8, '#f0c3a0') + svgRect(99.7, 18, .6, 2, '#f3efe2') + svgRect(98.9, 17, .4, 1.2, '#f0c3a0') + svgRect(100.7, 17, .4, 1.2, '#f0c3a0') + svgRect(98.6, 19.8, 2.8, .8, '#f4a6c0') + svgRect(99.8, 20.6, .4, 1.4, '#f3efe2');
   }
+  if (S.shadows) s += svgRect(107.4, 11.4, 1.3, 1.3, '#8a5a34') + svgRect(111.3, 11.4, 1.3, 1.3, '#8a5a34') + svgRect(108, 12, 4, 3, '#8a5a34') + svgRect(108.7, 12.9, .6, .6, '#1b1e33') + svgRect(110.7, 12.9, .6, .6, '#1b1e33') + svgRect(109.5, 13.7, 1, .7, '#c9a06a') + svgRect(107.6, 15, 4.8, 2, '#8a5a34') + svgRect(109, 15.4, 2, 1.2, '#c9a06a');   // the bear from The Shadow Show, front row again, on top of the board games
   if (S.survey != null) s += svgRect(115, 19, 3, 3, '#3a2a20') + svgRect(115, 19, 3, 1, '#c98b3a') + svgRect(116, 22, 1, 4, '#c98b3a');   // the hairbrush from Ask a Hundred, handle down, in case anyone needs a microphone
   // the Christmas Spirit, standing in the doorway; after a while at the table he slips away, and leaves his plate on the step
   s += S.spiritGone ? svgRect(146, 79, 9, 1, '#ffffff') + svgRect(147, 80, 7, 1, '#c9cfdf') + svgRect(149, 79, 1, 1, '#e9b872', .6) : svgSprite(146, 62, 1, SPIRIT, SPIRIT_PAL);
@@ -1157,7 +1158,7 @@ function endingSvg(o = {}){   // o.outside: the room through the window, before 
   s += svgSprite(0, 56, 1, HOST, HOST_PAL);
   if (S.tape === 'last') s += svgRect(10, 68, 4, 3, '#1b1e33') + svgRect(11, 68, 2, 1, '#f3efe2');   // Episode 1000, poking out of his pocket
   if (o.body) return s;
-  return svgScene("A long table set for Christmas in a warm room, with friends, a snowman, a yeti and a goose squeezed in round it, Joy in the doorway in her black coat, and one chair pulled out at the near end with a place card on it. A child's crayon drawing of the same table is taped to the wall, and every chair in it is taken" + ({ first: '. A videotape sits on the shelf by the door, next to the board games', last: '. A videotape pokes out of his coat pocket' }[S.tape] || '') + (S.survey != null ? '. A hairbrush stands on the shelf, handle down' : '') + (S.dance != null ? '. A small music box sits open at the end of the shelf' : '') + (S.darkroom != null ? '. A cardboard cutout of him, in a party hat, is pinned to the wall' : ''), s);
+  return svgScene("A long table set for Christmas in a warm room, with friends, a snowman, a yeti and a goose squeezed in round it, Joy in the doorway in her black coat, and one chair pulled out at the near end with a place card on it. A child's crayon drawing of the same table is taped to the wall, and every chair in it is taken" + ({ first: '. A videotape sits on the shelf by the door, next to the board games', last: '. A videotape pokes out of his coat pocket' }[S.tape] || '') + (S.survey != null ? '. A hairbrush stands on the shelf, handle down' : '') + (S.shadows ? '. A stuffed bear sits on top of the board games' : '') + (S.dance != null ? '. A small music box sits open at the end of the shelf' : '') + (S.darkroom != null ? '. A cardboard cutout of him, in a party hat, is pinned to the wall' : ''), s);
 }
 
 function midnightChime(){   // after the knock: somewhere across town, a clock strikes twelve, soft and far off, under the table's noise
@@ -1408,7 +1409,7 @@ function screenCredits(){
     S.dance != null && S.dance < DANCE.tune.length ? [plural('credits.blooper.dance', DANCE.tune.length - S.dance)] : [],   // the steps he missed in The First Dance
     S.darkroom != null && S.darkroom < 3 ? [plural('credits.blooper.darkroom', 3 - S.darkroom)] : [],   // prints pulled too soon or too late in The Darkroom
     S.detours ? [plural('credits.blooper.detours', S.detours)] : []);
-  const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(S.tape ? [words('credits.tape.' + S.tape)] : [], S.runes ? [words('credits.runes')] : [], words('credits.sponsor'), S.cue != null ? [words('credits.urn')] : [], words('credits.makeup'), S.lights != null ? [words('credits.lighting')] : [], S.dance != null ? [words('credits.musicbox')] : [], S.speech != null ? [words('credits.card')] : [], S.machine != null ? [words('credits.machine')] : [], S.darkroom != null ? [words('credits.darkroom')] : [], words('credits.prizes'), words('credits.audience'));
+  const thanks = (peeks ? [words('credits.peeked', { n: peeks })] : []).concat(S.tape ? [words('credits.tape.' + S.tape)] : [], S.runes ? [words('credits.runes')] : [], words('credits.sponsor'), S.cue != null ? [words('credits.urn')] : [], words('credits.makeup'), S.lights != null ? [words('credits.lighting')] : [], S.dance != null ? [words('credits.musicbox')] : [], S.shadows ? [words('credits.bear')] : [], S.speech != null ? [words('credits.card')] : [], S.machine != null ? [words('credits.machine')] : [], S.darkroom != null ? [words('credits.darkroom')] : [], words('credits.prizes'), words('credits.audience'));
   stage.className = 'stage stage--card';
   stage.innerHTML = `
     <p class="eyebrow">${words('credits.top')}</p>

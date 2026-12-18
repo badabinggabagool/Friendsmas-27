@@ -1680,6 +1680,7 @@ at.shelf: Board games, most of them missing a piece. Nobody minds.
 at.shelf.tape: Your tape, between the board games, with a note stuck on it: MOVIE NIGHT?
 # After Ask a Hundred, a hairbrush stands on the shelf too, and this is added to the shelf's line.
 at.shelf.brush: And a hairbrush, handle down, in case anyone needs a microphone.
+at.shelf.bear: On top, a stuffed bear, front row as always.
 at.pie: The pie, cut so everyone gets a slice. You count twice.
 # Instead of "pie", if Regis still has the lucky coin from the alley or the playroom.
 at.pie.coin: Somebody bites down on something hard. Your lucky coin, baked right into the pie. They keep the luck.
@@ -1778,6 +1779,8 @@ makeup: Hair and makeup | one powder puff, worked very hard
 lighting: Lighting | nine lights on one board, wired in a hurry
 # Only after The First Dance.
 musicbox: A music box | one waltz, wound by hand
+# Only after The Shadow Show.
+bear: A stuffed bear | for watching the whole show
 # Only after The Speech.
 card: One index card | cut to fit
 # Only after The Answering Machine.
