@@ -472,7 +472,7 @@ kind: ???
 title: Rooftop, Sunset
 corner: Rooftop, sunset
 affection: Affection
-outro: Joy's affection went up. Route chosen: {route}. The rooftop flickers, and pixels start creeping back in at the edges.
+outro: Joy's affection went up. Route chosen: {route}. The pixels creep back in at the edges.
 back: Back to the pixels
 
 [rooftop.scene]
@@ -480,15 +480,15 @@ back: Back to the pixels
 # "joy" lines are Joy talking, and the word after the dot is her face: neutral, smile, blush or pout.
 # Her name tag comes from [voices].
 # "buddy.cat" and "buddy.pigeon" lines only play when that companion is with you.
-narrator: The portal hiccups. The world goes soft. One by one, the pixels smooth themselves out.
-narrator: A rooftop at sunset. Cherry blossoms, even though it is December. Somewhere, a piano you cannot see.
+narrator: The portal hiccups. The pixels smooth themselves out.
+narrator: A rooftop at sunset. Cherry blossoms, in December. Somewhere, a piano you cannot see.
 buddy.cat: The alley cat has gone soft-focus and sparkly. It looks appalled.
 buddy.pigeon: The pigeon has huge shimmering eyes now. He refuses to discuss it.
-joy.pout: You. You are the one who has been setting off my alarms all night.
-joy.neutral: I am Joy. I look after these portals. Night shift. Do you know how much paperwork one unplanned trip to Chicago is?
-joy.blush: I-it is not like I was worried about you or anything. I just noticed. That you were gone a while.
+joy.pout: You. You are the one setting off my alarms all night.
+joy.neutral: I am Joy. Night shift, portals. Do you know how much paperwork one unplanned trip to Chicago is?
+joy.blush: I-it is not like I was worried. I just noticed you were gone a while.
 joy.neutral: Nice tie, by the way. Very... you.
-joy.smile: My shift ends when the sun does. I can send you anywhere from here. So. Where are we going?
+joy.smile: My shift ends with the sun. I can send you anywhere. So. Where are we going?
 
 [rooftop.festival]
 # Answer 1. "choice" is the button, then Joy's reply with her face after the dot,
@@ -508,7 +508,7 @@ route: The Last Train
 # Answer 3. "choice" is the button, then Joy's reply with her face after the dot,
 # then the name of the route it starts.
 choice: Honestly? Wherever the pie went.
-joy.pout: Pie. I offer you anywhere in the world and you say pie. ...That is actually kind of charming. Do not tell anyone I said so.
+joy.pout: Pie. I offer you the whole world and you say pie. ...That is kind of charming. Do not tell anyone.
 route: The Pie Trail
 
 [triviaroom]

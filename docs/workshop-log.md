@@ -1544,3 +1544,9 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** The darkroom now sounds like one: the tray sloshes as each print goes in, the timer ticks while it develops, the tap drips now and then, and a pulled print drips onto the counter. Prints pulled too soon or too late get a line in the bloopers.
 
 **How to change it.** `darkSound()` in `index.html`; `blooper.darkroom` in `[credits]`.
+
+## Round 125: Rooftop, Sunset, shorter
+
+**Why.** The dating sim keeps its stiff anime-dub voice and its best jokes (the goldfish, the ten minute walk), with the padding cut from Joy's lines, the narrator and the outro.
+
+**How to change it.** `[rooftop]`, `[rooftop.scene]` and `[rooftop.pie]` in `script.js`.
