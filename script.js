@@ -609,7 +609,7 @@ skipped: You skip the castle battle. The kid looks relieved.
 # The picture is drawn by surveySvg() in index.html; "picture" and "picture.done" describe it.
 kind: Play along
 title: Ask a Hundred
-story: The toy castles fold away, and the rug turns into the living-room carpet. You're nine, sitting much too close to the TV. It's Saturday night, so Monty Silver is on: the show where they ask a hundred people a question, and you guess what they said.
+story: The toy castles fold away into the living-room carpet. You're nine, much too close to the TV. Saturday night: Monty Silver asks a hundred people a question, and you guess what they said.
 start: Turn it up
 more: ...
 ask: monty: We asked a hundred people: what makes a good party?
@@ -623,30 +623,30 @@ answer.decorations: Decorations
 answer.winning: Winning
 answer.prize: A big prize
 answer.money: Money
-found.friends: monty: Friends! The number one answer. {n} people said it, and I bet the rest were thinking it.
-found.food: monty: Food! {n} people. I'd have said it first, and I've seen my waistline.
-found.music: monty: Music! {n} people. Somebody always brings a guitar, and somebody always wishes they hadn't.
+found.friends: monty: Friends! Number one. {n} people said it, and I bet the rest were thinking it.
+found.food: monty: Food! {n} people. I'd have said it first.
+found.music: monty: Music! {n} people. Somebody always brings a guitar.
 found.games: monty: Games! {n} people. The kind where everybody gets a turn, I hope.
-found.decorations: monty: Decorations! {n} people. Paper chains count. They always count.
-wrong.winning: A big red X. "Winning?" Monty shakes his head. "Not one person." You frown at the TV. Winning is the whole point of a party.
-wrong.prize: A big red X. "A big prize, at a party?" Monty chuckles. "What kind of parties do you go to, son?" He's not talking to you. It feels like he is.
-wrong.money: A big red X. The studio audience goes "ooh." You decide the hundred people are wrong.
+found.decorations: monty: Decorations! {n} people. Paper chains count.
+wrong.winning: A big red X. "Winning? Not one person." You frown at the TV. Winning is the whole point.
+wrong.prize: A big red X. "A prize, at a party? What kind of parties do you go to, son?" He's not talking to you. It feels like he is.
+wrong.money: A big red X. The audience goes "ooh." You decide the hundred people are wrong.
 # How it ends: "clear" if you found all five, "out" after three strikes. Then "score", then "signoff".
-clear: The whole board, turned over, and you got every one. You throw both arms in the air.
-out: Three strikes. Monty turns the rest of the board over himself, and there it is, what the hundred people said.
-score: {n} points. In the living room, nobody is keeping score but you.
-signoff: Then you stand up on the carpet, hold your hairbrush like a microphone, and say his sign-off with him, word for word: "Drive home safe, and be kind to somebody."
+clear: The whole board, and you got every one. Both arms in the air.
+out: Three strikes. Monty turns the rest of the board over himself.
+score: {n} points. Nobody's keeping score but you.
+signoff: You stand up, hold your hairbrush like a microphone, and say his sign-off with him: "Drive home safe, and be kind to somebody."
 picture: A living room at night. A kid in striped pajamas sits on the carpet much too close to a wooden TV set, where Monty Silver stands beside a board of five answers. A crayon drawing lies beside him
 picture.done: A living room at night. A kid in striped pajamas stands in front of a wooden TV set, holding up a hairbrush like a microphone. A crayon drawing lies on the carpet
 # A look around the living room: tap the lamp, the picture, the TV's knobs or the drawing (SURVEY.hots
 # in index.html). A look doesn't count as a guess.
-at.lamp: The lamp is turned down low, so the TV looks brighter. That's the deal on Saturday nights: the lamp stays on, and you get to stay up for Monty.
-at.photo: A picture of a little white house in a green field. It came with the frame. Nobody ever took it out.
-at.knobs: Two knobs, one for the channel and one for the volume. Nobody touches the channel knob during Ask a Hundred. That's a rule. You made it.
+at.lamp: The lamp stays low on Saturdays, so you can stay up for Monty.
+at.photo: A little white house in a green field. It came with the frame.
+at.knobs: Two knobs. Nobody touches the channel during Ask a Hundred. That's a rule. You made it.
 # Tap the knobs a second time, then a third.
-at.knobs.again: Click. A man in a gold suit and a crown: "Jackpot King Moving and Storage! We move anything!" Click. Back to Monty, fast. Nobody saw.
-at.knobs.done: You leave the knob alone. A rule is a rule.
-at.drawing: Your drawing, half done, in red crayon: a man in a tie behind a desk, and a long table of people all looking at him. You haven't decided yet which one is you.
+at.knobs.again: Click. A man in a gold suit and a crown: "Jackpot King Moving and Storage!" Click. Back to Monty, fast. Nobody saw.
+at.knobs.done: A rule is a rule.
+at.drawing: Your drawing, half done, in red crayon: a man behind a desk, and a long table of people looking at him. You haven't decided which one is you.
 
 [mmo]
 # Right after the Playroom: a memory from Regis's teens, up too late on an old online game, the

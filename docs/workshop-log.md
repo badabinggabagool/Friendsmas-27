@@ -1403,3 +1403,10 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** Both lucky items were picked up and then never mattered. Now they close out at the ending table. Joy is wearing one red mitten; if Regis has the lucky one, he gives it back ("So that's where it went"), and her other hand turns red in the picture. The lucky coin turns up baked into the pie, like the coin in a Christmas pudding.
 
 **How to change it.** `at.joy.mitten` and `at.pie.coin` in `[ending]` in script.js. In index.html, `screenWin()` sets `S.mittenBack` and `S.coinPie` and takes both items out of the bag; the mittens are drawn in Joy's block in `endingSvg()`.
+
+
+## Round 104: Ask a Hundred, trimmed
+
+**Why.** Monty's answers and the living-room details said each joke twice. Now each says it once; the room went from about 520 words to about 410.
+
+**How to change it.** All in `[survey]` in script.js.
