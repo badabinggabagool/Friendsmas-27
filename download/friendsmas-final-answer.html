@@ -731,9 +731,9 @@ start: Begin
 tune: Regis and his smoke. Tap for a tune
 
 [room]
-# The button at the end of every room, and on the last one, before the ending.
+# The button at the end of every room, and on the last one (the friends' window), which knocks on their door.
 next: Continue
-last: See the ending
+last: Knock
 # The little speaker at the top of the screen, which hushes every room's sound or brings it back.
 sound.on: Sound on
 sound.off: Sound off
@@ -2491,6 +2491,25 @@ const LIVE_AUDIO = new Set();
 })();
 // a buzz in the hand on a phone that can, for the moments you should feel: off with the speaker, like the sound
 const buzz = pattern => { if (soundOn && navigator.vibrate) try { navigator.vibrate(pattern); } catch (e) {} };
+function knock(){   // three knocks on a wooden door, a little unsure of themselves
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  let ac;
+  try { ac = new AC(); } catch (e) { return; }
+  const out = ac.createGain(); out.gain.value = .5; out.connect(ac.destination);
+  const t0 = ac.currentTime + .05;
+  [0, .27, .54].forEach((d, i) => {
+    const t = t0 + d, o = ac.createOscillator(), g = ac.createGain(), vol = 1 - i * .12;
+    o.type = 'sine'; o.frequency.setValueAtTime(190, t); o.frequency.exponentialRampToValueAtTime(90, t + .09);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.5 * vol, t + .004); g.gain.exponentialRampToValueAtTime(.001, t + .16);
+    o.connect(g); g.connect(out); o.start(t); o.stop(t + .2);
+    const n = Math.ceil(ac.sampleRate * .05), b = ac.createBuffer(1, n, ac.sampleRate), dd = b.getChannelData(0);
+    for (let k = 0; k < n; k++) dd[k] = (Math.random() * 2 - 1) * (1 - k / n) ** 3;
+    const src = ac.createBufferSource(), f = ac.createBiquadFilter(), ng = ac.createGain(); src.buffer = b; f.type = 'bandpass'; f.frequency.value = 900; f.Q.value = 1.5; ng.gain.value = .6 * vol;
+    src.connect(f); f.connect(ng); ng.connect(out); src.start(t);
+  });
+  setTimeout(() => { try { ac.close(); } catch (e) {} }, 2000);
+}
 function setSound(on){
   soundOn = on;
   try { localStorage.setItem('final-answer-sound', on ? 'on' : 'off'); } catch (e) {}
@@ -2907,7 +2926,7 @@ function screenPlay(){
       ui.controls(`<button class="btn" id="next">${last ? words('room.last') : words('room.next')}</button>`);
       const b = $('#next');
       stage.scrollTop = stage.scrollHeight;
-      b.onclick = ui.next;
+      b.onclick = last ? () => { if (b.disabled) return; b.disabled = true; knock(); buzz([25, 240, 25, 240, 25]); later(ui.next, 1300); } : ui.next;   // the last button knocks on the friends' door
       focus(b);
     }
   };

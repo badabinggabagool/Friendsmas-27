@@ -385,6 +385,7 @@ async function checkPlay(browser){
         }
       }
     } catch (e) { stuck = `stopped during ${at}: ${e.message.split('\n')[0]}`; }
+    await p.waitForTimeout(1600);   // the last button knocks on the door, and the ending opens after the knocks
     const phase = await g.phase();
     expect('play', `${run.name}: a full game reaches the ending (${rooms.length} rooms)`, !stuck && phase === 'win', stuck || 'ended in phase ' + phase);
     expect('play', `${run.name}: no room makes the page scroll sideways`, !wide.length, 'too wide during: ' + wide.join(', '));
@@ -446,7 +447,7 @@ async function checkOrder(browser){
   const fr0 = await look();
   await PLAYERS.frost(g);                                             // The Window: wipe the frost and look in
   const fr = Object.assign(await look(), { top: fr0.top, title: fr0.title, id: fr0.id });
-  await p.click('#next'); await p.waitForTimeout(80);
+  await p.click('#next'); await p.waitForTimeout(1600);               // Knock: the ending opens after three knocks
   const end = await g.phase();
   expect('order', 'the Stash leads into Both Hands, then the Green Room, The Speech, The Wings, The Finale and The Window, and The Window into the ending',
     d.id === 'stash' && d.button === await w('room.next') && le.id === 'ledge' && le.title === await w('ledge.title') && le.button === await w('room.next') && gr.id === 'greenroom' && gr.title === await w('greenroom.title') && gr.button === await w('room.next') && sp.id === 'speech' && sp.title === await w('speech.title') && sp.button === await w('room.next') && wi.id === 'wings' && wi.title === await w('wings.title') && wi.button === await w('room.next') && e.id === 'finale' && e.top === await w('finale.kind') && e.title === await w('finale.title')

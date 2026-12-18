@@ -1965,3 +1965,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 
 ## Round 209: still snowing
 - The pond now has the same snow falling as the bouncer's rope just before it, so the two outdoor scenes match. It stops with reduced motion, like the rest.
+
+## Round 210: knock
+- The last button, at the friends' window, no longer says "See the ending". It says Knock. Press it and you hear three knocks on their door (and feel them, on a phone that can buzz), and then the door opens on the ending. dev/check.js waits for the knocks.

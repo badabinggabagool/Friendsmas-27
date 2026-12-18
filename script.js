@@ -77,9 +77,9 @@ start: Begin
 tune: Regis and his smoke. Tap for a tune
 
 [room]
-# The button at the end of every room, and on the last one, before the ending.
+# The button at the end of every room, and on the last one (the friends' window), which knocks on their door.
 next: Continue
-last: See the ending
+last: Knock
 # The little speaker at the top of the screen, which hushes every room's sound or brings it back.
 sound.on: Sound on
 sound.off: Sound off
