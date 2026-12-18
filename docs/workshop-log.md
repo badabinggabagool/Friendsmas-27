@@ -2215,3 +2215,7 @@ For once, the other side of the glass. Ten to midnight, you're one of the friend
 
 ## Round 274: the porch light stays on
 After The Porch Light, Five to Midnight opens with the porch light still on, and the credits thank "Whoever kept the porch light on, one of the friends".
+
+
+## Round 275: trims
+The Cue Cards now opens "The next night", following on from The Rehearsal. Shorter lines for the vault's opening, its crayon drawing and the gift-box trap.

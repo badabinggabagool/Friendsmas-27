@@ -1073,7 +1073,7 @@ picture.done: The same bathroom, the bulb steady, the young man in the mirror sm
 # The order is in CUE in index.html; the picture is drawn by cueSvg().
 kind: Put them in order
 title: Five Minutes to Air
-story: Twenty-two, five minutes before your first show, your opening on six index cards. You miss the bottom step. The cards go everywhere.
+story: The next night, five minutes to air, your opening on six index cards. You miss the bottom step. The cards go everywhere.
 start: Pick them up
 ask: Which card comes first?
 keys: Tap the card that comes next, or press 1 to 6.
@@ -1508,11 +1508,11 @@ win: You walk into the swirl. The corridors fold away like a screensaver switchi
 # A small, tidy room behind the vault door. Three things to remember, then the mirror.
 kind: Story
 title: The Vault
-story: Both shards click in and the vault swings open. No treasure. A small, tidy room that smells like cinnamon. Somebody lives here.
+story: Both shards click in. The vault swings open on a small, tidy room that smells like cinnamon. Somebody lives here.
 status: Tap around the room. Memories stirring: {n} of 3
 status.done: All three memories are stirring. The mirror waits under its sheet.
 tie: A spare gold tie on a hook, still in its dry-cleaning bag.
-drawing: A crayon drawing of the Friendsmas table. Every chair has a name but one, at the end. You saw it in the maze too, at a small boy's height.
+drawing: A crayon drawing of the Friendsmas table. Every chair has a name but one. You saw it in the maze too.
 # Only after Ask a Hundred, added to the end of "drawing".
 drawing.kid: You drew tables like this when you were nine. You never picked a chair. You picked the desk.
 recipe: A cue card from last Friendsmas: "And the grand prize goes to..." The rest is scorched.
@@ -1546,7 +1546,7 @@ guest: "The one who wanted a seat at the table."
 planner: "The one who always had to win."
 bandit: "A showman. The grin stays on."
 guest.after: You say it out loud. It feels like setting down something heavy.
-planner.after: It comes back. Three boxes, two traps, set by you years ago so nobody could win. You almost remember which is which.
+planner.after: It comes back. Three boxes, two traps, set by you so nobody could win. You almost remember which is which.
 bandit.after: You straighten your tie. The show must go on, so you pull a lucky mitten out of your own pocket.
 
 [flashback]
