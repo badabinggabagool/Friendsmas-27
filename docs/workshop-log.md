@@ -2199,3 +2199,7 @@ Twenty-two, the night before the first show, at the bathroom mirror under a bare
 
 ## Round 270: the Spirit's pause
 After The Rehearsal, when the Christmas Spirit asks "Is that your final answer?" at the finale, a line follows: he holds the pause exactly as long as you do.
+
+
+## Round 271: the star and the mirror in the credits
+The credits now thank "A pair of big hands, holding you up" after The Star, and "Your reflection, as the first contestant" when the mirror answered in The Rehearsal. A crooked star goes in the bloopers: "The Star, 17 degrees off straight".

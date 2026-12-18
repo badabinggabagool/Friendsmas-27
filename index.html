@@ -1455,7 +1455,9 @@ function screenCredits(){
     .concat({ keep: [words('credits.tim.keep')], take: [words('credits.tim.take')] }[S.mmo] || [])
     .concat(S.warmup != null ? [words('credits.monty')] : [])
     .concat(S.cue != null ? [words('credits.roommate')] : [])   // after Five Minutes to Air
+    .concat(S.rehearsal === REH.just ? [words('credits.mirror')] : [])   // after The Rehearsal, if the reflection answered
     .concat((S.pilot || []).map(c => words('credits.pilot', c)))
+    .concat(S.star != null ? [words('credits.star')] : [])   // after The Star
     .concat(S.bells != null ? [words('credits.bells')] : [])   // after The Bell Choir
     .concat(S.deadair && S.deadair.best >= DEAD.need ? [words('credits.kid')] : [])   // the kid who waved, in Dead Air, if you let the quiet be
     .concat(S.storm != null ? [words('credits.coats')] : []);   // the front row at The Blizzard Show
@@ -1466,6 +1468,7 @@ function screenCredits(){
     wrongSigns ? [plural('credits.blooper.warmup', wrongSigns)] : [],
     S.surveyStrikes ? [plural('credits.blooper.survey', S.surveyStrikes)] : [],
     S.cue ? [plural('credits.blooper.cue', S.cue)] : [],
+    S.star ? [plural('credits.blooper.star', Math.abs(S.star))] : [],   // how far the star leans, in The Star
     S.bells != null && S.bells < BELLS.tune.filter(n => n[2]).length ? [plural('credits.blooper.bells', BELLS.tune.filter(n => n[2]).length - S.bells)] : [],   // the notes he didn't ring in The Bell Choir
     S.deadair && S.deadair.fills ? [plural('credits.blooper.deadair', S.deadair.fills)] : [],   // every time he filled the air in Dead Air
     S.storm ? [plural('credits.blooper.storm', S.storm)] : [],

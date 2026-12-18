@@ -1970,6 +1970,8 @@ roommate: Your roommate | as the floor manager, thirty seconds to air
 # One line for each contestant on Regis's first show ([pilot]): {name}, and {prize}, what the wheel gave them.
 pilot: {name} | won {prize}
 # Only after The Bell Choir ([bells]).
+star: A pair of big hands | holding you up
+mirror: Your reflection | as the first contestant
 bells: The church bell choir | and the kid with two bells
 # Only if you let the quiet be in Dead Air ([deadair]).
 kid: A kid in the front row | waving
@@ -2026,6 +2028,8 @@ blooper.survey.one: Ask a Hundred | one big red X
 blooper.cue: Five Minutes to Air | {n} cue cards read too soon
 blooper.cue.one: Five Minutes to Air | one cue card read too soon
 # The lines the ice got at The Blizzard Show.
+blooper.star: The Star | {n} degrees off straight
+blooper.star.one: The Star | one degree off straight
 blooper.bells: The Bell Choir | {n} notes nobody rang
 blooper.bells.one: The Bell Choir | one note nobody rang
 blooper.deadair: Dead Air | the laugh track, {n} times
