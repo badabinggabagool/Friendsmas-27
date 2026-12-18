@@ -2097,3 +2097,8 @@ After The Seating Chart, this year's chart is pinned by the friends' door in the
 ## Round 249: tighter basement
 
 Five Minutes to Air drops "You read it to" from its five early-card lines, and The Pilot and The Warm-Up lose a few words each.
+
+
+## Round 250: the Friday Mix in the vault
+
+After The Countdown, the tape is on the desk in the vault, next to the candle. Tap it and the slow song plays on the music box. If he taped the DJ: "The DJ still talks over the good part."

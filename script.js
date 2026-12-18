@@ -1418,6 +1418,9 @@ trophy: Your Best Host trophy, polished. Taped under it, in red crayon: BEST AT 
 # The APPLAUSE sign from The Warm-Up ([warmup]), against the wall. Not one of the three memories.
 sign: The APPLAUSE sign from Monty Silver's show. You took it home at nineteen and never needed it again.
 # Only after The Blizzard Show: a snapshot pinned to the wall by the shelf.
+# Only after The Countdown: the tape on the desk. It plays the slow song. "dj" if he taped any talk.
+tape: Your Friday Mix, label in marker. Somebody kept it.
+tape.dj: The DJ still talks over the good part.
 photo: Show five hundred: three people in coats, waving under the 500 sign. On the back: SAME TIME NEXT WEEK.
 # The boy in the red coat, crouched behind the boxes (only if you tap his face).
 peek: The boy in the red coat is behind the gift boxes, shaking one by his ear. He sees you, puts it back, and is gone.
