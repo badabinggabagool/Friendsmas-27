@@ -2827,8 +2827,9 @@ function newRun(){
 }
 
 /* ---------- screens ---------- */
-function titleTune(){   // a music box, wound once: the six falling notes from the Big Board, then nothing. It stops on the
-                        // low note, unfinished, and only the frost window at the very end lets it come home.
+function titleTune(home){   // a music box, wound once: the six falling notes from the Big Board, then nothing. It stops on the
+                            // low note, unfinished, and only the frost window at the very end lets it come home. Once this
+                            // browser has seen the game through to the friends' table (home), the title's music box remembers.
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return null;
   let ac;
@@ -2848,8 +2849,9 @@ function titleTune(){   // a music box, wound once: the six falling notes from t
     g.gain.setValueAtTime(.03, t0 + k * .07); g.gain.exponentialRampToValueAtTime(.001, t0 + k * .07 + .015);
     o.connect(g); g.connect(out); o.start(t0 + k * .07); o.stop(t0 + k * .07 + .03);
   }
-  BOARD_TUNE.forEach((f, i) => tine(f * 2, t0 + .55 + i * .48 + (i === 5 ? .12 : 0), i === 5 ? 3.4 : 1.6, .09));   // the last note late, as the spring runs down
-  const timer = setTimeout(() => { try { ac.close(); } catch (e) {} }, 7000);
+  if (home){ BOARD_TUNE.concat([440, 493.9]).forEach((f, i) => tine(f * 2, t0 + .55 + i * .48, 1.6, .09)); [523.3, 329.6, 392].forEach((f, i) => tine(f * 2, t0 + .55 + 8 * .48 + i * .03, 3.8, i ? .05 : .09)); }   // and back up, home
+  else BOARD_TUNE.forEach((f, i) => tine(f * 2, t0 + .55 + i * .48 + (i === 5 ? .12 : 0), i === 5 ? 3.4 : 1.6, .09));   // the last note late, as the spring runs down
+  const timer = setTimeout(() => { try { ac.close(); } catch (e) {} }, home ? 9000 : 7000);
   return { close: () => { clearTimeout(timer); try { ac.close(); } catch (e) {} } };
 }
 
@@ -2870,7 +2872,9 @@ function screenTitle(){
   let box = null;
   const sing = () => {
     if (box) box.close();
-    box = titleTune();
+    let home = false;
+    try { home = localStorage.getItem('final-answer-home') === 'yes'; } catch (e) {}
+    box = titleTune(home);
     if (box) cleanup = () => box.close();
     art.classList.remove('is-singing'); void art.offsetWidth; art.classList.add('is-singing');
   };
@@ -3090,6 +3094,7 @@ function tableSound(){   // the friends' table: everyone talking at once, forks 
 }
 
 function screenWin(){
+  if (!S.debug) try { localStorage.setItem('final-answer-home', 'yes'); } catch (e) {}   // this browser has been to the table: the title's music box will finish its tune from now on
   S.hatBack = S.mmo === 'take';   // the party hat Regis took in FriendScape goes back to the kid at the table
   S.monkeyBack = S.monkeyBack || S.items.includes('monkey');
   S.mittenBack = S.mittenBack || S.items.includes('mitten');   // the lucky mitten from the pond goes back to Joy: it was hers

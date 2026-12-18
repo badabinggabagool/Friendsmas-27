@@ -1959,3 +1959,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 
 ## Round 207: empty seats
 - The Big Board: once the board is clear ("You turn to tell somebody, and the stage is empty"), the audience is gone too. Every seat is empty, its back catching the flashing lights, except the one lit at the back for the woman in the cardigan, if she's there.
+
+## Round 208: the music box remembers
+- Once a browser has played the game through to the friends' table, the title screen's music box (tap Regis) no longer stops on the low note. It climbs back up and comes home, the way it does at the frost window. Debug room jumps don't count.
