@@ -2191,3 +2191,7 @@ The little gold square on top of two later trees is now the star from The Star, 
 
 ## Round 268: trims
 Shorter openings and lines in eight places: the small boy's stage after the portal, the snow fort, the darkroom, the storybook's second panel, the pigeon's tell, the dressing room, the half-done drawing, and the survey show, which now opens out of The Star's tree lights instead of the playroom castles.
+
+
+## Round 269: new room, The Rehearsal
+Twenty-two, the night before the first show, at the bathroom mirror under a bare bulb. Hold Pause after "Is that your...", let go for "...final answer?". The tap drips once a beat while your reflection leans in and its eyebrows climb. Four drips is the pause that lands, and then the reflection answers: "Yes." Too quick "sounds like a receipt"; too long and the bulb starts to buzz. Between The First Friendsmas and The Cue Cards.

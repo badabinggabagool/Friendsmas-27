@@ -1042,6 +1042,29 @@ pile: One chair left. Everybody piles on anyway. Nobody's out at Friendsmas. Tha
 picture: A small apartment at Christmas: string lights, a little tree, snow at the window, a record player on a milk crate, a couch, and a row of kitchen chairs with Regis at twenty and six friends walking round them
 picture.done: Seven people piled onto one kitchen chair in a small apartment, grinning, as a camera flash goes off
 
+[rehearsal]
+# Between The First Friendsmas and The Cue Cards: Regis at twenty-two, the night before his first
+# show, at the bathroom mirror. Hold Pause (or Space) after "Is that your..." and let go for
+# "...final answer?". The tap drips once a beat; REH.just drips is the pause that lands, and then
+# his reflection answers. Tuned in REH in index.html.
+kind: Hold and let go
+title: The Rehearsal
+story: Twenty-two, the night before your first show. Your bathroom mirror. You've got the question. You need the pause.
+hold: Pause
+keys: Hold Pause (or Space) after the first half. Let go for the rest.
+start: regis: Is that your...
+end: regis: ...final answer?
+rush: Too quick. It sounds like a receipt.
+close: Closer. Hold it longer.
+over: Nearly. A beat too long.
+long: Too long. The contestant has gone home.
+just: The tap drips. Your reflection leans in, and answers: "Yes."
+done.just: You switch the light off. You'll say it that way for thirty years.
+done.close: Good enough. You'll find the rest on air.
+# What the picture shows, for screen readers.
+picture: A small tiled bathroom at night: a bare bulb over a mirror, and in the mirror a young man in a brown suit and a gold tie, leaning on the sink. The tap drips
+picture.done: The same bathroom, the bulb steady, the young man in the mirror smiling
+
 [cuecards]
 # Right before The Pilot: Regis at twenty-two, five minutes before his very first show, drops the
 # six index cards with his opening on them down the church basement's stairs. Put them back in

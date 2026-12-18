@@ -223,6 +223,11 @@ const PLAYERS = {
     }
     await p.waitForSelector('#next', { timeout: 3000 });
   },
+  async pause(g){                                  // The Rehearsal: hold Space for four drips of the tap, then let go
+    const p = g.page;
+    await p.keyboard.down(' '); await p.waitForTimeout(2700); await p.keyboard.up(' ');
+    await p.waitForSelector('#next', { timeout: 6000 });
+  },
   async star(g){                                   // The Star: line the star up over the swaying tip, then put it on
     const p = g.page;
     await p.evaluate(() => window.starDebug.aim());

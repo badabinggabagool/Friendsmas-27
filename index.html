@@ -725,6 +725,7 @@ const ROOMS = [
   { id: 'mixtape',      type: 'mixtape' },       // at sixteen, taping the radio countdown: the songs, not the DJ
   { id: 'warmup',       type: 'cue' },           // at nineteen, the kid with the signs at Monty Silver's show
   { id: 'chairs',       type: 'chairs' },        // at twenty, the first Friendsmas: musical chairs in his apartment
+  { id: 'rehearsal',    type: 'pause' },         // at twenty-two, the night before The Pilot: finding the pause in his line at the bathroom mirror
   { id: 'cuecards',     type: 'cards' },         // five minutes before The Pilot: his opening, dropped down the basement stairs
   { id: 'pilot',        type: 'wheel' },         // the first night of his first show, at twenty-two: a pizza-box prize wheel
   { id: 'dance',        type: 'dance' },         // his wedding night, after the band went home: a music-box waltz with Joy
@@ -890,7 +891,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, bells: null, star: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, bells: null, star: null, rehearsal: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -956,7 +957,7 @@ function show(){
 }
 function newRun(){
   forgetRun();
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, bells: null, star: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, bells: null, star: null, rehearsal: null, debug: !!S.debug };
   show();
 }
 
@@ -3596,6 +3597,122 @@ GAMES.star = (t, ui) => {
   draw();
   ui.say(t.story);
   focus($('#starput'));
+};
+
+/* --- Pause: The Rehearsal, between The Seating Chart's age and The Cue Cards: Regis at twenty-two, the
+   night before his first show, at his bathroom mirror, finding how to say the line. Press Pause (or
+   Space) and he says "Is that your..."; hold it, and the tap drips once a beat (REH.beat) while his
+   reflection leans in; let go and he finishes "...final answer?". REH.just drips is the pause that
+   lands, and then the reflection answers. Too few or too many, and he tries again, up to REH.tries.
+   S.rehearsal: the drips in his best take. --- */
+const REH = { beat: .6, just: 4, tries: 5, cx: 80 };
+const REH_PAL = Object.assign({}, HOST_PAL, { u: '#7a4d2c', U: '#5a3a24', l: '#a0703c', h: '#3a2a20', H: '#5a4232' });   // at twenty-two: the brown suit, darker hair
+function rehBack(){
+  let s = svgRect(0, 0, 160, 100, '#cfe3da');
+  for (let x = 0; x < 160; x += 8) s += svgRect(x, 0, .5, 100, '#b5cfc3');
+  for (let y = 0; y < 100; y += 8) s += svgRect(0, y, 160, .5, '#b5cfc3');
+  s += svgRect(0, 84, 160, 16, '#9fb8ad') + svgRect(0, 84, 160, 1, '#8aa597');
+  // the mirror, its frame, a shelf under it with a toothbrush in a glass
+  s += svgRect(52, 14, 56, 54, '#8d93ad') + svgRect(54, 16, 52, 50, '#7d97a8');
+  s += svgRect(50, 68, 60, 2, '#e9eef7') + svgRect(98, 61, 5, 7, 'rgba(255,255,255,.5)') + svgRect(99.5, 56, 1.2, 9, '#e5546a') + svgRect(99.2, 55, 1.8, 2, '#f3efe2');
+  // the sink and its tap
+  s += `<polygon points="56,74 104,74 98,86 62,86" fill="#f3efe2"/>` + svgRect(56, 73, 48, 2, '#ffffff') + `<ellipse cx="80" cy="78" rx="16" ry="3" fill="#dfe5ee"/>` + svgDisc(80, 78.6, 1, '#8d93ad');
+  s += svgRect(78, 69, 4, 3, '#c9cfdf') + svgRect(79, 71.6, 2, 1.6, '#c9cfdf') + svgRect(75, 69, 10, 1.2, '#8d93ad');
+  // the towel on its rail, and the light switch
+  s += svgRect(18, 30, 18, 1.2, '#8d93ad') + svgRect(20, 31, 14, 24, '#e5546a') + svgRect(20, 50, 14, 1.4, '#f3efe2') + svgRect(130, 40, 6, 9, '#f3efe2') + svgRect(132.4, 42, 1.2, 3, '#c9cfdf');
+  return s;
+}
+function rehBulb(buzz){   // a bare bulb over the mirror; when the pause goes on too long, it starts to buzz
+  return svgRect(79.4, 0, 1.2, 5, '#2a2236') + svgDisc(80, 8, 9, 'rgba(255,233,170,.18)') + `<g${buzz ? ' class="flicker"' : ''}>${svgDisc(80, 8, 3, '#fff3c4')}</g>` + svgRect(78.5, 4.5, 3, 1.4, '#8d93ad');
+}
+function rehFace(st){   // his reflection: the host at twenty-two, head and shoulders, in the glass
+  const k = 2.6, x0 = REH.cx - 8 * k, y0 = 22, lean = 1 + Math.min(st.drips, 7) * .035, lift = st.speaking === 'pause' ? Math.min(st.drips, 5) * .14 : 0;
+  const px = (c, r, w, h, col) => svgRect(x0 + c * k, y0 + r * k, w * k, h * k, col);
+  let s = svgSprite(x0, y0, k, HOST.slice(0, 17), REH_PAL);   // head and shoulders: the sink hides the rest
+  s += px(4, 4, 2, 1, REH_PAL.s) + px(10, 4, 2, 1, REH_PAL.s) + px(4, 4 - lift, 2, .7, REH_PAL.h) + px(10, 4 - lift * (st.reply ? 0 : 1.3), 2, .7, REH_PAL.h);   // brows: up as the pause stretches, one higher than the other
+  if (st.speaking !== 'end' || st.reply){ s += px(4, 8, 8, 2, REH_PAL.s); s += st.speaking === 'start' || st.reply === 'yes' ? px(6.5, 8.4, 3, 1.2, REH_PAL.M) : px(6, 8.6, 4, .5, REH_PAL.M); }   // mouth shut through the pause; it opens for the words
+  if (st.reply === 'yes') s += svgText(REH.cx + 9, 31, 4, '#f3efe2', '"Yes."');
+  return `<svg x="54" y="16" width="52" height="50" viewBox="54 16 52 50" overflow="hidden"><g transform="translate(${REH.cx} 44) scale(${lean.toFixed(3)}) translate(${-REH.cx} -44)">${s}</g>`
+    + svgRect(58, 18, 6, 30, 'rgba(255,255,255,.12)') + svgRect(66, 18, 2, 30, 'rgba(255,255,255,.08)') + '</svg>';
+}
+function rehSvg(done){
+  return svgScene(done ? words('rehearsal.picture.done') : words('rehearsal.picture'), rehBack() + '<g id="rehdyn"></g>');
+}
+function rehSound(){   // the tap dripping, his heart under the pause, the bulb's hum
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .3; out.connect(ac.destination);
+  const hum = ac.createOscillator(), hg = ac.createGain(); hum.type = 'sawtooth'; hum.frequency.value = 120; hg.gain.value = .004; hum.connect(hg); hg.connect(out); hum.start();
+  return {
+    drip: () => { const t = ac.currentTime + .01, o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(1500, t); o.frequency.exponentialRampToValueAtTime(600, t + .08); g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .12); o.connect(g); g.connect(out); o.start(t); o.stop(t + .15); },
+    beat: () => { const t = ac.currentTime + .01; [0, .18].forEach((d, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(70, t + d); o.frequency.exponentialRampToValueAtTime(40, t + d + .12); g.gain.setValueAtTime(i ? .12 : .2, t + d); g.gain.exponentialRampToValueAtTime(.001, t + d + .16); o.connect(g); g.connect(out); o.start(t + d); o.stop(t + d + .2); }); },
+    buzz: on => hg.gain.setTargetAtTime(on ? .03 : .004, ac.currentTime, .05),
+    yes: () => { const t = ac.currentTime + .05; [65, 69, 72, 77].forEach((m, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = 440 * Math.pow(2, (m - 69) / 12); g.gain.setValueAtTime(0, t + i * .12); g.gain.linearRampToValueAtTime(.05, t + i * .12 + .02); g.gain.exponentialRampToValueAtTime(.001, t + i * .12 + 2.4); o.connect(g); g.connect(out); o.start(t + i * .12); o.stop(t + i * .12 + 2.5); }); },
+    close: () => { try { ac.close(); } catch (e) {} }
+  };
+}
+GAMES.pause = (t, ui) => {
+  const st = { speaking: '', drips: 0, held: false, hold: 0, tries: 0, best: -1, done: false, reply: '', drop: -1, idle: 0 };
+  let snd = null, last = 0, started = false;
+  ui.scene(`<div class="roombox"><div class="roomwrap pixel">${rehSvg(false)}</div></div>`);
+  const draw = () => {
+    const el = $('#rehdyn'); if (!el) return;
+    let s = rehBulb(st.held && st.drips > REH.just + 1) + rehFace(st);
+    if (st.drop >= 0) s += svgRect(79.5, 72 + st.drop * 6, 1, 1.6, '#7fd0e8');
+    el.innerHTML = s;
+  };
+  const score = d => d === REH.just ? 'just' : d < 2 ? 'rush' : d < REH.just ? 'close' : d === REH.just + 1 ? 'over' : 'long';
+  const settle = () => {
+    st.tries++;
+    const how = score(st.drips);
+    if (st.best < 0 || Math.abs(st.drips - REH.just) < Math.abs(st.best - REH.just)) st.best = st.drips;
+    sayMore($('#dialog'), words('rehearsal.end'));
+    if (how === 'just'){ st.reply = 'yes'; draw(); if (snd) snd.yes(); sayMore($('#dialog'), words('rehearsal.just')); return later(finish, 2600); }
+    sayMore($('#dialog'), { rush: words('rehearsal.rush'), close: words('rehearsal.close'), over: words('rehearsal.over'), long: words('rehearsal.long') }[how]);
+    if (st.tries >= REH.tries) return later(finish, 2200);
+    st.ready = true;
+  };
+  const finish = () => {
+    if (st.done) return;
+    st.done = true; S.rehearsal = st.best;
+    const keep = cleanup; cleanup = null; ui.finish(st.reply ? words('rehearsal.done.just') : words('rehearsal.done.close')); cleanup = keep;
+    ui.scene(`<div class="roombox"><div class="roomwrap pixel">${rehSvg(true)}</div></div>`);
+    st.held = false; st.speaking = ''; draw();
+  };
+  const frame = now => {
+    const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
+    if (st.done) return;
+    if (st.drop >= 0){ st.drop += dt * 4; if (st.drop >= 1) st.drop = -1; }
+    if (st.held){
+      st.hold += dt;
+      const n = Math.floor(st.hold / REH.beat);
+      if (n > st.drips){ st.drips = n; st.drop = 0; if (snd){ snd.drip(); snd.beat(); snd.buzz(st.drips > REH.just + 1); } }
+    } else if ((st.idle += dt) > 2.2){ st.idle = 0; st.drop = 0; if (snd) snd.drip(); }   // left alone, the tap still drips, slower
+    draw();
+    raf = requestAnimationFrame(frame);
+  };
+  const begin = () => { if (started) return; started = true; snd = rehSound(); raf = requestAnimationFrame(frame); };
+  const press = on => {
+    if (st.done) return;
+    begin();
+    if (on && !st.held && st.ready !== false){ st.ready = false; st.held = true; st.hold = 0; st.drips = 0; st.reply = ''; st.speaking = 'start'; ui.say(words('rehearsal.start')); later(() => { if (st.held) st.speaking = 'pause'; }, 450); }
+    else if (!on && st.held){ st.held = false; st.speaking = 'end'; if (snd) snd.buzz(false); settle(); }
+  };
+  ui.controls(`<button class="btn" id="rehhold" type="button">${words('rehearsal.hold')}</button><p class="muted">${words('rehearsal.keys')}</p>`);
+  const btn = $('#rehhold');
+  btn.onpointerdown = e => { e.preventDefault(); press(true); };
+  btn.onpointerup = btn.onpointerleave = btn.onpointercancel = () => press(false);
+  btn.onclick = e => { if (e.detail === 0){ press(true); later(() => press(false), REH.beat * (2 + st.tries) * 1000 + 300); } };   // a keyboard click: a take, a beat longer each time
+  onKey = e => { if (e.key === ' '){ e.preventDefault(); if (!e.repeat) press(true); } };
+  const up = e => { if (e.key === ' '){ e.preventDefault(); press(false); } };
+  addEventListener('keyup', up);
+  cleanup = () => { removeEventListener('keyup', up); if (snd) snd.close(); };
+  window.rehDebug = { get state(){ return Object.assign({}, st); }, press };
+  draw();
+  ui.say(t.story);
+  focus(btn);
 };
 
 /* --- Bells: The Bell Choir, between The Shadow Show and FriendScape. Regis at twelve, Christmas Eve, in
