@@ -1802,3 +1802,9 @@ You are a chord. While you're barely there, it's one thin low note. Every bit of
 The wings were silent. Now every switch on the old board throws with a heavy clack, and each light it flips answers: a hot filament ping as it comes on, each light its own note from low on the left to high on the right, or a dull tick as it dies. So you can hear the row as you solve it.
 
 Through the curtain the house gets louder the more light there is. When the last light comes on, all nine notes ring together, the house goes completely quiet, everybody out there holding their breath, and a soft drum roll builds under the Continue button.
+
+## Round 168: you read the speech out loud
+
+The speech room was silent. Now the mirror's bulbs buzz, a red marker squeaks through each word you cut, and a word you keep gets a little tap.
+
+When you read it, you hear it: one short voiced blip per word, each with its own vowel, a pause at every comma and full stop, and the pitch falling as a sentence ends, like a voice heard through a wall. If you found the true speech ("Thank you, I missed you. Can I stay?"), it isn't spoken, it's sung on the hidden tune: the six falling notes, then two steps back up, and it stops there, one note short of home, on the question. The window answers it at the very end. Then a knock: places.
