@@ -2161,3 +2161,7 @@ Endings: every note gets one nod from the director; most notes, "The carol didn'
 After The Bell Choir, when the far-off clock finishes striking twelve at the ending, a bell choir somewhere even further off plays the last phrase of the same carol, ending on Regis's high note. No words for it.
 
 The credits add "The church bell choir | and the kid with two bells", and the bloopers count the notes nobody rang.
+
+## Round 262: the kid from Dead Air at the Finale
+
+If you let the quiet be in Dead Air, the kid who stood on a seat to wave at you is in the Finale's audience, in the middle of the row, arm up. Ask the audience adds one line: "In the middle, a kid waves. This time you wave back." (On live TV, he couldn't.)

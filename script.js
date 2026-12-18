@@ -1713,6 +1713,8 @@ audience.pilot: {first}, {second} and {third}, from your first show, are clappin
 audience.hat: {first} still has her red hat on.
 # Then a line if Regis held up the signs in The Warm-Up ([warmup]).
 audience.monty: In the last seat, Monty Silver doesn't vote. He watches your face.
+# Only if you let the quiet be in Dead Air.
+audience.kid: In the middle, a kid waves. This time you wave back.
 audience.bear: On the end, a stuffed bear. Front row, like always.
 audience.room: Room, shout your answer!
 # Phone a friend: one number, one call.
