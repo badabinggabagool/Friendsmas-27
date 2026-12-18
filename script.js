@@ -917,12 +917,12 @@ picture.done: The same basement at eight o'clock, with every index card picked u
 # let go. More power spins it further. The story shows first, then "start".
 kind: Prize wheel
 title: The Pilot
-story: Years pass again. You're twenty-two, in a church basement that smells like coffee, and a camera with a red light is pointed at you. It's the first night of your very first show. The prize wheel is a pizza box on a broom handle. You painted it yourself.
+story: Years pass again. You're twenty-two, in a church basement that smells like coffee. First night of your first show. The prize wheel is a pizza box on a broom handle. You painted it yourself.
 # After the story, only if Regis held up the signs in The Warm-Up: "read" if five or more were right, "learn" if not.
-signs.read: Nobody down here holds up signs. You don't need them. You watch the folding chairs.
-signs.learn: Nobody down here holds up signs. You'll have to watch the folding chairs yourself, like the floor manager said.
+signs.read: Nobody down here holds up signs. You don't need them.
+signs.learn: Nobody down here holds up signs. Watch the folding chairs, like the floor manager said.
 # After Five Minutes to Air, this comes instead of "story": he's already down the stairs.
-story.cards: Thirty seconds later, a camera with a red light is pointed at you, and the basement smells like coffee. It's the first night of your very first show. The prize wheel is a pizza box on a broom handle. You painted it yourself.
+story.cards: Thirty seconds later the red light comes on. First night of your first show. The prize wheel is a pizza box on a broom handle. You painted it yourself.
 start: Roll camera
 banner: SPIN TO WIN!
 # What the picture shows, for screen readers: while the camera rolls, and after.
@@ -943,32 +943,32 @@ wedge.high5: HIGH 5
 name: Mrs. Abernathy
 name: Gus
 name: Tess
-intro: regis: Our first contestant drove here through the snow with her hazard lights on the whole way. Give it up for Mrs. Abernathy!
-intro: regis: Our second contestant didn't show, so please welcome the church janitor, who had a minute. Gus, everybody!
-intro: regis: And our last contestant is eight years old and standing on a phone book. Tess, step right up!
+intro: regis: Our first contestant drove here through the snow with her hazards on. Mrs. Abernathy!
+intro: regis: Our second contestant didn't show, so please welcome the church janitor. Gus, everybody!
+intro: regis: And our last contestant is eight, standing on a phone book. Tess!
 spin: Spin
 keys: Hold Spin (or Space), and let go when the bar looks right.
 spinning: Round and round it goes...
 # After about 25 seconds with no spin (PILOT.hintAfter in index.html).
-hint: The floor manager, who is also your roommate, holds up a cardboard sign: SPIN THE WHEEL.
+hint: Your roommate, the floor manager, holds up a cardboard sign: SPIN THE WHEEL.
 # Where the wheel stops. The first line plays the first time a wedge comes up, and the second line
 # any time after that.
-pie: The pie! It's your dinner. You hand it over anyway, and {name} holds it up like a trophy.
-pie: You don't have a second pie. You promise {name} one by Tuesday, and write it on your hand so you won't forget.
-five: Five dollars! You take it out of your own wallet. It's the last bill in there. {name} folds it away like it's a hundred.
-five: Your wallet is empty now, so {name} gets an IOU on a napkin, signed with a flourish.
-hug: {name} wins a hug, and you give a good one. Somewhere behind the camera, somebody sniffles.
-hug: Another hug. Nobody has ever complained about a second hug.
-again: Spin again! The wheel says so, and you painted the wheel, so it's the law.
-again: Spin again, again. The audience counts it down with you.
-song: {name} wins a song. You sing one, badly and all the way through, and {name} joins in on the last line.
-song: Another song. You only rehearsed the one, so you sing it again, slower.
-car: A new car! You hand {name} a toy car with a bow on it. The audience laughs, and {name} drives it right across the podium.
-car: Another new car! It's the same toy car. {name} doesn't mind.
-box: The mystery box! {name} opens it. Inside is a note in your handwriting: YOU WERE GREAT.
-box: The mystery box again. You were ready for this. The second note says YOU WERE GREAT TOO.
-high5: {name} wins a high five. Under the paint it used to say BANKRUPT. You painted over it last night, because nobody should go home with nothing.
-high5: Another high five. This time the whole audience gets in on it.
+pie: The pie! It's your dinner. {name} holds it up like a trophy.
+pie: No second pie. You promise {name} one by Tuesday, and write it on your hand.
+five: Five dollars, out of your own wallet. The last bill in there. {name} folds it away like it's a hundred.
+five: Your wallet's empty. {name} gets an IOU on a napkin.
+hug: {name} wins a hug, and you give a good one. Behind the camera, somebody sniffles.
+hug: Another hug. Nobody ever complained about a second hug.
+again: Spin again! You painted the wheel, so it's the law.
+again: Spin again, again. The audience counts it down.
+song: {name} wins a song. You sing it badly, all the way through. {name} joins in at the end.
+song: Another song. You only know the one, so you sing it slower.
+car: A new car! A toy one, with a bow. {name} drives it across the podium.
+car: Another new car. Same toy car. {name} doesn't mind.
+box: The mystery box! Inside, a note in your handwriting: YOU WERE GREAT.
+box: The mystery box again. The second note says YOU WERE GREAT TOO.
+high5: {name} wins a high five. Under the paint it used to say BANKRUPT. Nobody should go home with nothing.
+high5: Another high five. The whole audience gets in on it.
 # What each contestant takes home, for the credits.
 won.pie: a pie
 won.five: five dollars
@@ -981,9 +981,9 @@ next: Next contestant
 wrap: Wrap the show
 more: ...
 # The end of the show. Each line plays with one tap, and the last one ends the room.
-end: regis: That's our show! Thank you for coming out in the snow. You were all wonderful, and you all won. Goodnight!
-end: The red light on the camera clicks off. Nobody got rich tonight. Everybody went home with something.
-end: regis.thinks: I made that wheel out of a pizza box. I gave away my own dinner. I'd forgotten I used to do it like that.
+end: regis: That's our show! Thanks for coming out in the snow. You all won. Goodnight!
+end: The red light clicks off. Nobody got rich tonight. Everybody went home with something.
+end: regis.thinks: I gave away my own dinner. I forgot I used to do it like that.
 
 [dance]
 # Between The Pilot and The Blizzard Show: Regis's wedding night, after the band has gone home. A music

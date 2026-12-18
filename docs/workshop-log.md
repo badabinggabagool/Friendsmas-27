@@ -1389,3 +1389,10 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** The Speech and The First Dance happened but the credits didn't know. Now the music box and the index card get a thank-you, and missed waltz steps show up as bloopers ("3 stepped-on toes"). The longest blooper lines were also cut down to fit one line each.
 
 **How to change it.** `musicbox`, `card` and `blooper.dance` in `[credits]` in script.js; the conditions are in `screenCredits()` in index.html.
+
+
+## Round 102: The Pilot, trimmed
+
+**Why.** The church-basement show is one of the warmest rooms, and the warmth was getting buried. Every wheel line is now one or two short sentences; the room went from about 660 words to about 520.
+
+**How to change it.** All in `[pilot]` in script.js.
