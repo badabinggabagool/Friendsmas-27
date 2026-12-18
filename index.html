@@ -6276,6 +6276,78 @@ function finaleSvg(f){
   return svgScene('A game show studio. A small boy in a glowing red coat sits at the host\'s desk, and Regis stands at the contestant\'s podium under a big round board', s);
 }
 
+function finaleSound(){   // the last question: a heartbeat and a low hum under it, the lifelines, the lock-in, and the room when the envelope opens
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .3; out.connect(ac.destination);
+  const hall = ac.createDelay(1), hfb = ac.createGain(), hf = ac.createBiquadFilter();   // an empty studio, big and dark
+  hall.delayTime.value = .19; hfb.gain.value = .35; hf.type = 'lowpass'; hf.frequency.value = 2400; hall.connect(hf); hf.connect(hfb); hfb.connect(hall); hf.connect(out);
+  const noise = (t, len, vol, f0, f1, q, shape, wet = 0) => {
+    const n = Math.ceil(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * shape(i / n);
+    const src = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(); src.buffer = b; fl.type = 'bandpass'; fl.Q.value = q;
+    fl.frequency.setValueAtTime(f0, t); fl.frequency.linearRampToValueAtTime(f1, t + len); g.gain.value = vol;
+    src.connect(fl); fl.connect(g); g.connect(out); if (wet) g.connect(hall); src.start(t);
+  };
+  const tone = (type, f0, f1, t, len, vol, wet = .5, attack = .01) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.linearRampToValueAtTime(f1, t + len); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + attack); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g); g.connect(out); if (wet) g.connect(hall); o.start(t); o.stop(t + len + .05); };
+  const timers = [];
+  const after = (ms, fn) => timers.push(setTimeout(fn, ms));
+  // the bed: a hum that never resolves, and a heartbeat, a little faster each time a lifeline goes
+  const bed = ac.createGain(); bed.gain.value = 0; bed.connect(out);
+  const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 500; lp.connect(bed);
+  const wob = ac.createOscillator(), wg = ac.createGain(); wob.frequency.value = .13; wg.gain.value = 180; wob.connect(wg); wg.connect(lp.frequency); wob.start();
+  [55, 82.4, 130.8, 155.6].forEach((f, i) => { const o = ac.createOscillator(); o.type = i % 2 ? 'triangle' : 'sawtooth'; o.frequency.value = f * (1 + (i - 1.5) * .002); const g = ac.createGain(); g.gain.value = .07; o.connect(g); g.connect(lp); o.start(); });
+  let beat = null, rate = 1000, on = false;
+  const heart = () => {
+    if (on){ const t = ac.currentTime + .01; tone('sine', 70, 40, t, .16, .4, 0); tone('sine', 66, 38, t + .19, .14, .28, 0); }
+    beat = setTimeout(heart, rate);
+  };
+  heart();
+  const swell = v => bed.gain.setTargetAtTime(v, ac.currentTime, .6);
+  return {
+    bed: () => { on = true; swell(.9); },
+    faster: () => { rate = Math.max(640, rate - 120); },
+    fifty: () => {                                       // two wrong answers wiped off the board
+      const t = ac.currentTime + .01;
+      [0, .22].forEach(d => { noise(t + d, .2, .5, 600, 3000, 1.5, x => 1 - x, 1); tone('square', 220, 110, t + d, .18, .05); });
+    },
+    audience: () => {                                    // the dark seats murmur, then the keypads click in
+      const t = ac.currentTime + .01;
+      noise(t, 1.6, .35, 400, 700, .8, x => Math.sin(Math.PI * x), 1);
+      for (let i = 0; i < 18; i++) tone('square', 1800 + (i % 3) * 300, 1800 + (i % 3) * 300, t + .4 + Math.random() * 1.1, .03, .03, 0);
+      tone('sine', 880, 880, t + 1.7, .3, .06); tone('sine', 1320, 1320, t + 1.85, .5, .05);
+    },
+    ring: () => {                                        // an old phone, ringing twice, and somebody picks up
+      const t = ac.currentTime + .05;
+      [0, 1.1].forEach(d => { for (let i = 0; i < 16; i++) tone('sine', 440, 440, t + d + i * .05, .045, .05, 0); for (let i = 0; i < 16; i++) tone('sine', 480, 480, t + d + i * .05, .045, .04, 0); });
+      noise(t + 2.2, .08, .4, 900, 700, 3, x => 1 - x);
+    },
+    hang: () => { const t = ac.currentTime + .01; noise(t, .08, .5, 700, 500, 3, x => 1 - x); tone('sine', 480, 480, t + .1, .25, .04, 0); },
+    lock: () => {                                        // locked in: a deep hit, the hum cut, and one long rising note
+      const t = ac.currentTime + .01;
+      on = false; swell(0);
+      tone('sine', 90, 36, t, 1.4, .5, .4); noise(t, .5, .4, 200, 80, 1, x => 1 - x, 1);
+      tone('sawtooth', 110, 220, t + .3, 3.2, .03, .6, 2.5);
+    },
+    unlock: () => { on = true; swell(.9); },
+    reveal: right => {                                   // the board turns over
+      const t = ac.currentTime + .01;
+      if (right) [261.6, 329.6, 392, 523.3, 659.3].forEach((f, i) => tone('triangle', f, f, t + i * .06, 2.4, .07));
+      else [392, 349.2, 311.1, 261.6].forEach((f, i) => tone('triangle', f, f, t + i * .14, 1.6, .06));
+    },
+    open: () => {                                        // the envelope tears, the house lights come up, and the room claps
+      const t = ac.currentTime + .01;
+      noise(t, .35, .5, 3000, 1600, 1, x => Math.random() < .6 ? 1 - x : .1);
+      for (let i = 0; i < 70; i++) noise(t + .4 + Math.random() * 3.4, .04, .2 + Math.random() * .2, 1200 + Math.random() * 2000, 1000, 1.5, x => 1 - x, 1);
+      noise(t + .4, 3.6, .15, 1500, 1200, .7, x => Math.min(1, x * 6) * (1 - x), 1);
+      [523.3, 659.3, 784, 1046.5].forEach((f, i) => tone('sine', f, f, t + .5 + i * .12, 2.5, .04));
+    },
+    close: () => { timers.forEach(clearTimeout); clearTimeout(beat); try { ac.close(); } catch (e) {} }
+  };
+}
+
 GAMES.finale = (t, ui) => {
   const q = t.questions[0];
   const f = { used: {}, gone: [], board: '', card: false };
@@ -6287,12 +6359,16 @@ GAMES.finale = (t, ui) => {
   if (peeks && talk.length) talk.splice(talk.length - 1, 0, wordAt('finale.seen', peeks - 1));
   if (S.items.includes('ticket') && talk.length) talk.splice(talk.length - 1, 0, ...wordList('finale.ticket'));   // your number, called at last
   if (S.letGo && talk.length) talk.splice(talk.length - 1, 0, ...wordList('finale.letgo'));   // he let go of the envelope in Both Hands
-  let said = 0, waiting = null;
+  let said = 0, waiting = null, snd = null;
   const box = () => $('#dialog');
+  const hear = () => { if (!snd && (snd = finaleSound()) && $('.options')) snd.bed(); };   // the first touch or key starts the sound, as browsers ask
+  addEventListener('pointerdown', hear); addEventListener('keydown', hear);
+  cleanup = () => { removeEventListener('pointerdown', hear); removeEventListener('keydown', hear); if (snd) snd.close(); snd = null; };
 
   /* The question, under whatever was just said, with the lifelines still on the board and the answers. */
   const ask = (lead, extra = '') => {
     sayIn(box(), lead, extra + `<p class="q">${esc(q.q)}</p>`);
+    if (snd) snd.bed();
     const lives = ['fifty', 'audience', 'phone'].filter(k => !f.used[k]);
     ui.controls((lives.length ? `<div class="lifelines">${lives.map(k =>
       `<button class="btn btn--alt lifeline" data-life="${k}">${esc(LIFE[k])}</button>`).join('')}</div>` : '')
@@ -6309,6 +6385,7 @@ GAMES.finale = (t, ui) => {
 
   const lifeline = k => {
     f.used[k] = true; draw();
+    if (snd){ snd.faster(); if (k !== 'phone') snd[k](); else snd.ring(); }
     if (k === 'phone') S.phoned = true;   // for Joy's credit
     if (k === 'fifty'){
       f.gone = q.options.map((o, i) => i).filter(i => i !== 0 && i !== q.answer);
@@ -6334,16 +6411,17 @@ GAMES.finale = (t, ui) => {
     sayIn(box(), words('finale.phone'));
     sayMore(box(), words('finale.phone.joy'));
     ui.controls(`<button class="btn" id="more">${esc(words('finale.more'))}</button>`);
-    $('#more').onclick = () => ask(words('finale.phone.end'));
+    $('#more').onclick = () => { if (snd) snd.hang(); ask(words('finale.phone.end')); };
     focus($('#more'));
   };
 
   const pick = i => {
     onKey = null; clearTimeout(waiting);
     f.board = 'locked'; draw();
+    if (snd) snd.lock();
     sayIn(box(), words('finale.final'), `<p class="q">${esc(q.options[i])}</p>`);
     choiceButtons(ui, [{ k: 'yes', label: esc(words('finale.final.yes')) }, { k: 'no', label: esc(words('finale.final.no')) }], k => {
-      if (k === 'no'){ f.board = ''; draw(); return ask(words('finale.think')); }
+      if (k === 'no'){ f.board = ''; draw(); if (snd) snd.unlock(); return ask(words('finale.think')); }
       lock(i);
     }, 'choices--two');
     focus($('.choices .btn'));
@@ -6353,15 +6431,19 @@ GAMES.finale = (t, ui) => {
   const lock = i => {
     f.board = 'shown'; draw();
     S.final = i === q.answer ? 'right' : 'other';
+    if (snd) snd.reveal(i === q.answer);
     sayIn(box(), wordAt('finale.reveal', i), `<div class="locked">${q.options.map((o, j) =>
       `<span class="locked__a${j === q.answer ? ' is-right' : ''}${j === i ? ' is-mine' : ''}${f.gone.includes(j) ? ' gone' : ''}"><span class="num">${j + 1}</span>${esc(o)}</span>`).join('')}</div>`);
     if (S.rope === 'money' && i === 0) sayMore(box(), words('finale.rope.money'));   // the money, at the rope and again here
     ui.controls(`<button class="btn" id="open">${spr(PRIZE, PALETTE)}${esc(words('finale.open'))}</button>`);
     $('#open').onclick = () => {
       f.card = true; draw();
+      if (snd) snd.open();
+      const keep = cleanup; cleanup = null;        // the applause carries on under the last line
       ui.finish(words('finale.card') + ' ' + (i === q.answer ? words('finale.card.right') : words('finale.card.other'))
         + (S.rope === 'love' && i === q.answer ? ' ' + words('finale.rope.love') : '')   // "We'll see," said the snowman at the rope
         + (S.survey != null && i === q.answer ? ' ' + words('finale.survey') : ''));   // friends, the top answer on the survey board
+      cleanup = keep;
       if (t.outro) sayMore(box(), t.outro);
     };
     focus($('#open'));
