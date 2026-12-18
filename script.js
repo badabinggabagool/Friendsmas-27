@@ -1141,8 +1141,8 @@ name.sofa: Living room set
 name.trophy: Trophy
 # What the picture shows, for screen readers: while you play, and once the board is clear.
 picture: A glitzy TV studio: Regis at a gold podium marked 1000, under a spotlight, beside a big board of twelve numbered tiles, with the audience in the dark
-picture.won: The same studio with every prize on the board turned over and the lights round it flashing
-picture.fan: The same studio with every prize turned over, the lights flashing, and one old woman in a cardigan lit up at the back of the audience
+picture.won: The same studio with every prize on the board turned over, the lights round it flashing, and every seat in the audience empty
+picture.fan: The same studio with every prize turned over, the lights flashing, and the seats empty but one: an old woman in a cardigan, lit up at the back
 # A miss turns the tiles back over. These take turns.
 miss: No match. The tiles flip back.
 miss: The audience groans, right on cue.

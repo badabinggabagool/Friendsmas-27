@@ -1956,3 +1956,6 @@ If somebody plays the six rune stones left to right in the portal room, the cred
 
 ## Round 206: develop me
 - The Darkroom: Regis's reflection is now in the bathroom mirror, behind the crayon DEVELOP ME, barely there at first. Each print that comes out clear brings him up a little more, like a print in the tray, until after three he's plain to see.
+
+## Round 207: empty seats
+- The Big Board: once the board is clear ("You turn to tell somebody, and the stage is empty"), the audience is gone too. Every seat is empty, its back catching the flashing lights, except the one lit at the back for the woman in the cardigan, if she's there.

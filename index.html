@@ -4262,7 +4262,8 @@ function matchSvg(deck, up, done, won){
     } else s += svgRect(tx, ty, w, h, '#ffd166') + svgRect(tx + 1, ty + 1, w - 2, h - 2, '#3550b8') + svgRect(tx + 1, ty + 1, w - 2, 1, '#5470d8') + svgText(tx + w / 2, ty + h / 2 + 3, 9, '#f3efe2', i + 1);
   });
   // the audience, out there in the dark
-  for (let x = 2; x < 160; x += 9) s += svgDisc(x + 4, 96, 3, '#0b0718') + svgRect(x + 1, 97, 7, 3, '#0b0718');
+  // until the board is clear; then you turn to tell somebody, and every seat is empty, the backs catching the flashing lights
+  for (let x = 2; x < 160; x += 9) s += won ? svgRect(x + 1, 93, 7, 7, '#120a26') + svgRect(x + 1, 93, 7, 1, '#4a3580') + svgRect(x + 4, 92, 1, 1, '#2b1d4d') : svgDisc(x + 4, 96, 3, '#0b0718') + svgRect(x + 1, 97, 7, 3, '#0b0718');
   // once the board is clear, a light finds the first contestant from The Pilot, still in her seat
   const fan = won && (S.pilot || []).length === 3;
   if (fan) s += svgRect(96, 84, 20, 16, '#fff6d8', .06) + svgRect(98, 86, 16, 14, '#fff6d8', .12) + svgRect(99, 88, 14, 12, '#170e2e')
