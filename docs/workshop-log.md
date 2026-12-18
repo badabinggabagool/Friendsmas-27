@@ -1473,3 +1473,10 @@ four quick sentences, the how-to lines are one step each, and the two endings ar
 **Why.** The First Dance ends with "Years later, you bought her a gold one. It played a different song." Now, after that room, the old wooden music box from the wedding sits open on the friends' shelf, with a tiny dancer on top. Tap it and Joy's line says she brought it, and it plays the first four bars of their waltz, the same tune from the dance.
 
 **How to change it.** `at.musicbox` in `[ending]` in script.js. In index.html the box is drawn in `endingSvg()`, its tap spot is in `endingHots()`, and the tap that plays it is in `screenWin()`; `dancePlay()` now takes how many bars to play.
+
+
+## Round 114: The Big Board, trimmed
+
+**Why.** Each prize's cost lands harder in one line. About 375 words down to about 300, with the cardigan fan and "Every prize on that board was a night you spent here instead" kept.
+
+**How to change it.** All in `[bigboard]` in script.js.
