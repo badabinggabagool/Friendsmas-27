@@ -739,6 +739,7 @@ const ROOMS = [
   { id: 'deadair',      type: 'quiet' },         // the Christmas special, live, and the teleprompter dies: say something, or don't
   { id: 'blizzard',     type: 'prompter' },      // show five hundred, at thirty-four: the blizzard ices over the teleprompter
   { id: 'bigboard',     type: 'match' },         // the thousandth show: six prizes on a board, and what each one cost
+  { id: 'portrait',     type: 'cubist' },        // the thousandth show: a portrait by a painter who only paints in Cubism
   { id: 'rerun',        type: 'diff' },          // the first show and the thousandth, side by side: what changed
   { id: 'machine',      type: 'machine' },       // home that night: seven messages from the friends, one a year, getting shorter
   { id: 'darkroom',     type: 'darkroom' },      // the same night: three Friendsmas photos come up in the tray, each with a cardboard Regis
@@ -4435,6 +4436,121 @@ GAMES.still = (t, ui) => {
   draw();
   ui.say(t.story);
   focus($('[data-thing]'));
+};
+
+/* --- Cubist: The Portrait, between The Big Board and The Rerun. The thousandth show, and the network has
+   hired a painter for his portrait. She only paints in Cubism. Each part of his face (CUBE.parts) can be
+   painted from the front, from the side or broken into a shape: tap it (or pick it with the arrows and
+   press Space) to turn it. Unveil when you like. The more of him from the side, the more like him it
+   looks. Drawn in flat, faceted planes with black lines and a scrap of newspaper stuck on, the way the
+   Cubists did. S.cubist counts the parts not painted from the front. window.cubeDebug for the checks. --- */
+const CUBE = { parts: ['hair', 'eyeL', 'eyeR', 'nose', 'mouth', 'tie'], views: 3, some: 1, all: 4,
+  ink: { k: '#17140f', ochre: '#c98a3a', sand: '#e2c48a', brown: '#7a4a26', grey: '#8a8a82', slate: '#4a5a6a', blue: '#3a5a8a', cream: '#efe4c8', purple: '#6a3a7a', gold: '#e8b830', paper: '#e8e0c8', red: '#b83a2a' } };
+function cubeBack(){
+  const I = CUBE.ink, L = `stroke="${I.k}" stroke-width=".7" stroke-linejoin="round"`;
+  let s = `<rect width="160" height="100" fill="${I.sand}"/>`;
+  // overlapping planes, as if the room were seen from several places at once
+  [['0,0 64,0 40,52 0,70', I.grey], ['64,0 160,0 160,30 104,44', I.slate], ['0,70 40,52 58,100 0,100', I.brown], ['104,44 160,30 160,100 120,100', I.ochre], ['40,52 64,0 80,8 62,64', I.cream], ['96,8 104,44 120,100 100,64', I.cream]].forEach(([p, c]) => { s += `<polygon points="${p}" fill="${c}" ${L}/>`; });
+  for (let k = 0; k < 9; k++) s += `<line x1="${6 + k * 4}" y1="${66 - k * 1.6}" x2="${14 + k * 4}" y2="${100}" stroke="${I.k}" stroke-width=".25" opacity=".5"/>`;   // hatching, in pencil
+  // a scrap of newspaper, glued on: the show's own listing
+  s += `<polygon points="8,8 40,5 42,28 10,31" fill="${I.paper}" ${L}/><text x="24" y="14" text-anchor="middle" font-family="Georgia, serif" font-size="4.2" font-weight="bold" fill="${I.k}" transform="rotate(-5 24 14)">${esc(words('portrait.paper'))}</text>`;
+  for (let k = 0; k < 5; k++) s += `<line x1="${12}" y1="${18.6 + k * 2.2}" x2="${38}" y2="${16.4 + k * 2.2}" stroke="${I.grey}" stroke-width=".6" transform="rotate(-5 24 20)"/>`;
+  // a microphone in pieces, bottom right, like a Cubist's guitar
+  s += `<rect x="128" y="62" width="10" height="18" rx="5" fill="${I.grey}" ${L}/><polygon points="133,62 142,66 140,80 133,80" fill="${I.cream}" ${L}/><line x1="133" y1="80" x2="131" y2="98" stroke="${I.k}" stroke-width="1.4"/>`;
+  for (let k = 0; k < 4; k++) s += `<line x1="128.6" y1="${66 + k * 3.4}" x2="137.4" y2="${66 + k * 3.4}" stroke="${I.k}" stroke-width=".3"/>`;
+  // the head and shoulders: half lit, half in shadow, and the purple suit as two blocks
+  s += `<polygon points="52,100 60,74 80,70 100,74 110,100" fill="${I.purple}" ${L}/><polygon points="80,70 100,74 110,100 84,100" fill="#4a2a5a" ${L}/>`;
+  s += `<polygon points="72,62 88,62 86,74 74,74" fill="${I.sand}" ${L}/>`;   // the neck
+  s += `<path d="M62,34 Q62,12 80,10 Q98,12 98,34 Q98,58 80,66 Q62,58 62,34 Z" fill="#f0c8a0" ${L}/><path d="M80,10 Q98,12 98,34 Q98,58 80,66 Z" fill="#c89870" ${L}/>`;
+  s += `<polygon points="62,36 72,28 74,48 66,54" fill="${I.slate}" opacity=".32" ${L}/><polygon points="88,42 98,32 96,52 86,60" fill="${I.blue}" opacity=".28" ${L}/><polygon points="70,58 80,52 80,66" fill="${I.ochre}" opacity=".4"/>`;   // planes across the face, the way the light breaks
+  return s;
+}
+/* Each part of the face, three ways: 0 from the front, 1 from the side, 2 broken into a shape. */
+const CUBE_DRAW = {
+  hair: v => { const I = CUBE.ink, L = `stroke="${I.k}" stroke-width=".7" stroke-linejoin="round"`;
+    return [`<path d="M61,30 Q60,8 80,7 Q100,8 99,30 Q92,16 80,18 Q68,16 61,30 Z" fill="#2b2238" ${L}/><line x1="76" y1="8" x2="74" y2="19" stroke="${I.cream}" stroke-width=".6"/>`,
+      `<path d="M58,28 Q56,6 84,6 Q104,10 102,24 Q90,10 66,20 Q62,24 58,28 Z" fill="#2b2238" ${L}/><path d="M84,6 Q104,10 102,24 L92,14 Z" fill="${I.blue}" ${L}/>`,
+      `<polygon points="60,26 66,6 80,12 92,4 100,24 88,16 72,20" fill="#2b2238" ${L}/><polygon points="66,6 80,12 72,20" fill="${I.slate}" ${L}/>`][v]; },
+  eyeL: v => { const I = CUBE.ink;
+    return [`<path d="M66,32 Q71,28 76,32 Q71,35 66,32 Z" fill="#fff" stroke="${I.k}" stroke-width=".6"/><circle cx="71" cy="32" r="1.6" fill="${I.k}"/>`,
+      `<polygon points="66,32 76,29 76,35" fill="#fff" stroke="${I.k}" stroke-width=".6"/><circle cx="73.6" cy="32" r="1.3" fill="${I.k}"/>`,
+      `<rect x="66" y="28" width="9" height="8" fill="${I.blue}" stroke="${I.k}" stroke-width=".6" transform="rotate(12 70 32)"/><circle cx="70.6" cy="32" r="2" fill="#fff" stroke="${I.k}" stroke-width=".5"/><circle cx="70.6" cy="32" r=".9" fill="${I.k}"/>`][v]; },
+  eyeR: v => { const I = CUBE.ink;
+    return [`<path d="M84,32 Q89,28 94,32 Q89,35 84,32 Z" fill="#fff" stroke="${I.k}" stroke-width=".6"/><circle cx="89" cy="32" r="1.6" fill="${I.k}"/>`,
+      `<path d="M86,22 Q91,18 96,22 Q91,25 86,22 Z" fill="#fff" stroke="${I.k}" stroke-width=".6"/><circle cx="91" cy="22" r="1.6" fill="${I.k}"/>`,
+      `<polygon points="84,36 92,26 96,36" fill="${I.ochre}" stroke="${I.k}" stroke-width=".6"/><circle cx="91" cy="33" r="1.5" fill="${I.k}"/>`][v]; },
+  nose: v => { const I = CUBE.ink;
+    return [`<path d="M80,34 L78,45 Q80,47 82,45" fill="none" stroke="${I.k}" stroke-width=".7"/>`,
+      `<polygon points="80,32 70,47 80,47" fill="#e0b088" stroke="${I.k}" stroke-width=".7" stroke-linejoin="round"/>`,
+      `<polygon points="80,32 76,46 80,48 86,44" fill="${I.cream}" stroke="${I.k}" stroke-width=".7" stroke-linejoin="round"/><polygon points="80,32 80,48 86,44" fill="${I.grey}" stroke="${I.k}" stroke-width=".7"/>`][v]; },
+  mouth: v => { const I = CUBE.ink;
+    return [`<path d="M71,52 Q80,60 89,52 Z" fill="#fff" stroke="${I.k}" stroke-width=".7"/><line x1="71" y1="52" x2="89" y2="52" stroke="${I.red}" stroke-width="1"/>${[74, 77, 80, 83, 86].map(x => `<line x1="${x}" y1="52" x2="${x}" y2="55" stroke="${I.k}" stroke-width=".3"/>`).join('')}`,
+      `<path d="M80,52 L90,54 L82,56 Z" fill="#fff" stroke="${I.k}" stroke-width=".7"/><line x1="80" y1="52" x2="90" y2="54" stroke="${I.red}" stroke-width=".8"/>`,
+      `<rect x="74" y="51" width="12" height="5" fill="${I.red}" stroke="${I.k}" stroke-width=".7" transform="rotate(-8 80 53)"/><line x1="74" y1="53.6" x2="86" y2="52" stroke="#fff" stroke-width=".8"/>`][v]; },
+  tie: v => { const I = CUBE.ink, L = `stroke="${I.k}" stroke-width=".7" stroke-linejoin="round"`;
+    return [`<polygon points="78,74 82,74 83,78 84,98 80,100 76,98 77,78" fill="${I.gold}" ${L}/>`,
+      `<polygon points="78,74 82,74 92,96 88,100 84,98" fill="${I.gold}" ${L}/>`,
+      `<polygon points="74,74 86,74 80,100" fill="${I.gold}" ${L}/><polygon points="80,74 86,74 80,100" fill="#b88a18" ${L}/>`][v]; }
+};
+const CUBE_HOTS = { hair: [60, 4, 42, 20], eyeL: [64, 26, 14, 12], eyeR: [83, 17, 15, 21], nose: [68, 31, 20, 18], mouth: [70, 49, 22, 10], tie: [72, 72, 22, 28] };
+function cubeSvg(view, pick, done){
+  const parts = CUBE.parts.map((p, i) => CUBE_DRAW[p](view[i])).join('');
+  const sel = !done && pick >= 0 ? (([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#ffffff" stroke-width=".8" stroke-dasharray="2 1.2"/>`)(CUBE_HOTS[CUBE.parts[pick]]) : '';
+  const hots = done ? '' : CUBE.parts.map((p, i) => { const [x, y, w, h] = CUBE_HOTS[p]; return `<rect class="cubehot" data-i="${i}" x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"/>`; }).join('');
+  const frame = done ? `<rect x="1" y="1" width="158" height="98" fill="none" stroke="#3a2410" stroke-width="2.4"/><rect x="2.6" y="2.6" width="154.8" height="94.8" fill="none" stroke="#c9a046" stroke-width=".8"/>` : '';
+  return `<svg class="room cubepic" viewBox="0 0 160 100" role="img" aria-label="${esc(done ? words('portrait.picture.done') : words('portrait.picture'))}"><g shape-rendering="geometricPrecision">${cubeBack() + parts + sel + frame}</g>${hots}</svg>`;
+}
+function cubeSound(){   // a brush on canvas for each turn, and a little fanfare from a string quartet at the unveiling
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .3; out.connect(ac.destination);
+  const n = Math.ceil(ac.sampleRate * .5), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / n);
+  const note = (m, t, len, v) => { const o = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.value = 440 * Math.pow(2, (m - 69) / 12); f.type = 'lowpass'; f.frequency.value = 1800; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .08); g.gain.exponentialRampToValueAtTime(.0005, t + len); o.connect(f); f.connect(g); g.connect(out); o.start(t); o.stop(t + len + .05); };
+  return {
+    brush: () => { const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = b; f.type = 'bandpass'; f.frequency.value = 2400 + Math.random() * 900; g.gain.value = .35; s.connect(f); f.connect(g); g.connect(out); s.start(); },
+    unveil: () => { const t = ac.currentTime + .05; [[60, 64, 67], [62, 65, 69], [64, 67, 72]].forEach((ch, i) => ch.forEach(m => note(m, t + i * .32, i === 2 ? 1.6 : .4, .03))); },
+    close: () => { try { ac.close(); } catch (e) {} }
+  };
+}
+GAMES.cubist = (t, ui) => {
+  const st = { view: CUBE.parts.map(() => 0), pick: -1, turns: 0, done: false };
+  let snd = null;
+  const draw = () => { ui.scene(`<div class="roombox"><div class="roomwrap">${cubeSvg(st.view, st.pick, st.done)}</div></div>`); if (!st.done) bind(); };
+  const turn = i => {
+    if (st.done) return;
+    if (!snd) snd = cubeSound();
+    st.view[i] = (st.view[i] + 1) % CUBE.views; st.pick = i; st.turns++;
+    if (snd) snd.brush();
+    if (st.turns === 1) ui.say(words('portrait.first'));
+    else if (st.turns === 6) ui.say(words('portrait.more'));
+    draw();
+  };
+  const bind = () => document.querySelectorAll('.cubehot').forEach(h => { h.onclick = () => turn(+h.dataset.i); });
+  const unveil = () => {
+    if (st.done) return;
+    st.done = true;
+    const side = st.view.filter(v => v).length; S.cubist = side;
+    if (!snd) snd = cubeSound();
+    if (snd) snd.unveil();
+    draw();
+    const line = side >= CUBE.all ? words('portrait.done.all') : side >= CUBE.some ? words('portrait.done.some') : words('portrait.done.flat');
+    const keep = cleanup; cleanup = null; ui.finish(line); cleanup = keep;
+  };
+  draw();
+  ui.controls(`<button class="btn" id="cubeshow" type="button">${words('portrait.unveil')}</button><p class="muted">${words('portrait.keys')}</p>`);
+  $('#cubeshow').onclick = unveil;
+  onKey = e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown'){ e.preventDefault(); st.pick = (st.pick + 1) % CUBE.parts.length; draw(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp'){ e.preventDefault(); st.pick = (st.pick + CUBE.parts.length - 1) % CUBE.parts.length; draw(); }
+    else if (e.key === ' ' && !(e.target && e.target.closest && e.target.closest('button'))){ e.preventDefault(); turn(Math.max(0, st.pick)); }
+  };
+  cleanup = () => { if (snd) snd.close(); };
+  window.cubeDebug = { get state(){ return { view: st.view.slice(), done: st.done }; }, turn, unveil };
+  ui.say(t.story);
+  focus($('#cubeshow'));
 };
 
 /* --- Knot: The Knot, between The First Friendsmas and The Rehearsal. Regis at twenty-one: Joy gives him

@@ -68,6 +68,8 @@ king: The Jackpot King
 monty: Monty Silver
 # Regis's second-grade teacher, in The Snowflake.
 abernathy: Mrs. Abernathy
+# The painter in The Portrait.
+painter: The Painter
 
 [title]
 # The title screen. "top" is always the small line at the top of a screen.
@@ -1456,6 +1458,27 @@ fan: A light finds one person at the back, still clapping. {name}, from your fir
 # After The Blizzard Show too, this comes after "fan".
 fan.storm: Even the blizzard. She was the one in the red hat.
 done: The board is clear. You won everything. You turn to tell somebody, and the stage is empty. Every prize was a night spent here instead.
+
+[portrait]
+# Between The Big Board and The Rerun: the thousandth show, and a portrait for it, by a painter who
+# only paints in Cubism. Tap a part of his face to turn it: from the front, from the side, or broken
+# into a shape. Unveil it any time. The ending is by how many parts aren't from the front: "flat"
+# (none), "some" (one to three) or "all" (four or more). Tuned in CUBE in index.html.
+kind: Sit still
+title: The Portrait
+story: The thousandth show. The network hired a painter for your portrait. She only paints in Cubism.
+# The newspaper stuck on the canvas.
+paper: SHOW 1000
+first: painter: Good. Now the other side of you.
+more: painter: Keep going. I've never seen so many sides of one man.
+unveil: Unveil it
+keys: Tap a part of your face to turn it. Or arrows, then Space.
+done.flat: It looks exactly like you. Nobody looks twice.
+done.some: A bit of you from the side. People lean in.
+done.all: You, from every side at once. The first one that looks like you.
+# What the picture shows, for screen readers: being painted, then finished.
+picture: A Cubist portrait being painted: a host in a purple suit and a gold tie, his face in flat planes, a scrap of newspaper and a microphone in pieces behind him
+picture.done: The finished Cubist portrait, in a gold frame
 
 [rerun]
 # Right after The Big Board: two old TVs on a cart, one playing The Pilot ([pilot]) and one the

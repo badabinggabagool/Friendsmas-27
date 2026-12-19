@@ -2271,3 +2271,7 @@ The plain arched window behind the choir is now a stained-glass rose window, dar
 ## Round 287: the pond as a snow print
 The Frozen Pond is now drawn like a Hiroshige snow print: the sky shaded down from deep indigo, a red mist band across the top, pines heavy with snow in black keylines, the house across the pond under a white roof, big round dabs of falling snow, the ice a deep blue with a fine grain, and a red-bordered title cartouche (POND) with the publisher's seal. Shorter lines too.
 
+
+## Round 288: new room, The Portrait
+The thousandth show, and the network has hired a painter for Regis's portrait. She only paints in Cubism. Tap a part of his face (hair, each eye, nose, mouth, tie) to turn it: from the front, from the side, or broken into a shape. Flat planes, black lines, a scrap of newspaper glued on (SHOW 1000), a microphone in pieces where a Cubist would put a guitar. "Good. Now the other side of you." Unveil it any time: all from the front, "It looks exactly like you. Nobody looks twice." Four or more from the side, "You, from every side at once. The first one that looks like you." Between The Big Board and The Rerun.
+
