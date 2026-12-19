@@ -1549,6 +1549,42 @@ end: regis.thinks: They brought me anyway. Every year.
 picture: A bathroom turned darkroom under a red safelight: a print coming up in the developer tray, a timer with a crayon mark, DEVELOP ME in crayon on the mirror over Regis's faint reflection, and a line overhead for hanging prints
 picture.done: The same darkroom, three prints hanging on the line: the friends at Friendsmas, each with a cardboard cutout of Regis in his place
 
+[still]
+# Right after The Darkroom, the same night: the kitchen table, empty. Put four things on it (tap
+# them, or 1 to 8; tap again to take one back), then Paint it: it turns into a Dutch still life,
+# brown underpainting first, then the colour, the varnish and a gilded frame. "placard" names it,
+# with {a} to {d} the four names in the order they went on the table. Three gold things or three warm things decide "verdict".
+kind: Still life
+title: Still Life
+story: Four in the morning. The prints are drying. The kitchen table is empty. Put four things on it.
+keys: Tap four things, or 1 to 8. Tap again to take one back.
+paint: Paint it
+full: The table's full. Take something off first.
+glazing: The colour comes up, one glaze at a time.
+name.trophy: Trophy
+name.coins: Gold Coins
+name.watch: Gold Watch
+name.mic: Microphone
+name.lemon: Lemon
+name.pie: Pie
+name.photo: Photograph
+name.candle: Candle
+trophy: Best Host. Heavy. Hollow.
+coins: Gold coins. They catch the light. That's their whole job.
+watch: A gold watch, for twenty years. It counts.
+mic: Your microphone. In the old paintings, this is where the skull goes.
+lemon: A lemon, half-peeled. Nobody knows why. It's tradition.
+pie: Half a pie. Somebody saved you a slice.
+photo: The friends, squinting at a flash.
+candle: A candle. Nearly done.
+placard: Regis, Still Life with {a}, {b}, {c} and {d}. Oil on kitchen table.
+verdict.gold: It glows. It's cold. A museum buys it.
+verdict.warm: Nobody would pay for it. It hangs over the friends' couch.
+verdict.mixed: Half of it shines. Half of it's warm. People stand in front of it a long time.
+# What the picture shows, for screen readers.
+picture: A dark kitchen table at night, a rumpled white cloth over one end, light from somewhere up and to the left
+picture.done: An old Dutch still life in a gilded frame: four things on a table, glowing out of the dark
+
 [portal.again]
 # Back in the portal room. Anything not given here comes from [portal].
 story: Back in the portal room, with one socket left to fill. Pick a rune you have not tried yet.

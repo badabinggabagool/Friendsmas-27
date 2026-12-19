@@ -2254,3 +2254,8 @@ The longer Regis says nothing, the more the studio gives way to a painting: a de
 
 ## Round 283: trims
 The truck, the bin, Both Hands, the vault, the Rerun and the jungle, cut down. "All empty. He isn't delivering. He's collecting." "Yesterday's paper: HOST STILL MISSING. It's you. They used the good picture." "A scratch ticket: JACKPOT, JACKPOT, lemon. So close."
+
+
+## Round 284: new room, Still Life
+Four in the morning after the thousandth show, the prints drying. The kitchen table is empty: put four things on it, from eight (a trophy, gold coins, a gold watch, the microphone, a lemon half-peeled, half a pie, a photo of the friends, a candle). As you choose, it's the brown underpainting of an old Dutch still life. Paint it, and the glazes come up in colour, the varnish yellows and cracks, and a gilded frame arrives with a brass plate: REGIS. Then the museum label: "Regis, Still Life with Trophy, Lemon, Pie and Candle. Oil on kitchen table." Three gold things: "It glows. It's cold. A museum buys it." Three warm things: "Nobody would pay for it. It hangs over the friends' couch." The microphone: "In the old paintings, this is where the skull goes." Between The Darkroom and the portal.
+

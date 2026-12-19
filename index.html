@@ -341,6 +341,8 @@ input::placeholder{color:#7482b8}
 .choices{display:grid;gap:.1rem}
 .choices--two{grid-template-columns:1fr 1fr}
 .choices--three{grid-template-columns:1fr 1fr 1fr}
+.choices--four{grid-template-columns:repeat(4,1fr)}@media (max-width:600px){.choices--four{grid-template-columns:1fr 1fr}}
+.stillflame{animation:stillflame 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes stillflame{50%{transform:scale(.9,1.08)}}@media (prefers-reduced-motion:reduce){.stillflame{animation:none}}
 /* The Wings: nine switches in a row, each with a lamp that's lit when its light is on */
 .speechwords{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem;max-width:56rem;margin:0 auto}
 .speechwords .sword{min-height:2.4rem;padding:.3rem .55rem;font-size:1.25rem}
@@ -740,6 +742,7 @@ const ROOMS = [
   { id: 'rerun',        type: 'diff' },          // the first show and the thousandth, side by side: what changed
   { id: 'machine',      type: 'machine' },       // home that night: seven messages from the friends, one a year, getting shorter
   { id: 'darkroom',     type: 'darkroom' },      // the same night: three Friendsmas photos come up in the tray, each with a cardboard Regis
+  { id: 'still',        type: 'still' },         // four in the morning, the same night: four things on the kitchen table, and it turns into a Dutch still life
   { id: 'portal.again', type: 'portal' },
   { id: 'maze',         type: 'maze' },
   { id: 'vault',        type: 'vault' },
@@ -4285,6 +4288,151 @@ GAMES.scissors = (t, ui) => {
   raf = requestAnimationFrame(frame);
   ui.say(t.story);
   focus($('[data-tool]'));
+};
+
+/* --- Still: Still Life, between The Darkroom and the portal. Four in the morning after the thousandth
+   show: the prints drying, the kitchen table empty. Put four things on it, from STILL.items, and it
+   becomes a Dutch still life: first the brown underpainting as you choose, then the glazes come up in
+   colour, the varnish yellows, and a gilded frame and a museum's label arrive. What you chose names the
+   painting and decides where it hangs (STILL.gold, STILL.warm). S.still keeps the four; a lemon gets a
+   credit. window.stillDebug shows the state for the dev checks. --- */
+const STILL = { items: ['trophy', 'coins', 'watch', 'mic', 'lemon', 'pie', 'photo', 'candle'], slots: [[36, 80], [66, 74], [99, 78], [128, 72]], k: 1.75,
+  gold: ['trophy', 'coins', 'watch'], warm: ['pie', 'photo', 'candle'], glaze: 3.2 };
+function stillDefs(){
+  const lin = (id, a, stops) => `<linearGradient id="${id}" ${a}>${stops.map(([o, c, op]) => `<stop offset="${o}" stop-color="${c}"${op != null ? ` stop-opacity="${op}"` : ''}/>`).join('')}</linearGradient>`;
+  const rad = (id, a, stops) => `<radialGradient id="${id}" ${a}>${stops.map(([o, c, op]) => `<stop offset="${o}" stop-color="${c}"${op != null ? ` stop-opacity="${op}"` : ''}/>`).join('')}</radialGradient>`;
+  return `<defs>
+    ${rad('slBack', 'cx=".22" cy=".18" r=".95"', [[0, '#4a3a24'], [.45, '#24190f'], [1, '#0c0805']])}
+    ${lin('slTable', 'x1="0" y1="0" x2="0" y2="1"', [[0, '#5a3a1e'], [.25, '#3a2412'], [1, '#160d06']])}
+    ${lin('slCloth', 'x1="0" y1="0" x2="1" y2="1"', [[0, '#f4ecd8'], [.5, '#d8ccb0'], [1, '#8a7c62']])}
+    ${lin('slGold', 'x1="0" y1="0" x2="1" y2="0"', [[0, '#5a3e0c'], [.3, '#f4d77e'], [.45, '#fff3c0'], [.7, '#b38a2a'], [1, '#4a320a']])}
+    ${lin('slSilver', 'x1="0" y1="0" x2="1" y2="0"', [[0, '#3a3c40'], [.35, '#e6e8ec'], [.5, '#ffffff'], [.75, '#8a8e96'], [1, '#2a2c30']])}
+    ${rad('slLemon', 'cx=".35" cy=".3" r=".75"', [[0, '#fff6a0'], [.5, '#f0c81e'], [1, '#9a6a08']])}
+    ${rad('slFlame', 'cx=".5" cy=".6" r=".5"', [[0, '#fffbe0'], [.4, '#ffd24a'], [1, '#ff8a1a', 0]])}
+    ${rad('slGlow', 'cx=".5" cy=".5" r=".5"', [[0, '#ffcf6a', .55], [1, '#ffcf6a', 0]])}
+    ${lin('slCrust', 'x1="0" y1="0" x2="0" y2="1"', [[0, '#e0a45a'], [1, '#7a4616']])}
+    ${lin('slFrame', 'x1="0" y1="0" x2="1" y2="1"', [[0, '#7a5414'], [.2, '#f2d48a'], [.4, '#a77a22'], [.6, '#e8c46a'], [.8, '#6a4610'], [1, '#c9a046']])}
+    ${rad('slVarnish', 'cx=".3" cy=".3" r="1"', [[0, '#d8a040', 0], [1, '#5a3a10', .55]])}
+    <filter id="slUnder"><feColorMatrix type="matrix" values=".33 .5 .1 0 .03  .28 .42 .08 0 .01  .2 .3 .05 0 0  0 0 0 1 0"/></filter>
+    <pattern id="slCrack" width="23" height="17" patternUnits="userSpaceOnUse"><path d="M0,6 l3,-1.4 l4,2.2 l5,-1.6 l3,2.4 l8,-1.2 M7,6.8 l1,5 l-2,5.2 M15,6 l-.6,-6 M19,7.4 l2,9.6 M0,13 l6,-1 l7,2 l5,-1.6 l5,1.4 M12,0 l1,2" fill="none" stroke="#1a0e04" stroke-width=".1" opacity=".55"/></pattern>
+  </defs>`;
+}
+/* Each thing on the table, drawn standing at x with its foot on y. */
+const STILL_DRAW = {
+  trophy: (x, y) => `<path d="M${x - 5},${y} l10,0 l-1.2,-3 l-7.6,0 Z" fill="#2a1a0c"/><rect x="${x - 1}" y="${y - 9}" width="2" height="6" fill="url(#slGold)"/><path d="M${x - 6},${y - 20} Q${x - 6},${y - 9} ${x},${y - 9} Q${x + 6},${y - 9} ${x + 6},${y - 20} Z" fill="url(#slGold)"/><path d="M${x - 6},${y - 18} q-4,0 -3,4 q.6,2 3.4,2.4 M${x + 6},${y - 18} q4,0 3,4 q-.6,2 -3.4,2.4" fill="none" stroke="#c9a046" stroke-width=".9"/><ellipse cx="${x}" cy="${y - 20}" rx="6" ry="1.2" fill="#6a4a10"/><path d="M${x - 3.6},${y - 17} q.6,5 2.6,6.6" stroke="#fff6d0" stroke-width=".7" fill="none" opacity=".8"/>`,
+  coins: (x, y) => [0, 1, 2, 3, 4, 5].map(i => `<ellipse cx="${x - 2 + (i % 2) * .5}" cy="${y - 1 - i * 1.5}" rx="4.2" ry="1.4" fill="url(#slGold)" stroke="#5a3e0c" stroke-width=".25"/>`).join('') + `<ellipse cx="${x + 6}" cy="${y - .6}" rx="3.4" ry="1.1" fill="url(#slGold)" stroke="#5a3e0c" stroke-width=".25"/><ellipse cx="${x + 3.6}" cy="${y + 1}" rx="2.8" ry="1" fill="url(#slGold)" stroke="#5a3e0c" stroke-width=".25" transform="rotate(-12 ${x + 3.6} ${y + 1})"/>`,
+  watch: (x, y) => `<path d="M${x + 4},${y - 7} q8,2 6,8 q-2,4 -10,0" fill="none" stroke="#c9a046" stroke-width=".5" stroke-dasharray=".6 .3"/><circle cx="${x}" cy="${y - 6}" r="5.4" fill="url(#slGold)"/><circle cx="${x}" cy="${y - 6}" r="4.2" fill="#f2ead6"/><path d="M${x},${y - 6} l0,-3 M${x},${y - 6} l2.2,1.2" stroke="#1a120a" stroke-width=".4"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(i => `<circle cx="${(x + Math.sin(i * Math.PI / 6) * 3.5).toFixed(2)}" cy="${(y - 6 - Math.cos(i * Math.PI / 6) * 3.5).toFixed(2)}" r=".22" fill="#1a120a"/>`).join('')}<rect x="${x - .8}" y="${y - 13}" width="1.6" height="2" fill="url(#slGold)"/>`,
+  mic: (x, y) => `<ellipse cx="${x}" cy="${y}" rx="5" ry="1.2" fill="#1a1a1e"/><rect x="${x - .6}" y="${y - 12}" width="1.2" height="12" fill="url(#slSilver)"/><rect x="${x - 3.4}" y="${y - 22}" width="6.8" height="10" rx="3.4" fill="url(#slSilver)"/>${[0, 1, 2, 3, 4].map(i => `<line x1="${x - 3.2}" y1="${y - 20 + i * 1.8}" x2="${x + 3.2}" y2="${y - 20 + i * 1.8}" stroke="#4a4c52" stroke-width=".25"/>`).join('')}<path d="M${x - 2},${y - 21} q-.6,4 0,8" stroke="#fff" stroke-width=".5" fill="none" opacity=".8"/>`,
+  lemon: (x, y) => `<ellipse cx="${x}" cy="${y - 4.2}" rx="5.6" ry="4.4" fill="url(#slLemon)"/><path d="M${x - 5.4},${y - 3} q-3,4 -1,8 q2,4 -1,8 q-2,3 0,6" fill="none" stroke="#e8b81a" stroke-width="1.6" stroke-linecap="round"/><path d="M${x - 5.4},${y - 3} q-3,4 -1,8 q2,4 -1,8 q-2,3 0,6" fill="none" stroke="#fff4c0" stroke-width=".5" stroke-linecap="round"/><path d="M${x + 4},${y - 7} q2,-1 2.6,-2.6" stroke="#5a7a2a" stroke-width=".9" fill="none"/><ellipse cx="${x - 2}" cy="${y - 6.4}" rx="1.4" ry=".8" fill="#fffbe0" opacity=".8"/>`,
+  pie: (x, y) => `<ellipse cx="${x}" cy="${y - .4}" rx="11" ry="2.6" fill="url(#slSilver)" opacity=".85"/><path d="M${x - 8},${y - 1.6} A8,2.2 0 0,0 ${x + 8},${y - 1.6} L${x + 8},${y - 4.4} A8,2.2 0 0,0 ${x + .6},${y - 6.4} L${x},${y - 3} L${x - 1},${y - 6.6} A8,2.2 0 0,0 ${x - 8},${y - 4.4} Z" fill="url(#slCrust)"/><path d="M${x},${y - 3} L${x + .6},${y - 6.4} L${x + .6},${y - 3.6} Z M${x},${y - 3} L${x - 1},${y - 6.6} L${x - 1},${y - 3.8} Z" fill="#7a1e24"/><path d="M${x - 6},${y - 5} q3,-1.4 5,-.4 M${x + 3},${y - 5.6} q3,0 4.6,.8" stroke="#f6d39a" stroke-width=".5" fill="none"/>`,
+  photo: (x, y) => `<g transform="rotate(-8 ${x} ${y})"><rect x="${x - 6}" y="${y - 15}" width="12" height="15" fill="#efe6d2"/><rect x="${x - 5}" y="${y - 14}" width="10" height="9" fill="#5a4a3a"/>${[-3.6, -1.2, 1.2, 3.6].map((dx, i) => `<circle cx="${x + dx}" cy="${y - 10.4 + (i % 2) * .5}" r=".9" fill="#e8c8a8"/><rect x="${x + dx - .9}" y="${y - 9.4 + (i % 2) * .5}" width="1.8" height="3" fill="${['#a5453a', '#3d6a65', '#c99a3e', '#56698f'][i]}"/>`).join('')}<rect x="${x - 5}" y="${y - 14}" width="10" height="2.4" fill="#fff" opacity=".35"/></g><path d="M${x + 3},${y} l3,-8" stroke="#2a1a0c" stroke-width=".6"/>`,
+  candle: (x, y) => `<ellipse cx="${x}" cy="${y}" rx="5" ry="1.4" fill="url(#slGold)"/><path d="M${x - 1.6},${y - .6} q-.4,-3 .4,-5 l2.4,0 q.8,2 .4,5 Z" fill="url(#slGold)"/><rect x="${x - 1.8}" y="${y - 12}" width="3.6" height="6.4" fill="#f2ead6"/><path d="M${x + 1.8},${y - 12} q.6,2 0,3.4" stroke="#fffaf0" stroke-width=".6" fill="none"/><circle cx="${x}" cy="${y - 16}" r="9" fill="url(#slGlow)"/><ellipse cx="${x}" cy="${y - 14.4}" rx="1.1" ry="2.4" fill="url(#slFlame)" class="stillflame"/><line x1="${x}" y1="${y - 12}" x2="${x}" y2="${y - 13}" stroke="#1a120a" stroke-width=".3"/>`
+};
+function stillTable(){
+  let s = `<rect width="160" height="100" fill="url(#slBack)"/>`;
+  s += `<path d="M0,0 L58,0 L20,64 L0,70 Z" fill="#fff2d0" opacity=".045"/>`;   // the light, from a window you can't see, up and to the left
+  s += `<path d="M118,0 L160,0 L160,46 Q150,30 142,34 Q134,20 124,14 Q120,6 118,0 Z" fill="#1e3020"/><path d="M126,0 Q132,16 142,30 M138,0 Q144,14 152,34" fill="none" stroke="#3a5a3a" stroke-width=".8" opacity=".7"/>`;   // a dark green curtain, pulled back
+  s += `<rect x="0" y="62" width="160" height="38" fill="url(#slTable)"/><rect x="0" y="61.4" width="160" height="1.2" fill="#7a5230" opacity=".7"/>`;
+  s += `<path d="M0,60 Q14,58 30,61 Q42,62.6 54,61 L58,74 Q52,84 56,100 L0,100 Z" fill="url(#slCloth)"/>`;   // a white cloth, rumpled, over the left end
+  s += `<path d="M10,62 Q16,80 12,100 M24,62 Q30,82 26,100 M38,62 Q44,78 40,100 M52,62 q2,10 -2,16" fill="none" stroke="#9a8c70" stroke-width=".6" opacity=".7"/><path d="M14,62 Q20,80 16,100 M30,62 Q35,80 31,100" fill="none" stroke="#fffaf0" stroke-width=".5" opacity=".6"/>`;
+  return s;
+}
+function stillScene(chosen, painted){
+  const art = chosen.map((id, i) => { if (!id) return ''; const [x, y] = STILL.slots[i], k = STILL.k; return `<g transform="translate(${x},${y}) scale(${k}) translate(${-x},${-y})">${STILL_DRAW[id](x, y)}</g>`; }).join('');
+  const body = stillTable() + art + `<rect x="0" y="0" width="160" height="100" fill="url(#slVarnish)" opacity="${painted ? .75 : .35}"/>`;
+  return `<g class="still__under" filter="url(#slUnder)">${body}</g><g class="still__glaze" opacity="${painted ? 1 : 0}">${body}<rect width="160" height="100" fill="url(#slCrack)" opacity=".35"/></g>`;
+}
+function stillFrame(){   // the gilded frame, carved, with a little brass plate at the bottom
+  const f = 'url(#slFrame)';
+  return `<path d="M0,0 H160 V100 H0 Z M7,7 V93 H153 V7 Z" fill="${f}" fill-rule="evenodd"/><path d="M3,3 H157 V97 H3 Z M7,7 V93 H153 V7 Z" fill="none" stroke="#4a3008" stroke-width=".5"/>`
+    + `<rect x="7" y="7" width="146" height="86" fill="none" stroke="#2a1a04" stroke-width=".8"/>${[[3.5, 3.5], [156.5, 3.5], [3.5, 96.5], [156.5, 96.5]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.6" fill="${f}" stroke="#4a3008" stroke-width=".4"/>`).join('')}`
+    + `<rect x="66" y="94.2" width="28" height="4.6" rx=".6" fill="#b8902e" stroke="#5a3e0c" stroke-width=".3"/><text x="80" y="97.6" text-anchor="middle" font-family="Georgia, serif" font-size="2.4" fill="#2a1a04" letter-spacing=".3">REGIS</text>`;
+}
+function stillSvg(chosen, painted){
+  return `<svg class="room stillpic" viewBox="0 0 160 100" role="img" aria-label="${esc(painted ? words('still.picture.done') : words('still.picture'))}">${stillDefs()}<g id="stilldyn">${stillScene(chosen, painted)}</g><g id="stillframe" opacity="${painted ? 1 : 0}" class="still__frame">${stillFrame()}</g><g id="stillhot"></g></svg>`;
+}
+function stillSound(){   // a kitchen at four in the morning: the fridge, a clock, and each thing set down; then strings as the colour comes
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .26; out.connect(ac.destination);
+  const hum = ac.createOscillator(), hg = ac.createGain(); hum.frequency.value = 58; hg.gain.value = .02; hum.connect(hg); hg.connect(out); hum.start();
+  const tock = setInterval(() => { const t = ac.currentTime + .01, o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 2100; g.gain.setValueAtTime(.025, t); g.gain.exponentialRampToValueAtTime(.0005, t + .05); o.connect(g); g.connect(out); o.start(t); o.stop(t + .06); }, 1000);
+  const note = (f, t, len, v, type = 'sine') => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + len * .35); g.gain.exponentialRampToValueAtTime(.0005, t + len); o.connect(g); g.connect(out); o.start(t); o.stop(t + len + .05); };
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  return {
+    set: () => { const t = ac.currentTime + .01; note(180, t, .12, .12, 'triangle'); note(95, t, .2, .1); },
+    lift: () => note(260, ac.currentTime + .01, .1, .06, 'triangle'),
+    paint: () => { const t = ac.currentTime + .05; [[50, 57, 62, 66], [48, 55, 60, 64], [45, 52, 57, 64], [50, 57, 62, 69]].forEach((ch, i) => ch.forEach(m => note(hz(m), t + i * 1.4, 2.6, .028, 'sawtooth'))); },
+    close: () => { clearInterval(tock); try { hum.stop(); ac.close(); } catch (e) {} }
+  };
+}
+GAMES.still = (t, ui) => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const st = { chosen: [null, null, null, null], painted: false };
+  let snd = null;
+  const names = { trophy: words('still.name.trophy'), coins: words('still.name.coins'), watch: words('still.name.watch'), mic: words('still.name.mic'), lemon: words('still.name.lemon'), pie: words('still.name.pie'), photo: words('still.name.photo'), candle: words('still.name.candle') };
+  const lines = { trophy: words('still.trophy'), coins: words('still.coins'), watch: words('still.watch'), mic: words('still.mic'), lemon: words('still.lemon'), pie: words('still.pie'), photo: words('still.photo'), candle: words('still.candle') };
+  ui.scene(`<div class="roombox"><div class="roomwrap">${stillSvg(st.chosen, false)}</div></div>`);
+  const count = () => st.chosen.filter(Boolean).length;
+  const draw = () => {
+    $('#stilldyn').innerHTML = stillScene(st.chosen, false);
+    $('#stillhot').innerHTML = st.chosen.map((id, i) => id ? `<rect class="stillhot" data-slot="${i}" x="${STILL.slots[i][0] - 14}" y="${STILL.slots[i][1] - 40}" width="28" height="44" fill="transparent"/>` : '').join('');
+    document.querySelectorAll('[data-thing]').forEach(b => b.setAttribute('aria-pressed', st.chosen.includes(b.dataset.thing)));
+    const p = $('#stillpaint'); if (p) p.disabled = count() < 4;
+  };
+  const toggle = id => {
+    if (st.painted) return;
+    if (!snd) snd = stillSound();
+    const at = st.chosen.indexOf(id);
+    if (at >= 0){ st.chosen[at] = null; if (snd) snd.lift(); draw(); return; }
+    const free = st.chosen.indexOf(null);
+    if (free < 0){ ui.say(words('still.full')); return; }
+    st.chosen[free] = id; if (snd) snd.set();
+    ui.say(lines[id]);
+    draw();
+  };
+  const paint = () => {
+    if (count() < 4 || st.painted) return;
+    st.painted = true; S.still = st.chosen.slice();
+    if (!snd) snd = stillSound();
+    if (snd) snd.paint();
+    const gold = st.chosen.filter(k => STILL.gold.includes(k)).length, warm = st.chosen.filter(k => STILL.warm.includes(k)).length;
+    const verdict = gold >= 3 ? words('still.verdict.gold') : warm >= 3 ? words('still.verdict.warm') : words('still.verdict.mixed');
+    const [a, b, c, d] = st.chosen.map(k => names[k]), title = words('still.placard', { a, b, c, d });
+    $('#stillhot').innerHTML = '';
+    const g = $('#stilldyn'); g.innerHTML = stillScene(st.chosen, false);
+    const glaze = $('.still__glaze'), frame = $('#stillframe');
+    const done = () => {
+      glaze.setAttribute('opacity', 1); frame.setAttribute('opacity', 1);
+      $('.stillpic').setAttribute('aria-label', words('still.picture.done'));
+      const keep = cleanup; cleanup = null; ui.finish(title); cleanup = keep;
+      sayMore($('#dialog'), verdict);
+    };
+    if (still) return done();
+    ui.controls(''); ui.say(words('still.glazing'));
+    let t0 = null;
+    const step = now => {
+      if (t0 == null) t0 = now;
+      const e = Math.min(1, (now - t0) / 1000 / STILL.glaze);
+      glaze.setAttribute('opacity', (e * e * (3 - 2 * e)).toFixed(3));
+      frame.setAttribute('opacity', Math.max(0, (e - .6) / .4).toFixed(3));
+      if (e < 1) raf = requestAnimationFrame(step); else done();
+    };
+    raf = requestAnimationFrame(step);
+  };
+  ui.controls(`<div class="choices choices--four">${STILL.items.map((k, i) => `<button class="btn btn--alt" type="button" data-thing="${k}" aria-pressed="false"><span class="num">${i + 1}</span>${names[k]}</button>`).join('')}</div>
+    <button class="btn" id="stillpaint" type="button" disabled>${words('still.paint')}</button><p class="muted">${words('still.keys')}</p>`);
+  document.querySelectorAll('[data-thing]').forEach(b => { b.onclick = () => toggle(b.dataset.thing); });
+  $('#stillpaint').onclick = paint;
+  $('.stillpic').onclick = e => { const h = e.target.closest && e.target.closest('.stillhot'); if (h) toggle(st.chosen[+h.dataset.slot]); };
+  onKey = e => { const n = +e.key; if (n >= 1 && n <= STILL.items.length) toggle(STILL.items[n - 1]); };
+  cleanup = () => { if (snd) snd.close(); };
+  window.stillDebug = { get state(){ return { chosen: st.chosen.slice(), painted: st.painted }; }, toggle, paint };
+  draw();
+  ui.say(t.story);
+  focus($('[data-thing]'));
 };
 
 /* --- Knot: The Knot, between The First Friendsmas and The Rehearsal. Regis at twenty-one: Joy gives him

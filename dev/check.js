@@ -243,6 +243,12 @@ const PLAYERS = {
     await p.click('#flakeopen');
     await p.waitForSelector('#next', { timeout: 6000 });
   },
+  async still(g){                                  // Still Life: four things on the table, then paint it
+    const p = g.page;
+    for (const k of ['1', '5', '6', '8']) await p.keyboard.press(k);
+    await p.click('#stillpaint');
+    await p.waitForSelector('#next', { timeout: 8000 });
+  },
   async star(g){                                   // The Star: line the star up over the swaying tip, then put it on
     const p = g.page;
     await p.evaluate(() => window.starDebug.aim());
