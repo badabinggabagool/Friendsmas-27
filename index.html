@@ -904,7 +904,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, bells: null, star: null, rehearsal: null, porch: null, knot: null, flake: null, mobile: null, contract: null, portrait: null, still: null, cubist: null, gallery: null, corpse: null, corpseLines: null, seatingRow: null, backTo: false };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, bells: null, star: null, rehearsal: null, porch: null, knot: null, flake: null, mobile: null, contract: null, portrait: null, still: null, cubist: null, gallery: null, corpse: null, corpseLines: null, seatingRow: null, backTo: false, customer: false };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -970,7 +970,7 @@ function show(){
 }
 function newRun(){
   forgetRun();
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, bells: null, star: null, rehearsal: null, porch: null, knot: null, flake: null, mobile: null, contract: null, portrait: null, still: null, cubist: null, gallery: null, corpse: null, corpseLines: null, seatingRow: null, backTo: false, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, bells: null, star: null, rehearsal: null, porch: null, knot: null, flake: null, mobile: null, contract: null, portrait: null, still: null, cubist: null, gallery: null, corpse: null, corpseLines: null, seatingRow: null, backTo: false, customer: false, debug: !!S.debug };
   show();
 }
 
@@ -2686,7 +2686,7 @@ GAMES.commercial = (t, ui) => {
     ui.say(said ? lines[said - 1] : t.story);
     // the jaguar line cuts to the testimonial, and the next line cuts back to the King
     const swap = svg => { const old = $('.roomwrap svg'); if (old) old.outerHTML = svg; };
-    if (said && lines[said - 1] === jaguar){ swap(commercialPanel()); panel = true; if (snd) snd.sting(); }
+    if (said && lines[said - 1] === jaguar){ swap(commercialPanel()); panel = true; S.customer = true; if (snd) snd.sting(); }   // she turns up again in the Finale's audience
     else if (panel){ swap(commercialSvg()); panel = false; }
     if (snd && said && /^king:/.test(lines[said - 1])) snd.line(lines[said - 1]);   // only his lines get his voice
     said++;
@@ -11710,7 +11710,7 @@ GAMES.finale = (t, ui) => {
         + (S.items.includes('monkey') ? ' ' + words('finale.audience.monkey') : '')   // the jaguar remembers what you took from its jungle
         + ((S.pilot || []).length === 3 ? ' ' + words('finale.audience.pilot', { first: S.pilot[0].name, second: S.pilot[1].name, third: S.pilot[2].name })
           + (S.storm != null ? ' ' + words('finale.audience.hat', { first: S.pilot[0].name }) : '') : '')   // the first show's contestants, and the red hat from The Blizzard Show
-        + (S.warmup != null ? ' ' + words('finale.audience.monty') : '') + (S.deadair && S.deadair.best >= DEAD.need ? ' ' + words('finale.audience.kid') : '') + (S.shadows ? ' ' + words('finale.audience.bear') : '') + (S.portrait ? ' ' + words('finale.audience.painter') : '') + (S.corpse ? ' ' + words('finale.audience.corpse') : '');   // Monty Silver from The Warm-Up, in the last seat
+        + (S.warmup != null ? ' ' + words('finale.audience.monty') : '') + (S.deadair && S.deadair.best >= DEAD.need ? ' ' + words('finale.audience.kid') : '') + (S.shadows ? ' ' + words('finale.audience.bear') : '') + (S.portrait ? ' ' + words('finale.audience.painter') : '') + (S.corpse ? ' ' + words('finale.audience.corpse') : '') + (S.customer ? ' ' + words('finale.audience.customer') : '');   // Monty Silver from The Warm-Up, in the last seat
       const met = S.visited.includes('cave');   // the yeti only if the portal took Regis to the Ice Cave
       ask(words('finale.audience', { yeti: met ? words('finale.yeti.met') : words('finale.yeti.stranger'),
         goose: S.goose ? words('finale.goose.bit') : words('finale.goose.slept') }) + buddy, poll);   // and the goose, by whether Regis woke it in the shed

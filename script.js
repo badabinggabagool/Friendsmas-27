@@ -2102,6 +2102,8 @@ audience.bear: On the end, a stuffed bear. Front row, like always.
 audience.painter: In the aisle, the Painter sketches you from three sides at once.
 # After The Exquisite Corpse.
 audience.corpse: Sky holds up a sign: a drawing of your legs, mid-kick.
+# After the Commercial Break's testimonial, if you watched that far.
+audience.customer: In row three, a woman with blue hair dabs at one perfect tear. She didn't ask.
 audience.room: Room, shout your answer!
 # Phone a friend: one number, one call.
 phone: One number in your phone: Home. It rings twice.
