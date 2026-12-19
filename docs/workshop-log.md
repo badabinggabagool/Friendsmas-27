@@ -2267,3 +2267,7 @@ The still life you painted now hangs in the credits' album, frame and all ("Stil
 ## Round 286: the Bell Choir's rose window
 The plain arched window behind the choir is now a stained-glass rose window, dark at the start: twelve panes, one for every note Regis rings. Each note he gets lights the next pane in ruby, cobalt, emerald, amber and violet, from the bottom up. Miss one and that pane stays dark. Get all twelve and the star in the middle lights, the window glows, and its colours fall across the tablecloth.
 
+
+## Round 287: the pond as a snow print
+The Frozen Pond is now drawn like a Hiroshige snow print: the sky shaded down from deep indigo, a red mist band across the top, pines heavy with snow in black keylines, the house across the pond under a white roof, big round dabs of falling snow, the ice a deep blue with a fine grain, and a red-bordered title cartouche (POND) with the publisher's seal. Shorter lines too.
+

@@ -202,14 +202,14 @@ list: There's one line on the guest list: your name. Next to it, somebody has cr
 # Thin ice costs nothing.
 kind: Timing
 title: The Frozen Pond
-story: Past the rope, a frozen pond lies between you and the lights beyond. Stop the marker on thick ice to cross.
+story: A frozen pond between you and the lights. Stop the marker on thick ice.
 legend.thin: Thin ice
 legend.thick: Thick ice
 legend.perfect: Perfect
 stop: Stop!
 # "win" is thick ice, "perfect" is the gold strip, "lose" is thin ice.
 win: Solid ice. You glide across like you meant to.
-perfect: Dead center. You glide across. On a post at the far edge hangs a lucky mitten, like someone left it for you.
+perfect: Dead center. On a post at the far edge, a lucky mitten. Like someone left it for you.
 lose: Crack. Splash. You wade out soaked and shivering.
 
 [snowfort]
