@@ -2455,3 +2455,6 @@ The Retrospective hangs the treetop at eight, Giotto's blue and comet and all, w
 
 ## Round 342: exit through the gift shop
 Past the empty frame and the boy on the guard's chair, the gallery now ends the way every museum does (and the way Banksy titled his film): a black sign on the wall, EXIT THROUGH THE GIFT SHOP, with an arrow pointing on to the stage door.
+
+## Round 343: the pond breaks like a woodblock
+The thin-ice ending was just a dark rectangle. Now the ice round the hole goes into a star of seven cracks, each one cut straight and bent once, the way a Hiroshige carver would draw it, with two plates of ice tipped up in the black water and one ripple. Fits the snow print the pond already is.
