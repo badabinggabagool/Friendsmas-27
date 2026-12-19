@@ -202,7 +202,7 @@ input::placeholder{color:#7482b8}
 .roombox{place-self:stretch;container-type:size;display:grid;place-items:center;min-height:7rem}
 @supports (width:1cqw){.roomwrap{width:min(100cqw - 8px,(100cqh - 8px)*1.6,32rem);max-width:none}}
 .room{display:block;width:100%;height:auto}
-.darothko.is-fading{transition:opacity 3s ease}.rkbreathe{animation:rkbreathe 7s ease-in-out infinite}@keyframes rkbreathe{50%{opacity:.55}}
+.darothko.is-fading{transition:opacity 3s ease}.vgstar{animation:vgstar 3.2s ease-in-out infinite}@keyframes vgstar{50%{opacity:.7}}@media (prefers-reduced-motion:reduce){.vgstar{animation:none}}.rkbreathe{animation:rkbreathe 7s ease-in-out infinite}@keyframes rkbreathe{50%{opacity:.55}}
 @media (prefers-reduced-motion:reduce){.rkbreathe{animation:none}}
 .swirl{animation:pulse 1.4s steps(2) infinite}
 .hot{position:absolute;background:transparent;border:0;padding:0;cursor:pointer}
@@ -4015,15 +4015,42 @@ function porchAt(p){   // where he is on his way to the gate (0 far down the str
   const P = PORCH.path, seg = p < .7 ? 0 : 1, u = seg ? (p - .7) / .3 : p / .7;
   return P[seg].map((v, i) => v + (P[seg + 1][i] - v) * Math.max(0, Math.min(1, u)));
 }
+/* The sky over the friends' street, painted the way Van Gogh painted his starry nights: short thick
+   strokes of blue that follow the wind round in swirls, stars with rings of light, and a moon in its
+   own halo. The strokes are laid out by a fixed seed, so it's the same sky every time. */
+function porchSky(){
+  let seed = 11;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const swirls = [[64, 14, 1.1], [108, 9, -.9], [30, 20, .7]];   // where the wind goes round: x, y, which way and how hard
+  const flow = (x, y) => {   // the way the strokes lie at a point: along the wind, bent round each swirl
+    let a = .15 * Math.sin(y / 5 + x / 23);
+    swirls.forEach(([cx, cy, k]) => { const dx = x - cx, dy = (y - cy) * 1.6, d2 = dx * dx + dy * dy; a += k * Math.exp(-d2 / 160) * (Math.atan2(dy, dx) + Math.PI / 2 - a); });
+    return a;
+  };
+  const blues = ['#16246a', '#1f3488', '#2a46a0', '#3a5cb8', '#4f74c8', '#6a8ad2', '#25307a'];
+  let s = `<rect width="160" height="44" fill="#14205a"/><g stroke-linecap="round" fill="none" shape-rendering="geometricPrecision">`;
+  for (let i = 0; i < 760; i++){
+    const x = rnd() * 164 - 2, y = rnd() * 32, a = flow(x, y), l = 2 + rnd() * 2.4;
+    const near = swirls.some(([cx, cy]) => Math.hypot(x - cx, (y - cy) * 1.6) < 9);
+    const c = near && rnd() < .4 ? ['#9ab4e6', '#c8d8f0', '#7aa0dc'][i % 3] : blues[i % blues.length];
+    s += `<path d="M${(x - Math.cos(a) * l / 2).toFixed(1)},${(y - Math.sin(a) * l / 2).toFixed(1)} l${(Math.cos(a) * l).toFixed(1)},${(Math.sin(a) * l).toFixed(1)}" stroke="${c}" stroke-width="${(.9 + rnd() * .5).toFixed(2)}"/>`;
+  }
+  s += '</g>';
+  // the stars, each in its own rings of light, and the moon
+  [[30, 6, 2.4], [52, 15, 1.8], [84, 5, 2], [99, 13, 1.6], [126, 5, 2.2], [146, 17, 1.6]].forEach(([x, y, r], i) => {
+    s += `<g class="vgstar" style="animation-delay:${-i * .7}s" shape-rendering="geometricPrecision"><circle cx="${x}" cy="${y}" r="${r * 2.4}" fill="none" stroke="#e8d46a" stroke-width=".9" stroke-dasharray="1.6 .7" opacity=".55"/><circle cx="${x}" cy="${y}" r="${r * 1.5}" fill="none" stroke="#f4e8a0" stroke-width=".8" stroke-dasharray="1.2 .5" opacity=".8"/><circle cx="${x}" cy="${y}" r="${r * .8}" fill="#fff6c8"/></g>`;
+  });
+  s += `<g shape-rendering="geometricPrecision"><circle cx="142" cy="7" r="8" fill="none" stroke="#e8b830" stroke-width="1.4" stroke-dasharray="2 .8" opacity=".6"/><path d="M139,2.4 A5,5 0 1,0 145.6,10.6 A4,4 0 1,1 139,2.4 Z" fill="#f6d04a"/></g>`;
+  return s;
+}
 function porchBack(){
-  let s = svgRect(0, 0, 160, 44, '#101536');
-  [[30, 6], [52, 14], [77, 5], [99, 11], [123, 7], [141, 16]].forEach(([x, y]) => { s += svgRect(x, y, 1, 1, '#a9bfe6'); });
+  let s = porchSky();
   // the houses across the street, mostly dark this late, and two streetlamps
   [[24, 22, 20, 0], [50, 26, 16, 1], [70, 20, 24, 0], [100, 25, 18, 1], [124, 21, 22, 0]].forEach(([x, y, w, lit]) => {
     s += svgRect(x, y, w, 44 - y, '#1b2150') + `<polygon points="${x - 1},${y} ${x + w / 2},${y - 6} ${x + w + 1},${y}" fill="#1b2150"/>` + svgRect(x - 1, y - .6, w + 2, .8, '#c7d3ea', .6);
     s += svgRect(x + 3, y + 6, 3, 3, lit ? '#ffd98a' : '#141a40') + svgRect(x + w - 6, y + 6, 3, 3, '#141a40');
   });
-  [[46, 30], [118, 30]].forEach(([x, y]) => { s += svgRect(x, y, 1, 14, '#2a3060') + svgRect(x - 1.5, y - 1, 4, 1.4, '#2a3060') + svgDisc(x + .5, y + 1, 5, 'rgba(255,217,138,.12)') + svgRect(x - .5, y + .4, 2, 1, '#ffd98a'); });
+  [[46, 30], [118, 30]].forEach(([x, y]) => { s += svgRect(x, y, 1, 14, '#2a3060') + svgRect(x - 1.5, y - 1, 4, 1.4, '#2a3060') + `<g shape-rendering="geometricPrecision"><circle cx="${x + .5}" cy="${y + 1}" r="5" fill="none" stroke="#e8c45a" stroke-width=".8" stroke-dasharray="1.4 .6" opacity=".55"/><circle cx="${x + .5}" cy="${y + 1}" r="3" fill="#ffd98a" opacity=".25"/></g>` + svgRect(x - .5, y + .4, 2, 1, '#ffd98a'); });
   // the street, then their snowy yard, the fence with its gate open, and the path up to the porch
   s += svgRect(0, 41, 160, 9, '#4a5378') + svgRect(0, 41, 160, 1, '#c7d3ea') + svgRect(0, 49, 160, 1, '#c7d3ea');
   s += svgRect(0, 50, 160, 32, '#b3c0db');

@@ -2278,3 +2278,8 @@ The thousandth show, and the network has hired a painter for Regis's portrait. S
 
 ## Round 289: the portrait in the credits
 The Cubist portrait you sat for goes in the credits' album, framed ("Portrait of the host, show 1000"), and the cast list thanks "The Painter | who only paints in Cubism".
+
+
+## Round 290: a Van Gogh sky over the porch
+The sky over the friends' street in The Porch Light is painted now, not drawn: hundreds of short thick strokes of blue that follow the wind round in swirls, stars in rings of light that pulse, a crescent moon in its halo, and the streetlamps' glow in rings too. Same sky every time (a fixed seed).
+
