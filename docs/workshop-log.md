@@ -2542,3 +2542,6 @@ docs/code-guide.md covers rounds 363 to 369 too: the Escher print in the Maze, t
 
 ## Round 371: the rooftop route finally counts
 S.route (the rooftop's festival, train or pie) was saved and never used. Now Joy's line at the ending table picks it up: a goldfish in a bag ("One goldfish. Don't make it weird."), a look at her watch ("Last train's at one. You're walking me."), or the first slice saved ("You said pie. I remembered."). It sits between her usual line and the mitten. The path map's whiteboard still says nothing uses the route; that table needs updating on M's board.
+
+## Round 372: the gift shop
+Walk on past the Retrospective's empty frame and, once: "The gift shop's shut. In its window, a mug with your face on it, looking slightly too pleased." Pays off the EXIT THROUGH THE GIFT SHOP sign. gallery.shop.

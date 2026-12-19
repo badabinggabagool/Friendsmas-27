@@ -5454,7 +5454,9 @@ GAMES.gallery = (t, ui) => {
     sayMore($('#dialog'), words('gallery.think')); sayMore($('#dialog'), words('gallery.done'));
     raf = requestAnimationFrame(frame);
   };
-  const step = dir => { if (!snd) snd = gallerySound(); const i = Math.max(0, Math.min(n - 1, nearest() + dir)); st.to = clamp(galleryAt(i) - 80); if (still){ st.x = st.to; show(); } };
+  const step = dir => {
+    if (dir > 0 && st.done && !st.shop && nearest() === n - 1){ st.shop = true; sayMore($('#dialog'), words('gallery.shop')); }   // past the last frame: the gift shop
+    if (!snd) snd = gallerySound(); const i = Math.max(0, Math.min(n - 1, nearest() + dir)); st.to = clamp(galleryAt(i) - 80); if (still){ st.x = st.to; show(); } };
   const frame = now => {
     const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
     if (Math.abs(st.to - st.x) > .2){ st.x += Math.sign(st.to - st.x) * Math.min(Math.abs(st.to - st.x), 34 * dt); stepT += dt; if (Math.floor(stepT * 3) !== Math.floor((stepT - dt) * 3) && snd) snd.step(); }
