@@ -301,23 +301,23 @@ choice.club: Enter the club
 # Inside the bin: you dig through the garbage, one piece at a time, until the alley cat sits up,
 # climbs out and decides you belong to it. It follows you for the rest of the night.
 title: Inside the Bin
-story: You lift the lid. Wet garbage. Two green eyes blink up at you and sink. Tap the garbage to dig.
+story: Wet garbage. Two green eyes blink up at you, and sink. Tap the garbage to dig.
 # Printed across the top of the newspaper in the bin. Keep it short.
 headline: HOST MISSING
 # One line for each piece of garbage you lift off the pile.
-paper: Yesterday's paper: HOST STILL MISSING, over a man in a very good gold tie. It's about you. They used the good picture.
-box: A pizza box with a wheel drawn on the lid, one slice marked AGAIN! You don't know why that hurts.
-carton: Takeout, with the fortune cookie still in it. You crack it. "You will make a friend tonight. You will not get a say."
-ticket: A scratch ticket. JACKPOT, JACKPOT, and a lemon. Somebody in this town came very close.
-fish: A fish skeleton, picked clean with real care. Whatever lives in here eats well.
+paper: Yesterday's paper: HOST STILL MISSING. It's you. They used the good picture.
+box: A pizza box with a wheel drawn on the lid. One slice says AGAIN! You don't know why that hurts.
+carton: A fortune cookie. "You will make a friend tonight. You will not get a say."
+ticket: A scratch ticket: JACKPOT, JACKPOT, lemon. So close.
+fish: A fish skeleton, picked clean with real care. Whatever lives here eats well.
 # Added after a piece of garbage, until the cat comes out.
 dig: Something shifts underneath.
-eyes: The eyes blink, slowly, and sink a little deeper. You'll have to dig.
-eyes.near: The eyes are right there now. Something is purring. Not a friendly purr yet.
+eyes: The eyes blink, slowly, and sink deeper. Dig.
+eyes.near: The eyes are right there. Something purrs. Not a friendly purr. Yet.
 # When enough has come off the pile.
-found: The pile slides, and there's the cat, thin and grey, on top of the garbage like a throne. It sniffs your tie and decides you're its now.
+found: The pile slides. A thin grey cat, on the garbage like a throne. It sniffs your tie. You're its now.
 # Added at the end: how you end up in the truck.
-out: Then the whole bin lifts. Two big men in gold jackets heave it into a truck, with you and the cat inside.
+out: Then the whole bin lifts. Two men in gold jackets heave it into a truck. You, the cat, everything.
 
 [backroom]
 # Behind the back door: higher or lower against a pigeon in a fedora. First to two.
@@ -389,19 +389,19 @@ woke.bin: regis: Something in here smells like a dumpster. Oh. It's me.
 woke.door: regis.thinks: I climbed in here because a pigeon told me to. That one's on me.
 woke.king: regis: Ow. The back of my head. That was some handshake.
 woke.drink: regis: What did she put in that drink?
-story: The back of a moving truck, wedged between crates stamped PROPERTY OF THE JACKPOT KING. Every pothole rattles your teeth.
+story: A moving truck. Crates stamped PROPERTY OF THE JACKPOT KING. Every pothole rattles your teeth.
 # What each thing says when tapped.
-door: Daylight leaks in around the door, and the road goes by fast underneath. Too fast to jump.
-bulb: The bulb swings with every pothole, and your shadow swings with it, a beat behind.
-photo: A photo of a golden monkey statue, circled in red. On the back, in gold pen: STILL MISSING. BRING IT HOME.
-clipboard: A Jackpot King Moving and Storage job sheet. Pick up: one man in a gold tie, Chicago. Drop off: the jungle. Paid by: blank.
-crates: You knock on a crate. Hollow. You knock on the next one. Hollow too.
-crates.again: Every crate is empty. The Jackpot King isn't delivering on this trip. He's collecting.
+door: Daylight round the door. The road's going too fast to jump.
+bulb: The bulb swings. Your shadow swings a beat behind.
+photo: A golden monkey statue, circled in red. On the back: STILL MISSING. BRING IT HOME.
+clipboard: A job sheet. Pick up: one man in a gold tie. Drop off: the jungle. Paid by: blank.
+crates: You knock on a crate. Hollow. The next one too.
+crates.again: All empty. He isn't delivering. He's collecting.
 # The cat or the pigeon, whichever came along.
-cat: The cat has found the one strip of daylight in the truck and is not sharing it.
-pigeon: The pigeon is up on a crate with his hat pulled down over his eyes. "Wake me when we're somewhere."
+cat: The cat has found the one strip of daylight. It isn't sharing.
+pigeon: The pigeon, hat over his eyes: "Wake me when we're somewhere."
 wait: Wait it out
-arrive: Hours later, the door rolls up on blinding green and birdsong. Somebody shoves you out. The truck roars off.
+arrive: Hours later the door rolls up on green and birdsong. Somebody shoves you out.
 
 [jungle]
 # Where the truck drops you: a full-screen jungle with three things to click. "name" is the
@@ -409,7 +409,7 @@ arrive: Hours later, the door rolls up on blinding green and birdsong. Somebody 
 # comes through the leaves. Every ending finds a stone ring that leads on to the portal room.
 kind: Point and click
 title: The Jungle
-story: Warm, heavy air. Sun through the canopy onto old stone steps, and a waterfall behind the trees. A few things catch your eye.
+story: Warm, heavy air. Sun through the canopy. Old stone steps, a waterfall. A few things catch your eye.
 idol.name: Monkey statue
 macaw.name: Scarlet macaw
 macaw: A scarlet macaw tilts its head at you, like it has heard all about you.
@@ -422,7 +422,7 @@ parrot.drink: The macaw clears its throat. "WHAT DID SHE PUT IN THAT DRINK," it 
 parrot.final: The macaw leans in until its beak almost touches your nose. "IS THAT YOUR FINAL ANSWER?" it whispers.
 parrot.done: The macaw turns its back. It has said what it came to say.
 vine.name: Hanging vine
-vine: A thick vine hangs from the canopy, knotted into a loop. Strong enough for a grown game show host, probably.
+vine: A vine, knotted into a loop. Strong enough for a grown game show host. Probably.
 # After taking the statue, and the two buttons (three, if you looked at the vine: see climb).
 take: Something is moving in the leaves. Coming this way. Run, or wait?
 run: Run
@@ -1472,11 +1472,11 @@ picture: Two old TVs on a cart. On the left, a church basement: a pizza-box priz
 tv.first: EPISODE 1
 tv.last: EPISODE 1000
 status: Found {n} of 5
-found.wheel: The wheel. A pizza box you painted, then a board of lights, run by a crew of nine from a booth you've never been inside.
+found.wheel: The wheel. A pizza box you painted, then a board of lights run by nine people you've never met.
 found.host: The brown suit is gone. The tie is real gold thread now. The grin is the same grin.
-found.prize: The prize. In the basement, a pie, your own dinner. Later, a car, and nobody looks hungry.
+found.prize: The prize. A pie, your own dinner. Later, a car, and nobody looks hungry.
 found.light: A bare bulb, then an APPLAUSE sign, so nobody has to watch you to know when.
-found.audience: Five folding chairs, everybody leaning in. Then a whole country, and not one face you can make out.
+found.audience: Five folding chairs, leaning in. Then a whole country, and not one face.
 # Added to the audience line after The Pilot. {name} is its first contestant.
 found.audience.fan: Except one at the back, in her good cardigan. {name}. She's in both.
 same: That's the same in both.
@@ -1490,8 +1490,8 @@ end: Both tapes end together. In both, you wave and say, "See you next week!" On
 choose: Both tapes pop out. There's room in your pocket for one.
 keep.first: Take Episode 1
 keep.last: Take Episode 1000
-kept.first: You take the church basement. The label's in your own handwriting. The tape is lighter than you remember.
-kept.last: You take the thousandth show. It's heavier than it looks. You leave the basement in the machine.
+kept.first: You take the church basement. Your handwriting on the label. Lighter than you remember.
+kept.last: You take the thousandth show. Heavier than it looks. The basement stays in the machine.
 
 [machine]
 # Right after The Rerun: home that night, very high up and very quiet. The answering machine has
@@ -1585,7 +1585,7 @@ win: You walk into the swirl. The corridors fold away like a screensaver switchi
 # A small, tidy room behind the vault door. Three things to remember, then the mirror.
 kind: Story
 title: The Vault
-story: Both shards click in. The vault swings open on a small, tidy room that smells like cinnamon. Somebody lives here.
+story: Both shards click in. The vault swings open on a small, tidy room. Cinnamon. Somebody lives here.
 status: Tap around the room. Memories stirring: {n} of 3
 status.done: All three memories are stirring. The mirror waits under its sheet.
 tie: A spare gold tie on a hook, still in its dry-cleaning bag.
@@ -1612,7 +1612,7 @@ photo: Show five hundred: three people in coats, waving under the 500 sign. On t
 # The boy in the red coat, crouched behind the boxes (only if you tap his face).
 peek: The boy in the red coat is behind the gift boxes, shaking one by his ear. He sees you, puts it back, and is gone.
 mirror.wait: A tall mirror under a dust sheet. Not yet. Look around first.
-mirror: You pull the sheet away. The man in the mirror is thinner than you remember, see-through at the edges, like smoke.
+mirror: You pull the sheet away. The man in the mirror is thinner than you remember. See-through at the edges.
 # Added to the mirror line when that companion is with you.
 mirror.cat: The cat presses against your leg.
 mirror.pigeon: The pigeon coughs. "You look like you've seen a ghost."
@@ -1624,7 +1624,7 @@ planner: "The one who always had to win."
 bandit: "A showman. The grin stays on."
 guest.after: You say it out loud. It feels like setting down something heavy.
 planner.after: It comes back. Three boxes, two traps, set by you so nobody could win. You almost remember which is which.
-bandit.after: You straighten your tie. The show must go on, so you pull a lucky mitten out of your own pocket.
+bandit.after: You straighten your tie. The show must go on. There's a lucky mitten in your pocket.
 
 [flashback]
 # The memory behind the mirror: last Friendsmas, in four sepia pictures, one line each, one tap each.
@@ -1671,10 +1671,10 @@ win: There it is: a gold envelope marked GRAND PRIZE. Your money, at last.
 # let go. The story shows first, with the "fall" line for whoever fell; then "reach".
 kind: The test
 title: Both Hands
-story: The envelope is heavy. Heavier than money should be. Then the floor cracks open, down to the dark you woke up in.
-fall.cat: The cat goes over the edge and hangs on by its claws, yowling.
-fall.pigeon: The pigeon goes over the edge, flapping hard. He can't fly. Never could. That's why he took up cards.
-fall.boy: The boy in the red coat goes over and catches the edge. He doesn't call for help. He just looks at you.
+story: The envelope is heavy. Heavier than money should be. Then the floor cracks open, down to the dark.
+fall.cat: The cat goes over the edge. Claws. Yowling.
+fall.pigeon: The pigeon goes over, flapping hard. He can't fly. Never could. That's why he took up cards.
+fall.boy: The boy in the red coat goes over and catches the edge. He doesn't call out. He just looks at you.
 # What the picture shows, for screen readers: who is hanging on, and afterwards.
 picture.cat: The vault floor split open over a dark full of smoke. The alley cat hangs from the edge by its claws, and Regis stands over it holding the gold envelope
 picture.pigeon: The vault floor split open over a dark full of smoke. The pigeon hangs from the edge, and Regis stands over him holding the gold envelope
@@ -1688,15 +1688,15 @@ pull: Pull
 # After each one-handed try, in order (the last one repeats). Nobody falls.
 slip: You grab with your free hand. The other won't open. It's holding the envelope.
 slip: One hand isn't enough. They slip further.
-slip: One-handed again. The envelope weighs almost nothing now. You still can't put it down.
+slip: One-handed again. The envelope weighs nothing now. You still can't put it down.
 # Letting go, then pulling with both hands. "heave" is said after each pull but the last.
 dropped: You open your hand. The envelope falls into the dark and goes up in smoke. This time, it isn't you.
 heave: Both hands. You pull, and they come up a little.
 # Safe, by who it was. Then "after".
-saved.cat: Up comes the cat, all claws and outrage. It sits on your foot and won't look at you. From a cat, that's thank you.
+saved.cat: Up comes the cat, all claws and outrage. It sits on your foot. From a cat, that's thank you.
 saved.pigeon: Up comes the pigeon in a cloud of feathers. He straightens his hat. "We never speak of this."
-saved.boy: Up comes the boy. He dusts off his coat and smiles for the first time tonight. "You let go of it." Then he's gone.
-after: The crack closes. Your envelope lies by the door, flat and light, as if it fell the long way round.
+saved.boy: Up comes the boy. He smiles for the first time tonight. "You let go of it." Then he's gone.
+after: The crack closes. Your envelope lies by the door, flat and light.
 
 [greenroom]
 # Regis's dressing room, between the Stash and the Finale. In the mirror he has almost faded away.

@@ -2251,3 +2251,6 @@ After The Snowflake, The Pilot's first contestant isn't a stranger any more: "Ou
 ## Round 282: Dead Air becomes a Rothko
 The longer Regis says nothing, the more the studio gives way to a painting: a deep red ground, a field of warm orange-red floating over one of near-black, soft scumbled edges, the top one slowly breathing. He fades into it, a ghost in the colour. Say something and the studio snaps back. Hold the quiet to the break and the painting is all there is for a moment before the room returns through it.
 
+
+## Round 283: trims
+The truck, the bin, Both Hands, the vault, the Rerun and the jungle, cut down. "All empty. He isn't delivering. He's collecting." "Yesterday's paper: HOST STILL MISSING. It's you. They used the good picture." "A scratch ticket: JACKPOT, JACKPOT, lemon. So close."
