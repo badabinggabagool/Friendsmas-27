@@ -1840,6 +1840,8 @@ fall.boy: The boy in the red coat goes over and catches the edge. He doesn't cal
 picture.cat: The vault floor split open over a dark full of smoke. The alley cat hangs from the edge by its claws, and Regis stands over it holding the gold envelope
 picture.pigeon: The vault floor split open over a dark full of smoke. The pigeon hangs from the edge, and Regis stands over him holding the gold envelope
 picture.boy: The vault floor split open over a dark full of smoke. The boy in the red coat hangs from the edge, and Regis stands over him holding the gold envelope
+# Added once he has let the envelope go: the ceiling as the Sistine Chapel's Creation of Adam.
+picture.fresco: Overhead, for a moment, the ceiling is a fresco like Michelangelo's Creation of Adam: his arm in its purple sleeve reaching from one side, theirs from the other, a finger's width apart
 picture.after: The vault floor closed up again, with a seam where the crack was and a gold envelope lying by the door
 # The buttons.
 reach: Reach down

@@ -2400,3 +2400,6 @@ After the seating chart, the same night, Joy folds a sheet of paper in three for
 
 ## Round 324: the Exquisite Corpse, framed and credited
 The Retrospective hangs the exquisite corpse between the Matisse room and the comic, drawn again with the head you picked, framed as it was found on the tablecloth: "Exquisite Corpse. Pen, pencil and felt tip. Age thirty. Three artists, one subject." The credits add "Joy and Sky | the rest of you, from the neck down."
+
+## Round 325: Both Hands, on the Sistine ceiling
+The moment Regis lets the envelope fall and reaches with both hands, the vault's ceiling becomes, for a moment, a cracked fresco of Michelangelo's Creation of Adam: his arm coming in from the right in the purple sleeve, white cuff and gold cufflink, one finger out, and from the left whoever is hanging on, limp-wristed like Adam: the boy's small hand in its red sleeve, the cat's paw with one toe out, or the pigeon's longest feather. A finger's width apart; with the first pull, they touch, with a little light where they meet. rescueCreation() in index.html.
