@@ -2352,3 +2352,6 @@ The Void and the Snowman Bouncer, cut down, since they're the first words anyone
 
 ## Round 308: the Answering Machine, after Hopper
 The apartment was navy on navy. Now it's painted like Edward Hopper's night rooms: a green wall, one hanging lamp throwing a hard-edged wedge of yellow down the wall and floor, a cream window frame, and the lamp again in the black glass, repeated smaller and smaller out over the city, the way the ceiling lights repeat in the window of Automat. The tape lies on a dark runner so the waveforms still read. Messages, the boy in the glass, and the man turning round are unchanged.
+
+## Round 309: a print left in too long solarizes
+In the Darkroom, a print pulled too late used to be a red print under a black wash. Now it solarizes, the accident Lee Miller and Man Ray made famous when someone switched on the light mid-develop: it goes grey and silver, the snow and the white plates flip dark, the shadows stay, and the middle tones glow. Done with an SVG tone curve (feComponentTransfer), so it only shows properly in a real browser. New line: "Too long. It goes dark, then strange, every edge glowing silver. Man Ray would've kept it. You keep it."

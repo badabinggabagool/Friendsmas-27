@@ -6391,7 +6391,9 @@ function darkPhoto(n){
 const darkNest = (n, x, y, w, h, inner) => `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 52 34" preserveAspectRatio="none">${inner}</svg>`;
 function darkSvg(st){
   const P = DARK.print;
-  let s = svgRect(0, 0, 160, 100, '#170404');
+  let s = '<defs><filter id="dksolar" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer>'
+    + ['R', 'G', 'B'].map((c, i) => `<feFunc${c} type="table" tableValues="${['.03 .32 .86 .92 .36 .1', '.02 .3 .82 .88 .33 .08', '.03 .31 .84 .9 .37 .12'][i]}"/>`).join('') + '</feComponentTransfer></filter></defs>';
+  s += svgRect(0, 0, 160, 100, '#170404');
   for (let y = 4; y < 64; y += 8) s += svgRect(0, y, 160, 1, '#210707');   // bathroom tiles, barely there
   for (let y = 0, row = 0; y < 64; y += 8, row++) for (let x = row % 2 ? 4 : 0; x < 160; x += 8) s += svgRect(x, y, 1, 8, '#210707');
   // the safelight, and its red glow over everything
@@ -6410,7 +6412,9 @@ function darkSvg(st){
   st.hung.forEach((q, i) => {
     const x = 54 + i * 34, y = 19 + (i === 1 ? 1 : 0);
     s += svgRect(x + 1, y + 1, 26, 18, '#000', .35) + svgRect(x, y, 26, 18, DK.paper);
-    s += `<g opacity="${q === 'pale' ? .38 : 1}">${darkNest(i, x + 1, y + 1, 24, 16, darkPhoto(i))}</g>` + (q === 'dark' ? svgRect(x + 1, y + 1, 24, 16, DK.ink, .72) : '');
+    // left in too long, a print solarizes, the way Man Ray's and Lee Miller's did when somebody switched on the
+    // light: the shadows stay, the highlights flip dark, and every edge comes up silver
+    s += q === 'dark' ? `<g filter="url(#dksolar)">${svgRect(x + 1, y + 1, 24, 16, DK.paper)}${darkNest(i, x + 1, y + 1, 24, 16, darkPhoto(i))}</g>` : `<g opacity="${q === 'pale' ? .38 : 1}">${darkNest(i, x + 1, y + 1, 24, 16, darkPhoto(i))}</g>`;
     s += svgRect(x + 11, y - 3, 3, 5, '#8a2b22') + svgRect(x + 3, y + 18, 1, 2, DK.soft, .7) + svgRect(x + 19, y + 18, 1, 1, DK.soft, .7);   // a peg, and drips
   });
   // the timer on the wall: a luminous hand, and a red crayon mark where the print is ready

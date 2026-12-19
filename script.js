@@ -1629,7 +1629,7 @@ caption: The snowball fight. Cardboard you took one to the chest. Somebody taped
 caption: Last year. Cardboard you, in a party hat, with his own slice of pie.
 good: Sharp as the day it was taken.
 pale: Too soon. Faint as a ghost, but it's you.
-dark: Too long. Mostly shadow, but you'd know that grin anywhere.
+dark: Too long. It goes dark, then strange, every edge glowing silver. Man Ray would've kept it. You keep it.
 done: Three prints on the line, dripping.
 end: regis.thinks: They brought me anyway. Every year.
 picture: A bathroom turned darkroom under a red safelight: a print coming up in the developer tray, a timer with a crayon mark, DEVELOP ME in crayon on the mirror over Regis's faint reflection, and a line overhead for hanging prints
