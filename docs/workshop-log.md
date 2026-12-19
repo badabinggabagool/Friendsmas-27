@@ -2434,3 +2434,6 @@ Erik Satie wrote "furniture music": music meant to be ignored, like the furnitur
 
 ## Round 335: a nod to John Cage
 Dead Air was always a piece about silence. Hold the quiet to the break and, under "Fourteen seconds of dead air, your longest ever", a new line: "Not quite four minutes thirty-three. A start." (John Cage's silent piece runs 4'33".) Nothing changes if he filled the air.
+
+## Round 336: two more faces in the Finale's audience
+When you Ask the audience, the house lights now also find the Painter in the aisle, "sketching you from three sides at once" (after The Portrait), and Sky holding up a sign, "a drawing of your legs, mid-kick" (after The Exquisite Corpse).

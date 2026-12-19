@@ -2056,6 +2056,10 @@ audience.monty: In the last seat, Monty Silver doesn't vote. He watches your fac
 # Only if you let the quiet be in Dead Air.
 audience.kid: In the middle, a kid waves. This time you wave back.
 audience.bear: On the end, a stuffed bear. Front row, like always.
+# After The Portrait.
+audience.painter: In the aisle, the Painter sketches you from three sides at once.
+# After The Exquisite Corpse.
+audience.corpse: Sky holds up a sign: a drawing of your legs, mid-kick.
 audience.room: Room, shout your answer!
 # Phone a friend: one number, one call.
 phone: One number in your phone: Home. It rings twice.

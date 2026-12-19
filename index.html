@@ -11520,7 +11520,7 @@ GAMES.finale = (t, ui) => {
         + (S.items.includes('monkey') ? ' ' + words('finale.audience.monkey') : '')   // the jaguar remembers what you took from its jungle
         + ((S.pilot || []).length === 3 ? ' ' + words('finale.audience.pilot', { first: S.pilot[0].name, second: S.pilot[1].name, third: S.pilot[2].name })
           + (S.storm != null ? ' ' + words('finale.audience.hat', { first: S.pilot[0].name }) : '') : '')   // the first show's contestants, and the red hat from The Blizzard Show
-        + (S.warmup != null ? ' ' + words('finale.audience.monty') : '') + (S.deadair && S.deadair.best >= DEAD.need ? ' ' + words('finale.audience.kid') : '') + (S.shadows ? ' ' + words('finale.audience.bear') : '');   // Monty Silver from The Warm-Up, in the last seat
+        + (S.warmup != null ? ' ' + words('finale.audience.monty') : '') + (S.deadair && S.deadair.best >= DEAD.need ? ' ' + words('finale.audience.kid') : '') + (S.shadows ? ' ' + words('finale.audience.bear') : '') + (S.portrait ? ' ' + words('finale.audience.painter') : '') + (S.corpse ? ' ' + words('finale.audience.corpse') : '');   // Monty Silver from The Warm-Up, in the last seat
       const met = S.visited.includes('cave');   // the yeti only if the portal took Regis to the Ice Cave
       ask(words('finale.audience', { yeti: met ? words('finale.yeti.met') : words('finale.yeti.stranger'),
         goose: S.goose ? words('finale.goose.bit') : words('finale.goose.slept') }) + buddy, poll);   // and the goose, by whether Regis woke it in the shed
