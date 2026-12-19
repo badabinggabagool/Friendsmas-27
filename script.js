@@ -367,7 +367,7 @@ look.bills: You snatch a bill out of the air. Not real money: a grinning man in 
 look.king: Gold suit, gold teeth, a little gold monkey on his lapel. "Famous face," he calls. "Just the man I wanted."
 choice.king: Follow the man in the gold suit
 choice.drink: Have a drink with the dancer
-king: A gold room. "They call me the Jackpot King," he says, holding your hand too long. Something hits the back of your head. Lights out.
+king: A gold room. "They call me the Jackpot King," he says, holding your hand too long. Then something hits your head. Lights out.
 drink: She clinks your glass. "To game show hosts." The room tilts, slowly, then all at once. The last thing you see is her wink.
 
 [companions]
@@ -441,8 +441,8 @@ title: The Jaguar
 appear: A jaguar steps out of the leaves, the deadliest hunter in the jungle. Pet it, or leave it alone?
 pet: Pet it
 leave: Leave it alone
-petted: You pet the jaguar. It purrs like a truck engine and walks you to the waterfall, where a stone ring hums violet. You step through.
-left: You leave it alone. It stares, unblinking, as you back away, straight through the waterfall into a stone ring humming violet.
+petted: You pet the jaguar. It purrs like a truck and walks you to a stone ring humming violet. You step through.
+left: You leave it alone. It stares as you back through the waterfall, into a stone ring humming violet.
 
 [lake]
 # If you run: a lookout high above a lake, and the only way down.
@@ -499,7 +499,7 @@ took: You snap off one point to get at the shard. You eat the point. Nobody saw.
 # Behind the snowflake rune stone: a real place, so you leave with its star shard.
 title: The Ice Cave
 tease: The portal turns pale blue. Cold air pours out. Far away, something is snoring.
-look: Blue ice everywhere, and a fish frozen mid-swim, as surprised as you are. Down the tunnel, a yeti sleeps with a star shard for a night light.
+look: Blue ice, and a fish frozen mid-swim, as surprised as you are. Down the tunnel, a yeti sleeps with a star shard for a night light.
 # Tiptoeing over to borrow it: the button, the hint under it, and what happens if you move while
 # he's stirring (in turn, then round again). "took" is said once you have it.
 creep: Tiptoe
@@ -796,7 +796,7 @@ at.knobs: Two knobs. Nobody touches the channel during Ask a Hundred. That's a r
 # Tap the knobs a second time, then a third.
 at.knobs.again: Click. A man in a gold suit and a crown: "Jackpot King Moving and Storage!" Click. Back to Monty, fast. Nobody saw.
 at.knobs.done: A rule is a rule.
-at.drawing: Your drawing, half done: a man behind a desk, a long table of people looking at him. You haven't decided which one is you.
+at.drawing: Your drawing, half done: a man behind a desk, a long table of people. You haven't decided which one is you.
 
 [card]
 # Between Ask a Hundred and The Shadow Show: Regis at ten draws a card for the class party, in crayon.
@@ -1406,7 +1406,7 @@ picture.done: The same studio at the break: the camera's red light off, the audi
 # plays the next "late" line. The order of the lines is BLIZZ in index.html.
 kind: Read the prompter
 title: The Blizzard Show
-story: Show five hundred. A blizzard outside, three people in coats inside, and the loading door stuck open. Snow is icing over the teleprompter.
+story: Show five hundred. A blizzard, three people in coats, the loading door stuck open. Snow is icing over the teleprompter.
 start: Roll camera
 keys: Pick the word under the ice, or press 1 to 3.
 more: ...
@@ -1518,7 +1518,7 @@ trophy: The trophy! Best Host, five years running. You thanked everyone in the b
 fan: A light finds one person at the back, still clapping. {name}, from your first show. She came to all thousand. You never looked up.
 # After The Blizzard Show too, this comes after "fan".
 fan.storm: Even the blizzard. She was the one in the red hat.
-done: The board is clear. You won everything. You turn to tell somebody, and the stage is empty. Every prize was a night spent here instead.
+done: The board is clear. You won everything. You turn to tell somebody, and the stage is empty. Every prize cost a Friendsmas.
 
 [portrait]
 # Between The Big Board and The Rerun: the thousandth show, and a portrait for it, by a painter who
@@ -1701,7 +1701,7 @@ goose: Dead end. The guard goose is in the way. You decide not to argue.
 sign: Dead end. The sign is very clear about it.
 painting: A painting of you, gold tie, perfect hair, under studio lights. You don't remember sitting for it. Dead end.
 cruel: Dead end, one corridor away from the way out. Cruel.
-win: You walk into the swirl. The corridors fold away like a screensaver switching off, and you're at the vault with both shards.
+win: You walk into the swirl. The corridors fold away like a screensaver, and you're at the vault with both shards.
 
 [vault]
 # A small, tidy room behind the vault door. Three things to remember, then the mirror.
@@ -1763,7 +1763,7 @@ count: Memory {n} of {total}
 # The grand prize is in one of three gift boxes. The other two are snowball traps.
 kind: Pick a box
 title: The Stash
-story: Three gift boxes. One holds last Friendsmas's grand prize. You rigged the other two so nobody could win. You don't remember which.
+story: Three gift boxes. One holds last Friendsmas's grand prize. You rigged the other two. You don't remember which.
 green: Green
 blue: Blue
 plum: Plum
@@ -1826,7 +1826,7 @@ after: The crack closes. Your envelope lies by the door, flat and light.
 # "step1" and "step2" come in as he fills in, and "done" when he's all there.
 kind: Makeup
 title: The Green Room
-story: Your dressing room. The man in the mirror is barely there, and he has his back to you. On the glass, in red crayon: YOU'RE ON IN FIVE. THEY WILL WANT TO SEE YOU.
+story: Your dressing room. In the mirror, a man with his back to you. On the glass, in red crayon: YOU'RE ON IN FIVE. THEY'LL WANT TO SEE YOU.
 powder: Powder
 keys: Rub the puff over your reflection, or press Powder.
 step1: Some hair. The back of your own head. He won't turn round.
@@ -1917,7 +1917,7 @@ first: It flips, and so do the two beside it. Whoever wired this was in a hurry.
 lit: {n} lights on, out of nine.
 lit.one: One light on, out of nine.
 hint: There's a note taped to the board, in red crayon: TRY {n}.
-done: The last light comes on, all the way to the podium. Last Friendsmas the lights went out on you. This time you turned them on.
+done: The last light comes on. Last Friendsmas the lights went out on you. This time you turned them on.
 clean: You didn't waste a single flip.
 picture: The dark wings of a studio: Regis by the edge of a red curtain at an old lighting board, and a row of nine stage lights over an empty podium, {n} of them on
 picture.done: The wings of a studio: Regis by a red curtain at an old lighting board, and all nine stage lights on, lighting a path to the podium

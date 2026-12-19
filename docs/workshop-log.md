@@ -2355,3 +2355,6 @@ The apartment was navy on navy. Now it's painted like Edward Hopper's night room
 
 ## Round 309: a print left in too long solarizes
 In the Darkroom, a print pulled too late used to be a red print under a black wash. Now it solarizes, the accident Lee Miller and Man Ray made famous when someone switched on the light mid-develop: it goes grey and silver, the snow and the white plates flip dark, the shadows stay, and the middle tones glow. Done with an SVG tone curve (feComponentTransfer), so it only shows properly in a real browser. New line: "Too long. It goes dark, then strange, every edge glowing silver. Man Ray would've kept it. You keep it."
+
+## Round 310: trims, longest lines
+Eleven of the longest lines left, shortened: the Green Room, the cave, the Big Board ("Every prize cost a Friendsmas."), the Wings, the blizzard, the survey drawing, the maze, both jaguar endings, the stash, the Jackpot King.
