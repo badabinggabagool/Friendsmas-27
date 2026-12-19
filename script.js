@@ -2128,6 +2128,8 @@ star: A pair of big hands | holding you up
 porch: Whoever kept the porch light on | one of the friends
 # Only after Still Life ([still]), if the lemon went on the table.
 lemon: A lemon | half-peeled, as is tradition
+# Only after The Portrait ([portrait]).
+painter: The Painter | who only paints in Cubism
 mirror: Your reflection | as the first contestant
 tie: One gold tie | as itself, every night for thirty years
 bells: The church bell choir | and the kid with two bells
@@ -2216,6 +2218,7 @@ album.now: This year
 album.card: Card art by you, age ten
 album.flake: Snowflake by you, age seven
 album.still: Still Life, oil on kitchen table
+album.portrait: Portrait of the host, show 1000
 # The curtain call near the end: tonight's cast in a row, bowing in turn.
 bow: Curtain call
 bow.picture: The snowman, the goose, whoever came along, Regis, Joy and the boy in the red coat in a row between red curtains, bowing one after another

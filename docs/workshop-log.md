@@ -2275,3 +2275,6 @@ The Frozen Pond is now drawn like a Hiroshige snow print: the sky shaded down fr
 ## Round 288: new room, The Portrait
 The thousandth show, and the network has hired a painter for Regis's portrait. She only paints in Cubism. Tap a part of his face (hair, each eye, nose, mouth, tie) to turn it: from the front, from the side, or broken into a shape. Flat planes, black lines, a scrap of newspaper glued on (SHOW 1000), a microphone in pieces where a Cubist would put a guitar. "Good. Now the other side of you." Unveil it any time: all from the front, "It looks exactly like you. Nobody looks twice." Four or more from the side, "You, from every side at once. The first one that looks like you." Between The Big Board and The Rerun.
 
+
+## Round 289: the portrait in the credits
+The Cubist portrait you sat for goes in the credits' album, framed ("Portrait of the host, show 1000"), and the cast list thanks "The Painter | who only paints in Cubism".

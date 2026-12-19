@@ -1386,7 +1386,8 @@ function creditsAlbum(){   // after The Darkroom: the three prints from the line
   let card = S.card ? `<figure style="--r:-2deg"><svg viewBox="0 0 52 36" shape-rendering="crispEdges" role="img" aria-label="${esc(words('credits.album.card'))}">${svgRect(0, 0, 52, 36, '#c8323f') + svgRect(1.5, 1.5, 49, 33, CARD.paper) + cardArt(S.card, 2, 2, 2)}</svg><figcaption>${words('credits.album.card')}</figcaption></figure>` : '';
   const flake = S.flake && S.flake.length ? `<figure style="--r:2deg"><svg viewBox="-1.25 -1.25 2.5 2.5" role="img" aria-label="${esc(words('credits.album.flake'))}"><rect x="-1.25" y="-1.25" width="2.5" height="2.5" fill="${FLAKE.ink.black}"/>${flakeDefs(S.flake, 'cf')}${flakeOpen('cf', 1)}</svg><figcaption>${words('credits.album.flake')}</figcaption></figure>` : '';   // after The Snowflake
   const life = S.still ? `<figure style="--r:-1.5deg"><svg viewBox="0 0 160 100" role="img" aria-label="${esc(words('credits.album.still'))}">${stillDefs() + stillScene(S.still, true) + stillFrame()}</svg><figcaption>${words('credits.album.still')}</figcaption></figure>` : '';   // after Still Life
-  card += flake + life;
+  const face = S.portrait ? `<figure style="--r:1deg">${cubeSvg(S.portrait, -1, true).replace('class="room cubepic"', 'class="cubepic"').replace(/aria-label="[^"]*"/, `aria-label="${esc(words('credits.album.portrait'))}"`)}<figcaption>${words('credits.album.portrait')}</figcaption></figure>` : '';   // after The Portrait
+  card += flake + face + life;
   if (S.darkroom == null) return card ? `<p class="eyebrow">${words('credits.album')}</p><div class="album">${card}</div>` : '';
   const tilt = ['-3deg', '2deg', '-1.5deg', '2.5deg'];
   const how = S.darkPrints || [];
@@ -1475,7 +1476,8 @@ function screenCredits(){
     .concat(S.deadair && S.deadair.best >= DEAD.need ? [words('credits.kid')] : [])   // the kid who waved, in Dead Air, if you let the quiet be
     .concat(S.storm != null ? [words('credits.coats')] : [])   // the front row at The Blizzard Show
     .concat(S.porch != null ? [words('credits.porch')] : [])   // after The Porch Light
-    .concat((S.still || []).includes('lemon') ? [words('credits.lemon')] : [])   // after Still Life, if the lemon went on the table
+    .concat((S.still || []).includes('lemon') ? [words('credits.lemon')] : [])
+    .concat(S.portrait ? [words('credits.painter')] : [])   // after The Portrait   // after Still Life, if the lemon went on the table
     .concat(S.knot != null ? [words('credits.tie')] : []);   // after The Knot
   // the bloopers: tonight's mistakes, kept for the end of the roll
   const wrongSigns = S.warmup == null ? 0 : wordList('warmup.line').length - S.warmup;
@@ -4443,7 +4445,8 @@ GAMES.still = (t, ui) => {
    painted from the front, from the side or broken into a shape: tap it (or pick it with the arrows and
    press Space) to turn it. Unveil when you like. The more of him from the side, the more like him it
    looks. Drawn in flat, faceted planes with black lines and a scrap of newspaper stuck on, the way the
-   Cubists did. S.cubist counts the parts not painted from the front. window.cubeDebug for the checks. --- */
+   Cubists did. S.cubist counts the parts not painted from the front, and S.portrait keeps the face for the credits'
+   album. window.cubeDebug for the checks. --- */
 const CUBE = { parts: ['hair', 'eyeL', 'eyeR', 'nose', 'mouth', 'tie'], views: 3, some: 1, all: 4,
   ink: { k: '#17140f', ochre: '#c98a3a', sand: '#e2c48a', brown: '#7a4a26', grey: '#8a8a82', slate: '#4a5a6a', blue: '#3a5a8a', cream: '#efe4c8', purple: '#6a3a7a', gold: '#e8b830', paper: '#e8e0c8', red: '#b83a2a' } };
 function cubeBack(){
@@ -4532,7 +4535,7 @@ GAMES.cubist = (t, ui) => {
   const unveil = () => {
     if (st.done) return;
     st.done = true;
-    const side = st.view.filter(v => v).length; S.cubist = side;
+    const side = st.view.filter(v => v).length; S.cubist = side; S.portrait = st.view.slice();
     if (!snd) snd = cubeSound();
     if (snd) snd.unveil();
     draw();
