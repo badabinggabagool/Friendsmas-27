@@ -2298,3 +2298,8 @@ After The Mobile, The Seating Chart's ending adds a thought: "Everything balance
 
 ## Round 294: the Warm-Up's signs as posters
 At nineteen Regis's job is to tell four hundred people what to feel, so each sign he holds up now swings in over the picture as a Constructivist poster, the kind made to move a crowd: APPLAUSE on a red wedge through a black circle with two clapping hands, LAUGH under a huge black grin, AWW beneath a geometric heart, QUIET with a black bar across a red circle. Flat red, black and cream, the words on a slant.
+
+
+## Round 295: the Big Board goes Warhol
+When the thousandth show's board is clear, the twelve prizes turn into a wall of silkscreens: each one printed on a flat pop colour (hot pink, lime, orange, turquoise, lemon, violet) with the black screen a little off register. The last column has already gone grey and faded, like the right half of a Marilyn diptych. Then: "Every prize was a night spent here instead."
+
