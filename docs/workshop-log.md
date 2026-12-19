@@ -2467,3 +2467,6 @@ On the jaguar line the Commercial Break cuts to a testimonial: one big Roy Licht
 
 ## Round 346: Bruegel's skaters behind the bouncer
 Out on the far pond behind the snowman, a few tiny skaters now, the way Bruegel fills the ice behind his Hunters in the Snow: a pair holding hands, one leaning into a turn, one down, a small one being towed. Two crows on the pine tops, one crossing the sky. Nobody mentions them. The alt text does.
+
+## Round 347: trims
+Six more on-screen lines cut down: the warm-up joke, the King's jaguar line, the Big Board, the portal room and the Playroom openings, and Monty's sign-off in the living room.

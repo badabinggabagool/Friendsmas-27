@@ -460,7 +460,7 @@ story: The trees open onto a cliff. Far below, a still lake, and a stone ring gl
 # Three places are real and each gives a star shard. The other three are dead ends.
 kind: Portal
 title: The Portal Room
-story: You land in the portal room, dripping. Each rune stone sends the ring somewhere else. The vault on the far wall needs two star shards.
+story: The portal room, dripping. Each rune stone sends the ring somewhere else. The vault wants two star shards.
 fog: The ring hums but shows only fog. Tap a rune stone to tune it.
 # The boy in the red coat, peeking around the ring (only if you tap his face).
 peek: A small face in a red coat leans out from behind the stone ring. "Keep going," he whispers. Then the fog takes him.
@@ -639,7 +639,7 @@ story: A TV you didn't notice flickers on. "We'll be right back after these mess
 more: ...
 ad: king: Hi there! I'm the Jackpot King.
 ad: king: At Jackpot King Moving and Storage, we move anything. Pianos. Safes. Grown men in gold ties. No questions asked.
-ad: king: And if you've seen this golden monkey statue, give me a call. There's a reward. There's also a jaguar. Don't ask about the jaguar.
+ad: king: Seen this golden monkey? Call me. There's a reward. There's also a jaguar. Don't ask about the jaguar.
 ad: king: Jackpot King Moving and Storage. We'll find you.
 # On the third "ad" line the ad cuts to a testimonial, a comic-book panel. "panel.balloon" is her
 # speech balloon; | starts a new line in it. Keep it short and in capitals.
@@ -684,7 +684,7 @@ picture.done: The same mobile, hanging level and slowly turning, its shadow turn
 # childhood flashback: somebody tells him to be nice, and grown-up Regis looks back on it.
 kind: Castle battle
 title: The Playroom
-story: You're small again, in a clip-on gold tie. Two block castles face off across the rug, a kid in a paper crown behind the far one.
+story: Small again, clip-on gold tie. Two block castles across the rug. Behind the far one, a kid in a paper crown.
 first: Your shot: knock the kid's treasure chest over, or off its red square.
 again: Your shot.
 keys: Aim with the arrow keys or W A S D. Hold Space, then let go to fire.
@@ -796,7 +796,7 @@ wrong.money: A big red X. The audience goes "ooh." You decide the hundred people
 clear: The whole board, and you got every one. Both arms in the air.
 out: Three strikes. Monty turns the rest of the board over himself.
 score: {n} points. Nobody's keeping score but you.
-signoff: You stand up, hold your hairbrush like a microphone, and say his sign-off with him: "Drive home safe, and be kind to somebody."
+signoff: You stand, hairbrush for a microphone, and say it with him: "Drive home safe, and be kind to somebody."
 picture: A living room at night. A kid in striped pajamas sits on the carpet much too close to a wooden TV set, where Monty Silver stands beside a board of five answers. A crayon drawing lies beside him
 picture.done: A living room at night. A kid in striped pajamas stands in front of a wooden TV set, holding up a hairbrush like a microphone. A crayon drawing lies on the carpet
 # A look around the living room: tap the lamp, the picture, the TV's knobs or the drawing (SURVEY.hots
@@ -1080,7 +1080,7 @@ sign: Quiet
 keys: Hold up a sign: tap it, or press 1 to 4.
 line: monty: Good evening, and welcome to the show!
 cue: applause
-line: monty: My wife says I should get a real job. I said, honey, I ask questions for a living. She said, then ask yourself why you're still here.
+line: monty: My wife says get a real job. I said, honey, I ask questions for a living. She said, then ask yourself why you're still here.
 cue: laugh
 line: monty: Our first contestant drove nine hours with her grandmother. Grandma turns ninety-one today.
 cue: aww
@@ -1542,7 +1542,7 @@ picture.done: The same studio after the show, the camera's red light off and the
 # its line and then "done". The prize pictures and the order of things are in MATCH in index.html.
 kind: Match
 title: The Big Board
-story: Your thousandth show, the whole country watching. Behind you, the Big Board: twelve tiles, six prizes. Match them all and they're yours.
+story: Your thousandth show. The whole country's watching. The Big Board: twelve tiles, six prizes. Match them all.
 keys: Turn over two tiles at a time and find the pairs.
 # The tiles, for screen readers: {n} is the tile's number. Then each prize's name, once it shows.
 tile: Tile {n}
