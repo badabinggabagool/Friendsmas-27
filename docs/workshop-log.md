@@ -2291,3 +2291,7 @@ Shorter lines at the office party, the waiting room, the commercial break, the T
 ## Round 292: new room, The Mobile
 The earliest memory in the game: Regis at one, Christmas, and the mobile over his crib hangs crooked. It's a Calder: black wire, a red disc, a yellow paddle, a blue moon, their shadows on the wall. Two wires, each hanging from a knot you can slide (arrows, buttons, or drag the wire). Each wire swings and settles by the weights on it, so it's a real balance puzzle. "Heavy things want the knot closer." Level them both and it turns, slow, with a music box, and from the doorway: "Look at him. Balancing everything already." Between the commercial break and The Playroom.
 
+
+## Round 293: still balancing
+After The Mobile, The Seating Chart's ending adds a thought: "Everything balanced. Everyone but me." The baby who balanced the mobile grew up to balance a whole table, and left himself off it.
+

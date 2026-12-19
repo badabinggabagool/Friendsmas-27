@@ -3517,6 +3517,7 @@ GAMES.seating = (t, ui) => {
       done = true; S.seating = swaps; draw();
       if (snd) snd.done(); buzz([20, 60, 20]);
       const keep = cleanup; cleanup = null; ui.finish(words('seating.done')); cleanup = keep;   // the chord rings on under Continue
+      if (S.mobile != null) sayMore($('#dialog'), words('seating.done.mobile'));   // after The Mobile: he has been balancing things since the crib
       return;
     }
     if (snd){ if (n < before) snd.glad(); else snd.grumble(); }

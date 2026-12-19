@@ -1325,6 +1325,8 @@ host: Your name isn't on the chart. You're the host. Somebody has to carry the g
 left: {n} still unhappy.
 left.one: One still unhappy.
 done: Everybody's happy. Seven chairs. You count them twice. Hosts stand. You made that rule up too.
+# After The Mobile ([mobile]), under "done".
+done.mobile: regis.thinks: Everything balanced. Everyone but me.
 picture: A dining room set for Christmas: seven friends behind a long table with a turkey and two candles, a window at one end, a kitchen door at the other, and Regis standing at the window end with a clipboard
 picture.done: The same table, the candles lit and every friend smiling, and Regis standing at the end with the gravy, the only one without a chair
 
