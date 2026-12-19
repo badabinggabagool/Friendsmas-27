@@ -202,7 +202,7 @@ input::placeholder{color:#7482b8}
 .roombox{place-self:stretch;container-type:size;display:grid;place-items:center;min-height:7rem}
 @supports (width:1cqw){.roomwrap{width:min(100cqw - 8px,(100cqh - 8px)*1.6,32rem);max-width:none}}
 .room{display:block;width:100%;height:auto}
-.darothko.is-fading{transition:opacity 3s ease}.vgstar{animation:vgstar 3.2s ease-in-out infinite}@keyframes vgstar{50%{opacity:.7}}@media (prefers-reduced-motion:reduce){.vgstar{animation:none}}.rkbreathe{animation:rkbreathe 7s ease-in-out infinite}@keyframes rkbreathe{50%{opacity:.55}}
+.darothko.is-fading{transition:opacity 3s ease}.cposter{animation:cposter .45s cubic-bezier(.2,1.4,.4,1) both;transform-box:view-box;transform-origin:0 0}@keyframes cposter{from{transform:translate(-40px,-20px) rotate(-14deg);opacity:0}}@media (prefers-reduced-motion:reduce){.cposter{animation:none}}.vgstar{animation:vgstar 3.2s ease-in-out infinite}@keyframes vgstar{50%{opacity:.7}}@media (prefers-reduced-motion:reduce){.vgstar{animation:none}}.rkbreathe{animation:rkbreathe 7s ease-in-out infinite}@keyframes rkbreathe{50%{opacity:.55}}
 @media (prefers-reduced-motion:reduce){.rkbreathe{animation:none}}
 .swirl{animation:pulse 1.4s steps(2) infinite}
 .hot{position:absolute;background:transparent;border:0;padding:0;cursor:pointer}
@@ -2992,6 +2992,19 @@ GAMES.mixtape = (t, ui) => {
    lines. S.warmup keeps how many were right. --- */
 const WARMUP = { signs: ['applause', 'laugh', 'aww', 'quiet'], great: 5, ok: 3 };
 const MONTY_PAL = Object.assign({}, HOST_PAL, { h: '#c9cfdf', H: '#f3efe2', u: '#2e3a66', U: '#1f2850', l: '#46568f', y: '#c9cfdf', p: '#1b1e33' });   // silver hair, a navy suit, a silver tie
+/* Each sign as the room takes it in: a Constructivist poster, the kind made to tell a crowd what to
+   feel, with a red wedge, a black circle and the word on a slant. It swings in over the picture when
+   Regis holds the sign up. The words are the sign's own (warmup.sign), in capitals. */
+function warmupPoster(sign){
+  const R = '#d4251c', B = '#141414', C = '#efe6d0', word = esc(wordAt('warmup.sign', WARMUP.signs.indexOf(sign)).toUpperCase());
+  const type = (x, y, size, rot, fill, text) => `<text x="${x}" y="${y}" transform="rotate(${rot} ${x} ${y})" font-family="Impact, 'Arial Black', 'Helvetica Neue', sans-serif" font-weight="900" font-size="${size}" letter-spacing="-.2" fill="${fill}">${text}</text>`;
+  let art = `<rect x="0" y="0" width="64" height="52" fill="${C}"/>`;
+  if (sign === 'applause') art += `<circle cx="44" cy="20" r="15" fill="${B}"/><polygon points="0,52 0,40 52,10 58,16" fill="${R}"/><rect x="37" y="12" width="5" height="17" rx="2" fill="${C}" transform="rotate(18 40 20)"/><rect x="46" y="12" width="5" height="17" rx="2" fill="${C}" transform="rotate(-18 48 20)"/>` + type(4, 48, 11, -14, B, word);
+  else if (sign === 'laugh') art += `<path d="M10,8 L56,8 L56,14 Q33,44 10,14 Z" fill="${B}"/>${[16, 24, 32, 40, 48].map(x => `<rect x="${x}" y="8" width="4" height="7" fill="${C}"/>`).join('')}<polygon points="0,52 64,22 64,52" fill="${R}"/>` + type(22, 50, 11, -24, C, word);
+  else if (sign === 'aww') art += `<circle cx="26" cy="22" r="10" fill="${R}"/><circle cx="40" cy="22" r="10" fill="${R}"/><polygon points="16.6,26 49.4,26 33,44" fill="${R}"/><rect x="0" y="42" width="64" height="10" fill="${B}"/>` + type(22, 50.4, 8.4, 0, C, word);
+  else art += `<circle cx="32" cy="28" r="16" fill="${R}"/><rect x="29" y="4" width="6" height="44" fill="${B}"/><rect x="0" y="0" width="10" height="52" fill="${B}"/>` + type(48, 50, 10, -90, B, word);
+  return `<g class="cposter" shape-rendering="geometricPrecision"><g transform="translate(6 4) rotate(-6 32 26)"><rect x="1.4" y="1.4" width="64" height="52" fill="#000" opacity=".45"/>${art}<rect width="64" height="52" fill="none" stroke="${B}" stroke-width=".8"/></g></g>`;
+}
 function warmupSvg(st){
   const sign = st.sign, react = st.react;
   let s = svgRect(0, 0, 160, 100, '#100c20') + svgRect(0, 0, 160, 58, '#1a1433');
@@ -3040,6 +3053,7 @@ function warmupSvg(st){
     s += svgRect(116, 72, 12, 16, K) + svgRect(114, 73, 2, 11, K) + svgRect(128, 73, 2, 11, K) + svgRect(117, 88, 4, 10, '#2e2650') + svgRect(123, 88, 4, 10, '#2e2650');
     s += svgRect(128, 76, 10, 8, '#f3efe2') + svgRect(128, 78, 10, 1, '#c9cfdf') + svgRect(128, 81, 10, 1, '#c9cfdf');   // the signs, under her arm
   } else s += svgRect(140, 88, 18, 10, '#f3efe2') + svgRect(140, 90, 18, 1, '#c9cfdf');   // the stack of signs on his knees
+  if (sign && react) s += warmupPoster(sign);   // the sign, as the room sees it: a poster telling four hundred people what to feel
   return svgScene(`Monty Silver's game show, from the side: a silver-haired host at his desk under a spotlight, the audience on the bleachers, and Regis at nineteen crouched in the corner${sign ? `, holding up a sign that says ${sign.toUpperCase()}` : st.manager ? ', and the floor manager in a headset beside him with the signs under her arm' : ' with a stack of signs'}`, s);
 }
 function warmupSound(){   // Monty Silver's studio from just out of shot: the lights humming, Monty's warm old-pro voice as blips, and

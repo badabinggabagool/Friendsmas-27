@@ -2295,3 +2295,6 @@ The earliest memory in the game: Regis at one, Christmas, and the mobile over hi
 ## Round 293: still balancing
 After The Mobile, The Seating Chart's ending adds a thought: "Everything balanced. Everyone but me." The baby who balanced the mobile grew up to balance a whole table, and left himself off it.
 
+
+## Round 294: the Warm-Up's signs as posters
+At nineteen Regis's job is to tell four hundred people what to feel, so each sign he holds up now swings in over the picture as a Constructivist poster, the kind made to move a crowd: APPLAUSE on a red wedge through a black circle with two clapping hands, LAUGH under a huge black grin, AWW beneath a geometric heart, QUIET with a black bar across a red circle. Flat red, black and cream, the words on a slant.
