@@ -641,6 +641,11 @@ ad: king: Hi there! I'm the Jackpot King.
 ad: king: At Jackpot King Moving and Storage, we move anything. Pianos. Safes. Grown men in gold ties. No questions asked.
 ad: king: And if you've seen this golden monkey statue, give me a call. There's a reward. There's also a jaguar. Don't ask about the jaguar.
 ad: king: Jackpot King Moving and Storage. We'll find you.
+# On the third "ad" line the ad cuts to a testimonial, a comic-book panel. "panel.balloon" is her
+# speech balloon; | starts a new line in it. Keep it short and in capitals.
+panel.caption: SATISFIED CUSTOMER
+panel.balloon: I DIDN'T ASK | ABOUT THE | JAGUAR.
+panel.picture: A comic-book panel in red dots on yellow: a woman with blue hair and a single tear says, in a speech balloon, I didn't ask about the jaguar
 # Only if the golden monkey statue is in your bag: just before the last "ad" line.
 monkey: regis.thinks: It's in my bag. It's right here in my bag.
 end: The screen goes gold, then black, and the TV clicks off. Somewhere behind you, a door creaks open.

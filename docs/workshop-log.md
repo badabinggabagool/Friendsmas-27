@@ -2461,3 +2461,6 @@ The thin-ice ending was just a dark rectangle. Now the ice round the hole goes i
 
 ## Round 344: the Rerun, after Nam June Paik
 When you find the last difference, the two TVs stop being two. The picture becomes a wall of sets stacked to the ceiling, every show in between: each tube a different colour, each one the same grin, Episode 1 bottom left, 1000 top right, and a pink neon line wandering up through all of them (it reads a bit like a ratings chart, which is the joke). Then the tapes pop out as before. New alt text: rerun.picture.wall.
+
+## Round 345: a satisfied customer, after Lichtenstein
+On the jaguar line the Commercial Break cuts to a testimonial: one big Roy Lichtenstein panel, yellow sky in red Ben-Day dots, a woman with blue hair, dotted skin and one perfect tear. Caption: SATISFIED CUSTOMER. Balloon: I DIDN'T ASK ABOUT THE JAGUAR. The next line cuts back to the King. The skip button keeps working through it. Words in [commercial] panel.*.

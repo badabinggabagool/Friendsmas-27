@@ -2446,6 +2446,38 @@ const KING = [
   '...skwwwwks...', '....ssssss....', '....SwrrwS....', '..yyywrrwyyy..', '.yyyywrrwyyyy.', '.yyyyYrrYyyyy.',
   '.yyyyyrryyyy.s', '.yy.yyyyyy.yss', '.yy.yyyyyy.yss', '.ss.yyyyyy....', '....yyyyyy....', '....yyy.yyy...',
   '....yyy.yyy...', '....yyy.yyy...', '....kkk.kkk...'];
+/* The testimonial: on the jaguar line the ad cuts to a satisfied customer, one big comic-book panel in the
+   style of Roy Lichtenstein. Yellow sky in red Ben-Day dots, a woman with blue hair and one perfect tear,
+   skin printed in dots, a black-edged balloon. Nobody asked about the jaguar. She didn't either. */
+function commercialPanel(){
+  const INK = '#111', BLUE = '#2a5bd7', dots = (x0, y0, x1, y1, step, r, fill) => {
+    let d = ''; for (let y = y0, row = 0; y < y1; y += step * .87, row++) for (let x = x0 + (row % 2) * step / 2; x < x1; x += step) d += `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${r}"/>`;
+    return `<g fill="${fill}">${d}</g>`; };
+  const face = 'M96,28 C104,21 128,21 134,33 C140,47 138,66 128,78 C120,88 104,90 98,82 C92,72 90,48 96,28 Z', neck = 'M104,84 L101,100 L133,100 L126,80 Z';
+  let s = `<g shape-rendering="geometricPrecision" stroke-linejoin="round">`;
+  s += `<rect width="160" height="100" fill="#ffe14d"/>` + dots(0, 0, 160, 100, 3, .7, '#f25a4a');
+  // her hair, a single blue wave, and the shoulder of a red dress
+  s += `<path d="M84,14 C98,0 142,0 153,20 C160,40 154,70 160,100 L104,100 C114,86 96,72 91,58 C86,44 80,28 84,14 Z" fill="${BLUE}" stroke="${INK}" stroke-width="1.4"/>`;
+  s += `<path d="M112,94 C124,90 140,92 160,96 L160,100 L108,100 Z" fill="#d8232a" stroke="${INK}" stroke-width="1.2"/>`;
+  s += `<defs><clipPath id="adskin"><path d="${face}"/><path d="${neck}"/></clipPath></defs>`;
+  s += `<path d="${neck}" fill="#fff4ec" stroke="${INK}" stroke-width="1.2"/><path d="${face}" fill="#fff4ec" stroke="${INK}" stroke-width="1.4"/>`;
+  s += `<g clip-path="url(#adskin)">${dots(88, 18, 142, 100, 2.2, .5, '#f0907e')}</g>`;
+  s += `<path d="M92,32 C99,13 133,11 141,31 C130,23 112,23 99,36 Z" fill="${BLUE}" stroke="${INK}" stroke-width="1.2"/>`;   // the fringe
+  s += `<g fill="none" stroke="${INK}" stroke-width=".8" stroke-linecap="round"><path d="M100,20 C112,12 128,13 136,22"/><path d="M146,30 C151,50 148,72 152,92"/><path d="M90,44 C92,54 96,62 100,70"/></g>`;
+  // eyes down, one brow raised, a nose and a red mouth, mid-word
+  s += `<g fill="none" stroke="${INK}" stroke-width="1.3" stroke-linecap="round"><path d="M103,42 Q110,38.5 117,41.5"/><path d="M104,49 Q110,53 116,49"/><path d="M106,51.5 L105,54"/><path d="M109,52.5 L108.6,55.2"/><path d="M112,52.3 L112.4,55"/><path d="M124,54 Q128,61 123,62.5"/><path d="M127,44 Q131,46 133,49"/></g>`;
+  s += `<path d="M111,71 Q118,67.5 125,70.5 Q119,75.5 111,71 Z" fill="#d8232a" stroke="${INK}" stroke-width=".9"/>`;
+  // the tear
+  s += `<path d="M113,56 C115.5,60 118,62.5 116.5,65.5 C115,68 111,67 111.5,63.5 C111.8,61 112.6,59 113,56 Z" fill="#ffffff" stroke="${BLUE}" stroke-width=".9"/><path d="M113,62 C112.8,63.5 113.2,64.8 114.2,65.2" fill="none" stroke="${BLUE}" stroke-width=".6"/>`;
+  // the caption box and the balloon
+  s += `<rect x="4" y="4" width="62" height="12" fill="#fff7c2" stroke="${INK}" stroke-width="1.1"/>`;
+  s += `<path d="M10,24 C8,20 12,18 18,18 L64,18 C70,18 73,21 72,26 L71,54 C71,59 68,61 62,61 L88,70 L56,61 L16,61 C10,61 7,58 8,53 Z" fill="#ffffff" stroke="${INK}" stroke-width="1.3"/>`;
+  const ad = t => `font-family:'Arial Black','Helvetica Neue',Arial,sans-serif;font-weight:900;letter-spacing:.2px`;
+  s += `<text x="35" y="12.6" text-anchor="middle" font-size="5.2" fill="${INK}" style="${ad()}">${words('commercial.panel.caption')}</text>`;
+  words('commercial.panel.balloon').split('|').forEach((l, i, all) => { s += `<text x="40" y="${41 - (all.length - 1) * 4.6 + i * 9.2}" text-anchor="middle" font-size="8" fill="${INK}" style="${ad()}">${l.trim()}</text>`; });
+  s += `<rect x="1" y="1" width="158" height="98" fill="none" stroke="${INK}" stroke-width="2.2"/></g>`;
+  return svgScene(words('commercial.panel.picture'), s);
+}
 function commercialSvg(){
   let s = '';
   for (let x = 0; x < 160; x += 8) s += svgRect(x, 0, 8, 100, (x / 8) % 2 ? '#ffcf4a' : '#ffdc73');   // loud gold stripes
@@ -2539,6 +2571,8 @@ GAMES.commercial = (t, ui) => {
   const dodges = wordList('commercial.dodge');
   const spots = ['br', 'tl', 'tr', 'bl'];
   let said = 0, dodged = 0, left = COMMERCIAL.skipAfter;
+  const jaguar = wordList('commercial.ad')[2];   // the third line, the one about the jaguar
+  let panel = false;
   const snd = commercialSound();                     // the press that brought you here starts it
   if (snd) cleanup = () => snd.close();
   const ending = text => { const keep = cleanup; cleanup = null; ui.finish(text); cleanup = keep; };   // the tail of the sound plays under Continue
@@ -2564,6 +2598,10 @@ GAMES.commercial = (t, ui) => {
   const next = () => {
     if (said > lines.length){ skip.remove(); if (snd) snd.end(); return ending(words('commercial.end')); }
     ui.say(said ? lines[said - 1] : t.story);
+    // the jaguar line cuts to the testimonial, and the next line cuts back to the King
+    const swap = svg => { const old = $('.roomwrap svg'); if (old) old.outerHTML = svg; };
+    if (said && lines[said - 1] === jaguar){ swap(commercialPanel()); panel = true; }
+    else if (panel){ swap(commercialSvg()); panel = false; }
     if (snd && said && /^king:/.test(lines[said - 1])) snd.line(lines[said - 1]);   // only his lines get his voice
     said++;
     ui.controls(`<button class="btn" id="more">${words('commercial.more')}</button>`);
