@@ -167,6 +167,8 @@ memory: regis.thinks: And then smoke. Just smoke, and the dark.
 # After about 30 seconds: the wisps slow down and drift in closer.
 help: The smoke slows down, like it wants to be caught.
 more: ...
+# After the last one, the picture becomes a wall of every show in between, for screen readers.
+picture.wall: A wall of old TVs stacked to the ceiling, every one a different colour and every one the same grin, a pink neon line running through them from Episode 1 to Episode 1000
 talk: spirit: There you are.
 talk: regis: Who said that? Show yourself! Do you know who I am?
 talk: spirit: Better than you do. One more game, Regis. One more shot at a grand prize.
@@ -184,6 +186,8 @@ kind: A question
 title: The Snowman Bouncer
 story: You drop into deep snow. A snowman in sunglasses guards a velvet rope. "Here for the money, or for the love?"
 more: ...
+# After the last one, the picture becomes a wall of every show in between, for screen readers.
+picture.wall: A wall of old TVs stacked to the ceiling, every one a different colour and every one the same grin, a pink neon line running through them from Episode 1 to Episode 1000
 think: regis.thinks: I don't answer questions. I ask them. I'm the HOST.
 option: The money
 option: The love
@@ -611,6 +615,8 @@ kind: Trivia
 title: Trivia Room
 story: The pixels snap back into a stage. One podium, one spotlight. Behind it, a small boy in a glowing red coat, holding cards.
 more: ...
+# After the last one, the picture becomes a wall of every show in between, for screen readers.
+picture.wall: A wall of old TVs stacked to the ceiling, every one a different colour and every one the same grin, a pink neon line running through them from Episode 1 to Episode 1000
 talk: spirit: Welcome, welcome! Tonight's contestant is a man who has asked a lot of questions.
 talk: regis: Who are you? That's my podium.
 talk: regis.thinks: A kid in a red coat. Why does he look familiar?
@@ -637,6 +643,8 @@ kind: A word from our sponsor
 title: Commercial Break
 story: A TV you didn't notice flickers on. "We'll be right back after these messages."
 more: ...
+# After the last one, the picture becomes a wall of every show in between, for screen readers.
+picture.wall: A wall of old TVs stacked to the ceiling, every one a different colour and every one the same grin, a pink neon line running through them from Episode 1 to Episode 1000
 ad: king: Hi there! I'm the Jackpot King.
 ad: king: At Jackpot King Moving and Storage, we move anything. Pianos. Safes. Grown men in gold ties. No questions asked.
 ad: king: And if you've seen this golden monkey statue, give me a call. There's a reward. There's also a jaguar. Don't ask about the jaguar.
@@ -768,6 +776,8 @@ title: Ask a Hundred
 story: The tree lights blur into a TV. You're nine, sitting too close. Monty Silver asked a hundred people a question. Guess what they said.
 start: Turn it up
 more: ...
+# After the last one, the picture becomes a wall of every show in between, for screen readers.
+picture.wall: A wall of old TVs stacked to the ceiling, every one a different colour and every one the same grin, a pink neon line running through them from Episode 1 to Episode 1000
 ask: monty: We asked a hundred people: what makes a good party?
 keys: Guess: tap an answer, or press 1 to 8.
 # The five on the board, top to bottom, then the three nobody said.
@@ -1068,6 +1078,8 @@ story: Nineteen, crouched out of shot on Monty Silver's show with an armful of s
 survey: You know this show by heart. You used to answer it from the living-room carpet.
 start: Places
 more: ...
+# After the last one, the picture becomes a wall of every show in between, for screen readers.
+picture.wall: A wall of old TVs stacked to the ceiling, every one a different colour and every one the same grin, a pink neon line running through them from Episode 1 to Episode 1000
 sign: Applause
 sign: Laugh
 sign: Aww
@@ -1189,6 +1201,8 @@ painting.note: Oil. The bottom step. Five minutes to air.
 ask: Which card comes first?
 keys: Tap the card that comes next, or press 1 to 6.
 more: ...
+# After the last one, the picture becomes a wall of every show in between, for screen readers.
+picture.wall: A wall of old TVs stacked to the ceiling, every one a different colour and every one the same grin, a pink neon line running through them from Episode 1 to Episode 1000
 # What is written on each card, in the right order. Keep them short.
 card.hello: HELLO!
 card.name: WHO I AM
@@ -1298,6 +1312,8 @@ won.high5: a high five
 next: Next contestant
 wrap: Wrap the show
 more: ...
+# After the last one, the picture becomes a wall of every show in between, for screen readers.
+picture.wall: A wall of old TVs stacked to the ceiling, every one a different colour and every one the same grin, a pink neon line running through them from Episode 1 to Episode 1000
 # The end of the show. Each line plays with one tap, and the last one ends the room.
 end: regis: That's our show! Thanks for coming out in the snow. You all won. Goodnight!
 end: The red light clicks off. Nobody got rich tonight. Everybody went home with something.
@@ -1458,6 +1474,8 @@ story: Show five hundred. A blizzard, three people in coats, the loading door st
 start: Roll camera
 keys: Pick the word under the ice, or press 1 to 3.
 more: ...
+# After the last one, the picture becomes a wall of every show in between, for screen readers.
+picture.wall: A wall of old TVs stacked to the ceiling, every one a different colour and every one the same grin, a pink neon line running through them from Episode 1 to Episode 1000
 said: regis: {line}
 
 line.open: Good evening, and welcome to {word} number five hundred!
@@ -1616,6 +1634,8 @@ same: Same. Some things didn't change.
 same: No, that's the same. Look again.
 hint: Something on the right catches the light.
 more: ...
+# After the last one, the picture becomes a wall of every show in between, for screen readers.
+picture.wall: A wall of old TVs stacked to the ceiling, every one a different colour and every one the same grin, a pink neon line running through them from Episode 1 to Episode 1000
 # After the last one: "end", then "choose" and two buttons. The tape he keeps ("kept.") comes back
 # at the ending ([ending] "tape.").
 end: Both tapes end together. In both, you wave and say, "See you next week!" Only one of you is looking at the people.
@@ -2002,6 +2022,8 @@ story: Your studio. Your music. Your audience. But you're at the contestant's po
 # Only after The Wings, added to the end of "story".
 lights: Overhead hang the nine lights you turned on yourself.
 more: ...
+# After the last one, the picture becomes a wall of every show in between, for screen readers.
+picture.wall: A wall of old TVs stacked to the ceiling, every one a different colour and every one the same grin, a pink neon line running through them from Episode 1 to Episode 1000
 talk: spirit: Welcome back! Tonight's contestant has come a long way.
 talk: regis: That's my line. That's my desk.
 talk: regis.thinks: Why is my audience so quiet?

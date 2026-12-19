@@ -7645,6 +7645,34 @@ function rerunSvg(found, glint){
   if (glint){ const d = RERUN.diffs.find(d => d.id === glint), { x, y } = RERUN.tv[1]; s += `<g class="twinkle">${svgSprite(x + d.x + d.w / 2 - 2, y + d.y + d.h / 2 - 2, 1, SPARK, { b: '#ffd166', w: '#fffbe0' })}</g>`; }
   return svgScene(words('rerun.picture'), s);
 }
+/* After the last difference, the two TVs aren't two any more: every show in between, stacked to the ceiling,
+   the way Nam June Paik stacked his. A wall of sets, each a different colour of tube, each the same grin;
+   episode 1 bottom left, 1000 top right, and a neon line wandering through them all. */
+function rerunWall(){
+  const TINT = ['#3550b8', '#c2378a', '#2f9e6e', '#e08a3a', '#7a4fd0', '#2bb3c9', '#d94f4f'];
+  const FACE = HOST.slice(0, 11);
+  let s = svgRect(0, 0, 160, 100, '#07070f');
+  const cols = [[2, 15], [18, 13], [32, 17], [50, 14], [65, 16], [82, 13], [96, 17], [114, 14], [129, 15], [145, 13]];
+  let n = 0;
+  cols.forEach(([cx, cw], c) => {
+    for (let y = 72, r = 0; y > 0; r++){
+      const h = 10 + ((c * 7 + r * 5) % 4) * 2, tint = TINT[(c * 3 + r * 2) % TINT.length];
+      y -= h + 1;
+      s += svgRect(cx, y, cw, h, '#2a2533') + svgRect(cx + 1, y + 1, cw - 2, h - 2, '#120f1a') + svgRect(cx + 2, y + 2, cw - 5, h - 4, tint);
+      s += `<g opacity=".85">${svgSprite(cx + 2 + (cw - 5) / 2 - 2.6, y + 2 + (h - 4) / 2 - 2.6, .33, FACE, HOST_PAL)}</g>`;
+      s += svgRect(cx + cw - 3, y + 2, 1, 1, '#c9cfdf') + svgRect(cx + cw - 3, y + 4, 1, 1, '#8d93ad');   // two knobs
+      for (let l = y + 3; l < y + h - 2; l += 2) s += svgRect(cx + 2, l, cw - 5, .5, 'rgba(0,0,0,.25)');
+      n++;
+    }
+  });
+  // the neon: one line, the colour of the APPLAUSE sign, wandering through the whole wall like a map of the road between
+  s += `<polyline points="4,70 20,58 33,62 47,40 66,46 80,24 98,30 113,12 131,18 157,4" fill="none" stroke="#ff7aa8" stroke-width=".9" stroke-linejoin="round" opacity=".9" shape-rendering="geometricPrecision"/>`
+    + `<polyline points="4,70 20,58 33,62 47,40 66,46 80,24 98,30 113,12 131,18 157,4" fill="none" stroke="#ff7aa8" stroke-width="3" stroke-linejoin="round" opacity=".18" shape-rendering="geometricPrecision"/>`;
+  s += svgRect(2, 64, 15, 7, '#07070f', .7) + svgText(9.5, 69, 3.2, '#fff3c4', '1') + svgRect(145, 1, 13, 7, '#07070f', .7) + svgText(151.5, 6, 3.2, '#fff3c4', '1000');
+  // the cart, now holding up all of it
+  s += svgRect(0, 72, 160, 28, '#15122a') + svgRect(2, 72, 156, 4, '#5a6594') + svgRect(6, 76, 2, 14, '#3a4166') + svgRect(152, 76, 2, 14, '#3a4166') + svgRect(4, 90, 6, 3, '#1b1e33') + svgRect(150, 90, 6, 3, '#1b1e33');
+  return svgScene(words('rerun.picture.wall'), s);
+}
 function rerunSound(){   // two old TVs on a cart, one in each ear: the church basement on the left (a tired upright piano, a handful of
                          // people), the thousandth show on the right (a crowd you can't count). Both hiss like tape. Each difference
                          // you find plays both versions of it, small on the left and big on the right, except the grin, which is the same.
@@ -7726,6 +7754,7 @@ GAMES.diff = (t, ui) => {
     ui.controls(`<button class="btn" id="rmore" type="button">${words('rerun.more')}</button>`);
     $('#rmore').onclick = () => {
       // both tapes pop out, and there's room in his pocket for one: S.tape, for the ending
+      drawScene(ui, rerunWall(), [], () => {});
       ui.say(words('rerun.end') + ' ' + words('rerun.choose'));
       if (snd) snd.end();
       choiceButtons(ui, [{ k: 'first', label: words('rerun.keep.first') }, { k: 'last', label: words('rerun.keep.last') }], k => {

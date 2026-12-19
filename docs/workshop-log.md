@@ -2458,3 +2458,6 @@ Past the empty frame and the boy on the guard's chair, the gallery now ends the 
 
 ## Round 343: the pond breaks like a woodblock
 The thin-ice ending was just a dark rectangle. Now the ice round the hole goes into a star of seven cracks, each one cut straight and bent once, the way a Hiroshige carver would draw it, with two plates of ice tipped up in the black water and one ripple. Fits the snow print the pond already is.
+
+## Round 344: the Rerun, after Nam June Paik
+When you find the last difference, the two TVs stop being two. The picture becomes a wall of sets stacked to the ceiling, every show in between: each tube a different colour, each one the same grin, Episode 1 bottom left, 1000 top right, and a pink neon line wandering up through all of them (it reads a bit like a ratings chart, which is the joke). Then the tapes pop out as before. New alt text: rerun.picture.wall.
