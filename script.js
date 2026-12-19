@@ -2297,6 +2297,8 @@ blooper.detours.one: The wrong turn | cut for time
 blooper.none: No bloopers tonight | the editors find this suspicious
 album: From the album
 album.now: This year
+# After The Retrospective ([gallery]), this comes instead of "album.now".
+album.now.gallery: Untitled (The Table). Painted tonight.
 album.card: Card art by you, age ten
 album.flake: Snowflake by you, age seven
 album.still: Still Life, oil on kitchen table

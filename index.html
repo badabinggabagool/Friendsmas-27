@@ -1395,7 +1395,8 @@ function creditsAlbum(){   // after The Darkroom: the three prints from the line
   const tilt = ['-3deg', '2deg', '-1.5deg', '2.5deg'];
   const how = S.darkPrints || [];
   const prints = [0, 1, 2].map(i => `<figure style="--r:${tilt[i]}"><svg viewBox="0 0 52 34" shape-rendering="crispEdges" aria-hidden="true">${svgRect(0, 0, 52, 34, DK.paper)}<g opacity="${how[i] === 'pale' ? .38 : 1}">${darkPhoto(i)}</g>${how[i] === 'dark' ? svgRect(0, 0, 52, 34, DK.ink, .72) : ''}</svg><figcaption></figcaption></figure>`);   // just as they came out of the tray
-  const now = `<figure style="--r:${tilt[3]}"><svg viewBox="0 16 108 70" shape-rendering="crispEdges" role="img" aria-label="${esc(words('credits.album.now'))}">${endingSvg({ body: true })}</svg><figcaption>${words('credits.album.now')}</figcaption></figure>`;
+  const nowName = S.gallery ? words('credits.album.now.gallery') : words('credits.album.now');   // after The Retrospective, it's the empty frame, filled
+  const now = `<figure style="--r:${tilt[3]}"><svg viewBox="0 16 108 70" shape-rendering="crispEdges" role="img" aria-label="${esc(nowName)}">${endingSvg({ body: true })}</svg><figcaption>${nowName}</figcaption></figure>`;
   return `<p class="eyebrow">${words('credits.album')}</p><div class="album">${card + prints.join('') + now}</div>`;
 }
 function creditsSound(){   // the credits' own music, original: the six falling notes the whole night kept stopping on (the title screen,
@@ -4940,7 +4941,7 @@ GAMES.gallery = (t, ui) => {
     me();
   };
   const finish = () => {
-    st.done = true;
+    st.done = true; S.gallery = true;
     const keep = cleanup, k = onKey; cleanup = null; ui.finish(labels.empty); cleanup = keep; onKey = k;   // you can still walk back along the wall
     sayMore($('#dialog'), words('gallery.think')); sayMore($('#dialog'), words('gallery.done'));
     raf = requestAnimationFrame(frame);
