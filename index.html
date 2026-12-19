@@ -202,7 +202,7 @@ input::placeholder{color:#7482b8}
 .roombox{place-self:stretch;container-type:size;display:grid;place-items:center;min-height:7rem}
 @supports (width:1cqw){.roomwrap{width:min(100cqw - 8px,(100cqh - 8px)*1.6,32rem);max-width:none}}
 .room{display:block;width:100%;height:auto}
-.darothko.is-fading{transition:opacity 3s ease}.turner{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;opacity:.75;animation:turnerin 2.4s ease both;transition:opacity 1.6s ease}.turner.is-fall{opacity:1}.turner__spin{animation:turnerspin 40s linear infinite}@keyframes turnerin{from{opacity:0}}@keyframes turnerspin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.turner,.turner__spin{animation:none}}.cposter{animation:cposter .45s cubic-bezier(.2,1.4,.4,1) both;transform-box:view-box;transform-origin:0 0}@keyframes cposter{from{transform:translate(-40px,-20px) rotate(-14deg);opacity:0}}@media (prefers-reduced-motion:reduce){.cposter{animation:none}}.vgstar{animation:vgstar 3.2s ease-in-out infinite}@keyframes vgstar{50%{opacity:.7}}@media (prefers-reduced-motion:reduce){.vgstar{animation:none}}.rkbreathe{animation:rkbreathe 7s ease-in-out infinite}@keyframes rkbreathe{50%{opacity:.55}}
+.darothko.is-fading{transition:opacity 3s ease}.duchamp{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;animation:turnerin 1.2s ease both;transition:opacity .8s ease}.duchamp.is-gone{opacity:0}.turner{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;opacity:.75;animation:turnerin 2.4s ease both;transition:opacity 1.6s ease}.turner.is-fall{opacity:1}.turner__spin{animation:turnerspin 40s linear infinite}@keyframes turnerin{from{opacity:0}}@keyframes turnerspin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.turner,.turner__spin{animation:none}}.cposter{animation:cposter .45s cubic-bezier(.2,1.4,.4,1) both;transform-box:view-box;transform-origin:0 0}@keyframes cposter{from{transform:translate(-40px,-20px) rotate(-14deg);opacity:0}}@media (prefers-reduced-motion:reduce){.cposter{animation:none}}.vgstar{animation:vgstar 3.2s ease-in-out infinite}@keyframes vgstar{50%{opacity:.7}}@media (prefers-reduced-motion:reduce){.vgstar{animation:none}}.rkbreathe{animation:rkbreathe 7s ease-in-out infinite}@keyframes rkbreathe{50%{opacity:.55}}
 @media (prefers-reduced-motion:reduce){.rkbreathe{animation:none}}
 .swirl{animation:pulse 1.4s steps(2) infinite}
 .hot{position:absolute;background:transparent;border:0;padding:0;cursor:pointer}
@@ -5344,6 +5344,27 @@ function cueSound(){   // the church basement, five minutes to air: a clock that
   };
 }
 
+/* The moment he missed the bottom step, as a painting: a figure coming down the basement stairs in
+   overlapping, faceted stages, the way Duchamp painted his Nude Descending a Staircase, in browns and
+   ochres, with the six cards flying off along their arcs. It lies over the room until you start
+   picking them up. */
+function cueDescending(){
+  let s = `<rect width="160" height="100" fill="#2a1a0e" opacity=".72"/><path d="M8,14 L56,68" stroke="#c9a46a" stroke-width="1.2" opacity=".35"/>`;
+  const fig = (x, y, k, op) => {   // one stage of the fall: a cone of a head, a block of chest, a hinge of hips, two legs as blades
+    const P = (dx, dy) => `${(x + dx * k).toFixed(1)},${(y + dy * k).toFixed(1)}`;
+    return `<g opacity="${op}" stroke="#2a1a0e" stroke-width=".4" stroke-linejoin="round">`
+      + `<polygon points="${P(0, -24)} ${P(3, -20)} ${P(-1, -18)}" fill="#e0b070"/><polygon points="${P(-3, -18)} ${P(4, -19)} ${P(5, -10)} ${P(-2, -8)}" fill="#a8743a"/>`
+      + `<polygon points="${P(-2, -8)} ${P(5, -10)} ${P(6, -5)} ${P(-1, -3)}" fill="#7a4a24"/><polygon points="${P(-1, -3)} ${P(2, -4)} ${P(-3, 6)} ${P(-5, 5)}" fill="#c08a4a"/><polygon points="${P(3, -4)} ${P(6, -5)} ${P(9, 5)} ${P(6, 6)}" fill="#8a5a2a"/>`
+      + `<path d="M${P(4, -16)} Q${P(9, -14)} ${P(10, -8)}" fill="none" stroke="#e0b070" stroke-width="1.2"/><path d="M${P(-2, -15)} Q${P(-7, -10)} ${P(-6, -4)}" fill="none" stroke="#a8743a" stroke-width="1.2"/></g>`;
+  };
+  for (let i = 0; i < 7; i++) s += fig(18 + i * 6.2, 36 + i * 5.6, 1.15, (.35 + i * .09).toFixed(2));
+  for (let i = 0; i < 5; i++) s += `<path d="M${22 + i * 7},${14 + i * 6} q${10 + i},-2 ${14 + i * 2},${8 + i}" fill="none" stroke="#f0d6a0" stroke-width=".5" stroke-dasharray="1.2 1" opacity=".6"/>`;   // the lines of the movement
+  [[62, 30, -30], [74, 42, 20], [86, 24, -10], [98, 52, 40], [70, 62, -50], [110, 40, 15]].forEach(([x, y, r], i) => {
+    s += `<path d="M48,48 Q${(x + 48) / 2},${y - 22} ${x},${y}" fill="none" stroke="#f3efe2" stroke-width=".35" stroke-dasharray=".8 1.2" opacity=".5"/><g transform="rotate(${r} ${x} ${y})"><rect x="${x - 4}" y="${y - 2.6}" width="8" height="5.2" fill="#f6f1e2" opacity=".92"/><rect x="${x - 3.2}" y="${y - 1.6}" width="6.4" height=".4" fill="#e58a96"/></g>`;
+  });
+  s += `<rect x="104" y="84" width="52" height="11" fill="#f6f1e2"/><text x="106" y="89" font-family="Georgia, serif" font-size="3.2" fill="#2a1a0e">${esc(words('cuecards.painting'))}</text><text x="106" y="93" font-family="Georgia, serif" font-size="2.4" fill="#6a5a4a">${esc(words('cuecards.painting.note'))}</text>`;
+  return `<svg class="duchamp" viewBox="0 0 160 100" aria-hidden="true" shape-rendering="geometricPrecision">${s}</svg>`;
+}
 GAMES.cards = (t, ui) => {
   const order = CUE.cards.slice();
   for (let i = order.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
@@ -5389,9 +5410,10 @@ GAMES.cards = (t, ui) => {
     focus($('#cmore'));
   };
   draw();
+  const wrap = $('.roomwrap'); if (wrap) wrap.insertAdjacentHTML('beforeend', cueDescending());   // the fall itself, the way Duchamp would have painted it
   ui.say(t.story);
   ui.controls(`<button class="btn" id="cgo" type="button">${words('cuecards.start')}</button>`);
-  $('#cgo').onclick = () => { ui.say(words('cuecards.ask')); buttons(); };
+  $('#cgo').onclick = () => { const d = $('.duchamp'); if (d){ d.classList.add('is-gone'); later(() => d.remove(), 900); } ui.say(words('cuecards.ask')); buttons(); };
   focus($('#cgo'));
 };
 

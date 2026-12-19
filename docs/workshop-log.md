@@ -2327,3 +2327,6 @@ For the three hundredth round, a room that hangs all the others. The corridor to
 ## Round 301: the empty frame, filled
 After The Retrospective, the last picture in the credits' album (the Friendsmas table, tonight) is captioned "Untitled (The Table). Painted tonight." The empty frame at the end of the corridor gets its picture.
 
+
+## Round 302: Cue Cards Descending a Staircase
+Five Minutes to Air opens on the fall itself, painted the way Duchamp painted his Nude Descending a Staircase: Regis coming down the basement stairs in seven overlapping, faceted stages in browns and ochres, the lines of the movement in dots, the six cue cards flying off along their arcs. A gallery label in the corner: "Cue Cards Descending a Staircase. Oil. The bottom step. Five minutes to air." It fades when you start picking them up.

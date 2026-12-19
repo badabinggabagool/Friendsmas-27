@@ -1173,6 +1173,9 @@ kind: Put them in order
 title: Five Minutes to Air
 story: The next night, five minutes to air, your opening on six index cards. You miss the bottom step. The cards go everywhere.
 start: Pick them up
+# The fall, as a painting over the room until you start: its label, in the corner.
+painting: Cue Cards Descending a Staircase
+painting.note: Oil. The bottom step. Five minutes to air.
 ask: Which card comes first?
 keys: Tap the card that comes next, or press 1 to 6.
 more: ...
