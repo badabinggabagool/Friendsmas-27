@@ -202,6 +202,8 @@ input::placeholder{color:#7482b8}
 .roombox{place-self:stretch;container-type:size;display:grid;place-items:center;min-height:7rem}
 @supports (width:1cqw){.roomwrap{width:min(100cqw - 8px,(100cqh - 8px)*1.6,32rem);max-width:none}}
 .room{display:block;width:100%;height:auto}
+.darothko.is-fading{transition:opacity 3s ease}.rkbreathe{animation:rkbreathe 7s ease-in-out infinite}@keyframes rkbreathe{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.rkbreathe{animation:none}}
 .swirl{animation:pulse 1.4s steps(2) infinite}
 .hot{position:absolute;background:transparent;border:0;padding:0;cursor:pointer}
 .hot:hover,.hot:focus-visible{outline:3px dashed var(--gold);outline-offset:0}
@@ -4723,7 +4725,22 @@ function deadPerson(x, y, k, st){   // one of the audience, from behind; k: thei
   return s;
 }
 function deadSvg(done){
-  return svgScene(esc(done ? words('deadair.picture.done') : words('deadair.picture')), deadBack() + '<g id="dadyn"></g>');
+  return svgScene(esc(done ? words('deadair.picture.done') : words('deadair.picture')), deadBack() + '<g id="dadyn"></g>' + deadRothko());
+}
+/* The quiet, as a painting. The longer he says nothing, the more the studio gives way to a Rothko:
+   a deep red ground, a field of warm orange-red floating over a field of near-black, their edges
+   soft and scumbled, the upper one breathing. Say something and it's gone. At a quiet break it is
+   all there is for a moment, then the studio comes back. Its opacity is set each frame from the
+   quiet, by GAMES.quiet. */
+function deadRothko(){
+  const field = (x, y, w, h, c, blur, seed) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" filter="url(#rk${seed})"/>`;
+  const f = (seed, blur, scale) => `<filter id="rk${seed}" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".09 .16" numOctaves="3" seed="${seed}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="${scale}" result="d"/><feGaussianBlur in="d" stdDeviation="${blur}"/></filter>`;
+  return `<g id="darothko" class="darothko" opacity="0" shape-rendering="geometricPrecision" aria-hidden="true"><defs>${f(3, 1.9, 2.6)}${f(5, 3.2, 3.4)}${f(8, 1.6, 2.2)}${f(11, 4, 4)}
+    <filter id="rkgrain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="2"/><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .02  0 0 0 0 .02  0 0 0 .22 0"/></filter></defs>
+    <rect width="160" height="100" fill="#3d0b10"/>
+    ${field(13, 7, 134, 46, '#a8321d', 1.4, 3)}${field(20, 12, 120, 36, '#cf5428', 2.4, 5)}<g class="rkbreathe">${field(30, 18, 100, 24, '#e2753a', 3.2, 11)}</g>
+    ${field(13, 57, 134, 36, '#1b0709', 1, 8)}${field(22, 64, 116, 22, '#280b0e', 4, 11)}
+    <rect width="160" height="100" filter="url(#rkgrain)"/></g>`;
 }
 function deadDyn(st){
   let s = '';
@@ -4785,6 +4802,8 @@ GAMES.quiet = (t, ui) => {
     if (snd) snd.done(quiet);
     const keep = cleanup; cleanup = null; ui.finish(quiet ? words('deadair.done.quiet') : words('deadair.done.filled')); cleanup = keep;   // the chord rings out under Continue
     ui.scene(`<div class="roombox"><div class="roomwrap pixel">${deadSvg(true)}</div></div>`); shown = ''; draw();
+    const rk = $('#darothko');   // after the quiet, the painting holds a moment, then the studio comes back through it
+    if (rk && quiet && !matchMedia('(prefers-reduced-motion: reduce)').matches){ rk.setAttribute('opacity', '.94'); rk.classList.add('is-fading'); later(() => { rk.style.opacity = '0'; }, 1600); }
   };
   const frame = now => {
     const dt = last ? Math.min(.1, (now - last) / 1000) : 0; last = now;
@@ -4792,6 +4811,8 @@ GAMES.quiet = (t, ui) => {
     while (st.stage < DEAD.stages.length && st.since >= DEAD.stages[st.stage]){ st.snap = false; if (snd) snd.stage(st.stage); sayMore($('#dialog'), stages[st.stage]); st.stage++; }
     if (st.since >= DEAD.need) return end(true);
     if (st.t >= DEAD.air) return end(false);
+    const rk = $('#darothko'), q = Math.max(0, Math.min(1, (st.since - 1.5) / (DEAD.need - 3)));
+    if (rk) rk.setAttribute('opacity', (q * q * (3 - 2 * q) * .94).toFixed(3));   // the painting comes up as the quiet grows
     draw();
     raf = requestAnimationFrame(frame);
   };
