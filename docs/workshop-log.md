@@ -2346,3 +2346,6 @@ The Retrospective's wall labels now go by how each night went in this run. "Snow
 
 ## Round 306: the grand prize, gilded
 At the Finale, once your answer is locked in, the GRAND PRIZE envelope fills the screen as Klimt would have gilded it: gold leaf, spirals like his Tree of Life, little mosaics of black, white and red, eyes and rings, a red wax seal. Open it and the flap folds back, the seal goes, and what slides out is a plain white card with REGIS on it in red crayon. The gold fades away and the room comes back.
+
+## Round 307: trims at the start
+The Void and the Snowman Bouncer, cut down, since they're the first words anyone reads. "You're smoke, and bits of you are drifting off. Catch them." "I don't answer questions. I ask them. I'm the HOST." "One name on the guest list: yours. Somebody's crossed out HOST and written CONTESTANT, in red crayon."

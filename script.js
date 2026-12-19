@@ -155,17 +155,17 @@ picture: A long strip of embroidered linen, like the Bayeux Tapestry, telling la
 kind: Opening scene
 title: The Void
 story: regis.thinks: Where am I? The last thing I remember is losing to that contestant.
-goal: You are smoke, drifting in the dark, and bits of you are floating away. Catch them to pull yourself back together.
+goal: You're smoke, and bits of you are drifting off. Catch them.
 wisp: Wisp of smoke
 # The line under the picture. {n} is how many wisps you have caught, {total} how many there are.
 count: {n} of {total} pieces back
 memory: regis.thinks: The buzzer. Loud, and sure of itself. I hated that buzzer.
 memory: regis.thinks: My tie. My beautiful gold tie, going grey at the edges.
 memory: regis.thinks: The prize money, still on the board. Still mine, nearly.
-memory: regis.thinks: Their faces when the last answer went up. Not one of them was looking at the money.
-memory: regis.thinks: And then smoke. Nothing but smoke, and the dark, and the dark.
+memory: regis.thinks: Their faces at the last answer. Not one of them was looking at the money.
+memory: regis.thinks: And then smoke. Just smoke, and the dark.
 # After about 30 seconds: the wisps slow down and drift in closer.
-help: The smoke slows down and drifts closer, as if it wants to be caught.
+help: The smoke slows down, like it wants to be caught.
 more: ...
 talk: spirit: There you are.
 talk: regis: Who said that? Show yourself! Do you know who I am?
@@ -173,7 +173,7 @@ talk: spirit: Better than you do. One more game, Regis. One more shot at a grand
 talk: regis.thinks: A grand prize. Money. It has to be money.
 # Instead of the first "talk" line, if this browser has already played a game through to the friends' table.
 again: spirit: There you are. Again.
-win: You snap back together all at once, gold tie and all, and fall. Down and down, toward a faint white glow far below.
+win: You snap back together, gold tie and all, and fall. Down, toward a faint white glow.
 
 [snowman]
 # A question with no wrong answer. The snowman asks, "more" is the button that moves on,
@@ -184,7 +184,7 @@ kind: A question
 title: The Snowman Bouncer
 story: You drop into deep snow. A snowman in sunglasses guards a velvet rope. "Here for the money, or for the love?"
 more: ...
-think: regis.thinks: I'm never on the side that gets asked the questions... I'M the game show host...
+think: regis.thinks: I don't answer questions. I ask them. I'm the HOST.
 option: The money
 option: The love
 # After either option, he asks Regis's own question back. "rethink" goes back to the two options.
@@ -197,7 +197,7 @@ reply: He snorts. "Honest, at least." He lifts the rope and waves you through.
 reply: He lowers his sunglasses and looks at you for a long moment. "We'll see." He lifts the rope.
 # The guest list on his clipboard, which you can tap in the picture: its name for screen readers, then what it says.
 list.label: Guest list
-list: There's one line on the guest list: your name. Next to it, somebody has crossed out HOST and written CONTESTANT, in red crayon.
+list: One name on the guest list: yours. Somebody's crossed out HOST and written CONTESTANT, in red crayon.
 
 [pond]
 # Stop the marker on the thick ice. The gold strip in the middle earns a lucky mitten.
