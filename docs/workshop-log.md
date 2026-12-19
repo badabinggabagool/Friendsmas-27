@@ -2443,3 +2443,6 @@ Three boxes, one prize, and something in your bag shows you one trap: it's the o
 
 ## Round 338: Christina's World over the TV
 The little print on the living-room wall in Ask a Hundred, "a little white house in a green field", is now Andrew Wyeth's Christina's World: a grey house at the top of a dry field and a girl in pink in the grass, looking up at it. Tap it: "A house at the top of a field, and a girl in the grass looking up at it. It came with the frame." He's nine. It's the whole game in one picture, and he won't see it for thirty years.
+
+## Round 339: reduced motion, checked
+Went through the newer animations for people who've asked their device for less motion. All of them already stood still (the Klimt envelope, the Turner light, the Van Gogh stars, the poster drop, the Rothko fade, the snow-angel shadow) except the Duchamp cue cards, which faded in and out; now they just appear and go.
