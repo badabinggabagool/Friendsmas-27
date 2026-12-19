@@ -1369,6 +1369,8 @@ picture: A comic page in four panels, all thick lines and printed dots: a networ
 kind: Say nothing
 title: Dead Air
 story: The Christmas special, live. The teleprompter just went dark. Forty-five seconds to the break.
+# After The Contract ([contract]), this comes instead of "story".
+story.contract: The first Christmas special, live, on Friendsmas night. The teleprompter just went dark. Forty-five seconds to the break.
 say: Say something
 keys: Press Say something (or Space). Or don't.
 fill: regis: And we're back!
@@ -1579,6 +1581,8 @@ kept.last: You take the thousandth show. Heavier than it looks. The basement sta
 kind: Messages
 title: The Answering Machine
 story: Home, late. The apartment is very high up and very quiet. On the table, a red light is blinking.
+# After The Contract ([contract]), this comes instead of "story".
+story.contract: Home, late. Seven Friendsmases since the top floor. On the table, a red light is blinking.
 start: Play
 count: "You have seven new messages."
 msg: "Regis! It's everybody! Friendsmas is Saturday, and you're bringing the wheel. No excuses!"

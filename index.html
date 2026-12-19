@@ -5429,7 +5429,7 @@ GAMES.quiet = (t, ui) => {
   if (snd) cleanup = () => snd.close();
   window.deadDebug = { get state(){ return Object.assign({}, st); } };
   draw();
-  ui.say(t.story);
+  ui.say(S.contract ? words('deadair.story.contract') : t.story);   // after The Contract: the first one
   raf = requestAnimationFrame(frame);
   focus(btn);
 };
@@ -6168,7 +6168,7 @@ GAMES.machine = (t, ui) => {
   };
   window.machineDebug = { play: () => play(0), choose, all: keep => { if (on < 0) play(0); while (!done) choose(typeof keep === 'function' ? keep(on) : keep); }, state: () => ({ on, done, marks: marks.slice() }) };
   draw();
-  ui.say(t.story);
+  ui.say(S.contract ? words('machine.story.contract') : t.story);   // after The Contract, he knows how long it's been
   ui.controls(`<button class="btn" id="mplay" type="button">${words('machine.start')}</button>`);
   $('#mplay').onclick = () => play(0);
   focus($('#mplay'));

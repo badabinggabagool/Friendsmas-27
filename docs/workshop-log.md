@@ -2311,3 +2311,7 @@ The man in the dressing-room mirror has his back to Regis, like Magritte's man w
 ## Round 297: new room, The Contract
 The moment it turned, which the game never showed. Thirty-one, the network's top floor: "The Christmas special. Live. Every year. Name your price." It plays as a comic page in Lichtenstein's style, thick lines, flat colour and printed dots, four panels coming one at a time. The phone in his pocket buzzes: FRIENDSMAS. You pick what he says ("Any night but that one?", "Double it.", "Where do I sign?"), then hold Sign while the watchers shout don't. He signs. Thought balloon: "Just this once." Then: "It wasn't once." Between The Seating Chart and Dead Air, which is that Christmas special.
 
+
+## Round 298: the contract, after
+After The Contract, Dead Air opens on "The first Christmas special, live, on Friendsmas night", and the Answering Machine on "Home, late. Seven Friendsmases since the top floor." The seven messages getting shorter now have a start date.
+
