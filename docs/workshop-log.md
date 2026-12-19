@@ -2452,3 +2452,6 @@ docs/code-guide.md now mentions every piece of art added in this workshop under 
 
 ## Round 341: the Star in the gallery
 The Retrospective hangs the treetop at eight, Giotto's blue and comet and all, with the star at the angle you put it on: "The Star. Tempera and tinsel. Age eight." Or, if it went on crooked, "The Star, Slightly Off."
+
+## Round 342: exit through the gift shop
+Past the empty frame and the boy on the guard's chair, the gallery now ends the way every museum does (and the way Banksy titled his film): a black sign on the wall, EXIT THROUGH THE GIFT SHOP, with an arrow pointing on to the stage door.

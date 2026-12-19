@@ -1962,9 +1962,11 @@ label.speech: The Speech. Paint over red pencil. Tonight.
 label.speech.poem: Can I Stay? Paint over red pencil. Tonight.
 label.empty: Untitled. Not painted yet.
 think: regis.thinks: That one's up to me.
+# The sign on the wall past the last frame, pointing on to the stage door.
+exit: EXIT THROUGH THE GIFT SHOP
 done: At the end of the corridor, the stage door. Light under it.
 # What the picture shows, for screen readers.
-picture: A long white gallery with a parquet floor, a row of gold frames under spotlights, each a picture of a night from Regis's life (a tapestry, a mobile, a paper snowflake, a red room of chairs, a comic, a Rothko, a cubist portrait, a lamp-lit apartment, a still life, a painted-over speech), and at the end an empty frame and a small boy in a red coat on the guard's chair
+picture: A long white gallery with a parquet floor, a row of gold frames under spotlights, each a picture of a night from Regis's life (a tapestry, a mobile, a paper snowflake, a red room of chairs, a comic, a Rothko, a cubist portrait, a lamp-lit apartment, a still life, a painted-over speech), and at the end an empty frame and a small boy in a red coat on the guard's chair, and past him a sign: EXIT THROUGH THE GIFT SHOP
 
 [wings]
 # Between The Speech and The Finale: the dark wings beside the stage. A row of nine lights hangs
