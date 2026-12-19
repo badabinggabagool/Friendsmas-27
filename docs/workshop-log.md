@@ -2518,3 +2518,6 @@ docs/code-guide.md now covers rounds 354 to 361: the TV wall's lines and sound a
 
 ## Round 363: an Escher down a wrong turn
 In The Maze, one torch down a wrong turn is now a framed print after Escher's Ascending and Descending: a building whose rooftop is a square of stairs that climbs all the way round and ends where it began, a small figure on every flight. Face 9 in the maze's faces, drawn by escher() in buildMazeArt().
+
+## Round 364: trims
+Five more openings cut down: FriendScape, the Darkroom, Club Jackpot, the Green Room and Ask a Hundred.

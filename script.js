@@ -366,7 +366,7 @@ card: a king
 # Its owner is the man in the gold suit, the Jackpot King. Both choices knock Regis out, and he
 # wakes up in the back of a truck ([truck], below).
 title: Club Jackpot
-story: Club Jackpot: bass in your chest, bills raining down. A man in gold waves you to the VIP room. At the bar, a drink with your name on it.
+story: Club Jackpot: bass in your chest, bills in the air. A man in gold waves you to VIP. At the bar, a drink with your name on it.
 # What the three things in the picture say when tapped, before you choose.
 look.bar: Your name on the glass, in lipstick. You've never been here in your life.
 look.bills: You snatch a bill out of the air. Not real money: a grinning man in a gold suit over IN JACKPOT WE TRUST.
@@ -785,7 +785,7 @@ picture.done: The top of a Christmas tree, lights twinkling, a gold star on the 
 # The picture is drawn by surveySvg() in index.html; "picture" and "picture.done" describe it.
 kind: Play along
 title: Ask a Hundred
-story: The tree lights blur into a TV. You're nine, sitting too close. Monty Silver asked a hundred people a question. Guess what they said.
+story: The tree lights blur into a TV. You're nine, too close to the screen. Monty Silver asked a hundred people. Guess what they said.
 start: Turn it up
 more: ...
 ask: monty: We asked a hundred people: what makes a good party?
@@ -905,7 +905,7 @@ picture.done: The same church, the last note ringing out: the director's hands d
 # {you} is your username, just below. {tim} is the newbie's username, from [voices].
 kind: Old online game
 title: FriendScape
-story: Fourteen, 2 a.m., the family computer. A blocky town, strangers yelling, a newbie by the trees. In your bag: an axe, a tinderbox, a cracker. No coins.
+story: Fourteen, 2 a.m. A blocky town, strangers yelling, a newbie by the trees. Your bag: an axe, a tinderbox, a cracker. No coins.
 username: Final Answer
 welcome: Welcome to FriendScape.
 
@@ -1698,7 +1698,7 @@ picture.turned: The same apartment. The red light has stopped blinking, and the 
 # "good", "pale" (pulled too soon) or "dark" (too late). The pictures are drawn by darkSvg() in index.html.
 kind: Develop the prints
 title: The Darkroom
-story: The machine's light goes out. Your bathroom is a darkroom now, three blank prints by the tray. On the mirror, in red crayon: DEVELOP ME.
+story: The machine's light goes out. Your bathroom's a darkroom now. On the mirror, in red crayon: DEVELOP ME.
 start: Develop the first one
 pull: Pull it out
 next: Next print
@@ -1909,7 +1909,7 @@ after: The crack closes. Your envelope lies by the door, flat and light.
 # "step1" and "step2" come in as he fills in, and "done" when he's all there.
 kind: Makeup
 title: The Green Room
-story: Your dressing room. In the mirror, a man with his back to you. On the glass, in red crayon: YOU'RE ON IN FIVE. THEY'LL WANT TO SEE YOU.
+story: Your dressing room. In the mirror, a man with his back to you. In red crayon: YOU'RE ON IN FIVE. THEY'LL WANT TO SEE YOU.
 powder: Powder
 keys: Rub the puff over your reflection, or press Powder.
 step1: Some hair. The back of your own head. He won't turn round.
