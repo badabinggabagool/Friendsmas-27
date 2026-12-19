@@ -1262,7 +1262,7 @@ story.cards: Thirty seconds later the red light comes on. The prize wheel is a p
 start: Roll camera
 banner: SPIN TO WIN!
 # What the picture shows, for screen readers: while the camera rolls, and after.
-picture: A church basement made up as a TV studio: a hand-painted prize wheel on a broom handle, a young host in a brown suit and a gold tie, a cardboard podium, a camera with a red light, and five people watching
+picture: A church basement made up as a TV studio: a little folk painting of a snowy village on the panelling, a hand-painted prize wheel on a broom handle, a young host in a brown suit and a gold tie, a cardboard podium, a camera with a red light, and five people watching
 picture.off: The same basement after the show: the camera's red light is off, and the podium is empty
 # The wedges, as painted on the wheel. Keep them short. Their order round the wheel is in PILOT in
 # index.html. SPIN AGAIN gives the same contestant another go.

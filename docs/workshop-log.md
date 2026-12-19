@@ -2524,3 +2524,6 @@ Five more openings cut down: FriendScape, the Darkroom, Club Jackpot, the Green 
 
 ## Round 365: the jaguar, surprised
 The jaguar's entrance now nods to Henri Rousseau's Surprised!, which the jungle already looks like: "A jaguar steps out of the leaves, wide-eyed, like a Rousseau that just got surprised." Its rolling, startled pupils were already doing the work.
+
+## Round 366: a Grandma Moses in the church basement
+The Pilot's wood panelling has a small raffle painting now, in the manner of Grandma Moses: a snowy village seen from a hill, a red church, a pond full of skaters, a sleigh, everybody small and out together. Somebody's great-aunt painted it. Alt text mentions it.

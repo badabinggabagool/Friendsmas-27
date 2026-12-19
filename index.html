@@ -6227,6 +6227,19 @@ function pilotSvg(angle, who, on){
   for (let px = 0; px < 160; px += 8) s += svgRect(px, 0, 1, 68, '#5a3d25') + svgRect(px + 1, 0, 1, 68, '#7a5636');
   s += svgRect(0, 66, 160, 2, '#3e2a19') + svgRect(0, 68, 160, 32, '#bdb6a1');      // the basement's lino floor
   for (let ty = 68; ty < 100; ty += 6) for (let tx = (ty / 6) % 2 ? 0 : 10; tx < 160; tx += 20) s += svgRect(tx, ty, 10, 6, '#a39d8a');
+  // on the panelling, a parish raffle painting in the manner of Grandma Moses: a snowy village from up on a hill, a red
+  // church, a pond full of skaters, a sleigh, everybody small and busy and out together. Somebody's great-aunt painted it
+  {
+    const ox = 77, oy = 22, P = (x, y, w, h, c) => svgRect(ox + x, oy + y, w, h, c);
+    s += svgRect(ox - 2, oy - 2, 24, 17, '#3e2a19') + svgRect(ox - 1, oy - 1, 22, 15, '#8a6a3a') + svgRect(ox + 9, oy - 4, 1, 2, '#2a1c10');
+    s += P(0, 0, 20, 5, '#d7dfe3') + P(0, 5, 20, 8, '#f4f1ea') + P(0, 4, 7, 2, '#e9ebe6') + P(11, 3, 9, 3, '#e4e7e2');   // pale sky, snow hills
+    s += P(13, 2, 3, 4, '#b8352e') + P(14, 0, 1, 2, '#b8352e') + P(14, 4, 1, 2, '#3a2a1e');                          // the church
+    s += P(3, 4, 3, 2, '#8a4a2e') + P(17, 4, 2, 2, '#6b5a3a') + P(8, 5, 2, 1, '#c98a3a');                            // houses and a barn
+    s += P(5, 8, 9, 3, '#a9c4d6');                                                                                     // the pond
+    [[6, 8], [8, 9], [10, 8], [12, 9], [7, 10], [2, 11], [16, 10], [18, 7], [1, 6], [11, 6]].forEach(([x, y], i) => { s += P(x, y, .6, 1, i % 3 ? '#2a2020' : '#b8352e'); });   // people
+    s += P(15, 11, 2, .7, '#6b3a1e') + P(17.2, 10.6, 1, 1, '#4a3428');                                                // a sleigh and its horse
+    [[1, 3], [19, 2], [9, 3]].forEach(([x, y]) => { s += P(x, y, .5, 3, '#4a3a2a'); });                               // bare trees
+  }
   // the banner: a bedsheet, painted by hand
   s += svgRect(70, 4, 66, 15, '#efe8d6') + svgRect(70, 18, 66, 1, '#cfc6ae') + svgRect(70, 4, 1, 15, '#d9d0b8') + svgRect(135, 4, 1, 15, '#d9d0b8');
   s += svgRect(72, 3, 2, 2, '#8d93ad') + svgRect(132, 3, 2, 2, '#8d93ad') + svgText(103, 15, 9, '#e5546a', esc(words('pilot.banner')));
