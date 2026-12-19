@@ -737,6 +737,7 @@ const ROOMS = [
   { id: 'pilot',        type: 'wheel' },         // the first night of his first show, at twenty-two: a pizza-box prize wheel
   { id: 'dance',        type: 'dance' },         // his wedding night, after the band went home: a music-box waltz with Joy
   { id: 'seating',      type: 'seating' },       // at thirty, his turn to host Friendsmas: a seating chart with every friend on it but him
+  { id: 'corpse',       type: 'corpse' },        // the same night, after dinner: the exquisite corpse, a head by him and the rest by them
   { id: 'contract',     type: 'comic' },         // at thirty-one, the network's top floor: the Christmas special, live, on Friendsmas night
   { id: 'deadair',      type: 'quiet' },         // the Christmas special, live, and the teleprompter dies: say something, or don't
   { id: 'blizzard',     type: 'prompter' },      // show five hundred, at thirty-four: the blizzard ices over the teleprompter
@@ -903,7 +904,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, bells: null, star: null, rehearsal: null, porch: null, knot: null, flake: null, mobile: null, contract: null, portrait: null, still: null, cubist: null, gallery: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, bells: null, star: null, rehearsal: null, porch: null, knot: null, flake: null, mobile: null, contract: null, portrait: null, still: null, cubist: null, gallery: null, corpse: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -969,7 +970,7 @@ function show(){
 }
 function newRun(){
   forgetRun();
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, bells: null, star: null, rehearsal: null, porch: null, knot: null, flake: null, mobile: null, contract: null, portrait: null, still: null, cubist: null, gallery: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, bells: null, star: null, rehearsal: null, porch: null, knot: null, flake: null, mobile: null, contract: null, portrait: null, still: null, cubist: null, gallery: null, corpse: null, debug: !!S.debug };
   show();
 }
 
@@ -4857,6 +4858,116 @@ GAMES.balance = (t, ui) => {
   raf = requestAnimationFrame(frame);
   ui.say(t.story);
   focus($('#mobr'));
+};
+
+/* --- The Exquisite Corpse: right after The Seating Chart, the same night, before The Contract. After
+   dinner Joy folds a sheet of paper in three for the Surrealists' old parlour game: you draw the head,
+   fold it over so nobody sees, Joy draws the body, Sky the legs, and then you open it out. Pick the head
+   (four buttons, or 1 to 4); the folding and the friends' drawing happen on their own; Unfold shows the
+   whole creature. Whatever head you drew, they drew the rest of you: the purple suit, the gold tie, the
+   dancing legs. S.corpse keeps the head. The words are in [corpse]; the paper is corpseSvg(). --- */
+const CORPSE = { heads: ['face', 'tv', 'trophy', 'mic'], paper: { x: 56, y: 4, w: 48, h: 90 }, fold: 1500, ink: '#1b1e33' };
+function corpseHead(k){   // the top third, in black ink: whatever he drew for a head, with two neck lines down to the fold
+  const I = CORPSE.ink, L = `fill="none" stroke="${I}" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round"`;
+  const neck = `<path d="M77.5 30 L77 34.6 M82.5 30 L83 34.6" ${L}/>`;
+  if (k === 'tv') return `<rect x="67" y="11" width="26" height="18" rx="2.4" ${L}/><rect x="70" y="13.4" width="17" height="13" rx="1.6" ${L}/><path d="M74 10.6 L70 5 M80 10.6 L85 4.4" ${L}/><circle cx="90" cy="16" r="1.1" ${L}/><circle cx="90" cy="20.4" r="1.1" ${L}/>`
+    + `<path d="M74.6 18 L75 18.8 M81.4 18 L81.8 18.8 M74 22 Q78.4 25.4 82.6 22" ${L}/><path d="M77 29 L77.5 30 M83 29 L82.5 30" ${L}/>` + neck;   // a TV, smiling the way TVs do
+  if (k === 'trophy') return `<path d="M70 9 L90 9 Q90 21 80 24 Q70 21 70 9 Z" ${L}/><path d="M70 11 Q64.6 11 65.4 15.6 Q66.4 19 71.4 18.6 M90 11 Q95.4 11 94.6 15.6 Q93.6 19 88.6 18.6" ${L}/><path d="M80 24 L80 27 M75 27.4 L85 27.4 L84 30 L76 30 Z" ${L}/><path d="M76.4 13 L77.4 19" stroke="${I}" stroke-width=".35" opacity=".6"/>` + neck;
+  if (k === 'mic') return `<circle cx="80" cy="15" r="7" ${L}/><path d="M74 12 L86 12 M73.4 15 L86.6 15 M74 18 L86 18 M77 8.6 L77 21.4 M80 8 L80 22 M83 8.6 L83 21.4" stroke="${I}" stroke-width=".35"/><path d="M76.6 21.4 L77.5 30 M83.4 21.4 L82.5 30 M76 24 L84 24" ${L}/>` + neck;
+  return `<ellipse cx="80" cy="19" rx="8.4" ry="10" ${L}/><path d="M71.8 16 Q72 7.4 80 8 Q87 7.4 88.4 14.6 Q83 10.4 76 12.6 Q73 13.6 71.8 16 Z" fill="${I}"/><path d="M75.4 17.4 Q76.6 16.4 77.8 17.4 M82.2 17.4 Q83.4 16.4 84.6 17.4" ${L}/>`
+    + `<path d="M74.6 22 Q80 28.6 85.4 22 Q80 23.6 74.6 22 Z" ${L}/><path d="M75.8 22.6 L84.2 22.6" stroke="${I}" stroke-width=".3"/><path d="M71.6 19 Q70 19.6 71.4 21.4 M88.4 19 Q90 19.6 88.6 21.4" ${L}/>` + neck;   // his own face, mostly grin
+}
+function corpseBody(){   // the middle third, Joy's, in coloured pencil: the purple suit, the gold tie, arms out like a host, a microphone in one hand
+  const P = '#6a4c9c', G = '#e0b84a', L = `fill="none" stroke="${P}" stroke-width=".6" stroke-linecap="round" stroke-linejoin="round"`;
+  let s = `<path d="M77 34.6 L70 37.4 L67 41 L61.4 37 M83 34.6 L90 37.4 L93 41 L98.6 37 M70 37.4 L72 64 M90 37.4 L88 64 M72 64 L88 64" ${L}/>`;
+  for (let k = 0; k < 14; k++) s += `<path d="M${(71 + k * 1.3).toFixed(1)} ${(39 + (k % 3)).toFixed(1)} l-1.6 ${(22 - (k % 4)).toFixed(1)}" stroke="${P}" stroke-width=".35" opacity=".55"/>`;   // the hatching
+  s += `<path d="M77 34.6 L80 38 L83 34.6 M80 38 L78.6 52 L80 55 L81.4 52 Z" stroke="${G}" stroke-width=".6" fill="${G}" fill-opacity=".6"/>`;   // the tie
+  s += `<circle cx="60.8" cy="36.6" r="1.4" fill="none" stroke="${P}" stroke-width=".5"/><circle cx="99.2" cy="36.6" r="1.4" fill="none" stroke="${P}" stroke-width=".5"/><path d="M99.4 35.2 L100.4 31.6 M99.6 30.6 l1.8 0 l-.3 -1.8 l-1.2 0 Z" stroke="${CORPSE.ink}" stroke-width=".4" fill="none"/>`;   // hands, and a little microphone
+  return s + `<path d="M73.4 61.6 L72 64.6 M86.6 61.6 L88 64.6" stroke="${P}" stroke-width=".6"/>`;
+}
+function corpseLegs(){   // the bottom third, Sky's, in blue felt pen: one leg kicked high, striped socks, enormous shoes, a lot of movement lines
+  const B = '#3d6cf0', L = `fill="none" stroke="${B}" stroke-width=".75" stroke-linecap="round" stroke-linejoin="round"`;
+  let s = `<path d="M74 64.6 L74 78 L72 86 M79 64.6 L79 76 L77.4 86" ${L}/><path d="M81 64.6 Q87 70 93.4 66.4 M86 64.6 Q91 73.4 96 70.6" ${L}/>`;   // one leg down, one kicked up to the right
+  [[72, 79], [73, 82], [72.4, 84.6]].forEach(([x, y]) => { s += `<path d="M${x} ${y} l5 0" stroke="#e5546a" stroke-width=".9"/>`; });
+  [[91.6, 67.2], [93, 68.6], [94.4, 70]].forEach(([x, y]) => { s += `<path d="M${x} ${y} l1.6 -2.6" stroke="#e5546a" stroke-width=".9"/>`; });
+  s += `<path d="M71 86 Q66 86.4 66.6 89 L78 89 Q78.4 86.4 76.6 86 Z" ${L}/><path d="M93.4 66.4 Q96 60.6 98.6 62.6 L98 71.4 Q95.6 71 96 70.6" ${L}/>`;   // the shoes
+  s += `<path d="M98 78 Q100 80 98 82 M100.6 76 Q102.6 80 100.6 84 M66 76 Q64.6 78 66 80" ${L} stroke-width=".4"/>`;   // movement lines
+  return s;
+}
+function corpseSvg(st){
+  const { x, y, w, h } = CORPSE.paper, b = h / 3;
+  // the friends' table after dinner, from above: dark wood, dessert plates, a cup, a candle stub, crumbs
+  let s = svgRect(0, 0, 160, 100, '#4a2e1c');
+  for (let yy = 3; yy < 100; yy += 7) s += svgRect(0, yy, 160, .5, '#3e2616');
+  s += `<g shape-rendering="geometricPrecision"><circle cx="24" cy="26" r="13" fill="#f3efe2"/><circle cx="24" cy="26" r="9.6" fill="none" stroke="#d9d2c0" stroke-width=".5"/><path d="M19 24 L27 22 L26 29 Z" fill="#b86a32"/><path d="M20 25 L26 23.4" stroke="#e8c39a" stroke-width=".6"/>`
+    + `<circle cx="136" cy="72" r="13" fill="#f3efe2"/><circle cx="136" cy="72" r="9.6" fill="none" stroke="#d9d2c0" stroke-width=".5"/>${[[132, 70], [139, 74], [135, 76], [140, 68]].map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r=".6" fill="#b86a32"/>`).join('')}`
+    + `<circle cx="132" cy="20" r="7" fill="#e9e4dc"/><circle cx="132" cy="20" r="5.2" fill="#5a3a20"/><path d="M138.6 18 Q142.4 20 138.6 22" fill="none" stroke="#e9e4dc" stroke-width="1.2"/>`
+    + `<circle cx="22" cy="76" r="4.6" fill="#c9a06a"/><circle cx="22" cy="76" r="2.4" fill="#f3efe2"/><circle cx="22" cy="76" r="1" fill="#ffd166"/><circle cx="22" cy="76" r="7" fill="#ffd166" opacity=".08"/></g>`;
+  // the sheet, and what's on it: everything in the bands that are open, the back of the paper over the ones folded under
+  s += svgRect(x + 1.4, y + 1.6, w, h, '#000', .3) + svgRect(x, y, w, h, '#f4efe2');
+  const shown = st.stage >= 3 ? 3 : 3 - st.stage;   // how many bands, from the bottom, are face up
+  const art = [st.head ? corpseHead(st.head) : '', st.stage >= 2 || st.stage >= 3 ? corpseBody() : '', st.stage >= 3 ? corpseLegs() : ''];
+  s += `<g shape-rendering="geometricPrecision"><clipPath id="cpaper"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#cpaper)">${art.join('')}</g>`;
+  if (st.stage === 1 || st.stage === 2){
+    const fy = y + (st.stage === 1 ? b : 2 * b);
+    s += `<rect x="${x}" y="${y}" width="${w}" height="${fy - y}" fill="#e6dfcc"/>` + `<path d="M${x} ${fy} L${x + w} ${fy}" stroke="#b9b09a" stroke-width=".8"/>` + `<rect x="${x}" y="${fy - 3}" width="${w}" height="3" fill="#d9d1bc" opacity=".6"/>`;
+    for (let k = 0; k < 5; k++) s += `<path d="M${x + 4 + k * 8} ${y + 3} l6 ${Math.min(fy - y - 6, 20)}" stroke="#d6cdb6" stroke-width=".4"/>`;   // the paper's back, a little rough
+    s += st.stage === 1 ? `<path d="M77 ${fy} L77 ${fy + 1.6} M83 ${fy} L83 ${fy + 1.6}" stroke="${CORPSE.ink}" stroke-width=".7"/>` : `<path d="M72 ${fy} L72 ${fy + 1.6} M88 ${fy} L88 ${fy + 1.6}" stroke="#6a4c9c" stroke-width=".6"/>`;   // just the ends of the lines, peeking over the fold
+    // the pen on the paper: Joy's pink pencil, then Sky's blue felt pen
+    const [c, py] = st.stage === 1 ? ['#f4a6c0', fy + 14] : ['#3d6cf0', fy + 14];
+    s += `<g transform="rotate(-32 100 ${py})"><rect x="92" y="${py - 1}" width="18" height="2.2" fill="${c}"/><polygon points="92,${py - 1} 92,${py + 1.2} 89,${py + .1}" fill="#e8c39a"/><polygon points="89.8,${py - .2} 89.8,${py + .4} 89,${py + .1}" fill="${CORPSE.ink}"/></g>`;
+  }
+  if (st.stage >= 3) s += `<path d="M${x} ${y + b} L${x + w} ${y + b} M${x} ${y + 2 * b} L${x + w} ${y + 2 * b}" stroke="#cfc6b0" stroke-width=".5"/>`;   // the two creases
+  s += '</g>';
+  return svgScene(st.stage >= 3 ? words('corpse.picture.done') : words('corpse.picture'), s);
+}
+function corpseSound(){   // the paper: a pen scratching, a crease pressed flat with a thumbnail, and the whole sheet opened out
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .3; out.connect(ac.destination);
+  const noise = (t, len, f, q, vol, shape) => { const n = Math.ceil(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * shape(i / n); const src = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(); src.buffer = b; fl.type = 'bandpass'; fl.frequency.value = f; fl.Q.value = q; g.gain.value = vol; src.connect(fl); fl.connect(g); g.connect(out); src.start(t); };
+  return {
+    scratch: () => { const t = ac.currentTime + .02; for (let k = 0; k < 9; k++) noise(t + k * .11 + Math.random() * .04, .07, 3800 + Math.random() * 1400, 3, .25, x => Math.sin(Math.PI * x)); },
+    fold: () => { const t = ac.currentTime + .02; noise(t, .35, 1200, .8, .35, x => (1 - x) * (1 + Math.sin(x * 40) * .3)); noise(t + .3, .12, 600, 1, .4, x => 1 - x); },
+    open: () => { const t = ac.currentTime + .02; noise(t, .7, 900, .6, .4, x => Math.sin(Math.PI * x)); },
+    close: () => { try { ac.close(); } catch (e) {} }
+  };
+}
+GAMES.corpse = (t, ui) => {
+  const st = { head: null, stage: 0 };
+  let snd = null;
+  const draw = () => ui.scene(`<div class="roombox"><div class="roomwrap">${corpseSvg(st)}</div></div>`);
+  const names = { face: words('corpse.head.face'), tv: words('corpse.head.tv'), trophy: words('corpse.head.trophy'), mic: words('corpse.head.mic') };
+  const pick = k => {
+    if (st.head) return;
+    if (!snd){ snd = corpseSound(); if (snd) cleanup = () => snd.close(); }
+    st.head = k; draw(); onKey = null;
+    if (snd) snd.scratch();
+    ui.controls(''); ui.say(words('corpse.drew', { head: names[k].toLowerCase() }));
+    later(() => { st.stage = 1; draw(); if (snd){ snd.fold(); later(() => snd.scratch(), 400); } ui.say(words('corpse.fold')); }, CORPSE.fold);
+    later(() => { st.stage = 2; draw(); if (snd){ snd.fold(); later(() => snd.scratch(), 400); } ui.say(words('corpse.fold2')); }, CORPSE.fold * 2.4);
+    later(() => {
+      ui.controls(`<button class="btn" id="corpseopen" type="button">${words('corpse.unfold')}</button>`);
+      $('#corpseopen').onclick = open; focus($('#corpseopen'));
+      ui.say(words('corpse.ready'));
+    }, CORPSE.fold * 3.6);
+  };
+  const open = () => {
+    if (st.stage >= 3) return;
+    st.stage = 3; S.corpse = st.head; draw();
+    if (snd) snd.open();
+    const keep = cleanup; cleanup = null; ui.finish(({ face: words('corpse.done.face'), tv: words('corpse.done.tv'), trophy: words('corpse.done.trophy'), mic: words('corpse.done.mic') })[st.head]); cleanup = keep;
+    sayMore($('#dialog'), words('corpse.after'));
+  };
+  window.corpseDebug = { pick, open, get state(){ return Object.assign({}, st); } };
+  draw();
+  ui.say(t.story);
+  ui.controls(`<div class="choices choices--four">${CORPSE.heads.map((k, i) => `<button class="btn btn--alt" type="button" data-head="${k}"><span class="num">${i + 1}</span>${names[k]}</button>`).join('')}</div><p class="muted">${words('corpse.keys')}</p>`);
+  document.querySelectorAll('[data-head]').forEach(b => { b.onclick = () => pick(b.dataset.head); });
+  onKey = e => { const n = +e.key; if (n >= 1 && n <= 4) pick(CORPSE.heads[n - 1]); };
+  focus($('[data-head]'));
 };
 
 /* --- Comic: The Contract, between The Seating Chart and Dead Air. Thirty-one: the network wants the

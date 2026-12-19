@@ -1347,6 +1347,33 @@ done.mobile: regis.thinks: Everything balanced. Everyone but me.
 picture: A dining room set for Christmas: seven friends behind a long table with a turkey and two candles, a window at one end, a kitchen door at the other, and Regis standing at the window end with a clipboard
 picture.done: The same table, painted now like Leonardo's Last Supper: the walls fall back toward the middle seat, dark hangings down both sides, three windows with blue hills behind, the middle one right behind Sky. The candles are lit and every friend is smiling, and Regis stands at the end with the gravy, the only one without a chair
 
+[corpse]
+# Right after The Seating Chart, the same night, before The Contract: after dinner, the Surrealists'
+# parlour game. You draw the head (four choices), the paper is folded so nobody sees it, Joy draws the
+# body, Sky the legs, then you unfold it. "drew" is said with the head you picked ({head}, lower case);
+# "done." is the line for that head, then "after". The drawings are in corpseSvg() in index.html.
+kind: Exquisite corpse
+title: The Exquisite Corpse
+story: After dinner, Joy folds a sheet of paper in three. "Exquisite corpse. You do the head. No peeking."
+keys: Pick a head, or press 1 to 4.
+head.face: Your face
+head.tv: A TV
+head.trophy: A trophy
+head.mic: A microphone
+drew: You draw {head}. Joy folds it under before you're done.
+fold: Joy does the middle, tongue out, her arm round the paper like it's a test.
+fold2: Folded again, over to Sky. Sky is already laughing.
+ready: Three folds. Nobody has seen the whole thing.
+unfold: Unfold it
+done.face: Your face, Joy's suit, Sky's legs. Three people, one guy. It's you.
+done.tv: A TV on top. Underneath, your suit, your gold tie, your legs mid-kick. They drew you anyway.
+done.trophy: A trophy on top. Underneath, your suit and your tie. Somebody's in there.
+done.mic: A microphone on top. Under it, the rest of you. They know who holds it.
+after: regis.thinks: I drew the top. They drew the rest. Sounds about right.
+# What the picture shows, for screen readers.
+picture: The friends' table after dinner, from above: dessert plates, a coffee cup, a candle stub, and a sheet of paper folded in three, a pen lying on it
+picture.done: The same table, the paper opened out: a head on top, a purple suit and gold tie in pink-pencil hatching in the middle, and two dancing legs in striped socks in blue felt pen at the bottom
+
 [contract]
 # Between The Seating Chart and Dead Air: the moment it turned. Thirty-one, and the network wants
 # the Christmas special, live, every year, on Friendsmas night. It plays as a comic page, four

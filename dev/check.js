@@ -243,6 +243,13 @@ const PLAYERS = {
     await p.click('#flakeopen');
     await p.waitForSelector('#next', { timeout: 6000 });
   },
+  async corpse(g){                                 // The Exquisite Corpse: pick a head, wait for the folds, unfold it
+    const p = g.page;
+    await p.keyboard.press('2');
+    await p.waitForSelector('#corpseopen', { timeout: 9000 });
+    await p.click('#corpseopen');
+    await p.waitForSelector('#next', { timeout: 8000 });
+  },
   async still(g){                                  // Still Life: four things on the table, then paint it
     const p = g.page;
     for (const k of ['1', '5', '6', '8']) await p.keyboard.press(k);

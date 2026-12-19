@@ -2394,3 +2394,6 @@ Monet's magpie from Five to Midnight now follows Regis to The Window: it sits on
 
 ## Round 322: the new rooms' state in the save
 A tidy-up, no new content: the state the newer rooms keep (the snowflake's cuts, the mobile, the contract, the portrait and its sides, the still life, the gallery) now starts out empty in both the first load and New Game, like every older room's does. Before, a fresh game simply didn't have those keys, which worked but made saved games and the debug view inconsistent.
+
+## Round 323: new room, The Exquisite Corpse
+After the seating chart, the same night, Joy folds a sheet of paper in three for the Surrealists' parlour game. You draw the head (your face, a TV, a trophy or a microphone), the sheet folds over so nobody sees, Joy draws the middle in pink pencil with her arm round it like a test, Sky does the legs in blue felt pen, already laughing. Unfold it: whatever you drew on top, they drew the rest of you, the purple suit, the gold tie, one leg kicked high in striped socks. "A TV on top. Underneath, your suit, your gold tie, your legs mid-kick. They drew you anyway." Then: "I drew the top. They drew the rest. Sounds about right." Short, one choice, between The Seating Chart and The Contract. dev/check.js has a player for it.
