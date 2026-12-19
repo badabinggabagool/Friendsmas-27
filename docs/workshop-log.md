@@ -2506,3 +2506,6 @@ If you watched the Commercial Break as far as the testimonial, the woman with bl
 
 ## Round 359: the waiting room goes on forever
 The portal's beige waiting room (yours is 9,412, now serving 4) has a doorway now, and through it the same room again, after George Tooker's The Waiting Room: booths running back to a vanishing point, a little snowman waiting in every one. The clock with no hands hangs over the door.
+
+## Round 360: Golconda over the office party
+The portal's office retirement party has a window now: a calm blue afternoon over brick buildings, and rows of penguins in ties hanging in the air, after Magritte's Golconda. Nobody at the party has noticed. One of them might be Doug.
