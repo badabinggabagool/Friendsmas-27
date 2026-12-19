@@ -5319,9 +5319,28 @@ GAMES.gallery = (t, ui) => {
    after two wrong, a faint arrow shows the next step. The picture is his shirt front, looking down,
    with the tie at each stage of the knot (knotTie()). S.knot: how many times it came out a bow. --- */
 const KNOT = { steps: ['over', 'under', 'over', 'up', 'down'], show: .95, keys: { ArrowRight: 'over', ArrowLeft: 'under', ArrowUp: 'up', ArrowDown: 'down' } };   // each key points the way the wide end goes
-function knotBack(){   // looking down at himself: chin, open white collar, a brown corduroy jacket, a wooden floor far below
-  let s = svgRect(0, 0, 160, 100, '#3a2a20');
-  for (let x = 0; x < 160; x += 14) s += svgRect(x, 0, .6, 100, '#2e2018');
+// The floor far below has become a page from Leonardo's notebooks: old paper with foxing, and in the
+// margins his sepia studies of a hand and of the knot, loop by loop, with notes in his mirror writing.
+// The notes are the four words Joy says (say.over, say.under, say.up, say.down), written backwards.
+function knotLeonardo(){
+  const S = '#7a5230', L = `fill="none" stroke="${S}" stroke-width=".35" stroke-linecap="round" stroke-linejoin="round"`;
+  let s = svgRect(0, 0, 160, 100, '#e7d8b6') + '<g shape-rendering="geometricPrecision">';
+  [[12, 20, 5], [146, 70, 6], [20, 86, 4], [140, 12, 3]].forEach(([x, y, r]) => { s += `<circle cx="${x}" cy="${y}" r="${r}" fill="#c9a86a" opacity=".25"/>`; });   // foxing
+  // a study of a hand, holding the tie's two ends
+  s += `<path d="M6 50 Q10 44 16 44 L24 43 Q26 43 26 44.6 L18 46 M16 44 L24 40.6 Q26 40.4 25.6 42 M15.4 45 L23 38.2 Q24.8 37.6 24.6 39.4 M14 46 L20 37.4 Q21.6 36.6 21.8 38.6 L16 48 M6 50 Q8 56 14 56 L18 52" ${L}/>`;
+  for (let k = 0; k < 6; k++) s += `<path d="M${8 + k * 1.4} ${52 + k * .4} l2 -2.4" ${L} stroke-width=".22"/>`;   // his hatching, left-handed, top left to bottom right
+  // the knot, step by step, as small diagrams down the right margin
+  [[142, 22], [142, 42], [142, 62]].forEach(([x, y], i) => {
+    s += `<path d="M${x - 4} ${y - 6} L${x} ${y + 6} M${x + 4} ${y - 6} Q${x + 2} ${y} ${x - 3 + i * 2} ${y + 3} Q${x - 6 + i} ${y + 5} ${x} ${y + 1}" ${L}/><circle cx="${x}" cy="${y}" r="${3 + i}" ${L} stroke-dasharray=".8 .8" opacity=".6"/>`;
+    s += `<text x="${x + 8}" y="${y + 1}" font-family="Georgia, serif" font-style="italic" font-size="2.4" fill="${S}" transform="translate(${2 * (x + 8)} 0) scale(-1 1)" text-anchor="end">${esc([words('knot.say.over'), words('knot.say.under'), words('knot.say.up')][i])}</text>`;   // mirror writing
+  });
+  [[4, 12, words('knot.say.down')], [4, 70, words('knot.say.over')], [4, 94, words('knot.say.under')]].forEach(([x, y, t]) => { s += `<text x="${x}" y="${y}" font-family="Georgia, serif" font-style="italic" font-size="2.6" fill="${S}" transform="translate(${2 * x + 22} 0) scale(-1 1)">${esc(t)}</text>`; });
+  for (let y = 16; y < 34; y += 3) s += `<path d="M4 ${y} q6 -.6 12 0 t10 .2" ${L} stroke-width=".2" opacity=".7"/>`;   // lines of notes too small to read
+  for (let y = 76; y < 92; y += 3) s += `<path d="M134 ${y} q6 -.6 12 0 t10 .2" ${L} stroke-width=".2" opacity=".7"/>`;
+  return s + '</g>';
+}
+function knotBack(){   // looking down at himself: chin, open white collar, a brown corduroy jacket, on a page of Leonardo's notebooks
+  let s = knotLeonardo();
   s += `<polygon points="44,14 116,14 128,100 32,100" fill="#f3efe2"/>` + `<polygon points="46,14 80,24 60,100 32,100" fill="#7a4d2c"/>` + `<polygon points="114,14 80,24 100,100 128,100" fill="#7a4d2c"/>`;
   for (let k = 0; k < 9; k++) s += `<line x1="${38 + k * 2.6}" y1="${100}" x2="${50 + k * 2.6}" y2="${18 + k * .8}" stroke="#6b4226" stroke-width=".5"/>` + `<line x1="${122 - k * 2.6}" y1="100" x2="${110 - k * 2.6}" y2="${18 + k * .8}" stroke="#6b4226" stroke-width=".5"/>`;   // corduroy
   s += `<polygon points="58,10 80,20 102,10 102,16 80,26 58,16" fill="#ffffff"/>` + `<polygon points="58,16 80,26 72,30" fill="#e6e1d6"/><polygon points="102,16 80,26 88,30" fill="#e6e1d6"/>`;   // the collar, turned up for the tie

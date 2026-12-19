@@ -1143,7 +1143,7 @@ keys: Arrow keys or the buttons, in her order.
 bow: It's a bow. Joy laughs. "Watch again."
 done: joy.neutral: There. Now you look like you.
 # What the picture shows, for screen readers.
-picture: Looking down at a white shirt collar and a brown corduroy jacket, a gold tie draped round the neck, and a pair of hands in black sleeves showing how to knot it
+picture: Looking down at a white shirt collar and a brown corduroy jacket, on what looks like a page of Leonardo's notebooks, sepia studies of a hand and of the knot in the margins, notes in mirror writing, a gold tie draped round the neck, and a pair of hands in black sleeves showing how to knot it
 picture.done: Looking down at a white shirt and a brown corduroy jacket with a neatly knotted gold tie
 
 [rehearsal]
