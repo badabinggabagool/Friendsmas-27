@@ -2247,3 +2247,7 @@ Seven years old, the last day before the break, Mrs. Abernathy's class. The pape
 ## Round 281: the teacher at the Pilot
 After The Snowflake, The Pilot's first contestant isn't a stranger any more: "Our first contestant taught me scissors in second grade. Mrs. Abernathy!" She's already the one face in the crowd at the thousandth show, so now she's there at seven, twenty-two and forty.
 
+
+## Round 282: Dead Air becomes a Rothko
+The longer Regis says nothing, the more the studio gives way to a painting: a deep red ground, a field of warm orange-red floating over one of near-black, soft scumbled edges, the top one slowly breathing. He fades into it, a ghost in the colour. Say something and the studio snaps back. Hold the quiet to the break and the painting is all there is for a moment before the room returns through it.
+
