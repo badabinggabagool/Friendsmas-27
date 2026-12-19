@@ -2391,3 +2391,6 @@ In Norman Rockwell's Triple Self-Portrait, the painter has pinned the masters' s
 
 ## Round 321: the magpie follows, and two credits
 Monet's magpie from Five to Midnight now follows Regis to The Window: it sits on the snowy sill with the cat or the pigeon, if one came along. The credits add two cast lines when you've seen them: "Sky | dead center, as requested" and "A magpie | on loan from Monet". The Darkroom blooper now reads "a little too ghostly, or a little too Man Ray". magpieSvg() in index.html.
+
+## Round 322: the new rooms' state in the save
+A tidy-up, no new content: the state the newer rooms keep (the snowflake's cuts, the mobile, the contract, the portrait and its sides, the still life, the gallery) now starts out empty in both the first load and New Game, like every older room's does. Before, a fresh game simply didn't have those keys, which worked but made saved games and the debug view inconsistent.
