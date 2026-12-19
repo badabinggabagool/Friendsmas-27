@@ -1482,6 +1482,8 @@ function screenCredits(){
     .concat(S.porch != null ? [words('credits.porch')] : [])   // after The Porch Light
     .concat((S.still || []).includes('lemon') ? [words('credits.lemon')] : [])
     .concat(S.portrait ? [words('credits.painter')] : [])   // after The Portrait   // after Still Life, if the lemon went on the table
+    .concat(S.seating != null ? [words('credits.sky')] : [])   // after The Seating Chart, where Sky got the middle and the halo
+    .concat(S.angel ? [words('credits.magpie')] : [])   // after Five to Midnight, where Monet's magpie watched
     .concat(S.knot != null ? [words('credits.tie')] : []);   // after The Knot
   // the bloopers: tonight's mistakes, kept for the end of the roll
   const wrongSigns = S.warmup == null ? 0 : wordList('warmup.line').length - S.warmup;
@@ -3781,6 +3783,10 @@ const ANGEL_FLAKES = Array.from({ length: 26 }, (_, i) => [(i * 47) % 156 + 2, (
 // The snow is painted the way Monet painted it in The Magpie: never white, but broken strokes of
 // lilac, blue, cream and pink, warm gold where their window's light falls, violet in every hollow.
 // And Monet's magpie, in the corner, watching.
+// Monet's magpie, from The Magpie: drawn at (134, 86) in the snow angel's yard, moved and scaled from there.
+function magpieSvg(dx, dy, k){
+  return `<g shape-rendering="geometricPrecision" transform="translate(${134 + dx} ${86 + dy}) scale(${k}) translate(-134 -86)"><path d="M137 84 L150 88 L149 89.4 L137 86 Z" fill="#2f5d63"/><ellipse cx="134" cy="84" rx="4.6" ry="2.9" fill="#15161f"/><ellipse cx="134.6" cy="85.4" rx="3" ry="1.4" fill="#f3f1ea"/><path d="M131.5 82.3 Q134 80.6 136.6 82.6" stroke="#f3f1ea" stroke-width=".9" fill="none"/><circle cx="129.4" cy="82" r="2" fill="#15161f"/><path d="M127.6 81.6 L125.8 82 L127.6 82.6 Z" fill="#15161f"/><circle cx="128.8" cy="81.5" r=".35" fill="#f3f1ea"/><path d="M134 87 L133.4 89 M135.4 87 L135.6 89" stroke="#15161f" stroke-width=".4"/></g>`;
+}
 function angelBack(){
   let s = svgRect(0, 0, 160, 100, '#cdd6ea');
   const COOL = ['#bdb8de', '#c6d5ee', '#eeebe0', '#e6d7e0', '#f6f7fb', '#b4c4e4'], WARM = ['#f5d98f', '#f2c879', '#fbe7b5', '#f0d2a0'];
@@ -3795,7 +3801,7 @@ function angelBack(){
   // the light from their window lies on the snow, a warm square with a cross in it; a shadow passes now and then
   s += `<polygon points="44,0 116,0 122,26 38,26" fill="#ffc95e" opacity=".42"/>` + svgRect(79, 0, 2, 26, '#a9a3d6', .55) + svgRect(41, 12, 78, 2, '#a9a3d6', .5);
   // the magpie, black and white with a long blue-green tail, looking at him sideways
-  s += `<g shape-rendering="geometricPrecision"><path d="M137 84 L150 88 L149 89.4 L137 86 Z" fill="#2f5d63"/><ellipse cx="134" cy="84" rx="4.6" ry="2.9" fill="#15161f"/><ellipse cx="134.6" cy="85.4" rx="3" ry="1.4" fill="#f3f1ea"/><path d="M131.5 82.3 Q134 80.6 136.6 82.6" stroke="#f3f1ea" stroke-width=".9" fill="none"/><circle cx="129.4" cy="82" r="2" fill="#15161f"/><path d="M127.6 81.6 L125.8 82 L127.6 82.6 Z" fill="#15161f"/><circle cx="128.8" cy="81.5" r=".35" fill="#f3f1ea"/><path d="M134 87 L133.4 89 M135.4 87 L135.6 89" stroke="#15161f" stroke-width=".4"/><ellipse cx="135" cy="90" rx="5" ry=".8" fill="#8f8fc4" opacity=".6"/></g>`;
+  s += magpieSvg(0, 0, 1) + `<ellipse cx="135" cy="90" rx="5" ry=".8" fill="#8f8fc4" opacity=".6"/>`;
   s += `<g class="angelpass"><polygon points="60,0 70,0 72,26 58,26" fill="#2a2236" opacity=".12"/></g>`;
   // his footprints, coming in from the bottom edge of the picture
   for (let i = 0; i < 6; i++) s += svgRect(i % 2 ? 84 : 76, 99 - i * 6, 2.4, 3.2, '#9a97cc');
@@ -7170,6 +7176,7 @@ function frostFront(){
   s += svgRect(x + w / 2 - 1, y, 2, h, '#e8e0cc') + svgRect(x, y + h / 2 - 1, w, 2, '#e8e0cc');
   s += svgRect(x - 8, y + h + 4, w + 16, 3, '#cfc6b0') + svgRect(x - 8, y + h + 7, w + 16, 1, '#8a8070');   // the sill
   s += buddySvg({ cat: [x + w - 18, y + h - 5, 1], pigeon: [x + w - 16, y + h - 9, 1] });   // whoever came along waits out here with him, on the sill
+  if (S.angel) s += magpieSvg(x + 4 - 134, y + h + 2.4 - 86, .6);   // and the magpie from the yard, still watching
   [[x - 6, 6], [x + 4, 9], [x + 20, 5], [x + 40, 11], [x + 58, 7], [x + 74, 10], [x + w - 2, 8]].forEach(([sx, sw]) => { s += svgRect(sx, y + h + 2, sw, 2, '#f3f6fb'); });   // snow along it
   [[12, 10], [20, 40], [8, 70], [146, 22], [150, 55], [140, 76], [26, 82], [136, 6], [70, 4], [104, 3]].forEach(([fx, fy]) => { s += svgRect(fx, fy, 1, 1, '#f3f6fb', .8); });
   return `<svg class="room frostfront" viewBox="0 0 160 100" shape-rendering="crispEdges" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">${s}</svg>`;

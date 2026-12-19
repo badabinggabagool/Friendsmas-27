@@ -2250,6 +2250,8 @@ porch: Whoever kept the porch light on | one of the friends
 lemon: A lemon | half-peeled, as is tradition
 # Only after The Portrait ([portrait]).
 painter: The Painter | who only paints in Cubism
+sky: Sky | dead center, as requested
+magpie: A magpie | on loan from Monet
 mirror: Your reflection | as the first contestant
 tie: One gold tie | as itself, every night for thirty years
 bells: The church bell choir | and the kid with two bells
@@ -2327,8 +2329,8 @@ blooper.stash.one: The Stash | one snowball from your own trap
 # The steps he missed in The First Dance (out of 16).
 blooper.dance: The First Dance | {n} stepped-on toes
 blooper.dance.one: The First Dance | one stepped-on toe
-blooper.darkroom: The Darkroom | {n} prints a little too ghostly, or a little too dark
-blooper.darkroom.one: The Darkroom | one print a little too ghostly, or a little too dark
+blooper.darkroom: The Darkroom | {n} prints a little too ghostly, or a little too Man Ray
+blooper.darkroom.one: The Darkroom | one print a little too ghostly, or a little too Man Ray
 # Wrong turns, all night.
 blooper.detours: Every wrong turn | all {n} of them, cut for time
 blooper.detours.one: The wrong turn | cut for time

@@ -2388,3 +2388,6 @@ Solve the seating chart and the dining room turns into Leonardo's Last Supper: t
 
 ## Round 320: the Rehearsal mirror, after Rockwell
 In Norman Rockwell's Triple Self-Portrait, the painter has pinned the masters' self-portraits to his canvas: the people he means to be. Regis at twenty-two has done the same with his bathroom mirror: a signed photo of Monty Silver tucked in one corner, a strip torn from the TV listings (ASK A HUNDRED, WEEKNIGHTS 7:30) in the other, and low down, a note in red crayon he didn't write: PAUSE. It's the hint, from the same hand as every other red crayon note tonight. rehClippings() in index.html.
+
+## Round 321: the magpie follows, and two credits
+Monet's magpie from Five to Midnight now follows Regis to The Window: it sits on the snowy sill with the cat or the pigeon, if one came along. The credits add two cast lines when you've seen them: "Sky | dead center, as requested" and "A magpie | on loan from Monet". The Darkroom blooper now reads "a little too ghostly, or a little too Man Ray". magpieSvg() in index.html.
