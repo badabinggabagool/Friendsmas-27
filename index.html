@@ -8856,6 +8856,15 @@ function backRoomSvg(card, tell){
   for (let x = 0; x < 160; x += 16) s += svgRect(x, 0, 1, 52, '#11131f') + svgRect(x + 5, 6 + (x % 3) * 9, 1, 14, '#1d2034') + svgRect(x + 10, 20 + (x % 5) * 5, 1, 10, '#15172a');
   s += svgRect(0, 52, 160, 2, '#2a2236') + svgRect(0, 54, 160, 16, '#141623');
   for (let x = 4; x < 160; x += 12) s += svgRect(x, 56, 8, 12, '#171a28') + svgRect(x, 56, 8, 1, '#1f2234');
+  // over the door, a cheap print of the famous dogs-playing-poker painting, except it's pigeons: three round a green
+  // table under a hanging lamp, one with a card tucked under his wing. Somebody here thinks it's a portrait
+  {
+    const P = (x, y, w, h, c, o) => svgRect(4 + x, 3 + y, w, h, c, o);
+    s += svgRect(3, 2, 27, 14, '#6b4a2a') + P(0, 0, 25, 12, '#2a1d18') + P(0, 0, 25, 12, '#ffcf80', .08);
+    s += P(5, 8, 16, 3, '#1f6b46') + P(5, 8, 16, .6, '#2f8a5a') + P(12, 1, 1, 3, '#0d0a08') + P(10.5, 4, 4, 1.5, '#ffd98a') + P(8, 5, 9, 5, '#ffd98a', .1);   // the table and its lamp
+    [[5.5, 5.5, '#8d93ad'], [11.5, 4.8, '#a9b0c4'], [17.5, 5.5, '#7d8399']].forEach(([x, y, c]) => { s += P(x, y, 3, 3, c) + P(x + .8, y - 1.4, 1.6, 1.6, c) + P(x + (x > 12 ? -.6 : 2.4), y - .9, .8, .5, '#ff9547') + P(x + 1, y - 1.9, 1.2, .5, '#1b1e33'); });   // three pigeons, two in hats
+    s += P(9.5, 8.4, 1.2, 1.6, '#f3efe2') + P(14.5, 8.6, 1.2, 1.6, '#f3efe2') + P(20, 6.3, 1, 1.3, '#f3efe2');      // cards, one under a wing
+  }
   // a high window onto the alley: rain on the glass and JACKPOT pink coming through it
   s += svgRect(103, 4, 22, 15, '#0a0c16') + svgRect(105, 6, 18, 11, '#2a1638') + svgRect(105, 6, 18, 4, '#ff5fa2', .35) + svgRect(113, 6, 1, 11, '#0a0c16');
   [[107, 7, 4], [110, 10, 5], [116, 7, 6], [120, 9, 3], [108, 13, 3]].forEach(([x, y, h]) => { s += svgRect(x, y, .6, h, '#c9b3ff', .5); });
@@ -8903,7 +8912,7 @@ function backRoomSvg(card, tell){
   // the corners fall away into the dark
   s += svgRect(0, 0, 160, 3, '#05060c', .5) + svgRect(0, 0, 3, 100, '#05060c', .4) + svgRect(157, 0, 3, 100, '#05060c', .4);
   const hat = tell === 'up' ? ' His hat is tipped back.' : tell === 'down' ? ' His hat is pulled down over his eye.' : '';
-  return svgScene(`A back room: a pigeon in a fedora deals cards at a green table, his shadow big on the wall beside him. The card in play is ${CARD_NAME[card]}.${hat}`, s);
+  return svgScene(`A back room: a pigeon in a fedora deals cards at a green table, his shadow big on the wall beside him, and over the door a print of pigeons playing poker. The card in play is ${CARD_NAME[card]}.${hat}`, s);
 }
 function backRoom(ui){
   ui.title(words('backroom.title'));

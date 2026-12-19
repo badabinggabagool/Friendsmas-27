@@ -2551,3 +2551,6 @@ The back of the truck already had one bare bulb and a cone of light. Now everyth
 
 ## Round 374: Keith Haring on the club wall
 Club Jackpot's back wall has two neon dancers on it now, one pink, one ice blue, in Keith Haring's line: fat outlines, arms up, little ticks round them to say they're moving. Haring drew on club walls; these dance whether anyone looks or not.
+
+## Round 375: Pigeons Playing Poker
+Over the door in the pigeon's Back Room, a cheap print of the famous dogs-playing-poker painting, only it's pigeons: three round a green table under a hanging lamp, two in hats, one with a card tucked under his wing. Somebody here thinks it's a portrait.
