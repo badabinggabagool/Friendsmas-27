@@ -1051,7 +1051,7 @@ talky: You got the songs. You got the DJ too, more than once.
 thin: Mostly hiss. There's a song in there somewhere.
 after: Years later, the DJ's bits are the ones you rewind to.
 label: FRIDAY MIX
-picture: A teenager's bedroom at night: a boombox on the desk with a blank tape in the deck, a poster of Monty Silver's game show on the wall, a streetlight outside the window, and a strip along the desk showing the songs and the talking coming up on the radio
+picture: A teenager's bedroom at night: a boombox on the desk with a blank tape in the deck, a poster of Monty Silver's game show on the wall, a streetlight outside the window, and a strip along the desk showing the songs and the talking coming up on the radio. While a song plays, coloured shapes drift up off the speakers, like a Kandinsky: yellow triangles, blue circles in circles, red zigzags
 picture.done: The same bedroom, the countdown over, and the tape in the deck labelled FRIDAY MIX
 
 [warmup]

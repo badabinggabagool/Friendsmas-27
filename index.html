@@ -2854,6 +2854,42 @@ function mixtapeSvg(done){
   s += '<g id="mxdyn"></g>';
   return svgScene(done ? words('mixtape.picture.done') : words('mixtape.picture'), s);
 }
+// The songs, seen the way Kandinsky said he saw music: shapes coming off the speakers and drifting up
+// the wall. Each song has its own: the bubblegum one is yellow triangles and red dots (his yellow was a
+// trumpet), the slow one is deep blue circles inside circles (his cello), the one with guitars is red
+// and black, all zigzags and sharp corners. Every shape lives for a few seconds; the DJ makes none.
+const MIX_SHAPES = [
+  { c: ['#ffd166', '#e5546a', '#ffb347', '#1b1e33'], kinds: ['tri', 'dot', 'tri', 'line'] },
+  { c: ['#3d6cf0', '#1f3f8f', '#7fb0e8', '#b28dff'], kinds: ['ring', 'ring', 'dot', 'arc'] },
+  { c: ['#e5546a', '#1b1e33', '#ffd166', '#c0392b'], kinds: ['zig', 'tri', 'check', 'line'] }
+];
+function mixKandinsky(T){
+  let a = MIX.lead, song = -1, out = '';
+  const rnd = (i, k) => { const v = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); };
+  for (const [kind, len] of MIX.segs){
+    if (kind === 'song') song++;
+    if (kind === 'song' && T > a && T < a + len + 3){
+      const S = MIX_SHAPES[song % MIX_SHAPES.length];
+      for (let k = 0; k < len / .2; k++){
+        const born = a + k * .2, age = T - born, life = 2.6 + rnd(k, song) * 1.4;
+        if (age < 0 || age > life) continue;
+        const id = song * 100 + k, side = k % 2 ? 113 : 47, u = age / life;
+        const x = side + (rnd(id, 1) - .5) * 10 + (rnd(id, 2) - .5) * 34 * u, y = 50 - u * (38 + rnd(id, 3) * 12), r = 1.5 + rnd(id, 4) * 3.2 + u * 1.8;
+        const c = S.c[Math.floor(rnd(id, 5) * S.c.length)], kd = S.kinds[Math.floor(rnd(id, 6) * S.kinds.length)], rot = (rnd(id, 7) * 360 + age * 40).toFixed(0);
+        const op = (Math.min(1, age * 4) * (1 - u * u) * .9).toFixed(2), at = `transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot})" opacity="${op}"`;
+        if (kd === 'tri') out += `<polygon points="0,${-r} ${(r * .87).toFixed(2)},${(r / 2).toFixed(2)} ${(-r * .87).toFixed(2)},${(r / 2).toFixed(2)}" fill="${c}" ${at}/>`;
+        else if (kd === 'dot') out += `<circle r="${(r * .6).toFixed(2)}" fill="${c}" ${at}/>`;
+        else if (kd === 'ring') out += `<g ${at}><circle r="${r.toFixed(2)}" fill="${c}"/><circle r="${(r * .62).toFixed(2)}" fill="#ffd166" opacity=".7"/><circle r="${(r * .3).toFixed(2)}" fill="#1b1e33"/></g>`;
+        else if (kd === 'arc') out += `<path d="M${-r} 0 A${r} ${r} 0 0 1 ${r} 0" stroke="${c}" stroke-width=".7" fill="none" ${at}/>`;
+        else if (kd === 'zig') out += `<path d="M${-r} 0 l${r / 2} ${-r / 2} l${r / 2} ${r} l${r / 2} ${-r} l${r / 2} ${r / 2}" stroke="${c}" stroke-width=".6" fill="none" ${at}/>`;
+        else if (kd === 'check') out += `<g ${at}>${[0, 1, 2, 3].map(q => `<rect x="${q % 2 ? 0 : -r / 2}" y="${q > 1 ? 0 : -r / 2}" width="${r / 2}" height="${r / 2}" fill="${(q === 0 || q === 3) ? c : '#f3efe2'}"/>`).join('')}</g>`;
+        else out += `<path d="M${-r * 1.4} 0 L${r * 1.4} 0" stroke="${c}" stroke-width=".5" ${at}/>`;
+      }
+    }
+    a += len;
+  }
+  return out ? `<g shape-rendering="geometricPrecision">${out}</g>` : '';
+}
 function mixtapeDyn(T, recs, rec){
   let s = '';
   const spin = rec ? T * 240 : 0;
@@ -2862,7 +2898,7 @@ function mixtapeDyn(T, recs, rec){
   }
   if (rec) s += `<circle cx="90" cy="34" r="1" fill="#ff3b3b"/>`;   // the red light
   const kind = mixAt(T);
-  if (kind === 'song') for (let i = 0; i < 2; i++){ const a = (T * 1.2 + i * .5) % 1; s += [47, 113].map(cx => svgRect(cx - 3 + i * 5, 44 - a * 10, 1, 2, '#ffd166', (1 - a).toFixed(2)) + svgRect(cx - 2 + i * 5, 44 - a * 10, 1, 1, '#ffd166', (1 - a).toFixed(2))).join(''); }
+  s += mixKandinsky(T);
   if (kind === 'talk') s += [47, 113].map(cx => svgRect(cx - 4, 42 - (T * 7 % 3), 8, 1, '#8d93ad', .7)).join('');
   // the strip: everything on the air, sliding left past the tape head
   let a = MIX.lead, out = '';

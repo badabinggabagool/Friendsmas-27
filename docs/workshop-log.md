@@ -2370,3 +2370,6 @@ The front yard was one flat pale blue. Now the snow is painted the way Monet pai
 
 ## Round 314: a Van Eyck mirror in the shed
 Between the shed door and the goose hangs the convex mirror from the Arnolfini Portrait, spiked frame and all. In the glass, the whole shed bent round, Regis small in the middle, and someone smaller in red behind him. Above it, Van Eyck's own wall signature with the name changed: "Regis fuit hic." Tap it: "Regis was here. You don't remember that either." Tap again: "Behind you, someone smaller, in red. You turn. Nobody." The key works on it too: "A tiny you holds up a tiny key." shedMirror() in index.html.
+
+## Round 315: The Countdown, seen like Kandinsky
+While a song plays on the radio, shapes now drift up off the boombox's speakers and fade on the wall, the way Kandinsky said he saw music. Each song has its own set: the bubblegum one is yellow triangles and red dots (his yellow was a trumpet), the slow one is deep blue circles inside circles (his cello), the one with guitars is red and black zigzags, triangles and a checkerboard. The DJ makes no shapes at all, so the wall goes quiet when he talks, which is also when you should let go of Record. mixKandinsky() in index.html.
