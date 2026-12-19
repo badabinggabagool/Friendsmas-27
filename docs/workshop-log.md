@@ -2367,3 +2367,6 @@ Regis's first apartment was a flat purple box. Now it's painted after Matisse's 
 
 ## Round 313: Five to Midnight, in Monet's snow
 The front yard was one flat pale blue. Now the snow is painted the way Monet painted it in The Magpie: hundreds of broken strokes of lilac, blue, cream and pink, gold where their window's light falls, and every hollow violet: the angel, the footprints, the window's cross. Monet's magpie sits in the corner, black and white with a long blue-green tail, watching him.
+
+## Round 314: a Van Eyck mirror in the shed
+Between the shed door and the goose hangs the convex mirror from the Arnolfini Portrait, spiked frame and all. In the glass, the whole shed bent round, Regis small in the middle, and someone smaller in red behind him. Above it, Van Eyck's own wall signature with the name changed: "Regis fuit hic." Tap it: "Regis was here. You don't remember that either." Tap again: "Behind you, someone smaller, in red. You turn. Nobody." The key works on it too: "A tiny you holds up a tiny key." shedMirror() in index.html.

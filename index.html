@@ -7743,11 +7743,31 @@ const SHED_HOTS = [
   { id: 'crate',  label: 'Crate',  l: 6,    t: 53, w: 22,   h: 35 },
   { id: 'rug',    label: 'Rug',    l: 35,   t: 76, w: 30,   h: 22 },
   { id: 'goose',  label: 'Sleeping goose', l: 69, t: 50, w: 22, h: 37 },
-  { id: 'plate',  label: 'Brass plate over the door', l: 41, t: 7, w: 18, h: 10 }
+  { id: 'plate',  label: 'Brass plate over the door', l: 41, t: 7, w: 18, h: 10 },
+  { id: 'mirror', label: 'Round mirror', l: 61, t: 33, w: 9.5, h: 20 }
 ];
+// The round mirror is Van Eyck's, from the Arnolfini Portrait: a convex glass in a spiked frame that
+// shows the whole room bent round, with the two small figures in the doorway. Here it's the shed,
+// Regis small in the middle, and someone smaller in red behind him. Over it, the painter's own
+// signature from that wall, with the name changed: Regis fuit hic, Regis was here.
+function shedMirror(){
+  const cx = 105, cy = 44, R = 6;
+  let s = `<g shape-rendering="geometricPrecision">`;
+  for (let k = 0; k < 10; k++){ const a = k / 10 * Math.PI * 2, x = cx + Math.cos(a) * (R + 1.6), y = cy + Math.sin(a) * (R + 1.6); s += `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="1.05" fill="#3a2614" stroke="#c9a23a" stroke-width=".25"/>`; }   // the ten little roundels round the frame
+  s += `<circle cx="${cx}" cy="${cy}" r="${R + .9}" fill="#2a1a0e" stroke="#7a5a2a" stroke-width=".5"/>`;
+  s += `<clipPath id="shedglass"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath><g clip-path="url(#shedglass)">`;
+  s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#2c2a4a"/><ellipse cx="${cx}" cy="${cy + 6}" rx="8" ry="4.4" fill="#6b4f3a"/>`;   // the wall and the floor, bowed
+  s += `<path d="M${cx - 4.6} ${cy - 3} Q${cx - 2} ${cy - 5} ${cx - 1.6} ${cy - .4} L${cx - 4.2} ${cy + .6} Z" fill="#1b2d5c"/><circle cx="${cx - 3.4}" cy="${cy - 2.4}" r=".5" fill="#f3efe2"/>`;   // the window, curved, and its moon
+  s += `<path d="M${cx + 2.6} ${cy - 3.2} Q${cx + 5} ${cy - 1} ${cx + 4.4} ${cy + 2.4} L${cx + 2.4} ${cy + 2.4} Z" fill="#8a5a36"/>`;   // the door
+  s += `<rect x="${cx - .8}" y="${cy - 1.2}" width="1.6" height="2.8" fill="#6a4c9c"/><circle cx="${cx}" cy="${cy - 1.8}" r=".7" fill="#f0c3a0"/><rect x="${cx - .15}" y="${cy - 1}" width=".3" height="1.6" fill="#ffd166"/>`;   // Regis, small, in the middle
+  s += `<rect x="${cx + 1.3}" y="${cy + .2}" width=".9" height="1.6" fill="#e5546a"/><circle cx="${cx + 1.75}" cy="${cy - .1}" r=".42" fill="#f0c3a0"/>`;   // and behind him, smaller, in red
+  s += `<ellipse cx="${cx - 2.4}" cy="${cy - 3.2}" rx="2.4" ry="1" fill="#ffffff" opacity=".18" transform="rotate(-30 ${cx - 2.4} ${cy - 3.2})"/></g>`;   // the shine on the glass
+  s += `<text x="${cx}" y="${cy - R - 3.2}" text-anchor="middle" font-family="'UnifrakturMaguntia', 'Old English Text MT', serif" font-style="italic" font-size="2.6" fill="#c9b3a0">${esc(words('shed.mirror.sign'))}</text></g>`;
+  return s + svgRect(cx - .5, cy - R - 2.2, 1, .8, '#8d93ad');   // the nail
+}
 
 function shedSvg(r){
-  let s = '<svg class="room" viewBox="0 0 160 100" shape-rendering="crispEdges" role="img" aria-label="Inside the shed by moonlight: a window, tools on nails, a crate, a rug, a door with a brass name plate over it, and a goose on a bed of straw under a shelf of flowerpots">';
+  let s = '<svg class="room" viewBox="0 0 160 100" shape-rendering="crispEdges" role="img" aria-label="Inside the shed by moonlight: a window, tools on nails, a round convex mirror in a spiked frame, a crate, a rug, a door with a brass name plate over it, and a goose on a bed of straw under a shelf of flowerpots">';
   s += '<rect width="160" height="66" fill="#2c2a4a"/>';
   for (let x = 20; x < 160; x += 20) s += `<rect x="${x}" width="1" height="66" fill="#242240"/>`;
   s += '<rect y="66" width="160" height="34" fill="#6b4f3a"/>';
@@ -7769,6 +7789,7 @@ function shedSvg(r){
   s += `<polygon points="107,19 115,19 114,26 108,26" fill="#c0663a"/>` + svgRect(106, 18, 10, 2, '#d8794a') + `<polygon points="117,21 123,21 122,26 118,26" fill="#c0663a"/>` + svgRect(116, 20, 8, 2, '#d8794a') + svgRect(119, 17, 1, 3, '#3f7a52');
   s += svgRect(127, 19, 8, 7, '#8d93ad') + svgRect(127, 19, 8, 1, '#b8bfd4') + svgRect(127, 21, 8, 1, '#5b8def', .9) + svgRect(130, 16, 2, 3, '#5b8def', .6);
   s += svgRect(140, 15, 2, 1, '#2a2418') + svgRect(138, 16, 6, 2, '#2a2418') + svgRect(139, 18, 4, 6, '#f3efe2', .18) + svgRect(138, 18, 1, 6, '#2a2418') + svgRect(143, 18, 1, 6, '#2a2418') + svgRect(138, 24, 6, 2, '#2a2418');
+  s += shedMirror();
   // a cobweb in the corner by the window
   s += `<path d="M0,0 L10,0 M0,0 L0,10 M0,0 L8,8 M0,5 Q3,3 5,0 M0,8 Q6,6 8,0" stroke="#8d93ad" stroke-width=".4" fill="none" opacity=".6"/>`;
   // a brass name plate over the door, and the door
@@ -7868,7 +7889,7 @@ function shedSound(){   // the shed at night: wind at the boards, the goose snor
 }
 
 GAMES.shed = (t, ui) => {
-  const r = { key: false, held: false, crate: false, rug: false, goose: false, door: false, done: false };
+  const r = { key: false, held: false, crate: false, rug: false, goose: false, door: false, done: false, mirror: false };
   let snd = null;
   const hear = () => { if (!snd && (snd = shedSound())) cleanup = () => snd.close(); };
 
@@ -7894,6 +7915,7 @@ GAMES.shed = (t, ui) => {
     if (r.held && id !== 'door'){ if (snd) snd.tink(); return ui.say(words('shed.key.on.' + (id === 'goose' && r.goose ? 'goose.awake' : id))); }   // the key, tried on the wrong thing
     if (id === 'window') return ui.say(words('shed.window'));
     if (id === 'plate') return ui.say(words('shed.plate'));
+    if (id === 'mirror'){ const again = r.mirror; r.mirror = true; return ui.say(again ? words('shed.mirror.again') : words('shed.mirror')); }
     if (id === 'crate'){
       if (r.crate) return ui.say(words('shed.crate.again'));
       r.crate = true; S.items.push('bell'); renderHud(); draw();

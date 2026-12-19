@@ -280,6 +280,12 @@ door.hint: Locked. Tap the brass key below, then tap the door.
 # The brass plate over the back door: what it says, and its line when tapped.
 plate.name: REGIS
 plate: Your name, polished. Somebody keeps it shiny. It isn't you.
+# The round mirror between the door and the goose (Van Eyck's, from the Arnolfini Portrait). "sign"
+# is written over it, small, in old-fashioned letters: the painter's own signature, with the name changed.
+mirror.sign: Regis fuit hic
+mirror: A round mirror. Over it, in curly old letters: Regis fuit hic. Regis was here. You don't remember that either.
+mirror.again: In the glass, the whole shed, bent round. You, small, in the middle. Behind you, someone smaller, in red. You turn. Nobody.
+key.on.mirror: You hold the key up to the mirror. A tiny you holds up a tiny key.
 win: The key turns. Behind the door, a stone ring hums with violet light. You lean in. The fog leans back.
 
 [alley]
