@@ -2259,3 +2259,6 @@ The truck, the bin, Both Hands, the vault, the Rerun and the jungle, cut down. "
 ## Round 284: new room, Still Life
 Four in the morning after the thousandth show, the prints drying. The kitchen table is empty: put four things on it, from eight (a trophy, gold coins, a gold watch, the microphone, a lemon half-peeled, half a pie, a photo of the friends, a candle). As you choose, it's the brown underpainting of an old Dutch still life. Paint it, and the glazes come up in colour, the varnish yellows and cracks, and a gilded frame arrives with a brass plate: REGIS. Then the museum label: "Regis, Still Life with Trophy, Lemon, Pie and Candle. Oil on kitchen table." Three gold things: "It glows. It's cold. A museum buys it." Three warm things: "Nobody would pay for it. It hangs over the friends' couch." The microphone: "In the old paintings, this is where the skull goes." Between The Darkroom and the portal.
 
+
+## Round 285: the painting in the credits
+The still life you painted now hangs in the credits' album, frame and all ("Still Life, oil on kitchen table"), next to the snowflake. If the lemon went on the table, the cast list thanks "A lemon | half-peeled, as is tradition".
