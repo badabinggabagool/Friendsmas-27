@@ -2476,3 +2476,6 @@ The Trivia Room still had its placeholder note and one question about Santa. Now
 
 ## Round 349: the last question, in a de Chirico square
 For the third question ("Who are you without the show?") the curtain is gone. The stage stands in an empty piazza out of Giorgio de Chirico: green evening sky going gold, an arcade running off into the distance, a red tower with its pennant, a little train smoking on the horizon, and shadows much too long. The boy's and the podium's reach all the way to Regis, and a statue nobody can see throws one in from the edge. The board keeps the tick or cross from the question before. triviaSvg(mark, deep) / triviaPiazza().
+
+## Round 350: the boy remembers
+If you answered "I'll get back to you" in the Trivia Room, the Finale's host brings it up before the last question: "You said you'd get back to me. It's nearly midnight." New save field S.backTo (in both S defaults), set on the Trivia Room's last question.

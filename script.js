@@ -2043,6 +2043,8 @@ ticket: spirit: Thank you for waiting.
 # Said just before the last talk line, only if you let go of the envelope in Both Hands ([ledge]).
 letgo: spirit: Earlier tonight, our contestant let go of the grand prize.
 letgo: spirit: That has never happened on this show.
+# Only if you answered "I'll get back to you" in the Trivia Room.
+backto: spirit: You said you'd get back to me. It's nearly midnight.
 question: What do you want?
 option: The money
 option: To win, for once
