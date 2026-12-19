@@ -2446,3 +2446,6 @@ The little print on the living-room wall in Ask a Hundred, "a little white house
 
 ## Round 339: reduced motion, checked
 Went through the newer animations for people who've asked their device for less motion. All of them already stood still (the Klimt envelope, the Turner light, the Van Gogh stars, the poster drop, the Rothko fade, the snow-angel shadow) except the Duchamp cue cards, which faded in and out; now they just appear and go.
+
+## Round 340: the code guide catches up
+docs/code-guide.md now mentions every piece of art added in this workshop under its room (Leonardo's notebook in The Knot, the Rockwell clippings, the Last Supper, Degas pastel, Giotto's comet, Reiniger silhouettes, Kandinsky shapes, the Matisse room, the Creation of Adam, the Van Eyck mirror, the Christo wrap) and a closing note for the rest, so the next person to open the code can find them.
