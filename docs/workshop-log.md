@@ -2536,3 +2536,6 @@ The desk in The Card now sits in a slab of soft afternoon light from a window of
 
 ## Round 369: a vanitas over the Stash
 Over the three boxes marked TO: ME now hangs a small Dutch vanitas: a skull in a paper party hat, a stack of gold coins, a candle just snuffed with its last smoke, a pocket watch. The old painters' warning about money and time, at the exact moment Regis is about to grab last year's prize.
+
+## Round 370: code guide
+docs/code-guide.md covers rounds 363 to 369 too: the Escher print in the Maze, the Pilot's Grandma Moses, the Weegee flash, the Card's Vermeer light and the Stash's vanitas.
