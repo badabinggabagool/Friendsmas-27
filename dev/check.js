@@ -260,6 +260,13 @@ const PLAYERS = {
     await p.evaluate(() => window.mobileDebug.solve());
     await p.waitForSelector('#next', { timeout: 3000 });
   },
+  async comic(g){                                  // The Contract: two panels on, say something, then hold Sign
+    const p = g.page;
+    await p.click('#cnext'); await p.click('#cnext');
+    await p.keyboard.press('2');
+    await p.evaluate(() => window.contractDebug.sign());
+    await p.waitForSelector('#next', { timeout: 5000 });
+  },
   async star(g){                                   // The Star: line the star up over the swaying tip, then put it on
     const p = g.page;
     await p.evaluate(() => window.starDebug.aim());

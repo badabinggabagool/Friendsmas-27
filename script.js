@@ -1330,6 +1330,37 @@ done.mobile: regis.thinks: Everything balanced. Everyone but me.
 picture: A dining room set for Christmas: seven friends behind a long table with a turkey and two candles, a window at one end, a kitchen door at the other, and Regis standing at the window end with a clipboard
 picture.done: The same table, the candles lit and every friend smiling, and Regis standing at the end with the gravy, the only one without a chair
 
+[contract]
+# Between The Seating Chart and Dead Air: the moment it turned. Thirty-one, and the network wants
+# the Christmas special, live, every year, on Friendsmas night. It plays as a comic page, four
+# panels. In the third you pick what he says ("say", in order, and the boss's "reply" to each);
+# in the fourth you hold Sign. It can't be changed: he signed. Tuned in CONTRACT in index.html.
+kind: Comic
+title: The Contract
+story: Thirty-one. The network's top floor. They want you for the Christmas special.
+caption.1: Thirty-one. The top floor.
+exec: The Christmas special. Live. Every year. Name your price.
+caption.2: Meanwhile, in your pocket...
+# What the phone's little screen says.
+screen: FRIENDSMAS
+buzz: BZZT!
+phone: The phone in your pocket buzzes. It's Friendsmas night. They're setting a place.
+ask: He's waiting. What do you say?
+say: Any night but that one?
+say: Double it.
+say: Where do I sign?
+reply: "It's live, kid. That night is the show."
+reply: "Done." He doesn't blink.
+reply: He smiles. The pen slides across.
+next: Next panel
+keys: Next panel, or Space.
+sign: Sign
+signkeys: Hold Sign, or hold Space.
+think: Just this once.
+done: It wasn't once.
+# What the picture shows, for screen readers.
+picture: A comic page in four panels, all thick lines and printed dots: a network boss behind a big desk, a phone buzzing in a purple pocket, Regis sweating in his gold tie, and his hand signing a contract
+
 [deadair]
 # After The Seating Chart, before The Blizzard Show: the Christmas special, live, with the
 # teleprompter dead. Each press of Say something plays the next "fill" line and resets the quiet.

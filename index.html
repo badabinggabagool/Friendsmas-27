@@ -737,6 +737,7 @@ const ROOMS = [
   { id: 'pilot',        type: 'wheel' },         // the first night of his first show, at twenty-two: a pizza-box prize wheel
   { id: 'dance',        type: 'dance' },         // his wedding night, after the band went home: a music-box waltz with Joy
   { id: 'seating',      type: 'seating' },       // at thirty, his turn to host Friendsmas: a seating chart with every friend on it but him
+  { id: 'contract',     type: 'comic' },         // at thirty-one, the network's top floor: the Christmas special, live, on Friendsmas night
   { id: 'deadair',      type: 'quiet' },         // the Christmas special, live, and the teleprompter dies: say something, or don't
   { id: 'blizzard',     type: 'prompter' },      // show five hundred, at thirty-four: the blizzard ices over the teleprompter
   { id: 'bigboard',     type: 'match' },         // the thousandth show: six prizes on a board, and what each one cost
@@ -4716,6 +4717,149 @@ GAMES.balance = (t, ui) => {
   raf = requestAnimationFrame(frame);
   ui.say(t.story);
   focus($('#mobr'));
+};
+
+/* --- Comic: The Contract, between The Seating Chart and Dead Air. Thirty-one: the network wants the
+   Christmas special, live, every year, on Friendsmas night. The memory plays as a comic page, four
+   panels in the style of Lichtenstein's blown-up comics: thick black lines, flat colour, Ben-Day dots,
+   balloons in capitals. Panels come one at a time (Next, or Space); in the third you pick what he says
+   (1 to 3); in the fourth you hold Sign (or Space) and the signature writes itself out, while the
+   phone in his pocket buzzes in the second panel. It can't be changed: he signed. S.contract is what
+   he said. window.contractDebug for the checks. --- */
+const CONTRACT = { sign: 1.8, says: ['night', 'double', 'where'],
+  ink: { k: '#111111', paper: '#fbf8ef', yellow: '#ffd320', red: '#e8352b', blue: '#2a6fd6', navy: '#1c2f6a', skin: '#f6c9a0', dot: '#e8352b', grey: '#c8ccd4', purple: '#6a3a8a' } };
+function contractDefs(){
+  const I = CONTRACT.ink;
+  const dots = (id, bg, fg, r, gap) => `<pattern id="${id}" width="${gap}" height="${gap}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="${gap}" height="${gap}" fill="${bg}"/><circle cx="${gap / 2}" cy="${gap / 2}" r="${r}" fill="${fg}"/></pattern>`;
+  return `<defs>${dots('bdSkin', I.paper, I.dot, .42, 1.6)}${dots('bdSky', I.paper, I.blue, .5, 1.6)}${dots('bdYel', I.paper, I.yellow, .62, 1.6)}${dots('bdGrey', I.paper, '#8a90a0', .4, 1.4)}</defs>`;
+}
+/* A speech or thought balloon, with its words in comic capitals; tail points at (tx, ty). */
+function comicBalloon(x, y, w, h, tx, ty, text, think){
+  const I = CONTRACT.ink, lines = String(text).toUpperCase().match(/.{1,16}(\s|$)/g) || [text], long = Math.max(...lines.map(l => l.trim().length)), fs = Math.min(4.2, (h - 2) / Math.max(1, lines.length) * .78, w * .74 / (long * .62));
+  let s = think ? [0, 1, 2].map(k => `<circle cx="${x + w / 2 + (tx - x - w / 2) * (.45 + k * .22)}" cy="${y + h + (ty - y - h) * (.45 + k * .22)}" r="${1.4 - k * .35}" fill="${I.paper}" stroke="${I.k}" stroke-width=".5"/>`).join('')
+    : `<polygon points="${x + w * .4},${y + h - .6} ${x + w * .58},${y + h - .6} ${tx},${ty}" fill="${I.paper}" stroke="${I.k}" stroke-width=".6"/>`;
+  s += `<ellipse cx="${x + w / 2}" cy="${y + h / 2}" rx="${w / 2}" ry="${h / 2}" fill="${I.paper}" stroke="${I.k}" stroke-width=".7"/>`;
+  if (!think) s += `<polygon points="${x + w * .41},${y + h - 1.2} ${x + w * .57},${y + h - 1.2} ${x + w * .5},${y + h + .4}" fill="${I.paper}"/>`;
+  s += lines.map((l, i) => `<text x="${x + w / 2}" y="${(y + h / 2 + (i - (lines.length - 1) / 2) * fs * 1.1 + fs * .36).toFixed(2)}" text-anchor="middle" font-family="'Comic Sans MS', 'Comic Neue', 'Chalkboard SE', 'Arial Black', sans-serif" font-weight="bold" font-style="italic" font-size="${fs.toFixed(2)}" fill="${I.k}">${esc(l.trim())}</text>`).join('');
+  return s;
+}
+const comicCaption = (x, y, w, text) => { const I = CONTRACT.ink; w = Math.max(w, String(text).length * 2.15 + 3); return `<rect x="${x}" y="${y}" width="${w}" height="6" fill="${I.yellow}" stroke="${I.k}" stroke-width=".6"/><text x="${x + 1.6}" y="${y + 4.3}" font-family="'Comic Sans MS', 'Comic Neue', 'Arial Black', sans-serif" font-weight="bold" font-size="3.4" fill="${I.k}">${esc(String(text).toUpperCase())}</text>`; };
+const CONTRACT_PANELS = [[3, 3], [81, 3], [3, 51], [81, 51]], CONTRACT_W = 76, CONTRACT_H = 46;
+function contractPanel(n, st){
+  const I = CONTRACT.ink, [px, py] = CONTRACT_PANELS[n], L = `stroke="${I.k}" stroke-width=".9" stroke-linejoin="round"`;
+  let s = `<g transform="translate(${px} ${py})"><clipPath id="cp${n}"><rect width="${CONTRACT_W}" height="${CONTRACT_H}"/></clipPath><g clip-path="url(#cp${n})">`;
+  if (n === 0){   // the network's office: a big man behind a big desk, the city through the glass, a contract between them
+    s += `<rect width="76" height="46" fill="url(#bdYel)"/>` + [8, 20, 32, 44, 56, 68].map((x, i) => `<rect x="${x}" y="${10 + (i % 3) * 4}" width="9" height="40" fill="${I.blue}" ${L}/>`).join('');
+    s += `<path d="M22,46 L24,24 Q38,16 52,24 L54,46 Z" fill="${I.navy}" ${L}/><circle cx="38" cy="17" r="7" fill="url(#bdSkin)" ${L}/><path d="M31,14 Q38,6 45,14 Q40,11 31,14 Z" fill="#b8b8b8" ${L}/><path d="M35,20 Q38,22 41,20" fill="none" ${L}/><circle cx="35.4" cy="16" r=".7" fill="${I.k}"/><circle cx="40.6" cy="16" r=".7" fill="${I.k}"/>`;
+    s += `<rect x="0" y="34" width="76" height="12" fill="#8a4a20" ${L}/><polygon points="30,36 46,36 48,42 28,42" fill="${I.paper}" ${L}/>`;
+    s += comicCaption(1.4, 1.4, 34, words('contract.caption.1')) + comicBalloon(41, 9.4, 34, 18, 44, 18, words('contract.exec'));
+  } else if (n === 1){   // his pocket, his phone, buzzing
+    const buzz = st.buzz ? (Math.sin(st.t * 60) * .8).toFixed(2) : 0;
+    s += `<rect width="76" height="46" fill="url(#bdSky)"/><path d="M0,0 L76,0 L76,46 L0,46 Z" fill="${I.purple}" opacity=".9"/><path d="M14,6 L62,6 L58,46 L18,46 Z" fill="#4a2a6a" ${L}/>`;
+    s += `<g class="cphone" transform="translate(${buzz} 0)"><rect x="28" y="10" width="20" height="34" rx="3" fill="${I.grey}" ${L}/><rect x="31" y="14" width="14" height="16" fill="#9ad8ff" ${L}/><text x="38" y="23.6" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="1.9" fill="${I.k}">${esc(words('contract.screen'))}</text>${[0, 1, 2].map(r => [0, 1, 2].map(c => `<rect x="${31.4 + c * 4.6}" y="${32 + r * 3.4}" width="3.6" height="2.4" rx=".6" fill="${I.paper}" stroke="${I.k}" stroke-width=".3"/>`).join('')).join('')}</g>`;
+    if (st.buzz) s += `<text x="10" y="20" font-family="'Arial Black', sans-serif" font-style="italic" font-weight="900" font-size="7" fill="${I.yellow}" stroke="${I.k}" stroke-width=".5" transform="rotate(-14 10 20)">${esc(words('contract.buzz'))}</text><text x="52" y="40" font-family="'Arial Black', sans-serif" font-style="italic" font-weight="900" font-size="6" fill="${I.yellow}" stroke="${I.k}" stroke-width=".5" transform="rotate(10 52 40)">${esc(words('contract.buzz'))}</text>`;
+    s += comicCaption(1.4, 1.4, 50, words('contract.caption.2'));
+  } else if (n === 2){   // Regis, close up, sweating, in the gold tie
+    s += `<rect width="76" height="46" fill="url(#bdSky)"/><path d="M14,46 Q16,30 38,28 Q60,30 62,46 Z" fill="${I.purple}" ${L}/><polygon points="36,30 40,30 41,46 35,46" fill="${I.yellow}" ${L}/>`;
+    s += `<ellipse cx="38" cy="18" rx="11" ry="13" fill="url(#bdSkin)" ${L}/><path d="M27,14 Q28,3 38,4 Q49,3 49,14 Q44,8 38,9 Q31,8 27,14 Z" fill="#2b2238" ${L}/>`;
+    s += `<path d="M31,16 Q33.4,14.6 35.6,16" fill="none" ${L}/><path d="M40.4,16 Q42.6,14.6 45,16" fill="none" ${L}/><circle cx="33.4" cy="17.4" r=".9" fill="${I.k}"/><circle cx="42.6" cy="17.4" r=".9" fill="${I.k}"/><path d="M33,24 Q38,26.6 43,24" fill="none" ${L}/>`;
+    s += `<path d="M47,13 q1.6,2.6 0,4 q-1.6,-1.4 0,-4 Z" fill="#9ad8ff" stroke="${I.k}" stroke-width=".4"/>`;   // a bead of sweat
+    if (st.said) s += comicBalloon(2, 2, 26, 18, 28, 20, wordAt('contract.say', CONTRACT.says.indexOf(st.said)));
+  } else {   // his hand, the pen, the line
+    s += `<rect width="76" height="46" fill="url(#bdGrey)"/><rect x="6" y="6" width="64" height="36" fill="${I.paper}" ${L}/>` + [10, 14, 18, 22].map(y => `<line x1="10" y1="${y}" x2="${y === 22 ? 44 : 64}" y2="${y}" stroke="#9aa0b0" stroke-width=".6"/>`).join('');
+    s += `<line x1="14" y1="34" x2="62" y2="34" stroke="${I.k}" stroke-width=".6"/><text x="12" y="34" font-family="Georgia, serif" font-size="3" fill="${I.k}">X</text>`;
+    const sig = 'M16,33 q2,-6 4,-1 q1,4 3,-2 q2,-5 3,0 q1,3 3,-1 q2,-3 3,1 q1,2 3,-2 l2,4 q3,-6 5,-1 q2,3 4,-2 q2,-2 4,1';
+    s += `<path id="csig" d="${sig}" fill="none" stroke="${I.blue}" stroke-width=".9" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${(100 - st.ink * 100).toFixed(1)}"/>`;
+    const [hx, hy] = [16 + st.ink * 40, 32 - Math.sin(st.ink * 30) * 1.6];
+    s += `<g transform="translate(${hx.toFixed(2)} ${hy.toFixed(2)})"><polygon points="0,0 2,-1.4 16,-14 14,-16 .4,-2" fill="${I.yellow}" ${L}/><polygon points="0,0 .4,-2 2,-1.4" fill="${I.k}"/><path d="M10,-8 Q20,-14 30,-6 L34,8 Q22,10 12,2 Z" fill="url(#bdSkin)" ${L}/><path d="M28,-6 L40,-10 L46,6 L34,8 Z" fill="${I.purple}" ${L}/></g>`;
+    if (st.done) s += comicBalloon(42, 1.4, 32, 13, 56, 20, words('contract.think'), true);
+  }
+  s += `</g><rect width="${CONTRACT_W}" height="${CONTRACT_H}" fill="none" stroke="${I.k}" stroke-width="1.4"/></g>`;
+  return s;
+}
+function contractSvg(st){
+  const I = CONTRACT.ink;
+  let s = `<rect width="160" height="100" fill="${I.paper}"/>` + contractDefs();
+  for (let n = 0; n < 4; n++) s += n < st.shown ? contractPanel(n, st) : `<rect x="${CONTRACT_PANELS[n][0]}" y="${CONTRACT_PANELS[n][1]}" width="${CONTRACT_W}" height="${CONTRACT_H}" fill="none" stroke="#d8d2c2" stroke-width=".6" stroke-dasharray="2 1.4"/>`;
+  return s;
+}
+function contractSound(){   // a phone buzzing on and off in a pocket, a pen scratching, and a sting when it's signed
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .3; out.connect(ac.destination);
+  const bz = ac.createOscillator(), bg = ac.createGain(), am = ac.createOscillator(), amg = ac.createGain();
+  bz.type = 'square'; bz.frequency.value = 140; bg.gain.value = 0; am.frequency.value = 24; amg.gain.value = .02; am.connect(amg); amg.connect(bg.gain); bz.connect(bg); bg.connect(out); bz.start(); am.start();
+  let buzzing = false, pulse = null;
+  const n = Math.ceil(ac.sampleRate * .3), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+  return {
+    buzz: on => { if (on === buzzing) return; buzzing = on; clearInterval(pulse); if (on){ let k = 0; pulse = setInterval(() => { k++; bg.gain.setTargetAtTime(k % 3 === 0 ? 0 : .02, ac.currentTime, .01); }, 380); } else bg.gain.setTargetAtTime(0, ac.currentTime, .02); },
+    scratch: () => { const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = b; f.type = 'highpass'; f.frequency.value = 3200; g.gain.value = .12; s.connect(f); f.connect(g); g.connect(out); s.start(); },
+    sting: () => { const t = ac.currentTime + .05; [[48, 55, 60, 63], [47, 55, 59, 62]].forEach((ch, i) => ch.forEach(m => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sawtooth'; o.frequency.value = 440 * Math.pow(2, (m - 69) / 12); g.gain.setValueAtTime(0, t + i * .5); g.gain.linearRampToValueAtTime(.025, t + i * .5 + .05); g.gain.exponentialRampToValueAtTime(.0005, t + i * .5 + 1.6); o.connect(g); g.connect(out); o.start(t + i * .5); o.stop(t + i * .5 + 1.7); })); },
+    close: () => { clearInterval(pulse); try { bz.stop(); am.stop(); ac.close(); } catch (e) {} }
+  };
+}
+GAMES.comic = (t, ui) => {
+  const st = { shown: 1, said: null, ink: 0, holding: false, done: false, buzz: false, t: 0 };
+  let snd = null, last = 0, scratch = 0;
+  const draw = () => { const el = $('.contractpic'); if (el) el.innerHTML = contractSvg(st); };
+  ui.scene(`<div class="roombox"><div class="roomwrap"><svg class="room contractpic" viewBox="0 0 160 100" role="img" aria-label="${esc(words('contract.picture'))}" shape-rendering="geometricPrecision"></svg></div></div>`);
+  const begin = () => { if (!snd) snd = contractSound(); };
+  const next = () => {
+    begin();
+    if (st.shown === 1){ st.shown = 2; st.buzz = true; if (snd) snd.buzz(true); ui.say(words('contract.phone')); nextBtn(); }
+    else if (st.shown === 2){ st.shown = 3; ui.say(words('contract.ask')); choose(); }
+    draw();
+  };
+  const nextBtn = () => {
+    ui.controls(`<button class="btn" id="cnext" type="button">${words('contract.next')}</button><p class="muted">${words('contract.keys')}</p>`);
+    $('#cnext').onclick = next; focus($('#cnext'));
+    onKey = e => { if (e.key === ' ' && !(e.target && e.target.closest && e.target.closest('button'))){ e.preventDefault(); next(); } };
+  };
+  const choose = () => {
+    const labels = wordList('contract.say');
+    ui.controls(`<div class="choices">${CONTRACT.says.map((k, i) => `<button class="btn btn--alt" type="button" data-say="${k}"><span class="num">${i + 1}</span>${esc(labels[i])}</button>`).join('')}</div>`);
+    const pick = k => {
+      st.said = k; S.contract = k; st.shown = 4; draw();
+      ui.say(wordAt('contract.reply', CONTRACT.says.indexOf(k)));
+      signBtn();
+    };
+    document.querySelectorAll('[data-say]').forEach(b => { b.onclick = () => pick(b.dataset.say); });
+    onKey = e => { const n = +e.key; if (n >= 1 && n <= CONTRACT.says.length) pick(CONTRACT.says[n - 1]); };
+    focus($('[data-say]'));
+  };
+  const signBtn = () => {
+    ui.controls(`<button class="btn" id="csign" type="button">${words('contract.sign')}</button><p class="muted">${words('contract.signkeys')}</p>`);
+    const b = $('#csign');
+    const down = e => { if (e) e.preventDefault(); st.holding = true; };
+    const up = () => { st.holding = false; };
+    b.onpointerdown = down; b.onpointerup = b.onpointerleave = b.onpointercancel = up;
+    b.onclick = () => { if (st.ink === 0 && !st.holding){ st.holding = true; later(() => { st.holding = false; }, CONTRACT.sign * 1000 + 100); } };   // a click or a tap signs it straight through
+    onKey = e => { if (e.key === ' '){ e.preventDefault(); if (e.type === 'keyup') up(); else down(); } };
+    window.addEventListener('keyup', keyUp);
+    focus(b);
+  };
+  const keyUp = e => { if (e.key === ' ') st.holding = false; };
+  const finish = () => {
+    st.done = true; st.buzz = false; if (snd){ snd.buzz(false); snd.sting(); }
+    window.removeEventListener('keyup', keyUp);
+    draw();
+    const keep = cleanup; cleanup = null; ui.finish(words('contract.done')); cleanup = keep;
+  };
+  const frame = now => {
+    const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now; st.t += dt;
+    if (st.holding && !st.done && st.shown === 4){ st.ink = Math.min(1, st.ink + dt / CONTRACT.sign); if ((scratch += dt) > .12){ scratch = 0; if (snd) snd.scratch(); } if (st.ink >= 1) return finish(); }
+    if (!st.done) draw();
+    raf = requestAnimationFrame(frame);
+  };
+  cleanup = () => { window.removeEventListener('keyup', keyUp); if (snd) snd.close(); };
+  window.contractDebug = { get state(){ return Object.assign({}, st); }, next, say: k => { const b = $(`[data-say="${k}"]`); if (b) b.click(); }, sign: () => { st.holding = true; } };
+  draw();
+  ui.say(t.story);
+  nextBtn();
+  raf = requestAnimationFrame(frame);
 };
 
 /* --- Knot: The Knot, between The First Friendsmas and The Rehearsal. Regis at twenty-one: Joy gives him

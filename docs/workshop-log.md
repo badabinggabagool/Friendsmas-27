@@ -2306,3 +2306,8 @@ When the thousandth show's board is clear, the twelve prizes turn into a wall of
 
 ## Round 296: the Green Room's mirror, after Magritte
 The man in the dressing-room mirror has his back to Regis, like Magritte's man who looks in a mirror and sees the back of his own head. As you powder him back into view it's hair where the face should be ("The back of your own head. He won't turn round."), until he's more than half there and he turns round: "He turns round. The tie. The shoulders. A tired face." Then: "There you are, facing yourself."
+
+
+## Round 297: new room, The Contract
+The moment it turned, which the game never showed. Thirty-one, the network's top floor: "The Christmas special. Live. Every year. Name your price." It plays as a comic page in Lichtenstein's style, thick lines, flat colour and printed dots, four panels coming one at a time. The phone in his pocket buzzes: FRIENDSMAS. You pick what he says ("Any night but that one?", "Double it.", "Where do I sign?"), then hold Sign while the watchers shout don't. He signs. Thought balloon: "Just this once." Then: "It wasn't once." Between The Seating Chart and Dead Air, which is that Christmas special.
+
