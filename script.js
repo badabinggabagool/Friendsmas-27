@@ -1151,6 +1151,10 @@ picture.done: Looking down at a white shirt and a brown corduroy jacket with a n
 # show, at the bathroom mirror. Hold Pause (or Space) after "Is that your..." and let go for
 # "...final answer?". The tap drips once a beat; REH.just drips is the pause that lands, and then
 # his reflection answers. Tuned in REH in index.html.
+# Tucked into the mirror's frame: under the TV listing for Monty Silver's show, its time (tiny),
+# and a note in red crayon that isn't his.
+clip: WEEKNIGHTS 7:30
+note: PAUSE.
 kind: Hold and let go
 title: The Rehearsal
 story: Twenty-two, the night before your first show. Your bathroom mirror. You've got the question. You need the pause.
@@ -1166,7 +1170,7 @@ just: The tap drips. Your reflection leans in, and answers: "Yes."
 done.just: You switch the light off. You'll say it that way for thirty years.
 done.close: Good enough. You'll find the rest on air.
 # What the picture shows, for screen readers.
-picture: A small tiled bathroom at night: a bare bulb over a mirror, and in the mirror a young man in a brown suit and a gold tie, leaning on the sink. The tap drips
+picture: A small tiled bathroom at night: a bare bulb over a mirror, and in the mirror a young man in a brown suit and a gold tie, leaning on the sink. Tucked into the frame: a photo of Monty Silver, a strip torn from the TV listings, and a note in red crayon that says PAUSE. The tap drips
 picture.done: The same bathroom, the bulb steady, the young man in the mirror smiling
 
 [cuecards]

@@ -4062,7 +4062,17 @@ function rehFace(st){   // his reflection: the host at twenty-two, head and shou
   if (st.speaking !== 'end' || st.reply){ s += px(4, 8, 8, 2, REH_PAL.s); s += st.speaking === 'start' || st.reply === 'yes' ? px(6.5, 8.4, 3, 1.2, REH_PAL.M) : px(6, 8.6, 4, .5, REH_PAL.M); }   // mouth shut through the pause; it opens for the words
   if (st.reply === 'yes') s += svgText(REH.cx + 9, 31, 4, '#f3efe2', '"Yes."');
   return `<svg x="54" y="16" width="52" height="50" viewBox="54 16 52 50" overflow="hidden"><g transform="translate(${REH.cx} 44) scale(${lean.toFixed(3)}) translate(${-REH.cx} -44)">${s}</g>`
-    + svgRect(58, 18, 6, 30, 'rgba(255,255,255,.12)') + svgRect(66, 18, 2, 30, 'rgba(255,255,255,.08)') + '</svg>';
+    + svgRect(58, 18, 6, 30, 'rgba(255,255,255,.12)') + svgRect(66, 18, 2, 30, 'rgba(255,255,255,.08)') + '</svg>' + rehClippings();
+}
+// Tucked into the mirror's frame, the way Norman Rockwell pinned the masters' self-portraits to his
+// canvas in Triple Self-Portrait: the people he means to be. A photo of Monty Silver, a strip torn out
+// of the TV listings, and a note in red crayon that he didn't write.
+function rehClippings(){
+  let s = `<g transform="rotate(-9 57 20)">${svgRect(50.5, 12.5, 11, 13, '#f3efe2')}${svgRect(51.5, 13.5, 9, 9.4, '#7d8fb8')}${svgSprite(52.2, 14.2, .5, HOST.slice(0, 15), MONTY_PAL)}</g>`;   // Monty, signed in the corner
+  s += svgRect(59.6, 23.2, 1.4, .3, '#2e3a66', .7);
+  s += `<g transform="rotate(7 104 15)">${svgRect(97, 12.4, 14, 5.4, '#ece6d2')}${svgText(104, 15.2, 1.5, '#3a3a3a', esc(words('survey.title').toUpperCase()))}${svgText(104, 17.1, 1.3, '#6b6b6b', esc(words('rehearsal.clip')))}</g>`;   // the listings, torn out
+  s += `<g transform="rotate(-5 56 62)">${svgRect(51, 57.5, 10, 7, '#fff7c4')}${svgText(56, 62.2, 2.8, '#d83a3a', esc(words('rehearsal.note')))}</g>`;   // and the note
+  return s;
 }
 function rehSvg(done){
   return svgScene(done ? words('rehearsal.picture.done') : words('rehearsal.picture'), rehBack() + '<g id="rehdyn"></g>');

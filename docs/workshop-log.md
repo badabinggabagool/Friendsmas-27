@@ -2385,3 +2385,6 @@ Degas drew the ballet from the wings, the stage light in pastel. Now each stage 
 
 ## Round 319: the Seating Chart ends as the Last Supper
 Solve the seating chart and the dining room turns into Leonardo's Last Supper: the walls fall back in one-point perspective toward the middle seat, dark hangings down both sides, a coffered ceiling, three windows with blue hills, the middle one right behind whoever sits dead center. Sky asked for dead center. New line: "Sky, dead center, the window glowing behind like a halo. Insufferable." Regis still stands at the end with the gravy. seatingSupper() in index.html.
+
+## Round 320: the Rehearsal mirror, after Rockwell
+In Norman Rockwell's Triple Self-Portrait, the painter has pinned the masters' self-portraits to his canvas: the people he means to be. Regis at twenty-two has done the same with his bathroom mirror: a signed photo of Monty Silver tucked in one corner, a strip torn from the TV listings (ASK A HUNDRED, WEEKNIGHTS 7:30) in the other, and low down, a note in red crayon he didn't write: PAUSE. It's the hint, from the same hand as every other red crayon note tonight. rehClippings() in index.html.
