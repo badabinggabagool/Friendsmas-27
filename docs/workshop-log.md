@@ -2488,3 +2488,6 @@ The Finale's back wall now has Velázquez's two quiet tricks. An open door with 
 
 ## Round 353: the code guide catches up again
 docs/code-guide.md now mentions this afternoon's additions: the Trivia Room's three questions, de Chirico piazza and S.backTo, the Lichtenstein testimonial and its organ, the Paik wall, the pond's crack star, the Bruegel skaters and the Las Meninas door.
+
+## Round 354: the TV wall in the gallery
+The Retrospective gets a frame between the portrait and the apartment: the Rerun's Paik wall of TVs, drawn again by rerunWall(). Label: "One Thousand Episodes. Cathode tubes. Same grin throughout." If he kept the Episode 1 tape: "The artist kept the first." Alt text updated. Fifteen frames now.

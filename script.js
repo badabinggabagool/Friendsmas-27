@@ -1977,6 +1977,8 @@ label.still: Still Life. Oil on kitchen table.
 label.still.gold: Still Life with Gold. Oil. On loan to a museum.
 label.still.warm: Still Life. Oil. On loan from the friends' couch.
 # The Answering Machine: "none" if he deleted all seven.
+label.rerun: One Thousand Episodes. Cathode tubes. Same grin throughout.
+label.rerun.first: One Thousand Episodes. Cathode tubes. The artist kept the first.
 label.machine: Seven New Messages. Oil. Very high up.
 label.machine.none: Message Deleted. Oil. Very high up.
 # The Speech: "poem" if what he read was the hidden poem.
@@ -1988,7 +1990,7 @@ think: regis.thinks: That one's up to me.
 exit: EXIT THROUGH THE GIFT SHOP
 done: At the end of the corridor, the stage door. Light under it.
 # What the picture shows, for screen readers.
-picture: A long white gallery with a parquet floor, a row of gold frames under spotlights, each a picture of a night from Regis's life (a tapestry, a mobile, a paper snowflake, a star with a comet's tail, a red room of chairs, a Last Supper, an exquisite corpse, a comic, a Rothko, a cubist portrait, a lamp-lit apartment, a still life, a painted-over speech), and at the end an empty frame and a small boy in a red coat on the guard's chair, and past him a sign: EXIT THROUGH THE GIFT SHOP
+picture: A long white gallery with a parquet floor, a row of gold frames under spotlights, each a picture of a night from Regis's life (a tapestry, a mobile, a paper snowflake, a star with a comet's tail, a red room of chairs, a Last Supper, an exquisite corpse, a comic, a Rothko, a cubist portrait, a wall of old TVs, a lamp-lit apartment, a still life, a painted-over speech), and at the end an empty frame and a small boy in a red coat on the guard's chair, and past him a sign: EXIT THROUGH THE GIFT SHOP
 
 [wings]
 # Between The Speech and The Finale: the dark wings beside the stage. A row of nine lights hangs
