@@ -1936,6 +1936,9 @@ label.flake: Snowflake. Paper. Age seven. No two alike.
 # With how many cuts you made in The Snowflake: {n}.
 label.flake.cuts: Snowflake. Paper. Age seven. {n} cuts, no two alike.
 label.flake.cuts.one: Snowflake. Paper. Age seven. One cut. Bold.
+# The Star: "crooked" if it went on more than a few degrees off.
+label.star: The Star. Tempera and tinsel. Age eight.
+label.star.crooked: The Star, Slightly Off. Tempera and tinsel. Age eight.
 label.chairs: Harmony in Seven Chairs. Oil. Age twenty.
 label.seating: The Last Seating Chart. Tempera on drywall. Age thirty.
 label.corpse: Exquisite Corpse. Pen, pencil and felt tip. Age thirty. Three artists, one subject.

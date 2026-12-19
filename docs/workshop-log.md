@@ -2449,3 +2449,6 @@ Went through the newer animations for people who've asked their device for less 
 
 ## Round 340: the code guide catches up
 docs/code-guide.md now mentions every piece of art added in this workshop under its room (Leonardo's notebook in The Knot, the Rockwell clippings, the Last Supper, Degas pastel, Giotto's comet, Reiniger silhouettes, Kandinsky shapes, the Matisse room, the Creation of Adam, the Van Eyck mirror, the Christo wrap) and a closing note for the rest, so the next person to open the code can find them.
+
+## Round 341: the Star in the gallery
+The Retrospective hangs the treetop at eight, Giotto's blue and comet and all, with the star at the angle you put it on: "The Star. Tempera and tinsel. Age eight." Or, if it went on crooked, "The Star, Slightly Off."

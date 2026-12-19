@@ -5185,7 +5185,7 @@ GAMES.comic = (t, ui) => {
    Cubist portrait, the still life from the kitchen table, all drawn again here from what happened in
    this run (S.flake, S.still, S.portrait, S.contract). At the end, an empty frame. Walk along with the
    arrows, the buttons or a drag; each picture's label is said as you reach it. GALLERY.works is the hang. --- */
-const GALLERY = { works: ['tapestry', 'mobile', 'flake', 'chairs', 'seating', 'corpse', 'contract', 'rothko', 'portrait', 'machine', 'still', 'speech', 'empty'], gap: 52, first: 80, w: 40, h: 25, y: 22 };
+const GALLERY = { works: ['tapestry', 'mobile', 'flake', 'star', 'chairs', 'seating', 'corpse', 'contract', 'rothko', 'portrait', 'machine', 'still', 'speech', 'empty'], gap: 52, first: 80, w: 40, h: 25, y: 22 };
 const galleryLen = () => GALLERY.first * 2 + GALLERY.gap * (GALLERY.works.length - 1);
 const galleryAt = i => GALLERY.first + i * GALLERY.gap;
 function galleryWork(id){   // the picture inside each frame, drawn by the room it came from: [what to draw, the part of it to show as x, y, w, h]
@@ -5203,6 +5203,7 @@ function galleryWork(id){   // the picture inside each frame, drawn by the room 
     for (let i = 0; i < 7; i++) p += chairPerson(i, 36 + i * 15, CHAIRS.cy + 6, false);
     return [p, [0, 0, 160, 100]];
   }
+  if (id === 'star') return [starGiotto() + starTree() + starComet(TREE.cx + 2, TREE.tip - 5) + starShape(TREE.cx, TREE.tip - 3, 6, S.star || 0), [30, 0, 100, 62.5]];   // the top of the tree, the comet and the gold-starred blue
   if (id === 'seating') return [strip(seatingSvg(S.seatingRow || [4, 1, 3, 5, 6, 2, 7], -1, true)), [0, 0, 160, 100]];   // the Last Supper, as the chart came out
   if (id === 'corpse') return [strip(corpseSvg({ head: S.corpse || 'face', lines: S.corpseLines, stage: 3 })).replace('id="cpaper"', 'id="gcpaper"').replace('url(#cpaper)', 'url(#gcpaper)'), [6, 3, 147.2, 92]];   // framed as it was found, on the tablecloth
   if (id === 'machine'){   // the Hopper apartment, the tape all played, and as many saved as he saved
@@ -5283,6 +5284,7 @@ GAMES.gallery = (t, ui) => {
     portrait: sides >= CUBE.all ? words('gallery.label.portrait.all') : sides === 0 ? words('gallery.label.portrait.flat') : words('gallery.label.portrait'),
     still: gold >= 3 ? words('gallery.label.still.gold') : warm >= 3 ? words('gallery.label.still.warm') : words('gallery.label.still'),
     chairs: words('gallery.label.chairs'),
+    star: S.star != null && Math.abs(S.star) > 3 ? words('gallery.label.star.crooked') : words('gallery.label.star'),
     seating: words('gallery.label.seating'),
     corpse: words('gallery.label.corpse'),
     machine: S.machine === 0 ? words('gallery.label.machine.none') : words('gallery.label.machine'),
