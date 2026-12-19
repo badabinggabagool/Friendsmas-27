@@ -267,6 +267,11 @@ const PLAYERS = {
     await p.evaluate(() => window.contractDebug.sign());
     await p.waitForSelector('#next', { timeout: 5000 });
   },
+  async gallery(g){                                // The Retrospective: walk to the empty frame at the end
+    const p = g.page;
+    await p.evaluate(() => window.galleryDebug.end());
+    await p.waitForSelector('#next', { timeout: 3000 });
+  },
   async star(g){                                   // The Star: line the star up over the swaying tip, then put it on
     const p = g.page;
     await p.evaluate(() => window.starDebug.aim());

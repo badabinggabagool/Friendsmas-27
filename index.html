@@ -753,6 +753,7 @@ const ROOMS = [
   { id: 'ledge',        type: 'rescue' },        // the test: the floor cracks, a friend goes over, and he has to let go of the envelope
   { id: 'greenroom',    type: 'makeup' },        // his dressing room: powder himself back into view before the show
   { id: 'speech',       type: 'speech' },        // the speech taped to his mirror: cut it down to fit the card
+  { id: 'gallery',      type: 'gallery' },       // the corridor to the stage, hung tonight with his life, painted
   { id: 'wings',        type: 'lights' },        // the dark wings: turn the row of stage lights on, one tangled switch at a time
   { id: 'finale',       type: 'finale' },        // the Christmas Spirit asks the final question
   { id: 'porch',        type: 'porch' },         // ten to midnight, from the other side: one of the friends, keeping a loose porch bulb lit
@@ -4860,6 +4861,112 @@ GAMES.comic = (t, ui) => {
   ui.say(t.story);
   nextBtn();
   raf = requestAnimationFrame(frame);
+};
+
+/* --- Gallery: The Retrospective, between The Speech and The Wings. The corridor to the stage is a gallery
+   tonight, and every picture is a night from his life, painted the way it looked: the tapestry of last
+   year, the mobile over his crib, the snowflake, the contract as a comic, the dead air as a Rothko, the
+   Cubist portrait, the still life from the kitchen table, all drawn again here from what happened in
+   this run (S.flake, S.still, S.portrait, S.contract). At the end, an empty frame. Walk along with the
+   arrows, the buttons or a drag; each picture's label is said as you reach it. GALLERY.works is the hang. --- */
+const GALLERY = { works: ['tapestry', 'mobile', 'flake', 'contract', 'rothko', 'portrait', 'still', 'empty'], gap: 52, first: 80, w: 40, h: 25, y: 22 };
+const galleryLen = () => GALLERY.first * 2 + GALLERY.gap * (GALLERY.works.length - 1);
+const galleryAt = i => GALLERY.first + i * GALLERY.gap;
+function galleryWork(id){   // the picture inside each frame, drawn by the room it came from: [what to draw, the part of it to show as x, y, w, h]
+  const strip = s => s.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+  if (id === 'tapestry') return [`${tapDefs()}<rect width="${TAPESTRY.len}" height="100" fill="url(#tw-linen)"/>${tapBorder()}${tapScenes()}`, [710, 0, 160, 100]];
+  if (id === 'mobile'){ const st = { p: mobileBal(), a: [0, 0], spin: .5, sel: -1, done: true }; return [mobileBack() + mobileArt(st, true) + mobileArt(st, false), [20, 0, 120, 75]]; }
+  if (id === 'flake') return [`<rect x="-2" y="-2" width="4" height="4" fill="${FLAKE.ink.blue}"/>${flakeDefs(S.flake && S.flake.length ? S.flake : [{ x: 0, y: -.5, tool: 'hole' }, { x: .06, y: -.8, tool: 'snip' }, { x: -.1, y: -.3, tool: 'slit' }], 'gf')}${flakeOpen('gf', 1)}`, [-1.6, -1, 3.2, 2]];
+  if (id === 'contract') return [contractSvg({ shown: 4, said: S.contract || 'where', ink: 1, done: true, buzz: false, t: 0 }), [0, 0, 160, 100]];
+  if (id === 'rothko') return [deadRothko().replace('opacity="0"', 'opacity="1"').replace('id="darothko" ', ''), [0, 0, 160, 100]];
+  if (id === 'portrait') return [strip(cubeSvg(S.portrait || [1, 1, 2, 1, 0, 2], -1, false)).replace(/<rect class="cubehot"[^>]*\/>/g, ''), [0, 0, 160, 100]];
+  if (id === 'still') return [stillDefs() + stillScene(S.still || ['trophy', 'lemon', 'pie', 'candle'], true), [0, 0, 160, 100]];
+  return [`<rect width="160" height="100" fill="#efe8d6"/>${[20, 44, 68, 92].map(y => `<line x1="0" y1="${y}" x2="160" y2="${y + 6}" stroke="#e2d9c2" stroke-width="2"/>`).join('')}`, [0, 0, 160, 100]];   // bare canvas
+}
+function galleryWall(){
+  const L = galleryLen(), { w, h, y } = GALLERY;
+  let s = `<rect width="${L}" height="100" fill="#e9e4d8"/><rect y="0" width="${L}" height="8" fill="#d8d2c4"/><rect y="70" width="${L}" height="2" fill="#bdb6a6"/>`;
+  for (let x = 0; x < L; x += 7) s += `<rect x="${x}" y="72" width="6.6" height="28" fill="${(x / 7) % 2 ? '#9a6a3e' : '#8a5c34'}"/>`;   // a parquet floor
+  GALLERY.works.forEach((id, i) => {
+    const cx = galleryAt(i), fx = cx - w / 2;
+    s += `<path d="M${cx - 6},8 L${cx + 6},8 L${cx + 22},70 L${cx - 22},70 Z" fill="#fffbe8" opacity=".35"/><rect x="${cx - 3}" y="6" width="6" height="2.4" rx="1" fill="#444"/>`;   // a spotlight from the ceiling
+    s += `<rect x="${fx - 3}" y="${y - 3}" width="${w + 6}" height="${h + 6}" fill="${id === 'empty' ? '#c9a046' : '#b8902e'}"/><rect x="${fx - 1.6}" y="${y - 1.6}" width="${w + 3.2}" height="${h + 3.2}" fill="none" stroke="#7a5414" stroke-width=".6"/>`;
+    const [art, [vx, vy, vw, vh]] = galleryWork(id);
+    s += `<clipPath id="gclip${i}"><rect x="${fx}" y="${y}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#gclip${i})"><g transform="translate(${fx} ${y}) scale(${w / vw} ${h / vh}) translate(${-vx} ${-vy})">${art}</g></g>`;
+    s += `<rect x="${cx - 8}" y="${y + h + 7}" width="16" height="6" fill="#fbf8f0" stroke="#cfc8b6" stroke-width=".3"/>${[0, 1, 2].map(k => `<rect x="${cx - 6.4}" y="${y + h + 8.4 + k * 1.4}" width="${k ? 9 : 12.8}" height=".5" fill="#9a9488"/>`).join('')}`;   // its label
+  });
+  const ex = galleryAt(GALLERY.works.length - 1) + 30;   // a guard's chair by the last frame, and on it the boy in the red coat
+  s += `<rect x="${ex - 4}" y="56" width="8" height="1.4" fill="#5a3a20"/><rect x="${ex - 4}" y="57" width="1" height="14" fill="#5a3a20"/><rect x="${ex + 3}" y="57" width="1" height="14" fill="#5a3a20"/><rect x="${ex + 3}" y="44" width="1" height="13" fill="#5a3a20"/>`;
+  s += `<rect x="${ex - 3}" y="47" width="6" height="9" rx="1" fill="#c8302c"/><circle cx="${ex}" cy="44" r="2.6" fill="#f0c3a0"/><rect x="${ex - 2.6}" y="41" width="5.2" height="1.6" fill="#6b3a1e"/>`;
+  return s;
+}
+function gallerySvg(){
+  return `<svg class="room gallerypic" viewBox="0 0 160 100" role="img" aria-label="${esc(words('gallery.picture'))}"><g id="galpan">${galleryWall()}</g><g id="galme"></g></svg>`;
+}
+function gallerySound(){   // a big quiet room: the air, and footsteps that echo
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .3; out.connect(ac.destination);
+  const dly = ac.createDelay(1), fb = ac.createGain(); dly.delayTime.value = .21; fb.gain.value = .35; dly.connect(fb); fb.connect(dly); dly.connect(out);
+  const n = Math.ceil(ac.sampleRate * .12), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 6);
+  return {
+    step: () => { const s2 = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s2.buffer = b; f.type = 'bandpass'; f.frequency.value = 900 + Math.random() * 300; g.gain.value = .5; s2.connect(f); f.connect(g); g.connect(out); g.connect(dly); s2.start(); },
+    close: () => { try { ac.close(); } catch (e) {} }
+  };
+}
+GAMES.gallery = (t, ui) => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, n = GALLERY.works.length, max = galleryLen() - 160;
+  const st = { x: 0, to: 0, at: -1, walked: 0, done: false };
+  let snd = null, last = 0, stepT = 0;
+  const labels = { tapestry: words('gallery.label.tapestry'), mobile: words('gallery.label.mobile'), flake: words('gallery.label.flake'), contract: words('gallery.label.contract'), rothko: words('gallery.label.rothko'), portrait: words('gallery.label.portrait'), still: words('gallery.label.still'), empty: words('gallery.label.empty') };
+  ui.scene(`<div class="roombox"><div class="roomwrap">${gallerySvg()}</div></div>`);
+  const clamp = x => Math.max(0, Math.min(max, x));
+  const nearest = () => { let b = 0; for (let i = 0; i < n; i++) if (Math.abs(galleryAt(i) - (st.x + 80)) < Math.abs(galleryAt(b) - (st.x + 80))) b = i; return b; };
+  const me = () => {   // Regis, walking along the floor in the middle of the view, a little bob in his step
+    const bob = Math.abs(st.to - st.x) > .3 ? Math.abs(Math.sin(stepT * 9)) * .8 : 0;
+    $('#galme').innerHTML = svgSprite(48, 52 - bob, 1, HOST, HOST_PAL);   // a step to the left of the picture, so you can read its label
+  };
+  const show = () => {
+    $('#galpan').setAttribute('transform', `translate(${(-st.x).toFixed(2)},0)`);
+    const i = nearest();
+    if (i !== st.at && Math.abs(galleryAt(i) - (st.x + 80)) < 10){
+      st.at = i; const id = GALLERY.works[i];
+      ui.say(labels[id]);
+      if (id === 'empty' && !st.done) finish();
+    }
+    me();
+  };
+  const finish = () => {
+    st.done = true;
+    const keep = cleanup, k = onKey; cleanup = null; ui.finish(labels.empty); cleanup = keep; onKey = k;   // you can still walk back along the wall
+    sayMore($('#dialog'), words('gallery.think')); sayMore($('#dialog'), words('gallery.done'));
+    raf = requestAnimationFrame(frame);
+  };
+  const step = dir => { if (!snd) snd = gallerySound(); const i = Math.max(0, Math.min(n - 1, nearest() + dir)); st.to = clamp(galleryAt(i) - 80); if (still){ st.x = st.to; show(); } };
+  const frame = now => {
+    const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
+    if (Math.abs(st.to - st.x) > .2){ st.x += Math.sign(st.to - st.x) * Math.min(Math.abs(st.to - st.x), 34 * dt); stepT += dt; if (Math.floor(stepT * 3) !== Math.floor((stepT - dt) * 3) && snd) snd.step(); }
+    show();
+    raf = requestAnimationFrame(frame);
+  };
+  ui.controls(`<div class="choices choices--two"><button class="btn btn--alt" type="button" id="galback">${words('gallery.back')}</button><button class="btn btn--alt" type="button" id="galon">${words('gallery.on')}</button></div><p class="muted">${words('gallery.keys')}</p>`);
+  $('#galback').onclick = () => step(-1);
+  $('#galon').onclick = () => step(1);
+  const svg = $('.gallerypic');
+  let drag = null;
+  svg.onpointerdown = e => { drag = { x: e.clientX, from: st.x, w: svg.getBoundingClientRect().width || 1 }; try { svg.setPointerCapture(e.pointerId); } catch (_) {} };
+  svg.onpointermove = e => { if (drag){ st.x = st.to = clamp(drag.from - (e.clientX - drag.x) * 160 / drag.w); } };
+  svg.onpointerup = svg.onpointercancel = () => { drag = null; };
+  onKey = e => { if (e.key === 'ArrowRight'){ e.preventDefault(); step(1); } else if (e.key === 'ArrowLeft'){ e.preventDefault(); step(-1); } };
+  cleanup = () => { if (snd) snd.close(); };
+  window.galleryDebug = { get state(){ return Object.assign({}, st); }, step, end: () => { st.x = st.to = max; show(); } };
+  show();
+  ui.say(t.story); sayMore($('#dialog'), labels[GALLERY.works[0]]);   // the first picture is right in front of him
+  raf = requestAnimationFrame(frame);
+  focus($('#galon'));
 };
 
 /* --- Knot: The Knot, between The First Friendsmas and The Rehearsal. Regis at twenty-one: Joy gives him

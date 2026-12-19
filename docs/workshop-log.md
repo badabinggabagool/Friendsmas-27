@@ -2318,3 +2318,8 @@ After The Contract, Dead Air opens on "The first Christmas special, live, on Fri
 
 ## Round 299: a Turner light in the Void
 When the voice in the dark first speaks, light opens round Regis the way it does in Turner's storm paintings: a slow vortex of loose amber, white and grey-blue strokes round a blazing core, lightening everything under it and turning while the Spirit talks. At the fall it floods in.
+
+
+## Round 300: new room, The Retrospective
+For the three hundredth round, a room that hangs all the others. The corridor to the stage is a gallery tonight, and every picture is a night of his life, painted the way it looked, drawn fresh from what happened in this run: the tapestry (the question to the eye), the Calder over his crib, your own snowflake, the contract as a comic with the line you chose, Dead Air as a Rothko, your Cubist portrait, your still life. Gold frames, spotlights, a parquet floor, footsteps that echo. Walk along (arrows, buttons or a drag) and each label is said: "Mobile. Wire and paint. Age one." "Just This Once. Ink. Age thirty-one." At the end, an empty frame: "Untitled. Not painted yet." "That one's up to me." On the guard's chair beside it, the boy in the red coat. Between The Speech and The Wings.
+

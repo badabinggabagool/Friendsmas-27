@@ -1862,6 +1862,30 @@ after.other: Short. It's a start.
 empty: You cut every word. You'll just have to say hi.
 places: A small knock at the door. "Places."
 
+[gallery]
+# Between The Speech and The Wings: the corridor to the stage is a gallery tonight, every picture a
+# night from his life, painted the way it looked (drawn again from what happened in this run). Walk
+# along with the arrows, the buttons or a drag; each picture's "label" is said as you reach it. The
+# last frame is empty. The hang is GALLERY in index.html.
+kind: A gallery
+title: The Retrospective
+story: The corridor to the stage. Tonight it's a gallery, and every picture is you.
+back: ◀ Back
+on: On ▶
+keys: Arrows, the buttons or a drag to walk along.
+label.tapestry: Previously. Wool on linen. Unfinished.
+label.mobile: Mobile. Wire and paint. Age one.
+label.flake: Snowflake. Paper. Age seven. No two alike.
+label.contract: Just This Once. Ink. Age thirty-one.
+label.rothko: Dead Air. Oil. Live, on Christmas.
+label.portrait: Portrait of the Host. Oil. Show one thousand.
+label.still: Still Life. Oil on kitchen table.
+label.empty: Untitled. Not painted yet.
+think: regis.thinks: That one's up to me.
+done: At the end of the corridor, the stage door. Light under it.
+# What the picture shows, for screen readers.
+picture: A long white gallery with a parquet floor, a row of gold frames under spotlights, each a picture of a night from Regis's life, and at the end an empty frame and a small boy in a red coat on the guard's chair
+
 [wings]
 # Between The Speech and The Finale: the dark wings beside the stage. A row of nine lights hangs
 # over the stage, on an old board where each switch flips its own light and the two beside it.
