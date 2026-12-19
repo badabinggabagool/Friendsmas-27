@@ -797,7 +797,7 @@ picture.done: A living room at night. A kid in striped pajamas stands in front o
 # A look around the living room: tap the lamp, the picture, the TV's knobs or the drawing (SURVEY.hots
 # in index.html). A look doesn't count as a guess.
 at.lamp: The lamp stays low on Saturdays, so you can stay up for Monty.
-at.photo: A little white house in a green field. It came with the frame.
+at.photo: A house at the top of a field, and a girl in the grass looking up at it. It came with the frame.
 at.knobs: Two knobs. Nobody touches the channel during Ask a Hundred. That's a rule. You made it.
 # Tap the knobs a second time, then a third.
 at.knobs.again: Click. A man in a gold suit and a crown: "Jackpot King Moving and Storage!" Click. Back to Monty, fast. Nobody saw.

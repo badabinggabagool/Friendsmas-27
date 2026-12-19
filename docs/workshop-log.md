@@ -2440,3 +2440,6 @@ When you Ask the audience, the house lights now also find the Painter in the ais
 
 ## Round 337: the Stash, and the game show doors
 Three boxes, one prize, and something in your bag shows you one trap: it's the old game-show puzzle about three doors. Now, after the bell or the memory gives a trap away: "Two boxes left. Monty Silver would get a whole segment out of this." Also ran each of the newer rooms through to its end in the headless browser (still life, portrait, mobile, wings, answering machine, speech, star, gallery, corpse, tapestry): every one finishes with Continue and no errors.
+
+## Round 338: Christina's World over the TV
+The little print on the living-room wall in Ask a Hundred, "a little white house in a green field", is now Andrew Wyeth's Christina's World: a grey house at the top of a dry field and a girl in pink in the grass, looking up at it. Tap it: "A house at the top of a field, and a girl in the grass looking up at it. It came with the frame." He's nine. It's the whole game in one picture, and he won't see it for thirty years.

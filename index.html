@@ -2594,7 +2594,9 @@ function surveySvg(st){
   for (let x = 0; x < 160; x += 12) s += svgRect(x, 0, 6, 72, '#332e52');   // wallpaper
   // a lamp in the corner, and a photo on the wall
   s += svgDisc(18, 28, 15, 'rgba(255,209,102,.07)') + svgRect(17, 30, 2, 34, '#5a3a24') + svgRect(13, 64, 10, 3, '#5a3a24') + svgRect(12, 22, 12, 8, '#e9b872') + svgRect(14, 20, 8, 2, '#d39a52');
-  s += svgRect(34, 14, 16, 13, '#c98b3a') + svgRect(35, 15, 14, 11, '#6fa8dc') + svgRect(35, 22, 14, 4, '#52b788') + svgRect(40, 18, 3, 4, '#f3efe2');
+  // the picture on the wall, a print that came with the frame: Andrew Wyeth's Christina's World, a farmhouse at the top of a
+  // dry field and a girl in the grass looking up at it. He's nine; he won't know what it's about for years
+  s += svgRect(34, 14, 16, 13, '#c98b3a') + svgRect(35, 15, 14, 11, '#b9c4c4') + `<polygon points="35,21 49,18.6 49,26 35,26" fill="#b89a62"/>` + svgRect(43, 16.4, 3, 2.6, '#e9e4d8') + `<polygon points="42.6,16.6 44.5,15.2 46.4,16.6" fill="#5a5a5a"/>` + svgRect(38, 23.6, 1.6, 1, '#e8a9b0') + svgRect(37.6, 23.2, .8, .8, '#5a3a20');
   // the carpet, and the TV's light across it
   s += svgRect(0, 71, 160, 2, '#4a2e1e') + svgRect(0, 73, 160, 27, '#b5652e');
   let seed = 11;
