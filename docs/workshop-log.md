@@ -2494,3 +2494,6 @@ The Retrospective gets a frame between the portrait and the apartment: the Rerun
 
 ## Round 355: the shows in between
 The Rerun's TV wall can be tapped now, before you pick a tape. Each tap brings up one of the shows in between, a line each: Episode 7, you still thanked the crew by name. Episode 388, you had the flu, same grin. Episode 640, your dad called that night, you called back in March. Episode 999, you don't remember it, you were there. Then the choice again. Words in [rerun] "wall".
+
+## Round 356: the wall clicks on
+Each tap on the Rerun's TV wall now sounds like a set clunking on: a click, a breath of static, and a small far-off laugh. rerunSound().wall.

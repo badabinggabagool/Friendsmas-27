@@ -7820,6 +7820,11 @@ function rerunSound(){   // two old TVs on a cart, one in each ear: the church b
       timers.forEach(clearTimeout);
     },
     pocket: () => { const t = ac.currentTime + .02; tone('sine', 200, 120, t, .08, .2, C); },
+    wall: () => {                                        // one set on the wall clunks on: a click, a breath of static, and a far-off laugh
+      const t = ac.currentTime + .02, g = play(hiss, t, .12, C);
+      tone('square', 160, 90, t, .04, .08, C); g.gain.setTargetAtTime(0, t + .12, .05);
+      claps(C, 40, .8, .25, t + .2);
+    },
     close: () => { timers.forEach(clearTimeout); try { ac.close(); } catch (e) {} }
   };
 }
@@ -7850,6 +7855,7 @@ GAMES.diff = (t, ui) => {
       // the wall: tap it and one of the shows in between comes up, a line each, then back to the choice
       const wall = wordList('rerun.wall'); let shown = 0;
       drawScene(ui, rerunWall(), [{ id: 'wall', label: words('rerun.wall.label'), l: 0, t: 0, w: 100, h: 72 }], () => {
+        if (snd) snd.wall();
         ui.say(wall[shown++ % wall.length] + ' ' + words('rerun.choose'));
       });
       ui.say(words('rerun.end') + ' ' + words('rerun.choose'));
