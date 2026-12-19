@@ -2545,3 +2545,6 @@ S.route (the rooftop's festival, train or pie) was saved and never used. Now Joy
 
 ## Round 372: the gift shop
 Walk on past the Retrospective's empty frame and, once: "The gift shop's shut. In its window, a mug with your face on it, looking slightly too pleased." Pays off the EXIT THROUGH THE GIFT SHOP sign. gallery.shop.
+
+## Round 373: Caravaggio's dark in the truck
+The back of the truck already had one bare bulb and a cone of light. Now everything the bulb doesn't reach falls away into black at the edges, the way Caravaggio lets it, and the crates' edges nearest the light catch a warm rim. Subtle; the hotspots don't move.
