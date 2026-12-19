@@ -2512,3 +2512,6 @@ The portal's office retirement party has a window now: a calm blue afternoon ove
 
 ## Round 361: two more names in the credits
 After the testimonial: "Satisfied Customer | a woman with blue hair, who didn't ask." After "I'll get back to you" in the Trivia Room: "The Christmas Spirit | who got his answer by midnight."
+
+## Round 362: code guide, again
+docs/code-guide.md now covers rounds 354 to 361: the TV wall's lines and sound and its gallery frame, the Trivia Room's sound, S.customer, and the two portal dead ends' new pictures.
