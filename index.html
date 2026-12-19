@@ -6809,6 +6809,28 @@ function wingsSolve(on){                                   // the one set of swi
   }
   return [];
 }
+// The light is drawn the way Degas drew stage light, from the wings, in pastel: each lit cone is a
+// sheaf of chalk strokes, apricot and rose with a stroke of his green-blue in it, and the curtain's
+// edge is rubbed in with reds that warm as the row fills.
+const wingsRnd = (i, k) => { const v = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); };
+function wingsPastel(i, x){
+  const C = ['#ffe2a8', '#ffd08a', '#f7b27a', '#f9c6b0', '#9fd6c4'];
+  let s = `<clipPath id="wcone${i}"><polygon points="${x + 1},13 ${x + 5},13 ${x + 12},80 ${x - 6},80"/></clipPath><g clip-path="url(#wcone${i})" shape-rendering="geometricPrecision">`;
+  for (let k = 0; k < 46; k++){
+    const id = i * 97 + k, y = 14 + Math.pow(wingsRnd(id, 1), 1.4) * 66, f = (y - 13) / 67, l = x + 1 - 7 * f, r = x + 5 + 7 * f, px = l + wingsRnd(id, 2) * (r - l), len = 3 + wingsRnd(id, 3) * 4;
+    const dx = px - (x + 3), dy = y - 11, d = Math.hypot(dx, dy), c = C[wingsRnd(id, 4) < .08 ? 4 : Math.floor(wingsRnd(id, 5) * 4)];   // each stroke runs along the beam, away from the lamp
+    s += `<path d="M${px.toFixed(1)} ${y.toFixed(1)} l${(dx / d * len).toFixed(2)} ${(dy / d * len).toFixed(2)}" stroke="${c}" stroke-width=".6" stroke-linecap="round" opacity="${(.22 + wingsRnd(id, 6) * .3 * (1.2 - f)).toFixed(2)}"/>`;
+  }
+  return s + '</g>';
+}
+function wingsCurtain(warm){
+  let s = '<g shape-rendering="geometricPrecision">';
+  for (let k = 0; k < 90; k++){
+    const x = wingsRnd(k, 7) * 28, y = wingsRnd(k, 8) * 100, len = 4 + wingsRnd(k, 9) * 8, c = ['#7a2030', '#9a3040', '#c9506a', '#e07a5f'][Math.floor(wingsRnd(k, 10) * (2 + warm * 2))];
+    s += `<path d="M${x.toFixed(1)} ${y.toFixed(1)} l${(wingsRnd(k, 11) - .5).toFixed(2)} ${len.toFixed(1)}" stroke="${c}" stroke-width=".6" stroke-linecap="round" opacity=".45"/>`;
+  }
+  return s + '</g>';
+}
 function wingsSvg(on, note, done){
   const lit = on.filter(Boolean).length;
   let s = svgRect(0, 0, 160, 100, '#0a0816') + svgRect(30, 0, 130, 80, '#100c1e');
@@ -6817,7 +6839,7 @@ function wingsSvg(on, note, done){
   s += svgRect(32, 5, 124, 2, '#2a2a3a');
   on.forEach((v, i) => {
     const x = 36 + i * 13.5;
-    if (v) s += `<polygon points="${x + 1},13 ${x + 5},13 ${x + 12},80 ${x - 6},80" fill="rgba(255,209,102,.11)"/>`;
+    if (v) s += `<polygon points="${x + 1},13 ${x + 5},13 ${x + 12},80 ${x - 6},80" fill="rgba(255,209,102,.12)"/>` + wingsPastel(i, x);
     s += svgRect(x + 2, 7, 2, 2, '#2a2a3a') + svgRect(x, 9, 6, 4, '#1b1b26') + svgRect(x + 1, 12, 4, 1, v ? '#ffd166' : '#3a3550');
   });
   s += svgRect(30, 80, 130, 20, '#1c1628') + svgRect(30, 80, 130, 1, '#2e2640');
@@ -6828,6 +6850,7 @@ function wingsSvg(on, note, done){
   // the wings: the edge of the red curtain, a rope, and the old lighting board with its row of lamps
   s += svgRect(0, 0, 28, 100, '#4a1520');
   for (let x = 2; x < 28; x += 6) s += svgRect(x, 0, 2, 100, '#3a1018');
+  s += wingsCurtain(lit / on.length);
   s += svgRect(26, 0, 2, 100, '#5e1a28') + svgRect(29, 0, 1, 72, '#8a7a5a') + svgRect(28, 72, 3, 4, '#8a7a5a');
   s += svgRect(3, 84, 25, 14, '#2a2a3a') + svgRect(3, 84, 25, 1, '#4a4a5e') + svgRect(5, 98, 2, 2, '#1b1b26') + svgRect(24, 98, 2, 2, '#1b1b26');
   on.forEach((v, i) => { s += svgRect(5 + i * 2.6, 87, 1.6, 1.6, v ? '#ffd166' : '#3a3550') + svgRect(5 + i * 2.6, 91, 1.6, 4, '#8d93ad'); });

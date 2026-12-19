@@ -2379,3 +2379,6 @@ The gallery now hangs three more nights, each drawn by its own room from how thi
 
 ## Round 317: the Shadow Show, for a moment, Lotte Reiniger
 When a hand shadow comes out right, for the second while the toy is pleased, the blocky shadow on the sheet becomes the one an eleven-year-old imagines he's making: a fine black paper silhouette in the style of Lotte Reiniger's The Adventures of Prince Achmed, lace cut into it (the goose's feathers, the rabbit's ears and whiskers, the reindeer's dappled coat and curling antlers), with her black vines curling in round the edge of the light. Then the next ask, and it's two hands again. SHADOW_FINE and shadowVines() in index.html.
+
+## Round 318: the Wings, in Degas pastel
+Degas drew the ballet from the wings, the stage light in pastel. Now each stage light you turn on throws a beam made of chalk strokes running away from the lamp, apricot, rose and cream with the odd stroke of his green-blue, thickest near the lamp. The curtain's edge is rubbed in with reds that warm toward coral as the row fills.

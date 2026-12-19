@@ -1932,7 +1932,7 @@ lit.one: One light on, out of nine.
 hint: There's a note taped to the board, in red crayon: TRY {n}.
 done: The last light comes on. Last Friendsmas the lights went out on you. This time you turned them on.
 clean: You didn't waste a single flip.
-picture: The dark wings of a studio: Regis by the edge of a red curtain at an old lighting board, and a row of nine stage lights over an empty podium, {n} of them on
+picture: The dark wings of a studio, drawn in pastel like a Degas: Regis by the edge of a red curtain at an old lighting board, and a row of nine stage lights over an empty podium, {n} of them on, each beam a sheaf of apricot and rose chalk strokes
 picture.done: The wings of a studio: Regis by a red curtain at an old lighting board, and all nine stage lights on, lighting a path to the podium
 
 [finale]
