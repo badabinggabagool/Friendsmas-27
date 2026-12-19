@@ -2412,3 +2412,6 @@ The credits' photo album now has the exquisite corpse in it, as you made it ("Ex
 
 ## Round 328: the Star, after Giotto
 When the star goes on, the living-room wall behind the tree turns into the vault of Giotto's chapel in Padua: deep ultramarine scattered with eight-pointed gold stars. And the star on the tree grows the fiery tail Giotto painted on the Star of Bethlehem in his Adoration of the Magi, the year after he saw Halley's comet: ochre, orange and red, streaming up and away. starGiotto() and starComet() in index.html.
+
+## Round 329: the comet stays
+After The Star, every later tree in the game (the Shadow Show's, the First Friendsmas's) has its star leaning the way he put it on at eight, as before, and now with a small wisp of Giotto's comet tail behind it.

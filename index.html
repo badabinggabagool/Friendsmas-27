@@ -3962,7 +3962,7 @@ function starHands(x){   // his own arms reaching up from the bottom of the pict
   return s;
 }
 function treeTopStar(x, y){   // the star on top of a little tree in a later room: after The Star it leans the way he put it on at eight
-  return S.star == null ? svgRect(x - 1, y - 1.8, 2, 2, '#ffd166') : starShape(x, y, 2.4, S.star);
+  return S.star == null ? svgRect(x - 1, y - 1.8, 2, 2, '#ffd166') : `<g transform="translate(${x} ${y}) scale(.32) translate(${-x} ${-y})" opacity=".8">${starComet(x + 1, y - 1)}</g>` + starShape(x, y, 2.4, S.star);   // with a wisp of Giotto's tail
 }
 function starSvg(done){
   return svgScene(done ? words('star.picture.done') : words('star.picture'), '<g id="stardyn"></g>');
