@@ -255,6 +255,11 @@ const PLAYERS = {
     await p.click('#cubeshow');
     await p.waitForSelector('#next', { timeout: 3000 });
   },
+  async balance(g){                                // The Mobile: slide both knots to their balance points
+    const p = g.page;
+    await p.evaluate(() => window.mobileDebug.solve());
+    await p.waitForSelector('#next', { timeout: 3000 });
+  },
   async star(g){                                   // The Star: line the star up over the swaying tip, then put it on
     const p = g.page;
     await p.evaluate(() => window.starDebug.aim());

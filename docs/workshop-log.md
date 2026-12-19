@@ -2286,3 +2286,8 @@ The sky over the friends' street in The Porch Light is painted now, not drawn: h
 
 ## Round 291: trims
 Shorter lines at the office party, the waiting room, the commercial break, the Trivia Room and the ending table. "You put the blue party hat back on the FriendScape kid. Neither of you says a thing."
+
+
+## Round 292: new room, The Mobile
+The earliest memory in the game: Regis at one, Christmas, and the mobile over his crib hangs crooked. It's a Calder: black wire, a red disc, a yellow paddle, a blue moon, their shadows on the wall. Two wires, each hanging from a knot you can slide (arrows, buttons, or drag the wire). Each wire swings and settles by the weights on it, so it's a real balance puzzle. "Heavy things want the knot closer." Level them both and it turns, slow, with a music box, and from the doorway: "Look at him. Balancing everything already." Between the commercial break and The Playroom.
+

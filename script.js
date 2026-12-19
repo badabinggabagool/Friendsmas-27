@@ -645,6 +645,27 @@ dodge: Really?
 dodge: Fine.
 skipped: The ad cuts off mid-sentence and the TV goes dark. Somewhere behind you, a door creaks open.
 
+[mobile]
+# Between the commercial break and The Playroom: the earliest memory in the game. Regis at one, and
+# the mobile over his crib hangs crooked. Two wires: pick one (1 or 2, or the middle button), slide
+# its knot with the arrows or drag the wire. Level them both and it turns. Weights in MOBILE in index.html.
+kind: Balance
+title: The Mobile
+story: You're one. Christmas. The mobile over your crib hangs crooked, and you can just reach it.
+left: ◀
+left.name: Slide the knot left
+right: ▶
+right.name: Slide the knot right
+wire: Wire {n}
+keys: 1 or 2 picks a wire. Arrows slide its knot. Or drag a wire.
+level.1: The top wire hangs level.
+level.2: The little wire hangs level.
+hint: Heavy things want the knot closer.
+done: Level. It turns, slow. From the doorway: "Look at him. Balancing everything already."
+# What the picture shows, for screen readers: crooked, then level and turning.
+picture: Over a crib, a mobile in black wire hanging crooked: a red disc, a yellow paddle and a blue moon, their shadows on the wall, and two small hands reaching up
+picture.done: The same mobile, hanging level and slowly turning, its shadow turning with it on the wall
+
 [playroom]
 # Regis's childhood memory, played as a castle battle with toy blocks, after Neopets'
 # Castle Battles. You and the kid take turns firing one cannonball each. Knock the other side's
