@@ -1437,6 +1437,8 @@ stage: A kid in the front row waves at you.
 stage: They turn to each other.
 stage: Somebody laughs. A real one.
 done.quiet: Break. Fourteen seconds of dead air, your longest ever. Nobody remembers the show. Everybody remembers that.
+# After a quiet break, under "done.quiet": John Cage's silent piece runs four minutes thirty-three seconds.
+done.cage: Not quite four minutes thirty-three. A start.
 done.filled: Break. You filled every second. Nobody will remember a word of it.
 # What the picture shows, for screen readers: on air, then at the break.
 picture: A TV studio, live: Regis behind a desk in a spotlight, a dark teleprompter, a camera with its red light on, a countdown on a monitor, and an audience in the dark

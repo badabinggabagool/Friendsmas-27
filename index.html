@@ -5910,6 +5910,7 @@ GAMES.quiet = (t, ui) => {
     st.done = true; S.deadair = { best: Math.floor(st.best), fills: st.fills };
     if (snd) snd.done(quiet);
     const keep = cleanup; cleanup = null; ui.finish(quiet ? words('deadair.done.quiet') : words('deadair.done.filled')); cleanup = keep;   // the chord rings out under Continue
+    if (quiet) sayMore($('#dialog'), words('deadair.done.cage'));   // John Cage held his silence for four minutes thirty-three
     ui.scene(`<div class="roombox"><div class="roomwrap pixel">${deadSvg(true)}</div></div>`); shown = ''; draw();
     const rk = $('#darothko');   // after the quiet, the painting holds a moment, then the studio comes back through it
     if (rk && quiet && !matchMedia('(prefers-reduced-motion: reduce)').matches){ rk.setAttribute('opacity', '.94'); rk.classList.add('is-fading'); later(() => { rk.style.opacity = '0'; }, 1600); }
