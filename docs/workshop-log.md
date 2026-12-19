@@ -2557,3 +2557,6 @@ Over the door in the pigeon's Back Room, a cheap print of the famous dogs-playin
 
 ## Round 376: one flash, not three
 The Weegee flash in the alley (round 367) strobed three times in under a second, which is the edge of what's safe for people sensitive to flashing light. Now it's a single flash that fades back out of black and white over a second.
+
+## Round 377: solid at the edges
+S.known was set in the Vault, when Regis remembers who he is, and never read again — the same loose end as S.route in round 371. Now the Green Room picks it up: once he's powdered back into view, if he came through the Vault, the done line ends "In the vault you were see-through at the edges. Not now." The two mirrors answer each other. greenroom.known.

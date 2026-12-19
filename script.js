@@ -1917,6 +1917,8 @@ step2: He turns round. The tie. The shoulders. A tired face. Tired shows up on c
 # After Five Minutes to Air, this comes after "step2".
 tie: You straighten the tie without being told.
 done: There you are, facing yourself. Solid enough for one more show.
+# After the Vault, added to "done": in that mirror he was see-through at the edges.
+known: In the vault you were see-through at the edges. Not now.
 
 [speech]
 # Right after the Green Room: the speech Regis wrote for when he wins, taped to the mirror, far too

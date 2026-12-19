@@ -6529,7 +6529,7 @@ GAMES.makeup = (t, ui) => {
       cells.forEach(c => { on.add(c); const el = svg.querySelector(`[data-m="${c}"]`); if (el) el.setAttribute('opacity', 1); });
       puff.setAttribute('opacity', 0);
       if (snd) snd.done();
-      const keep = cleanup; cleanup = null; ui.finish(words('greenroom.done')); cleanup = keep;   // the knock comes under Continue
+      const keep = cleanup; cleanup = null; ui.finish(words('greenroom.done') + (S.known ? ' ' + words('greenroom.known') : '')); cleanup = keep;   // after the Vault, he's solid at the edges now; the knock comes under Continue
       return;
     }
     if (!turned && share() >= MAKEUP.turn) turn();
