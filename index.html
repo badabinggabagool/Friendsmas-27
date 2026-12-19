@@ -1538,6 +1538,7 @@ function screenCredits(){
       <div class="sting">${creditsSting()}<p class="muted">${words('credits.sting')}</p></div>
     </div></div>
     <div class="controls"><button class="btn btn--alt" id="back">${words('credits.back')}</button><button class="btn" id="again">${words('ending.again')}</button></div>`;
+  const roll = $('.roll'); if (roll && roll.offsetHeight) roll.style.animationDuration = Math.max(38, Math.round(roll.offsetHeight / 30)) + 's';   // the roll keeps a reading pace, however much tonight added to it
   const snd = creditsSound();                          // the button that rolled the credits starts the music
   if (snd) cleanup = () => snd.close();
   $('#back').onclick = () => go('win');

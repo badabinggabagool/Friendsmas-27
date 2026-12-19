@@ -2421,3 +2421,4 @@ The tall mirror in the vault was under a flat dust sheet. Now it's wrapped the w
 
 ## Round 331: a Lautrec poster on the credits
 The credits now open with the show's poster, after Toulouse-Lautrec's posters for Aristide Bruant: flat yellow, Regis in profile as one big purple shape with a black swoop of hair and a grin, a microphone in his hand, and his gold tie thrown over his shoulder in one stroke the way Bruant wore his red scarf. FINAL ANSWER across the top in red, REGIS across the bottom. creditsPoster() in index.html.
+The credits roll used to take 38 seconds whatever was in it; with the poster, the new cast lines and the bigger album it would have sped up. Now it keeps a reading pace (about 30 pixels a second, never under 38 seconds).
