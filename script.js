@@ -1924,6 +1924,7 @@ label.flake: Snowflake. Paper. Age seven. No two alike.
 label.flake.cuts: Snowflake. Paper. Age seven. {n} cuts, no two alike.
 label.flake.cuts.one: Snowflake. Paper. Age seven. One cut. Bold.
 label.chairs: Harmony in Seven Chairs. Oil. Age twenty.
+label.corpse: Exquisite Corpse. Pen, pencil and felt tip. Age thirty. Three artists, one subject.
 label.contract: Just This Once. Ink. Age thirty-one.
 # Dead Air: the quiet held to the break, or ("filled") talked all the way through.
 label.rothko: Fourteen Seconds. Oil. Live, on Christmas.
@@ -2278,6 +2279,7 @@ lemon: A lemon | half-peeled, as is tradition
 # Only after The Portrait ([portrait]).
 painter: The Painter | who only paints in Cubism
 sky: Sky | dead center, as requested
+corpse: Joy and Sky | the rest of you, from the neck down
 magpie: A magpie | on loan from Monet
 mirror: Your reflection | as the first contestant
 tie: One gold tie | as itself, every night for thirty years

@@ -1483,6 +1483,7 @@ function screenCredits(){
     .concat(S.porch != null ? [words('credits.porch')] : [])   // after The Porch Light
     .concat((S.still || []).includes('lemon') ? [words('credits.lemon')] : [])
     .concat(S.portrait ? [words('credits.painter')] : [])   // after The Portrait   // after Still Life, if the lemon went on the table
+    .concat(S.corpse ? [words('credits.corpse')] : [])   // after The Exquisite Corpse
     .concat(S.seating != null ? [words('credits.sky')] : [])   // after The Seating Chart, where Sky got the middle and the halo
     .concat(S.angel ? [words('credits.magpie')] : [])   // after Five to Midnight, where Monet's magpie watched
     .concat(S.knot != null ? [words('credits.tie')] : []);   // after The Knot
@@ -5119,7 +5120,7 @@ GAMES.comic = (t, ui) => {
    Cubist portrait, the still life from the kitchen table, all drawn again here from what happened in
    this run (S.flake, S.still, S.portrait, S.contract). At the end, an empty frame. Walk along with the
    arrows, the buttons or a drag; each picture's label is said as you reach it. GALLERY.works is the hang. --- */
-const GALLERY = { works: ['tapestry', 'mobile', 'flake', 'chairs', 'contract', 'rothko', 'portrait', 'machine', 'still', 'speech', 'empty'], gap: 52, first: 80, w: 40, h: 25, y: 22 };
+const GALLERY = { works: ['tapestry', 'mobile', 'flake', 'chairs', 'corpse', 'contract', 'rothko', 'portrait', 'machine', 'still', 'speech', 'empty'], gap: 52, first: 80, w: 40, h: 25, y: 22 };
 const galleryLen = () => GALLERY.first * 2 + GALLERY.gap * (GALLERY.works.length - 1);
 const galleryAt = i => GALLERY.first + i * GALLERY.gap;
 function galleryWork(id){   // the picture inside each frame, drawn by the room it came from: [what to draw, the part of it to show as x, y, w, h]
@@ -5137,6 +5138,7 @@ function galleryWork(id){   // the picture inside each frame, drawn by the room 
     for (let i = 0; i < 7; i++) p += chairPerson(i, 36 + i * 15, CHAIRS.cy + 6, false);
     return [p, [0, 0, 160, 100]];
   }
+  if (id === 'corpse') return [strip(corpseSvg({ head: S.corpse || 'face', stage: 3 })).replace('id="cpaper"', 'id="gcpaper"').replace('url(#cpaper)', 'url(#gcpaper)'), [6, 3, 147.2, 92]];   // framed as it was found, on the tablecloth
   if (id === 'machine'){   // the Hopper apartment, the tape all played, and as many saved as he saved
     const msgs = wordList('machine.msg'), kept = S.machine == null ? msgs.length : S.machine;
     return [strip(machineSvg({ lens: msgs.map(m => m.length), marks: msgs.map((m, i) => i < kept ? 'saved' : 'deleted'), on: -1, done: true })), [0, 0, 160, 100]];
@@ -5197,6 +5199,7 @@ GAMES.gallery = (t, ui) => {
     portrait: sides >= CUBE.all ? words('gallery.label.portrait.all') : sides === 0 ? words('gallery.label.portrait.flat') : words('gallery.label.portrait'),
     still: gold >= 3 ? words('gallery.label.still.gold') : warm >= 3 ? words('gallery.label.still.warm') : words('gallery.label.still'),
     chairs: words('gallery.label.chairs'),
+    corpse: words('gallery.label.corpse'),
     machine: S.machine === 0 ? words('gallery.label.machine.none') : words('gallery.label.machine'),
     speech: S.speechPoem ? words('gallery.label.speech.poem') : words('gallery.label.speech'),
     empty: words('gallery.label.empty') };

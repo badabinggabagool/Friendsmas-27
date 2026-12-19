@@ -2397,3 +2397,6 @@ A tidy-up, no new content: the state the newer rooms keep (the snowflake's cuts,
 
 ## Round 323: new room, The Exquisite Corpse
 After the seating chart, the same night, Joy folds a sheet of paper in three for the Surrealists' parlour game. You draw the head (your face, a TV, a trophy or a microphone), the sheet folds over so nobody sees, Joy draws the middle in pink pencil with her arm round it like a test, Sky does the legs in blue felt pen, already laughing. Unfold it: whatever you drew on top, they drew the rest of you, the purple suit, the gold tie, one leg kicked high in striped socks. "A TV on top. Underneath, your suit, your gold tie, your legs mid-kick. They drew you anyway." Then: "I drew the top. They drew the rest. Sounds about right." Short, one choice, between The Seating Chart and The Contract. dev/check.js has a player for it.
+
+## Round 324: the Exquisite Corpse, framed and credited
+The Retrospective hangs the exquisite corpse between the Matisse room and the comic, drawn again with the head you picked, framed as it was found on the tablecloth: "Exquisite Corpse. Pen, pencil and felt tip. Age thirty. Three artists, one subject." The credits add "Joy and Sky | the rest of you, from the neck down."
