@@ -7847,7 +7847,11 @@ GAMES.diff = (t, ui) => {
     ui.controls(`<button class="btn" id="rmore" type="button">${words('rerun.more')}</button>`);
     $('#rmore').onclick = () => {
       // both tapes pop out, and there's room in his pocket for one: S.tape, for the ending
-      drawScene(ui, rerunWall(), [], () => {});
+      // the wall: tap it and one of the shows in between comes up, a line each, then back to the choice
+      const wall = wordList('rerun.wall'); let shown = 0;
+      drawScene(ui, rerunWall(), [{ id: 'wall', label: words('rerun.wall.label'), l: 0, t: 0, w: 100, h: 72 }], () => {
+        ui.say(wall[shown++ % wall.length] + ' ' + words('rerun.choose'));
+      });
       ui.say(words('rerun.end') + ' ' + words('rerun.choose'));
       if (snd) snd.end();
       choiceButtons(ui, [{ k: 'first', label: words('rerun.keep.first') }, { k: 'last', label: words('rerun.keep.last') }], k => {

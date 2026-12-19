@@ -1642,6 +1642,15 @@ picture.wall: A wall of old TVs stacked to the ceiling, every one a different co
 # at the ending ([ending] "tape.").
 end: Both tapes end together. In both, you wave and say, "See you next week!" Only one of you is looking at the people.
 choose: Both tapes pop out. There's room in your pocket for one.
+# Then the picture is every show in between, a wall of TVs. Tapping it plays the next "wall" line,
+# with "choose" again after it. "wall.label" is for screen readers.
+wall.label: The wall of TVs
+wall: Episode 7. You still thanked the crew by name.
+wall: Episode 212. A man won a boat. He lived in Arizona.
+wall: Episode 388. You had the flu. Same grin.
+wall: Episode 640. Your dad called that night. You called back in March.
+wall: Episode 803. Somebody cried on stage. You went to commercial.
+wall: Episode 999. You don't remember it. You were there.
 keep.first: Take Episode 1
 keep.last: Take Episode 1000
 kept.first: You take the church basement. Your handwriting on the label. Lighter than you remember.

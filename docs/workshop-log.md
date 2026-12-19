@@ -2491,3 +2491,6 @@ docs/code-guide.md now mentions this afternoon's additions: the Trivia Room's th
 
 ## Round 354: the TV wall in the gallery
 The Retrospective gets a frame between the portrait and the apartment: the Rerun's Paik wall of TVs, drawn again by rerunWall(). Label: "One Thousand Episodes. Cathode tubes. Same grin throughout." If he kept the Episode 1 tape: "The artist kept the first." Alt text updated. Fifteen frames now.
+
+## Round 355: the shows in between
+The Rerun's TV wall can be tapped now, before you pick a tape. Each tap brings up one of the shows in between, a line each: Episode 7, you still thanked the crew by name. Episode 388, you had the flu, same grin. Episode 640, your dad called that night, you called back in March. Episode 999, you don't remember it, you were there. Then the choice again. Words in [rerun] "wall".
