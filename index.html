@@ -5584,6 +5584,21 @@ const BLIZZ = {
     { id: 'row',      label: 'Front row',             l: 10,   t: 73, w: 60, h: 27 }]
 };
 const BLIZZ_FLAKES = Array.from({ length: 46 }, (_, i) => [(i * 37 + 11) % 160, (i * 53 + 7) % 100]);
+/* The blizzard through the loading door, drawn like Hokusai's Great Wave: a wall of Prussian blue
+   rising out of the doorway, its crest breaking into white claws that reach into the studio, spray
+   flying off it, and a smaller wave in front. It's snow, not sea. The goose in the doorway doesn't
+   care. */
+function blizzWave(){
+  const B = '#1f3a6e', M = '#3a6aa8', F = '#f3efe2';
+  let s = `<g shape-rendering="geometricPrecision">`;
+  s += `<path d="M3,72 C4,56 10,40 22,31 C30,25 40,24 46,30 C40,29 35,32 34,37 C38,34 42,36 40,40 C34,38 30,44 28,52 C26,60 30,68 36,72 Z" fill="${B}"/>`;
+  s += `<path d="M7,72 C8,58 13,46 22,38 M12,72 C13,60 17,50 24,44 M18,72 C19,63 22,56 27,51" fill="none" stroke="${M}" stroke-width="1.2"/>`;   // the lines of the water, as snow
+  s += `<path d="M22,31 C30,25 40,24 46,30 C42,29 38,30 36,32 C38,30 33,29 30,31 C32,29 28,29 26,31 Z" fill="${F}"/>`;   // the crest
+  [[46, 30], [43, 33], [40, 37], [37, 34], [34, 38]].forEach(([x, y], i) => { s += `<path d="M${x},${y} q2,-1 3,1 q-1,-.4 -1.6,.4 q1.2,0 1.6,1.4 q-1.4,-.8 -2.4,0 Z" fill="${F}" transform="rotate(${i * 18} ${x} ${y})"/>`; });   // its claws
+  [[48, 26], [51, 30], [53, 24], [49, 21], [55, 28], [45, 22]].forEach(([x, y], i) => { s += `<circle cx="${x}" cy="${y}" r="${.7 + (i % 3) * .3}" fill="${F}"/>`; });   // the spray, flying into the studio
+  s += `<path d="M0,72 C2,66 6,62 11,62 C15,62 17,65 16,68 C14,66 12,67 13,69 C11,68 10,70 11,72 Z" fill="${B}"/><path d="M6,63 C9,61 13,61 16,64 C14,63 12,63 11,64 Z" fill="${F}"/>`;   // a little wave in front
+  return s + '</g>';
+}
 function blizzardSvg(st){
   let s = svgRect(0, 0, 160, 72, '#1b2038');
   for (let x = 8; x < 160; x += 16) s += svgRect(x, 0, 1, 72, '#232a48');
@@ -5595,6 +5610,7 @@ function blizzardSvg(st){
   s += svgRect(3, 20, 32, 52, '#3a3f55') + svgRect(5, 22, 28, 50, '#0a1022') + svgRect(5, 22, 28, 12, '#5a6078');
   for (let y = 24; y < 34; y += 3) s += svgRect(5, y, 28, 1, '#454b63');
   [[5, 68, 40, 4], [5, 65, 28, 3], [5, 62, 14, 3], [40, 70, 14, 2]].forEach(([x, y, w, h]) => { s += svgRect(x, y, w, h, '#e8eef8'); });
+  s += blizzWave();   // the storm, coming in the door like Hokusai's great wave, but snow
   s += `<g transform="translate(9 51)">${spriteCells(GOOSE, Object.assign({}, PALETTE, { E: '#1b1e33' }))}</g>`;   // and in the doorway, out of the storm, a goose. Nobody saw it come in
   // Regis, centre stage, with snow on his shoulders
   s += svgSprite(64, 36, 1.5, HOST, HOST_PAL) + svgRect(66, 55, 3, 1, '#ffffff') + svgRect(83, 55, 3, 1, '#ffffff');
