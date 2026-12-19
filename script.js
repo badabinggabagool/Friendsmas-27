@@ -754,7 +754,7 @@ done.crooked: It's on. It leans. "Perfect," says somebody below. Nobody ever str
 done.straight: It's on, dead straight. "Perfect," says somebody below.
 # What the picture shows, for screen readers.
 picture: Up close to the top of a Christmas tree in a dim living room, two small hands in striped pyjama sleeves holding a gold star over the swaying tip
-picture.done: The top of a Christmas tree in a dim living room, lights twinkling, a gold star on the tip
+picture.done: The top of a Christmas tree, lights twinkling, a gold star on the tip with a fiery comet's tail like the star in Giotto's Adoration, and the wall behind turned Giotto's deep blue, scattered with gold stars
 
 [survey]
 # Between the Playroom and FriendScape: Regis at nine, on the living-room carpet, playing along with

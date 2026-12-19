@@ -2409,3 +2409,6 @@ The Exquisite Corpse gets a fifth choice: Draw it yourself. A dashed box marks t
 
 ## Round 327: the album keeps the corpse, and the solarized prints
 The credits' photo album now has the exquisite corpse in it, as you made it ("Exquisite corpse, by you, Joy and Sky"), your own scribble included if you drew the head. The Darkroom's prints in the album now come out the way they did on the line: a print left in too long is solarized there too, not just blacked out. Also fixed a doubled attribute in Sky's movement lines that a strict SVG reader refused, and checked every room's picture, and the new art's finished states, against an XML parser: all clean.
+
+## Round 328: the Star, after Giotto
+When the star goes on, the living-room wall behind the tree turns into the vault of Giotto's chapel in Padua: deep ultramarine scattered with eight-pointed gold stars. And the star on the tree grows the fiery tail Giotto painted on the Star of Bethlehem in his Adoration of the Magi, the year after he saw Halley's comet: ochre, orange and red, streaming up and away. starGiotto() and starComet() in index.html.
