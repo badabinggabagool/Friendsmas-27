@@ -202,7 +202,7 @@ input::placeholder{color:#7482b8}
 .roombox{place-self:stretch;container-type:size;display:grid;place-items:center;min-height:7rem}
 @supports (width:1cqw){.roomwrap{width:min(100cqw - 8px,(100cqh - 8px)*1.6,32rem);max-width:none}}
 .room{display:block;width:100%;height:auto}
-.darothko.is-fading{transition:opacity 3s ease}.cposter{animation:cposter .45s cubic-bezier(.2,1.4,.4,1) both;transform-box:view-box;transform-origin:0 0}@keyframes cposter{from{transform:translate(-40px,-20px) rotate(-14deg);opacity:0}}@media (prefers-reduced-motion:reduce){.cposter{animation:none}}.vgstar{animation:vgstar 3.2s ease-in-out infinite}@keyframes vgstar{50%{opacity:.7}}@media (prefers-reduced-motion:reduce){.vgstar{animation:none}}.rkbreathe{animation:rkbreathe 7s ease-in-out infinite}@keyframes rkbreathe{50%{opacity:.55}}
+.darothko.is-fading{transition:opacity 3s ease}.turner{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;opacity:.75;animation:turnerin 2.4s ease both;transition:opacity 1.6s ease}.turner.is-fall{opacity:1}.turner__spin{animation:turnerspin 40s linear infinite}@keyframes turnerin{from{opacity:0}}@keyframes turnerspin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.turner,.turner__spin{animation:none}}.cposter{animation:cposter .45s cubic-bezier(.2,1.4,.4,1) both;transform-box:view-box;transform-origin:0 0}@keyframes cposter{from{transform:translate(-40px,-20px) rotate(-14deg);opacity:0}}@media (prefers-reduced-motion:reduce){.cposter{animation:none}}.vgstar{animation:vgstar 3.2s ease-in-out infinite}@keyframes vgstar{50%{opacity:.7}}@media (prefers-reduced-motion:reduce){.vgstar{animation:none}}.rkbreathe{animation:rkbreathe 7s ease-in-out infinite}@keyframes rkbreathe{50%{opacity:.55}}
 @media (prefers-reduced-motion:reduce){.rkbreathe{animation:none}}
 .swirl{animation:pulse 1.4s steps(2) infinite}
 .hot{position:absolute;background:transparent;border:0;padding:0;cursor:pointer}
@@ -10448,6 +10448,22 @@ function voidSvg(back, total){
   return svgScene('Darkness, with a few far lights. In the middle, a faint shape of smoke in the outline of a man in a gold tie', s);
 }
 
+/* When the voice speaks, light opens in the dark the way it does in Turner's storms: a vortex of
+   loose, bright strokes, amber and white round a blazing core, turning slowly round Regis. It lies
+   over the picture, lightening what's under it, and floods in at the fall. */
+function voidTurner(){
+  let seed = 5;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const cx = 80, cy = 44, cols = ['#fff6d8', '#ffd98a', '#e8a84a', '#c9a35a', '#a9bfe6', '#fff0b0'];
+  let s = `<defs><radialGradient id="tnCore"><stop offset="0" stop-color="#fffbe8" stop-opacity=".95"/><stop offset=".25" stop-color="#ffd98a" stop-opacity=".6"/><stop offset=".6" stop-color="#c88a3a" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <filter id="tnSoft"><feGaussianBlur stdDeviation=".5"/></filter></defs><circle cx="${cx}" cy="${cy}" r="58" fill="url(#tnCore)"/><g class="turner__spin" filter="url(#tnSoft)" style="transform-origin:${cx}px ${cy}px">`;
+  for (let k = 0; k < 170; k++){
+    const a = k * .37 + rnd() * .3, r = 7 + k * .4 + rnd() * 4, len = .35 + rnd() * .5;
+    const x1 = cx + Math.cos(a) * r, y1 = cy + Math.sin(a) * r * .72, x2 = cx + Math.cos(a + len) * (r + 2), y2 = cy + Math.sin(a + len) * (r + 2) * .72;
+    s += `<path d="M${x1.toFixed(1)},${y1.toFixed(1)} Q${(cx + Math.cos(a + len / 2) * (r + 3)).toFixed(1)},${(cy + Math.sin(a + len / 2) * (r + 3) * .72).toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}" fill="none" stroke="${cols[k % cols.length]}" stroke-width="${(.8 + rnd() * 2.4).toFixed(2)}" stroke-linecap="round" opacity="${(.18 + rnd() * .4 - k * .0012).toFixed(2)}"/>`;
+  }
+  return `<svg class="turner" viewBox="0 0 160 100" aria-hidden="true">${s}</g></svg>`;
+}
 function voidSound(){   // the dark Regis wakes in: a low hum, and each piece of him comes back with its own sound, far off and echoing, and one more note of a chord
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return null;
@@ -10553,7 +10569,8 @@ GAMES.void = (t, ui) => {
     onKey = null;
     ui.controls(`<button class="btn" id="more">${esc(words('void.more'))}</button>`);
     $('#more').onclick = () => {
-      if (said < talk.length){ if (!said && snd) snd.voice(); ui.say(talk[said++]); focus($('#more')); return; }
+      if (said < talk.length){ if (!said){ if (snd) snd.voice(); const v = $('#void'); if (v && !$('.turner')) v.insertAdjacentHTML('beforeend', voidTurner()); } ui.say(talk[said++]); focus($('#more')); return; }
+      const tv = $('.turner'); if (tv) tv.classList.add('is-fall');   // the light takes him
       if (snd) snd.fall();
       const keep = cleanup; cleanup = null;          // the fall plays on under the next screen, until you leave it
       ui.finish(t.win);

@@ -2315,3 +2315,6 @@ The moment it turned, which the game never showed. Thirty-one, the network's top
 ## Round 298: the contract, after
 After The Contract, Dead Air opens on "The first Christmas special, live, on Friendsmas night", and the Answering Machine on "Home, late. Seven Friendsmases since the top floor." The seven messages getting shorter now have a start date.
 
+
+## Round 299: a Turner light in the Void
+When the voice in the dark first speaks, light opens round Regis the way it does in Turner's storm paintings: a slow vortex of loose amber, white and grey-blue strokes round a blazing core, lightening everything under it and turning while the Spirit talks. At the fall it floods in.
