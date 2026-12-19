@@ -2437,3 +2437,6 @@ Dead Air was always a piece about silence. Hold the quiet to the break and, unde
 
 ## Round 336: two more faces in the Finale's audience
 When you Ask the audience, the house lights now also find the Painter in the aisle, "sketching you from three sides at once" (after The Portrait), and Sky holding up a sign, "a drawing of your legs, mid-kick" (after The Exquisite Corpse).
+
+## Round 337: the Stash, and the game show doors
+Three boxes, one prize, and something in your bag shows you one trap: it's the old game-show puzzle about three doors. Now, after the bell or the memory gives a trap away: "Two boxes left. Monty Silver would get a whole segment out of this." Also ran each of the newer rooms through to its end in the headless browser (still life, portrait, mobile, wings, answering machine, speech, star, gallery, corpse, tapestry): every one finishes with Continue and no errors.

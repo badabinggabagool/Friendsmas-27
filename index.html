@@ -11054,6 +11054,7 @@ GAMES.stash = (t, ui) => {
       bell:   words('stash.bell.after', { box }),
       memory: words('stash.memory.after', { box })
     }[id]);
+    sayMore($('#dialog'), words('stash.monty'));   // three boxes, one prize, one trap shown: a host would know what to do with that
   };
   const open = i => {
     if (b.done) return;

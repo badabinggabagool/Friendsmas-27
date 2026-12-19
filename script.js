@@ -1828,6 +1828,8 @@ bell.after: You ring the bell. The {box} box rattles back. Something in there is
 memory: Try to remember
 memory.mark: You rigged this one.
 memory.after: You close your eyes. The {box} box. You remember wiring that one yourself, and feeling clever about it.
+# Then, after either: three boxes, one prize, one trap shown, like the old puzzle about the game show doors.
+monty: Two boxes left. Monty Silver would get a whole segment out of this.
 # Opening a trap.
 face: Snowball to the face.
 again: Pick again.
