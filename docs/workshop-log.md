@@ -2403,3 +2403,6 @@ The Retrospective hangs the exquisite corpse between the Matisse room and the co
 
 ## Round 325: Both Hands, on the Sistine ceiling
 The moment Regis lets the envelope fall and reaches with both hands, the vault's ceiling becomes, for a moment, a cracked fresco of Michelangelo's Creation of Adam: his arm coming in from the right in the purple sleeve, white cuff and gold cufflink, one finger out, and from the left whoever is hanging on, limp-wristed like Adam: the boy's small hand in its red sleeve, the cat's paw with one toe out, or the pigeon's longest feather. A finger's width apart; with the first pull, they touch, with a little light where they meet. rescueCreation() in index.html.
+
+## Round 326: draw the head yourself
+The Exquisite Corpse gets a fifth choice: Draw it yourself. A dashed box marks the top third of the sheet, and you draw a head there with your finger or the mouse (Start again wipes it). Joy folds it under "before you can fix the ears", and when you unfold it, your scribble sits on top of Joy's suit and Sky's dancing legs: "They knew who it was." Your drawing is kept, so the frame in The Retrospective shows your own head. The four ready-made heads stay for keyboards and for anyone who doesn't want to draw.

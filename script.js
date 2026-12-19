@@ -1355,11 +1355,17 @@ picture.done: The same table, painted now like Leonardo's Last Supper: the walls
 kind: Exquisite corpse
 title: The Exquisite Corpse
 story: After dinner, Joy folds a sheet of paper in three. "Exquisite corpse. You do the head. No peeking."
-keys: Pick a head, or press 1 to 4.
+keys: Pick a head (1 to 4), or draw one yourself (5).
 head.face: Your face
 head.tv: A TV
 head.trophy: A trophy
 head.mic: A microphone
+# Or draw it yourself: "draw.how" says how, then Done or Clear; "drew.own" once it's folded under.
+head.draw: Draw it yourself
+draw.how: Draw a head in the top third, with your finger or the mouse. It's getting folded under anyway.
+draw.done: Done
+draw.clear: Start again
+drew.own: Joy folds it under before you can fix the ears.
 drew: You draw {head}. Joy folds it under before you're done.
 fold: Joy does the middle, tongue out, her arm round the paper like it's a test.
 fold2: Folded again, over to Sky. Sky is already laughing.
@@ -1369,6 +1375,7 @@ done.face: Your face, Joy's suit, Sky's legs. Three people, one guy. It's you.
 done.tv: A TV on top. Underneath, your suit, your gold tie, your legs mid-kick. They drew you anyway.
 done.trophy: A trophy on top. Underneath, your suit and your tie. Somebody's in there.
 done.mic: A microphone on top. Under it, the rest of you. They know who holds it.
+done.draw: Your scribble on top. Under it, your suit, your tie, your legs mid-kick. They knew who it was.
 after: regis.thinks: I drew the top. They drew the rest. Sounds about right.
 # What the picture shows, for screen readers.
 picture: The friends' table after dinner, from above: dessert plates, a coffee cup, a candle stub, and a sheet of paper folded in three, a pen lying on it
