@@ -1224,6 +1224,8 @@ name: Mrs. Abernathy
 name: Gus
 name: Tess
 intro: regis: Our first contestant drove here through the snow with her hazards on. Mrs. Abernathy!
+# After The Snowflake ([flake]), this comes instead of the first intro.
+intro.teacher: regis: Our first contestant taught me scissors in second grade. Mrs. Abernathy!
 intro: regis: Our second contestant didn't show, so please welcome the church janitor. Gus, everybody!
 intro: regis: And our last contestant is eight, standing on a phone book. Tess!
 spin: Spin

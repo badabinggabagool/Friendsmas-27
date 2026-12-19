@@ -2243,3 +2243,7 @@ The recap was a placeholder. Now it's the Bayeux Tapestry: last Friendsmas embro
 ## Round 280: new room, The Snowflake
 Seven years old, the last day before the break, Mrs. Abernathy's class. The paper is folded into one thin wedge, a twelfth of a snowflake. Tap to cut (snip, hole or slit) and each scrap falls to the table. Then Unfold: the wedge opens into twelve, every cut repeated and mirrored. The whole room is Matisse's cut-outs, "drawing with scissors": a wall of flat painted paper, blue with jagged yellow stars, magenta, seaweed leaves, the snowflake held up on black paper over yellow. "Small cuts. You can always cut more. You can't cut less." The snowflake goes in the credits' album. Between The Playroom and The Star.
 
+
+## Round 281: the teacher at the Pilot
+After The Snowflake, The Pilot's first contestant isn't a stranger any more: "Our first contestant taught me scissors in second grade. Mrs. Abernathy!" She's already the one face in the crowd at the thousandth show, so now she's there at seven, twenty-two and forty.
+

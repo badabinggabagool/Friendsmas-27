@@ -4989,7 +4989,8 @@ function pilotSound(){   // the pizza-box wheel: a cardboard flap clacking on ev
   };
 }
 GAMES.wheel = (t, ui) => {
-  const names = wordList('pilot.name'), intros = wordList('pilot.intro');
+  const names = wordList('pilot.name'), intros = wordList('pilot.intro').slice();
+  if (S.flake) intros[0] = words('pilot.intro.teacher');   // after The Snowflake, he knows her
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const n = PILOT.wedges.length, step = 360 / n;
   const landed = {};                                           // how many times each wedge has come up
