@@ -3545,6 +3545,31 @@ function seatingBack(){
   for (let k = 0; k < 7; k++){ const x = SEATING.x0 + k * SEATING.gap; s += svgRect(x - 4.5, 28, 9, 18, '#5a3a24') + svgRect(x - 3.5, 29, 7, 1, '#7a4d2c'); }
   return s;
 }
+// Once everybody's happy, the dining room turns into Leonardo's Last Supper: the walls fall back in
+// one-point perspective toward the middle seat, dark hangings down both sides, a coffered ceiling, and
+// three windows on a far wall with blue hills in them, the middle one right behind whoever sits dead
+// center. Sky asked for dead center. Sky gets the halo.
+function seatingSupper(){
+  const V = [82, 31], L = 50, R = 114, T = 11, B = 45, lerp = (a, b, t) => a + (b - a) * t;
+  let s = svgRect(0, 0, 160, 100, '#8a7556');
+  s += `<g shape-rendering="geometricPrecision"><polygon points="0,0 160,0 ${R},${T} ${L},${T}" fill="#6f5c44"/>`;   // the ceiling
+  for (let k = 0; k <= 8; k++){ const x = k * 20; s += `<line x1="${x}" y1="0" x2="${lerp(L, R, k / 8)}" y2="${T}" stroke="#4e4030" stroke-width=".5"/>`; }
+  [3.4, 6.4, 8.8].forEach(y => { const t = y / T; s += `<line x1="${lerp(0, L, t)}" y1="${y}" x2="${lerp(160, R, t)}" y2="${y}" stroke="#4e4030" stroke-width=".5"/>`; });
+  s += `<polygon points="0,0 ${L},${T} ${L},${B} 0,78" fill="#7d6a4e"/><polygon points="160,0 ${R},${T} ${R},${B} 160,78" fill="#7d6a4e"/>`;   // the side walls
+  [[0, .28], [.36, .58], [.64, .8], [.86, .96]].forEach(([a, b]) => {   // four dark hangings down each side, each a little narrower toward the back
+    [[0, L], [160, R]].forEach(([x0, x1]) => {
+      const xa = lerp(x0, x1, a), xb = lerp(x0, x1, b), ya = lerp(0, T, a) + 4 * (1 - a), yb = lerp(0, T, b) + 4 * (1 - b), za = lerp(78, B, a) - 10 * (1 - a), zb = lerp(78, B, b) - 10 * (1 - b);
+      s += `<polygon points="${xa},${ya} ${xb},${yb} ${xb},${zb} ${xa},${za}" fill="#2f2a22"/>`;
+      for (let q = 0; q < 3; q++){ const t = (q + .5) / 3; s += `<circle cx="${lerp(xa, xb, .5)}" cy="${lerp(lerp(ya, za, t), lerp(yb, zb, t), .5)}" r="${(.9 * (1 - a * .6)).toFixed(2)}" fill="#8a6a3a" opacity=".6"/>`; }
+    });
+  });
+  s += `<rect x="${L}" y="${T}" width="${R - L}" height="${B - T}" fill="#b9a681"/>`;   // the far wall
+  const win = (x, w, h, arch) => `<rect x="${x}" y="${B - 6 - h}" width="${w}" height="${h}" fill="#aac4dc"/><path d="M${x} ${B - 6 - h * .32} Q${x + w * .3} ${B - 6 - h * .5} ${x + w * .55} ${B - 6 - h * .36} T${x + w} ${B - 6 - h * .4} L${x + w} ${B - 6} L${x} ${B - 6} Z" fill="#6f8f8a"/><rect x="${x}" y="${B - 6 - h * .18}" width="${w}" height="${h * .18}" fill="#55706a"/>`
+    + (arch ? `<path d="M${x - 2} ${B - 6 - h} Q${x + w / 2} ${B - 6 - h - 6} ${x + w + 2} ${B - 6 - h}" fill="none" stroke="#7d6a4e" stroke-width="1.4"/>` : '') + `<rect x="${x - .6}" y="${B - 6 - h}" width="${w + 1.2}" height="${h}" fill="none" stroke="#6f5c44" stroke-width=".8"/>`;
+  s += win(74, 16, 22, true) + win(58, 9, 18, false) + win(97, 9, 18, false) + '</g>';
+  s += svgRect(140, 14, 18, 64, '#4e3320') + svgRect(142, 16, 14, 62, '#6b4a2e') + svgRect(139, 14, 1.5, 64, 'rgba(255,233,170,.5)') + svgRect(153, 46, 1.5, 3, '#c9a06a');   // the kitchen door, still ajar: Joy needs it
+  return s;   // no chair backs: in the painting nobody's chair shows, and nothing stands between the middle seat and its window
+}
 function seatingTable(lit){   // drawn over the guests: the cloth seen from a little above, a plate and a place card at every seat, the turkey, two candles
   let s = svgRect(30, 45, 104, 7, '#f3efe2') + svgRect(30, 52, 104, 8, '#e6dcc8') + svgRect(30, 59, 104, 1, '#c9bda6') + svgRect(34, 60, 3, 18, '#5a3a24') + svgRect(127, 60, 3, 18, '#5a3a24');
   for (let k = 0; k < 7; k++){ const x = SEATING.x0 + k * SEATING.gap; s += `<ellipse cx="${x}" cy="47.4" rx="3.4" ry="1.3" fill="#ffffff"/>` + svgRect(x - 1.5, 49.6, 3, 2, '#ffffff') + svgRect(x - 1, 50.3, 2, .5, '#8d93ad'); }
@@ -3565,7 +3590,7 @@ function seatingRegis(done){   // the host, standing at the window end with the 
 }
 function seatingSvg(row, pick, done){
   const glad = row.map((g, k) => SEATING.happy(row, k));
-  let s = seatingBack();
+  let s = done ? seatingSupper() : seatingBack();
   row.forEach((g, k) => { const x = SEATING.x0 + k * SEATING.gap; if (k === pick) s += svgRect(x - 5.5, 26, 11, 21, '#ffd166', .35); s += seatGuest(g, x, SEATING.y, glad[k]); });
   s += seatingTable(done) + seatingRegis(done);
   return svgScene(done ? words('seating.picture.done') : words('seating.picture'), s);
@@ -3617,6 +3642,7 @@ GAMES.seating = (t, ui) => {
       done = true; S.seating = swaps; draw();
       if (snd) snd.done(); buzz([20, 60, 20]);
       const keep = cleanup; cleanup = null; ui.finish(words('seating.done')); cleanup = keep;   // the chord rings on under Continue
+      sayMore($('#dialog'), words('seating.done.center'));   // the room has turned into the Last Supper, and Sky is in the middle of it
       if (S.mobile != null) sayMore($('#dialog'), words('seating.done.mobile'));   // after The Mobile: he has been balancing things since the crib
       return;
     }

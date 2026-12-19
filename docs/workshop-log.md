@@ -2382,3 +2382,6 @@ When a hand shadow comes out right, for the second while the toy is pleased, the
 
 ## Round 318: the Wings, in Degas pastel
 Degas drew the ballet from the wings, the stage light in pastel. Now each stage light you turn on throws a beam made of chalk strokes running away from the lamp, apricot, rose and cream with the odd stroke of his green-blue, thickest near the lamp. The curtain's edge is rubbed in with reds that warm toward coral as the row fills.
+
+## Round 319: the Seating Chart ends as the Last Supper
+Solve the seating chart and the dining room turns into Leonardo's Last Supper: the walls fall back in one-point perspective toward the middle seat, dark hangings down both sides, a coffered ceiling, three windows with blue hills, the middle one right behind whoever sits dead center. Sky asked for dead center. New line: "Sky, dead center, the window glowing behind like a halo. Insufferable." Regis still stands at the end with the gravy. seatingSupper() in index.html.
