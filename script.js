@@ -1609,7 +1609,7 @@ saved.none: "Message deleted," seven times, in exactly the same voice.
 # The boy in the red coat, faint in the window glass (only if you tap him; see PEEK in index.html).
 peek: In the black glass, behind your reflection: a small boy in a red coat, standing in your living room. You turn. Nobody.
 # What the picture shows, for screen readers.
-picture: A dark apartment high above a city at night. An answering machine blinks red on a low table, and a man stands at the window with his back to the room. Along the bottom, the tape is laid out as seven waveforms, getting shorter, all but the last
+picture: An apartment high above a city at night, painted like a Hopper: a green wall, one hanging lamp throwing a hard wedge of yellow light, and the lamp again in the black window, repeating out over the city. An answering machine blinks red on a low table, and a man stands at the window with his back to the room. Along the bottom, the tape is laid out as seven waveforms, getting shorter, all but the last
 picture.done: The same apartment. The red light has stopped blinking
 picture.turned: The same apartment. The red light has stopped blinking, and the man at the window has turned round to face the room, his gold tie catching the city light
 

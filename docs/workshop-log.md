@@ -2349,3 +2349,6 @@ At the Finale, once your answer is locked in, the GRAND PRIZE envelope fills the
 
 ## Round 307: trims at the start
 The Void and the Snowman Bouncer, cut down, since they're the first words anyone reads. "You're smoke, and bits of you are drifting off. Catch them." "I don't answer questions. I ask them. I'm the HOST." "One name on the guest list: yours. Somebody's crossed out HOST and written CONTESTANT, in red crayon."
+
+## Round 308: the Answering Machine, after Hopper
+The apartment was navy on navy. Now it's painted like Edward Hopper's night rooms: a green wall, one hanging lamp throwing a hard-edged wedge of yellow down the wall and floor, a cream window frame, and the lamp again in the black glass, repeated smaller and smaller out over the city, the way the ceiling lights repeat in the window of Automat. The tape lies on a dark runner so the waveforms still read. Messages, the boy in the glass, and the man turning round are unchanged.
