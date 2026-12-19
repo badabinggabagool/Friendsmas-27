@@ -5578,9 +5578,18 @@ const MAKEUP = {
   faded: .16,                          // how much of him shows before any powder
   rub: 2.2, dab: 4.4,                  // how far a rub and a button dab reach, in sprite pixels
   steps: [.3, .6],                     // a line at each of these shares
+  turn: .6,                            // at this share the man in the mirror turns round to face him
   done: .9                             // and at this share he's all there
 };
-function makeupSvg(on){
+/* The colour of each of his pixels seen from behind: the face is hair, the ears and the back of the
+   neck stay skin, the tie and the shirt front are the suit. */
+function makeupBack(ch, i, j){
+  const P = HOST_PAL;
+  if (j <= 9 && 'sSkMt'.includes(ch)) return (ch === 'S' && (i <= 2 || i >= 13)) ? P.S : P.h;
+  if (j >= 11 && 'ylwr'.includes(ch)) return P.u;
+  return P[ch];
+}
+function makeupSvg(on, turned){
   const { x: ox, y: oy, k } = MAKEUP.at;
   let s = svgRect(0, 0, 160, 100, '#2a1830');
   for (let x = 0; x < 160; x += 10) s += svgRect(x, 0, 1, 74, '#321d39');
@@ -5593,9 +5602,10 @@ function makeupSvg(on){
   for (let x = 46; x <= 110; x += 8) s += svgRect(x, 6, 4, 3, '#ffe6a0');
   for (let y = 14; y <= 62; y += 8) s += svgRect(42, y, 3, 4, '#ffe6a0') + svgRect(115, y, 3, 4, '#ffe6a0');
   s += svgRect(36, 2, 88, 74, '#ffe6a0', .05);
-  // him, in the mirror: each pixel faded or powdered back in
+  // him, in the mirror: each pixel faded or powdered back in. Until he's half there, the man in the
+  // mirror has his back to him, like Magritte's man at the mirror: hair where the face should be.
   HOST.forEach((row, j) => [...row].forEach((ch, i) => {
-    if (HOST_PAL[ch]) s += `<rect data-m="${j * 16 + i}" x="${ox + i * k}" y="${oy + j * k}" width="${k}" height="${k}" fill="${HOST_PAL[ch]}" opacity="${on.has(j * 16 + i) ? 1 : MAKEUP.faded}"/>`;
+    if (HOST_PAL[ch]) s += `<rect data-m="${j * 16 + i}" data-f="${HOST_PAL[ch]}" x="${ox + i * k}" y="${oy + j * k}" width="${k}" height="${k}" fill="${turned ? HOST_PAL[ch] : makeupBack(ch, i, j)}" opacity="${on.has(j * 16 + i) ? 1 : MAKEUP.faded}"/>`;
   }));
   // a note taped to the glass, in crayon
   s += svgRect(100, 14, 12, 12, '#f3efe2') + svgRect(104, 13, 4, 2, '#c9cfdf', .7) + [17, 20, 23].map(y => svgRect(102, y, y === 23 ? 5 : 8, 1, '#d83a3a')).join('');
@@ -5670,6 +5680,8 @@ GAMES.makeup = (t, ui) => {
   ui.scene(`<div class="roombox"><div class="roomwrap pixel makeup">${makeupSvg(on)}</div></div>`);
   const svg = $('.makeup svg'), puff = $('#mpuff');
   const share = () => on.size / cells.length;
+  let turned = false;
+  const turn = () => { turned = true; svg.querySelectorAll('[data-f]').forEach(el => el.setAttribute('fill', el.dataset.f)); };   // he turns round to face himself
   const powder = (cx, cy, r) => {                               // cx, cy in sprite pixels
     cells.forEach(c => {
       const i = c % 16, j = Math.floor(c / 16);
@@ -5680,12 +5692,14 @@ GAMES.makeup = (t, ui) => {
     if (snd) snd.solid(share());
     if (share() >= MAKEUP.done){
       over = true;
+      if (!turned) turn();
       cells.forEach(c => { on.add(c); const el = svg.querySelector(`[data-m="${c}"]`); if (el) el.setAttribute('opacity', 1); });
       puff.setAttribute('opacity', 0);
       if (snd) snd.done();
       const keep = cleanup; cleanup = null; ui.finish(words('greenroom.done')); cleanup = keep;   // the knock comes under Continue
       return;
     }
+    if (!turned && share() >= MAKEUP.turn) turn();
     while (step < MAKEUP.steps.length && share() >= MAKEUP.steps[step]){
       ui.say(step ? words('greenroom.step2') + (S.cue != null ? ' ' + words('greenroom.tie') : '') : words('greenroom.step1')); step++;   // after Five Minutes to Air, the tie
     }

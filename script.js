@@ -1786,14 +1786,14 @@ after: The crack closes. Your envelope lies by the door, flat and light.
 # "step1" and "step2" come in as he fills in, and "done" when he's all there.
 kind: Makeup
 title: The Green Room
-story: Your dressing room. In the mirror you're barely there. On the glass, in red crayon: YOU'RE ON IN FIVE. THEY WILL WANT TO SEE YOU.
+story: Your dressing room. The man in the mirror is barely there, and he has his back to you. On the glass, in red crayon: YOU'RE ON IN FIVE. THEY WILL WANT TO SEE YOU.
 powder: Powder
 keys: Rub the puff over your reflection, or press Powder.
-step1: Some hair. Some grin. Not the whole grin yet.
-step2: The tie. The shoulders. A tired face. Tired shows up on camera.
+step1: Some hair. The back of your own head. He won't turn round.
+step2: He turns round. The tie. The shoulders. A tired face. Tired shows up on camera.
 # After Five Minutes to Air, this comes after "step2".
 tie: You straighten the tie without being told.
-done: There you are. Solid enough for one more show.
+done: There you are, facing yourself. Solid enough for one more show.
 
 [speech]
 # Right after the Green Room: the speech Regis wrote for when he wins, taped to the mirror, far too

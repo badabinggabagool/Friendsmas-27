@@ -2303,3 +2303,6 @@ At nineteen Regis's job is to tell four hundred people what to feel, so each sig
 ## Round 295: the Big Board goes Warhol
 When the thousandth show's board is clear, the twelve prizes turn into a wall of silkscreens: each one printed on a flat pop colour (hot pink, lime, orange, turquoise, lemon, violet) with the black screen a little off register. The last column has already gone grey and faded, like the right half of a Marilyn diptych. Then: "Every prize was a night spent here instead."
 
+
+## Round 296: the Green Room's mirror, after Magritte
+The man in the dressing-room mirror has his back to Regis, like Magritte's man who looks in a mirror and sees the back of his own head. As you powder him back into view it's hair where the face should be ("The back of your own head. He won't turn round."), until he's more than half there and he turns round: "He turns round. The tie. The shoulders. A tired face." Then: "There you are, facing yourself."
