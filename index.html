@@ -9419,8 +9419,20 @@ Object.assign(DEST, {
       for (let x = 20; x < 160; x += 20) s += svgRect(x, 65, 1, 35, '#6f7b7b');
       for (let y = 76; y < 100; y += 12) s += svgRect(0, y, 160, 1, '#6f7b7b');
       s += svgRect(48, 1, 64, 3, '#f3efe2');
-      // clock with no hands
-      s += svgDisc(34, 20, 8, '#5f6b6b') + svgDisc(34, 20, 7, '#f3efe2') + svgRect(33, 19, 2, 2, '#5f6b6b');
+      // an open doorway, and through it the room again, and again, after George Tooker's Waiting Room: booths going back
+      // forever, a snowman in every one, all facing the same way. The clock with no hands hangs over it
+      const vx = 36, vy = 27, X0 = 27, X1 = 45, Y0 = 13, Y1 = 44, at = (x, y, k) => [vx + (x - vx) * k, vy + (y - vy) * k];
+      s += svgRect(X0 - 1, Y0 - 1, X1 - X0 + 2, Y1 - Y0 + 1, '#8a7c5c') + `<g shape-rendering="geometricPrecision">`;
+      s += `<polygon points="${X0},${Y0} ${X1},${Y0} ${X1},${Y1} ${X0},${Y1}" fill="#b9ab86"/>`
+        + `<polygon points="${X0},${Y1} ${X1},${Y1} ${vx + .6},${vy} ${vx - .6},${vy}" fill="#7d8a8a"/>`
+        + `<polygon points="${X0},${Y0} ${X1},${Y0} ${vx + .6},${vy} ${vx - .6},${vy}" fill="#d8cca8"/>`;
+      for (let i = 0, k = 1; i < 9; i++, k *= .72){
+        const [lx, ly] = at(X0, Y1, k), [rx] = at(X1, Y1, k), [, ty] = at(X0, Y0, k), h = ly - ty;
+        s += `<line x1="${lx}" y1="${ty}" x2="${lx}" y2="${ly}" stroke="#8a7c5c" stroke-width="${.5 * k}"/><line x1="${rx}" y1="${ty}" x2="${rx}" y2="${ly}" stroke="#8a7c5c" stroke-width="${.5 * k}"/>`;
+        if (i){ const w = 1.6 * k, bh = 3.4 * k; [lx + 1.2 * k, rx - 1.2 * k - w].forEach(x => { s += `<rect x="${x}" y="${ly - bh - .6 * k}" width="${w}" height="${bh}" rx="${w / 2}" fill="#f3efe2"/><rect x="${x + w * .15}" y="${ly - bh - 1.1 * k}" width="${w * .7}" height="${.6 * k}" fill="#1b1e33"/>`; }); }
+        if (h < 1) break;
+      }
+      s += `</g>` + svgDisc(36, 7, 5, '#5f6b6b') + svgDisc(36, 7, 4, '#f3efe2') + svgRect(35, 6, 2, 2, '#5f6b6b');
       // now serving
       s += svgRect(54, 10, 52, 20, '#1b1e33') + svgText(80, 17, 5, '#a9bfe6', 'NOW SERVING') + svgText(80, 28, 11, '#e5546a', '4');
       // service window, shutter down, laminated note
@@ -9436,7 +9448,7 @@ Object.assign(DEST, {
       s += svgRect(75, 56, 12, 2, '#d7f2ff') + svgRect(78, 50, 6, 4, '#1b1e33') + svgRect(77, 54, 8, 1, '#1b1e33') + svgRect(84, 57, 3, 1, '#ff9547') + svgRect(80, 61, 2, 7, '#d7f2ff') + svgRect(74, 68, 14, 2, '#d7f2ff') + svgRect(82, 67, 3, 2, '#f3efe2');
       // plastic fern
       s += svgRect(140, 74, 10, 10, '#a9793f') + svgRect(138, 72, 14, 2, '#7d5528') + svgRect(143, 58, 4, 14, '#52b788') + svgRect(139, 62, 4, 7, '#52b788') + svgRect(147, 60, 4, 9, '#52b788') + svgRect(141, 56, 3, 4, '#3f9e6b');
-      return svgScene('A beige waiting room: a ticket machine, a now serving sign, snowmen on chairs, a shuttered window and a plant', s);
+      return svgScene('A beige waiting room: a ticket machine, a now serving sign, snowmen on chairs, a shuttered window, a plant, and through a doorway the same room again, booth after booth, a snowman waiting in every one', s);
     }
   },
 

@@ -2503,3 +2503,6 @@ It was the one room left silent. triviaSound(): an empty theatre's low hum, a br
 
 ## Round 358: the satisfied customer comes back
 If you watched the Commercial Break as far as the testimonial, the woman with blue hair is in the Finale's audience when you ask it: "In row three, a woman with blue hair dabs at one perfect tear. She didn't ask." New save field S.customer.
+
+## Round 359: the waiting room goes on forever
+The portal's beige waiting room (yours is 9,412, now serving 4) has a doorway now, and through it the same room again, after George Tooker's The Waiting Room: booths running back to a vanishing point, a little snowman waiting in every one. The clock with no hands hangs over the door.
