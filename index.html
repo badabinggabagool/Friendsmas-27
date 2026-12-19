@@ -1369,6 +1369,22 @@ function creditsSting(){
 /* Joy for the curtain call, as she stands in the friends' doorway: pink hair with snow in it, the black coat with gold buttons, one red mitten. */
 const JOY_BOW = ['..PwPPP..', '..PPPPw..', 'PPsssssPP', 'PwsssssPP', 'PPsksksPP', 'PPssssswP', 'PPssmssPP', 'PPCCCCCPP', 'PCCCCCCPC', 'wCCyCyCPC', 'PCCCCCCPC', 'PCCCCCCPC', 'PCaaaarrC', 'PCaaaarrC', 'PCCCCCwwC', '.CCCCCC.C', '.CCyCyC.C', '.CCCCCC.C', '..CCCCC..', '..CCCCC..', '...a.a...', '...a.a...', '...a.a...', '...a.a...', '...a.a...', '..kk.kk..'];
 const JOY_BOW_PAL = { P: '#f4a6c0', s: '#f6d6c4', k: '#1b1e33', m: '#e58fa8', C: '#1d1824', a: '#2a2236', r: '#e5546a', w: '#f3efe2', y: '#e0b04a' };
+// At the top of the credits, the show's poster, after Toulouse-Lautrec's posters for Aristide Bruant:
+// one flat yellow, the man in profile as a single big dark shape, his scarf thrown over his shoulder in
+// one stroke of colour. Here the shape is the purple suit and the stroke is the gold tie.
+function creditsPoster(){
+  const K = '#1b1e33', L = `stroke="${K}" stroke-width="1" stroke-linejoin="round"`;
+  let s = `<rect width="60" height="84" fill="#efd27a"/><rect y="64" width="60" height="20" fill="#e5b84a"/>`;
+  s += `<path d="M2 84 Q4 52 16 42 Q24 36 31 37 Q40 38 46 46 Q56 58 58 84 Z" fill="#5a3f8c" ${L}/>`;   // the suit, one shape
+  s += `<path d="M27 37 Q25 31 26 26 Q27 19 33 18 Q40 18 41 25 Q42 31 39 35 Q36 38 31 38 Z" fill="#f0c3a0" ${L}/><path d="M26 27 Q24 26 23.6 28 L26 29.4" fill="#f0c3a0" ${L}/>`;   // his head, in profile, looking left
+  s += `<path d="M25.6 25 Q24 16 32 14.4 Q41 13.6 43 22 Q42 27 40.6 28 Q39 21 33 21 Q28 21 25.6 25 Z" fill="${K}"/>`;   // the hair, one black swoop
+  s += `<path d="M24.4 30.6 Q26 31.6 27.6 30.8" fill="none" stroke="#9e2f45" stroke-width=".9"/><circle cx="29" cy="25.4" r=".7" fill="${K}"/>`;   // the grin, the eye
+  s += `<path d="M31 38 Q38 44 44 56 Q47 63 52 64 Q48 54 46 46 Q50 42 55 43 Q49 38 42 39 Q36 38.6 31 38 Z" fill="#e0b84a" ${L}/>`;   // the tie, thrown over his shoulder like Bruant's scarf
+  s += `<path d="M14 58 Q12 52 15 48" fill="none" stroke="#f0c3a0" stroke-width="3" stroke-linecap="round"/><circle cx="15.4" cy="46.4" r="2.2" fill="#8d93ad" ${L}/><path d="M15 48.4 L14.4 52" ${L}/>`;   // a hand, and the microphone
+  s += `<text x="30" y="9" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="7.6" fill="#c8302c">${esc(words('credits.poster.top'))}</text>`;
+  s += `<text x="30" y="80" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="9" letter-spacing=".6" fill="#efd27a">${esc(words('credits.poster.name'))}</text>`;
+  return `<svg class="poster" viewBox="0 0 60 84" role="img" aria-label="${esc(words('credits.poster.picture'))}" style="display:block;width:9rem;margin:0 auto 1rem;shape-rendering:geometricPrecision">${s}</svg>`;
+}
 function creditsBow(){
   const buddy = { cat: [ALLEY_CAT.rows, ALLEY_CAT.pal], pigeon: [PIGEON, PIGEON_PAL] }[S.buddy];
   const cast = [[S.rope === 'love' ? SNOWMAN_LOOK : SNOWMAN, PALETTE], [GOOSE, PALETTE]]   // for the love, the snowman bows with his sunglasses down
@@ -1510,6 +1526,7 @@ function screenCredits(){
   stage.innerHTML = `
     <p class="eyebrow">${words('credits.top')}</p>
     <div class="credits"><div class="roll">
+      ${creditsPoster()}
       <h2>${words('credits.heading')}</h2>
       <p class="eyebrow">${words('credits.starring')}</p>${[words('credits.regis'), S.spiritGone ? words('credits.spirit.gone') : words('credits.spirit'), S.phoned ? words('credits.joy') : words('credits.joy.rooftop')].map(row).join('')}
       <p class="eyebrow">${words('credits.with')}</p>${cast.map(row).join('')}

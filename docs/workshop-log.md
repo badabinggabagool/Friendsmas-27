@@ -2418,3 +2418,6 @@ After The Star, every later tree in the game (the Shadow Show's, the First Frien
 
 ## Round 330: the vault mirror, wrapped like a Christo
 The tall mirror in the vault was under a flat dust sheet. Now it's wrapped the way Christo and Jeanne-Claude wrapped the Reichstag: silver cloth falling in long folds, bunched on the floor, tied round with blue rope and knotted where the ropes cross. It still stirs once all three memories are found. "A tall mirror, wrapped in silver cloth and roped shut, like a Christo. Not yet." Then: "You untie the rope and the cloth slides off." vaultWrapped() in index.html.
+
+## Round 331: a Lautrec poster on the credits
+The credits now open with the show's poster, after Toulouse-Lautrec's posters for Aristide Bruant: flat yellow, Regis in profile as one big purple shape with a black swoop of hair and a grin, a microphone in his hand, and his gold tie thrown over his shoulder in one stroke the way Bruant wore his red scarf. FINAL ANSWER across the top in red, REGIS across the bottom. creditsPoster() in index.html.

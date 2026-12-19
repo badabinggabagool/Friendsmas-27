@@ -2236,6 +2236,10 @@ credits: Roll the credits
 # then their part. Some only show if that thing happened tonight: the comments say when.
 top: Tonight's show
 heading: Final Answer
+# The poster at the top of the credits, after Toulouse-Lautrec: the line across the top and the name at the bottom.
+poster.top: FINAL ANSWER
+poster.name: REGIS
+poster.picture: A poster in the style of Toulouse-Lautrec: on flat yellow, Regis in profile as one big purple shape, grinning, a microphone in his hand, his gold tie thrown over his shoulder like a scarf, FINAL ANSWER across the top and REGIS across the bottom
 starring: Starring
 regis: Regis | as the contestant
 spirit: The Christmas Spirit | as the host
