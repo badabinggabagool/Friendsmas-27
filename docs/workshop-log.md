@@ -2335,3 +2335,6 @@ Five Minutes to Air opens on the fall itself, painted the way Duchamp painted hi
 ## Round 303: a great wave of snow
 In The Blizzard Show, the storm through the stuck loading door is now Hokusai's Great Wave, but snow: a wall of Prussian blue rising out of the doorway, its crest breaking into white claws that reach into the studio, spray flying, a little wave in front. The goose in the doorway doesn't care.
 
+
+## Round 304: the wedding waltz floats
+In The First Dance, every step that lands on the ONE lifts Regis and Joy a little further off the floor, like Chagall's lovers floating over the town, the light pool staying behind on the floorboards and the room going a little bluer. Out of the window, a Chagall town: crooked roofs, one house upside down in the sky, a fiddler on a roof. Dance it well and the last thing you hear is "Somewhere in there your feet left the floor. Neither of you noticed."

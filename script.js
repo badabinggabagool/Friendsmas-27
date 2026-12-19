@@ -1304,6 +1304,8 @@ start: Wind it up
 step: Step
 keys: Step on the ONE, as the ring closes: tap, or press Space.
 done: The music box winds down. She doesn't let go yet.
+# After "done", if most of the steps landed: they float as they dance, a little higher with every step.
+float: Somewhere in there your feet left the floor. Neither of you noticed.
 after: Years later, you bought her a gold one. It played a different song.
 picture: An empty ballroom at night: a tall window with snow outside, a wedding cake on a table, a music box on the floor, and Regis and Joy dancing in a pool of warm light
 picture.done: The music box has stopped. Regis and Joy stand still in the light, her head on his shoulder
