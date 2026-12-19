@@ -11449,6 +11449,14 @@ function finaleSvg(f){
   let s = svgRect(0, 0, 160, 100, '#100c24');
   // the back wall: tall panels with light running up them
   for (let x = 0; x < 160; x += 12) s += svgRect(x, 0, 11, 64, '#1d1740') + svgRect(x + 5, 0, 1, 64, '#2c2560');
+  // at the very back, after Velázquez's Las Meninas: an open door with warm light and a stair beyond, someone paused on
+  // the step looking in, and a small dark mirror on the wall with two faces in it, whoever's watching all this
+  s += svgRect(46, 15, 11, 45, '#0a0818') + svgRect(47, 16, 9, 43, '#e9b45a') + svgRect(47, 16, 9, 10, '#f6d48c')
+    + [44, 49, 54].map((y, i) => svgRect(47, y, 9, 1, '#b8823a')).join('') + svgRect(47, 55, 9, 4, '#a8742f');
+  s += svgRect(51, 33, 2, 2, '#2a1a0e') + svgRect(50, 35, 4, 7, '#2a1a0e') + svgRect(50, 42, 1, 4, '#2a1a0e') + svgRect(53, 42, 1, 2, '#2a1a0e') + svgRect(54, 36, 2, 1, '#2a1a0e');   // on the stair, one hand on the curtain
+  s += svgRect(55, 16, 1, 43, '#5a1f2e');                                                                          // the curtain he's holding back
+  s += svgRect(100, 16, 10, 13, '#6b5a2a') + svgRect(101, 17, 8, 11, '#24223e') + svgRect(101, 17, 8, 1, '#3a3860')
+    + svgRect(102, 19, 2, 2, '#c9a08a', .55) + svgRect(101.5, 21.5, 3, 6.5, '#6a3a4a', .6) + svgRect(106, 20, 2, 2, '#c9a08a', .55) + svgRect(105.5, 22.5, 3, 5.5, '#3a4a6a', .6);
   if (S.lights != null){   // after The Wings: the row of nine lights he turned on, along the top
     s += svgRect(10, 0, 128, 1, '#2a2a3a');
     for (let i = 0; i < 9; i++){ const x = 13 + i * 15; s += svgRect(x, 1, 5, 3, '#1b1b26') + svgRect(x + 1, 4, 3, 1, '#ffd166') + svgRect(x, 5, 5, 2, 'rgba(255,209,102,.18)'); }
@@ -11501,7 +11509,7 @@ function finaleSvg(f){
     else s += lit ? finaleHead(who, at, 88) : svgDisc(at + 5, 94, 4, '#1b1733') + svgRect(at + 1, 94, 8, 6, '#1b1733');
   });
   if (lit) s += svgRect(0, 98, 160, 2, '#3b2f7a');
-  return svgScene('A game show studio. A small boy in a glowing red coat sits at the host\'s desk, and Regis stands at the contestant\'s podium under a big round board', s);
+  return svgScene('A game show studio. A small boy in a glowing red coat sits at the host\'s desk, and Regis stands at the contestant\'s podium under a big round board. At the back, like Las Meninas, someone pauses on a lit stair in an open door, and a small mirror holds two faint figures', s);
 }
 
 /* The GRAND PRIZE envelope, close up, the way Klimt would gild it: gold leaf, spirals like his Tree of

@@ -2482,3 +2482,6 @@ If you answered "I'll get back to you" in the Trivia Room, the Finale's host bri
 
 ## Round 351: the testimonial gets its organ
 When the Commercial cuts to the satisfied customer, a soap-opera organ plays under the King's voice: dun, dun, DUNNN, through the same little TV speaker. commercialSound().sting.
+
+## Round 352: Las Meninas at the back of the Finale
+The Finale's back wall now has Velázquez's two quiet tricks. An open door with warm light and a stair beyond, someone paused on the step holding the curtain back, looking in. And a small dark mirror holding two faint figures, whoever's watching all this. It sets up the door that opens at midnight without saying so.
