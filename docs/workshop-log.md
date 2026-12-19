@@ -2428,3 +2428,6 @@ Looking down at his shirt front, the dark floor below is gone: Regis is standing
 
 ## Round 333: the Last Supper in the gallery
 The Retrospective hangs the seating chart as it came out in your run, Leonardo's room and all: "The Last Seating Chart. Tempera on drywall. Age thirty." The Seating Chart now keeps the finished seating (S.seatingRow) so the painting shows your arrangement.
+
+## Round 334: furniture music in The Retrospective
+Erik Satie wrote "furniture music": music meant to be ignored, like the furniture in a room. The gallery now has some, very quiet, from somewhere else in the building: an original slow waltz on a far-off piano, two soft chords swaying and a few notes over them, going round for as long as you walk the wall, under the echoing footsteps. It stops when you leave.
