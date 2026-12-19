@@ -95,6 +95,7 @@ async function checkScript(browser){
     for (const m of code.matchAll(/\b(?:words|wordList|wordAt)\('([a-z0-9_.-]+)'/g)) if (!m[1].endsWith('.')) named.add(m[1]);
     for (const m of code.matchAll(/\bplural\('([a-z0-9_.-]+)'/g)) named.add(m[1]).add(m[1] + '.one');
     Object.keys(PEEK).forEach(id => named.add(id + '.peek'));   // the boy in the red coat, peeking in a few rooms
+    TAPESTRY.scenes.forEach((_, n) => { if (n) named.add('previously.latin.' + n).add('previously.gloss.' + n); });   // the recap's captions, one per scene
     // lines the code finds by a pattern instead of by name
     const used = new Set(named), sec = n => SCRIPT.sections[n] || [], QUIZ = ['question', 'option', 'right', 'wrong'];
     ROOMS.concat(TEST_ROOMS).forEach(t => sec(t.id).forEach(({ key }) => { if (ROOM_KEYS.includes(key) || QUIZ.includes(key)) used.add(t.id + '.' + key); }));
@@ -172,6 +173,7 @@ async function checkText(browser){
 /* How a full game plays each type of room. A new type of room needs an entry here. */
 const PLAYERS = {
   async placeholder(){},                             // a stand-in room: nothing to do but move on
+  async tapestry(){},                                // Previously on Friendsmas: Continue is there from the start, like skipping a recap
   async void(g){                                    // catch every wisp, by click and by number key, then tap through the voice
     const p = g.page;
     await p.click('.void__wisp:not(.is-caught)'); await p.keyboard.press('1');

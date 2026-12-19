@@ -697,7 +697,7 @@ function roomWords(id){
    by its id. "type" names its mini-game in GAMES. A placeholder stands in for a room or scene
    that is still to come. */
 const ROOMS = [
-  { id: 'previously',   type: 'placeholder' },   // the recap of last year
+  { id: 'previously',   type: 'tapestry' },      // the recap of last year, stitched like the Bayeux Tapestry
   { id: 'void',         type: 'void' },          // where the game begins: catch the wisps of smoke that are Regis
   { id: 'snowman',      type: 'bouncer' },
   { id: 'pond',         type: 'timing' },
@@ -2053,6 +2053,272 @@ GAMES.bouncer = (t, ui) => {
 GAMES.placeholder = (t, ui) => {
   ui.scene(`<div class="roombox"><div class="roomwrap pixel bgframe"><div class="bgslot"><b>${esc(t.title)}</b></div></div></div>`);
   ui.finish(t.story);
+};
+
+/* --- Tapestry: Previously on Friendsmas, the recap of last year, stitched like the Bayeux Tapestry.
+   One long strip of linen, embroidered in eight dyes of wool: a Latin caption over each scene, the
+   scenes split by little trees, and borders above and below with this year's cast already in them
+   (nobody reads the border). It unrolls by itself; the arrows, the buttons or a drag move it along.
+   As each scene comes to the middle, its `gloss.N` line (the English) is said under it. The last
+   scene isn't finished: the stitching stops, the needle still hangs from its thread, and the rest
+   is only drawn in pencil. Continue is there from the start, like skipping a recap.
+   TAPESTRY: the strip's length, where each scene sits, and how fast it unrolls. --- */
+const TAPESTRY = { len: 1150, scenes: [80, 222, 364, 506, 648, 790, 932, 1068], speed: 9, hold: 2.2,
+  wool: { linen: '#e9dfc4', ink: '#2b2f47', red: '#a5453a', ochre: '#c99a3e', sage: '#7c8c52', teal: '#3d6a65', buff: '#d9c088', blue: '#56698f', plum: '#64457a', grey: '#8e8f8c' } };
+function tapDefs(){
+  const W = TAPESTRY.wool;
+  const shade = (hex, k) => '#' + [1, 3, 5].map(i => Math.max(0, Math.min(255, Math.round(parseInt(hex.slice(i, i + 2), 16) * k))).toString(16).padStart(2, '0')).join('');
+  // laid-and-couched work: long threads of one colour laid side by side, held down by a thread across them every so often
+  const laid = (k, c, a) => `<pattern id="tw-${k}" width="1.3" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(${a})"><rect width="1.3" height="5" fill="${c}"/><rect width=".45" height="5" fill="${shade(c, .82)}"/><rect x=".75" width=".2" height="5" fill="${shade(c, 1.12)}"/><rect y="2.3" width="1.3" height=".32" fill="${shade(c, .7)}"/></pattern>`;
+  return `<defs>${Object.entries(W).filter(([k]) => k !== 'linen').map(([k, c], i) => laid(k, c, 62 + i * 9)).join('')}
+    <pattern id="tw-linen" width="1.6" height="1.6" patternUnits="userSpaceOnUse"><rect width="1.6" height="1.6" fill="${W.linen}"/><rect width="1.6" height=".35" fill="#ddd1b3"/><rect width=".35" height="1.6" fill="#e2d7bb"/></pattern>
+    <filter id="tw-fuzz" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale=".7"/></filter>
+    <linearGradient id="tw-age" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5a2a" stop-opacity=".18"/><stop offset=".12" stop-color="#7a5a2a" stop-opacity="0"/><stop offset=".88" stop-color="#7a5a2a" stop-opacity="0"/><stop offset="1" stop-color="#7a5a2a" stop-opacity=".22"/></linearGradient></defs>`;
+}
+const tw = k => `url(#tw-${k})`;
+const tapLine = (d, c = TAPESTRY.wool.ink, w = .55) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.1 .28"/>`;
+const tapShape = (d, k, c = TAPESTRY.wool.ink) => `<path d="${d}" fill="${tw(k)}" stroke="${c}" stroke-width=".55" stroke-linejoin="round" stroke-dasharray="1.1 .28"/>`;
+/* One embroidered person, Bayeux fashion: long tunic flaring at the knee, hose in another colour,
+   a face left as bare linen with a dot for an eye. o: tunic, legs, hair (wool names), dir (1 faces
+   right), arms ([[dx, dy], [dx, dy]] where each hand is, from the shoulder), tie (Regis's gold tie),
+   k (size). */
+function tapPerson(x, y, o = {}){
+  const k = o.k || 1, d = o.dir || 1, W = TAPESTRY.wool;
+  const P = (dx, dy) => `${(x + dx * k).toFixed(2)},${(y + dy * k).toFixed(2)}`;
+  const top = -29, waist = -20, hem = -11;
+  let s = '';
+  // legs, crossed by garters, and pointed shoes
+  [[-1.7, -3 + d * .6], [1.7, 3 + d * .6]].forEach(([a, b]) => {
+    s += `<path d="M${P(a, hem)} L${P(b, -1)}" stroke="${tw(o.legs || 'teal')}" stroke-width="${1.9 * k}" stroke-linecap="round"/>` + tapLine(`M${P(a - .9, hem)} L${P(b - .9, -1)}`);
+    s += tapLine(`M${P(b - 1.2, 0)} L${P(b + d * 2.2, 0)}`, W.ink, .9);
+  });
+  // the tunic (a suit, for Regis), with its belt
+  s += tapShape(`M${P(-3.3, top)} L${P(3.3, top)} L${P(2.6, waist)} L${P(5.2, hem)} Q${P(0, hem + 1.2)} ${P(-5.2, hem)} L${P(-2.6, waist)} Z`, o.c || 'red');
+  s += tapLine(`M${P(-2.6, waist)} L${P(2.6, waist)}`, W.ink, .7);
+  if (o.tie) s += `<path d="M${P(-.6, top)} L${P(.6, top)} L${P(1.1, waist + 1)} L${P(0, waist + 3)} L${P(-1.1, waist + 1)} Z" fill="${tw('ochre')}" stroke="${W.ink}" stroke-width=".4"/>`;
+  // arms: a sleeve to each hand, and the hand bare linen
+  (o.arms || [[-4, 9], [4, 9]]).forEach(([dx, dy], i) => {
+    const sx = (i ? 3 : -3), ex = sx + dx * .5 + (i ? 1 : -1), ey = top + 1 + dy * .5;
+    s += `<path d="M${P(sx, top + 1)} Q${P(ex, ey)} ${P(sx + dx, top + 1 + dy)}" fill="none" stroke="${tw(o.c || 'red')}" stroke-width="${1.8 * k}" stroke-linecap="round"/>`;
+    s += tapLine(`M${P(sx, top + 1)} Q${P(ex, ey)} ${P(sx + dx, top + 1 + dy)}`, W.ink, .35);
+    s += `<circle cx="${x + (sx + dx) * k}" cy="${y + (top + 1 + dy) * k}" r="${.95 * k}" fill="${W.linen}" stroke="${W.ink}" stroke-width=".35"/>`;
+  });
+  // the head: bare linen, an eye, a nose, and hair like a cap of wool
+  const hx = x + d * .3 * k, hy = y + (top - 3.4) * k;
+  s += `<circle cx="${hx}" cy="${hy}" r="${2.7 * k}" fill="${W.linen}" stroke="${W.ink}" stroke-width=".55" stroke-dasharray="1 .25"/>`;
+  s += `<path d="M${hx - 2.8 * k},${hy - .2 * k} Q${hx - 2.4 * k},${hy - 3.2 * k} ${hx + .3 * k},${hy - 3 * k} Q${hx + 2.6 * k},${hy - 2.8 * k} ${hx + 2.8 * k},${hy - .9 * k} Q${hx - d * .2 * k},${hy - 1.6 * k} ${hx - d * 2.6 * k},${hy + 1.6 * k} Z" fill="${tw(o.hair || 'ink')}"/>`;
+  s += `<circle cx="${hx + d * 1.25 * k}" cy="${hy - .1 * k}" r="${.38 * k}" fill="${W.ink}"/>` + tapLine(`M${hx + d * 2.5 * k},${hy + .2 * k} l${d * .6 * k},${.9 * k} l${-d * .7 * k},${.1 * k}`, W.ink, .35);
+  if (o.angry) s += tapLine(`M${hx + d * .3 * k},${hy - 1 * k} l${d * 1.8 * k},${.6 * k}`, W.ink, .5) + [-2.4, -.8, .8, 2.4].map(a => tapLine(`M${hx + a * k},${hy - 3 * k} l${a * .3 * k},${-2 * k}`, W.ink, .5)).join('');
+  if (o.mouth) s += tapLine(`M${hx + d * .9 * k},${hy + 1.2 * k} q${d * .9 * k},${.6 * k} ${d * 1.5 * k},${-.2 * k}`, W.red, .45);
+  return `<g>${s}</g>`;
+}
+/* A Bayeux tree, to end one scene and start the next: a knotted trunk and fans of leaves. */
+function tapTree(x, k = 1){
+  const W = TAPESTRY.wool;
+  let s = `<path d="M${x - 1.5},84 C${x - 3},70 ${x + 3},62 ${x},54 C${x - 3},48 ${x + 2},42 ${x},36" fill="none" stroke="${tw('buff')}" stroke-width="3"/>` + tapLine(`M${x - 1.5},84 C${x - 3},70 ${x + 3},62 ${x},54 C${x - 3},48 ${x + 2},42 ${x},36`);
+  s += tapLine(`M${x + 1.5},84 C${x + 3},72 ${x - 3},62 ${x},54`, W.ink, .4);
+  [[-1, 58, 'sage'], [1, 50, 'teal'], [-1, 42, 'red'], [1, 34, 'sage']].forEach(([d, y, c]) => {
+    s += tapShape(`M${x},${y} C${x + d * 4},${y - 8} ${x + d * 12},${y - 8} ${x + d * 13},${y - 2} C${x + d * 9},${y - 4} ${x + d * 5},${y - 1} ${x},${y} Z`, c);
+    s += tapLine(`M${x + d * 2},${y - 1} Q${x + d * 7},${y - 6} ${x + d * 12},${y - 3}`, TAPESTRY.wool.ink, .3);
+  });
+  return `<g transform="translate(${x * (1 - k)},${84 * (1 - k)}) scale(${k})">${s}</g>`;
+}
+/* The borders, above and below the scenes: little slanted panels, each with a creature in it. In the
+   bottom border, at intervals: this year's cast, embroidered a year early. */
+function tapBorder(){
+  const W = TAPESTRY.wool, L = TAPESTRY.len;
+  let s = svgRect(0, 0, L, 13, tw('linen')) + svgRect(0, 87, L, 13, tw('linen'));
+  s += tapLine(`M0,13 L${L},13`, W.ink, .6) + tapLine(`M0,87 L${L},87`, W.ink, .6) + tapLine(`M0,1.4 L${L},1.4`, W.red, .5) + tapLine(`M0,98.6 L${L},98.6`, W.red, .5);
+  const bird = (x, y, c, d) => tapShape(`M${x - 3 * d},${y} Q${x - d},${y - 3.5} ${x + 2 * d},${y - 2} L${x + 3.6 * d},${y - 2.6} L${x + 2.6 * d},${y - 1} Q${x + d},${y + 2} ${x - 3 * d},${y} Z`, c) + tapLine(`M${x - 2.6 * d},${y} l${-1.6 * d},${-1.4} M${x - 2.6 * d},${y} l${-1.8 * d},${.6}`, W.ink, .4);
+  const cast = {
+    goose: (x, y) => tapShape(`M${x - 4},${y + 2} Q${x - 3},${y - 2} ${x + 1},${y - 1} Q${x + 1},${y - 5} ${x + 2.4},${y - 5} L${x + 4.4},${y - 4.6} L${x + 2.6},${y - 3.6} Q${x + 2.4},${y + 1} ${x},${y + 2.6} Z`, 'buff'),
+    cat: (x, y) => tapShape(`M${x - 4},${y + 2.4} Q${x - 4},${y - 1.6} ${x},${y - 1} L${x + 1.6},${y - 3.6} L${x + 2.2},${y - 1.6} L${x + 3.4},${y - 3.6} L${x + 3.6},${y - .6} Q${x + 4},${y + 2.4} ${x + 1},${y + 2.4} Z`, 'ochre') + tapLine(`M${x - 4},${y + 2} q-2,-1 -1.4,-3.6`, W.ink, .5),
+    pigeon: (x, y) => bird(x, y + 1, 'blue', -1),
+    snowman: (x, y) => `<circle cx="${x}" cy="${y + 1.4}" r="2.4" fill="${tw('linen')}" stroke="${W.ink}" stroke-width=".5" stroke-dasharray="1 .25"/><circle cx="${x}" cy="${y - 2.4}" r="1.6" fill="${tw('linen')}" stroke="${W.ink}" stroke-width=".5"/>` + svgRect(x - 1.6, y - 5, 3.2, .7, W.ink) + svgRect(x - 1, y - 6.8, 2, 1.9, W.ink),
+    jaguar: (x, y) => tapShape(`M${x - 5},${y + 2.4} Q${x - 4},${y - 1.6} ${x + 2},${y - 1.4} Q${x + 3},${y - 3.6} ${x + 5},${y - 2.4} Q${x + 5.4},${y + 1} ${x + 3.4},${y + 2.4} Z`, 'ochre') + [[-3, .4], [-1, -.4], [1, .6], [3, -.2]].map(([a, b]) => `<circle cx="${x + a}" cy="${y + b}" r=".45" fill="${W.ink}"/>`).join(''),
+    monkey: (x, y) => tapShape(`M${x - 2},${y + 2.6} L${x + 2},${y + 2.6} L${x + 1.6},${y - .4} Q${x + 2.8},${y - 3} ${x},${y - 3.6} Q${x - 2.8},${y - 3} ${x - 1.6},${y - .4} Z`, 'ochre'),
+    boy: (x, y) => tapShape(`M${x - 1.8},${y + 2.8} L${x - 1.2},${y - 1.4} L${x + 1.2},${y - 1.4} L${x + 1.8},${y + 2.8} Z`, 'red') + `<circle cx="${x}" cy="${y - 2.8}" r="1.4" fill="${W.linen}" stroke="${W.ink}" stroke-width=".4"/>`
+  };
+  const order = ['goose', 'cat', 'snowman', 'pigeon', 'jaguar', 'monkey', 'boy'];
+  let n = 0;
+  for (let x = 0; x < L; x += 15){
+    [0, 87].forEach(y0 => { s += tapLine(`M${x},${y0 + 13} L${x + 6},${y0 + 1.6}`, W.ink, .45); });
+    const mx = x + 9.5;
+    s += bird(mx, 8, ['red', 'sage', 'teal', 'ochre'][(x / 15) % 4], (x / 15) % 2 ? 1 : -1);
+    if ((x / 15) % 5 === 2 && x > 40) s += cast[order[n++ % order.length]](mx, 93);
+    else s += tapShape(`M${mx - 2.4},${94} Q${mx},${89.6} ${mx + 2.4},${94} Q${mx},${96.4} ${mx - 2.4},${94} Z`, ['sage', 'red', 'teal', 'buff'][(x / 15) % 4]);   // a leaf
+  }
+  return s;
+}
+/* The captions: capitals stitched in dark wool along the top of each scene. The last one stops
+   halfway, and the rest is only pencilled in. */
+function tapCaption(x, text, pencil){
+  const size = Math.min(5.6, 128 / (text.replace('|', '').length * .78));
+  const at = `x="${x}" y="20.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="${size.toFixed(2)}" letter-spacing=".55"`;
+  if (!pencil) return `<text ${at} fill="${TAPESTRY.wool.ink}" stroke="${TAPESTRY.wool.ink}" stroke-width=".18" stroke-dasharray=".8 .2">${esc(text)}</text>`;
+  const [sewn, drawn] = text.split('|');
+  return `<text ${at}><tspan fill="${TAPESTRY.wool.ink}" stroke="${TAPESTRY.wool.ink}" stroke-width=".18">${esc(sewn)}</tspan><tspan fill="none" stroke="#9a9488" stroke-width=".22" stroke-dasharray=".5 .35">${esc(drawn || '')}</tspan></text>`;
+}
+function tapScenes(){
+  const W = TAPESTRY.wool, X = TAPESTRY.scenes, cap = n => words('previously.latin.' + n);
+  let s = '';
+  // 0. The title, in a stitched frame, and the first knot of the thread
+  s += `<rect x="18" y="30" width="124" height="38" rx="3" fill="none" stroke="${W.red}" stroke-width="1.4" stroke-dasharray="1.4 .3"/><rect x="21" y="33" width="118" height="32" rx="2" fill="none" stroke="${W.ochre}" stroke-width=".8" stroke-dasharray="1.2 .3"/>`;
+  s += `<text class="bgslot" x="80" y="52" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="7.6" letter-spacing=".9" style="text-transform:uppercase" fill="${W.ink}" stroke="${W.ink}" stroke-width=".2" stroke-dasharray=".9 .2">${esc(words('previously.title'))}</text>`;
+  s += tapLine('M8,80 q4,-6 8,0 t8,0', W.red, .8) + `<circle cx="7" cy="80" r="1.2" fill="${W.red}"/>`;
+  [30, 130].forEach(x => { s += tapShape(`M${x},74 l3,4 l-3,4 l-3,-4 Z`, 'ochre'); });
+  s += tapTree(152, .9);
+  // 1. Regis at his podium, under a studio built like a Norman hall: arches, a dome, a lamp
+  const a = X[1];
+  s += tapCaption(a, cap(1));
+  s += tapShape(`M${a - 44},84 L${a - 44},40 Q${a - 30},26 ${a - 14},40 L${a - 14},84 Z`, 'blue') + tapShape(`M${a - 40},84 L${a - 40},46 Q${a - 29},36 ${a - 18},46 L${a - 18},84 Z`, 'buff');
+  for (let i = 0; i < 3; i++) s += tapLine(`M${a - 40 + i * 7},84 L${a - 40 + i * 7},50 q3.5,-5 7,0 L${a - 33 + i * 7},84`, W.ink, .45);
+  s += tapShape(`M${a - 33},32 Q${a - 29},22 ${a - 25},32 Z`, 'red');
+  s += tapLine(`M${a + 6},24 L${a + 6},31`, W.ink, .5) + tapShape(`M${a + 2},31 L${a + 10},31 L${a + 8},35 L${a + 4},35 Z`, 'ochre');
+  s += `<path d="M${a + 4},35 L${a - 6},84 L${a + 20},84 L${a + 8},35 Z" fill="${W.ochre}" opacity=".16"/>`;   // the spotlight, stitched thin
+  s += tapShape(`M${a - 2},84 L${a - 4},62 L${a + 16},62 L${a + 14},84 Z`, 'red') + tapShape(`M${a - 6},62 L${a + 18},62 L${a + 17},58 L${a - 5},58 Z`, 'ochre');
+  s += tapPerson(a + 6, 84, { c: 'plum', legs: 'plum', hair: 'ink', tie: true, arms: [[-3, 10], [7, -9]], mouth: true });
+  s += svgRect(a + 14.6, 46.6, 5, 3.4, W.linen) + `<rect x="${a + 14.6}" y="46.6" width="5" height="3.4" fill="none" stroke="${W.ink}" stroke-width=".35"/>` + tapLine(`M${a + 15.4},48 l3.4,0 M${a + 15.4},49 l2.4,0`, W.ink, .25);
+  s += tapPerson(a + 34, 84, { c: 'sage', legs: 'red', hair: 'ochre', dir: -1, arms: [[-6, 4], [3, 9]], k: .92 });
+  s += tapTree(a + 71);
+  // 2. The friends at their feast: a curved table, like the Bishop's supper, with a pie on it
+  const b = X[2];
+  s += tapCaption(b, cap(2));
+  [['red', 'teal', 'ink', -28], ['teal', 'ochre', 'buff', -14], ['ochre', 'blue', 'red', 0], ['blue', 'sage', 'ink', 14], ['sage', 'red', 'ochre', 28]].forEach(([c, l, h, dx], i) => {
+    s += tapPerson(b + dx, 76, { c, legs: l, hair: h, dir: dx < 0 ? 1 : dx > 0 ? -1 : 1, arms: [[-3 + (i % 2) * 2, 8], [4, 6 - i % 3 * 3]], k: .88 });
+  });
+  const top = () => 66;   // the table top
+  s += tapShape(`M${b - 46},66 L${b + 46},66 L${b + 46},78 q-5.75,3 -11.5,0 t-11.5,0 t-11.5,0 t-11.5,0 t-11.5,0 t-11.5,0 t-11.5,0 t-11.5,0 Z`, 'buff');   // a long cloth, scalloped at the hem
+  s += tapLine(`M${b - 46},68.4 L${b + 46},68.4`, TAPESTRY.wool.red, .7);
+  for (let i = -3; i <= 3; i++) s += tapLine(`M${b + i * 11.5},68.4 L${b + i * 11.5},78`, W.ochre, .35);   // the cloth's folds
+  s += tapLine(`M${b - 40},80 L${b - 40},84 M${b + 40},80 L${b + 40},84`, W.ink, .8);
+  s += tapShape(`M${b - 13},${top(0) - .2} Q${b - 7},${top(0) - 6} ${b - 1},${top(0) - .2} Z`, 'ochre') + tapLine(`M${b - 11},${top(0) - 1.6} l8,0 M${b - 9},${top(0) - 3.2} l4,0`, W.red, .45);   // the pie
+  [[-30, 'red'], [-17, 'teal'], [17, 'blue'], [30, 'sage']].forEach(([dx, c]) => { s += tapShape(`M${b + dx - 1.6},${top(dx) - 3.6} l3.2,0 l-.8,3.4 l-1.6,0 Z`, c); });
+  s += tapShape(`M${b + 2},${top(10) - 1.6} q3,-2.4 6,0 l2,-1.6 l0,3.2 l-2,-1.6 q-3,2.4 -6,0 Z`, 'teal');   // a fish, as there always is
+  s += tapTree(b + 71);
+  // 3. They marvel at the buzzer, which crosses the sky like a comet
+  const c = X[3];
+  s += tapCaption(c, cap(3));
+  s += tapShape(`M${c + 8},38 Q${c + 18},26 ${c + 28},38 Z`, 'red') + tapShape(`M${c + 6},38 L${c + 30},38 L${c + 29},41.6 L${c + 7},41.6 Z`, 'ink');
+  for (let i = 0; i < 7; i++) s += tapLine(`M${c + 8 - i},${30 + i * 1.8} Q${c - 14 - i * 2},${28 + i * 2.6} ${c - 34 - i * 2},${24 + i * 3.4}`, [W.red, W.ochre, W.sage][i % 3], .6);
+  [[-30, 'teal', 'buff', [[3, -10], [3, 9]]], [-20, 'ochre', 'red', [[4, -12], [-3, 9]]], [-8, 'red', 'teal', [[5, -11], [6, -8]]], [26, 'blue', 'ochre', [[-5, -11], [3, 8]]], [36, 'sage', 'ink', [[-4, -9], [-6, -6]]]].forEach(([dx, cl, l, arms], i) => {
+    s += tapPerson(c + dx, 84, { c: cl, legs: l, hair: ['ink', 'ochre', 'red', 'buff', 'ink'][i], dir: dx < 18 ? 1 : -1, arms, k: .9 });
+  });
+  s += tapTree(c + 71);
+  // 4. Regis loses his temper; a friend slaps the buzzer; question cards fly
+  const d = X[4];
+  s += tapCaption(d, cap(4));
+  s += tapPerson(d - 16, 84, { c: 'plum', legs: 'plum', hair: 'ink', tie: true, angry: true, arms: [[-7, -10], [7, -11]], k: 1.02 });
+  [[-34, 36, 20], [-4, 30, -15], [6, 44, 35], [-30, 54, -25]].forEach(([dx, y, r]) => { s += `<g transform="rotate(${r} ${d + dx} ${y})"><rect x="${d + dx - 2.4}" y="${y - 1.6}" width="4.8" height="3.2" fill="${W.linen}" stroke="${W.ink}" stroke-width=".35" stroke-dasharray=".8 .2"/>${tapLine(`M${d + dx - 1.6},${y - .4} l3,0 M${d + dx - 1.6},${y + .6} l2,0`, W.ink, .22)}</g>`; });
+  s += tapShape(`M${d + 12},84 L${d + 12},70 L${d + 28},70 L${d + 28},84 Z`, 'teal') + tapShape(`M${d + 15},70 Q${d + 20},64 ${d + 25},70 Z`, 'red');
+  s += tapLine(`M${d + 14},63 l-3,-3 M${d + 20},61 l0,-4 M${d + 26},63 l3,-3`, W.ochre, .6);
+  s += tapPerson(d + 34, 84, { c: 'ochre', legs: 'blue', hair: 'red', dir: -1, arms: [[-11, 7], [2, 9]], mouth: true });
+  s += tapTree(d + 71);
+  // 5. Struck in the eye by a question, like a certain king at Hastings, while the friends cheer
+  const e = X[5];
+  s += tapCaption(e, cap(5));
+  s += tapPerson(e - 22, 84, { c: 'plum', legs: 'plum', hair: 'ink', tie: true, arms: [[5, -6], [-7, 4]], dir: 1 });
+  s += `<g transform="rotate(-32 ${e - 20.6} 51.4)"><rect x="${e - 20.6}" y="49.4" width="7" height="4.6" fill="${W.linen}" stroke="${W.ink}" stroke-width=".45" stroke-dasharray=".9 .2"/><text x="${e - 17.1}" y="53.2" text-anchor="middle" font-family="Georgia, serif" font-size="3.8" fill="${W.red}">?</text></g>`;
+  [[-4, -3], [-4.6, .4], [-3, 3], [-1, -4.4]].forEach(([x2, y2]) => { s += tapLine(`M${e - 21.4 + x2 * .45},${51.4 + y2 * .45} l${x2 * .5},${y2 * .5}`, W.ochre, .45); });   // the sting of it
+  [[4, 'red', 'ochre'], [16, 'teal', 'red'], [28, 'ochre', 'sage'], [40, 'sage', 'blue']].forEach(([dx, cl, l], i) => {
+    s += tapPerson(e + dx, 84 - (i % 2) * 2, { c: cl, legs: l, hair: ['buff', 'ink', 'red', 'ochre'][i], dir: -1, arms: [[-3, -12], [3, -12]], k: .9, mouth: true });
+  });
+  s += tapTree(e + 71);
+  // 6. Regis goes up in smoke: spirals of grey wool, and the tie a moment longer
+  const f = X[6];
+  s += tapCaption(f, cap(6));
+  [[-16, 70, 7], [-6, 58, 9], [8, 66, 6], [-2, 44, 6], [14, 50, 5], [-14, 50, 4], [4, 34, 4]].forEach(([dx, y, r], i) => {
+    s += `<path d="M${f + dx},${y} m${-r},0 a${r},${r} 0 1,1 ${r * 2},0 a${r * .7},${r * .7} 0 1,1 ${-r * 1.4},0 a${r * .4},${r * .4} 0 1,1 ${r * .8},0" fill="none" stroke="${[W.grey, W.blue, W.grey][i % 3]}" stroke-width="1.4" stroke-dasharray="1.2 .3" stroke-linecap="round"/>`;
+  });
+  s += `<g transform="rotate(18 ${f + 22} 42)"><path d="M${f + 20},34 L${f + 24},34 L${f + 25.4},46 L${f + 22},50 L${f + 18.6},46 Z" fill="${tw('ochre')}" stroke="${W.ink}" stroke-width=".5" stroke-dasharray="1 .25"/></g>`;
+  [[-20, 84], [-8, 84]].forEach(([dx]) => { s += tapLine(`M${f + dx},84 l1.6,0`, W.ink, .9); });   // where his shoes were
+  s += tapTree(f + 71);
+  // 7. The stitching stops: the caption half done, a needle on a long red thread, the rest in pencil
+  const g = X[7];
+  s += tapCaption(g, cap(7), true);
+  s += `<g fill="none" stroke="#9a9488" stroke-width=".35" stroke-dasharray=".6 .5">
+    <circle cx="${g + 4}" cy="54" r="20"/><circle cx="${g + 4}" cy="54" r="14" opacity=".5"/>
+    <path d="M${g + 4},48 m-2.6,0 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0 M${g + 1},52 L${g + 7},52 L${g + 8},62 L${g},62 Z M${g + 2},62 L${g + 1},70 M${g + 6},62 L${g + 7},70"/></g>`;
+  s += tapLine(`M${g - 40},84 L${g - 24},84`, W.ink, .5) + `<path d="M${g - 24},84 C${g - 14},84 ${g - 10},70 ${g - 18},60 S${g - 30},40 ${g - 26},30" fill="none" stroke="${W.red}" stroke-width=".7"/>`;
+  s += `<path d="M${g - 26},30 L${g - 25.2},20 L${g - 24.4},30 Z" fill="#c9cdd6" stroke="#6b6f7a" stroke-width=".3"/><ellipse cx="${g - 25.2}" cy="22.4" rx=".35" ry="1" fill="${W.linen}"/>`;
+  // the frayed end of the linen
+  for (let y = 2; y < 100; y += 2.2) s += `<path d="M${TAPESTRY.len - 6},${y} q3,${(y * 7) % 3 - 1} ${4 + (y * 13) % 5},${(y * 5) % 4 - 2}" fill="none" stroke="#d6caa9" stroke-width=".5"/>`;
+  return s;
+}
+function tapestrySvg(){
+  const L = TAPESTRY.len;
+  return `<svg class="room tapestry" viewBox="0 0 160 100" role="img" aria-label="${words('previously.picture')}">${tapDefs()}
+    <rect width="160" height="100" fill="#3b2a1e"/>
+    <g id="tappan"><g filter="url(#tw-fuzz)"><rect x="0" y="0" width="${L - 6}" height="100" fill="url(#tw-linen)"/>${tapBorder()}<g class="tap__border" data-border="1"><rect x="0" y="87" width="${L}" height="13" fill="transparent"/></g>${tapScenes()}</g>
+    <rect x="0" y="0" width="${L - 6}" height="100" fill="url(#tw-age)" pointer-events="none"/></g></svg>`;
+}
+function tapSound(){   // a drone on two open strings, and a plucked line in an old mode as each scene comes round
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .22; out.connect(ac.destination);
+  const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900; lp.connect(out);
+  const drone = [73.42, 110].map(f => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sawtooth'; o.frequency.value = f; g.gain.value = 0; g.gain.setTargetAtTime(.018, ac.currentTime, 1.5); o.connect(g); g.connect(lp); o.start(); return o; });
+  const pluck = (f, t, v = .12) => {   // a short, bright note that dies away, like a lute
+    const o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain();
+    o.type = 'triangle'; o2.type = 'sine'; o.frequency.value = f; o2.frequency.value = f * 2;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.001, t + 1.2);
+    o.connect(g); o2.connect(g); g.connect(out); o.start(t); o2.start(t); o.stop(t + 1.3); o2.stop(t + 1.3);
+  };
+  const D = [293.66, 329.63, 349.23, 392, 440, 493.88, 523.25, 587.33];   // D Dorian
+  const phrases = [[0, 2, 4, 3, 2], [4, 5, 4, 2, 1], [2, 3, 4, 6, 4], [4, 3, 2, 1, 0], [7, 6, 4, 5, 4], [3, 2, 1, 2, 0], [4, 2, 3, 1, 0], [0, 1, 2]];
+  return {
+    scene: n => { const t = ac.currentTime + .05; (phrases[n] || phrases[0]).forEach((i, k) => pluck(D[i], t + k * .26)); },
+    close: () => { try { drone.forEach(o => o.stop()); ac.close(); } catch (e) {} }
+  };
+}
+GAMES.tapestry = (t, ui) => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, T = TAPESTRY, max = T.len - 160;
+  const st = { x: 0, to: null, at: -1, hold: 0, drag: null, auto: !still };
+  let snd = null, last = 0;
+  ui.scene(`<div class="roombox"><div class="roomwrap">${tapestrySvg()}</div></div>`);
+  ui.finish(t.story);   // Continue from the start: a recap can be skipped
+  const pan = $('#tappan'), svg = $('.tapestry');
+  const sceneAt = () => { let best = 0; T.scenes.forEach((c, i) => { if (Math.abs(c - (st.x + 80)) < Math.abs(T.scenes[best] - (st.x + 80))) best = i; }); return best; };
+  const show = () => {
+    pan.setAttribute('transform', `translate(${(-st.x).toFixed(2)},0)`);
+    const n = sceneAt();
+    if (n !== st.at && Math.abs(T.scenes[n] - (st.x + 80)) < 24){
+      st.at = n; st.hold = T.hold;
+      if (n) ui.say(words('previously.gloss.' + n));
+      if (snd) snd.scene(n);
+    }
+  };
+  const clamp = x => Math.max(0, Math.min(max, x));
+  const step = dir => { begin(); st.auto = false; const n = Math.max(0, Math.min(T.scenes.length - 1, sceneAt() + dir)); st.to = clamp(T.scenes[n] - 80); if (still){ st.x = st.to; st.to = null; show(); } };
+  const begin = () => { if (!snd) snd = tapSound(); };
+  const frame = now => {
+    const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
+    if (st.to != null){ st.x += (st.to - st.x) * Math.min(1, dt * 5); if (Math.abs(st.to - st.x) < .2){ st.x = st.to; st.to = null; } }
+    else if (st.auto && !st.drag){ if (st.hold > 0) st.hold -= dt; else st.x = clamp(st.x + T.speed * dt); }
+    show();
+    raf = requestAnimationFrame(frame);
+  };
+  const box = $('#controls'), cont = $('#next');
+  box.insertAdjacentHTML('afterbegin', `<div class="choices choices--two tapnav"><button class="btn btn--alt" type="button" id="tapback">${words('previously.back')}</button><button class="btn btn--alt" type="button" id="tapon">${words('previously.on')}</button></div><p class="muted">${words('previously.keys')}</p>`);
+  $('#tapback').onclick = () => step(-1);
+  $('#tapon').onclick = () => step(1);
+  svg.onpointerdown = e => {
+    begin();
+    if (e.target.closest && e.target.closest('.tap__border')){ ui.say(words('previously.border')); return; }
+    st.drag = { x: e.clientX, from: st.x, w: svg.getBoundingClientRect().width || 1 }; st.auto = false; st.to = null;
+    try { svg.setPointerCapture(e.pointerId); } catch (_) {}
+  };
+  svg.onpointermove = e => { if (st.drag){ st.x = clamp(st.drag.from - (e.clientX - st.drag.x) * 160 / st.drag.w); } };
+  svg.onpointerup = svg.onpointercancel = () => { st.drag = null; };
+  onKey = e => { if (e.key === 'ArrowRight'){ e.preventDefault(); step(1); } else if (e.key === 'ArrowLeft'){ e.preventDefault(); step(-1); } };
+  cleanup = () => { if (snd) snd.close(); };
+  window.tapDebug = { get state(){ return Object.assign({}, st); }, step };
+  st.at = 0; st.hold = still ? 0 : 3;
+  show();
+  raf = requestAnimationFrame(frame);
+  focus(cont);
 };
 
 /* The Trivia Room's own picture, for when no "background" is given: a bare stage, one podium and

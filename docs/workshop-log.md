@@ -2234,3 +2234,8 @@ Where the gold tie came from. Twenty-one: Joy hands you a long thin box. "For yo
 - The cast list gains "One gold tie | as itself, every night for thirty years" after you play The Knot.
 - The bloopers count the bows: "The Knot | 2 bows, then a tie".
 - Fixed a credits comment that had slid onto the wrong line.
+
+
+## Round 279: Previously on Friendsmas, in wool
+The recap was a placeholder. Now it's the Bayeux Tapestry: last Friendsmas embroidered on a long strip of linen, Latin captions stitched over each scene. Regis hosts under a Norman arch; the friends feast at a long table (with a fish, as there always is); ISTI MIRANT BVCINAM, they marvel at the buzzer as it crosses the sky like Halley's comet; he loses his temper; he takes a question card to the eye, like a certain king at Hastings; he goes up in smoke and the tie lingers. The last scene isn't finished: the caption stops halfway, the rest is pencil, and the needle still hangs on its thread. This year's cast is already in the bottom border (goose, cat, snowman, jaguar, the boy in red). It unrolls by itself with a drone and a lute phrase per scene; arrows or drag move it. Continue is there from the start.
+

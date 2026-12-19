@@ -113,11 +113,35 @@ sock: Lonely sock
 sock.hint: Red, with a white top. A little big for a foot
 
 [previously]
-# PLACEHOLDER. The game opens with it, right after Start: a recap of last year's
-# Friendsmas. The video is still to come.
-kind: Recap video, placeholder
+# The game opens with it, right after Start: last year's Friendsmas, stitched like the Bayeux
+# Tapestry. It unrolls by itself, one scene at a time. Each scene has a Latin caption, stitched
+# along its top ("latin"), and the English ("gloss"), said under the picture when the scene comes
+# round. In the last caption, the words after | are only pencilled in, not stitched yet.
+# Continue is there from the start. Tuned in TAPESTRY in index.html.
+kind: Recap, in wool
 title: Previously on Friendsmas
-story: A quick recap of last year's Friendsmas plays here.
+story: Last Friendsmas, embroidered. Somebody had a lot of time.
+latin.1: HIC REGIS SPECTACVLVM AGIT
+gloss.1: Here Regis hosts. He was very good. He'd like that noted.
+latin.2: HIC AMICI PRANDIVM FACIVNT
+gloss.2: Here the friends eat. Nobody reads the rules.
+latin.3: ISTI MIRANT BVCINAM
+gloss.3: These people marvel at the buzzer.
+latin.4: HIC REGIS IRATVS EST
+gloss.4: Here Regis loses his temper. Then the lead.
+latin.5: HIC REGIS QVAESTIONE PERCVSSVS EST
+gloss.5: Here Regis takes a question to the eye. Historians still argue which one.
+latin.6: HIC REGIS IN FVMVM ABIIT
+gloss.6: Here Regis goes up in smoke. The tie stays a moment longer.
+latin.7: ET HIC |REGIS REDIT
+gloss.7: And here the stitching stops. Somebody still has to do the rest.
+back: ◀ Back
+on: On ▶
+keys: It unrolls by itself. Arrows or drag to move along.
+# A tap on the bottom border, where this year's cast is already stitched in.
+border: In the border, already: a goose, a cat, a snowman. Nobody ever reads the border.
+# What the picture shows, for screen readers.
+picture: A long strip of embroidered linen, like the Bayeux Tapestry, telling last Friendsmas in scenes with Latin captions
 
 [void]
 # Right after the recap: where the game begins. Regis drifts as smoke in the dark where last
