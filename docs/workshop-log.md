@@ -2530,3 +2530,6 @@ The Pilot's wood panelling has a small raffle painting now, in the manner of Gra
 
 ## Round 367: Weegee's flashbulb
 Tap the L over the Chicago alley and its lights strobe across it: for most of a second the whole picture goes to hard black and white, flashbulb bright, like one of Weegee's night photographs (CSS .weegee, off under reduced motion). The line: "The L rattles over and the alley goes white, like a crime photo. Nobody up there is looking down." I couldn't watch the animation here; it's plain CSS filters, so it should be fine in Chrome.
+
+## Round 368: Vermeer's afternoon on The Card's desk
+The desk in The Card now sits in a slab of soft afternoon light from a window off to the left, the way Vermeer lets light into a room, with the window's cross falling in faint shadow across the paper. It's laid over everything at low strength, so the crayon still reads clearly.

@@ -3857,6 +3857,11 @@ function cardSvg(cells, pick, cur, done){
   s += cardArt(cells, CARD.x0, CARD.y0, CARD.cell);
   if (cur != null && !done){ const x = CARD.x0 + (cur % CARD.w) * CARD.cell, y = CARD.y0 + Math.floor(cur / CARD.w) * CARD.cell; s += `<rect x="${x - .3}" y="${y - .3}" width="${CARD.cell + .6}" height="${CARD.cell + .6}" fill="none" stroke="#1b1e33" stroke-width=".5" stroke-dasharray="1 .6"/>`; }
   if (done) s += `<g class="twinkle">${svgSprite(98, 54, 1, SPARK, { b: '#ffd166', w: '#fffbe0' })}</g>` + `<polygon points="94.0,53.1 94.8,55.4 97.2,55.4 95.3,56.9 96.0,59.3 94.0,57.9 92.0,59.3 92.7,56.9 90.8,55.4 93.2,55.4" fill="#e6b422" stroke="#c9961a" stroke-width=".3"/>`;   // a gold star sticker in the corner
+  // afternoon light from a window off to the left, the way Vermeer let it in: a soft warm slab across the desk with the
+  // window's cross in shadow inside it. It falls over the card too, and the crayon still shows through
+  s += `<g shape-rendering="geometricPrecision" pointer-events="none">`
+    + [[0, .07], [3, .06], [6, .05]].map(([d, o]) => `<polygon points="${14 - d},0 ${92 + d},0 ${146 + d},100 ${68 - d},100" fill="#fff1c4" opacity="${o}"/>`).join('')
+    + `<polygon points="51,0 55,0 109,100 105,100" fill="#3a2410" opacity=".07"/><polygon points="${14 + 22},40 ${92 + 22},40 ${92 + 24},44 ${14 + 24},44" fill="#3a2410" opacity=".07"/></g>`;
   return svgScene(done ? words('card.picture.done') : words('card.picture'), s);
 }
 function cardSound(){   // crayon on paper, a wax scrape for each square; a click for picking up a crayon; a rub for the eraser; the fold

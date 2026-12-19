@@ -835,7 +835,7 @@ crayon: {color} crayon
 eraser: Eraser
 fold: Fold it
 done: Inside, in your best letters: TO EVERYBODY. You didn't want to leave anybody out.
-picture: A school desk from above: an open box of crayons, a pink eraser, safety scissors, a glue stick, and a card of red paper folded in half, open to draw on
+picture: A school desk from above: an open box of crayons, a pink eraser, safety scissors, a glue stick, and a card of red paper folded in half, open to draw on, all in a slab of afternoon light from a window
 picture.done: The same desk, the card drawn on and finished with a gold star sticker
 
 [shadows]
