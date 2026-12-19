@@ -444,7 +444,7 @@ climbed: Halfway up the vine, the knot gives. You slide down into the leaves, fa
 # If you wait: a jaguar bounds out of the leaves. It is drawn like a five-minute job in
 # Paint on purpose. Pet it or leave it alone: either way, the waterfall leads on.
 title: The Jaguar
-appear: A jaguar steps out of the leaves, the deadliest hunter in the jungle. Pet it, or leave it alone?
+appear: A jaguar steps out of the leaves, wide-eyed, like a Rousseau that just got surprised. Pet it, or leave it alone?
 pet: Pet it
 leave: Leave it alone
 petted: You pet the jaguar. It purrs like a truck and walks you to a stone ring humming violet. You step through.

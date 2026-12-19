@@ -2521,3 +2521,6 @@ In The Maze, one torch down a wrong turn is now a framed print after Escher's As
 
 ## Round 364: trims
 Five more openings cut down: FriendScape, the Darkroom, Club Jackpot, the Green Room and Ask a Hundred.
+
+## Round 365: the jaguar, surprised
+The jaguar's entrance now nods to Henri Rousseau's Surprised!, which the jungle already looks like: "A jaguar steps out of the leaves, wide-eyed, like a Rousseau that just got surprised." Its rolling, startled pupils were already doing the work.
