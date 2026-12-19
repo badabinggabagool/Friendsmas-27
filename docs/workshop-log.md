@@ -2554,3 +2554,6 @@ Club Jackpot's back wall has two neon dancers on it now, one pink, one ice blue,
 
 ## Round 375: Pigeons Playing Poker
 Over the door in the pigeon's Back Room, a cheap print of the famous dogs-playing-poker painting, only it's pigeons: three round a green table under a hanging lamp, two in hats, one with a card tucked under his wing. Somebody here thinks it's a portrait.
+
+## Round 376: one flash, not three
+The Weegee flash in the alley (round 367) strobed three times in under a second, which is the edge of what's safe for people sensitive to flashing light. Now it's a single flash that fades back out of black and white over a second.
