@@ -1116,7 +1116,10 @@ function endingLine(id, n){
   }[id] || id;
   if (id === 'friend'){ const list = wordList('ending.at.friends'); return list[n % list.length]; }
   if (id === 'chair' && S.speech) return words('ending.at.chair.' + (S.speechPoem ? 'poem' : 'speech'), { speech: esc(S.speech) });   // the speech he cut down in The Speech
-  if (id === 'joy' && S.mittenBack) return words('ending.at.' + key) + ' ' + words('ending.at.joy.mitten');   // the lucky mitten was hers
+  if (id === 'joy'){                                   // the rooftop's route, if he picked one, and the lucky mitten, which was hers
+    const route = { festival: words('ending.at.joy.festival'), train: words('ending.at.joy.train'), pie: words('ending.at.joy.pie') }[S.route];
+    return words('ending.at.' + key) + (route ? ' ' + route : '') + (S.mittenBack ? ' ' + words('ending.at.joy.mitten') : '');
+  }
   if (id === 'window' && S.angel) return words('ending.at.' + key) + ' ' + words('ending.at.window.angel');   // the snow angel, out in the yard
   if (id === 'stockings') return S.items.includes('sock') ? words('ending.at.stockings.sock') : words('ending.at.stockings');   // the lonely sock from the Laundromat was his stocking
   if (id === 'pie' && S.coinPie) return words('ending.at.pie.coin');   // the lucky coin, baked in

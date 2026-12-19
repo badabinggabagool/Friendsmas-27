@@ -2263,6 +2263,10 @@ at.joy.phoned: Joy, off shift. "You called," she says. "You never call." She tak
 at.joy.dance: Joy, off shift, snow in her hair. Under the table, her foot keeps time. One, two, three.
 # Added to Joy's line if Regis still has the lucky mitten from the pond or the snow fort.
 at.joy.mitten: She's wearing one red mitten. You give her the other. "So that's where it went."
+# After the rooftop, by the route picked there.
+at.joy.festival: She has a goldfish in a bag. "One goldfish. Don't make it weird."
+at.joy.train: She checks her watch. "Last train's at one. You're walking me."
+at.joy.pie: She saved you the first slice. "You said pie. I remembered."
 # The music box on the shelf, after The First Dance. Tapping it plays the start of the waltz.
 at.musicbox: Joy brought the old music box from your wedding. Not the gold one. It plays your song.
 at.stockings: Six stockings on hooks, and one empty hook with your name on a paper tag.

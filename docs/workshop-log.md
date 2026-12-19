@@ -2539,3 +2539,6 @@ Over the three boxes marked TO: ME now hangs a small Dutch vanitas: a skull in a
 
 ## Round 370: code guide
 docs/code-guide.md covers rounds 363 to 369 too: the Escher print in the Maze, the Pilot's Grandma Moses, the Weegee flash, the Card's Vermeer light and the Stash's vanitas.
+
+## Round 371: the rooftop route finally counts
+S.route (the rooftop's festival, train or pie) was saved and never used. Now Joy's line at the ending table picks it up: a goldfish in a bag ("One goldfish. Don't make it weird."), a look at her watch ("Last train's at one. You're walking me."), or the first slice saved ("You said pie. I remembered."). It sits between her usual line and the mitten. The path map's whiteboard still says nothing uses the route; that table needs updating on M's board.
