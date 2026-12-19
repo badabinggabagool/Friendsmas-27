@@ -66,6 +66,8 @@ fisher: Afk Andy
 king: The Jackpot King
 # The legend who hosts the show in The Warm-Up ([warmup]).
 monty: Monty Silver
+# Regis's second-grade teacher, in The Snowflake.
+abernathy: Mrs. Abernathy
 
 [title]
 # The title screen. "top" is always the small line at the top of a screen.
@@ -677,6 +679,31 @@ looking: Looking back, you remember thinking that nice was for people who lose. 
 nogl: This room needs 3D graphics, and this browser has them turned off.
 skip: Skip ahead
 skipped: You skip the castle battle. The kid looks relieved.
+
+[flake]
+# Between The Playroom and The Star: Regis at seven, the last day before the break. The paper is
+# folded into a thin wedge, one twelfth of a snowflake. Tap it to cut (a snip, a hole or a slit),
+# then unfold it: every cut comes back twelve times. The wall behind is cut paper, like Matisse's.
+# Tuned in FLAKE in index.html.
+kind: Drawing with scissors
+title: The Snowflake
+story: You're seven. Last day before the break. Paper, folded small. Blunt scissors.
+tool.snip: Snip
+tool.hole: Hole
+tool.slit: Slit
+unfold: Unfold it
+keys: Tap the paper to cut. 1 to 3 change the cut. Unfold after three.
+first: abernathy: Small cuts. You can always cut more. You can't cut less.
+best: regis.thinks: Mine's going to be the best one.
+hint: abernathy: Anywhere. The paper doesn't mind.
+# How it came out, by how many cuts.
+done.few: A snowflake. Technically.
+done.lots: Lace. With blunt scissors.
+done.lace: More hole than paper. The best kind.
+after: They all go on the window. No two alike. You check anyway.
+# What the picture shows, for screen readers.
+picture: A sheet of white paper folded into a thin wedge, on a black table, in front of a wall of cut paper: blue with yellow stars, magenta, green leaves
+picture.done: A paper snowflake, opened out, every cut repeated twelve times
 
 [star]
 # Between The Playroom and the survey show: Regis at eight, lifted up by a pair of big hands to put
@@ -2124,6 +2151,7 @@ blooper.none: No bloopers tonight | the editors find this suspicious
 album: From the album
 album.now: This year
 album.card: Card art by you, age ten
+album.flake: Snowflake by you, age seven
 # The curtain call near the end: tonight's cast in a row, bowing in turn.
 bow: Curtain call
 bow.picture: The snowman, the goose, whoever came along, Regis, Joy and the boy in the red coat in a row between red curtains, bowing one after another

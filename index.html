@@ -716,6 +716,7 @@ const ROOMS = [
   },
   { id: 'commercial',   type: 'commercial' },    // the show cuts to an ad: the Jackpot King wants his monkey statue back
   { id: 'playroom',     type: 'castle' },
+  { id: 'flake',        type: 'scissors' },      // at seven, the last day before the break: a paper snowflake, folded and cut
   { id: 'star',         type: 'star' },          // at eight, lifted up to put the star on the tree, by big hands that sway
   { id: 'survey',       type: 'feud' },          // at nine, on the carpet, playing along with Monty Silver's survey show
   { id: 'card',         type: 'crayon' },        // at ten, a card for the class party, drawn in crayon; it comes back in the credits
@@ -1376,7 +1377,9 @@ function creditsBow(){
 }
 function creditsAlbum(){   // after The Darkroom: the three prints from the line, and one more, in colour, from tonight;
                            // after The Card, the card he drew at ten goes in too
-  const card = S.card ? `<figure style="--r:-2deg"><svg viewBox="0 0 52 36" shape-rendering="crispEdges" role="img" aria-label="${esc(words('credits.album.card'))}">${svgRect(0, 0, 52, 36, '#c8323f') + svgRect(1.5, 1.5, 49, 33, CARD.paper) + cardArt(S.card, 2, 2, 2)}</svg><figcaption>${words('credits.album.card')}</figcaption></figure>` : '';
+  let card = S.card ? `<figure style="--r:-2deg"><svg viewBox="0 0 52 36" shape-rendering="crispEdges" role="img" aria-label="${esc(words('credits.album.card'))}">${svgRect(0, 0, 52, 36, '#c8323f') + svgRect(1.5, 1.5, 49, 33, CARD.paper) + cardArt(S.card, 2, 2, 2)}</svg><figcaption>${words('credits.album.card')}</figcaption></figure>` : '';
+  const flake = S.flake && S.flake.length ? `<figure style="--r:2deg"><svg viewBox="-1.25 -1.25 2.5 2.5" role="img" aria-label="${esc(words('credits.album.flake'))}"><rect x="-1.25" y="-1.25" width="2.5" height="2.5" fill="${FLAKE.ink.black}"/>${flakeDefs(S.flake, 'cf')}${flakeOpen('cf', 1)}</svg><figcaption>${words('credits.album.flake')}</figcaption></figure>` : '';   // after The Snowflake
+  card += flake;
   if (S.darkroom == null) return card ? `<p class="eyebrow">${words('credits.album')}</p><div class="album">${card}</div>` : '';
   const tilt = ['-3deg', '2deg', '-1.5deg', '2.5deg'];
   const how = S.darkPrints || [];
@@ -4106,6 +4109,180 @@ GAMES.porch = (t, ui) => {
   draw();
   ui.say(t.story);
   focus(btn);
+};
+
+/* --- Scissors: The Snowflake, between The Playroom and The Star. Regis at seven, the last day of school
+   before the break: Mrs. Abernathy hands out paper and blunt scissors. The paper is folded into a thin
+   wedge (one twelfth of a snowflake); tap it to cut a shape out (a snip, a hole or a slit, buttons or
+   1 to 3), and each cut drops a scrap on the table. After FLAKE.least cuts it can be unfolded: the
+   wedge opens into twelve, every cut repeated, mirrored and turned. Drawn like Matisse's cut-outs:
+   the wall behind is flat painted paper, cut with scissors, not drawn. S.flake keeps the cuts, and
+   the snowflake goes in the credits' album. window.flakeDebug shows the state for the dev checks. --- */
+const FLAKE = { least: 3, most: 30, fold: [80, 86, 72], open: [80, 43, 35], tools: ['snip', 'hole', 'slit'], idle: 25,
+  ink: { blue: '#1f45a6', lemon: '#f5cf2a', magenta: '#d7336f', green: '#23885a', coral: '#ef6a4c', black: '#17171c', paper: '#fbf8ef', wall: '#f1e7d2', orange: '#f28a1d' } };
+const FLAKE_S = Math.sin(Math.PI / 12), FLAKE_C = Math.cos(Math.PI / 12);
+const flakeWedge = (w = 1) => { const a = Math.PI / 12 * w, x = Math.sin(a), y = Math.cos(a); return `M0,0 L${-x},${-y} A1,1 0 0,1 ${x},${-y} Z`; };
+/* One cut, as a path in the wedge's own units (the apex at 0,0, the wedge one unit long, pointing up). */
+function flakeCut(c){
+  const { x, y, tool } = c, a = Math.atan2(x, -y);   // the direction from the apex, so slits run outward and snips point in
+  const rot = (px, py) => [x + px * Math.cos(a) - py * Math.sin(a), y + px * Math.sin(a) + py * Math.cos(a)].map(v => v.toFixed(4)).join(',');
+  if (tool === 'hole') return `M${x + .055},${y} a.055,.055 0 1,0 -.11,0 a.055,.055 0 1,0 .11,0 Z`;
+  if (tool === 'slit') return `M${rot(0, -.09)} L${rot(.022, 0)} L${rot(0, .09)} L${rot(-.022, 0)} Z`;
+  return `M${rot(0, .05)} L${rot(.065, -.06)} L${rot(-.065, -.06)} Z`;   // a snip: a triangle, point toward the middle
+}
+/* The paper with its cuts taken out: one wedge, masked, to draw once folded or twelve times opened. */
+function flakeDefs(cuts, id){
+  return `<defs><mask id="${id}m" maskUnits="userSpaceOnUse" x="-1.5" y="-1.5" width="3" height="3"><rect x="-1.5" y="-1.5" width="3" height="3" fill="#fff"/>${cuts.map(c => `<path d="${flakeCut(c)}" fill="#000"/>`).join('')}</mask>
+    <g id="${id}w"><path d="${flakeWedge(1.04)}" fill="${FLAKE.ink.paper}" mask="url(#${id}m)"/></g></defs>`;
+}
+/* The whole snowflake: twelve copies of the wedge, turned by `open` (0 folded flat, 1 opened right out). */
+function flakeOpen(id, open = 1){
+  let s = '';
+  for (let j = 0; j < 12; j++) s += `<use href="#${id}w" transform="rotate(${(j * 30 * open).toFixed(2)}) scale(${j % 2 ? -1 : 1},1)"/>`;   // each neighbour mirrored, as the folds make it
+  return s;
+}
+/* A flat shape cut from painted paper: wobbly, as if by hand, the same wobble every time. */
+function cutPaper(pts, fill, seed = 1, wob = .9){
+  let r = seed * 9301 + 49297;
+  const rnd = () => { r = (r * 9301 + 49297) % 233280; return r / 233280 - .5; };
+  const P = pts.map(([x, y]) => [x + rnd() * wob, y + rnd() * wob]);
+  let d = `M${P[0][0].toFixed(2)},${P[0][1].toFixed(2)}`;
+  for (let i = 1; i <= P.length; i++){ const p = P[i % P.length], q = P[i - 1]; d += ` Q${((p[0] + q[0]) / 2 + rnd() * wob).toFixed(2)},${((p[1] + q[1]) / 2 + rnd() * wob).toFixed(2)} ${p[0].toFixed(2)},${p[1].toFixed(2)}`; }
+  return `<path d="${d} Z" fill="${fill}"/>`;
+}
+function flakeStar(cx, cy, r, n, seed, fill){   // a jagged star, cut in one go
+  const pts = [];
+  for (let i = 0; i < n * 2; i++){ const a = i * Math.PI / n + seed, rr = i % 2 ? r * (.38 + (i * 7 % 5) * .05) : r * (.85 + (i * 3 % 4) * .06); pts.push([cx + Math.sin(a) * rr, cy - Math.cos(a) * rr]); }
+  return cutPaper(pts, fill, seed * 13, .5);
+}
+function flakeLeaf(x, y, k, rot, fill, seed){   // a seaweed leaf with round lobes, the kind that floats
+  const lobes = [[0, 0], [-3, -3], [-5, -7], [-3, -9], [-6, -13], [-3, -16], [-4, -21], [0, -24], [4, -21], [3, -16], [6, -13], [3, -9], [5, -7], [3, -3]];
+  return `<g transform="translate(${x},${y}) rotate(${rot}) scale(${k})">${cutPaper(lobes, fill, seed, .7)}</g>`;
+}
+function flakeBack(){
+  const I = FLAKE.ink;
+  let s = svgRect(0, 0, 160, 100, I.wall);
+  // the wall: big sheets of painted paper pinned up edge to edge
+  s += cutPaper([[0, 0], [52, 0], [50, 74], [0, 76]], I.blue, 2, 1.2) + cutPaper([[112, 0], [160, 0], [160, 70], [114, 72]], I.magenta, 3, 1.2);
+  s += cutPaper([[46, 0], [70, 0], [68, 9], [47, 10]], I.lemon, 4) + cutPaper([[96, 0], [118, 0], [117, 12], [97, 11]], I.green, 5) + cutPaper([[146, 52], [160, 50], [160, 74], [147, 74]], I.orange, 6);
+  s += flakeStar(16, 18, 9, 6, 1.1, I.lemon) + flakeStar(36, 44, 6, 5, 2.3, I.lemon) + flakeStar(10, 56, 5, 5, 3.7, I.lemon);
+  s += flakeLeaf(30, 72, 1.25, -14, I.paper, 7) + flakeLeaf(136, 66, 1.4, 10, I.green, 8) + flakeLeaf(150, 30, .9, -30, I.lemon, 9);
+  s += cutPaper([[124, 14], [140, 12], [142, 30], [126, 31]], I.black, 10) + `<circle cx="133" cy="21" r="4.2" fill="${I.coral}"/>`;
+  // the table: one long black strip, and a coral one under it
+  s += cutPaper([[-2, 76], [162, 74], [162, 102], [-2, 102]], I.black, 11, 1) + cutPaper([[-2, 92], [162, 91], [162, 102], [-2, 102]], I.coral, 12, .8);
+  const [ox, oy] = FLAKE.open;
+  s += `<g>${cutPaper([[ox - 42, oy - 41], [ox + 41, oy - 43], [ox + 43, oy + 40], [ox - 40, oy + 42]], I.lemon, 22, 1.2) + cutPaper([[ox - 39, oy - 39], [ox + 39, oy - 40], [ox + 40, oy + 38], [ox - 38, oy + 39]], I.black, 21, 1.2)}</g>`;   // black paper on yellow behind the paper, so the holes show
+  return s;
+}
+function flakeScissors(x, y){   // a pair of scissors, cut from paper: two orange loops and black blades
+  const I = FLAKE.ink;
+  return `<g transform="translate(${x.toFixed(2)},${y.toFixed(2)}) rotate(-35)"><path d="M0,0 L-1.2,-9 L1,-1.2 Z" fill="${I.black}"/><path d="M0,0 L1.6,-9 L-.6,-1 Z" fill="${I.black}"/>`
+    + `<ellipse cx="-2.2" cy="3.4" rx="2" ry="2.6" fill="none" stroke="${I.orange}" stroke-width="1.3"/><ellipse cx="2.4" cy="3.2" rx="2" ry="2.6" fill="none" stroke="${I.orange}" stroke-width="1.3"/></g>`;
+}
+function flakeSvg(done){
+  return `<svg class="room flakepic" viewBox="0 0 160 100" role="img" aria-label="${esc(done ? words('flake.picture.done') : words('flake.picture'))}">${flakeBack()}<g id="flakedyn"></g></svg>`;
+}
+function flakeSound(){   // paper and blunt scissors: the snip, the scrap landing, the rustle as it opens
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  let ac;
+  try { ac = new AC(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = .32; out.connect(ac.destination);
+  const n = Math.ceil(ac.sampleRate), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+  const hiss = (t, len, f, q, vol) => { const s = ac.createBufferSource(), bp = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = b; bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = q; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + len); s.connect(bp); bp.connect(g); g.connect(out); s.start(t, Math.random() * .5); s.stop(t + len + .02); };
+  const bell = (f, t, v) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + 1.6); o.connect(g); g.connect(out); o.start(t); o.stop(t + 1.7); };
+  return {
+    snip: () => { const t = ac.currentTime + .01; hiss(t, .05, 2600, 3, .5); hiss(t + .06, .07, 1800, 2, .4); },
+    land: () => hiss(ac.currentTime + .01, .12, 900, 1, .08),
+    open: () => { const t = ac.currentTime + .01; for (let i = 0; i < 6; i++) hiss(t + i * .09, .14, 1200 + i * 300, 1.2, .18); [76, 79, 83, 88].forEach((m, i) => bell(440 * Math.pow(2, (m - 69) / 12), t + .7 + i * .13, .05)); },
+    close: () => { try { ac.close(); } catch (e) {} }
+  };
+}
+GAMES.scissors = (t, ui) => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, I = FLAKE.ink, [fx, fy, fk] = FLAKE.fold;
+  const st = { cuts: [], tool: 'snip', at: [0, -.62], scraps: [], open: 0, opening: false, done: false, idle: 0, hinted: false, said: {} };
+  let snd = null, last = 0;
+  ui.scene(`<div class="roombox"><div class="roomwrap">${flakeSvg(false)}</div></div>`);
+  const svg = $('.flakepic');
+  const inWedge = ([x, y]) => { const r = Math.hypot(x, y), a = Math.abs(Math.atan2(x, -y)); return r < 1.06 && r > .05 && a < Math.PI / 12 + .12; };
+  const draw = () => {
+    const el = $('#flakedyn'); if (!el) return;
+    let s = flakeDefs(st.cuts, 'fk');
+    st.scraps.forEach(p => { s += `<g transform="translate(${p.x.toFixed(2)},${p.y.toFixed(2)}) rotate(${p.r.toFixed(1)}) scale(${fk})"><path d="${flakeCut({ x: 0, y: 0, tool: p.tool })}" fill="${I.paper}" stroke="#cfc6b2" stroke-width=".008"/></g>`; });   // the scraps, falling to the table
+    if (st.open > 0){
+      const [ox, oy, ok] = FLAKE.open, e = st.open, cx = fx + (ox - fx) * e, cy = fy + (oy - fy) * e, k = fk + (ok - fk) * e;
+      s += `<g transform="translate(${cx.toFixed(2)},${cy.toFixed(2)}) scale(${k.toFixed(2)})">${flakeOpen('fk', e)}</g>`;
+    } else {
+      s += `<g transform="translate(${fx},${fy}) scale(${fk})"><use href="#fkw"/>`;
+      s += `<path d="${flakeWedge()}" fill="none" stroke="#d8d0bf" stroke-width=".006"/><line x1="0" y1="0" x2="0" y2="-.97" stroke="#e4ddcc" stroke-width=".004"/>`;   // the folds
+      if (!st.done) s += `<path d="${flakeCut({ x: st.at[0], y: st.at[1], tool: st.tool })}" fill="none" stroke="${I.magenta}" stroke-width=".008" stroke-dasharray=".02 .012"/>`;
+      s += '</g>';
+      if (!st.done) s += flakeScissors(fx + st.at[0] * fk + 4, fy + st.at[1] * fk + 3);
+    }
+    el.innerHTML = s;
+  };
+  const toolBtns = () => document.querySelectorAll('[data-tool]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tool === st.tool));
+  const ready = () => { const b = $('#flakeopen'); if (b) b.disabled = st.cuts.length < FLAKE.least; };
+  const begin = () => { if (!snd) snd = flakeSound(); };
+  const cut = (x, y) => {
+    if (st.done || st.opening) return;
+    begin();
+    if (x != null) st.at = [x, y];
+    if (!inWedge(st.at) || st.cuts.length >= FLAKE.most) return;
+    st.cuts.push({ x: +st.at[0].toFixed(3), y: +st.at[1].toFixed(3), tool: st.tool }); st.idle = 0;
+    if (snd) snd.snip();
+    st.scraps.push({ x: fx + st.at[0] * fk, y: fy + st.at[1] * fk, vy: 0, r: 0, vr: (Math.random() - .5) * 300, vx: (Math.random() - .5) * 12, tool: st.tool, floor: 80 + Math.random() * 14 });
+    const n = st.cuts.length;
+    if (n === 1 && !st.said.first){ st.said.first = 1; ui.say(words('flake.first')); }
+    else if (n === 6 && !st.said.best){ st.said.best = 1; ui.say(words('flake.best')); }
+    ready(); draw();
+  };
+  const finish = () => {
+    st.done = true; S.flake = st.cuts.slice();
+    const n = st.cuts.length, line = n >= 12 ? words('flake.done.lace') : n >= 6 ? words('flake.done.lots') : words('flake.done.few');
+    const keep = cleanup; cleanup = null; ui.finish(line); cleanup = keep;
+    sayMore($('#dialog'), words('flake.after'));
+    $('.flakepic').setAttribute('aria-label', words('flake.picture.done'));
+  };
+  const unfold = () => {
+    if (st.cuts.length < FLAKE.least || st.opening || st.done) return;
+    st.opening = true; begin(); if (snd) snd.open();
+    if (still){ st.open = 1; draw(); return finish(); }
+  };
+  const frame = now => {
+    const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
+    st.scraps.forEach(p => { if (p.y < p.floor){ p.vy += 60 * dt; p.vy *= .92; p.x += p.vx * dt + Math.sin(now / 160 + p.floor) * .05; p.y = Math.min(p.floor, p.y + p.vy * dt); p.r += p.vr * dt; if (p.y >= p.floor && snd) snd.land(); } });
+    if (st.opening && st.open < 1){ st.open = Math.min(1, st.open + dt / 1.6); if (st.open >= 1){ draw(); return finish(); } }
+    if (!st.opening && !st.cuts.length && (st.idle += dt) > FLAKE.idle && !st.hinted){ st.hinted = true; ui.say(words('flake.hint')); }
+    draw();
+    raf = requestAnimationFrame(frame);
+  };
+  const toUnit = e => {
+    const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 160, y = (e.clientY - r.top) / r.height * 100;
+    return [(x - fx) / fk, (y - fy) / fk];
+  };
+  svg.onpointermove = e => { if (st.open) return; const p = toUnit(e); if (inWedge(p)) st.at = p; };
+  svg.onpointerdown = e => { if (st.open) return; e.preventDefault(); const p = toUnit(e); if (inWedge(p)){ st.at = p; cut(); } };
+  ui.controls(`<div class="choices choices--three">${FLAKE.tools.map((k, i) => `<button class="btn btn--alt" type="button" data-tool="${k}" aria-pressed="false"><span class="num">${i + 1}</span>${{ snip: words('flake.tool.snip'), hole: words('flake.tool.hole'), slit: words('flake.tool.slit') }[k]}</button>`).join('')}</div>
+    <button class="btn" id="flakeopen" type="button" disabled>${words('flake.unfold')}</button><p class="muted">${words('flake.keys')}</p>`);
+  document.querySelectorAll('[data-tool]').forEach(b => { b.onclick = () => { st.tool = b.dataset.tool; toolBtns(); begin(); }; });
+  $('#flakeopen').onclick = unfold;
+  onKey = e => {
+    if (st.opening) return;
+    const n = +e.key;
+    if (n >= 1 && n <= 3){ st.tool = FLAKE.tools[n - 1]; toolBtns(); return; }
+    const mv = { ArrowLeft: [-.03, 0], ArrowRight: [.03, 0], ArrowUp: [0, -.03], ArrowDown: [0, .03] }[e.key];
+    if (mv){ e.preventDefault(); const p = [st.at[0] + mv[0], st.at[1] + mv[1]]; if (inWedge(p)) st.at = p; return; }
+    if (e.key === ' ' && !(e.target && e.target.closest && e.target.closest('button'))){ e.preventDefault(); if (!e.repeat) cut(); }
+    if (e.key === 'Enter' && e.target === document.body){ unfold(); }
+  };
+  cleanup = () => { if (snd) snd.close(); };
+  window.flakeDebug = { get state(){ return { cuts: st.cuts.length, tool: st.tool, open: st.open, done: st.done }; }, cut: (x, y, tool) => { if (tool) st.tool = tool; cut(x, y); }, unfold };
+  toolBtns(); draw();
+  raf = requestAnimationFrame(frame);
+  ui.say(t.story);
+  focus($('[data-tool]'));
 };
 
 /* --- Knot: The Knot, between The First Friendsmas and The Rehearsal. Regis at twenty-one: Joy gives him

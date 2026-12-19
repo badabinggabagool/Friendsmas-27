@@ -237,6 +237,12 @@ const PLAYERS = {
     await p.keyboard.down(' '); await p.waitForTimeout(2700); await p.keyboard.up(' ');
     await p.waitForSelector('#next', { timeout: 6000 });
   },
+  async scissors(g){                               // The Snowflake: three cuts across the wedge, then unfold it
+    const p = g.page;
+    await p.evaluate(() => { window.flakeDebug.cut(0, -.5, 'snip'); window.flakeDebug.cut(.05, -.75, 'hole'); window.flakeDebug.cut(-.08, -.3, 'slit'); });
+    await p.click('#flakeopen');
+    await p.waitForSelector('#next', { timeout: 6000 });
+  },
   async star(g){                                   // The Star: line the star up over the swaying tip, then put it on
     const p = g.page;
     await p.evaluate(() => window.starDebug.aim());
