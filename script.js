@@ -1755,7 +1755,7 @@ kind: Story
 title: The Vault
 story: Both shards click in. The vault swings open on a small, tidy room. Cinnamon. Somebody lives here.
 status: Tap around the room. Memories stirring: {n} of 3
-status.done: All three memories are stirring. The mirror waits under its sheet.
+status.done: All three memories are stirring. The mirror waits in its wrapping.
 tie: A spare gold tie on a hook, still in its dry-cleaning bag.
 drawing: A crayon drawing of the Friendsmas table. Every chair has a name but one. You saw it in the maze too.
 # Only after Ask a Hundred, added to the end of "drawing".
@@ -1779,8 +1779,8 @@ tape.dj: The DJ still talks over the good part.
 photo: Show five hundred: three people in coats, waving under the 500 sign. On the back: SAME TIME NEXT WEEK.
 # The boy in the red coat, crouched behind the boxes (only if you tap his face).
 peek: The boy in the red coat is behind the gift boxes, shaking one by his ear. He sees you, puts it back, and is gone.
-mirror.wait: A tall mirror under a dust sheet. Not yet. Look around first.
-mirror: You pull the sheet away. The man in the mirror is thinner than you remember. See-through at the edges.
+mirror.wait: A tall mirror, wrapped in silver cloth and roped shut, like a Christo. Not yet. Look around first.
+mirror: You untie the rope and the cloth slides off. The man in the mirror is thinner than you remember. See-through at the edges.
 # Added to the mirror line when that companion is with you.
 mirror.cat: The cat presses against your leg.
 mirror.pigeon: The pigeon coughs. "You look like you've seen a ghost."

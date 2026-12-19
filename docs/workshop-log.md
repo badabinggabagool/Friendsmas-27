@@ -2415,3 +2415,6 @@ When the star goes on, the living-room wall behind the tree turns into the vault
 
 ## Round 329: the comet stays
 After The Star, every later tree in the game (the Shadow Show's, the First Friendsmas's) has its star leaning the way he put it on at eight, as before, and now with a small wisp of Giotto's comet tail behind it.
+
+## Round 330: the vault mirror, wrapped like a Christo
+The tall mirror in the vault was under a flat dust sheet. Now it's wrapped the way Christo and Jeanne-Claude wrapped the Reichstag: silver cloth falling in long folds, bunched on the floor, tied round with blue rope and knotted where the ropes cross. It still stirs once all three memories are found. "A tall mirror, wrapped in silver cloth and roped shut, like a Christo. Not yet." Then: "You untie the rope and the cloth slides off." vaultWrapped() in index.html.
