@@ -2527,3 +2527,6 @@ The jaguar's entrance now nods to Henri Rousseau's Surprised!, which the jungle 
 
 ## Round 366: a Grandma Moses in the church basement
 The Pilot's wood panelling has a small raffle painting now, in the manner of Grandma Moses: a snowy village seen from a hill, a red church, a pond full of skaters, a sleigh, everybody small and out together. Somebody's great-aunt painted it. Alt text mentions it.
+
+## Round 367: Weegee's flashbulb
+Tap the L over the Chicago alley and its lights strobe across it: for most of a second the whole picture goes to hard black and white, flashbulb bright, like one of Weegee's night photographs (CSS .weegee, off under reduced motion). The line: "The L rattles over and the alley goes white, like a crime photo. Nobody up there is looking down." I couldn't watch the animation here; it's plain CSS filters, so it should be fine in Chrome.

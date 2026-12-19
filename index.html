@@ -79,6 +79,10 @@ p{margin:0}
 @keyframes hop{50%{transform:translateY(-1px)}}
 @media (prefers-reduced-motion:reduce){.hop{animation:none}}
 @media (prefers-reduced-motion:reduce){.drum{animation:none}}
+/* the L going over the alley lights it up for a moment like a press photographer's flashbulb: Weegee's Chicago, in black and white */
+.weegee svg{animation:weegee .9s steps(1,end) 1}
+@keyframes weegee{0%{filter:grayscale(1) contrast(2.4) brightness(1.5)}35%{filter:grayscale(1) contrast(1.8) brightness(1.1)}70%{filter:grayscale(1) contrast(2.6) brightness(1.6)}100%{filter:none}}
+@media (prefers-reduced-motion:reduce){.weegee svg{animation:none}}
 .art--tune{cursor:pointer}
 .art--tune.is-singing .host{animation:bob .48s steps(2) 6}
 .art--tune.is-singing .smoke{animation:smokeup 3.2s ease-out}
@@ -8730,7 +8734,10 @@ GAMES.alley = (t, ui) => {
   const draw = () => drawScene(ui, alleySvg(), ALLEY_HOTS.concat(peekHots('alley')), tap, '<div class="rain"></div>');
   const tap = id => {
     if (id === 'peek') return peekTap(ui, 'alley', draw);
-    if (id === 'train') return ui.say(words('alley.train'));
+    if (id === 'train'){                               // the L's lights strobe across the alley, flashbulb white
+      const wrap = $('.roomwrap'); if (wrap){ wrap.classList.remove('weegee'); void wrap.offsetWidth; wrap.classList.add('weegee'); }
+      return ui.say(words('alley.train'));
+    }
     if (id === 'escape') return ui.say(words('alley.escape'));
     if (id === 'sign') return ui.say(words('alley.sign'));
     if (id === 'bin') return ui.say(words('alley.bin'));

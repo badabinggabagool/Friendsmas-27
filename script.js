@@ -293,7 +293,7 @@ win: The key turns. Behind the door, a stone ring hums with violet light. You le
 kind: Noir
 title: Chicago. Night.
 story: The fog lets go. Chicago, a back alley, rain like it's paid by the drop. A bin, a back door, a club door. Pick one.
-train: The L rattles overhead and shakes the rain sideways. Nobody up there is looking down.
+train: The L rattles over and the alley goes white, like a crime photo. Nobody up there is looking down.
 escape: A fire escape, slick with rain. Up is not the way out.
 # The boy in the red coat, up on the fire escape (only if you tap his face).
 peek: A kid in a red coat on the fire escape, no umbrella. He waves. The L thunders past, and when it's gone, so is he.
