@@ -2464,3 +2464,6 @@ When you find the last difference, the two TVs stop being two. The picture becom
 
 ## Round 345: a satisfied customer, after Lichtenstein
 On the jaguar line the Commercial Break cuts to a testimonial: one big Roy Lichtenstein panel, yellow sky in red Ben-Day dots, a woman with blue hair, dotted skin and one perfect tear. Caption: SATISFIED CUSTOMER. Balloon: I DIDN'T ASK ABOUT THE JAGUAR. The next line cuts back to the King. The skip button keeps working through it. Words in [commercial] panel.*.
+
+## Round 346: Bruegel's skaters behind the bouncer
+Out on the far pond behind the snowman, a few tiny skaters now, the way Bruegel fills the ice behind his Hunters in the Snow: a pair holding hands, one leaning into a turn, one down, a small one being towed. Two crows on the pine tops, one crossing the sky. Nobody mentions them. The alt text does.

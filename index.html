@@ -1974,6 +1974,15 @@ function snowmanSvg(b){
   // deep snow, the frozen pond on the far side, and a path past the rope to it
   s += svgRect(0, 55, 160, 45, '#c7d3ea') + svgRect(0, 55, 160, 1, '#e3ebf7') + svgRect(54, 57, 46, 4, '#8fb3dc') + svgRect(56, 57, 42, 1, '#c8e2f7');
   s += svgRect(60, 62, 34, 2, '#b3c2de') + svgRect(56, 66, 40, 2, '#b3c2de');
+  // tiny skaters out on the far pond, the way Bruegel puts a whole village on the ice behind his hunters: two holding
+  // hands, one leaning into a turn, one down, a small one being pulled along. Somebody's already having the night
+  const SK = '#1c2348';
+  s += svgRect(58, 57, 1, 3, SK) + svgRect(60, 57, 1, 3, SK) + svgRect(59, 58, 1, 1, SK) + svgRect(58, 58, 1, 1, '#e5546a');   // the pair
+  s += svgRect(70, 57, 1, 1, SK) + svgRect(71, 58, 1, 1, SK) + svgRect(71, 59, 1, 1, SK) + svgRect(72, 60, 1, 1, SK);          // leaning
+  s += svgRect(83, 59, 3, 1, SK) + svgRect(86, 58, 1, 1, SK);                                                                    // down
+  s += svgRect(92, 57, 1, 3, SK) + svgRect(93, 58, 2, 1, SK) + svgRect(95, 58, 1, 2, SK) + svgRect(92, 58, 1, 1, '#ffd166');     // the small one, towed
+  // and Bruegel's crows: two on the pine tops, one crossing the sky
+  s += svgRect(112, 34, 1, 1, '#05070f') + svgRect(150, 38, 1, 1, '#05070f') + svgRect(36, 17, 1, 1, '#05070f') + svgRect(37, 18, 1, 1, '#05070f') + svgRect(38, 17, 1, 1, '#05070f');
   // once the rope is down, the house door opens and its light runs out over the snow to the rope
   if (b.open) { s += svgRect(hx + 12, 51, 3, 4, '#fff0c0'); for (let i = 0; i < 12; i++) s += svgRect(hx + 12 - i, 55 + i, 3 + i * 2, 1, '#ffd98a', .34 - i * .024); }
   for (const [x, y, w] of [[0, 78, 30], [36, 84, 40], [120, 90, 40], [0, 94, 60], [86, 96, 34]]) s += svgRect(x, y, w, 2, '#e3ebf7') + svgRect(x + 2, y + 2, w - 4, 1, '#aebbd6');
@@ -1993,7 +2002,7 @@ function snowmanSvg(b){
   // snow coming down, two copies stacked so it falls without a jump
   const flakes = y0 => SNOWFLAKES.map(([x, y]) => svgRect(x, y + y0, 1, 1, '#ffffff', .8)).join('');
   s += `<g class="snowfall">${flakes(0)}${flakes(-100)}</g>`;
-  return svgScene('Deep snow at night. A snowman in sunglasses with a clipboard guards a velvet rope; past it lie a frozen pond and a small house with its windows lit', s);
+  return svgScene('Deep snow at night. A snowman in sunglasses with a clipboard guards a velvet rope; past it lie a frozen pond with tiny skaters on it and a small house with its windows lit', s);
 }
 
 function bouncerSound(){   // the rope: wind over the snow, a party far off behind the snowman, his voice like ice in a glass, the rope coming down
