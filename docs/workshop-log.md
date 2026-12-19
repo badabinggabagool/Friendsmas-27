@@ -2560,3 +2560,6 @@ The Weegee flash in the alley (round 367) strobed three times in under a second,
 
 ## Round 377: solid at the edges
 S.known was set in the Vault, when Regis remembers who he is, and never read again — the same loose end as S.route in round 371. Now the Green Room picks it up: once he's powdered back into view, if he came through the Vault, the done line ends "In the vault you were see-through at the edges. Not now." The two mirrors answer each other. greenroom.known.
+
+## Round 378: the wheel spins twice
+Two real errors the check tour had been reporting. The Pilot soft-locked on the second contestant: startCharge calls snd.wake(), and pilotSound never defined one, so every spin after the first threw and the wheel never turned. It has a wake now, like the other sound objects. And svgDisc drew NaN rects for any fractional radius — the last row's middle sits outside the disc, so the square root went negative; twelve rooms were quietly logging console errors. Clamped. Every room in the select now opens clean.

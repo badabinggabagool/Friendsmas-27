@@ -3520,7 +3520,7 @@ const svgScene = (label, body) => `<svg class="room" viewBox="0 0 160 100" shape
 function svgDisc(cx, cy, r, f){
   let s = '';
   for (let dy = -r; dy < r; dy++){
-    const hw = Math.round(Math.sqrt(r * r - (dy + .5) * (dy + .5)));
+    const hw = Math.round(Math.sqrt(Math.max(0, r * r - (dy + .5) * (dy + .5))));   // a fractional radius: the last row's middle sits outside the disc
     s += svgRect(cx - hw, cy + dy, hw * 2, 1, f);
   }
   return s;
@@ -8911,6 +8911,7 @@ function pilotSound(){   // the pizza-box wheel: a cardboard flap clacking on ev
     peg: () => { const n = ac.createBufferSource(), f = ac.createBiquadFilter(); n.buffer = tap; f.type = 'bandpass'; f.frequency.value = 1100 + Math.random() * 200; f.Q.value = 2; n.connect(f); f.connect(out); n.start(); },
     bell: () => { const t = ac.currentTime + .02; [0, .14].forEach(k => { tone('sine', 2093, t + k, .9, .35); tone('sine', 2637, t + k, .6, .12); }); },
     again: () => { const t = ac.currentTime + .02; tone('sawtooth', 392, t, .22, .3, 370); tone('sawtooth', 330, t + .25, .45, .3, 300); },
+    wake: () => { if (ac.state === 'suspended') ac.resume(); },
     close: () => { try { ac.close(); } catch (e) {} }
   };
 }
