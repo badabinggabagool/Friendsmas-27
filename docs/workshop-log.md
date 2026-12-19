@@ -2497,3 +2497,6 @@ The Rerun's TV wall can be tapped now, before you pick a tape. Each tap brings u
 
 ## Round 356: the wall clicks on
 Each tap on the Rerun's TV wall now sounds like a set clunking on: a click, a breath of static, and a small far-off laugh. rerunSound().wall.
+
+## Round 357: the Trivia Room gets a sound
+It was the one room left silent. triviaSound(): an empty theatre's low hum, a bright two-note ding for a right answer and a flat buzz for a wrong one, and when the stage gives way to the de Chirico square for the last question, the hum turns to wind and a train whistles two notes a long way off.
