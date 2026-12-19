@@ -4559,8 +4559,7 @@ const BELL_STEP = { 64: 0, 65: 1, 67: 2, 69: 3, 70: 4, 72: 5, 74: 6, 76: 7, 77: 
 function bellsBack(){
   let s = svgRect(0, 0, 160, 100, '#2b2030');
   // a tall arched window with snow behind it, and two candles
-  s += svgRect(70, 34, 20, 20, '#ffd166') + svgDisc(80, 34, 10, '#ffd166') + svgRect(72, 35, 16, 19, '#16203d') + svgDisc(80, 35, 8, '#16203d') + svgRect(79.5, 27, 1, 27, '#ffd166') + svgRect(72, 42, 16, 1, '#ffd166');
-  [[74, 37], [84, 31], [77, 47], [86, 45], [75, 40]].forEach(([x, y]) => { s += svgRect(x, y, 1, 1, '#f3efe2', .8); });
+  s += `<defs><radialGradient id="bellhalo"><stop offset=".6" stop-color="#ffe9a0" stop-opacity=".25"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient></defs><circle cx="${BELL_GLASS.cx}" cy="${BELL_GLASS.cy}" r="${BELL_GLASS.r + 1.4}" fill="#4a3e4c" shape-rendering="geometricPrecision"/>`;   // the stone round the rose window
   [31, 129].forEach(x => { s += svgRect(x, 44, 2, 12, '#f3efe2') + `<polygon points="${x + 1},40 ${x + 2.2},43 ${x + 1},44.4 ${x - .2},43" fill="#ffb347" class="flicker"/>`; });
   // the score on its long music stand along the top: five lines and the gold line where you ring
   s += svgRect(6, 3, 148, 21, '#f3efe2') + svgRect(6, 24, 148, 1, '#8a6a4a');
@@ -4569,6 +4568,28 @@ function bellsBack(){
   // the bell table, under its white cloth, and the floor
   s += svgRect(0, 82, 160, 18, '#3e2b20') + svgRect(10, 72, 140, 4, '#f3efe2') + svgRect(10, 76, 140, 10, '#e6dcc8');
   return s;
+}
+/* The church window, in stained glass: a rose window, twelve panes round a star, one pane for each
+   note Regis rings. Each note he gets
+   lights the next pane, in BELL_GLASS.order, from the bottom up. The panes he misses stay dark. When
+   every one is lit, the star in the middle lights too, and the window throws its colours on the
+   tablecloth. */
+const BELL_GLASS = (() => {
+  const cx = 80, cy = 36.6, r0 = 3.4, r1 = 7, r2 = 11, P = (a, r) => `${(cx + Math.sin(a) * r).toFixed(2)},${(cy - Math.cos(a) * r).toFixed(2)}`;
+  const ring = (ra, rb, off) => Array.from({ length: 6 }, (_, k) => { const a = k * Math.PI / 3 + off, b = a + Math.PI / 3; return `M${P(a, ra)} L${P(a, rb)} A${rb},${rb} 0 0,1 ${P(b, rb)} L${P(b, ra)} A${ra},${ra} 0 0,0 ${P(a, ra)} Z`; });
+  const panes = ring(r1, r2, Math.PI / 6).concat(ring(r0, r1, 0));   // 0 to 5 the outer ring, 6 to 11 the inner
+  return { panes, cx, cy, r: r2, centre: `M${cx + r0},${cy} A${r0},${r0} 0 1,0 ${cx - r0},${cy} A${r0},${r0} 0 1,0 ${cx + r0},${cy} Z`,
+    order: [3, 2, 4, 1, 5, 0, 9, 8, 10, 7, 11, 6],   // from the bottom of the window up, the outer ring first
+    colors: ['#c8203a', '#1f56c0', '#1f9a58', '#e89a20', '#7a3ab0', '#3a9ae0', '#d0406e', '#e8b020', '#1f56c0', '#c8203a', '#1f9a58', '#7a3ab0'] };
+})();
+function bellGlass(lit, all){   // the window's panes: dark glass and lead, and the lit ones in colour
+  const G = BELL_GLASS, on = new Set(G.order.slice(0, lit));
+  let s = `<circle cx="${G.cx}" cy="${G.cy}" r="${G.r}" fill="#0e1430"/>`;
+  s += G.panes.map((d, i) => on.has(i) ? `<path d="${d}" fill="${G.colors[i]}"/><path d="${d}" fill="#fff" opacity=".2"/>` : `<path d="${d}" fill="${G.colors[i]}" opacity=".16"/>`).join('');
+  s += all ? `<path d="${G.centre}" fill="#ffd23a"/><path d="M80,32.4 L81.2,35.6 L84.6,35.7 L81.9,37.8 L82.9,41.1 L80,39.1 L77.1,41.1 L78.1,37.8 L75.4,35.7 L78.8,35.6 Z" fill="#fff8d0"/>` : `<path d="${G.centre}" fill="#ffd23a" opacity=".16"/>`;   // the star, once every pane is lit
+  s += `<g fill="none" stroke="#15101a" stroke-width=".7">${G.panes.map(d => `<path d="${d}"/>`).join('')}<path d="${G.centre}"/></g>`;
+  if (all) s += `<circle cx="${G.cx}" cy="${G.cy}" r="${G.r + 6}" fill="url(#bellhalo)"/><g opacity=".3">${['#c8203a', '#1f56c0', '#ffd23a', '#1f9a58', '#7a3ab0'].map((c, k) => `<polygon points="${60 + k * 8},72 ${68 + k * 8},72 ${66 + k * 9},86 ${54 + k * 9},86" fill="${c}"/>`).join('')}</g>`;   // a glow, and its colours thrown down on the cloth
+  return `<g shape-rendering="geometricPrecision">${s}</g>`;
 }
 function bellKid(x, hair, skin, up, look){   // one of the choir, in a red robe with a white collar, a bell in each hand; up: ringing just now
   let s = svgRect(x - 6, 58, 12, 18, '#b0303f') + svgRect(x - 3, 58, 6, 2, '#f3efe2') + svgDisc(x, 53, 4.2, skin) + svgRect(x - 4.2, 48.4, 8.4, 3, hair);
@@ -4598,6 +4619,7 @@ function bellsDyn(st){
     if (j === 'hit'){ if (glow > 0) s += svgDisc(Math.max(x, BELLS.line), y, r + 1 + age * 8, `rgba(255,209,102,${glow.toFixed(2)})`); }   // rung: a ring that spreads and fades
     else if (x >= 7) s += svgDisc(x, y, r, c);
   });
+  s += bellGlass(st.hits, st.done && st.hits === BELL_GLASS.panes.length);
   BELLS.kids.forEach(([x, hair, skin], k) => { s += bellKid(x, hair, skin, st.ring[k] > st.t, st.glare > st.t && (k === 2 || k === 3) ? (k === 2 ? 1 : -1) : 0); });
   s += bellRegis(st.lo > st.t, st.hi > st.t, st.done);
   // the director, from behind, bottom left: arms up while it plays, down at the end

@@ -2262,3 +2262,8 @@ Four in the morning after the thousandth show, the prints drying. The kitchen ta
 
 ## Round 285: the painting in the credits
 The still life you painted now hangs in the credits' album, frame and all ("Still Life, oil on kitchen table"), next to the snowflake. If the lemon went on the table, the cast list thanks "A lemon | half-peeled, as is tradition".
+
+
+## Round 286: the Bell Choir's rose window
+The plain arched window behind the choir is now a stained-glass rose window, dark at the start: twelve panes, one for every note Regis rings. Each note he gets lights the next pane in ruby, cobalt, emerald, amber and violet, from the bottom up. Miss one and that pane stays dark. Get all twelve and the star in the middle lights, the window glows, and its colours fall across the tablecloth.
+
