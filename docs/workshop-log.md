@@ -2406,3 +2406,6 @@ The moment Regis lets the envelope fall and reaches with both hands, the vault's
 
 ## Round 326: draw the head yourself
 The Exquisite Corpse gets a fifth choice: Draw it yourself. A dashed box marks the top third of the sheet, and you draw a head there with your finger or the mouse (Start again wipes it). Joy folds it under "before you can fix the ears", and when you unfold it, your scribble sits on top of Joy's suit and Sky's dancing legs: "They knew who it was." Your drawing is kept, so the frame in The Retrospective shows your own head. The four ready-made heads stay for keyboards and for anyone who doesn't want to draw.
+
+## Round 327: the album keeps the corpse, and the solarized prints
+The credits' photo album now has the exquisite corpse in it, as you made it ("Exquisite corpse, by you, Joy and Sky"), your own scribble included if you drew the head. The Darkroom's prints in the album now come out the way they did on the line: a print left in too long is solarized there too, not just blacked out. Also fixed a doubled attribute in Sky's movement lines that a strict SVG reader refused, and checked every room's picture, and the new art's finished states, against an XML parser: all clean.

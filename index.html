@@ -1391,11 +1391,12 @@ function creditsAlbum(){   // after The Darkroom: the three prints from the line
   const flake = S.flake && S.flake.length ? `<figure style="--r:2deg"><svg viewBox="-1.25 -1.25 2.5 2.5" role="img" aria-label="${esc(words('credits.album.flake'))}"><rect x="-1.25" y="-1.25" width="2.5" height="2.5" fill="${FLAKE.ink.black}"/>${flakeDefs(S.flake, 'cf')}${flakeOpen('cf', 1)}</svg><figcaption>${words('credits.album.flake')}</figcaption></figure>` : '';   // after The Snowflake
   const life = S.still ? `<figure style="--r:-1.5deg"><svg viewBox="0 0 160 100" role="img" aria-label="${esc(words('credits.album.still'))}">${stillDefs() + stillScene(S.still, true) + stillFrame()}</svg><figcaption>${words('credits.album.still')}</figcaption></figure>` : '';   // after Still Life
   const face = S.portrait ? `<figure style="--r:1deg">${cubeSvg(S.portrait, -1, true).replace('class="room cubepic"', 'class="cubepic"').replace(/aria-label="[^"]*"/, `aria-label="${esc(words('credits.album.portrait'))}"`)}<figcaption>${words('credits.album.portrait')}</figcaption></figure>` : '';   // after The Portrait
-  card += flake + face + life;
+  const corpse = S.corpse ? `<figure style="--r:-2.5deg"><svg viewBox="54 2 52 94" role="img" aria-label="${esc(words('credits.album.corpse'))}">${corpseSvg({ head: S.corpse, lines: S.corpseLines, stage: 3 }).replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace('id="cpaper"', 'id="ccpaper"').replace('url(#cpaper)', 'url(#ccpaper)')}</svg><figcaption>${words('credits.album.corpse')}</figcaption></figure>` : '';   // after The Exquisite Corpse
+  card += flake + face + corpse + life;
   if (S.darkroom == null) return card ? `<p class="eyebrow">${words('credits.album')}</p><div class="album">${card}</div>` : '';
   const tilt = ['-3deg', '2deg', '-1.5deg', '2.5deg'];
   const how = S.darkPrints || [];
-  const prints = [0, 1, 2].map(i => `<figure style="--r:${tilt[i]}"><svg viewBox="0 0 52 34" shape-rendering="crispEdges" aria-hidden="true">${svgRect(0, 0, 52, 34, DK.paper)}<g opacity="${how[i] === 'pale' ? .38 : 1}">${darkPhoto(i)}</g>${how[i] === 'dark' ? svgRect(0, 0, 52, 34, DK.ink, .72) : ''}</svg><figcaption></figcaption></figure>`);   // just as they came out of the tray
+  const prints = [0, 1, 2].map(i => `<figure style="--r:${tilt[i]}"><svg viewBox="0 0 52 34" shape-rendering="crispEdges" aria-hidden="true">${how[i] === 'dark' ? `<defs>${dkSolar('csolar' + i)}</defs><g filter="url(#csolar${i})">` : '<g>'}${svgRect(0, 0, 52, 34, DK.paper)}<g opacity="${how[i] === 'pale' ? .38 : 1}">${darkPhoto(i)}</g></g></svg><figcaption></figcaption></figure>`);   // just as they came out of the tray, solarized ones and all
   const nowName = S.gallery ? words('credits.album.now.gallery') : words('credits.album.now');   // after The Retrospective, it's the empty frame, filled
   const now = `<figure style="--r:${tilt[3]}"><svg viewBox="0 16 108 70" shape-rendering="crispEdges" role="img" aria-label="${esc(nowName)}">${endingSvg({ body: true })}</svg><figcaption>${nowName}</figcaption></figure>`;
   return `<p class="eyebrow">${words('credits.album')}</p><div class="album">${card + prints.join('') + now}</div>`;
@@ -4894,7 +4895,7 @@ function corpseLegs(){   // the bottom third, Sky's, in blue felt pen: one leg k
   [[72, 79], [73, 82], [72.4, 84.6]].forEach(([x, y]) => { s += `<path d="M${x} ${y} l5 0" stroke="#e5546a" stroke-width=".9"/>`; });
   [[91.6, 67.2], [93, 68.6], [94.4, 70]].forEach(([x, y]) => { s += `<path d="M${x} ${y} l1.6 -2.6" stroke="#e5546a" stroke-width=".9"/>`; });
   s += `<path d="M71 86 Q66 86.4 66.6 89 L78 89 Q78.4 86.4 76.6 86 Z" ${L}/><path d="M93.4 66.4 Q96 60.6 98.6 62.6 L98 71.4 Q95.6 71 96 70.6" ${L}/>`;   // the shoes
-  s += `<path d="M98 78 Q100 80 98 82 M100.6 76 Q102.6 80 100.6 84 M66 76 Q64.6 78 66 80" ${L} stroke-width=".4"/>`;   // movement lines
+  s += `<path d="M98 78 Q100 80 98 82 M100.6 76 Q102.6 80 100.6 84 M66 76 Q64.6 78 66 80" fill="none" stroke="${B}" stroke-width=".4" stroke-linecap="round"/>`;   // movement lines
   return s;
 }
 function corpseSvg(st){
@@ -6685,10 +6686,11 @@ function darkPhoto(n){
   return s;
 }
 const darkNest = (n, x, y, w, h, inner) => `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 52 34" preserveAspectRatio="none">${inner}</svg>`;
+const dkSolar = id => `<filter id="${id}" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer>`   // a solarized print's tone curve, after Man Ray
+  + ['R', 'G', 'B'].map((c, i) => `<feFunc${c} type="table" tableValues="${['.03 .32 .86 .92 .36 .1', '.02 .3 .82 .88 .33 .08', '.03 .31 .84 .9 .37 .12'][i]}"/>`).join('') + '</feComponentTransfer></filter>';
 function darkSvg(st){
   const P = DARK.print;
-  let s = '<defs><filter id="dksolar" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer>'
-    + ['R', 'G', 'B'].map((c, i) => `<feFunc${c} type="table" tableValues="${['.03 .32 .86 .92 .36 .1', '.02 .3 .82 .88 .33 .08', '.03 .31 .84 .9 .37 .12'][i]}"/>`).join('') + '</feComponentTransfer></filter></defs>';
+  let s = `<defs>${dkSolar('dksolar')}</defs>`;
   s += svgRect(0, 0, 160, 100, '#170404');
   for (let y = 4; y < 64; y += 8) s += svgRect(0, y, 160, 1, '#210707');   // bathroom tiles, barely there
   for (let y = 0, row = 0; y < 64; y += 8, row++) for (let x = row % 2 ? 4 : 0; x < 160; x += 8) s += svgRect(x, y, 1, 8, '#210707');

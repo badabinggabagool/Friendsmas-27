@@ -2381,6 +2381,7 @@ album.card: Card art by you, age ten
 album.flake: Snowflake by you, age seven
 album.still: Still Life, oil on kitchen table
 album.portrait: Portrait of the host, show 1000
+album.corpse: Exquisite corpse, by you, Joy and Sky
 # The curtain call near the end: tonight's cast in a row, bowing in turn.
 bow: Curtain call
 bow.picture: The snowman, the goose, whoever came along, Regis, Joy and the boy in the red coat in a row between red curtains, bowing one after another
