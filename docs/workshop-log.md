@@ -2533,3 +2533,6 @@ Tap the L over the Chicago alley and its lights strobe across it: for most of a 
 
 ## Round 368: Vermeer's afternoon on The Card's desk
 The desk in The Card now sits in a slab of soft afternoon light from a window off to the left, the way Vermeer lets light into a room, with the window's cross falling in faint shadow across the paper. It's laid over everything at low strength, so the crayon still reads clearly.
+
+## Round 369: a vanitas over the Stash
+Over the three boxes marked TO: ME now hangs a small Dutch vanitas: a skull in a paper party hat, a stack of gold coins, a candle just snuffed with its last smoke, a pocket watch. The old painters' warning about money and time, at the exact moment Regis is about to grab last year's prize.

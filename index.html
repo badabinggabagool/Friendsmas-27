@@ -11182,6 +11182,15 @@ function stashSvg(b, colors){
   s += svgRect(0, 64, 160, 36, '#6b4f3a') + svgRect(0, 63, 160, 2, '#1b1a30');
   for (let y = 73; y < 100; y += 9) s += svgRect(0, y, 160, 1, '#5a4130');
   s += svgRect(12, 82, 136, 14, '#e5546a') + svgRect(12, 84, 136, 1, '#ffd166') + svgRect(12, 93, 136, 1, '#ffd166');
+  // on the wall, a Dutch vanitas: a skull in a paper party hat, a stack of gold coins, a snuffed candle and a
+  // pocket watch, on a dark ledge. The old painters' warning about money and time, hung over three boxes marked TO: ME
+  s += svgRect(4, 8, 26, 21, '#8a6a2a') + svgRect(5, 9, 24, 19, '#1a120c') + svgRect(5, 22, 24, 6, '#3a2616') + svgRect(5, 22, 24, .6, '#5a3a20');
+  s += svgRect(7, 18, 4, 4, '#ffd166') + svgRect(7, 18, 4, .7, '#fff0b0') + svgRect(7.5, 16.5, 3, 1.5, '#e0a93a') + svgRect(8, 15.3, 2.4, 1.2, '#ffd166');   // the coins
+  s += `<g shape-rendering="geometricPrecision"><ellipse cx="17" cy="18.5" rx="3.4" ry="3" fill="#e9e0c8"/><rect x="15" y="20.5" width="4" height="2" fill="#e9e0c8"/>`
+    + `<circle cx="15.8" cy="18.3" r=".8" fill="#1a120c"/><circle cx="18.3" cy="18.3" r=".8" fill="#1a120c"/><path d="M16.6,19.9 L17,20.6 L17.4,19.9 Z" fill="#1a120c"/>`
+    + `<polygon points="15.4,15.9 17.6,10.4 19.2,15.6" fill="#e5546a"/><circle cx="17.6" cy="10.3" r=".6" fill="#ffd166"/>`   // the party hat
+    + `<path d="M24,15 C23,13 25,12 24,10" fill="none" stroke="#9a8f80" stroke-width=".35" opacity=".8"/></g>`;   // the candle's last smoke
+  s += svgRect(23, 15, 2, 7, '#e9e0c8') + svgRect(23.8, 14.4, .4, .8, '#1a120c') + svgDisc(13, 25, 1.6, '#c9a24a') + svgRect(12.6, 23, .8, .9, '#c9a24a') + svgRect(12.8, 24.6, .4, .8, '#1a120c');   // candle and watch
   // the bare bulb from Both Hands, hanging over the rug
   s += svgRect(39.5, 0, 1, 9, '#1b1a30') + svgRect(38, 9, 4, 3, '#ffe6a0') + `<polygon points="38,12 42,12 70,64 10,64" fill="#ffe6a0" opacity=".05"/>`;
   // the candle from the desk, out of focus behind him
@@ -11202,7 +11211,7 @@ function stashSvg(b, colors){
       + svgRect(x + 20, y + 7, .6, 6, '#f3efe2') + `<g transform="rotate(${[-8, 6, -4][i]} ${x + 26} ${y + 15})">${svgRect(x + 19, y + 12, 15, 7, '#f6f1e2') + svgRect(x + 20, y + 13, 1, 1, '#c9a23a') + svgText(x + 27.5, y + 17.4, 4, '#9e2f45', words('stash.tag'))}</g></g>`;   // a gift tag on each, in his own writing
   });
   s += buddySvg({ cat: [4, 48, 2], pigeon: [92, 27, 1] });   // the cat keeping watch by the wall, or the pigeon perched on Regis's hand
-  return svgScene('Regis behind three gift boxes on a rug: green, blue and plum'
+  return svgScene('Regis behind three gift boxes on a rug: green, blue and plum, under a small dark painting of a skull in a party hat beside a stack of gold coins'
     + (traps ? `, with snow on his face from ${traps === 1 ? 'one trap' : 'two traps'}` : '') + (b.done ? ', and the gold envelope rising out of one' : ''), s);
 }
 
