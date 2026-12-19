@@ -1881,10 +1881,21 @@ keys: Arrows, the buttons or a drag to walk along.
 label.tapestry: Previously. Wool on linen. Unfinished.
 label.mobile: Mobile. Wire and paint. Age one.
 label.flake: Snowflake. Paper. Age seven. No two alike.
+# With how many cuts you made in The Snowflake: {n}.
+label.flake.cuts: Snowflake. Paper. Age seven. {n} cuts, no two alike.
+label.flake.cuts.one: Snowflake. Paper. Age seven. One cut. Bold.
 label.contract: Just This Once. Ink. Age thirty-one.
-label.rothko: Dead Air. Oil. Live, on Christmas.
+# Dead Air: the quiet held to the break, or ("filled") talked all the way through.
+label.rothko: Fourteen Seconds. Oil. Live, on Christmas.
+label.rothko.filled: Forty-Five Seconds of Talking. Oil. Live, on Christmas.
+# The Portrait: as you sat for it. "all" with four or more sides, "flat" with none.
 label.portrait: Portrait of the Host. Oil. Show one thousand.
+label.portrait.all: Portrait of the Host, From Every Side. Oil. Show one thousand.
+label.portrait.flat: Portrait of the Host. Oil. Exactly like him. Nobody looks twice.
+# Still Life: three gold things, three warm things, or a mix.
 label.still: Still Life. Oil on kitchen table.
+label.still.gold: Still Life with Gold. Oil. On loan to a museum.
+label.still.warm: Still Life. Oil. On loan from the friends' couch.
 label.empty: Untitled. Not painted yet.
 think: regis.thinks: That one's up to me.
 done: At the end of the corridor, the stage door. Light under it.

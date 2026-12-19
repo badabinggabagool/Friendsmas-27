@@ -2338,3 +2338,8 @@ In The Blizzard Show, the storm through the stuck loading door is now Hokusai's 
 
 ## Round 304: the wedding waltz floats
 In The First Dance, every step that lands on the ONE lifts Regis and Joy a little further off the floor, like Chagall's lovers floating over the town, the light pool staying behind on the floorboards and the room going a little bluer. Out of the window, a Chagall town: crooked roofs, one house upside down in the sky, a fiddler on a roof. Dance it well and the last thing you hear is "Somewhere in there your feet left the floor. Neither of you noticed."
+
+
+## Round 305: the labels know
+The Retrospective's wall labels now go by how each night went in this run. "Snowflake. Paper. Age seven. 9 cuts, no two alike." Dead Air is "Fourteen Seconds" if you held the quiet, "Forty-Five Seconds of Talking" if you didn't. The portrait is "From Every Side", or "Exactly like him. Nobody looks twice." The still life is "On loan to a museum" if you painted gold, "On loan from the friends' couch" if you painted warm.
+

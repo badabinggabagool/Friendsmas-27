@@ -4922,7 +4922,16 @@ GAMES.gallery = (t, ui) => {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches, n = GALLERY.works.length, max = galleryLen() - 160;
   const st = { x: 0, to: 0, at: -1, walked: 0, done: false };
   let snd = null, last = 0, stepT = 0;
-  const labels = { tapestry: words('gallery.label.tapestry'), mobile: words('gallery.label.mobile'), flake: words('gallery.label.flake'), contract: words('gallery.label.contract'), rothko: words('gallery.label.rothko'), portrait: words('gallery.label.portrait'), still: words('gallery.label.still'), empty: words('gallery.label.empty') };
+  // each label goes by how that night went in this run
+  const quiet = S.deadair && S.deadair.best >= DEAD.need, sides = S.cubist == null ? -1 : S.cubist;
+  const gold = (S.still || []).filter(k => STILL.gold.includes(k)).length, warm = (S.still || []).filter(k => STILL.warm.includes(k)).length;
+  const labels = { tapestry: words('gallery.label.tapestry'), mobile: words('gallery.label.mobile'),
+    flake: S.flake && S.flake.length ? plural('gallery.label.flake.cuts', S.flake.length) : words('gallery.label.flake'),
+    contract: words('gallery.label.contract'),
+    rothko: S.deadair && !quiet ? words('gallery.label.rothko.filled') : words('gallery.label.rothko'),
+    portrait: sides >= CUBE.all ? words('gallery.label.portrait.all') : sides === 0 ? words('gallery.label.portrait.flat') : words('gallery.label.portrait'),
+    still: gold >= 3 ? words('gallery.label.still.gold') : warm >= 3 ? words('gallery.label.still.warm') : words('gallery.label.still'),
+    empty: words('gallery.label.empty') };
   ui.scene(`<div class="roombox"><div class="roomwrap">${gallerySvg()}</div></div>`);
   const clamp = x => Math.max(0, Math.min(max, x));
   const nearest = () => { let b = 0; for (let i = 0; i < n; i++) if (Math.abs(galleryAt(i) - (st.x + 80)) < Math.abs(galleryAt(b) - (st.x + 80))) b = i; return b; };
