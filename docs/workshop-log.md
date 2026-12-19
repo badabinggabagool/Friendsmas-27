@@ -2343,3 +2343,6 @@ In The First Dance, every step that lands on the ONE lifts Regis and Joy a littl
 ## Round 305: the labels know
 The Retrospective's wall labels now go by how each night went in this run. "Snowflake. Paper. Age seven. 9 cuts, no two alike." Dead Air is "Fourteen Seconds" if you held the quiet, "Forty-Five Seconds of Talking" if you didn't. The portrait is "From Every Side", or "Exactly like him. Nobody looks twice." The still life is "On loan to a museum" if you painted gold, "On loan from the friends' couch" if you painted warm.
 
+
+## Round 306: the grand prize, gilded
+At the Finale, once your answer is locked in, the GRAND PRIZE envelope fills the screen as Klimt would have gilded it: gold leaf, spirals like his Tree of Life, little mosaics of black, white and red, eyes and rings, a red wax seal. Open it and the flap folds back, the seal goes, and what slides out is a plain white card with REGIS on it in red crayon. The gold fades away and the room comes back.

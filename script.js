@@ -2016,6 +2016,9 @@ reveal: spirit: To win. You did win, most years. Open your envelope.
 reveal: spirit: Your show. It was never the show you missed. Open your envelope.
 reveal: spirit: Final answer. Open your envelope.
 open: Open the envelope
+# The envelope, close up before it opens: the words across the bottom, and the name in crayon on the card inside.
+envelope: GRAND PRIZE
+cardname: REGIS
 # The Snowman Bouncer asked the money or the love, back at his rope ([snowman]). If Regis said the
 # money there and picks the first answer here, "rope.money" comes after its reveal. If he said the
 # love and picks the starred answer, "rope.love" comes after card.right: the snowman said "We'll see."

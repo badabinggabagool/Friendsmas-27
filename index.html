@@ -202,7 +202,7 @@ input::placeholder{color:#7482b8}
 .roombox{place-self:stretch;container-type:size;display:grid;place-items:center;min-height:7rem}
 @supports (width:1cqw){.roomwrap{width:min(100cqw - 8px,(100cqh - 8px)*1.6,32rem);max-width:none}}
 .room{display:block;width:100%;height:auto}
-.darothko.is-fading{transition:opacity 3s ease}.duchamp{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;animation:turnerin 1.2s ease both;transition:opacity .8s ease}.duchamp.is-gone{opacity:0}.turner{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;opacity:.75;animation:turnerin 2.4s ease both;transition:opacity 1.6s ease}.turner.is-fall{opacity:1}.turner__spin{animation:turnerspin 40s linear infinite}@keyframes turnerin{from{opacity:0}}@keyframes turnerspin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.turner,.turner__spin{animation:none}}.cposter{animation:cposter .45s cubic-bezier(.2,1.4,.4,1) both;transform-box:view-box;transform-origin:0 0}@keyframes cposter{from{transform:translate(-40px,-20px) rotate(-14deg);opacity:0}}@media (prefers-reduced-motion:reduce){.cposter{animation:none}}.vgstar{animation:vgstar 3.2s ease-in-out infinite}@keyframes vgstar{50%{opacity:.7}}@media (prefers-reduced-motion:reduce){.vgstar{animation:none}}.rkbreathe{animation:rkbreathe 7s ease-in-out infinite}@keyframes rkbreathe{50%{opacity:.55}}
+.darothko.is-fading{transition:opacity 3s ease}.klimt{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;animation:turnerin .8s ease both;transition:opacity 1s ease}.klimt.is-gone{opacity:0}.klimt .kl-flap{transform-box:view-box;transform-origin:80px 26px;transition:transform .7s ease}.klimt.is-open .kl-flap{transform:scaleY(-1)}.klimt .kl-seal{transition:opacity .3s}.klimt.is-open .kl-seal{opacity:0}.klimt .kl-card{transform-box:view-box;opacity:0;transition:transform 1s ease .5s,opacity .3s ease .4s}.klimt.is-open .kl-card{opacity:1;transform:translateY(-24px)}@media (prefers-reduced-motion:reduce){.klimt,.klimt .kl-flap,.klimt .kl-card{transition:none;animation:none}}.duchamp{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;animation:turnerin 1.2s ease both;transition:opacity .8s ease}.duchamp.is-gone{opacity:0}.turner{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;opacity:.75;animation:turnerin 2.4s ease both;transition:opacity 1.6s ease}.turner.is-fall{opacity:1}.turner__spin{animation:turnerspin 40s linear infinite}@keyframes turnerin{from{opacity:0}}@keyframes turnerspin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.turner,.turner__spin{animation:none}}.cposter{animation:cposter .45s cubic-bezier(.2,1.4,.4,1) both;transform-box:view-box;transform-origin:0 0}@keyframes cposter{from{transform:translate(-40px,-20px) rotate(-14deg);opacity:0}}@media (prefers-reduced-motion:reduce){.cposter{animation:none}}.vgstar{animation:vgstar 3.2s ease-in-out infinite}@keyframes vgstar{50%{opacity:.7}}@media (prefers-reduced-motion:reduce){.vgstar{animation:none}}.rkbreathe{animation:rkbreathe 7s ease-in-out infinite}@keyframes rkbreathe{50%{opacity:.55}}
 @media (prefers-reduced-motion:reduce){.rkbreathe{animation:none}}
 .swirl{animation:pulse 1.4s steps(2) infinite}
 .hot{position:absolute;background:transparent;border:0;padding:0;cursor:pointer}
@@ -10869,6 +10869,33 @@ function finaleSvg(f){
   return svgScene('A game show studio. A small boy in a glowing red coat sits at the host\'s desk, and Regis stands at the contestant\'s podium under a big round board', s);
 }
 
+/* The GRAND PRIZE envelope, close up, the way Klimt would gild it: gold leaf, spirals like his Tree of
+   Life, little mosaics of black, white and red squares, eyes and rings, and a red wax seal. When it
+   opens, what slides out is a plain white card with a name on it in red crayon. */
+function finaleEnvelope(){
+  const G = 'url(#klGold)', K = '#1a1206';
+  let pat = '';
+  const spiral = (x, y, r) => `<path d="M${x},${y} m${r},0 a${r},${r} 0 1,0 ${-r * .9},${r * .6} a${r * .6},${r * .6} 0 1,1 ${r * .5},${-r * .7} a${r * .3},${r * .3} 0 1,0 ${-r * .3},${r * .3}" fill="none" stroke="${K}" stroke-width=".45"/>`;
+  [[52, 62], [68, 70], [96, 64], [110, 72], [60, 48], [102, 50], [82, 74]].forEach(([x, y], i) => { pat += spiral(x, y, 3 + (i % 3)); });
+  [[46, 70], [74, 60], [90, 70], [116, 60], [56, 74], [104, 66]].forEach(([x, y], i) => {
+    pat += [0, 1, 2, 3].map(k => `<rect x="${x + (k % 2) * 1.8}" y="${y + Math.floor(k / 2) * 1.8}" width="1.6" height="1.6" fill="${['#f6f1e2', K, '#b8302a', '#f6f1e2'][(k + i) % 4]}"/>`).join('');
+  });
+  [[64, 56], [88, 58], [78, 66], [112, 56], [48, 56]].forEach(([x, y]) => { pat += `<ellipse cx="${x}" cy="${y}" rx="2.6" ry="1.5" fill="#f6f1e2" stroke="${K}" stroke-width=".4"/><circle cx="${x}" cy="${y}" r=".8" fill="${K}"/>`; });
+  [[58, 66], [86, 66], [100, 58], [70, 52], [92, 50]].forEach(([x, y]) => { pat += `<circle cx="${x}" cy="${y}" r="1.6" fill="none" stroke="${K}" stroke-width=".4"/><circle cx="${x}" cy="${y}" r=".6" fill="#b8302a"/>`; });
+  const flap = `<polygon points="38,26 122,26 80,56" fill="url(#klGold2)" stroke="${K}" stroke-width=".6"/>${spiral(70, 34, 3)}${spiral(90, 34, 3)}${spiral(80, 42, 4)}`;
+  return `<svg class="klimt" viewBox="0 0 160 100" aria-hidden="true" shape-rendering="geometricPrecision"><defs>
+      <linearGradient id="klGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5e14"/><stop offset=".3" stop-color="#e8c060"/><stop offset=".5" stop-color="#fff0b0"/><stop offset=".7" stop-color="#c9962e"/><stop offset="1" stop-color="#7a5010"/></linearGradient>
+      <linearGradient id="klGold2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2d27a"/><stop offset="1" stop-color="#a87a20"/></linearGradient>
+      <filter id="klCrayon"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale=".9"/></filter></defs>
+    <rect width="160" height="100" fill="#0a0814" opacity=".78"/>
+    <rect x="38" y="26" width="84" height="54" fill="${G}" stroke="${K}" stroke-width=".6"/>
+
+    <g class="kl-flap">${flap}</g>
+    <g class="kl-card"><rect x="50" y="34" width="60" height="32" fill="#fbf8f0" stroke="#d8d2c2" stroke-width=".4"/><text x="80" y="54" text-anchor="middle" font-family="'Comic Sans MS', 'Comic Neue', 'Chalkboard SE', sans-serif" font-weight="bold" font-size="12" fill="none" stroke="#d8302a" stroke-width=".9" filter="url(#klCrayon)">${esc(words('finale.cardname'))}</text></g>
+    <polygon points="38,40 80,62 122,40 122,80 38,80" fill="${G}" stroke="${K}" stroke-width=".6"/><g>${pat}</g>
+    <g class="kl-seal"><circle cx="80" cy="56" r="5" fill="#a8241e" stroke="#6a1410" stroke-width=".6"/><text x="80" y="58" text-anchor="middle" font-family="Georgia, serif" font-size="4.4" fill="#e8b0a0">$</text></g>
+    <text x="80" y="88" text-anchor="middle" font-family="Georgia, serif" font-size="4.6" letter-spacing="1.4" fill="#f2d27a">${esc(words('finale.envelope'))}</text></svg>`;
+}
 function finaleSound(){   // the last question: a heartbeat and a low hum under it, the lifelines, the lock-in, and the room when the envelope opens
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return null;
@@ -11030,7 +11057,9 @@ GAMES.finale = (t, ui) => {
       `<span class="locked__a${j === q.answer ? ' is-right' : ''}${j === i ? ' is-mine' : ''}${f.gone.includes(j) ? ' gone' : ''}"><span class="num">${j + 1}</span>${esc(o)}</span>`).join('')}</div>`);
     if (S.rope === 'money' && i === 0) sayMore(box(), words('finale.rope.money'));   // the money, at the rope and again here
     ui.controls(`<button class="btn" id="open">${spr(PRIZE, PALETTE)}${esc(words('finale.open'))}</button>`);
+    const wrap = $('#scene .roomwrap'); if (wrap && !$('.klimt')) wrap.insertAdjacentHTML('beforeend', finaleEnvelope());   // the grand prize, close up, all gold
     $('#open').onclick = () => {
+      const k = $('.klimt'); if (k){ k.classList.add('is-open'); later(() => k.classList.add('is-gone'), 2600); later(() => k.remove(), 3600); }
       f.card = true; draw();
       if (snd) snd.open();
       const keep = cleanup; cleanup = null;        // the applause carries on under the last line
