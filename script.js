@@ -1933,6 +1933,7 @@ label.flake: Snowflake. Paper. Age seven. No two alike.
 label.flake.cuts: Snowflake. Paper. Age seven. {n} cuts, no two alike.
 label.flake.cuts.one: Snowflake. Paper. Age seven. One cut. Bold.
 label.chairs: Harmony in Seven Chairs. Oil. Age twenty.
+label.seating: The Last Seating Chart. Tempera on drywall. Age thirty.
 label.corpse: Exquisite Corpse. Pen, pencil and felt tip. Age thirty. Three artists, one subject.
 label.contract: Just This Once. Ink. Age thirty-one.
 # Dead Air: the quiet held to the break, or ("filled") talked all the way through.

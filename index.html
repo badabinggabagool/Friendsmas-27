@@ -904,7 +904,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, bells: null, star: null, rehearsal: null, porch: null, knot: null, flake: null, mobile: null, contract: null, portrait: null, still: null, cubist: null, gallery: null, corpse: null, corpseLines: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, bells: null, star: null, rehearsal: null, porch: null, knot: null, flake: null, mobile: null, contract: null, portrait: null, still: null, cubist: null, gallery: null, corpse: null, corpseLines: null, seatingRow: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -970,7 +970,7 @@ function show(){
 }
 function newRun(){
   forgetRun();
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, bells: null, star: null, rehearsal: null, porch: null, knot: null, flake: null, mobile: null, contract: null, portrait: null, still: null, cubist: null, gallery: null, corpse: null, corpseLines: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, bells: null, star: null, rehearsal: null, porch: null, knot: null, flake: null, mobile: null, contract: null, portrait: null, still: null, cubist: null, gallery: null, corpse: null, corpseLines: null, seatingRow: null, debug: !!S.debug };
   show();
 }
 
@@ -3662,7 +3662,7 @@ GAMES.seating = (t, ui) => {
     if (snd) snd.swap();
     const n = glum();
     if (!n){
-      done = true; S.seating = swaps; draw();
+      done = true; S.seating = swaps; S.seatingRow = row.slice(); draw();
       if (snd) snd.done(); buzz([20, 60, 20]);
       const keep = cleanup; cleanup = null; ui.finish(words('seating.done')); cleanup = keep;   // the chord rings on under Continue
       sayMore($('#dialog'), words('seating.done.center'));   // the room has turned into the Last Supper, and Sky is in the middle of it
@@ -5183,7 +5183,7 @@ GAMES.comic = (t, ui) => {
    Cubist portrait, the still life from the kitchen table, all drawn again here from what happened in
    this run (S.flake, S.still, S.portrait, S.contract). At the end, an empty frame. Walk along with the
    arrows, the buttons or a drag; each picture's label is said as you reach it. GALLERY.works is the hang. --- */
-const GALLERY = { works: ['tapestry', 'mobile', 'flake', 'chairs', 'corpse', 'contract', 'rothko', 'portrait', 'machine', 'still', 'speech', 'empty'], gap: 52, first: 80, w: 40, h: 25, y: 22 };
+const GALLERY = { works: ['tapestry', 'mobile', 'flake', 'chairs', 'seating', 'corpse', 'contract', 'rothko', 'portrait', 'machine', 'still', 'speech', 'empty'], gap: 52, first: 80, w: 40, h: 25, y: 22 };
 const galleryLen = () => GALLERY.first * 2 + GALLERY.gap * (GALLERY.works.length - 1);
 const galleryAt = i => GALLERY.first + i * GALLERY.gap;
 function galleryWork(id){   // the picture inside each frame, drawn by the room it came from: [what to draw, the part of it to show as x, y, w, h]
@@ -5201,6 +5201,7 @@ function galleryWork(id){   // the picture inside each frame, drawn by the room 
     for (let i = 0; i < 7; i++) p += chairPerson(i, 36 + i * 15, CHAIRS.cy + 6, false);
     return [p, [0, 0, 160, 100]];
   }
+  if (id === 'seating') return [strip(seatingSvg(S.seatingRow || [4, 1, 3, 5, 6, 2, 7], -1, true)), [0, 0, 160, 100]];   // the Last Supper, as the chart came out
   if (id === 'corpse') return [strip(corpseSvg({ head: S.corpse || 'face', lines: S.corpseLines, stage: 3 })).replace('id="cpaper"', 'id="gcpaper"').replace('url(#cpaper)', 'url(#gcpaper)'), [6, 3, 147.2, 92]];   // framed as it was found, on the tablecloth
   if (id === 'machine'){   // the Hopper apartment, the tape all played, and as many saved as he saved
     const msgs = wordList('machine.msg'), kept = S.machine == null ? msgs.length : S.machine;
@@ -5262,6 +5263,7 @@ GAMES.gallery = (t, ui) => {
     portrait: sides >= CUBE.all ? words('gallery.label.portrait.all') : sides === 0 ? words('gallery.label.portrait.flat') : words('gallery.label.portrait'),
     still: gold >= 3 ? words('gallery.label.still.gold') : warm >= 3 ? words('gallery.label.still.warm') : words('gallery.label.still'),
     chairs: words('gallery.label.chairs'),
+    seating: words('gallery.label.seating'),
     corpse: words('gallery.label.corpse'),
     machine: S.machine === 0 ? words('gallery.label.machine.none') : words('gallery.label.machine'),
     speech: S.speechPoem ? words('gallery.label.speech.poem') : words('gallery.label.speech'),

@@ -2425,3 +2425,6 @@ The credits roll used to take 38 seconds whatever was in it; with the poster, th
 
 ## Round 332: The Knot, on a page of Leonardo's notebooks
 Looking down at his shirt front, the dark floor below is gone: Regis is standing on a page from Leonardo's notebooks. Old paper with foxing, a sepia study of a hand holding the tie's two ends (hatched left-handed, top left to bottom right, as Leonardo did), little diagrams of the knot loop by loop down the margin, and notes in Leonardo's mirror writing: Joy's own words, "Over. Under. Up. Down through.", backwards. knotLeonardo() in index.html.
+
+## Round 333: the Last Supper in the gallery
+The Retrospective hangs the seating chart as it came out in your run, Leonardo's room and all: "The Last Seating Chart. Tempera on drywall. Age thirty." The Seating Chart now keeps the finished seating (S.seatingRow) so the painting shows your arrangement.
