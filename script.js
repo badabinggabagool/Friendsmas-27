@@ -1113,7 +1113,7 @@ round: The record goes back on. One less chair.
 again: Next round
 lastgo: Last round
 pile: One chair left. Everybody piles on anyway. Nobody's out at Friendsmas. That was the rule. You made it up.
-picture: A small apartment at Christmas: string lights, a little tree, snow at the window, a record player on a milk crate, a couch, and a row of kitchen chairs with Regis at twenty and six friends walking round them
+picture: A small apartment at Christmas, painted like Matisse's Harmony in Red: a red wall covered in blue vines, an ochre floor, a poster of Matisse's Dance taped up, string lights, a little tree, snow at the window, a record player on a milk crate, a couch, and a row of kitchen chairs with Regis at twenty and six friends walking round them
 picture.done: Seven people piled onto one kitchen chair in a small apartment, grinning, as a camera flash goes off
 
 [knot]

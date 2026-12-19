@@ -2361,3 +2361,6 @@ Eleven of the longest lines left, shortened: the Green Room, the cave, the Big B
 
 ## Round 311: the Speech becomes A Humument
 The Speech was always an erasure poem, so once it's read the cue card now turns into a page of Tom Phillips's A Humument: everything Regis cut is painted over in thin bands of sage, ochre, rose and slate, with a few painted moons, and the words he kept sit in little islands of bare paper joined in reading order by thin white rivers through the paint. Find the hidden poem and it reads down the page like a path. speechHumument() in index.html.
+
+## Round 312: The First Friendsmas, in Matisse red
+Regis's first apartment was a flat purple box. Now it's painted after Matisse's Harmony in Red: one red for the whole wall, the same blue vine and flower basket running all over it, an ochre floor, and taped up (not framed, he's twenty) a poster of Matisse's Dance: five orange figures holding hands in a ring on a green hill. Below it, seven friends go round the chairs. chairsDance() in index.html.
