@@ -1890,6 +1890,7 @@ label.flake: Snowflake. Paper. Age seven. No two alike.
 # With how many cuts you made in The Snowflake: {n}.
 label.flake.cuts: Snowflake. Paper. Age seven. {n} cuts, no two alike.
 label.flake.cuts.one: Snowflake. Paper. Age seven. One cut. Bold.
+label.chairs: Harmony in Seven Chairs. Oil. Age twenty.
 label.contract: Just This Once. Ink. Age thirty-one.
 # Dead Air: the quiet held to the break, or ("filled") talked all the way through.
 label.rothko: Fourteen Seconds. Oil. Live, on Christmas.
@@ -1902,11 +1903,17 @@ label.portrait.flat: Portrait of the Host. Oil. Exactly like him. Nobody looks t
 label.still: Still Life. Oil on kitchen table.
 label.still.gold: Still Life with Gold. Oil. On loan to a museum.
 label.still.warm: Still Life. Oil. On loan from the friends' couch.
+# The Answering Machine: "none" if he deleted all seven.
+label.machine: Seven New Messages. Oil. Very high up.
+label.machine.none: Message Deleted. Oil. Very high up.
+# The Speech: "poem" if what he read was the hidden poem.
+label.speech: The Speech. Paint over red pencil. Tonight.
+label.speech.poem: Can I Stay? Paint over red pencil. Tonight.
 label.empty: Untitled. Not painted yet.
 think: regis.thinks: That one's up to me.
 done: At the end of the corridor, the stage door. Light under it.
 # What the picture shows, for screen readers.
-picture: A long white gallery with a parquet floor, a row of gold frames under spotlights, each a picture of a night from Regis's life, and at the end an empty frame and a small boy in a red coat on the guard's chair
+picture: A long white gallery with a parquet floor, a row of gold frames under spotlights, each a picture of a night from Regis's life (a tapestry, a mobile, a paper snowflake, a red room of chairs, a comic, a Rothko, a cubist portrait, a lamp-lit apartment, a still life, a painted-over speech), and at the end an empty frame and a small boy in a red coat on the guard's chair
 
 [wings]
 # Between The Speech and The Finale: the dark wings beside the stage. A row of nine lights hangs

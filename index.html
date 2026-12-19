@@ -4944,7 +4944,7 @@ GAMES.comic = (t, ui) => {
    Cubist portrait, the still life from the kitchen table, all drawn again here from what happened in
    this run (S.flake, S.still, S.portrait, S.contract). At the end, an empty frame. Walk along with the
    arrows, the buttons or a drag; each picture's label is said as you reach it. GALLERY.works is the hang. --- */
-const GALLERY = { works: ['tapestry', 'mobile', 'flake', 'contract', 'rothko', 'portrait', 'still', 'empty'], gap: 52, first: 80, w: 40, h: 25, y: 22 };
+const GALLERY = { works: ['tapestry', 'mobile', 'flake', 'chairs', 'contract', 'rothko', 'portrait', 'machine', 'still', 'speech', 'empty'], gap: 52, first: 80, w: 40, h: 25, y: 22 };
 const galleryLen = () => GALLERY.first * 2 + GALLERY.gap * (GALLERY.works.length - 1);
 const galleryAt = i => GALLERY.first + i * GALLERY.gap;
 function galleryWork(id){   // the picture inside each frame, drawn by the room it came from: [what to draw, the part of it to show as x, y, w, h]
@@ -4956,6 +4956,22 @@ function galleryWork(id){   // the picture inside each frame, drawn by the room 
   if (id === 'rothko') return [deadRothko().replace('opacity="0"', 'opacity="1"').replace('id="darothko" ', ''), [0, 0, 160, 100]];
   if (id === 'portrait') return [strip(cubeSvg(S.portrait || [1, 1, 2, 1, 0, 2], -1, false)).replace(/<rect class="cubehot"[^>]*\/>/g, ''), [0, 0, 160, 100]];
   if (id === 'still') return [stillDefs() + stillScene(S.still || ['trophy', 'lemon', 'pie', 'candle'], true), [0, 0, 160, 100]];
+  if (id === 'chairs'){   // the first Friendsmas, in Matisse red: six chairs and seven of them going round
+    let p = chairsBack().replace('id="chdance"', 'id="gchdance"').replace('url(#chdance)', 'url(#gchdance)');
+    for (let j = 0; j < 6; j++){ const { x, y } = chairSpot(6, j); p += chairSvg(x, y, j % 2); }
+    for (let i = 0; i < 7; i++) p += chairPerson(i, 36 + i * 15, CHAIRS.cy + 6, false);
+    return [p, [0, 0, 160, 100]];
+  }
+  if (id === 'machine'){   // the Hopper apartment, the tape all played, and as many saved as he saved
+    const msgs = wordList('machine.msg'), kept = S.machine == null ? msgs.length : S.machine;
+    return [strip(machineSvg({ lens: msgs.map(m => m.length), marks: msgs.map((m, i) => i < kept ? 'saved' : 'deleted'), on: -1, done: true })), [0, 0, 160, 100]];
+  }
+  if (id === 'speech'){   // the cue card as he read it, painted over: what he said tonight, or the poem if nobody's said anything yet
+    const lines = speechWords(), all = lines.flat(), said = (S.speech != null ? S.speech : words('speech.poem')).split(/\s+/).filter(Boolean), cut = new Set();
+    let n = 0;
+    all.forEach((w, i) => { if (n < said.length && w === said[n]) n++; else cut.add(i); });
+    return [strip(speechSvg(lines, cut, null, true)), [19, 5, 122, 76]];
+  }
   return [`<rect width="160" height="100" fill="#efe8d6"/>${[20, 44, 68, 92].map(y => `<line x1="0" y1="${y}" x2="160" y2="${y + 6}" stroke="#e2d9c2" stroke-width="2"/>`).join('')}`, [0, 0, 160, 100]];   // bare canvas
 }
 function galleryWall(){
@@ -5005,6 +5021,9 @@ GAMES.gallery = (t, ui) => {
     rothko: S.deadair && !quiet ? words('gallery.label.rothko.filled') : words('gallery.label.rothko'),
     portrait: sides >= CUBE.all ? words('gallery.label.portrait.all') : sides === 0 ? words('gallery.label.portrait.flat') : words('gallery.label.portrait'),
     still: gold >= 3 ? words('gallery.label.still.gold') : warm >= 3 ? words('gallery.label.still.warm') : words('gallery.label.still'),
+    chairs: words('gallery.label.chairs'),
+    machine: S.machine === 0 ? words('gallery.label.machine.none') : words('gallery.label.machine'),
+    speech: S.speechPoem ? words('gallery.label.speech.poem') : words('gallery.label.speech'),
     empty: words('gallery.label.empty') };
   ui.scene(`<div class="roombox"><div class="roomwrap">${gallerySvg()}</div></div>`);
   const clamp = x => Math.max(0, Math.min(max, x));

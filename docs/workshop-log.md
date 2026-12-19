@@ -2373,3 +2373,6 @@ Between the shed door and the goose hangs the convex mirror from the Arnolfini P
 
 ## Round 315: The Countdown, seen like Kandinsky
 While a song plays on the radio, shapes now drift up off the boombox's speakers and fade on the wall, the way Kandinsky said he saw music. Each song has its own set: the bubblegum one is yellow triangles and red dots (his yellow was a trumpet), the slow one is deep blue circles inside circles (his cello), the one with guitars is red and black zigzags, triangles and a checkerboard. The DJ makes no shapes at all, so the wall goes quiet when he talks, which is also when you should let go of Record. mixKandinsky() in index.html.
+
+## Round 316: three new frames in The Retrospective
+The gallery now hangs three more nights, each drawn by its own room from how this run went: "Harmony in Seven Chairs" (the First Friendsmas in Matisse red), "Seven New Messages" (the Hopper apartment, with as many messages gold as he saved; "Message Deleted" if he kept none), and "The Speech" (the cue card painted over as A Humument, showing exactly the words he read; titled "Can I Stay?" if he found the poem). Eleven frames now, still ending on the empty one.
