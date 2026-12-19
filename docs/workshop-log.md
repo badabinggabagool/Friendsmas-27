@@ -2283,3 +2283,6 @@ The Cubist portrait you sat for goes in the credits' album, framed ("Portrait of
 ## Round 290: a Van Gogh sky over the porch
 The sky over the friends' street in The Porch Light is painted now, not drawn: hundreds of short thick strokes of blue that follow the wind round in swirls, stars in rings of light that pulse, a crescent moon in its halo, and the streetlamps' glow in rings too. Same sky every time (a fixed seed).
 
+
+## Round 291: trims
+Shorter lines at the office party, the waiting room, the commercial break, the Trivia Room and the ending table. "You put the blue party hat back on the FriendScape kid. Neither of you says a thing."

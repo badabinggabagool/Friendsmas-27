@@ -533,13 +533,13 @@ took: The shard is cold as the sky. The chest licks your hand goodbye.
 # the ticket you take here ([items] ticket), and the Finale calls its number ([finale] ticket).
 title: The Waiting Room
 tease: The portal turns the color of old paper. You hear a number being called. It is not yours.
-look: A beige waiting room full of snowmen holding tickets. NOW SERVING 4. Yours says 9,412. The window says BACK IN 5 MINUTES, and the note is laminated.
+look: A beige waiting room full of snowmen with tickets. NOW SERVING 4. Yours says 9,412. The sign says BACK IN 5 MINUTES. It's laminated.
 
 [party]
 # Dead end, behind the party hat rune stone: one look, then back out to pick another rune.
 title: The Office Party
 tease: The portal flashes pink. Music, laughter, and somebody tapping a microphone.
-look: A retirement party in an office break room, full of penguins in ties. HAPPY RETIREMENT, DOUG. Nobody knows which one is Doug. The punch has fish in it.
+look: An office retirement party full of penguins in ties. HAPPY RETIREMENT, DOUG. Nobody knows which one is Doug. The punch has fish in it.
 
 [laundro]
 # Dead end, behind the ring rune stone: the laundromat. One look, then back out to pick another rune.
@@ -603,7 +603,7 @@ route: The Pie Trail
 # All of these words are placeholders for now.
 kind: Trivia
 title: Trivia Room
-story: The pixels snap back to a stage: one podium, one spotlight. Behind it, a small boy in a glowing red coat, holding a stack of cards.
+story: The pixels snap back into a stage. One podium, one spotlight. Behind it, a small boy in a glowing red coat, holding cards.
 more: ...
 talk: spirit: Welcome, welcome! Tonight's contestant is a man who has asked a lot of questions.
 talk: regis: Who are you? That's my podium.
@@ -629,7 +629,7 @@ outro: The spotlight clicks off, and the stage folds away behind you.
 # the rest of the ad and says "skipped".
 kind: A word from our sponsor
 title: Commercial Break
-story: In the dark, a TV you didn't notice flickers on by itself. A cheerful voice says, "We'll be right back after these messages."
+story: A TV you didn't notice flickers on. "We'll be right back after these messages."
 more: ...
 ad: king: Hi there! I'm the Jackpot King.
 ad: king: At Jackpot King Moving and Storage, we move anything. Pianos. Safes. Grown men in gold ties. No questions asked.
@@ -1997,17 +1997,17 @@ self.bandit: Still a showman. The grin stays on, and so does the gold tie.
 with.cat: The cat takes the chair next to yours without asking.
 with.pigeon: The pigeon deals everyone in.
 # Then this, if Regis took the newbie's party hat in FriendScape: he gives it back.
-hat: The kid from FriendScape is halfway down the table. You put the blue party hat back on his head. Neither of you says a thing.
+hat: You put the blue party hat back on the FriendScape kid. Neither of you says a thing.
 # Then this, if the golden monkey statue from the jungle is in Regis's bag.
 monkey: You leave the golden monkey on the windowsill outside. By dessert it's gone, and two yellow eyes blink in the dark.
 # Then this, for the tape Regis kept in The Rerun ([rerun]).
-tape.first: The tape of your first show goes on the shelf by the board games. Somebody says you should all watch it. You say yes, and mean it.
+tape.first: Your first show goes on the shelf, by the board games. Somebody wants to watch it. So do you.
 tape.last: The tape of your thousandth show stays in your coat pocket all night.
 # Then this, always: the crayon drawing from the Vault and the maze is on the wall here.
 drawing: On the wall hangs a crayon drawing of this table. Somebody has drawn you into the empty chair, in purple.
 # Under the picture: tap anyone (or anything) at the table for one of these. "hint" shows first.
 at.hint: Tap anyone at the table.
-at.spirit: The Christmas Spirit stays in the doorway, like a host at the side of the stage. Somebody brings a plate over anyway.
+at.spirit: The Christmas Spirit stays in the doorway, like a host in the wings. Somebody brings him a plate anyway.
 # Instead, if you caught the boy peeking in all five rooms.
 at.spirit.all: The Christmas Spirit stays in the doorway. He holds up five fingers at you and grins. Somebody brings him a plate.
 # After a minute and a half at the table, he's gone from the doorway.
