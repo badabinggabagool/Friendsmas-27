@@ -2710,6 +2710,27 @@ const SHADOW = {
   sleigh: ['x.x...x.x...........', 'xxx...xxx...........', '.x.....x............', 'xxxxx.xxxxx..x....xx', 'xxxxxxxxxxxxxx...xxx', 'x..x..x..x...xxxxxxx', 'x..x..x..x....xxxxx.', '.............x.....x'],
   pause: 1700
 };
+// When a shadow comes out right, for a moment it's the one he imagined: a Lotte Reiniger silhouette,
+// cut from black paper like The Adventures of Prince Achmed, lace cut into it, with her curling vines
+// growing in round the edge of the light. Drawn in the cast's own 48 x 36 box, facing right.
+const SHADOW_FINE = {
+  goose: `<path d="M4 26 C6 18 16 16 26 18 C30 19 32 21 33 22 C34 16 33 11 35 7 C37 3 42 3 43 6 L47 7 L43 8.5 C40 9 38 12 38 17 C38 24 36 30 28 32 C20 34 10 33 4 26 Z"/><path d="M4 26 C1 24 0 20 3 19 C4 18.6 5 19.4 4.4 20.4" fill="none" stroke="#2a2236" stroke-width=".9"/><path d="M22 32 L21 36 M26 32 L27 36 M19 36 L23 36 M25 36 L29 36" stroke="#2a2236" stroke-width=".9"/>`
+    + `<g fill="#e8dcc0">${[[13, 24], [17, 23], [21, 22.4], [25, 22.6], [15, 27.4], [19, 26.6], [23, 26.2], [17, 30], [21, 29.6]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="1.3" ry=".55" transform="rotate(-18 ${x} ${y})"/>`).join('')}<circle cx="41" cy="5.6" r=".55"/></g><path d="M10 22 C16 19 26 19 31 24" fill="none" stroke="#e8dcc0" stroke-width=".35"/>`,
+  rabbit: `<path d="M8 32 C4 30 4 22 10 19 C14 16 22 16 26 19 C28 14 30 12 33 12 C31 8 30 3 31 .5 C33 2 34 7 34 11 C35 7 37 2 39 1 C40 4 38 9 36 12 C40 13 42 16 41 19 C40 21 37 22 34 22 C33 27 32 31 28 32 Z"/><circle cx="6" cy="24" r="3"/><path d="M22 31 L33 32.6 L33.6 34 L21 34 Z"/>`
+    + `<g fill="none" stroke="#e8dcc0" stroke-width=".4"><path d="M31.8 3 C32.4 6 32.8 8.4 33 10.6"/><path d="M38.4 3 C37.8 6 36.6 9 35.4 11.4"/><path d="M12 24 C16 21 22 21 26 24"/><path d="M14 28 C18 25.6 22 25.6 25 28"/></g><circle cx="37" cy="16" r=".6" fill="#e8dcc0"/><path d="M41 18.4 L47 16.4 M41 19 L47.4 19.4 M40.8 19.6 L46.4 22" stroke="#2a2236" stroke-width=".3"/>`,
+  dog: `<path d="M4 20 C3 17 6 16 9 17 L24 17 C27 14 29 10 32 9 C35 8 38 9 39 12 L45 13 L44 16 L38 16 C36 18 34 22 32 24 L30 26 L31 36 L29 36 L27 27 L14 27 L13 36 L11 36 L10 26 C6 25 4 23 4 20 Z"/><path d="M4 20 C1 18 1 14 3 12" fill="none" stroke="#2a2236" stroke-width="1"/><circle cx="35" cy="11.6" r=".55" fill="#e8dcc0"/>`,
+  reindeer: `<ellipse cx="20" cy="22" rx="12" ry="5"/><path d="M27 19 L33.6 11.6 L37 13 L32 24 Z"/><ellipse cx="38.6" cy="13" rx="4.2" ry="2.4" transform="rotate(14 38.6 13)"/><path d="M41.6 12.8 L44.4 14.8 L42 15.6 Z"/>`
+    + `<g fill="none" stroke="#2a2236" stroke-width="1.2" stroke-linecap="round"><path d="M11 26 L10 36 M14.6 26 L15.6 36 M26 26 L25 36 M29 25 L31 36"/></g><path d="M8 20 L5.6 17.4" stroke="#2a2236" stroke-width="1.4" stroke-linecap="round"/>`
+    + `<g fill="none" stroke="#2a2236" stroke-width=".8" stroke-linecap="round"><path d="M37 11 C35 6 31 4 28 1.4 C26.4 .4 25 2 26.8 3.2"/><path d="M34.8 7 C36 4.4 37.6 3 37.6 .8"/><path d="M32.4 4.8 C32.6 2.8 33.8 1.6 35.4 .6"/><path d="M39.4 11 C40.4 6.4 43 4.2 45.6 2.4 C46.8 1.2 45.4 -.2 44.4 1"/><path d="M41.2 7 C43 6 44 4.4 44 2.2"/></g>`
+    + `<g fill="#e8dcc0">${[[13, 21], [17, 20.4], [21, 20.4], [25, 21], [15, 23.6], [19, 23.4], [23, 23.6]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".6"/>`).join('')}<circle cx="39.6" cy="12.2" r=".5"/></g>`
+};
+function shadowVines(){   // Reiniger's curling branches, cut from the same black paper, growing in from the bottom of the light
+  const one = `<path d="M50 64 C55 54 51 48 57 43 C61 40 63 37 60 34.6 C58 33.4 56.4 35.4 58 36.6" fill="none" stroke="#2a2236" stroke-width="1.1" stroke-linecap="round"/>`
+    + [[54.6, 51, -40], [53.6, 46, 30], [58.6, 42, -60], [61.6, 38.4, 10]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="2.6" ry=".9" fill="#2a2236" transform="rotate(${r} ${x} ${y})"/>`).join('')
+    + `<path d="M55 50 C51 48 50 44 52 42.4 C53 41.6 54 42.6 53.2 43.4" fill="none" stroke="#2a2236" stroke-width=".6"/>`;
+  const at = `<g transform="translate(-1.5 3.5)">${one}</g>`;
+  return `<g shape-rendering="geometricPrecision">${at}<g transform="translate(160 0) scale(-1 1)">${at}</g></g>`;
+}
 const shadowHalf = (k, back) => SHADOW.shapes[k].map(r => back ? r.slice(0, 8) + '........' : '........' + r.slice(8));
 function shadowsSvg(st){
   const lit = st.lights, K = '#2a2236';
@@ -2729,7 +2750,8 @@ function shadowsSvg(st){
     s += '<defs><clipPath id="shbeam"><circle cx="80" cy="33" r="29"/></clipPath><clipPath id="shsheet"><rect x="18" y="5" width="124" height="59"/></clipPath></defs><g clip-path="url(#shsheet)">';
     s += `<circle cx="80" cy="33" r="33" fill="#e8dcc0" opacity=".12"/><circle cx="80" cy="33" r="29" fill="#e8dcc0" opacity=".85"/><circle cx="80" cy="33" r="21" fill="#fff3d6" opacity=".5"/>`;
     const cast = shadowHalf(SHADOW.left[st.l], true).map((r, i) => r.slice(0, 8) + shadowHalf(SHADOW.right[st.r], false)[i].slice(8));
-    s += `<g clip-path="url(#shbeam)">${svgSprite(56, 16, 3, cast.map(r => r.replace(/x/g, 'S')), { S: K })}`;
+    const fine = st.busy && st.hop >= 0 && SHADOW_FINE[SHADOW.animals[SHADOW.asks[st.at]]];
+    s += `<g clip-path="url(#shbeam)">` + (fine ? `<g transform="translate(56 16)" fill="${K}" shape-rendering="geometricPrecision">${fine}</g>${shadowVines()}` : svgSprite(56, 16, 3, cast.map(r => r.replace(/x/g, 'S')), { S: K }));
     if (st.sleigh) s += `<g class="sleighpass">${svgSprite(66, 10, 2, SHADOW.sleigh.map(r => r.replace(/x/g, 'S')), { S: K })}</g>`;
     s += '</g></g>';
     s += `<polygon points="77,88 83,88 106,46 54,46" fill="#fff3c8" opacity=".07"/>`;   // the beam, through the dust

@@ -850,7 +850,7 @@ good: The duck falls over. Best review you ever got.
 good: The elephant says nothing. Elephants never forget.
 sleigh: Then a shadow you didn't make crosses the sheet. Reindeer, a sleigh, gone.
 done: The lights come back on. Somebody downstairs cheers. You take a bow anyway.
-picture: A dark bedroom in a power cut: a bedsheet pegged between two chairs, a flashlight on the floor throwing a circle of light on it, two small hands in pyjama sleeves making a shadow animal, and a stuffed bear, a duck and an elephant watching from the front row
+picture: A dark bedroom in a power cut: a bedsheet pegged between two chairs, a flashlight on the floor throwing a circle of light on it, two small hands in pyjama sleeves making a shadow animal (when it comes out right, for a moment it's a fine paper silhouette, lace cut into it, with curling vines round the light, like a Lotte Reiniger film), and a stuffed bear, a duck and an elephant watching from the front row
 picture.done: The same bedroom with the lights back on: the sheet plain and bright, the Christmas tree lit in the corner, and the three stuffed animals still in the front row
 
 [bells]

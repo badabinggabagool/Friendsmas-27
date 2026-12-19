@@ -2376,3 +2376,6 @@ While a song plays on the radio, shapes now drift up off the boombox's speakers 
 
 ## Round 316: three new frames in The Retrospective
 The gallery now hangs three more nights, each drawn by its own room from how this run went: "Harmony in Seven Chairs" (the First Friendsmas in Matisse red), "Seven New Messages" (the Hopper apartment, with as many messages gold as he saved; "Message Deleted" if he kept none), and "The Speech" (the cue card painted over as A Humument, showing exactly the words he read; titled "Can I Stay?" if he found the poem). Eleven frames now, still ending on the empty one.
+
+## Round 317: the Shadow Show, for a moment, Lotte Reiniger
+When a hand shadow comes out right, for the second while the toy is pleased, the blocky shadow on the sheet becomes the one an eleven-year-old imagines he's making: a fine black paper silhouette in the style of Lotte Reiniger's The Adventures of Prince Achmed, lace cut into it (the goose's feathers, the rabbit's ears and whiskers, the reindeer's dappled coat and curling antlers), with her black vines curling in round the edge of the light. Then the next ask, and it's two hands again. SHADOW_FINE and shadowVines() in index.html.
