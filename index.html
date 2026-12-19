@@ -6528,6 +6528,30 @@ function speechPoemAt(lines){            // the places of the poem's words, read
   lines.flat().forEach((w, i) => { if (n < poem.length && speechNorm(w) === poem[n]){ at.push(i); n++; } });
   return n === poem.length ? at : [];
 }
+// Once it's read, the card becomes a page of Tom Phillips's A Humument: everything he cut is painted
+// over in thin washes, and the words he kept sit in little islands of bare paper, joined in reading
+// order by thin white rivers through the paint.
+function speechHumument(at){
+  const { x: cx, y: cy, w: cw, h: ch } = SPEECH.card, kept = at.filter(o => !o.gone);
+  const WASH = ['#8fa58a', '#c9a35c', '#c97f6f', '#6f8fa8', '#b5b07a', '#9a7fa3', '#d6b48a'];
+  let s = `<g shape-rendering="geometricPrecision">` + svgRect(cx + 1, cy + 1, cw - 2, ch - 2, '#a9b495');
+  for (let k = 0; k < 26; k++){   // the washes, laid on in bands, one over another
+    const y = cy + 1 + (k * 37 % 62), h = 3 + (k * 13 % 9), x = cx + 1 + (k * 29 % 40) - 10, w = 50 + (k * 23 % 70);
+    s += `<rect x="${Math.max(cx + 1, x)}" y="${y}" width="${Math.min(w, cx + cw - 1 - Math.max(cx + 1, x))}" height="${Math.min(h, cy + ch - 1 - y)}" fill="${WASH[k % WASH.length]}" opacity=".45" transform="rotate(${(k % 5 - 2) * .6} ${cx + cw / 2} ${y})"/>`;
+  }
+  [[cx + 96, cy + 52, 7, '#c97f6f'], [cx + 20, cy + 58, 4, '#6f8fa8'], [cx + 104, cy + 16, 3.5, '#d6b48a']].forEach(([x, y, r, c]) => { s += `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity=".7"/><circle cx="${x}" cy="${y}" r="${r * .55}" fill="none" stroke="#f6f1e2" stroke-width=".4" opacity=".6"/>`; });   // a few painted moons, the way his pages have them
+  const box = o => [o.x - 1.2, o.y - 5, o.len + 2.4, 6.6];
+  kept.forEach((o, n) => {   // the rivers, word to word
+    if (!n) return;
+    const p = kept[n - 1], ax = p.x + p.len + 1.2, ay = p.y - 1.8, bx = o.x - 1.2, by = o.y - 1.8;
+    if (Math.abs(by - ay) < 1){ s += `<path d="M${ax.toFixed(1)} ${ay.toFixed(1)} L${bx.toFixed(1)} ${by.toFixed(1)}" stroke="#f6f1e2" stroke-width="1.1" stroke-linecap="round"/>`; return; }
+    s += `<path d="M${ax.toFixed(1)} ${ay.toFixed(1)} C${(ax + 10).toFixed(1)} ${(ay + (by - ay) * .2 + 2).toFixed(1)} ${(bx - 10).toFixed(1)} ${(by - (by - ay) * .2 - 2).toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}" stroke="#f6f1e2" stroke-width="1.1" fill="none" stroke-linecap="round"/>`;
+  });
+  kept.forEach(o => { const [x, y, w, h] = box(o); s += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h}" rx="2" fill="#f6f1e2"/>`; });
+  s += '</g>';
+  kept.forEach(o => { s += `<text x="${o.x.toFixed(1)}" y="${o.y.toFixed(1)}" textLength="${o.len.toFixed(1)}" lengthAdjust="spacingAndGlyphs" font-family="'Jersey 20', 'Pixelify Sans', monospace" font-size="${SPEECH.size}" fill="#1b1e33">${esc(o.w)}</text>`; });
+  return s;
+}
 function speechSvg(lines, cut, circled, done){
   const { x: cx, y: cy, w: cw, h: ch } = SPEECH.card, K = SPEECH.cw;
   let s = svgRect(0, 0, 160, 100, '#2a1830');
@@ -6540,24 +6564,26 @@ function speechSvg(lines, cut, circled, done){
   s += `<g transform="rotate(-1.2 80 42)">` + svgRect(cx + 1, cy + 1, cw, ch, '#000', .35) + svgRect(cx, cy, cw, ch, '#f6f1e2');
   for (let y = cy + 10; y < cy + ch - 2; y += SPEECH.lead) s += svgRect(cx + 2, y + 1.2, cw - 4, .4, '#9fb7e0', .8);
   s += svgRect(cx + 7, cy, .5, ch, '#e58a96') + svgRect(cx + cw / 2 - 8, cy - 2, 16, 4, '#e9e4cf', .85);
+  const at = [];
   let i = 0;
   lines.forEach((line, r) => {
     let x = cx + 10;
     const y = cy + 10 + r * SPEECH.lead;
-    line.forEach(w => {
-      const len = w.length * K, gone = cut.has(i), ring = circled && circled.includes(i) && !gone;
-      if (!(done && gone)) s += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" textLength="${len.toFixed(1)}" lengthAdjust="spacingAndGlyphs" font-family="'Jersey 20', 'Pixelify Sans', monospace" font-size="${SPEECH.size}" fill="${done ? '#1b1e33' : '#2b2f4a'}"${gone ? ' opacity=".35"' : ''}>${esc(w)}</text>`;
-      if (gone && !done) s += svgRect(x - .5, y - 2, len + 1, .9, '#d83a3a');
-      if (ring) s += `<ellipse cx="${(x + len / 2).toFixed(1)}" cy="${(y - 2).toFixed(1)}" rx="${(len / 2 + 1.6).toFixed(1)}" ry="3.6" fill="none" stroke="#d83a3a" stroke-width=".55"/>`;
-      x += len + K * 1.1; i++;
-    });
+    line.forEach(w => { const len = w.length * K; at.push({ w, x, y, len, gone: cut.has(i), ring: circled && circled.includes(i) && !cut.has(i) }); x += len + K * 1.1; i++; });
+  });
+  const word = (o, fill) => `<text x="${o.x.toFixed(1)}" y="${o.y.toFixed(1)}" textLength="${o.len.toFixed(1)}" lengthAdjust="spacingAndGlyphs" font-family="'Jersey 20', 'Pixelify Sans', monospace" font-size="${SPEECH.size}" fill="${fill}"${o.gone && !done ? ' opacity=".35"' : ''}>${esc(o.w)}</text>`;
+  if (done) s += speechHumument(at);   // read out: the card is painted over, and only what he kept shows through
+  else at.forEach(o => {
+    s += word(o, '#2b2f4a');
+    if (o.gone) s += svgRect(o.x - .5, o.y - 2, o.len + 1, .9, '#d83a3a');
+    if (o.ring) s += `<ellipse cx="${(o.x + o.len / 2).toFixed(1)}" cy="${(o.y - 2).toFixed(1)}" rx="${(o.len / 2 + 1.6).toFixed(1)}" ry="3.6" fill="none" stroke="#d83a3a" stroke-width=".55"/>`;
   });
   s += '</g>';
   // the counter, the red pencil, and whoever came along
   s += svgRect(0, 86, 160, 14, '#5a3a20') + svgRect(0, 86, 160, 1, '#8a5f38') + svgRect(0, 99, 160, 1, '#22140c');
   s += svgRect(52, 90, 26, 2, '#d83a3a') + svgRect(78, 90, 3, 2, '#f0c3a0') + svgRect(81, 90.5, 1, 1, '#1b1e33') + svgRect(50, 90, 2, 2, '#f6d9e0');
   s += buddySvg({ cat: [128, 70, 2], pigeon: [132, 74, 1] });
-  return svgScene(done ? 'The cue card on the mirror, cut down to the words Regis kept' : 'A cue card taped to the dressing-room mirror, covered in a speech that is far too long, and a red pencil on the counter', s);
+  return svgScene(done ? 'The cue card on the mirror, painted over like a page of A Humument: only the words Regis kept show through, in islands of bare paper joined by thin white rivers' : 'A cue card taped to the dressing-room mirror, covered in a speech that is far too long, and a red pencil on the counter', s);
 }
 function speechSound(){   // the speech card at the mirror: the bulbs buzzing, a red marker squeaking through a word, and then you read it out,
                           // one little voiced blip per word, the way a voice rises and falls. The short true speech is sung on the

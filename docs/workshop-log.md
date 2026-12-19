@@ -2358,3 +2358,6 @@ In the Darkroom, a print pulled too late used to be a red print under a black wa
 
 ## Round 310: trims, longest lines
 Eleven of the longest lines left, shortened: the Green Room, the cave, the Big Board ("Every prize cost a Friendsmas."), the Wings, the blizzard, the survey drawing, the maze, both jaguar endings, the stash, the Jackpot King.
+
+## Round 311: the Speech becomes A Humument
+The Speech was always an erasure poem, so once it's read the cue card now turns into a page of Tom Phillips's A Humument: everything Regis cut is painted over in thin bands of sage, ochre, rose and slate, with a few painted moons, and the words he kept sit in little islands of bare paper joined in reading order by thin white rivers through the paint. Find the hidden poem and it reads down the page like a path. speechHumument() in index.html.
