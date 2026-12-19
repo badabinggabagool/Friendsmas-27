@@ -2548,3 +2548,6 @@ Walk on past the Retrospective's empty frame and, once: "The gift shop's shut. I
 
 ## Round 373: Caravaggio's dark in the truck
 The back of the truck already had one bare bulb and a cone of light. Now everything the bulb doesn't reach falls away into black at the edges, the way Caravaggio lets it, and the crates' edges nearest the light catch a warm rim. Subtle; the hotspots don't move.
+
+## Round 374: Keith Haring on the club wall
+Club Jackpot's back wall has two neon dancers on it now, one pink, one ice blue, in Keith Haring's line: fat outlines, arms up, little ticks round them to say they're moving. Haring drew on club walls; these dance whether anyone looks or not.

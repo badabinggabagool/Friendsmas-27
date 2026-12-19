@@ -8986,6 +8986,12 @@ function clubSvg(){
   let s = svgRect(0, 0, 160, 100, '#0b0614') + svgRect(0, 6, 160, 46, '#170a28');
   s += svgRect(0, 62, 160, 4, '#3a1d58') + svgRect(0, 66, 160, 5, '#2e1748') + svgRect(0, 71, 160, 29, '#211034');   // the floor, lit by the stage
   for (let x = 8; x < 160; x += 16) s += svgRect(x, 6, 1, 46, '#200f36');
+  // on the back wall, two Keith Haring dancers in neon tube, the way he drew on club walls: fat outlines, arms up,
+  // little lines round them to say they're moving. They dance whether anyone looks or not
+  const haring = (x, y, c, flip) => `<g fill="none" stroke="${c}" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round" opacity=".8" shape-rendering="geometricPrecision" transform="translate(${x} ${y}) scale(${flip ? -1 : 1} 1)">`
+    + `<circle cx="0" cy="-7" r="2.2"/><path d="M0,-4.8 L0,1.5 M0,-3.5 L-4,-7.5 M0,-3.5 L3.5,-6 L5,-9.5 M0,1.5 L-3,5.5 L-2,8 M0,1.5 L3,4 L5.5,3"/>`
+    + `<path d="M-6,-10 l-1.5,-1 M-6.5,-6.5 l-1.8,0 M6,-11 l1,-1.5 M7,-6 l1.6,-.4 M-4,9 l-1,1.2 M7,2 l1.5,.6"/></g>`;
+  s += haring(17, 16.5, '#ff5fa2', false) + haring(119, 17.5, '#7fe3ff', true);
   // the truss, its lamps, and their beams crossing over the stage
   s += svgRect(0, 0, 160, 4, '#241440') + svgRect(0, 4, 160, 1, '#3d2760');
   [[12, 2.6, '#ff5fa2'], [36, 1.4, '#6fe3ff'], [60, .5, '#ffd166'], [100, -.5, '#ffd166'], [124, -1.4, '#6fe3ff'], [148, -2.6, '#ff5fa2']].forEach(([x, dx, c], i) => {
@@ -9022,7 +9028,7 @@ function clubSvg(){
     s += svgRect(cx - 3, cy - 4, 3, 1, rim, .8) + svgRect(cx - 7, cy + 3, 3, 1, rim, .5);   // light catching a head and a shoulder
     if (i % 4 === 1) s += svgRect(cx + 5, cy - 9, 2, 12, body) + svgRect(cx + 4, cy - 12, 4, 2, '#52b788') + svgRect(cx + 5, cy - 12, 2, 1, '#8fe0b0');
   }
-  return svgScene('Club Jackpot: a huge dark hall, lights sweeping through the smoke, a long stage with three dancers on poles, a disco ball, dollar bills in the air and a packed crowd. On the left a dancer at the bar holds out a drink; on the right a man in a gold suit waves from a gold VIP door', s);
+  return svgScene('Club Jackpot: a huge dark hall, lights sweeping through the smoke, a long stage with three dancers on poles, a disco ball, dollar bills in the air and a packed crowd. Two neon dancers, Keith Haring style, on the back wall. On the left a dancer at the bar holds out a drink; on the right a man in a gold suit waves from a gold VIP door', s);
 }
 function clubMoment(ui){
   ui.title(words('club.title'));
