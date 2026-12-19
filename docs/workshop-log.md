@@ -2509,3 +2509,6 @@ The portal's beige waiting room (yours is 9,412, now serving 4) has a doorway no
 
 ## Round 360: Golconda over the office party
 The portal's office retirement party has a window now: a calm blue afternoon over brick buildings, and rows of penguins in ties hanging in the air, after Magritte's Golconda. Nobody at the party has noticed. One of them might be Doug.
+
+## Round 361: two more names in the credits
+After the testimonial: "Satisfied Customer | a woman with blue hair, who didn't ask." After "I'll get back to you" in the Trivia Room: "The Christmas Spirit | who got his answer by midnight."

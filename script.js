@@ -2345,6 +2345,8 @@ painter: The Painter | who only paints in Cubism
 sky: Sky | dead center, as requested
 corpse: Joy and Sky | the rest of you, from the neck down
 magpie: A magpie | on loan from Monet
+customer: Satisfied Customer | a woman with blue hair, who didn't ask
+trivia: The Christmas Spirit | who got his answer by midnight
 mirror: Your reflection | as the first contestant
 tie: One gold tie | as itself, every night for thirty years
 bells: The church bell choir | and the kid with two bells

@@ -1503,6 +1503,8 @@ function screenCredits(){
     .concat(S.corpse ? [words('credits.corpse')] : [])   // after The Exquisite Corpse
     .concat(S.seating != null ? [words('credits.sky')] : [])   // after The Seating Chart, where Sky got the middle and the halo
     .concat(S.angel ? [words('credits.magpie')] : [])   // after Five to Midnight, where Monet's magpie watched
+    .concat(S.customer ? [words('credits.customer')] : [])   // the Commercial Break's testimonial
+    .concat(S.backTo ? [words('credits.trivia')] : [])   // he said he'd get back to him, in the Trivia Room
     .concat(S.knot != null ? [words('credits.tie')] : []);   // after The Knot
   // the bloopers: tonight's mistakes, kept for the end of the roll
   const wrongSigns = S.warmup == null ? 0 : wordList('warmup.line').length - S.warmup;
