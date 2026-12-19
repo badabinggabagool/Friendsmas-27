@@ -2479,3 +2479,6 @@ For the third question ("Who are you without the show?") the curtain is gone. Th
 
 ## Round 350: the boy remembers
 If you answered "I'll get back to you" in the Trivia Room, the Finale's host brings it up before the last question: "You said you'd get back to me. It's nearly midnight." New save field S.backTo (in both S defaults), set on the Trivia Room's last question.
+
+## Round 351: the testimonial gets its organ
+When the Commercial cuts to the satisfied customer, a soap-opera organ plays under the King's voice: dun, dun, DUNNN, through the same little TV speaker. commercialSound().sting.
