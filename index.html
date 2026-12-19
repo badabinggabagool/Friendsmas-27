@@ -2373,11 +2373,39 @@ GAMES.tapestry = (t, ui) => {
 /* The Trivia Room's own picture, for when no "background" is given: a bare stage, one podium and
    one spotlight, with the Christmas Spirit behind the podium and Regis on the floor in front of
    it. The board over the stage shows a question mark, then a tick or a cross after each answer. */
-function triviaSvg(mark){
+/* For the last question ("deep"), the curtain is gone and the stage stands in a piazza out of
+   Giorgio de Chirico: a green evening sky going gold at the bottom, an arcade running away into the
+   distance, a red tower, a little train on the horizon, and shadows far too long. The boy's reaches
+   all the way to Regis. Somewhere off the edge, a statue nobody can see throws its shadow too. */
+function triviaPiazza(){
+  let s = '';
+  ['#173b37', '#1f4a44', '#2a5e52', '#3c7560', '#6a8f63', '#a9a05c', '#e3b24f'].forEach((c, i) => { s += svgRect(0, i * 7, 160, 7, c); });
+  s += svgRect(0, 44, 160, 4, '#3d2c1c') + svgRect(116, 41, 16, 3, '#140e0a') + svgRect(118, 39, 3, 2, '#140e0a');   // the far wall, and the train
+  s += `<g fill="#f3efe2" opacity=".75" shape-rendering="geometricPrecision"><circle cx="121" cy="37" r="1.4"/><circle cx="124" cy="35" r="1.8"/><circle cx="128" cy="34" r="1.4"/></g>`;
+  s += svgRect(138, 10, 9, 38, '#b8442e') + svgRect(137, 8, 11, 3, '#8f2f20') + svgRect(139, 6, 2, 2, '#8f2f20') + svgRect(142, 6, 2, 2, '#8f2f20') + svgRect(145, 6, 2, 2, '#8f2f20') + svgRect(146, 10, 1, 38, '#8f2f20');
+  s += svgRect(142, 2, 1, 4, '#140e0a') + `<polygon points="143,2 149,3.5 143,5" fill="#3f7d3a"/>`;   // a pennant, blowing the wrong way
+  // the plaza, and the arcade running away to the left
+  s += svgRect(0, 48, 160, 42, '#c8913f');
+  s += `<g shape-rendering="geometricPrecision"><polygon points="0,10 26,10 26,90 0,90" fill="#e9dcc0"/><polygon points="26,10 60,38 60,56 26,90" fill="#cdb68c"/>`;
+  [[30, 6, 26, 52], [38, 5, 20, 41], [45, 4, 15, 32], [51, 3, 11, 25], [56, 2, 8, 19]].forEach(([x, w, top, h]) => {
+    const lean = (x - 26) / 34 * 18;
+    s += `<path d="M${x},${top + lean * .3 + h} L${x},${top + lean * .3 + w} Q${x + w / 2},${top + lean * .3 - w * .3} ${x + w},${top + lean * .3 + w * .9} L${x + w},${top + lean * .3 + h * .92} Z" fill="#1a1410"/>`;
+  });
+  s += `<path d="M5,90 L5,34 Q12,24 19,34 L19,90 Z" fill="#1a1410"/></g>`;
+  // the shadows: the arcade's across the plaza, the boy's and the podium's all the way to Regis, and a statue's from nowhere
+  s += `<g fill="#3a2414" opacity=".85" shape-rendering="geometricPrecision"><polygon points="26,90 60,56 70,56 46,90"/>`
+    + `<polygon points="97,79 113,79 58,90 30,90"/>`
+    + `<path d="M160,64 L150,66 L148,70 L141,71 L138,76 L132,77 L131,82 L136,84 L140,90 L160,90 Z"/></g>`;
+  return s;
+}
+function triviaSvg(mark, deep){
   let s = svgRect(0, 0, 160, 100, '#0c0a1c');
+  if (deep) s += triviaPiazza();
+  else {
   // the curtain at the back, in folds
   for (let x = 0; x < 160; x += 8) s += svgRect(x, 0, 8, 70, x % 16 ? '#4a1630' : '#5c1d3a') + svgRect(x + 6, 0, 2, 70, '#3a1024');
   s += svgRect(0, 0, 160, 6, '#7a2a4a') + svgRect(0, 6, 160, 2, '#ffd166');
+  }
   // the board over the stage
   s += svgRect(62, 12, 36, 22, '#ffd166') + svgRect(64, 14, 32, 18, '#15123a');
   const ink = mark === 'right' ? '#52b788' : mark === 'wrong' ? '#e5546a' : '#a9bfe6';
@@ -2385,13 +2413,17 @@ function triviaSvg(mark){
   else if (mark === 'wrong') for (let i = 0; i < 12; i++) s += svgRect(74 + i, 17 + i, 2, 2, ink) + svgRect(85 - i, 17 + i, 2, 2, ink);
   else s += svgRect(76, 17, 8, 2, ink) + svgRect(82, 19, 2, 4, ink) + svgRect(79, 23, 4, 2, ink) + svgRect(79, 25, 2, 2, ink) + svgRect(79, 29, 2, 2, ink);
   // the stage floor
-  s += svgRect(0, 70, 160, 30, '#2a1a2e') + svgRect(0, 70, 160, 2, '#ffd166');
-  for (let x = 4; x < 160; x += 18) s += svgRect(x, 74, 10, 1, '#3a2840');
+  if (!deep){
+    s += svgRect(0, 70, 160, 30, '#2a1a2e') + svgRect(0, 70, 160, 2, '#ffd166');
+    for (let x = 4; x < 160; x += 18) s += svgRect(x, 74, 10, 1, '#3a2840');
+  }
   s += svgRect(0, 90, 160, 10, '#1b1222') + svgRect(0, 90, 160, 1, '#ffd166');   // the front edge of the stage, with its footlights
   for (let x = 6; x < 160; x += 12) s += svgRect(x, 87, 4, 3, '#ffd166') + svgRect(x + 1, 86, 2, 1, '#fff3c4');
   // the one spotlight, on the podium
-  s += `<g opacity=".18">${svgRect(98, 0, 14, 24, '#fffbe0') + svgRect(95, 24, 20, 24, '#fffbe0') + svgRect(92, 48, 26, 30, '#fffbe0')}</g>`;
-  s += svgRect(90, 76, 30, 4, 'rgba(255,251,224,.25)');
+  if (!deep){
+    s += `<g opacity=".18">${svgRect(98, 0, 14, 24, '#fffbe0') + svgRect(95, 24, 20, 24, '#fffbe0') + svgRect(92, 48, 26, 30, '#fffbe0')}</g>`;
+    s += svgRect(90, 76, 30, 4, 'rgba(255,251,224,.25)');
+  }
   // the Spirit behind the podium, with his cards
   s += svgSprite(99, 39, 1, SPIRIT, SPIRIT_PAL);
   s += svgRect(95, 58, 20, 3, '#ffd166') + svgRect(97, 61, 16, 16, '#3b2f7a') + svgRect(99, 63, 12, 12, '#4c3d99') + svgRect(97, 77, 16, 2, '#ffd166');
@@ -2399,20 +2431,24 @@ function triviaSvg(mark){
   s += svgRect(110, 55, 5, 3, '#f3efe2');   // the stack of cards
   // Regis on the floor in front, looking up at his own podium
   s += svgSprite(40, 50, 1, HOST, HOST_PAL);
-  return svgScene('A bare stage with a red curtain, one podium and one spotlight. A small boy in a glowing red coat stands behind the podium, and Regis stands on the floor in front of it', s);
+  return svgScene(deep ? 'The podium and the boy in the red coat now stand in an empty square at evening, like a de Chirico painting: green sky, a long arcade, a red tower, a small train far off, and long dark shadows reaching across to Regis'
+    : 'A bare stage with a red curtain, one podium and one spotlight. A small boy in a glowing red coat stands behind the podium, and Regis stands on the floor in front of it', s);
 }
 
 /* --- Trivia Room: the Christmas Spirit's quiz. A picture given in the room's "background" setting
    takes the place of the drawn stage. --- */
 GAMES.triviaroom = (t, ui) => {
+  // the last of several questions is asked somewhere stranger (see triviaPiazza)
+  const deep = () => t.questions.length > 1 && n === t.questions.length - 1;
   const paint = mark => ui.scene(t.background
     ? `<div class="roombox"><div class="roomwrap pixel bgframe"><img class="bgimg" src="${esc(t.background)}" alt=""></div></div>`
-    : `<div class="roombox"><div class="roomwrap pixel">${triviaSvg(mark)}</div></div>`);
+    : `<div class="roombox"><div class="roomwrap pixel">${triviaSvg(mark, deep())}</div></div>`);
+  let n = 0, said = 0, mark = '';
   paint('');
   const talk = SCRIPT.lines['triviaroom.talk'] ? wordList('triviaroom.talk') : [];   // the host and Regis, one tap at a time
-  let n = 0, said = 0;
   const ask = lead => {
     const q = t.questions[n];
+    if (deep() && !t.background) paint(mark);                 // the stage gives way, keeping the last answer's mark on the board
     sayIn($('#dialog'), lead, `<p class="q">${q.q}</p>`);
     ui.controls(`<div class="options">${q.options.map((o, i) =>
       `<button class="btn btn--alt" data-i="${i}"><span class="num">${i + 1}</span>${esc(o)}</button>`).join('')}</div>`);
@@ -2423,7 +2459,8 @@ GAMES.triviaroom = (t, ui) => {
     onKey = null;
     const q = t.questions[n];
     const result = i === q.answer ? q.right : q.wrong;          // a wrong answer costs no heart
-    if (!t.background) paint(i === q.answer ? 'right' : 'wrong');
+    mark = i === q.answer ? 'right' : 'wrong';
+    if (!t.background) paint(mark);
     n++;
     if (n < t.questions.length) return ask(result);
     ui.finish(result);

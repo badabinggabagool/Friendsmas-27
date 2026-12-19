@@ -2473,3 +2473,6 @@ Six more on-screen lines cut down: the warm-up joke, the King's jaguar line, the
 
 ## Round 348: the Trivia Room gets real questions
 The Trivia Room still had its placeholder note and one question about Santa. Now it's three, getting less easy. Santa's suit stays (the "wrong side of the podium" joke). Then: How many Friendsmases have you missed? Seven, the same seven the answering machine holds; a wrong guess gets "Don't worry. You'll hear about every one." Then: Who are you without the show? The right answer is "I'll get back to you," and the boy says "Good. Get back to me by midnight." dev/check.js's edit test now adds its extra question after the first one, so it still comes next.
+
+## Round 349: the last question, in a de Chirico square
+For the third question ("Who are you without the show?") the curtain is gone. The stage stands in an empty piazza out of Giorgio de Chirico: green evening sky going gold, an arcade running off into the distance, a red tower with its pennant, a little train smoking on the horizon, and shadows much too long. The boy's and the podium's reach all the way to Regis, and a statue nobody can see throws one in from the edge. The board keeps the tick or cross from the question before. triviaSvg(mark, deep) / triviaPiazza().
