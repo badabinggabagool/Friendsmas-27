@@ -606,7 +606,8 @@ route: The Pie Trail
 # under the last talk line.
 # Each question is a block: the question, its answers (a * marks the right one), then what is
 # said after a right or a wrong answer. Add more blocks and they are asked in order.
-# All of these words are placeholders for now.
+# Three questions, getting less easy: Santa, then the Friendsmases he's missed (seven, the same seven
+# as the answering machine's messages), then one nobody gets right first time.
 kind: Trivia
 title: Trivia Room
 story: The pixels snap back into a stage. One podium, one spotlight. Behind it, a small boy in a glowing red coat, holding cards.
@@ -614,7 +615,7 @@ more: ...
 talk: spirit: Welcome, welcome! Tonight's contestant is a man who has asked a lot of questions.
 talk: regis: Who are you? That's my podium.
 talk: regis.thinks: A kid in a red coat. Why does he look familiar?
-talk: spirit: Not tonight. Tonight, you answer. One question, then you can go.
+talk: spirit: Not tonight. Tonight, you answer. Three questions, then you can go.
 question: What color is Santa's suit?
 option: Green
 option: *Red
@@ -622,6 +623,20 @@ option: Blue
 option: Purple
 right: spirit: Red! Correct! Not bad, for someone on the wrong side of the podium.
 wrong: spirit: Ooh, so close. It's red. I thought a game show host would know that.
+question: How many Friendsmases have you missed?
+option: None
+option: One
+option: *Seven
+option: What's Friendsmas?
+right: spirit: Seven. So you do keep count.
+wrong: spirit: Seven. Don't worry. You'll hear about every one.
+question: Who are you without the show?
+option: Regis
+option: A guy in a tie
+option: Next question
+option: *I'll get back to you
+right: spirit: Good. Get back to me by midnight.
+wrong: spirit: Wrong. Nobody gets that one first try.
 outro: The spotlight clicks off, and the stage folds away behind you.
 
 [commercial]

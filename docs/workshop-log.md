@@ -2470,3 +2470,6 @@ Out on the far pond behind the snowman, a few tiny skaters now, the way Bruegel 
 
 ## Round 347: trims
 Six more on-screen lines cut down: the warm-up joke, the King's jaguar line, the Big Board, the portal room and the Playroom openings, and Monty's sign-off in the living room.
+
+## Round 348: the Trivia Room gets real questions
+The Trivia Room still had its placeholder note and one question about Santa. Now it's three, getting less easy. Santa's suit stays (the "wrong side of the podium" joke). Then: How many Friendsmases have you missed? Seven, the same seven the answering machine holds; a wrong guess gets "Don't worry. You'll hear about every one." Then: Who are you without the show? The right answer is "I'll get back to you," and the boy says "Good. Get back to me by midnight." dev/check.js's edit test now adds its extra question after the first one, so it still comes next.

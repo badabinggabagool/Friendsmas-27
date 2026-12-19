@@ -670,8 +670,8 @@ async function checkEdit(browser){
   const opts = find('triviaroom', 'option').slice(0, 4), was = opts.findIndex(i => value(i).startsWith('*')), now = (was + 1) % opts.length;
   lines[opts[was]] = 'option: ' + value(opts[was]).slice(1); lines[opts[now]] = 'option: *' + value(opts[now]);   // move the star
   const win = value(find('triviaroom', 'right')[0]).replace(/^[a-z]+(\.[a-z]+)?:\s*/, '');   // the words, without who says them
-  const wrong = find('triviaroom', 'wrong');                               // add a second question
-  lines[wrong[wrong.length - 1]] += '\nquestion: What falls in winter?\noption: Leaves\noption: *Snow\nright: "Snow. Obviously."\nwrong: "Snow, friend."';
+  const wrong = find('triviaroom', 'wrong');                               // add a question, right after the first one
+  lines[wrong[0]] += '\nquestion: What falls in winter?\noption: Leaves\noption: *Snow\nright: "Snow. Obviously."\nwrong: "Snow, friend."';
   const [wi] = find('shed', 'window'); lines[wi] = '';                     // delete a line
   const [ci] = find('shed', 'crate.again'), crate = value(ci); lines[ci] = 'crate.again:    ' + crate + '   ';   // sloppy spacing
   const scene = lines.findIndex(l => l.trim() === '[rooftop.scene]');      // capitals, and a new first line
