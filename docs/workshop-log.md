@@ -2364,3 +2364,6 @@ The Speech was always an erasure poem, so once it's read the cue card now turns 
 
 ## Round 312: The First Friendsmas, in Matisse red
 Regis's first apartment was a flat purple box. Now it's painted after Matisse's Harmony in Red: one red for the whole wall, the same blue vine and flower basket running all over it, an ochre floor, and taped up (not framed, he's twenty) a poster of Matisse's Dance: five orange figures holding hands in a ring on a green hill. Below it, seven friends go round the chairs. chairsDance() in index.html.
+
+## Round 313: Five to Midnight, in Monet's snow
+The front yard was one flat pale blue. Now the snow is painted the way Monet painted it in The Magpie: hundreds of broken strokes of lilac, blue, cream and pink, gold where their window's light falls, and every hollow violet: the angel, the footprints, the window's cross. Monet's magpie sits in the corner, black and white with a long blue-green tail, watching him.

@@ -2063,8 +2063,8 @@ keys: Hold Sweep (or Space) to raise your arms. Let go to bring them down.
 more: Again.
 done: You stand up. A snow angel in their yard, wings wide. You leave it there.
 # What the picture shows, for screen readers: Regis in the snow, then only the angel.
-picture: From above: Regis in a purple suit lying on his back in the snow, in the square of light from a window
-picture.done: From above: a snow angel pressed into the yard, wings wide, in the window's light
+picture: From above, painted like Monet's snow, in broken strokes of lilac, blue and gold: Regis in a purple suit lying on his back in the snow, in the square of light from a window, and a magpie in the corner watching
+picture.done: From above: a violet snow angel pressed into the yard, wings wide, in the window's light, and the magpie still watching
 
 [frost]
 # After The Finale, before the ending: outside the friends' house in the snow, with their window
