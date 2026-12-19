@@ -2485,3 +2485,6 @@ When the Commercial cuts to the satisfied customer, a soap-opera organ plays und
 
 ## Round 352: Las Meninas at the back of the Finale
 The Finale's back wall now has Velázquez's two quiet tricks. An open door with warm light and a stair beyond, someone paused on the step holding the curtain back, looking in. And a small dark mirror holding two faint figures, whoever's watching all this. It sets up the door that opens at midnight without saying so.
+
+## Round 353: the code guide catches up again
+docs/code-guide.md now mentions this afternoon's additions: the Trivia Room's three questions, de Chirico piazza and S.backTo, the Lichtenstein testimonial and its organ, the Paik wall, the pond's crack star, the Bruegel skaters and the Las Meninas door.
