@@ -30,7 +30,7 @@
 #  If the game ever shows something like [shed.window], that line is missing
 #  here, or its name is spelled differently.
 #
-#  Sections: voices (who can talk), then in play order: title, room, items,
+#  Sections: voices (who can talk), then in play order: title, room, diamonds, items,
 #  previously, void, snowman, pond, snowfort, shed, alley, bin, backroom,
 #  club, companions, truck, jungle, jaguar, lake, portal, places, kitchen,
 #  cave, roof, waiting, party, laundro, rooftop, rooftop.scene,
@@ -99,6 +99,62 @@ sound.off: Sound off
 clock: The night so far: {time}
 # What the clock says at the friends' table.
 midnight: midnight
+
+[diamonds]
+# Ten times, the night forks: one room ends by offering three rooms, the couch
+# picks one to remember, and all three lead to the same next room. All ten
+# forks are wired. Each prompt is the one line over the choice; each label is
+# an honest preview of one of the three rooms, no ending given away.
+# After the Snowman Bouncer, three ways through the snow to Chicago:
+snowman.prompt: Which way through the snow?
+pond: The frozen pond
+snowfort: A snow fort
+shed: Your own shed
+# After the Trivia Room, where the remembering starts:
+triviaroom.prompt: Where do we start, then?
+commercial: A word from our sponsor
+mobile: Age one: over the crib
+name: Age five: a gift tag
+# After the Snowflake at seven, which Christmas next:
+flake.prompt: Which Christmas, then?
+star: Age eight: the top of the tree
+survey: Age nine: the carpet, Saturday night
+card: Age ten: crayons, for the class party
+# After the Bell Choir at twelve:
+bells.prompt: And after twelve?
+paperroute: Age thirteen: dawn, five porches
+lawn: Age fourteen: July, a mower
+antenna: Age fifteen: rabbit ears, Saturday night
+# After the Countdown at sixteen, on the way to the first Friendsmas:
+mixtape.prompt: Which night do you keep?
+prom: Age seventeen: the DJ booth
+drive: Age eighteen: a borrowed car, past midnight
+warmup: Age nineteen: holding the signs
+# After the first Friendsmas, the night before the first show:
+chairs.prompt: And the night before?
+knot: Age twenty-one: a gold tie, in a box
+rehearsal: Age twenty-two: a bathroom mirror
+cuecards: Five minutes to air: basement stairs
+# After the first dance, married life:
+dance.prompt: Married life. Pick a room.
+couch: Third floor, no elevator
+faucet: Night kitchen, a drip
+birthday: Twenty-nine: a dark house
+# After the exquisite corpse, the signing years:
+corpse.prompt: Fame, then. Which floor?
+contract: Thirty-one: the top floor
+elevator: Going down: four stops
+deadair: Live: a dark teleprompter
+# After show five hundred, counting to a thousand:
+blizzard.prompt: Count them how?
+themesong: Show 501: through the wall
+signing: A mall table, a line out the door
+hundred: Shows 900 to 999
+# After the rerun, home that night:
+rerun.prompt: Home that night. Which light?
+machine: A red light, blinking
+darkroom: A red light, a bathroom
+still: Four in the morning: a kitchen table
 
 [items]
 # Things you can carry. The name shows in the bag at the top of the screen,
