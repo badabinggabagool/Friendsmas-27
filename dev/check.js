@@ -12,8 +12,13 @@
            After a planned wording change, read the differences, then run again with --accept.
    play    Three full games from the title screen to the ending, on a phone, a laptop and a tablet,
            each through a different way out of the Chicago alley and a different way out of the
-           jungle, checking that no room makes the page scroll sideways. Each room is played by its type's entry in PLAYERS below, so a new
+           jungle, and each picking a different room at every one of the ten diamonds, so the three
+           games play all thirty middle rooms between them. Checks that no room makes the page
+           scroll sideways. Each room is played by its type's entry in PLAYERS below, so a new
            kind of room needs one.
+   diamonds  Each of the ten diamonds from its anchor: the choice of three rooms, picking the game up
+           after a reload mid-choice (back at the anchor) and mid-middle (at the middle), then on
+           to the converge room with the pick remembered.
    order   The running order: Start, with no names to type, opens on the recap, then The Void, then
            the first room, each room flowing straight into the next with no turns or pass screens;
            the last room leads into The Finale, then the ending. The room select lists the main
@@ -347,7 +352,8 @@ const PLAYERS = {
     const p = g.page;
     await p.evaluate(() => window.askDebug.press());   // too soon: she is still turned to the sunset
     for (let round = 0; round < 3; round++){
-      await p.waitForTimeout(1300);                    // past the lockout, and into the next ask
+      await p.waitForFunction(r => window.askDebug.state.phase === 'play' && window.askDebug.state.round === r, round, { timeout: 6000 });   // her reply plays out before the next ask
+      await p.waitForTimeout(400);                     // past the short lock after a too-soon press
       await p.evaluate(() => { window.askDebug.warp(); window.askDebug.press(); });
     }
     await p.waitForSelector('#next', { timeout: 3000 });
@@ -450,7 +456,7 @@ const PLAYERS = {
   async crayon(g){                                 // The Card: pick a crayon, draw a line with Shift and the arrows, then fold it
     const p = g.page;
     await p.keyboard.press('1');
-    for (let i = 0; i < 14; i++) await p.keyboard.press('Shift+ArrowRight');
+    for (const k of ['ArrowRight', 'ArrowDown']) for (let i = 0; i < 7; i++) await p.keyboard.press('Shift+' + k);   // fourteen squares: Fold wakes at twelve
     await p.click('#cardfold');
   },
   async shadows(g){                                // The Shadow Show: make each animal the toys ask for, then wait for the sleigh and the lights
@@ -513,6 +519,16 @@ const PLAYERS = {
     await p.click('[data-hot=screen]');
     for (const id of await p.evaluate(() => RERUN.diffs.map(d => d.id))) await p.click(`[data-hot=${id}]`);
     await p.click('#rmore'); await p.click('.choices [data-k=first]');
+  },
+  async themesong(g){                             // The Theme Song: let the band play it big, then conduct it plainly, one note as each block reaches the ring
+    const p = g.page;
+    await p.click('#tsgo');
+    await p.waitForSelector('#tsagain', { timeout: 9000 }); await p.click('#tsagain');
+    for (let n = 0; n < 9; n++){
+      await p.waitForFunction(() => { const s = themesongDebug.state; return s.phase !== 'plain' || performance.now() - s.t0 > THEME.travel - THEME.window + 80; }, null, { timeout: 9000 });
+      await p.evaluate(() => themesongDebug.tap());
+    }
+    await p.waitForSelector('#next', { timeout: 6000 });
   },
   async truck(g){ await g.page.click('#truckwait'); },
   async rescue(g){                                  // Both Hands: reach, one one-handed pull, let go, then pull them up
@@ -626,20 +642,33 @@ const PLAYERS = {
     for (let i = 0; i < 3 && !(await p.$('#next')); i++){ const b = await p.$('.giftbtn[data-i]'); if (b) await b.click(); await p.waitForTimeout(60); }
   }
 };
+/* A full game follows the path the game itself takes: ten times it leaves an anchor room for a
+   choice of three middle rooms (the diamonds), plays the one picked, and lands on the converge
+   room. Each of the three runs picks a different middle in every diamond (run.pick), so between
+   them they play all thirty middles. The phone picks by number key, the others by tapping. */
 async function checkPlay(browser){
   for (const run of [
-    { name: 'phone', viewport: { width: 390, height: 760 }, branch: 'bin', jungle: 'run', route: 2, right: true, self: 2 },
-    { name: 'laptop', viewport: { width: 1280, height: 720 }, branch: 'door', jungle: 'pet', route: 1, right: false, self: 1 },
-    { name: 'tablet', viewport: { width: 820, height: 1180 }, branch: 'club', club: 'drink', jungle: 'leave', route: 0, right: true, self: 3 }]){
+    { name: 'phone', viewport: { width: 390, height: 760 }, branch: 'bin', jungle: 'run', route: 2, right: true, self: 2, pick: 0 },
+    { name: 'laptop', viewport: { width: 1280, height: 720 }, branch: 'door', jungle: 'pet', route: 1, right: false, self: 1, pick: 1 },
+    { name: 'tablet', viewport: { width: 820, height: 1180 }, branch: 'club', club: 'drink', jungle: 'leave', route: 0, right: true, self: 3, pick: 2 }]){
     const g = await open(browser, { viewport: run.viewport, random: 0.5 }), p = g.page;
     run.portals = 0;
     const rooms = await p.evaluate(() => ROOMS.map(t => ({ id: t.id, type: t.type, answers: t.questions.map(q => q.answer) })));
+    const diamonds = await p.evaluate(() => DIAMONDS.map(d => ({ anchor: d.anchor, middles: d.middles, converge: d.converge, prompt: d.prompt, labels: d.labels })));
+    const byId = Object.fromEntries(rooms.map(t => [t.id, t]));
+    const want = [];                                  // the rooms this run should play, in order
+    for (let i = 0; i < rooms.length; i++){
+      const id = rooms[i].id, mid = diamonds.find(d => d.middles.includes(id));
+      if (mid && mid.middles[run.pick] !== id) continue;
+      want.push(id);
+    }
     let stuck = '', at = '';
-    const wide = [], wiped = [];
+    const wide = [], wiped = [], played = [], choices = [];
     try {
       await p.click('button[type=submit]');
-      for (const t of rooms){
-        at = t.id;
+      for (let n = 0; n < rooms.length + 5 && await g.phase() === 'play'; n++){
+        const id = await p.evaluate(() => ROOMS[S.room].id), t = byId[id];
+        at = id; played.push(id);
         if (!PLAYERS[t.type]){ stuck = `no player for room type "${t.type}" (${t.id}): add one to PLAYERS in dev/check.js`; break; }
         const here = await p.evaluate(() => S.room);
         await PLAYERS[t.type](g, t, run);
@@ -648,22 +677,89 @@ async function checkPlay(browser){
         if (!moved){
           await p.waitForSelector('#next');
           // once a room has ended, tapping its picture or pressing a number key mustn't wipe out how it ended
-          const end = await p.evaluate(() => $('#dialog').textContent), hots = await p.evaluate(() => [...document.querySelectorAll('[data-hot]')].map(b => b.dataset.hot));
-          for (const id of hots){ await p.click(`[data-hot=${id}]`); if (await p.evaluate(() => $('#dialog').textContent) !== end){ wiped.push(`${t.id} (${id})`); break; } }
+          const end = await p.evaluate(() => $('#dialog').textContent), hots = await p.evaluate(() => [...document.querySelectorAll('[data-hot]')].filter(b => !b.closest('[hidden]')).map(b => b.dataset.hot));   // a room may hide its spots once it ends
+          for (const h of hots){ await p.click(`[data-hot=${h}]`); if (await p.evaluate(() => $('#dialog').textContent) !== end){ wiped.push(`${t.id} (${h})`); break; } }
           const end2 = await p.evaluate(() => $('#dialog').textContent + '|' + S.room);
           for (const k of ['1', '2', '3']){ await p.keyboard.press(k); if (await p.evaluate(() => $('#dialog').textContent + '|' + S.room) !== end2){ wiped.push(`${t.id} (key ${k})`); break; } }
           await p.click('#next');
+        }
+        if (here === rooms.length - 1) break;           // the last room knocks, and the ending opens on its own after the knocks
+        const d = diamonds.find(x => x.anchor === id);
+        if (d && await g.phase() === 'play' && await p.evaluate(was => S.room === was, here)){   // leaving an anchor: the choice of three middles
+          await p.waitForSelector('.choices--diamond .btn');
+          const shown = await p.evaluate(() => ({ say: $('#dialog').textContent.replace(/\s+/g, ' ').trim(), buttons: [...document.querySelectorAll('.choices--diamond .btn')].map(b => ({ k: b.dataset.k, text: b.textContent.replace(/\s+/g, ' ').trim() })) }));
+          const norm = x => String(x).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+          const right = shown.buttons.length === 3 && shown.buttons.every((b, i) => b.k === d.middles[i] && b.text === `${i + 1}${norm(d.labels[i])}`) && shown.say.includes(norm(d.prompt).slice(0, 40));
+          choices.push({ anchor: id, right, shown });
+          const pick = d.middles[run.pick];
+          if (run.name === 'phone') await p.keyboard.press(String(run.pick + 1)); else await p.click(`.choices--diamond [data-k="${pick}"]`);
+          await p.waitForTimeout(80);
+          const got = await p.evaluate(a => [ROOMS[S.room].id, (S.diamonds || {})[a]], id);
+          if (got[0] !== pick || got[1] !== pick){ stuck = `the choice after ${id} went to ${got[0]} (remembered as ${got[1]}), not ${pick}`; break; }
         }
       }
     } catch (e) { stuck = `stopped during ${at}: ${e.message.split('\n')[0]}`; }
     await p.waitForTimeout(1600);   // the last button knocks on the door, and the ending opens after the knocks
     const phase = await g.phase();
-    expect('play', `${run.name}: a full game reaches the ending (${rooms.length} rooms)`, !stuck && phase === 'win', stuck || 'ended in phase ' + phase);
+    expect('play', `${run.name}: a full game reaches the ending (${played.length} rooms played)`, !stuck && phase === 'win', stuck || 'ended in phase ' + phase);
+    expect('play', `${run.name}: it plays the ${want.length} rooms of its path, in order, through ten diamonds`, JSON.stringify(played) === JSON.stringify(want),
+      'played: ' + played.join(' ') + '\nwanted: ' + want.join(' '));
+    expect('play', `${run.name}: each diamond offers its three rooms, in order, with the couch's prompt`, choices.length === diamonds.length && choices.every(c => c.right),
+      JSON.stringify(choices.filter(c => !c.right)) + (choices.length !== diamonds.length ? ` (${choices.length} choices seen)` : ''));
     expect('play', `${run.name}: no room makes the page scroll sideways`, !wide.length, 'too wide during: ' + wide.join(', '));
     expect('play', `${run.name}: a tap on the picture or a number key after a room ends leaves its ending in place`, !wiped.length, 'wiped in: ' + wiped.join(', '));
     expect('play', `${run.name}: no errors or warnings on the way`, !g.problems.length, g.problems.join('\n'));
     await g.ctx.close();
   }
+}
+
+/* ---------------------------------------------------------------- diamonds */
+/* Each diamond, from a fresh game placed at its anchor: the anchor ends on the choice, a reload
+   there picks the game up at the anchor again (nothing is saved mid-choice), the choice by key
+   starts the middle, a reload in the middle picks up at the middle, and leaving the middle lands
+   on the converge room, remembering the pick. */
+async function checkDiamonds(browser){
+  const g = await open(browser, { random: 0.5 }), p = g.page;
+  const diamonds = await p.evaluate(() => DIAMONDS.map(d => ({ anchor: d.anchor, middles: d.middles, converge: d.converge })));
+  const rooms = await p.evaluate(() => ROOMS.map(t => ({ id: t.id, type: t.type, answers: t.questions.map(q => q.answer) })));
+  const byId = Object.fromEntries(rooms.map(t => [t.id, t]));
+  const run = { branch: 'door', jungle: 'run', route: 0, right: true, self: 1, portals: 0 };
+  const placeAt = id => p.evaluate(id => { newRun(); S.room = roomIndex(id); show(); }, id);
+  const title = id => p.evaluate(id => words('title.resume', { room: ROOMS[roomIndex(id)].title }), id);
+  const finishRoom = async id => {
+    const was = await p.evaluate(() => S.room);
+    await PLAYERS[byId[id].type](g, byId[id], run);
+    if (await p.evaluate(w => S.phase === 'play' && S.room === w, was)){ await p.waitForSelector('#next'); await p.click('#next'); }
+    await p.waitForTimeout(80);
+  };
+  for (const [i, d] of diamonds.entries()){
+    const pick = d.middles[i % 3], bad = [];
+    try {
+      await placeAt(d.anchor); await p.waitForTimeout(100);
+      await finishRoom(d.anchor);
+      if (!(await p.$('.choices--diamond'))) bad.push('no choice after the anchor');
+      await p.reload(); await p.waitForTimeout(300);
+      const r1 = await g.txt('#resume');
+      if (r1 !== await title(d.anchor)) bad.push(`mid-choice the title offers "${r1}"`);
+      await p.click('#resume'); await p.waitForTimeout(100);
+      if (await p.evaluate(() => ROOMS[S.room].id) !== d.anchor) bad.push('picking up mid-choice did not land on the anchor');
+      await finishRoom(d.anchor);
+      await p.keyboard.press(String(i % 3 + 1)); await p.waitForTimeout(150);
+      if (await p.evaluate(() => ROOMS[S.room].id) !== pick) bad.push(`key ${i % 3 + 1} did not start ${pick}`);
+      await p.reload(); await p.waitForTimeout(300);
+      const r2 = await g.txt('#resume');
+      if (r2 !== await title(pick)) bad.push(`mid-middle the title offers "${r2}"`);
+      await p.click('#resume'); await p.waitForTimeout(100);
+      if (await p.evaluate(() => ROOMS[S.room].id) !== pick) bad.push('picking up mid-middle did not land on the middle');
+      await finishRoom(pick);
+      const [now, kept] = await p.evaluate(a => [ROOMS[S.room].id, (S.diamonds || {})[a]], d.anchor);
+      if (now !== d.converge) bad.push(`leaving ${pick} went to ${now}, not ${d.converge}`);
+      if (kept !== pick) bad.push(`the pick was remembered as ${kept}`);
+    } catch (e) { bad.push('stopped: ' + e.message.split('\n')[0]); }
+    expect('diamonds', `${d.anchor}: the choice, a pick-up mid-choice and mid-${pick}, then on to ${d.converge}`, !bad.length, bad.join('; '));
+  }
+  expect('diamonds', 'no errors or warnings', !g.problems.length, g.problems.join('\n'));
+  await g.ctx.close();
 }
 
 /* ---------------------------------------------------------------- order */
@@ -1158,7 +1254,7 @@ async function checkMap(){
 (async () => {
   if (!fs.existsSync(GAME)){ console.error('No game at ' + GAME); process.exit(2); }
   const browser = await playwright().chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
-  const ALL = { script: checkScript, text: checkText, play: checkPlay, order: checkOrder, rooms: checkRooms, edit: checkEdit, castle: checkCastle, fling: checkFling, jungle: checkJungle, mmo: checkMmo, map: checkMap };
+  const ALL = { script: checkScript, text: checkText, play: checkPlay, diamonds: checkDiamonds, order: checkOrder, rooms: checkRooms, edit: checkEdit, castle: checkCastle, fling: checkFling, jungle: checkJungle, mmo: checkMmo, map: checkMap };
   const run = Object.keys(ALL).filter(k => !ONLY.length || ONLY.includes(k));
   const t0 = Date.now();
   await Promise.all(run.map(k => ALL[k](browser).catch(e => expect(k, 'ran to the end', false, e.stack || e.message))));

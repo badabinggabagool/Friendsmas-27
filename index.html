@@ -1780,7 +1780,7 @@ function screenCredits(){
   const peeks = (S.peeked || []).length;
   const bellNotes = BELLS.tune.filter(n => n[2]).length;   // his notes in The Bell Choir, for its credit below
   const cast = wordList('credits.cast')
-    .concat({ win: [words('credits.fort.win')], lose: [words('credits.fort.lose')] }[S.snowfort] || [words('credits.fort')])   // the fort snowmen, by how the Snow Fort ended
+    .concat({ win: [words('credits.fort.win')], lose: [words('credits.fort.lose')] }[S.snowfort] || ((S.diamonds || {}).snowman && S.diamonds.snowman !== 'snowfort' ? [] : [words('credits.fort')]))   // the fort snowmen, by how the Snow Fort ended; not thanked when the snow took him another way
     .concat(S.visited.includes('cave') ? words('credits.yeti.met') : words('credits.yeti.stranger'))
     .concat(S.goose ? words('credits.goose.bit') : words('credits.goose.slept'))
     .concat({ cat: [words('credits.cat')], pigeon: [words('credits.pigeon')] }[S.buddy] || [])
@@ -12520,15 +12520,16 @@ GAMES.diff = (t, ui) => {
     $('#rmore').onclick = () => {
       // both tapes pop out, and there's room in his pocket for one: S.tape, for the ending
       // the wall: tap it and one of the shows in between comes up, a line each, then back to the choice
-      const wall = wordList('rerun.wall'); let shown = 0;
+      const wall = wordList('rerun.wall'); let shown = 0, kept = false;
       drawScene(ui, rerunWall(), [{ id: 'wall', label: words('rerun.wall.label'), l: 0, t: 0, w: 100, h: 72 }], () => {
+        if (kept) return;   // once a tape is in his pocket, the wall leaves how the room ended alone
         if (snd) snd.wall();
         ui.say(wall[shown++ % wall.length] + ' ' + words('rerun.choose'));
       });
       ui.say(words('rerun.end') + ' ' + words('rerun.choose'));
       if (snd) snd.end();
       choiceButtons(ui, [{ k: 'first', label: words('rerun.keep.first') }, { k: 'last', label: words('rerun.keep.last') }], k => {
-        S.tape = k;
+        S.tape = k; kept = true;
         if (snd) snd.pocket();
         const keep = cleanup; cleanup = null; ui.finish(words('rerun.kept.' + k)); cleanup = keep;   // let the click land
       }, 'choices--two');
