@@ -558,6 +558,9 @@ input::placeholder{color:#7482b8}
 .switch.is-on .switch__lamp{background:var(--gold, #ffd166);box-shadow:0 0 6px #ffd166}
 .choices .btn{font-family:var(--font-body);font-size:1.05rem;line-height:1.25;min-height:2.6rem;min-width:0;padding:.5rem .8rem;overflow-wrap:anywhere}
 @media (max-width:600px){.choices .btn{padding:.5rem .45rem;gap:.4rem}.choices--three .btn--alt{flex-direction:column;align-items:flex-start;gap:.35rem}.choices .num{padding:.1rem .3rem}}
+/* a diamond's three ways on: big enough to shout at from the couch, stacked on a phone */
+.choices--diamond .btn{font-size:1.35rem;line-height:1.2;min-height:4.5rem;padding:.8rem 1rem}
+@media (max-width:600px){.choices--diamond{grid-template-columns:minmax(0,1fr)}.choices--diamond .btn--alt{flex-direction:row;align-items:center}}
 
 /* boxes */
 .boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;width:100%;max-width:30rem;align-items:end}
@@ -816,7 +819,7 @@ span.mmo__slot{cursor:default}
 #  If the game ever shows something like [shed.window], that line is missing
 #  here, or its name is spelled differently.
 #
-#  Sections: voices (who can talk), then in play order: title, room, items,
+#  Sections: voices (who can talk), then in play order: title, room, diamonds, items,
 #  previously, void, snowman, pond, snowfort, shed, alley, bin, backroom,
 #  club, companions, truck, jungle, jaguar, lake, portal, places, kitchen,
 #  cave, roof, waiting, party, laundro, rooftop, rooftop.scene,
@@ -885,6 +888,62 @@ sound.off: Sound off
 clock: The night so far: {time}
 # What the clock says at the friends' table.
 midnight: midnight
+
+[diamonds]
+# Ten times, the night forks: one room ends by offering three rooms, the couch
+# picks one to remember, and all three lead to the same next room. All ten
+# forks are wired. Each prompt is the one line over the choice; each label is
+# an honest preview of one of the three rooms, no ending given away.
+# After the Snowman Bouncer, three ways through the snow to Chicago:
+snowman.prompt: Which way through the snow?
+pond: The frozen pond
+snowfort: A snow fort
+shed: Your own shed
+# After the Trivia Room, where the remembering starts:
+triviaroom.prompt: Where do we start, then?
+commercial: A word from our sponsor
+mobile: Age one: over the crib
+name: Age five: a gift tag
+# After the Snowflake at seven, which Christmas next:
+flake.prompt: Which Christmas, then?
+star: Age eight: the top of the tree
+survey: Age nine: the carpet, Saturday night
+card: Age ten: crayons, for the class party
+# After the Bell Choir at twelve:
+bells.prompt: And after twelve?
+paperroute: Age thirteen: dawn, five porches
+lawn: Age fourteen: July, a mower
+antenna: Age fifteen: rabbit ears, Saturday night
+# After the Countdown at sixteen, on the way to the first Friendsmas:
+mixtape.prompt: Which night do you keep?
+prom: Age seventeen: the DJ booth
+drive: Age eighteen: a borrowed car, past midnight
+warmup: Age nineteen: holding the signs
+# After the first Friendsmas, the night before the first show:
+chairs.prompt: And the night before?
+knot: Age twenty-one: a gold tie, in a box
+rehearsal: Age twenty-two: a bathroom mirror
+cuecards: Five minutes to air: basement stairs
+# After the first dance, married life:
+dance.prompt: Married life. Pick a room.
+couch: Third floor, no elevator
+faucet: Night kitchen, a drip
+birthday: Twenty-nine: a dark house
+# After the exquisite corpse, the signing years:
+corpse.prompt: Fame, then. Which floor?
+contract: Thirty-one: the top floor
+elevator: Going down: four stops
+deadair: Live: a dark teleprompter
+# After show five hundred, counting to a thousand:
+blizzard.prompt: Count them how?
+themesong: Show 501: through the wall
+signing: A mall table, a line out the door
+hundred: Shows 900 to 999
+# After the rerun, home that night:
+rerun.prompt: Home that night. Which light?
+machine: A red light, blinking
+darkroom: A red light, a bathroom
+still: Four in the morning: a kitchen table
 
 [items]
 # Things you can carry. The name shows in the bag at the top of the screen,
@@ -4234,6 +4293,48 @@ ROOMS.forEach(t => Object.assign(t, roomWords(t.id)));
 const TEST_ROOMS = [];
 TEST_ROOMS.forEach(t => Object.assign(t, roomWords(t.id)));
 
+/* Diamonds: five rooms in a row become anchor, three middles, converge. Leaving the anchor in
+   normal play, the couch picks one middle to remember; leaving any middle lands on the converge,
+   so a run plays three of the five and every room is still there next run. The prompt and the
+   three honest previews are words in the script's [diamonds], read here by name so the script
+   check can see them. Debug stays linear: the room select tours all the rooms in order.
+   docs/diamond-map.md has the whole map; all ten are wired. */
+const DIAMONDS = [
+  { anchor: 'snowman',    middles: ['pond', 'snowfort', 'shed'],       converge: 'alley',
+    prompt: words('diamonds.snowman.prompt'),
+    labels: [words('diamonds.pond'), words('diamonds.snowfort'), words('diamonds.shed')] },
+  { anchor: 'triviaroom', middles: ['commercial', 'mobile', 'name'],   converge: 'playroom',
+    prompt: words('diamonds.triviaroom.prompt'),
+    labels: [words('diamonds.commercial'), words('diamonds.mobile'), words('diamonds.name')] },
+  { anchor: 'flake',      middles: ['star', 'survey', 'card'],         converge: 'shadows',
+    prompt: words('diamonds.flake.prompt'),
+    labels: [words('diamonds.star'), words('diamonds.survey'), words('diamonds.card')] },
+  { anchor: 'bells',      middles: ['paperroute', 'lawn', 'antenna'],  converge: 'mmo',
+    prompt: words('diamonds.bells.prompt'),
+    labels: [words('diamonds.paperroute'), words('diamonds.lawn'), words('diamonds.antenna')] },
+  { anchor: 'mixtape',    middles: ['prom', 'drive', 'warmup'],        converge: 'chairs',
+    prompt: words('diamonds.mixtape.prompt'),
+    labels: [words('diamonds.prom'), words('diamonds.drive'), words('diamonds.warmup')] },
+  { anchor: 'chairs',     middles: ['knot', 'rehearsal', 'cuecards'],  converge: 'pilot',
+    prompt: words('diamonds.chairs.prompt'),
+    labels: [words('diamonds.knot'), words('diamonds.rehearsal'), words('diamonds.cuecards')] },
+  { anchor: 'dance',      middles: ['couch', 'faucet', 'birthday'],    converge: 'seating',
+    prompt: words('diamonds.dance.prompt'),
+    labels: [words('diamonds.couch'), words('diamonds.faucet'), words('diamonds.birthday')] },
+  { anchor: 'corpse',     middles: ['contract', 'elevator', 'deadair'], converge: 'blizzard',
+    prompt: words('diamonds.corpse.prompt'),
+    labels: [words('diamonds.contract'), words('diamonds.elevator'), words('diamonds.deadair')] },
+  { anchor: 'blizzard',   middles: ['themesong', 'signing', 'hundred'], converge: 'bigboard',
+    prompt: words('diamonds.blizzard.prompt'),
+    labels: [words('diamonds.themesong'), words('diamonds.signing'), words('diamonds.hundred')] },
+  { anchor: 'rerun',      middles: ['machine', 'darkroom', 'still'],   converge: 'goodroom',
+    prompt: words('diamonds.rerun.prompt'),
+    labels: [words('diamonds.machine'), words('diamonds.darkroom'), words('diamonds.still')] }
+];
+const diamondAfter = id => DIAMONDS.find(d => d.anchor === id);          // the choice leaving this room, if it anchors one
+const diamondFrom = id => DIAMONDS.find(d => d.middles.includes(id));    // the diamond this room is a middle of, if any
+const roomIndex = id => ROOMS.findIndex(r => r.id === id);
+
 const FIRST_PORTAL = ROOMS.findIndex(t => t.type === 'portal');
 const SHARDS_NEEDED = ROOMS.filter(t => t.type === 'portal').length;
 
@@ -4369,7 +4470,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, dog: false, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, bells: null, paperroute: null, star: null, rehearsal: null, porch: null, knot: null, flake: null, mobile: null, contract: null, elevator: null, portrait: null, still: null, goodroom: null, cubist: null, gallery: null, corpse: null, corpseLines: null, seatingRow: null, backTo: false, customer: false, coatcheck: null, playroom: null, macaw: null, jaguar: null, snowfort: null, marquee: null, bigboard: false, themesong: null, chest: false, kitchen: false, faucet: null, prom: null, drive: null, birthday: null, couch: null, signing: null, ask: null, hundred: null, lawn: null, antenna: null, name: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], diamonds: {}, known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, dog: false, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, bells: null, paperroute: null, star: null, rehearsal: null, porch: null, knot: null, flake: null, mobile: null, contract: null, elevator: null, portrait: null, still: null, goodroom: null, cubist: null, gallery: null, corpse: null, corpseLines: null, seatingRow: null, backTo: false, customer: false, coatcheck: null, playroom: null, macaw: null, jaguar: null, snowfort: null, marquee: null, bigboard: false, themesong: null, chest: false, kitchen: false, faucet: null, prom: null, drive: null, birthday: null, couch: null, signing: null, ask: null, hundred: null, lawn: null, antenna: null, name: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -4435,7 +4536,7 @@ function show(){
 }
 function newRun(){
   forgetRun();
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, dog: false, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, bells: null, paperroute: null, star: null, rehearsal: null, porch: null, knot: null, flake: null, mobile: null, contract: null, elevator: null, portrait: null, still: null, goodroom: null, cubist: null, gallery: null, corpse: null, corpseLines: null, seatingRow: null, backTo: false, customer: false, coatcheck: null, playroom: null, macaw: null, jaguar: null, snowfort: null, marquee: null, bigboard: false, themesong: null, chest: false, kitchen: false, faucet: null, prom: null, drive: null, birthday: null, couch: null, signing: null, ask: null, hundred: null, lawn: null, antenna: null, name: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], diamonds: {}, known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, dog: false, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, bells: null, paperroute: null, star: null, rehearsal: null, porch: null, knot: null, flake: null, mobile: null, contract: null, elevator: null, portrait: null, still: null, goodroom: null, cubist: null, gallery: null, corpse: null, corpseLines: null, seatingRow: null, backTo: false, customer: false, coatcheck: null, playroom: null, macaw: null, jaguar: null, snowfort: null, marquee: null, bigboard: false, themesong: null, chest: false, kitchen: false, faucet: null, prom: null, drive: null, birthday: null, couch: null, signing: null, ask: null, hundred: null, lawn: null, antenna: null, name: null, debug: !!S.debug };
   show();
 }
 
@@ -4618,8 +4719,23 @@ function screenPlay(){
     <div class="controls" id="controls"></div>`;
   const ui = {
     title: h => { $('#roomtitle').textContent = h; },
-    /* move the game on: straight into the next room, or to the ending after the last one */
-    next: () => { if (S.test) return go('debug'); if (S.room === ROOMS.length - 1) return go('win'); S.room++; go('play'); },
+    /* Move the game on: straight into the next room, or to the ending after the last one. In
+       normal play a diamond bends the path twice: leaving a middle jumps to its converge room,
+       and leaving an anchor offers the choice of middles instead of advancing. Debug and test
+       rooms stay linear, so the room select is still a tour of every room in order. A room that
+       converges one diamond and anchors the next is handled by the order here: it is only ever
+       left as an anchor, because middles jump past it to it, never from it. */
+    next: () => {
+      if (S.test) return go('debug');
+      if (!S.debug){
+        const from = diamondFrom(ROOMS[S.room].id);
+        if (from){ S.room = roomIndex(from.converge); return go('play'); }
+        const after = diamondAfter(ROOMS[S.room].id);
+        if (after) return diamondChoice(ui, after);
+      }
+      if (S.room === ROOMS.length - 1) return go('win');
+      S.room++; go('play');
+    },
     scene: h => { $('#scene').innerHTML = h; },
     say: h => sayIn($('#dialog'), h),
     controls: h => { $('#controls').innerHTML = h; },
@@ -4636,6 +4752,22 @@ function screenPlay(){
     }
   };
   GAMES[t.type](t, ui);
+}
+
+/* Leaving a diamond's anchor: the room's own picture stays, the prompt goes in the dialog box,
+   and the three middles are three big buttons (mouse, touch, or keys 1 to 3) for the couch to
+   shout over. The pick is remembered in S.diamonds, by anchor, for whoever asks later; the
+   middle then plays as any room, and leaving it converges. Nothing here is saved until the
+   middle starts, so quitting mid-choice picks the game up at the anchor again. */
+function diamondChoice(ui, d){
+  ui.say(d.prompt);
+  choiceButtons(ui, d.middles.map((id, i) => ({ k: id, label: esc(d.labels[i]) })), id => {
+    (S.diamonds = S.diamonds || {})[d.anchor] = id;      // old saves have no field yet
+    S.room = roomIndex(id);
+    go('play');
+  }, 'choices--three choices--diamond');
+  stage.scrollTop = stage.scrollHeight;
+  focus($('.choices .btn'));
 }
 
 /* The ending's picture: the friends' table, with everybody from tonight squeezed in round it and one
