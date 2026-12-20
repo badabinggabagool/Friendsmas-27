@@ -281,7 +281,7 @@ input::placeholder{color:#7482b8}
 .vn [hidden]{display:none}
 .vn__art{position:absolute;inset:0;display:block;width:100%;height:100%}
 .vn__art [data-f]{display:none}
-.vn__art[data-face="neutral"] [data-f~="neutral"],.vn__art[data-face="smile"] [data-f~="smile"],.vn__art[data-face="pout"] [data-f~="pout"],.vn__art[data-face="blush"] [data-f~="blush"]{display:inline}
+.vn__art[data-face="neutral"] [data-f~="neutral"],.vn__art[data-face="smile"] [data-f~="smile"],.vn__art[data-face="pout"] [data-f~="pout"],.vn__art[data-face="blush"] [data-f~="blush"],.vn__art[data-face="shy"] [data-f~="shy"],.vn__art[data-face="sour"] [data-f~="sour"],.vn__art[data-face="shocked"] [data-f~="shocked"]{display:inline}
 .vn__petals{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .vn__petals i{position:absolute;top:-6%;width:.8rem;height:.55rem;background:#ffc4d8;border-radius:80% 10% 80% 10%;opacity:.9;animation:petal 9s linear infinite}
 @keyframes petal{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(-9rem,115vh) rotate(540deg)}}
@@ -1405,9 +1405,8 @@ function endingLine(id, n){
   }[id] || id;
   if (id === 'friend'){ const list = wordList('ending.at.friends'); return list[n % list.length]; }
   if (id === 'chair' && S.speech) return words('ending.at.chair.' + (S.speechPoem ? 'poem' : 'speech'), { speech: esc(S.speech) }) + (S.bigboard ? ' ' + words('ending.at.chair.board') : '');   // the speech he cut down in The Speech
-  if (id === 'joy'){                                   // the rooftop's route, if he picked one, and the lucky mitten, which was hers
-    const route = { festival: words('ending.at.joy.festival'), train: words('ending.at.joy.train'), pie: words('ending.at.joy.pie') }[S.route];
-    return words('ending.at.' + key) + (route ? ' ' + route : '') + (S.mittenBack ? ' ' + words('ending.at.joy.mitten') : '');
+  if (id === 'joy'){                                   // the lucky mitten, which was hers
+    return words('ending.at.' + key) + (S.mittenBack ? ' ' + words('ending.at.joy.mitten') : '');
   }
   if (id === 'window' && S.angel) return words('ending.at.' + key) + ' ' + words('ending.at.window.angel');   // the snow angel, out in the yard
   if (id === 'stockings') return S.items.includes('sock') ? words('ending.at.stockings.sock') : words('ending.at.stockings');   // the lonely sock from the Laundromat was his stocking
@@ -5370,10 +5369,15 @@ GAMES.crayon = (t, ui) => {
   };
   const choose = k => { pick = k; start(); if (snd) snd.pick(); draw(); };
   const controls = () => {
-    const ok = art() >= CARD.least;
-    if ($('#cardfold')){ $('#cardfold').disabled = !ok; return; }
-    ui.controls(`<button class="btn" id="cardfold" type="button"${ok ? '' : ' disabled'}>${words('card.fold')}</button><p class="muted">${words('card.keys')}</p>`);
+    const left = Math.max(0, CARD.least - art()), ok = !left;
+    if ($('#cardfold') && $('#cardprog')){   // the threshold, out loud: dots fill as the card does, so Fold waking up is never a surprise
+      $('#cardfold').disabled = !ok;
+      $('#cardprog').textContent = '●'.repeat(CARD.least - left) + '○'.repeat(left) + ' ' + (ok ? words('card.enough') : plural('card.more', left));
+      return;
+    }
+    ui.controls(`<button class="btn" id="cardfold" type="button" disabled>${words('card.fold')}</button><p class="muted" id="cardprog" role="status"></p><p class="muted">${words('card.keys')}</p>`);
     $('#cardfold').onclick = fold;
+    controls();
   };
   const fold = () => {
     if (done || art() < CARD.least) return;
@@ -7583,7 +7587,8 @@ GAMES.gallery = (t, ui) => {
     $('#galme').innerHTML = svgSprite(48, 52 - bob, 1, HOST, HOST_PAL);   // a step to the left of the picture, so you can read its label
   };
   const show = () => {
-    $('#galpan').setAttribute('transform', `translate(${(-st.x).toFixed(2)},0)`);
+    const pan = $('#galpan'); if (!pan) return;   // the room is gone; nothing to pan
+    pan.setAttribute('transform', `translate(${(-st.x).toFixed(2)},0)`);
     const i = nearest();
     if (i !== st.at && Math.abs(galleryAt(i) - (st.x + 80)) < 10){
       st.at = i; const id = GALLERY.works[i];
@@ -7594,7 +7599,7 @@ GAMES.gallery = (t, ui) => {
   };
   const finish = () => {
     st.done = true; S.gallery = true;
-    const keep = cleanup, k = onKey; cleanup = null; ui.finish(labels.empty); cleanup = keep; onKey = k;   // you can still walk back along the wall
+    const keep = cleanup, k = onKey; cleanup = null; ui.finish(labels.empty); cleanup = keep; onKey = k; snd = null;   // you can still walk back along the wall; fresh ears for the footsteps
     sayMore($('#dialog'), words('gallery.think')); sayMore($('#dialog'), words('gallery.done'));
     raf = requestAnimationFrame(frame);
   };
@@ -7602,10 +7607,10 @@ GAMES.gallery = (t, ui) => {
     if (dir > 0 && st.done && !st.shop && nearest() === n - 1){ st.shop = true; sayMore($('#dialog'), words('gallery.shop')); }   // past the last frame: the gift shop
     if (!snd) snd = gallerySound(); const i = Math.max(0, Math.min(n - 1, nearest() + dir)); st.to = clamp(galleryAt(i) - 80); if (still){ st.x = st.to; show(); } };
   const frame = now => {
+    raf = requestAnimationFrame(frame);   // reschedule first: finish() inside show() cancels this one and starts its own, so there is never a second chain to orphan
     const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
     if (Math.abs(st.to - st.x) > .2){ st.x += Math.sign(st.to - st.x) * Math.min(Math.abs(st.to - st.x), 34 * dt); stepT += dt; if (Math.floor(stepT * 3) !== Math.floor((stepT - dt) * 3) && snd) snd.step(); }
     show();
-    raf = requestAnimationFrame(frame);
   };
   ui.controls(`<div class="choices choices--two"><button class="btn btn--alt" type="button" id="galback">${words('gallery.back')}</button><button class="btn btn--alt" type="button" id="galon">${words('gallery.on')}</button></div><p class="muted">${words('gallery.keys')}</p>`);
   $('#galback').onclick = () => step(-1);
@@ -10058,7 +10063,7 @@ GAMES.makeup = (t, ui) => {
    S.ask keeps the misses, for the Finale's audience and the credits. After Sonia Delaunay:
    the sunset in concentric discs of simultaneous colour over the rooftops, her dress in discs
    too, and the gold tie the warmest small thing in it. window.askDebug for the checks. --- */
-const ASK = { cycle: [4600, 4200, 3800], width: .24, widen: .07, widest: .5, centre: .62, lock: 1100, pause: 2000, helpAt: 25000 };
+const ASK = { cycle: [4600, 4200, 3800], width: .24, widen: .07, widest: .5, centre: .62, lock: 1100, earlyLock: 350, pause: 2000, helpAt: 25000 };
 function askWindow(st){   // where in the cycle she is facing him, as a share of it
   const w = Math.min(ASK.widest, (st.still ? .34 : ASK.width) + st.roundMisses * ASK.widen);
   return [ASK.centre - w / 2, ASK.centre + w / 2];
@@ -10165,7 +10170,7 @@ function askSound(){   // a soft chime when she turns, a dull note for a small l
 }
 GAMES.ask = (t, ui) => {
   const st = { round: 0, misses: 0, roundMisses: 0, phase: 'play', face: 0, kneel: 0, helped: false,
-    cycleStart: performance.now(), prevPos: 0, lockUntil: 0, reactAt: 0, reactT: 0, turned: false, goneCycle: false,
+    cycleStart: performance.now(), prevPos: 0, lockUntil: 0, lockEarly: false, lockSaid: false, reactAt: 0, reactT: 0, turned: false, goneCycle: false,
     still: matchMedia('(prefers-reduced-motion: reduce)').matches };
   let snd = null;
   const cycleMs = () => st.still ? 6200 : ASK.cycle[st.round];
@@ -10181,19 +10186,25 @@ GAMES.ask = (t, ui) => {
     const b = $('#askbtn'); if (b) b.classList.add('fc-hint');
   };
   const scheduleHelp = round => later(() => { if (st.phase === 'play' && st.round === round) help(); }, ASK.helpAt);
-  const miss = (now, gone) => {
+  const miss = (now, kind) => {   // kind: 'early' (she hasn't turned yet), 'gone' (the moment went), or a late press
     st.misses++; st.roundMisses++;
     if (snd) snd.small();
     if (st.roundMisses >= 2 && !st.helped){ help(); return; }
-    ui.say(gone ? words('ask.gone') : wordAt('ask.miss', st.misses - 1));
+    ui.say(kind === 'gone' ? words('ask.gone') : kind === 'early' ? words('ask.early') : wordAt('ask.miss', st.misses - 1));
     sayMore($('#dialog'), wordAt('ask.try', st.round));
   };
   const press = () => {
     const now = performance.now();
-    if (st.phase !== 'play' || now < st.lockUntil) return;
+    if (st.phase !== 'play') return;
     hear();
     const [a, b] = askWindow(st), p = pos(now);
-    if (p < a || p > b){ st.lockUntil = now + ASK.lock; miss(now, false); return; }
+    if (now < st.lockUntil && !(st.lockEarly && p >= a && p <= b)){   // a press in the lock is answered, not eaten; one correction after an early press still counts
+      if (!st.lockSaid){ st.lockSaid = true; if (snd) snd.small(); ui.say(words(p < a ? 'ask.early' : 'ask.gone')); sayMore($('#dialog'), wordAt('ask.try', st.round)); }
+      return;
+    }
+    if (p < a){ st.lockUntil = now + ASK.earlyLock; st.lockEarly = true; st.lockSaid = false; miss(now, 'early'); return; }   // too soon: named, and the lock is short enough that her turn survives it
+    if (p > b){ st.lockUntil = now + ASK.lock; st.lockEarly = false; st.lockSaid = false; miss(now, false); return; }
+    st.lockUntil = 0;
     st.phase = 'react'; st.reactAt = now; st.reactT = 0; st.face = 1;
     const btn = $('#askbtn'); if (btn) btn.disabled = true;
     if (snd) (st.round === 1 ? snd.flutter() : snd.turn());
@@ -10225,7 +10236,7 @@ GAMES.ask = (t, ui) => {
       const p = pos(now), [a, b] = askWindow(st);
       st.face = askFace(st, p);
       if (p >= a && p <= b && !st.turned){ st.turned = true; if (snd) snd.turn(); }
-      if (!st.goneCycle && st.prevPos < b && p >= b && st.prevPos > a - .2){ st.goneCycle = true; miss(now, true); }   // the moment went
+      if (!st.goneCycle && st.prevPos < b && p >= b && st.prevPos > a - .2){ st.goneCycle = true; miss(now, 'gone'); }   // the moment went
       if (p < st.prevPos){ st.turned = false; st.goneCycle = false; }
       st.prevPos = p;
     } else if (st.phase === 'react'){
@@ -14812,27 +14823,27 @@ DEST.roof.play = roofChest;
 /* =========================================================================
    THE DATING SIM. For one room the pixel art is gone: a painted rooftop at
    sunset, a character with changing expressions, a text box with a name
-   tag, and a choice about where to go next. The choice is saved in S.route
-   ('festival', 'train' or 'pie') for the rooms that will follow it.
+   tag, and a choice about what to say to her. The choice is saved in S.route
+   ('thanks', 'ibm' or 'spaghetti') for the rooms that will follow it.
    Its words are in the script: [rooftop], [rooftop.scene] (who speaks, which
    face, what text) and a section for each answer.
    ========================================================================= */
 /* The dating sim's character: one picture per face, cut out of its background and saved as
    WebP in art/. The names match the faces in the script's [rooftop.scene] lines. */
-const VN_FACES = { neutral: 'art/neutral.webp', smile: 'art/happy.webp', pout: 'art/pouting_blush.webp', blush: 'art/flustered_blush.webp' };
+const VN_FACES = { neutral: 'art/neutral.webp', smile: 'art/happy.webp', pout: 'art/pouting_blush.webp', blush: 'art/flustered_blush.webp', shy: 'art/shy_blush.webp', sour: 'art/eye_roll.webp', shocked: 'art/shocked.webp' };
 /* One line of the rooftop scene, as { who, face, text }. The line's name says who is talking, by
    the names in [voices]: "narrator", or "joy" with her face after the dot. "buddy" lines are the
    narrator's too. who is the name tag to show ('' for none). */
 function vnLine({ key, text }){
-  const [name, face] = key.split('.'), voice = name === 'buddy' ? 'narrator' : name;
+  const [name, face] = key.split('.'), voice = name === 'buddy' ? 'narrator' : key in VOICES ? key : name;
   if (!(voice in VOICES)) console.warn(`"${voice}" is not in the script's [voices]: ${text}`);
   return { who: VOICES[voice] || '', face: VN_FACES[face] ? face : '', text };
 }
 /* The scene in order, from [rooftop.scene]. A buddy line only plays if that companion is with you. */
 const vnScene = () => (SCRIPT.sections['rooftop.scene'] || [])
   .filter(({ key }) => !key.startsWith('buddy.') || key === 'buddy.' + S.buddy).map(vnLine);
-/* The three answers, each with its own section: [rooftop.festival], [rooftop.train] and [rooftop.pie]. */
-const VN_CHOICES = ['festival', 'train', 'pie'].map(k => {
+/* The three answers, each with its own section: [rooftop.thanks], [rooftop.ibm] and [rooftop.spaghetti]. */
+const VN_CHOICES = ['thanks', 'ibm', 'spaghetti'].map(k => {
   const sec = 'rooftop.' + k, reply = (SCRIPT.sections[sec] || []).find(({ key }) => key.startsWith('joy'));
   return { k, label: words(sec + '.choice'), route: words(sec + '.route'), reply: reply ? vnLine(reply) : { text: '[' + sec + '.joy]' } };
 });

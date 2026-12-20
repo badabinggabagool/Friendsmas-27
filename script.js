@@ -34,7 +34,7 @@
 #  previously, void, snowman, pond, snowfort, shed, alley, bin, backroom,
 #  club, companions, truck, jungle, jaguar, lake, portal, places, kitchen,
 #  cave, roof, waiting, party, laundro, rooftop, rooftop.scene,
-#  rooftop.festival, rooftop.train, rooftop.pie, triviaroom, commercial,
+#  rooftop.thanks, rooftop.ibm, rooftop.spaghetti, triviaroom, commercial,
 #  playroom, survey, mmo, warmup, cuecards, pilot, dance, blizzard, bigboard, rerun,
 #  machine, darkroom, portal.again, maze, vault, flashback, stash, ledge, greenroom, speech, wings,
 #  finale, frost, ending, credits.
@@ -46,8 +46,9 @@
 #     window: regis.thinks: Who keeps a goose in a shed?
 #     door: joy.smile: Locked? Try the rug.
 # Words with no name are the narrator's. A word after the dot says how they talk: "thinks"
-# for what Regis thinks but does not say out loud, or a face for Joy (neutral, smile, pout or
-# blush). The words after each name below are the name tag shown over the line; leave them
+# for what Regis thinks but does not say out loud, or a face for Joy (neutral, smile, pout,
+# blush, shy, sour or shocked). The words after each name below are the name tag shown over
+# the line; leave them
 # empty for no tag. To add someone, give them a line here.
 narrator:
 regis: Regis
@@ -631,8 +632,8 @@ tease: Portal goes mint green. Warm air, hum, lavender.
 look: A laundromat at 3 AM. A ghost folds a fitted sheet, or is one. One sock tumbles alone. You take it. Nobody else will.
 
 [rooftop]
-# The anime dating sim on a rooftop at sunset. The scene itself is in
-# [rooftop.scene], and each answer has its own section after that.
+# The anime dating sim on a rooftop at sunset: the day Regis first met Joy, relived.
+# The scene itself is in [rooftop.scene], and each answer has its own section after that.
 kind: ???
 title: Rooftop, Sunset
 corner: Rooftop, sunset
@@ -641,40 +642,32 @@ outro: Joy's affection went up. Route chosen: {route}. The pixels creep back in 
 back: Back to the pixels
 
 [rooftop.scene]
-# The scene, one line per tap, in order. "narrator" lines have no name tag.
-# "joy" lines are Joy talking, and the word after the dot is her face: neutral, smile, blush or pout.
-# Her name tag comes from [voices].
-# "buddy.cat" and "buddy.pigeon" lines only play when that companion is with you.
-narrator: The portal hiccups. The pixels smooth themselves out.
-narrator: A rooftop at sunset. Cherry blossoms, in December. Somewhere, a piano you cannot see.
-buddy.cat: The alley cat has gone soft-focus and sparkly. It looks appalled.
-buddy.pigeon: The pigeon has huge shimmering eyes now. He refuses to discuss it.
-joy.pout: You. You are the one setting off my alarms all night.
-joy.neutral: I am Joy. Night shift, portals. Do you know how much paperwork one unplanned trip to Chicago is?
-joy.blush: I-it is not like I was worried. I just noticed you were gone a while.
-joy.neutral: Nice tie, by the way. Very... you.
-joy.smile: My shift ends with the sun. I can send you anywhere. So. Where are we going?
+# The scene, one line per tap, in order. "regis.thinks" is Regis thinking, not saying.
+# "joy" lines are Joy talking, and the word after the dot is her face: neutral, smile, blush,
+# pout, shy, sour or shocked. Her name tag comes from [voices].
+regis.thinks: huh? Where, Wait... this is... My wife? From the day we first met? Am I reliving our encounter?
+joy.smile: Hi, I'm Joy: I just saw your presentation on "Eating The Rich: Fuck You Pay Me I'm Poor" and I loved it!
 
-[rooftop.festival]
-# Answer 1. "choice" is the button, then Joy's reply with her face after the dot,
+[rooftop.thanks]
+# Answer A. "choice" is the button, then Joy's reply with her face after the dot,
 # then the name of the route it starts.
-choice: The winter festival. I hear there are games.
-joy.smile: The festival? Fine. But I am not winning you a goldfish. ...Maybe one goldfish.
-route: The Winter Festival
+choice: Thanks!
+joy.shy: erm… well, anyways, I approached you since I thought you'd be interesting to talk to. Were you doing anything after this?
+route: Thanks
 
-[rooftop.train]
-# Answer 2. "choice" is the button, then Joy's reply with her face after the dot,
+[rooftop.ibm]
+# Answer B. "choice" is the button, then Joy's reply with her face after the dot,
 # then the name of the route it starts.
-choice: The last train. Walk me to the station?
-joy.blush: T-the station? That is a ten minute walk. Alone. With me. ...Fine. Keep up.
-route: The Last Train
+choice: Yeah yeah whatever wagie I'm all in on $IBM (computers are the future) and you're probably banking on a pension lmao
+joy.sour: erm… well, anyways, I approached you since I thought you'd be interesting to talk to. Were you doing anything after this?
+route: $IBM
 
-[rooftop.pie]
-# Answer 3. "choice" is the button, then Joy's reply with her face after the dot,
+[rooftop.spaghetti]
+# Answer C. "choice" is the button, then Joy's reply with her face after the dot,
 # then the name of the route it starts.
-choice: Honestly? Wherever the pie went.
-joy.pout: Pie. I offer you the whole world and you say pie. ...That is kind of charming. Do not tell anyone.
-route: The Pie Trail
+choice: *spill your spaghetti*
+joy.shocked: erm… well, anyways, I approached you since I thought you'd be interesting to talk to. Were you doing anything after this?
+route: Spaghetti
 
 [triviaroom]
 # The Christmas Spirit hosts it, on a stage the game draws (a picture can take its place: see
@@ -942,6 +935,9 @@ keys: Pick a crayon, then draw on the card. Or use the arrows and Space, with 1 
 crayon: {color} crayon
 eraser: Eraser
 fold: Fold it
+more: More crayon. {n} squares to go.
+more.one: One more square.
+enough: That's a card. Fold it when you're ready.
 done: Inside, in your best letters: TO EVERYBODY. You didn't want to leave anybody out.
 picture: A school desk from above: an open box of crayons, a pink eraser, safety scissors, a glue stick, and a card of red paper folded in half, open to draw on, all in a slab of afternoon light from a window
 picture.done: The same desk, the card drawn on and finished with a gold star sticker
@@ -1635,6 +1631,7 @@ reply: joy.smile: Yes. Was that so hard?
 miss: regis: Nice sunset.
 miss: regis: Cold?
 miss: regis: Tea later?
+early: regis.thinks: Not yet. Let her turn.
 gone: Moment gone.
 help: She's waiting, couch. Shout NOW.
 done: She puts it on. It fits.
@@ -2972,10 +2969,6 @@ at.joy.phoned: Joy, off shift. "You called. You never call." Next chair: hers.
 at.joy.dance: Joy, off shift, snow in her hair. Foot under table: one, two, three.
 # Added to Joy's line if Regis still has the lucky mitten from the pond or the snow fort.
 at.joy.mitten: One red mitten on her. You give her the other. "So that's where it went."
-# After the rooftop, by the route picked there.
-at.joy.festival: Goldfish in a bag. "One goldfish. Don't make it weird."
-at.joy.train: Watch checked. "Last train's at one. You're walking me."
-at.joy.pie: First slice, saved for you. "You said pie. I remembered."
 # The music box on the shelf, after The First Dance. Tapping it plays the start of the waltz.
 at.musicbox: Joy brought the wedding music box. Not gold. It plays your song.
 at.stockings: Six stockings. One empty hook, your name on the tag.
