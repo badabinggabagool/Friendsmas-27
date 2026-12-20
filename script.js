@@ -33,8 +33,9 @@
 #  Sections: voices (who can talk), then in play order: title, room, diamonds, items,
 #  previously, void, snowman, pond, snowfort, shed, alley, bin, backroom,
 #  club, companions, truck, jungle, jaguar, lake, portal, places, kitchen,
-#  cave, roof, waiting, party, laundro, rooftop, rooftop.scene,
-#  rooftop.thanks, rooftop.ibm, rooftop.spaghetti, triviaroom, commercial,
+#  cave, roof, waiting, party, laundro, rooftop, rooftop.scene, then the
+#  rooftop's answers (rooftop.thanks and the rest) and endings (rooftop.end.1 to 3),
+#  monthlater, monthlater.warm, .maybe and .cold, triviaroom, commercial,
 #  playroom, survey, mmo, warmup, cuecards, pilot, dance, blizzard, bigboard, rerun,
 #  machine, darkroom, portal.again, maze, vault, flashback, stash, ledge, greenroom, speech, wings,
 #  finale, frost, ending, credits.
@@ -633,13 +634,27 @@ look: A laundromat at 3 AM. A ghost folds a fitted sheet, or is one. One sock tu
 
 [rooftop]
 # The anime dating sim on a rooftop at sunset: the day Regis first met Joy, relived.
-# The scene itself is in [rooftop.scene], and each answer has its own section after that.
+# How it works, in plain words:
+#   [rooftop.scene] plays first, one line per tap. Its "next" line names the answers you
+#   get to pick from when it runs out. Each answer is its own section, named after the dot.
+#   In an answer's section: "choice" is the words on its button, "points" is how nice it is
+#   (plus is nice, minus is rude), then Joy's lines, then its own "next" line for what comes
+#   after. Some sections end with "answer" lines instead: those are the last question's
+#   answers, each with its own "points" line right under it.
+#   The points add up as you go, and the hearts in the corner follow them. At the end,
+#   3 points or more is tier 1 (very nice), -3 or less is tier 3 (she's mad), and anything
+#   in between is tier 2 (iffy). Then [rooftop.end.1], .2 or .3 plays. (Those two cut-offs,
+#   3 and -3, are JOY in index.html.)
+#   The tier carries into the next room, A Month Later.
 kind: ???
 title: Rooftop, Sunset
 corner: Rooftop, sunset
 affection: Affection
-outro: Joy's affection went up. Route chosen: {route}. The pixels creep back in at the edges.
-back: Back to the pixels
+# The small sign in the corner at the end, by tier.
+tier.1: Good end
+tier.2: So-so end
+tier.3: Bad end
+back: One month later...
 
 [rooftop.scene]
 # The scene, one line per tap, in order. "regis.thinks" is Regis thinking, not saying.
@@ -647,27 +662,177 @@ back: Back to the pixels
 # pout, shy, sour or shocked. Her name tag comes from [voices].
 regis.thinks: huh? Where, Wait... this is... My wife? From the day we first met? Am I reliving our encounter?
 joy.smile: Hi, I'm Joy: I just saw your presentation on "Eating The Rich: Fuck You Pay Me I'm Poor" and I loved it!
+next: thanks, ibm, spaghetti
+
+# ---- First answer: what you say back to her hello ----
 
 [rooftop.thanks]
-# Answer A. "choice" is the button, then Joy's reply with her face after the dot,
-# then the name of the route it starts.
 choice: Thanks!
+points: 1
 joy.shy: erm… well, anyways, I approached you since I thought you'd be interesting to talk to. Were you doing anything after this?
-route: Thanks
+next: coffee, pay, busy
 
 [rooftop.ibm]
-# Answer B. "choice" is the button, then Joy's reply with her face after the dot,
-# then the name of the route it starts.
 choice: Yeah yeah whatever wagie I'm all in on $IBM (computers are the future) and you're probably banking on a pension lmao
+points: -1
 joy.sour: erm… well, anyways, I approached you since I thought you'd be interesting to talk to. Were you doing anything after this?
-route: $IBM
+next: coffee, pay, busy
 
 [rooftop.spaghetti]
-# Answer C. "choice" is the button, then Joy's reply with her face after the dot,
-# then the name of the route it starts.
 choice: *spill your spaghetti*
+points: 0
 joy.shocked: erm… well, anyways, I approached you since I thought you'd be interesting to talk to. Were you doing anything after this?
-route: Spaghetti
+next: coffee, pay, busy
+
+# ---- Second answer: "Were you doing anything after this?" Three ways to go ----
+
+[rooftop.coffee]
+choice: Nothing. Want to get coffee?
+points: 1
+joy.smile: There's a cart downstairs. Terrible coffee. Great guy.
+next: coffee.love, coffee.snob
+
+[rooftop.pay]
+choice: Depends. Who's paying?
+points: 0
+joy.pout: Me, apparently. I have a job. Wild concept.
+next: pay.back, pay.pension
+
+[rooftop.busy]
+choice: Yeah. Avoiding people who say "erm".
+points: -1
+joy.sour: Erm. Noted.
+joy.neutral: You're kind of a lot. You know that?
+next: busy.sorry, busy.charisma
+
+# ---- Third answer: two ways out of each, so six in all. Joy's next line and her
+#      question come with each, then the three last answers ----
+
+[rooftop.coffee.love]
+choice: Terrible coffee is my love language.
+points: 1
+joy.blush: Okay. You're funnier than your slides.
+joy.smile: Same time tomorrow?
+answer: Same time every day.
+points: 4
+answer: Maybe. I'll text you.
+points: 0
+answer: Can't. I'm watching $IBM tomorrow. All day.
+points: -4
+
+[rooftop.coffee.snob]
+choice: Ew. Cart coffee is for wagies.
+points: -1
+joy.pout: The cart guy can hear you. His name's Sal.
+joy.neutral: Want to say sorry to Sal?
+answer: Sal, I'm sorry. Two large. I'm buying. Somehow.
+points: 4
+answer: Sal knows what he did.
+points: 0
+answer: Sal should get into $IBM.
+points: -4
+
+[rooftop.pay.back]
+choice: Then I owe you one. With interest.
+points: 1
+joy.smile: Interest? So you did read your own slides.
+joy.neutral: What do you actually want? Like, in life.
+answer: To make people happy for a living. Somehow.
+points: 4
+answer: To not be poor. Then figure out the rest.
+points: 0
+answer: To not end up a wagie like you.
+points: -4
+
+[rooftop.pay.pension]
+choice: A job? Enjoy your pension, boomer.
+points: -1
+joy.sour: My pension and I will be very happy together.
+joy.neutral: Why are you like this?
+answer: Honestly? Nervous. You're really pretty.
+points: 4
+answer: Fair question. No idea.
+points: 0
+answer: Like what? Right?
+points: -4
+
+[rooftop.busy.sorry]
+choice: Sorry. Being a jerk is a bit. A bad bit.
+points: 1
+joy.neutral: At least you know it's bad.
+joy.shy: Do you do the bit with everyone?
+answer: Just people I want to impress. It never works.
+points: 4
+answer: Mostly. It's sort of my whole thing.
+points: 0
+answer: Only the ones who say erm.
+points: -4
+
+[rooftop.busy.charisma]
+choice: A lot of what? Charisma?
+points: -1
+joy.shocked: That's... not the word I was going for.
+joy.sour: Is there anything nice in there at all?
+answer: There's a guy who'd like to start over. Hi. I'm Regis.
+points: 4
+answer: Ask me after coffee.
+points: 0
+answer: Nope. Just stocks.
+points: -4
+
+# ---- How it ends, by tier ----
+
+[rooftop.end.1]
+# Tier 1: very nice.
+joy.blush: Here. My number. On your hand, in pen. Don't make it weird.
+regis.thinks: I made it weird. Inside. Quietly.
+
+[rooftop.end.2]
+# Tier 2: iffy.
+joy.neutral: Okay. See you around, Regis. Maybe.
+regis.thinks: Maybe. I'll take maybe.
+
+[rooftop.end.3]
+# Tier 3: you made her mad, all the way to the end.
+joy.sour: Bye. Good luck with your stocks.
+narrator: She takes the stairs. The sun goes down a little faster.
+
+[monthlater]
+# A month after the rooftop, a Sunday in the park, painted the way Seurat painted: all dots.
+# One opening plays, picked by how the rooftop ended (its tier):
+#   [monthlater.warm] for tier 1, [monthlater.maybe] for tier 2, [monthlater.cold] for tier 3.
+# Each is one line per tap, written like [rooftop.scene]. Then "outro", then the "back" button.
+# The room is meant to go on from here later.
+kind: One month later
+title: Sunday in the Park
+corner: The park, a month later
+affection: Affection
+outro: The rest of this Sunday is still wet paint. The pixels creep back in at the edges.
+back: Back to the pixels
+
+[monthlater.warm]
+# Tier 1: two dates in, and she's happy to see you.
+narrator: A month later. Sunday. The whole park looks painted, one dot at a time.
+joy.smile: There you are! Two minutes late. I counted.
+joy.blush: Date three. Don't make it weird.
+regis.thinks: Somebody painted this whole day one dot at a time. That's how it felt.
+
+[monthlater.maybe]
+# Tier 2: she comes over, a little careful. Maybe she wants to try again.
+narrator: A month later. Sunday. The whole park looks painted, one dot at a time.
+regis.thinks: Pink hair. Coming this way. That's Joy.
+joy.shy: Hey. Rooftop guy.
+joy.neutral: I almost texted you. Twice.
+joy.smile: Want to walk? You could try being normal this time.
+regis.thinks: A second chance. Every dot counts.
+
+[monthlater.cold]
+# Tier 3: she sees you, and she's cold.
+narrator: A month later. Sunday. The whole park looks painted, one dot at a time.
+regis.thinks: Pink hair. On a bench. With a book. That's Joy.
+joy.sour: Oh. It's you.
+joy.neutral: I'm reading. That's the whole update.
+regis.thinks: She turned the page. She wasn't done with it.
 
 [triviaroom]
 # The Christmas Spirit hosts it, on a stage the game draws (a picture can take its place: see

@@ -16,6 +16,9 @@
            games play all thirty middle rooms between them. Checks that no room makes the page
            scroll sideways. Each room is played by its type's entry in PLAYERS below, so a new
            kind of room needs one.
+   dating  The rooftop's talk with Joy, all 54 paths: each ends in the tier (1 to 3) its points give,
+           with the hearts, the corner sign and the ending lines to match, then A Month Later opens
+           with that tier's scene and goes on to the Trivia Room. A reload in the park keeps the tier.
    diamonds  Each of the ten diamonds from its anchor: the choice of three rooms, picking the game up
            after a reload mid-choice (back at the anchor) and mid-middle (at the middle), then on
            to the converge room with the pick remembered.
@@ -120,15 +123,19 @@ async function checkScript(browser){
     ['read', 'learn'].forEach(k => used.add('pilot.signs.' + k));                                         // The Pilot, after The Warm-Up
     MATCH.prizes.forEach(id => ['', 'name.'].forEach(k => used.add('bigboard.' + k + id)));             // the Big Board's prizes
     ['cat', 'pigeon', 'boy'].forEach(w => { ['fall.', 'picture.', 'saved.'].forEach(k => used.add('ledge.' + k + w)); used.add('credits.stunts.' + w); });   // Both Hands, by who fell
-    sec('rooftop.scene').forEach(({ key }) => used.add('rooftop.scene.' + key));
+    // the dating sim's talk: every section the rooftop's tree reaches, its three endings, and the park's three openings
+    const vnSecs = [...vnTree('rooftop', 'rooftop.scene')].concat([1, 2, 3].map(n => 'rooftop.end.' + n), Object.values(JOY_SCENE).map(k => 'monthlater.' + k));
+    vnSecs.forEach(n => sec(n).forEach(({ key }) => used.add(n + '.' + key)));
+    ROOMS.filter(t => t.type === 'dating').forEach(t => ['corner', 'affection', 'back'].forEach(k => used.add(t.id + '.' + k)));
+    [1, 2, 3].forEach(n => used.add('rooftop.tier.' + n));
     sec('voices').forEach(({ key }) => used.add('voices.' + key));
-    VN_CHOICES.forEach(c => sec('rooftop.' + c.k).forEach(({ key }) => { if (['choice', 'route'].includes(key) || key.startsWith('joy')) used.add('rooftop.' + c.k + '.' + key); }));
     const have = Object.keys(SCRIPT.lines);
     // a lower-case name and a colon at the start of a line's words names who is talking: it must be in [voices]
     const unknown = [];
     Object.entries(SCRIPT.lines).forEach(([k, list]) => list.forEach(text => { const m = /^([a-z]+)(?:\.[a-z]+)?:/.exec(text); if (m && !(m[1] in VOICES)) unknown.push(k + ': ' + m[1]); }));
-    sec('rooftop.scene').forEach(({ key }) => { const n = key.split('.')[0]; if (n !== 'buddy' && !(n in VOICES)) unknown.push('rooftop.scene: ' + n); });
-    return { missing: [...named].filter(k => !SCRIPT.lines[k]), unused: have.filter(k => !used.has(k)), unknown, keys: have.length, sections: Object.keys(SCRIPT.sections).filter(Boolean).length };
+    vnSecs.forEach(s => sec(s).forEach(({ key }) => { const n = key.split('.')[0]; if (n !== 'buddy' && !VN_KEYS.includes(key) && !(n in VOICES)) unknown.push(s + ': ' + n); }));
+    const vnMissing = vnSecs.filter(n => !SCRIPT.sections[n]);   // a "next" line names a section that isn't there
+    return { missing: [...named].filter(k => !SCRIPT.lines[k]).concat(vnMissing.map(n => '[' + n + ']')), unused: have.filter(k => !used.has(k)), unknown, keys: have.length, sections: Object.keys(SCRIPT.sections).filter(Boolean).length };
   });
   expect('script', `every line the code asks for is in the script (${r.keys} names in ${r.sections} sections)`, !r.missing.length, 'missing: ' + r.missing.join(', '));
   expect('script', 'every line in the script is used somewhere', !r.unused.length, 'unused: ' + r.unused.join(', '));
@@ -571,12 +578,14 @@ const PLAYERS = {
     await p.click('#ovenopen'); for (const i of [0, 2, 4, 1, 3]) await p.click(`[data-hot=p${i}]`);   // ice the star, point to point
     await p.click('#takeshard');
   },
-  async dating(g, t, run){
+  async dating(g, t, run){                        // the rooftop and the park: tap through, picking run.joy's answers in turn
     const p = g.page;
     await p.waitForTimeout(1300);
-    for (let n = 0; n < 30 && !(await p.$('#vnchoices:not([hidden]) .vn__choice')); n++) await p.click('#vnbox');
-    await p.click(`.vn__choice[data-n="${run.route}"]`);
-    for (let n = 0; n < 8 && !(await p.$('#vnend')); n++) await p.click('#vnbox');
+    const picks = t.id === 'rooftop' ? (run.joy || [run.route, 0, 0, 0]).slice() : [];
+    for (let n = 0; n < 80 && !(await p.$('#vnend')); n++){
+      if (await p.$('#vnchoices:not([hidden]) .vn__choice')){ await p.click(`.vn__choice[data-n="${picks.length ? picks.shift() : 0}"]`); continue; }
+      await p.click('#vnbox');
+    }
     await p.click('#vnend');
   },
   async triviaroom(g, t, run){
@@ -648,9 +657,9 @@ const PLAYERS = {
    them they play all thirty middles. The phone picks by number key, the others by tapping. */
 async function checkPlay(browser){
   for (const run of [
-    { name: 'phone', viewport: { width: 390, height: 760 }, branch: 'bin', jungle: 'run', route: 2, right: true, self: 2, pick: 0 },
-    { name: 'laptop', viewport: { width: 1280, height: 720 }, branch: 'door', jungle: 'pet', route: 1, right: false, self: 1, pick: 1 },
-    { name: 'tablet', viewport: { width: 820, height: 1180 }, branch: 'club', club: 'drink', jungle: 'leave', route: 0, right: true, self: 3, pick: 2 }]){
+    { name: 'phone', viewport: { width: 390, height: 760 }, branch: 'bin', jungle: 'run', route: 2, joy: [2, 0, 0, 1], right: true, self: 2, pick: 0 },
+    { name: 'laptop', viewport: { width: 1280, height: 720 }, branch: 'door', jungle: 'pet', route: 1, joy: [1, 2, 1, 2], right: false, self: 1, pick: 1 },
+    { name: 'tablet', viewport: { width: 820, height: 1180 }, branch: 'club', club: 'drink', jungle: 'leave', route: 0, joy: [0, 1, 0, 0], right: true, self: 3, pick: 2 }]){
     const g = await open(browser, { viewport: run.viewport, random: 0.5 }), p = g.page;
     run.portals = 0;
     const rooms = await p.evaluate(() => ROOMS.map(t => ({ id: t.id, type: t.type, answers: t.questions.map(q => q.answer) })));
@@ -711,6 +720,94 @@ async function checkPlay(browser){
     expect('play', `${run.name}: no errors or warnings on the way`, !g.problems.length, g.problems.join('\n'));
     await g.ctx.close();
   }
+}
+
+/* ---------------------------------------------------------------- dating */
+/* The rooftop's talk with Joy, every path through it (3 first answers, 3 second, 2 third and 3
+   last: 54), each from a fresh game: the hearts end full for tier 1 and empty for tier 3, the
+   corner names the ending, its own lines play, and the button leads to A Month Later, which opens
+   with that tier's scene and then goes on to the Trivia Room. The tier each path should get is
+   worked out here from the script's points, apart from the game's own sums. Also: each of the six
+   third answers can end in any tier, a reload in the park picks it up with the same tier, and a
+   reload on the rooftop starts the talk over. */
+async function checkDating(browser){
+  const g = await open(browser, { still: true, random: 0.5 }), p = g.page;
+  const tree = await p.evaluate(() => {
+    const pts = sec => { const c = (SCRIPT.sections[sec] || []).find(l => l.key === 'points'); return c ? +c.text : 0; };
+    const nxt = sec => ((SCRIPT.sections[sec] || []).find(l => l.key === 'next') || { text: '' }).text.split(',').map(x => x.trim()).filter(Boolean).map(x => 'rooftop.' + x);
+    const answers = sec => { const out = []; (SCRIPT.sections[sec] || []).forEach(({ key, text }) => { if (key === 'answer') out.push(0); else if (key === 'points' && out.length) out[out.length - 1] = +text; }); return out; };
+    const paths = [];
+    nxt('rooftop.scene').forEach((a, ia) => nxt(a).forEach((b, ib) => nxt(b).forEach((c, ic) => answers(c).forEach((d, id) => paths.push({ picks: [ia, ib, ic, id], third: c.slice(8), sum: pts(a) + pts(b) + pts(c) + d })))));
+    const scene = k => (SCRIPT.sections['monthlater.' + k] || []).filter(l => !['choice', 'points', 'answer', 'next'].includes(l.key)).map(l => l.text);
+    const end = n => (SCRIPT.sections['rooftop.end.' + n] || []).map(l => l.text);
+    return { paths, warm: JOY.warm, cold: JOY.cold, scenes: { 1: scene('warm'), 2: scene('maybe'), 3: scene('cold') }, ends: { 1: end(1), 2: end(2), 3: end(3) }, words: { 1: words('rooftop.tier.1'), 2: words('rooftop.tier.2'), 3: words('rooftop.tier.3') }, park: words('monthlater.title') };
+  });
+  const tierOf = n => n >= tree.warm ? 1 : n <= tree.cold ? 3 : 2;
+  const room = () => p.evaluate(() => ROOMS[S.room].id);
+  const placeAt = id => p.evaluate(id => { newRun(); S.room = roomIndex(id); show(); }, id);
+  // tap through to the next choice or the exit, keeping every line seen
+  const talk = async () => {
+    const seen = [];
+    for (let n = 0; n < 40; n++){
+      if (await p.$('#vnend') || await p.$('#vnchoices:not([hidden]) .vn__choice')) return seen;
+      seen.push(await g.txt('#vntext')); await p.click('#vnbox');
+    }
+    throw new Error('the talk never got to a choice');
+  };
+  const bad = [], reached = {};
+  expect('dating', `the rooftop has ${tree.paths.length} paths through it (3 x 3 x 2 x 3 = 54)`, tree.paths.length === 54, tree.paths.length);
+  for (const path of tree.paths){
+    const want = tierOf(path.sum), id = path.picks.join('');
+    (reached[path.third] = reached[path.third] || new Set()).add(want);
+    try {
+      await placeAt('rooftop'); await p.waitForTimeout(40);
+      for (const k of path.picks){ await talk(); await p.click(`#vnchoices .vn__choice[data-n="${k}"]`); }
+      const seen = await talk();
+      const st = await p.evaluate(() => ({ tier: S.joyTier, joy: S.joy, steps: S.joyPath.length, route: S.route }));
+      const hearts = (await g.txt('#vnlove')).replace(/[^♥]/g, '').length, corner = await g.txt('#vncorner');
+      const problems = [];
+      if (st.tier !== want) problems.push(`tier ${st.tier}, not ${want} (points ${st.joy}, expected ${path.sum})`);
+      if ((want === 1) !== (hearts === 3) || (want === 3) !== (hearts === 0)) problems.push(`${hearts} hearts for tier ${want}`);
+      if (corner !== tree.words[want]) problems.push(`the corner says "${corner}"`);
+      if (!tree.ends[want].every(line => seen.some(t => line.endsWith(t) && t))) problems.push('its ending lines did not all play');
+      if (st.steps !== 4 || !st.route) problems.push('the path was not kept in S.joyPath and S.route');
+      await p.click('#vnend'); await p.waitForTimeout(60);
+      if (await room() !== 'monthlater') problems.push('the button went to ' + await room());
+      else {
+        const park = await talk();
+        if (await p.evaluate(() => vnDebug.tier) !== want) problems.push('the park opened with tier ' + await p.evaluate(() => vnDebug.tier));
+        if (park[0] !== tree.scenes[want][0]) problems.push(`the park opened with "${park[0]}"`);
+        await p.click('#vnend'); await p.waitForTimeout(60);
+        if (await room() !== 'triviaroom') problems.push('the park went on to ' + await room());
+      }
+      if (problems.length) bad.push(id + ': ' + problems.join('; '));
+    } catch (e) { bad.push(id + ': stopped: ' + e.message.split('\n')[0]); }
+  }
+  expect('dating', 'every path ends in the tier its points give, with the hearts, the corner and the ending lines to match, then the park opens by that tier and goes on to the Trivia Room', !bad.length, bad.join('\n'));
+  const short = Object.entries(reached).filter(([, s]) => s.size < 3).map(([k, s]) => `${k} reaches only ${[...s].join(', ')}`);
+  expect('dating', 'each of the six third answers can still end in any of the three tiers', Object.keys(reached).length === 6 && !short.length, short.join('; ') || Object.keys(reached).join(', '));
+  expect('dating', 'the first answers lead to three, then two, then three choices', [...new Set(tree.paths.map(x => x.third))].length === 6, JSON.stringify([...new Set(tree.paths.map(x => x.third))]));
+  // a reload in the park picks it up with the same tier; a reload on the rooftop starts the talk over
+  const pick = [];
+  try {
+    const harsh = tree.paths.find(x => tierOf(x.sum) === 3);
+    await placeAt('rooftop'); await p.waitForTimeout(40);
+    for (const k of harsh.picks){ await talk(); await p.click(`#vnchoices .vn__choice[data-n="${k}"]`); }
+    await talk(); await p.click('#vnend'); await p.waitForTimeout(80);
+    await p.reload(); await p.waitForTimeout(300);
+    const offer = await g.txt('#resume');
+    if (!offer.includes(tree.park)) pick.push(`the title offers "${offer}"`);
+    await p.click('#resume'); await p.waitForTimeout(100);
+    if (await room() !== 'monthlater' || await p.evaluate(() => vnDebug.tier) !== 3) pick.push('picking up did not land in the cold park');
+    await p.evaluate(() => localStorage.setItem('final-answer-run', JSON.stringify(Object.assign({}, S, { phase: 'play', room: roomIndex('rooftop'), at: 'rooftop', joy: 5, joyPath: ['thanks'], joyTier: 1 }))));   // a game saved on the rooftop with points already in it
+    await p.reload(); await p.waitForTimeout(300);
+    await p.click('#resume'); await p.waitForTimeout(100);
+    const fresh = await p.evaluate(() => ({ joy: S.joy, steps: S.joyPath.length, id: ROOMS[S.room].id }));
+    if (fresh.id !== 'rooftop' || fresh.joy !== 0 || fresh.steps) pick.push('picking up on the rooftop kept old points: ' + JSON.stringify(fresh));
+  } catch (e) { pick.push('stopped: ' + e.message.split('\n')[0]); }
+  expect('dating', 'a reload in the park picks it up with the same tier, and the rooftop starts its talk over', !pick.length, pick.join('; '));
+  expect('dating', 'no errors or warnings on the way', !g.problems.length, g.problems.join('\n'));
+  await g.ctx.close();
 }
 
 /* ---------------------------------------------------------------- diamonds */
@@ -945,7 +1042,7 @@ async function checkEdit(browser){
     voiced.who === thinking && voiced.words === door && voiced.voice === 'regis' && voiced.how === 'thinks', JSON.stringify(voiced));
   await g.jump('rooftop'); await p.waitForTimeout(250);
   expect('edit', 'section names ignore capitals, and a new first line plays first', (await g.txt('#vntext')) === 'A brand new opening line.', await g.txt('#vntext'));
-  for (let i = 0; i < 10 && !(await g.txt('#vnname')); i++){ await p.click('#vnbox'); await p.waitForTimeout(80); }
+  for (let i = 0; i < 10 && (await g.txt('#vnname')) !== 'Hinata'; i++){ await p.click('#vnbox'); await p.waitForTimeout(80); }   // past Regis's own lines to Joy's first
   expect('edit', 'a renamed speaker shows on her name tag', (await g.txt('#vnname')) === 'Hinata', await g.txt('#vnname'));
   await g.jump('waiting'); await p.waitForTimeout(50);
   expect('edit', 'line names ignore capitals', (await say()) === look, await say());
@@ -1254,7 +1351,7 @@ async function checkMap(){
 (async () => {
   if (!fs.existsSync(GAME)){ console.error('No game at ' + GAME); process.exit(2); }
   const browser = await playwright().chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
-  const ALL = { script: checkScript, text: checkText, play: checkPlay, diamonds: checkDiamonds, order: checkOrder, rooms: checkRooms, edit: checkEdit, castle: checkCastle, fling: checkFling, jungle: checkJungle, mmo: checkMmo, map: checkMap };
+  const ALL = { script: checkScript, text: checkText, play: checkPlay, dating: checkDating, diamonds: checkDiamonds, order: checkOrder, rooms: checkRooms, edit: checkEdit, castle: checkCastle, fling: checkFling, jungle: checkJungle, mmo: checkMmo, map: checkMap };
   const run = Object.keys(ALL).filter(k => !ONLY.length || ONLY.includes(k));
   const t0 = Date.now();
   await Promise.all(run.map(k => ALL[k](browser).catch(e => expect(k, 'ran to the end', false, e.stack || e.message))));

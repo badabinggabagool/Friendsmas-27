@@ -290,6 +290,20 @@ input::placeholder{color:#7482b8}
 .vn__love{color:#ffd0e0;white-space:pre}
 .vn__love--up{background:rgba(255,95,150,.88);color:#fff;animation:loveup .9s ease-out}
 @keyframes loveup{40%{transform:scale(1.25)}}
+.vn__love--down{background:rgba(70,80,120,.9);color:#cfd6ff;animation:lovedown .6s ease-out}
+@keyframes lovedown{20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.vn__pill--end{background:rgba(255,95,150,.88)}
+.vn__pill--tier2{background:rgba(150,110,170,.9)}
+.vn__pill--tier3{background:rgba(60,64,96,.92)}
+/* the park, a month later: painted in dots, with a border of darker dots like Seurat's own painted frames */
+.vn--park .vn__frame{position:absolute;inset:0;pointer-events:none;padding:9px;background:radial-gradient(circle,#2a3a78 42%,transparent 48%) 0 0/9px 9px,radial-gradient(circle,#d8743c 40%,transparent 46%) 4.5px 4.5px/9px 9px;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.vn--park .vn__petals i{width:.42rem;height:.42rem;border-radius:50%;background:#fff3b0;opacity:.7;animation-duration:16s}
+.vn--park .vn__petals i:nth-child(3n){background:#ffd0a0}.vn--park .vn__petals i:nth-child(3n+1){background:#b8e0ff}
+.vn--tier3 .vn__petals i{background:#dfe6f0;opacity:.45}
+.vn--park .vn__pill{background:rgba(42,58,120,.78)}
+.vn--park .vn__name{background:linear-gradient(90deg,#3f63b8,#e0844a)}
+.vn--park .vn__box{background:rgba(30,40,86,.82)}
 .vn__ui{position:absolute;left:50%;bottom:.9rem;width:min(100% - 1.6rem,46rem);transform:translateX(-50%);display:flex;flex-direction:column;gap:.7rem}
 .vn__box{position:relative;display:block;width:100%;min-height:6.6rem;padding:1.5rem 1.3rem 1.5rem;text-align:left;font:inherit;font-weight:500;font-size:1.15rem;line-height:1.55;color:#fff;cursor:pointer;
   background:linear-gradient(180deg,rgba(48,34,104,.9),rgba(26,20,66,.95));border:2px solid rgba(255,255,255,.9);border-radius:1.1rem;box-shadow:0 .35rem 0 rgba(20,12,50,.35),inset 0 0 0 3px rgba(255,150,200,.3)}
@@ -810,7 +824,8 @@ const ROOMS = [
   { id: 'truck',        type: 'truck' },         // every way out of the alley ends in the back of this truck
   { id: 'jungle',       type: 'jungle' },        // where the truck drops Regis
   { id: 'portal',       type: 'portal' },
-  { id: 'rooftop',      type: 'dating' },
+  { id: 'rooftop',      type: 'dating' },        // the day he met Joy, as an anime dating sim: the talk branches, and ends in a tier
+  { id: 'monthlater',   type: 'dating' },        // a month later, a Sunday in the park painted like Seurat: she meets him by that tier
   {
     /* The Trivia Room draws its own stage (triviaSvg). To show a picture instead, put it in the art
        folder and write its path in "background", in quotes, like art/trivia-room.png.
@@ -1062,7 +1077,7 @@ function svgDisc(cx, cy, r, f){
 }
 
 /* ---------- shared state and helpers ---------- */
-let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], diamonds: {}, known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, dog: false, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, bells: null, paperroute: null, star: null, rehearsal: null, porch: null, knot: null, flake: null, mobile: null, contract: null, elevator: null, portrait: null, still: null, goodroom: null, cubist: null, gallery: null, corpse: null, corpseLines: null, seatingRow: null, backTo: false, customer: false, coatcheck: null, playroom: null, macaw: null, jaguar: null, snowfort: null, marquee: null, bigboard: false, themesong: null, chest: false, kitchen: false, faucet: null, prom: null, drive: null, birthday: null, couch: null, signing: null, ask: null, hundred: null, lawn: null, antenna: null, name: null };   // truck: how Regis got into the truck
+let S = { phase: 'title', room: 0, items: [], shards: 0, visited: [], diamonds: {}, known: false, self: null, buddy: null, truck: null, mmo: null, final: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, dog: false, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, joy: 0, joyTier: null, joyPath: [], runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, bells: null, paperroute: null, star: null, rehearsal: null, porch: null, knot: null, flake: null, mobile: null, contract: null, elevator: null, portrait: null, still: null, goodroom: null, cubist: null, gallery: null, corpse: null, corpseLines: null, seatingRow: null, backTo: false, customer: false, coatcheck: null, playroom: null, macaw: null, jaguar: null, snowfort: null, marquee: null, bigboard: false, themesong: null, chest: false, kitchen: false, faucet: null, prom: null, drive: null, birthday: null, couch: null, signing: null, ask: null, hundred: null, lawn: null, antenna: null, name: null };   // truck: how Regis got into the truck
 let onKey = null;   // the current mini-game's keyboard handler, if any
 let raf = 0;        // the current mini-game's animation frame, if any
 let timers = [];    // the current mini-game's timeouts, if any
@@ -1128,7 +1143,7 @@ function show(){
 }
 function newRun(){
   forgetRun();
-  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], diamonds: {}, known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, dog: false, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, bells: null, paperroute: null, star: null, rehearsal: null, porch: null, knot: null, flake: null, mobile: null, contract: null, elevator: null, portrait: null, still: null, goodroom: null, cubist: null, gallery: null, corpse: null, corpseLines: null, seatingRow: null, backTo: false, customer: false, coatcheck: null, playroom: null, macaw: null, jaguar: null, snowfort: null, marquee: null, bigboard: false, themesong: null, chest: false, kitchen: false, faucet: null, prom: null, drive: null, birthday: null, couch: null, signing: null, ask: null, hundred: null, lawn: null, antenna: null, name: null, debug: !!S.debug };
+  S = { phase: 'play', room: 0, items: [], shards: 0, visited: [], diamonds: {}, known: false, self: null, buddy: null, truck: null, peeked: [], letGo: false, goose: false, phoned: false, soaked: false, rope: null, warmup: null, tape: null, survey: null, cue: null, storm: null, dog: false, lights: null, dance: null, speech: null, speechPoem: false, surveyStrikes: 0, snowballs: 0, detours: 0, mittenBack: false, coinPie: false, machine: null, darkroom: null, darkPrints: null, route: null, joy: 0, joyTier: null, joyPath: [], runes: false, shadows: null, mixtape: null, chairs: null, seating: null, card: null, angel: null, deadair: null, bells: null, paperroute: null, star: null, rehearsal: null, porch: null, knot: null, flake: null, mobile: null, contract: null, elevator: null, portrait: null, still: null, goodroom: null, cubist: null, gallery: null, corpse: null, corpseLines: null, seatingRow: null, backTo: false, customer: false, coatcheck: null, playroom: null, macaw: null, jaguar: null, snowfort: null, marquee: null, bigboard: false, themesong: null, chest: false, kitchen: false, faucet: null, prom: null, drive: null, birthday: null, couch: null, signing: null, ask: null, hundred: null, lawn: null, antenna: null, name: null, debug: !!S.debug };
   show();
 }
 
@@ -2173,7 +2188,7 @@ function screenArena(){
    screen once debug is on, or with the ` key. Rooms are listed from ROOMS
    and DEST, so anything added there shows up here by itself.
    ========================================================================= */
-const DEBUG = { buddy: '', bag: 'empty' };                      // how you arrive
+const DEBUG = { buddy: '', bag: 'empty', joy: '2' };                      // how you arrive
 let debugJump = null;                                            // tells a room to skip straight to one of its side rooms
 let debugFrom = null;                                            // where the room select was opened from, for its Back button
 function openRoomSelect(){
@@ -2192,7 +2207,7 @@ function debugRooms(){
   });
   return [
     { name: 'The main path, in order', rooms: ROOMS.map((t, i) => ({
-        id: t.id, label: `${t.type === 'dating' ? 'Rooftop dating sim' : t.title}${t.type === 'portal' ? (i === portals[0] ? ' (first visit)' : ' (second visit)') : ''}`, room: i })) },
+        id: t.id, label: `${t.id === 'rooftop' ? 'Rooftop dating sim' : t.title}${t.type === 'portal' ? (i === portals[0] ? ' (first visit)' : ' (second visit)') : ''}`, room: i })) },
     { name: 'Rooms inside those rooms', rooms: [
         { id: 'bin', from: 'alley', label: words('bin.title'), room: whereIs('alley'), jump: { branch: 'bin' } },
         { id: 'backroom', from: 'alley', label: words('backroom.title'), room: whereIs('alley'), jump: { branch: 'door' } },
@@ -2210,7 +2225,7 @@ function debugRooms(){
 
 /* Set the game up as if you had played to this room, then open it. */
 function debugGo(entry){
-  const arrive = { items: DEBUG.bag === 'all' ? Object.keys(ITEMS) : [], buddy: DEBUG.buddy || null, peeked: [], detours: 0, route: null, debug: true };
+  const arrive = { items: DEBUG.bag === 'all' ? Object.keys(ITEMS) : [], buddy: DEBUG.buddy || null, peeked: [], detours: 0, route: null, joyTier: +DEBUG.joy, joy: { 1: JOY.warm, 2: 0, 3: JOY.cold }[DEBUG.joy], joyPath: [], debug: true };   // how the rooftop went, for A Month Later
   if (entry.go === 'win'){
     S = Object.assign(arrive, { phase: 'win', room: ROOMS.length - 1, shards: SHARDS_NEEDED, visited: [], known: true, self: 'guest' });
     return show();
@@ -2250,6 +2265,7 @@ function screenDebug(){
     <div class="segs">
       ${group('Companion', 'buddy', [['', 'None'], ['cat', 'Alley cat'], ['pigeon', 'The pigeon']])}
       ${group('Bag', 'bag', [['empty', 'Empty'], ['all', 'Every item']])}
+      ${group('Rooftop ended', 'joy', [['1', 'Tier 1: nice'], ['2', 'Tier 2: iffy'], ['3', 'Tier 3: mad']])}
     </div>
     ${rooms.map((g, gi) => `<h3 class="dbg__group">${g.name}</h3><div class="dbg__grid">${g.rooms.map((r, ri) =>
       `<button class="btn btn--alt dbg__room${here(r) ? ' dbg__room--here' : ''}" type="button" data-room="${esc(r.id)}" data-g="${gi}" data-r="${ri}"${here(r) ? ' aria-current="true"' : ''}>${esc(r.label)}</button>`).join('')}</div>`).join('')}`;
@@ -14822,17 +14838,31 @@ DEST.roof.play = roofChest;
 
 
 /* =========================================================================
-   THE DATING SIM. For one room the pixel art is gone: a painted rooftop at
-   sunset, a character with changing expressions, a text box with a name
-   tag, and a choice about what to say to her. The choice is saved in S.route
-   ('thanks', 'ibm' or 'spaghetti') for the rooms that will follow it.
-   Its words are in the script: [rooftop], [rooftop.scene] (who speaks, which
-   face, what text) and a section for each answer.
+   THE DATING SIM. For a while the pixel art is gone: an anime dating sim,
+   with a painting behind, a character with changing expressions, a text box
+   with a name tag, and choices about what to say to her. Two rooms use it:
+   the rooftop at sunset (the day Regis first met Joy) and, right after it,
+   A Month Later, a Sunday in the park painted like Seurat.
+   The talk is a tree in the script: [rooftop.scene] plays first, and its
+   "next" line names the answers to choose from, each a section of its own
+   ([rooftop.thanks], [rooftop.coffee], [rooftop.coffee.love] ...) with
+   its own "next" line, or "answer" lines for the last question. Every choice
+   and answer has "points"; they add up in S.joy, the hearts follow them, and
+   at the end JOY's cut-offs turn them into a tier in S.joyTier (1 very nice,
+   2 iffy, 3 she's mad), which picks [rooftop.end.N] and the park's opening
+   ([monthlater.warm], [monthlater.maybe] or [monthlater.cold]).
+   S.route keeps the first answer ('thanks', 'ibm' or 'spaghetti') and
+   S.joyPath every pick, in order, for the rooms that will follow.
    ========================================================================= */
 /* The dating sim's character: one picture per face, cut out of its background and saved as
    WebP in art/. The names match the faces in the script's [rooftop.scene] lines. */
 const VN_FACES = { neutral: 'art/neutral.webp', smile: 'art/happy.webp', pout: 'art/pouting_blush.webp', blush: 'art/flustered_blush.webp', shy: 'art/shy_blush.webp', sour: 'art/eye_roll.webp', shocked: 'art/shocked.webp' };
-/* One line of the rooftop scene, as { who, face, text }. The line's name says who is talking, by
+/* Points to tiers: warm or more is tier 1, cold or less is tier 3, and in between is tier 2. */
+const JOY = { warm: 3, cold: -3 };
+const joyTier = n => n >= JOY.warm ? 1 : n <= JOY.cold ? 3 : 2;
+const joyHearts = n => n >= JOY.warm ? 3 : n >= 1 ? 2 : n > JOY.cold ? 1 : 0;   // so 3 hearts at the end is tier 1, none is tier 3
+const JOY_SCENE = { 1: 'warm', 2: 'maybe', 3: 'cold' };   // the park's opening, by tier
+/* One line of a dating-sim scene, as { who, face, text }. The line's name says who is talking, by
    the names in [voices]: "narrator", or "joy" with her face after the dot. "buddy" lines are the
    narrator's too. who is the name tag to show ('' for none). */
 function vnLine({ key, text }){
@@ -14840,14 +14870,33 @@ function vnLine({ key, text }){
   if (!(voice in VOICES)) console.warn(`"${voice}" is not in the script's [voices]: ${text}`);
   return { who: VOICES[voice] || '', face: VN_FACES[face] ? face : '', text };
 }
-/* The scene in order, from [rooftop.scene]. A buddy line only plays if that companion is with you. */
-const vnScene = () => (SCRIPT.sections['rooftop.scene'] || [])
-  .filter(({ key }) => !key.startsWith('buddy.') || key === 'buddy.' + S.buddy).map(vnLine);
-/* The three answers, each with its own section: [rooftop.thanks], [rooftop.ibm] and [rooftop.spaghetti]. */
-const VN_CHOICES = ['thanks', 'ibm', 'spaghetti'].map(k => {
-  const sec = 'rooftop.' + k, reply = (SCRIPT.sections[sec] || []).find(({ key }) => key.startsWith('joy'));
-  return { k, label: words(sec + '.choice'), route: words(sec + '.route'), reply: reply ? vnLine(reply) : { text: '[' + sec + '.joy]' } };
-});
+/* One point of the talk, from its section: { sec, label, points, talk, next, answers }. talk is
+   the lines to play (a buddy line only if that companion is with you), next the sections that can
+   come after it, and answers the last question's answers, each { label, points }. */
+const VN_KEYS = ['choice', 'points', 'answer', 'next'];
+function vnNode(room, sec){
+  const node = { sec, label: '', points: 0, talk: [], next: [], answers: [] };
+  if (!SCRIPT.sections[sec]) console.warn('Missing script section: [' + sec + ']');
+  let last = node;                                    // "points" belongs to the choice or answer just above it
+  (SCRIPT.sections[sec] || []).forEach(({ key, text }) => {
+    if (key === 'choice') node.label = text;
+    else if (key === 'points') last.points = parseFloat(text) || 0;
+    else if (key === 'answer') node.answers.push(last = { label: text, points: 0 });
+    else if (key === 'next') node.next = text.split(',').map(s => s.trim().toLowerCase()).filter(Boolean).map(s => room + '.' + s);
+    else if (!key.startsWith('buddy.') || key === 'buddy.' + S.buddy) node.talk.push(vnLine({ key, text }));
+  });
+  return node;
+}
+/* Every section the talk can reach from a start, for the checks. */
+function vnTree(room, start, seen = new Set()){
+  if (seen.has(start)) return seen;
+  seen.add(start);
+  (SCRIPT.sections[start] || []).forEach(({ key, text }) => { if (key === 'next') text.split(',').map(s => s.trim().toLowerCase()).filter(Boolean).forEach(s => vnTree(room, room + '.' + s, seen)); });
+  return seen;
+}
+/* The first three answers on the rooftop, by name, for the path map. */
+const VN_CHOICES = vnNode('rooftop', 'rooftop.scene').next.map(sec => ({ k: sec.slice(8), label: words(sec + '.choice'), route: words(sec + '.choice') }));
+
 
 /* ---- the painting: sky, city, rooftop and blossoms in smooth vector art, with the character
         in front: one picture per face from VN_FACES, and the CSS shows the current one ---- */
@@ -14932,9 +14981,106 @@ function fitVnArt(){
 }
 addEventListener('resize', fitVnArt);
 
-function datingSound(){   // the rooftop: a city far below, a soft breeze, and a slow, warm electric-piano loop (original), the kind these
+/* ---- the park, a month later: a Sunday by the river, painted the way Seurat painted, in dots of
+        pure colour side by side (a colour and its opposite, so the eye mixes them). Every area
+        is filled with a tile of dots from parkDots(). The light is by tier: a warm gold
+        afternoon (1), a soft hazy one (2), or grey and cool (3). Sal's coffee cart is on the path. ---- */
+const PARK = {
+  1: { sky: ['#6fa4dc', '#cfe3f0', '#fbe9b4'], skyDots: ['#fff6c8', '#9cc6ee', '#ffd6a8', '#ffffff'], far: ['#86a878', '#b8c890', '#9db0c8', '#c8a8a0'],
+       water: ['#4f92c4', '#9fd0ec', '#f4dc90', '#2f6aa0', '#ffffff'], sun: ['#8fbc4a', '#dfe47a', '#f4b25a', '#5f9e3c', '#bfe070'],
+       shade: ['#356a4c', '#2a5470', '#6e5aa4', '#4c8a48', '#1e4638'], leaf: ['#3a6c38', '#74a440', '#284c5c', '#b0c45c', '#20402c'],
+       path: ['#eccf90', '#fbebbc', '#e4a462', '#c8d8a0'], wash: '#ffcf70', washOn: .3 },
+  2: { sky: ['#93aecb', '#d2dbe2', '#ede2c6'], skyDots: ['#f0ecd8', '#a8bcd6', '#e8cdb6', '#ffffff'], far: ['#90a688', '#b4bea0', '#a8b4c4', '#c0aca8'],
+       water: ['#5e8fb2', '#a4c6dc', '#e6d8a6', '#3d6a8e', '#f4f4f4'], sun: ['#8aae58', '#cad88a', '#e2b878', '#5e8e48', '#b2cc80'],
+       shade: ['#3c6652', '#34566e', '#6a6296', '#4e7e50', '#26463c'], leaf: ['#3e6a40', '#729a4c', '#30505c', '#a4b868', '#26402e'],
+       path: ['#e2cfa0', '#f4e8c8', '#d6a874', '#c4d0a8'], wash: '#f0dcb0', washOn: .18 },
+  3: { sky: ['#7f8ca0', '#aab4c0', '#cfd0cc'], skyDots: ['#d8dce4', '#8e9ab0', '#c4bcc0', '#eeeeee'], far: ['#7c8c84', '#a0a8a0', '#8e9cb0', '#a8a0a8'],
+       water: ['#566e84', '#8ea4b8', '#b8b8a8', '#34485e', '#dde4ea'], sun: ['#6e8a5e', '#a4b48c', '#b8a07c', '#4e6e52', '#90a888'],
+       shade: ['#2e4a4c', '#2c4058', '#58507c', '#3c5a48', '#1e3232'], leaf: ['#2e4e3a', '#587a4c', '#283e50', '#7c9064', '#1c3028'],
+       path: ['#cfc4a8', '#e2dccc', '#b8a084', '#aab4a4'], wash: '#7c90b8', washOn: .22 }
+};
+/* A tile of dots, for an SVG pattern: a base colour, then dots in the others, placed by a fixed
+   random sequence so the painting is the same every time. Dots near an edge are drawn again on
+   the other side, so the tiles meet without a seam. */
+function parkDots(id, cols, size = 14, rot = 0, r = 1.7, base = true){
+  let seed = 0;
+  for (const ch of id) seed = (seed * 31 + ch.charCodeAt(0)) % 233280;
+  const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  let s = `<pattern id="${id}" width="${size}" height="${size}" patternUnits="userSpaceOnUse" patternTransform="rotate(${rot})">` + (base ? `<rect width="${size}" height="${size}" fill="${cols[0]}"/>` : '');
+  const n = Math.round(size * size / 8.5), dots = base ? cols.slice(1) : cols;
+  for (let k = 0; k < n; k++){
+    const x = rnd() * size, y = rnd() * size, rr = (r * (.75 + rnd() * .5)).toFixed(2), c = dots[k % dots.length];
+    const xs = [0].concat(x < rr ? [size] : x > size - rr ? [-size] : []), ys = [0].concat(y < rr ? [size] : y > size - rr ? [-size] : []);
+    for (const dx of xs) for (const dy of ys) s += `<circle cx="${(x + dx).toFixed(1)}" cy="${(y + dy).toFixed(1)}" r="${rr}" fill="${c}"/>`;
+  }
+  return s + '</pattern>';
+}
+function parkArt(tier){
+  const P = PARK[tier] || PARK[2];
+  const fig = ['#24243e', '#3e3466', '#16263a', '#5a3e52'];
+  let s = `<svg class="vn__art vn__art--park" id="vnart" data-face="none" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${tier === 3 ? 'A grey Sunday in the park by a river, painted in tiny dots. A bench with an open book on it.' : tier === 1 ? 'A golden Sunday afternoon in the park by a river, painted in tiny dots. A picnic blanket with two coffee cups.' : 'A hazy Sunday in the park by a river, painted in tiny dots.'} A coffee cart on the path, a sailboat on the water, people strolling.">
+  <defs>
+    <linearGradient id="pkSky" gradientUnits="userSpaceOnUse" x1="0" y1="-220" x2="0" y2="160"><stop offset="0" stop-color="${P.sky[0]}"/><stop offset=".7" stop-color="${P.sky[1]}"/><stop offset="1" stop-color="${P.sky[2]}"/></linearGradient>
+    ${parkDots('pkSkyDots', P.skyDots, 16, 12, 1.5, false)}
+    ${parkDots('pkFar', P.far, 10, 30, 1.3)}
+    ${parkDots('pkWater', P.water, 12, 0, 1.5)}
+    ${parkDots('pkSun', P.sun, 14, 20, 1.8)}
+    ${parkDots('pkShade', P.shade, 14, 65, 1.8)}
+    ${parkDots('pkLeaf', P.leaf, 13, 40, 1.9)}
+    ${parkDots('pkPath', P.path, 12, 75, 1.6)}
+    ${parkDots('pkFig', fig, 8, 10, 1.1)}
+    ${parkDots('pkBark', ['#4a3a34', '#6e5a44', '#2c3444', '#8a6e4e'], 8, 80, 1.2)}
+    ${parkDots('pkWhite', ['#f6f2e8', '#ffffff', '#d8e4f0', '#f4dcc0'], 8, 0, 1.2)}
+    ${parkDots('pkRed', ['#c8463c', '#e86a4a', '#8a3a5a', '#f09060'], 8, 0, 1.2)}
+    <radialGradient id="pkGlow" cx="540" cy="10" r="380" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${P.wash}" stop-opacity=".75"/><stop offset="1" stop-color="${P.wash}" stop-opacity="0"/></radialGradient>
+    <linearGradient id="vnGirlFade" x1="0" y1="0" x2="0" y2="1"><stop offset=".86" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+    <mask id="vnGirlMask" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#vnGirlFade)"/></mask>
+  </defs>`;
+  // the sky, its dots, and on a grey day a long low cloud
+  s += '<rect x="0" y="-220" width="640" height="390" fill="url(#pkSky)"/><rect x="0" y="-220" width="640" height="390" fill="url(#pkSkyDots)" opacity=".55"/>';
+  if (tier === 3) s += '<path d="M-10,-40 C80,-70 200,-50 300,-66 S520,-70 650,-48 L650,30 C520,10 380,24 260,14 S60,20 -10,30Z" fill="url(#pkFar)" opacity=".55"/>';
+  if (tier === 1) s += '<circle cx="540" cy="-30" r="34" fill="url(#pkWhite)" opacity=".9"/>';
+  // the far bank: a band of trees and two small houses, faint across the water
+  s += '<path d="M-10,166 L-10,140 C30,118 60,128 90,120 C130,110 160,126 200,118 C250,108 280,128 330,122 C380,114 420,126 460,116 C510,106 560,124 600,118 L650,122 L650,166Z" fill="url(#pkFar)"/>';
+  s += '<rect x="372" y="126" width="22" height="24" fill="url(#pkWhite)" opacity=".8"/><path d="M369,127 L383,116 L397,127Z" fill="url(#pkRed)" opacity=".7"/><rect x="408" y="132" width="16" height="18" fill="url(#pkWhite)" opacity=".7"/><rect x="430" y="104" width="5" height="46" fill="url(#pkFig)" opacity=".5"/>';
+  // the river and a sailboat
+  s += '<rect x="-10" y="150" width="660" height="56" fill="url(#pkWater)"/>';
+  s += '<path d="M470,182 L520,182 L512,190 L478,190Z" fill="url(#pkFig)"/><path d="M494,180 L494,126 L520,178Z" fill="url(#pkWhite)"/><path d="M490,178 L490,140 L472,178Z" fill="url(#pkWhite)" opacity=".85"/>';
+  // the near bank: lawn in the sun, with the long shadows of the trees across it
+  s += '<path d="M-10,212 C80,202 200,208 320,200 C440,194 560,204 650,198 L650,540 L-10,540Z" fill="url(#pkSun)"/>';
+  s += '<path d="M-10,300 C160,286 420,262 650,236 L650,300 C420,322 200,352 -10,380Z" fill="url(#pkShade)"/>';
+  s += '<path d="M-10,470 C200,452 420,470 650,446 L650,540 L-10,540Z" fill="url(#pkShade)"/>';
+  // the path, curving in from the right
+  s += '<path d="M650,268 C560,276 470,300 400,336 C330,372 260,404 210,450 C190,470 186,500 190,540 L290,540 C284,506 292,476 320,452 C370,410 450,372 520,346 C580,324 620,316 650,312Z" fill="url(#pkPath)"/>';
+  // two strollers in profile, very upright, one under a parasol, and a small dog
+  s += '<g opacity=".92" transform="translate(56 6)"><path d="M96,240 L92,206 C92,196 100,192 104,196 L108,206 L116,240Z" fill="url(#pkFig)"/><path d="M108,240 C118,238 124,232 122,224 L112,222Z" fill="url(#pkFig)"/><circle cx="101" cy="189" r="5" fill="url(#pkFig)"/><path d="M86,178 C92,166 112,166 118,178Z" fill="url(#pkRed)"/><path d="M102,178 L102,196" stroke="#2a2440" stroke-width="1.2"/></g>';
+  s += '<g opacity=".92"><path d="M552,252 L554,214 L566,214 L568,252Z" fill="url(#pkFig)"/><circle cx="560" cy="206" r="5" fill="url(#pkFig)"/><rect x="554" y="190" width="12" height="11" fill="url(#pkFig)"/><rect x="551" y="200" width="18" height="2.4" fill="#24243e"/><path d="M572,226 L582,252" stroke="#24243e" stroke-width="1.4"/></g>';
+  s += '<path d="M590,256 C592,248 604,246 610,250 L614,246 L616,252 L612,258 L592,260Z" fill="url(#pkFig)"/>';
+  // trees at the edges, tall and straight, their leaves in heavy dots
+  [[34, 18], [604, 14]].forEach(([x, w]) => { s += `<path d="M${x},-220 L${x + w},-220 L${x + w + 6},330 L${x - 6},330Z" fill="url(#pkBark)"/>`; });
+  s += '<g fill="url(#pkLeaf)"><ellipse cx="40" cy="-150" rx="120" ry="90"/><ellipse cx="0" cy="-40" rx="90" ry="70"/><ellipse cx="110" cy="-70" rx="70" ry="60"/><ellipse cx="610" cy="-140" rx="110" ry="96"/><ellipse cx="660" cy="-30" rx="80" ry="80"/><ellipse cx="540" cy="-90" rx="60" ry="50"/></g>';
+  // Sal's coffee cart on the path, under a striped umbrella
+  s += '<g><path d="M80,232 L80,206" stroke="#2a2440" stroke-width="1.6"/><path d="M52,210 C58,190 102,190 108,210Z" fill="url(#pkRed)"/><path d="M66,210 C68,196 72,192 80,191 C76,196 74,202 74,210Z M86,210 C86,202 84,196 80,191 C88,192 92,196 94,210Z" fill="url(#pkWhite)"/>';
+  s += '<rect x="58" y="232" width="46" height="30" fill="url(#pkWhite)"/><rect x="58" y="232" width="46" height="5" fill="url(#pkRed)"/><circle cx="66" cy="266" r="5" fill="url(#pkFig)"/><circle cx="96" cy="266" r="5" fill="url(#pkFig)"/>';
+  s += '<text x="81" y="253" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#5a2e3a" letter-spacing=".5">SAL\'S</text></g>';
+  // a bench on the right; on a grey day her open book is on it
+  s += '<rect x="470" y="300" width="96" height="6" fill="url(#pkBark)"/><rect x="470" y="286" width="96" height="5" fill="url(#pkBark)"/><rect x="476" y="306" width="4" height="16" fill="url(#pkBark)"/><rect x="556" y="306" width="4" height="16" fill="url(#pkBark)"/>';
+  if (tier === 3) s += '<path d="M496,300 L512,294 L528,300 L512,304Z" fill="url(#pkWhite)"/><path d="M512,294 L512,304" stroke="#6a5a5a" stroke-width=".8"/>';
+  // on a good Sunday, a picnic blanket in front with two coffee cups from Sal's
+  if (tier === 1) s += '<path d="M70,334 L196,322 L214,362 L78,378Z" fill="url(#pkRed)"/><path d="M100,331 L110,374 M140,327 L152,370 M178,324 L192,366" stroke="#f6f2e8" stroke-width="5" opacity=".75"/><path d="M118,338 L128,338 L126,354 L120,354Z M136,340 L146,340 L144,356 L138,356Z" fill="url(#pkWhite)"/>';
+  // her shadow on the grass, long in the warm light, then Joy herself
+  s += `<ellipse class="vn__shadow" cx="${tier === 1 ? 286 : 316}" cy="468" rx="${tier === 1 ? 120 : 78}" ry="14" fill="url(#pkShade)" opacity=".75"/>`;
+  s += `<g class="vn__girl" mask="url(#vnGirlMask)">${Object.keys(VN_FACES).map(f =>
+    `<image data-f="${f}" href="${VN_FACES[f]}" x="194" y="24" width="252" height="448"/>`).join('')}</g>`;
+  // the light of the day over everything
+  s += `<rect x="-10" y="-220" width="660" height="760" fill="url(#pkGlow)" style="mix-blend-mode:soft-light"/><rect x="-10" y="-220" width="660" height="760" fill="${P.wash}" opacity="${P.washOn}" style="mix-blend-mode:soft-light"/>`;
+  return s + '</svg>';
+}
+
+function datingSound(tier = 0){   // the rooftop: a city far below, a soft breeze, and a slow, warm electric-piano loop (original), the kind these
                           // games play under every sunset. Words type out with little blips, a bright one for Joy, a soft hush for the
-                          // narration. A choice brings a sparkle, and the pixels creeping back in sound like the music falling to 8 bits.
+                          // narration. A choice brings a sparkle (a rude one a flat little drop), and the pixels creeping back in sound
+                          // like the music falling to 8 bits. In the park (tier 1 to 3) the loop changes with the tier, and birds call.
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return null;
   let ac;
@@ -14956,7 +15102,10 @@ function datingSound(){   // the rooftop: a city far below, a soft breeze, and a
   };
   const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
   // four slow bars: Fmaj7, Em7, Dm9, Cmaj7, each chord twice with a little melody note over it
-  const BARS = [[53, [57, 60, 64, 65], 76], [52, [55, 59, 62, 64], 74], [50, [53, 57, 60, 64], 72], [48, [52, 55, 59, 64], 71]];
+  const BARS = tier === 1 ? [[55, [59, 62, 66, 67], 78], [52, [55, 59, 62, 66], 76], [57, [60, 64, 67, 71], 74], [50, [54, 57, 60, 64], 73]]   // the park, a good Sunday: G major, brighter
+    : tier === 2 ? [[53, [57, 60, 64, 65], 76], [50, [53, 57, 60, 64], 74], [55, [59, 62, 65, 69], 72], [48, [52, 55, 59, 62], 71]]           // a careful one
+    : tier === 3 ? [[57, [60, 64, 67, 71], 76], [53, [57, 60, 64, 67], 72], [50, [53, 57, 60, 65], 74], [52, [56, 59, 62, 64], 71]]           // a cold one: A minor
+    : [[53, [57, 60, 64, 65], 76], [52, [55, 59, 62, 64], 74], [50, [53, 57, 60, 64], 72], [48, [52, 55, 59, 64], 71]];
   const BEAT = .85;
   const timers = [];
   const after = (ms, fn) => timers.push(setTimeout(fn, ms));
@@ -14971,6 +15120,16 @@ function datingSound(){   // the rooftop: a city far below, a soft breeze, and a
     after(BEAT * 4000, play);
   };
   after(400, play);
+  if (tier){                                             // the park: a bird now and then, two quick rising whistles
+    bg.gain.value = .03;
+    const bird = () => {
+      if (crush) return;
+      const t = ac.currentTime + .05;
+      [0, .16].forEach(d => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(2600, t + d); o.frequency.exponentialRampToValueAtTime(3900, t + d + .09); g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(tier === 3 ? .006 : .012, t + d + .01); g.gain.exponentialRampToValueAtTime(.001, t + d + .11); o.connect(g); g.connect(out); o.start(t + d); o.stop(t + d + .13); });
+      after((tier === 3 ? 7000 : 3500) + Math.random() * 4000, bird);
+    };
+    after(1500, bird);
+  }
   let lastBlip = 0;
   return {
     blip: who => {                                       // a letter or two typing out
@@ -14984,6 +15143,14 @@ function datingSound(){   // the rooftop: a city far below, a soft breeze, and a
       const t = ac.currentTime + .02;
       [1319, 1568, 2093, 2637, 3136].forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0, t + i * .05); g.gain.linearRampToValueAtTime(.05, t + i * .05 + .005); g.gain.exponentialRampToValueAtTime(.001, t + i * .05 + .6); o.connect(g); g.connect(out); o.start(t + i * .05); o.stop(t + i * .05 + .7); });
     },
+    sour: () => {                                        // a rude answer: two flat notes, falling
+      const t = ac.currentTime + .02;
+      [[392, 0], [370, .14]].forEach(([f, d]) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(.05, t + d + .01); g.gain.exponentialRampToValueAtTime(.001, t + d + .3); o.connect(g); g.connect(out); o.start(t + d); o.stop(t + d + .32); });
+    },
+    end: n => {                                          // the rooftop's tier: a rising chord, an open fifth, or a low falling one
+      const t = ac.currentTime + .05, notes = n === 1 ? [72, 76, 79, 84] : n === 2 ? [67, 74] : [64, 60, 57];
+      notes.forEach((m, i) => ep(mtof(m), t + i * (n === 3 ? .22 : .1), 1.6, .05, out));
+    },
     pixels: () => {                                      // the sunset melts back into 8 bits: the loop drops out and a square-wave version falls away
       crush = true; timers.forEach(clearTimeout);
       const t = ac.currentTime + .05;
@@ -14995,20 +15162,23 @@ function datingSound(){   // the rooftop: a city far below, a soft breeze, and a
 }
 
 GAMES.dating = (t, ui) => {
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const lines = vnScene();
-  let i = -1, typing = false, full = '', mode = 'talk', love = 1;
-  const snd = datingSound();                         // the press that brought you here starts it
+  const room = t.id, park = room !== 'rooftop', reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!park){ S.joy = 0; S.joyTier = null; S.joyPath = []; S.route = null; }   // the rooftop starts the count over, also when a game is picked up here
+  if (typeof S.joy !== 'number') S.joy = 0;
+  const tier = park ? (S.joyTier || joyTier(S.joy)) : 0;
+  let typing = false, full = '', mode = 'talk', node = null, queue = [], ended = false;
+  const snd = datingSound(tier);                     // the press that brought you here starts it
   if (snd) cleanup = () => snd.close();
 
   $('#app').classList.add('vn-mode');
   stage.className = 'stage stage--vn';
   const petals = Array.from({ length: 12 }, (_, n) => `<i style="left:${(n * 8.3 + 3) % 100}%;animation-delay:${-(n * 1.7) % 9}s;animation-duration:${7 + (n % 4) * 1.6}s"></i>`).join('');
   stage.innerHTML = `
-    <div class="vn" id="vn">
-      ${vnArt()}
+    <div class="vn${park ? ' vn--park vn--tier' + tier : ''}" id="vn">
+      ${park ? parkArt(tier) : vnArt()}
+      ${park ? '<div class="vn__frame" aria-hidden="true"></div>' : ''}
       <div class="vn__petals" aria-hidden="true">${petals}</div>
-      <div class="vn__top"><span class="vn__pill">${words('rooftop.corner')}</span><span class="vn__pill vn__love" id="vnlove"></span></div>
+      <div class="vn__top"><span class="vn__pill" id="vncorner">${words(room + '.corner')}</span><span class="vn__pill vn__love" id="vnlove"></span></div>
       <div class="vn__ui">
         <div class="vn__choices" id="vnchoices" hidden></div>
         <button class="vn__box" id="vnbox" type="button">
@@ -15018,8 +15188,15 @@ GAMES.dating = (t, ui) => {
         </button>
       </div>
     </div>`;
-  const art = $('#vnart'), box = $('#vnbox'), text = $('#vntext'), name = $('#vnname');
-  const hearts = () => { $('#vnlove').textContent = '♥'.repeat(love) + '♡'.repeat(3 - love) + '  ' + words('rooftop.affection'); $('#vnlove').setAttribute('aria-label', `Affection ${love} of 3`); };
+  const art = $('#vnart'), box = $('#vnbox'), text = $('#vntext'), name = $('#vnname'), love = $('#vnlove');
+  const hearts = (was) => {
+    const n = joyHearts(S.joy);
+    love.textContent = '♥'.repeat(n) + '♡'.repeat(3 - n) + '  ' + words(room + '.affection');
+    love.setAttribute('aria-label', `Affection ${n} of 3`);
+    if (was === undefined || was === n) return;
+    love.classList.remove('vn__love--up', 'vn__love--down'); void love.offsetWidth;
+    love.classList.add(n > was ? 'vn__love--up' : 'vn__love--down');
+  };
 
   const say = l => {
     if (l.face) art.dataset.face = l.face;
@@ -15038,52 +15215,77 @@ GAMES.dating = (t, ui) => {
     };
     step();
   };
-  const choose = c => {
+  const button = (label, id) => {                    // the last button, which leaves the room
+    mode = 'done';
+    $('#vnmore').hidden = true;
+    const el = $('#vnchoices');
+    el.hidden = false;
+    el.innerHTML = `<button class="vn__choice vn__choice--go" id="${id}" type="button">${label}</button>`;
+    $('#' + id).onclick = e => { e.stopPropagation(); ui.next(); };
+    focus($('#' + id));
+  };
+  // the talk has run out at a point with nothing after it: the rooftop ends by its tier, the park says its outro
+  const finish = () => {
+    if (!park && !ended){
+      ended = true;
+      S.joyTier = joyTier(S.joy);
+      $('#vncorner').textContent = words('rooftop.tier.' + S.joyTier);
+      $('#vncorner').classList.add('vn__pill--end', 'vn__pill--tier' + S.joyTier);
+      if (snd) snd.end(S.joyTier);
+      return enter(vnNode(room, 'rooftop.end.' + S.joyTier));
+    }
+    if (park && mode !== 'outro' && SCRIPT.lines[room + '.outro']){
+      mode = 'outro';
+      if (snd) snd.pixels();
+      return say({ text: words(room + '.outro') });
+    }
+    button(words(room + '.back'), 'vnend');
+  };
+  const offer = () => {                              // the choices: the sections in "next", or the last question's answers
+    mode = 'choose';
+    $('#vnmore').hidden = true;
+    const opts = node.next.length ? node.next.map(sec => vnNode(room, sec)) : node.answers;
+    const el = $('#vnchoices');
+    el.hidden = false;
+    el.innerHTML = opts.map((c, n) => `<button class="vn__choice" type="button" data-n="${n}"><b>${n + 1}</b>${c.label || '[' + (c.sec || '') + '.choice]'}</button>`).join('');
+    el.querySelectorAll('button').forEach(b => { b.onclick = e => { e.stopPropagation(); choose(opts[+b.dataset.n], +b.dataset.n); }; });
+    onKey = e => { const n = +e.key; if (n >= 1 && n <= opts.length) choose(opts[n - 1], n - 1); };
+    focus(el.querySelector('button'));
+  };
+  const choose = (c, n) => {
     onKey = null;
     $('#vnchoices').hidden = true;
-    S.route = c.k;
-    love = 3; hearts();
-    if (snd) snd.choose();
-    $('#vnlove').classList.add('vn__love--up');
-    mode = 'reply';
+    const was = joyHearts(S.joy);
+    S.joy += c.points;
+    S.joyPath = (S.joyPath || []).concat(c.sec ? c.sec.slice(room.length + 1) : 'answer.' + (n + 1));
+    if (c.sec && !S.route) S.route = c.sec.slice(room.length + 1);
+    hearts(was);
+    if (snd) c.points < 0 ? snd.sour() : snd.choose();
     $('#vnmore').hidden = false;
-    say(c.reply);
-    box.dataset.route = c.route;
+    mode = 'talk';
     focus(box);
+    if (c.sec) return enter(c);
+    node = { talk: [], next: [], answers: [] };      // an answer to the last question: the talk ends here, by tier
+    finish();
+  };
+  const enter = n => { node = n; queue = n.talk.slice(); mode = 'talk'; step(); };
+  const step = () => {
+    if (queue.length) return say(queue.shift());
+    if (node.next.length || node.answers.length) return offer();
+    finish();
   };
   const advance = () => {
     if (typing){ typing = false; text.textContent = full; return; }
     if (mode === 'choose' || mode === 'done') return;
-    if (mode === 'reply'){
-      mode = 'outro';
-      if (snd) snd.pixels();
-      return say({ text: words('rooftop.outro', { route: box.dataset.route }) });
-    }
-    if (mode === 'outro'){
-      mode = 'done';
-      $('#vnmore').hidden = true;
-      $('#vnchoices').hidden = false;
-      $('#vnchoices').innerHTML = `<button class="vn__choice vn__choice--go" id="vnend" type="button">${words('rooftop.back')}</button>`;
-      $('#vnend').onclick = e => { e.stopPropagation(); ui.next(); };
-      return focus($('#vnend'));
-    }
-    i++;
-    if (i < lines.length) return say(lines[i]);
-    // the script has run out: offer the choices
-    mode = 'choose';
-    $('#vnmore').hidden = true;
-    const el = $('#vnchoices');
-    el.hidden = false;
-    el.innerHTML = VN_CHOICES.map((c, n) => `<button class="vn__choice" type="button" data-n="${n}"><b>${n + 1}</b>${c.label}</button>`).join('');
-    el.querySelectorAll('button').forEach(b => { b.onclick = e => { e.stopPropagation(); choose(VN_CHOICES[+b.dataset.n]); }; });
-    onKey = e => { const n = +e.key; if (n >= 1 && n <= VN_CHOICES.length) choose(VN_CHOICES[n - 1]); };
-    focus(el.querySelector('button'));
+    if (mode === 'outro') return finish();
+    step();
   };
   $('#vn').onclick = advance;
   fitVnArt();
   hearts();
-  advance();
+  enter(park ? vnNode(room, room + '.' + JOY_SCENE[tier]) : vnNode(room, 'rooftop.scene'));
   focus(box);
+  window.vnDebug = { get mode(){ return mode; }, get tier(){ return tier; } };
 };
 
 /* =========================================================================

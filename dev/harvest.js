@@ -186,7 +186,11 @@ module.exports = async function harvest(browser, file) {
       for (let i = 0; i < 14 && !(await p.$('#vnchoices:not([hidden]) .vn__choice')); i++) { rec('vn line', (await txt('#vnname')) + ' :: ' + (await txt('#vntext')) + ' :: ' + await p.evaluate(() => document.getElementById('vnart').dataset.face)); await p.click('#vnbox'); }
       rec('vn choices', await all('.vn__choice'));
       await p.click(`.vn__choice[data-n="${n}"]`); rec('vn reply', (await txt('#vnname')) + ' :: ' + (await txt('#vntext'))); rec('vn love', await txt('#vnlove'));
-      await p.click('#vnbox'); rec('vn outro', await txt('#vntext')); await p.click('#vnbox'); rec('vn end', await all('.vn__choice'));
+      for (let i = 0; i < 40 && !(await p.$('#vnend')); i++){          // then the first answer every time, to the end
+        if (await p.$('#vnchoices:not([hidden]) .vn__choice')){ rec('vn choices', await all('.vn__choice')); await p.click('.vn__choice[data-n="0"]'); continue; }
+        await p.click('#vnbox'); rec('vn line', (await txt('#vnname')) + ' :: ' + (await txt('#vntext')));
+      }
+      rec('vn love', await txt('#vnlove')); rec('vn end', await all('.vn__choice'));
     });
   }
   await section('triviaroom', async () => {
