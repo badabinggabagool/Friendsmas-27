@@ -68,6 +68,10 @@ king: The Jackpot King
 monty: Monty Silver
 # Regis's second-grade teacher, in The Snowflake.
 abernathy: Mrs. Abernathy
+# The neighbour whose lawn he mows at fourteen, in The Lawn.
+osei: Mrs. Osei
+# Regis's mother, in The Antenna.
+mom: Mom
 # The painter in The Portrait.
 painter: The Painter
 
@@ -75,7 +79,7 @@ painter: The Painter
 # The title screen. "top" is always the small line at the top of a screen.
 top: Friendsmas 2027 · prototype
 heading: Final Answer
-story: Last Friendsmas, the friends beat Regis, the game show host in the gold tie, and he faded into smoke. You are Regis.
+story: Last Friendsmas, the friends beat Regis, the host in the gold tie. He faded into smoke. You are Regis.
 start: Begin
 # Only if a game in this browser stopped part way through: picks it up at the start of the room it was in.
 resume: Pick up at {room}
@@ -198,6 +202,8 @@ reply: He lowers his sunglasses and looks at you for a long moment. "We'll see."
 # The guest list on his clipboard, which you can tap in the picture: its name for screen readers, then what it says.
 list.label: Guest list
 list: One name on the guest list: yours. Somebody's crossed out HOST and written CONTESTANT, in red crayon.
+# What the picture shows, for screen readers. The picture is snowmanSvg(), after Caspar David Friedrich.
+picture: Caspar David Friedrich winter night: moon, pines, lit house past a frozen pond, tiny skaters. Regis in the snow he landed in; a snowman in sunglasses guards a velvet rope, clipboard in hand
 
 [pond]
 # Stop the marker on the thick ice. The gold strip in the middle earns a lucky mitten.
@@ -221,16 +227,16 @@ lose: Crack. Splash. You wade out soaked and shivering.
 # ends, Regis has the last word ("after").
 kind: Slingshot
 title: The Snow Fort
-story: Three snowmen behind a fort. "You host game shows? Play for once." At your feet, a candy-cane slingshot and four fruitcakes nobody wanted.
+story: Three snowmen, one fort. "You host game shows? Play for once." Candy-cane slingshot. Four unwanted fruitcakes.
 # Added to the story if Regis went through the ice on the Frozen Pond.
-soaked: The middle snowman points at your wet trousers. "He fell in the pond!" One laughs so hard he loses his nose.
+soaked: Middle snowman points at your wet trousers. "He fell in the pond!" One laughs his nose off.
 first: Knock all three snowmen down.
 again: Next fruitcake.
-keys: Drag back on the picture and let go, or aim with the up and down keys and hold Space.
+keys: Drag back and let go, or aim with up/down and hold Space.
 touch: Drag back on the picture and let go.
 fire: Fling
 # After a shot, while there are fruitcakes left.
-miss: Thud. The fruitcake sinks into the snow, and the snowmen snicker.
+miss: Thud. Fruitcake sinks. Snowmen snicker.
 hit: The fort shakes, but no snowman falls.
 down.one: One snowman down!
 down: That knocks down {n} snowmen at once!
@@ -250,57 +256,58 @@ after: regis: Motherfuckers, where's my money?
 # nothing is lost.
 kind: Point and click
 title: Regis's Shed
-story: A shed with your name over the door. You don't remember it. The back door is locked, and something sleeps in the corner.
+story: Your name over the door. You don't remember it. Something sleeps in the corner.
 hand: In hand
-hand.empty: Nothing yet
+hand.empty: Nothing
 key: Brass key
 key.ready: (ready)
-key.up: You hold up the key. Tap what you want to use it on.
-key.down: You put the key away.
+key.up: Key raised. Tap where to use it.
+key.down: Key away.
 # The key, held up and tapped on something that isn't the door. "goose" is while it's still asleep,
 # "goose.awake" once it has bitten you.
-key.on.window: You try the key on the window. Your reflection tries his on you.
-key.on.plate: The key doesn't fit your own name. That feels like it means something.
-key.on.crate: The crate isn't locked. It's a crate.
-key.on.rug: Out of habit, you slide the key back under the rug. Then out again.
-key.on.goose: One eye opens. Looks at the key. Looks at you. Closes.
-key.on.goose.awake: You show the goose the key. The goose shows you its beak. You call it even.
+key.on.window: Your reflection tries his key on you.
+key.on.plate: No fit for your own name. Ominous.
+key.on.crate: Not locked. It's a crate.
+key.on.rug: Back under the rug. Then out again. Habit.
+key.on.goose: One eye opens. Looks at the key. Closes.
+key.on.goose.awake: You show the key. It shows the beak. Even.
 # What each thing says when tapped. ".again" lines are for the second tap.
-window: Your reflection in the glass. Gold tie, perfect hair. Still got it.
+window: Gold tie. Perfect hair. Still got it.
 # The boy in the red coat, peeking in at the window (only if you tap his face; see PEEK in index.html).
-peek: Behind your reflection, for half a second: a small face in a glowing red coat. You blink. Just the moon.
-crate: A jingle bell on a faded ribbon. It tugs at something. Into the bag it goes.
-crate.again: Only packing straw left.
-rug: A brass key under the rug, right where you always kept it. You don't remember how you know that.
-rug.again: Nothing else under there but dust.
+peek: Small face, red coat, behind your reflection. Blink. Moon.
+crate: Jingle bell, faded ribbon. It tugs. Into the bag.
+crate.again: Packing straw.
+rug: Brass key. Under the rug, where you always kept it.
+rug.again: Only dust.
 goose: HONK! The guard goose bites.
-goose.again: The goose stares at you. It will let this slide. Once.
-door: Locked tight. There must be a key somewhere in here.
-door.hint: Locked. Tap the brass key below, then tap the door.
+goose.again: It will let this slide. Once.
+door: Locked. A key, somewhere.
+door.hint: Locked. Tap the key below, then the door.
 # The brass plate over the back door: what it says, and its line when tapped.
 plate.name: REGIS
-plate: Your name, polished. Somebody keeps it shiny. It isn't you.
+plate: Your name, polished. Not by you.
 # The round mirror between the door and the goose (Van Eyck's, from the Arnolfini Portrait). "sign"
 # is written over it, small, in old-fashioned letters: the painter's own signature, with the name changed.
 mirror.sign: Regis fuit hic
-mirror: A round mirror. Over it, in curly old letters: Regis fuit hic. Regis was here. You don't remember that either.
-mirror.again: In the glass, the whole shed, bent round. You, small, in the middle. Behind you, someone smaller, in red. You turn. Nobody.
-key.on.mirror: You hold the key up to the mirror. A tiny you holds up a tiny key.
-win: The key turns. Behind the door, a stone ring hums with violet light. You lean in. The fog leans back.
+mirror: Regis fuit hic. Regis was here. You don't remember.
+mirror.again: The whole shed, bent round. You, small. Someone smaller, in red. You turn. Nobody.
+key.on.mirror: A tiny you raises a tiny key.
+win: Key turns. A stone ring, violet, humming. You lean in; the fog leans back.
 
 [alley]
 # A rainy back alley in Chicago. Look around, then pick the bin, the back door or the club door.
 kind: Noir
 title: Chicago. Night.
-story: The fog lets go. Chicago, a back alley, rain like it's paid by the drop. A bin, a back door, a club door. Pick one.
-train: The L rattles over and the alley goes white, like a crime photo. Nobody up there is looking down.
-escape: A fire escape, slick with rain. Up is not the way out.
+picture: Caligari alley: leaning walls, painted shadows, skewed doors, bin, fire escape
+story: Fog lets go. Chicago, rain like it's paid by the drop. Bin, back door, club door. Pick one.
+train: L rattles over. Alley white, crime photo. Nobody looking down.
+escape: Fire escape, rain-slick. Up isn't out.
 # The boy in the red coat, up on the fire escape (only if you tap his face).
-peek: A kid in a red coat on the fire escape, no umbrella. He waves. The L thunders past, and when it's gone, so is he.
+peek: Red-coat kid, fire escape, no umbrella. Waves. L thunders past. Gone.
 sign: The sign says JAZZ. About half the letters mean it.
-bin: A garbage bin, lid not quite shut. Something inside shifts its weight.
-door: A back door, open a crack. Warm light, a bass line, something frying. Doors like that are open for a reason.
-club: A steel door under a JACKPOT sign. The bass comes through the wall like a heartbeat. Nobody's checking names tonight.
+bin: Bin, lid ajar. Something shifts inside.
+door: Back door, ajar. Warm light, bass, frying. Doors like that are open for a reason.
+club: Steel door, JACKPOT sign. Bass through wall, heartbeat. Nobody checking names.
 choice.bin: Dig into the bin
 choice.door: Enter the back door
 choice.club: Enter the club
@@ -309,43 +316,46 @@ choice.club: Enter the club
 # Inside the bin: you dig through the garbage, one piece at a time, until the alley cat sits up,
 # climbs out and decides you belong to it. It follows you for the rest of the night.
 title: Inside the Bin
-story: Wet garbage. Two green eyes blink up at you, and sink. Tap the garbage to dig.
+story: Wet garbage. Green eyes, sinking. Tap to dig.
 # Printed across the top of the newspaper in the bin. Keep it short.
 headline: HOST MISSING
 # One line for each piece of garbage you lift off the pile.
-paper: Yesterday's paper: HOST STILL MISSING. It's you. They used the good picture.
-box: A pizza box with a wheel drawn on the lid. One slice says AGAIN! You don't know why that hurts.
+paper: Yesterday's: HOST STILL MISSING. You. Good picture.
+box: Pizza box, wheel drawn on lid. Slice says AGAIN! Hurts, somehow.
 carton: A fortune cookie. "You will make a friend tonight. You will not get a say."
-ticket: A scratch ticket: JACKPOT, JACKPOT, lemon. So close.
-fish: A fish skeleton, picked clean with real care. Whatever lives here eats well.
+ticket: JACKPOT, JACKPOT, lemon. So close.
+fish: Fish bones, picked clean. Tenant eats well.
 # Added after a piece of garbage, until the cat comes out.
-dig: Something shifts underneath.
-eyes: The eyes blink, slowly, and sink deeper. Dig.
-eyes.near: The eyes are right there. Something purrs. Not a friendly purr. Yet.
+dig: Shifts underneath.
+eyes: Eyes blink, sink deeper. Dig.
+eyes.near: Eyes right there. Purr. Not friendly. Yet.
 # When enough has come off the pile.
-found: The pile slides. A thin grey cat, on the garbage like a throne. It sniffs your tie. You're its now.
+found: Pile slides. Grey cat, garbage throne. Sniffs tie. You're its now.
 # Added at the end: how you end up in the truck.
-out: Then the whole bin lifts. Two men in gold jackets heave it into a truck. You, the cat, everything.
+out: Bin lifts whole. Gold jackets heave it into truck. You, cat, everything.
+# What the picture shows, for screen readers. The picture is binSvg(), after Kurt Schwitters.
+picture: Schwitters Merz collage: torn newsprint, tickets, red stamps, green eyes
+picture.done: Same Merz collage, cat sitting up
 
 [backroom]
 # Behind the back door: higher or lower against a pigeon in a fedora. First to two.
 title: The Back Room
-story: A green felt table, a pigeon in a fedora. "Want out of this town? Higher or lower, first to two, aces low." The card on the table is {card}.
+story: Pigeon. Fedora. Green felt. "Want out? Higher or lower, first to two, aces low." {card} showing.
 # Said after the story. The pigeon's fedora gives the next card away (see PIGEON_TELL).
-tell: He peeks at the next card before dealing. Years of reading contestants: you know a tell.
+tell: He peeks first. Watch the fedora.
 higher: Higher
 lower: Lower
-score: You {you} · The house {house} · First to two
-tie: He flips {card}. Same card. The pigeon shrugs. "House rule. Ties go to the stranger."
-right: He flips {card}. You called it.
-wrong: He flips {card}. Wrong way.
-again: Higher or lower than that?
-won: That makes two. He slides a lucky coin across the felt. "Funny thing. I watched your show once. You never let anybody win."
+score: You {you} · House {house}
+tie: {card}. Tie. Shrug. "Ties go to the stranger."
+right: {card}. Yours.
+wrong: {card}. His.
+again: Higher? Lower?
+won: Lucky coin across the felt. "I watched your show once. You never let anybody win."
 # Added after "won" if you never lost a hand: he knows you read his hat.
-read: He takes the fedora off and looks into it, like it let him down. "Nobody reads the hat. Thirty years, nobody reads the hat."
-lost: That makes two for the house. "Tough town," says the pigeon, and rakes in the pot.
+read: Fedora off, betrayed. "Nobody reads the hat. Thirty years, nobody reads the hat."
+lost: Two for the house. "Tough town." Pot raked in.
 # Added at the end, win or lose.
-out: He nods at a truck backing in. "Your ride. I'm coming. I want to see how this ends." You climb in.
+out: Truck backing in. "Your ride. I'm coming. I want to see how this ends." You climb in.
 # The cards from ace to king, the way the pigeon says them.
 card: an ace
 card: a two
@@ -360,6 +370,10 @@ card: a ten
 card: a jack
 card: a queen
 card: a king
+# What the picture shows, for screen readers. The picture is backRoomSvg(), after Cézanne's Card Players.
+picture: Cézanne: pigeon dealer, fedora, green table, {card} showing, big shadow, pigeons-playing-poker print
+picture.up: , hat tipped back
+picture.down: , hat over his eye
 
 [club]
 # Behind the alley's club door: Club Jackpot, a hall the size of a hangar with a strip club feel.
@@ -393,23 +407,23 @@ pigeon.arrive: The pigeon steps out of the ring behind you and straightens his f
 # While the truck drives you can tap around; "wait" ends the ride and "arrive" plays.
 kind: Story
 title: The Back of a Truck
-woke.bin: regis: Something in here smells like a dumpster. Oh. It's me.
-woke.door: regis.thinks: I climbed in here because a pigeon told me to. That one's on me.
-woke.king: regis: Ow. The back of my head. That was some handshake.
+woke.bin: regis: Dumpster smell. Oh. Me.
+woke.door: regis.thinks: Climbed in. Pigeon said to. On me.
+woke.king: regis: Ow. Some handshake.
 woke.drink: regis: What did she put in that drink?
-story: A moving truck. Crates stamped PROPERTY OF THE JACKPOT KING. Every pothole rattles your teeth.
+story: Moving truck. Crates: PROPERTY OF THE JACKPOT KING. Potholes, teeth.
 # What each thing says when tapped.
-door: Daylight round the door. The road's going too fast to jump.
-bulb: The bulb swings. Your shadow swings a beat behind.
-photo: A golden monkey statue, circled in red. On the back: STILL MISSING. BRING IT HOME.
-clipboard: A job sheet. Pick up: one man in a gold tie. Drop off: the jungle. Paid by: blank.
-crates: You knock on a crate. Hollow. The next one too.
+door: Daylight round door. Too fast to jump.
+bulb: Bulb swings. Shadow, a beat behind.
+photo: Golden monkey, circled red. STILL MISSING. BRING IT HOME.
+clipboard: Pick up: man, gold tie. Drop off: jungle. Paid by: blank.
+crates: Knock. Hollow. Next one too.
 crates.again: All empty. He isn't delivering. He's collecting.
 # The cat or the pigeon, whichever came along.
-cat: The cat has found the one strip of daylight. It isn't sharing.
-pigeon: The pigeon, hat over his eyes: "Wake me when we're somewhere."
+cat: Cat in daylight strip. Not sharing.
+pigeon: Pigeon, hat over eyes: "Wake me when we're somewhere."
 wait: Wait it out
-arrive: Hours later the door rolls up on green and birdsong. Somebody shoves you out.
+arrive: Hours later: green, birdsong. Shoved out.
 
 [jungle]
 # Where the truck drops you: a full-screen jungle with three things to click. "name" is the
@@ -417,37 +431,40 @@ arrive: Hours later the door rolls up on green and birdsong. Somebody shoves you
 # comes through the leaves. Every ending finds a stone ring that leads on to the portal room.
 kind: Point and click
 title: The Jungle
-story: Warm, heavy air. Sun through the canopy. Old stone steps, a waterfall. A few things catch your eye.
+story: Warm air. Sun through the canopy. Stone steps, a waterfall. A few things catch your eye.
+# Added to the story only when the picture is wider than the screen, so the macaw and the vine
+# off the edges can be found: drag sideways to look around.
+drag: Drag the jungle.
 idol.name: Monkey statue
 macaw.name: Scarlet macaw
-macaw: A scarlet macaw tilts its head at you, like it has heard all about you.
+macaw: A scarlet macaw tilts its head. It has heard all about you.
 # Tap the macaw again and it repeats the last thing Regis said, in the back of the truck (one line
 # for each way he got in). Then it asks the show's question, and after that it is done with you.
 parrot.bin: The macaw clears its throat. "SMELLS LIKE A DUMPSTER," it shrieks. "OH. IT'S ME. IT'S ME."
 parrot.door: The macaw clears its throat. "A PIGEON TOLD ME TO," it shrieks. "THAT ONE'S ON ME."
 parrot.king: The macaw clears its throat. "OW. SOME HANDSHAKE," it shrieks. "SOME HANDSHAKE."
 parrot.drink: The macaw clears its throat. "WHAT DID SHE PUT IN THAT DRINK," it shrieks, and winks.
-parrot.final: The macaw leans in until its beak almost touches your nose. "IS THAT YOUR FINAL ANSWER?" it whispers.
-parrot.done: The macaw turns its back. It has said what it came to say.
+parrot.final: It leans in, beak to your nose. "IS THAT YOUR FINAL ANSWER?" it whispers.
+parrot.done: It turns its back. Said what it came to say.
 vine.name: Hanging vine
-vine: A vine, knotted into a loop. Strong enough for a grown game show host. Probably.
+vine: A vine, knotted in a loop. Strong enough for a host. Probably.
 # After taking the statue, and the two buttons (three, if you looked at the vine: see climb).
-take: Something is moving in the leaves. Coming this way. Run, or wait?
+take: Something moves in the leaves. Coming this way. Run, or wait?
 run: Run
 wait: Wait
 # A third button, only if you looked at the vine before taking the statue. It doesn't hold, and the
 # jaguar comes out just the same ([jaguar]).
 climb: Climb the vine
-climbed: Halfway up the vine, the knot gives. You slide down into the leaves, face to face with whatever was coming.
+climbed: Halfway up, the knot gives. Down into the leaves, face to face with whatever's coming.
 
 [jaguar]
 # If you wait: a jaguar bounds out of the leaves. It is drawn like a five-minute job in
 # Paint on purpose. Pet it or leave it alone: either way, the waterfall leads on.
 title: The Jaguar
-appear: A jaguar steps out of the leaves, wide-eyed, like a Rousseau that just got surprised. Pet it, or leave it alone?
+appear: A jaguar steps out, wide-eyed, a surprised Rousseau. Pet it, or leave it alone?
 pet: Pet it
 leave: Leave it alone
-petted: You pet the jaguar. It purrs like a truck and walks you to a stone ring humming violet. You step through.
+petted: You pet it. Purrs like a truck. It walks you to a violet ring. Through.
 left: You leave it alone. It stares as you back through the waterfall, into a stone ring humming violet.
 
 [lake]
@@ -474,6 +491,8 @@ crossed: Crossed out. {place} was a dead end. There is nothing in there for you.
 returned: Dead end. Its rune stone is crossed out now. Try another.
 deadlist.one: Dead end, crossed out: {list}.
 deadlist: Dead ends, crossed out: {list}.
+# What the picture shows, for screen readers. The picture is hubSvg(), after Hilma af Klint.
+picture: Hilma af Klint diagram: pale rings round a stone portal, six rune stones, torch, vault door, boy peeking
 
 [places]
 # Shared by all the places behind the portal. Each place is one quick look: its picture and its
@@ -489,15 +508,15 @@ back: Step back through the portal
 # you get when you step inside.
 title: The Gingerbread Kitchen
 tease: The portal glows amber. You smell gingerbread, and something starting to burn.
-look: A gingerbread kitchen, far too quiet. In the oven, a gingerbread star is baking with the shard inside.
+look: A gingerbread kitchen, far too quiet. In the oven, a star bakes, shard inside.
 # Tapping things in the kitchen, then the oven door, and icing the star point by point.
-oven: Nearly done. It smells like Christmas, and slightly like smoke.
+oven: Nearly done. Smells like Christmas, slightly like smoke.
 mug: Cocoa, still warm. Whoever made it just left.
-jar: Empty. Small fingerprints on the lid, about the height of a boy in a red coat.
+jar: Empty. Small fingerprints on the lid, boy-in-red-coat height.
 open: Open the oven
-ding: Ding. It slides out warm, and there's an icing bag. Ice its five points.
+ding: Ding. It slides out warm, icing bag beside it. Ice five points.
 point: A point of the star
-iced: The icing sets. Through the cracks, the shard glows, as if it was waiting for this.
+iced: The icing sets. The shard glows through the cracks, waiting.
 take: Take the shard
 took: You snap off one point to get at the shard. You eat the point. Nobody saw.
 
@@ -522,14 +541,14 @@ took: You borrow the shard. He doesn't wake, but hugs his pillow a little tighte
 # Behind the moon rune stone: a real place, so you leave with its star shard.
 title: The Starlit Roof
 tease: The portal goes deep violet. You see stars, and a long way down.
-look: A snowy rooftop under a huge gold moon. A chest sits in the snow, gold light leaking between its teeth.
+look: Snowy rooftop, huge gold moon. A chest in the snow, gold light leaking between its teeth.
 # Tapping things: the moon, the telescope, the chest. The chest bites the first time ("bite"),
 # then each scratch says the next "pet" line, and the last one rolls it open ("open").
-moon: Big, round and gold, like a prize coin. You check. It isn't one.
-scope: Pointed at the moon. Someone up here has been checking too.
+moon: Big, round, gold, like a prize coin. You check. It isn't.
+scope: Pointed at the moon. Someone's been checking too.
 bite: Chomp. It doesn't hurt. It's mostly gums.
 pet: You scratch the lid. A rumble, like purring.
-pet: It leans into your hand. One foot thumps the snow.
+pet: Leans into your hand. One foot thumps.
 open: It flops open, tongue out, like a happy dog. Shard inside.
 take: Take the shard
 took: The shard is cold as the sky. The chest licks your hand goodbye.
@@ -543,15 +562,17 @@ look: A beige waiting room full of snowmen with tickets. NOW SERVING 4. Yours sa
 
 [party]
 # Dead end, behind the party hat rune stone: one look, then back out to pick another rune.
+# The penguins turn up again in the Finale's audience ([finale] audience.party).
 title: The Office Party
-tease: The portal flashes pink. Music, laughter, and somebody tapping a microphone.
-look: An office retirement party full of penguins in ties. HAPPY RETIREMENT, DOUG. Nobody knows which one is Doug. The punch has fish in it.
+tease: Portal flashes pink. Music, laughter, microphone tapping.
+look: Office retirement party. Penguins in ties. HAPPY RETIREMENT, DOUG. Nobody knows which one is Doug. Punch: fish.
 
 [laundro]
 # Dead end, behind the ring rune stone: the laundromat. One look, then back out to pick another rune.
+# The ghost turns up again in the Finale's audience ([finale] audience.laundro).
 title: The Laundromat
-tease: The portal goes mint green. Warm air, a steady hum, and the smell of lavender.
-look: A laundromat at 3 AM. A ghost folds a fitted sheet, or is one. One sock tumbles alone in a dryer. You take it. Nobody else will.
+tease: Portal goes mint green. Warm air, hum, lavender.
+look: A laundromat at 3 AM. A ghost folds a fitted sheet, or is one. One sock tumbles alone. You take it. Nobody else will.
 
 [rooftop]
 # The anime dating sim on a rooftop at sunset. The scene itself is in
@@ -610,34 +631,34 @@ route: The Pie Trail
 # as the answering machine's messages), then one nobody gets right first time.
 kind: Trivia
 title: Trivia Room
-story: The pixels snap back into a stage. One podium, one spotlight. Behind it, a small boy in a glowing red coat, holding cards.
+story: Stage. Podium. Spotlight. Small boy, red coat glowing, cards.
 more: ...
-talk: spirit: Welcome, welcome! Tonight's contestant is a man who has asked a lot of questions.
+talk: spirit: Welcome! Tonight's contestant asks questions, usually.
 talk: regis: Who are you? That's my podium.
-talk: regis.thinks: A kid in a red coat. Why does he look familiar?
-talk: spirit: Not tonight. Tonight, you answer. Three questions, then you can go.
-question: What color is Santa's suit?
+talk: regis.thinks: That red coat. Why familiar?
+talk: spirit: Three questions. Answer, then go.
+question: Santa's suit?
 option: Green
 option: *Red
 option: Blue
 option: Purple
-right: spirit: Red! Correct! Not bad, for someone on the wrong side of the podium.
-wrong: spirit: Ooh, so close. It's red. I thought a game show host would know that.
-question: How many Friendsmases have you missed?
+right: spirit: Red! Wrong side suits you.
+wrong: spirit: So close. Red. Hosts know.
+question: Friendsmases missed: how many?
 option: None
 option: One
 option: *Seven
 option: What's Friendsmas?
 right: spirit: Seven. So you do keep count.
-wrong: spirit: Seven. Don't worry. You'll hear about every one.
+wrong: spirit: Seven. You'll hear each one.
 question: Who are you without the show?
 option: Regis
 option: A guy in a tie
 option: Next question
 option: *I'll get back to you
 right: spirit: Good. Get back to me by midnight.
-wrong: spirit: Wrong. Nobody gets that one first try.
-outro: The spotlight clicks off, and the stage folds away behind you.
+wrong: spirit: Wrong. Nobody gets it first try.
+outro: Spotlight off. Stage folds away.
 
 [commercial]
 # A commercial break, between the Trivia Room and the Playroom: an ad for the Jackpot King's moving
@@ -677,20 +698,51 @@ skipped: The ad cuts off mid-sentence and the TV goes dark. Somewhere behind you
 # its knot with the arrows or drag the wire. Level them both and it turns. Weights in MOBILE in index.html.
 kind: Balance
 title: The Mobile
-story: You're one. Christmas. The mobile over your crib hangs crooked, and you can just reach it.
+story: You're one. Christmas. Mobile over your crib, crooked. You can just reach it.
 left: ◀
 left.name: Slide the knot left
 right: ▶
 right.name: Slide the knot right
 wire: Wire {n}
-keys: 1 or 2 picks a wire. Arrows slide its knot. Or drag a wire.
+keys: 1 or 2: wire. Arrows slide the knot. Or drag.
 level.1: The top wire hangs level.
 level.2: The little wire hangs level.
 hint: Heavy things want the knot closer.
 done: Level. It turns, slow. From the doorway: "Look at him. Balancing everything already."
 # What the picture shows, for screen readers: crooked, then level and turning.
-picture: Over a crib, a mobile in black wire hanging crooked: a red disc, a yellow paddle and a blue moon, their shadows on the wall, and two small hands reaching up
+picture: Over a crib, a crooked black-wire mobile: red disc, yellow paddle, blue moon, shadows on the wall, two small hands reaching up
 picture.done: The same mobile, hanging level and slowly turning, its shadow turning with it on the wall
+
+[name]
+# Between The Mobile and The Playroom: Regis at five, Christmas Eve, writing his name on the tag
+# for Dad's present, Mom spelling and the couch shouting each letter with her. Trace the dotted
+# letters with the red crayon (drag, or the arrows); a letter counts at NAME.need of its dots, so
+# nobody can get it wrong, and NAME.helpAt (or a long stuck letter) brings the gold dot and a
+# wider crayon. Then the couch votes a star or a heart beside the name. S.name keeps the vote,
+# for the Finale's audience and the credits: Dad kept the tag. The picture is nameSvg(), after
+# Cy Twombly: cream paper, grey practice loops and scrawls, the name the one red thing. No gold
+# tie yet; he is five. Tuned in NAME in index.html.
+kind: Trace your name
+title: The Name
+story: Five. Christmas Eve. Dad's present, tag blank.
+ask: mom: From...? Couch, spell it with him.
+keys: Trace the dots. Drag, or arrows.
+help: mom: Gold dot first. Slow.
+letter: R!
+letter: E!
+letter: G!
+letter: I!
+letter: S!
+vote: mom: Star, or heart?
+star: ☆ Star
+heart: ♥ Heart
+done.star: Star. Biggest thing on the tag.
+done.heart: Heart. Bigger than the name.
+done: REGIS. Backwards S and all.
+after: mom: Dad'll keep that tag forever.
+# What the picture shows, for screen readers.
+picture: Twombly loops, gift tag, dotted REGIS, red crayon
+picture.done: Signed tag tied on, backwards S
 
 [playroom]
 # Regis's childhood memory, played as a castle battle with toy blocks, after Neopets'
@@ -699,35 +751,35 @@ picture.done: The same mobile, hanging level and slowly turning, its shadow turn
 # childhood flashback: somebody tells him to be nice, and grown-up Regis looks back on it.
 kind: Castle battle
 title: The Playroom
-story: Small again, clip-on gold tie. Two block castles across the rug. Behind the far one, a kid in a paper crown.
-first: Your shot: knock the kid's treasure chest over, or off its red square.
+story: Small again, clip-on gold tie. Two block castles. Kid opposite, paper crown.
+first: Your shot: kid's treasure chest over, or off its red square.
 again: Your shot.
-keys: Aim with the arrow keys or W A S D. Hold Space, then let go to fire.
+keys: Arrows or W A S D: aim. Hold Space, release: fire.
 fire: Fire
-round: Round {n} of {total}
+round: Round {n}/{total}
 # After your shot. The kid's turn starts in the same breath.
-miss: Thud. Nothing over there moved.
-hit: Blocks go flying.
-wobble: The kid's chest slides. Nearly!
-theirturn: The kid takes aim at your castle.
+miss: Thud. Nothing moved.
+hit: Blocks flying.
+wobble: Kid's chest slides. Nearly!
+theirturn: Kid takes aim.
 # After the kid's shot.
-theirmiss: The kid's shot goes wide.
-theirhit: Your castle takes a hit.
+theirmiss: Kid shoots wide.
+theirhit: Your castle, hit.
 theirwobble: Your chest wobbles. Careful.
 # After two misses. From then on the dotted line shows the whole flight.
-help: The dotted line now shows the whole flight. High shots drop in over the walls.
+help: Full flight, dotted. High shots drop in.
 # How it ends. A first win adds the coin line, and then every ending goes on with "nice" and "looking":
 # the moment somebody told him to be nice, and what grown-up Regis makes of it now.
-win: Down goes the kid's chest, and you do a victory dance on the wreckage.
-win.coin: Then you help yourself to a lucky coin from inside it.
-lose: Down goes your chest. The kid does a victory lap, so you throw a block.
-draw: A bell rings for nap time. Both chests are still standing, and you both say you won.
+win: Kid's chest down. Victory dance on the wreckage.
+win.coin: Lucky coin inside. Yours.
+lose: Your chest down. His victory lap. Block: thrown.
+draw: Nap bell. Chests standing. Both claim it.
 nice: From the doorway, somebody says, "Be nice."
-looking: Looking back, you remember thinking that nice was for people who lose. You are not sure you ever stopped.
+looking: Nice was for people who lose, you thought. You're not sure you stopped.
 # Only if the browser has 3D graphics turned off.
-nogl: This room needs 3D graphics, and this browser has them turned off.
+nogl: Needs 3D graphics. Off here.
 skip: Skip ahead
-skipped: You skip the castle battle. The kid looks relieved.
+skipped: Skipped. Kid: relieved.
 
 [flake]
 # Between The Playroom and The Star: Regis at seven, the last day before the break. The paper is
@@ -785,11 +837,11 @@ picture.done: The top of a Christmas tree, lights twinkling, a gold star on the 
 # The picture is drawn by surveySvg() in index.html; "picture" and "picture.done" describe it.
 kind: Play along
 title: Ask a Hundred
-story: The tree lights blur into a TV. You're nine, too close to the screen. Monty Silver asked a hundred people. Guess what they said.
+story: Tree lights blur into a TV. You're nine, too close. Guess what a hundred people said.
 start: Turn it up
 more: ...
-ask: monty: We asked a hundred people: what makes a good party?
-keys: Guess: tap an answer, or press 1 to 8.
+ask: monty: A hundred people. What makes a good party?
+keys: Tap, or press 1 to 8.
 # The five on the board, top to bottom, then the three nobody said.
 answer.friends: Friends
 answer.food: Food
@@ -799,30 +851,30 @@ answer.decorations: Decorations
 answer.winning: Winning
 answer.prize: A big prize
 answer.money: Money
-found.friends: monty: Friends! Number one. {n} people said it, and I bet the rest were thinking it.
-found.food: monty: Food! {n} people. I'd have said it first.
-found.music: monty: Music! {n} people. Somebody always brings a guitar.
-found.games: monty: Games! {n} people. The kind where everybody gets a turn, I hope.
-found.decorations: monty: Decorations! {n} people. Paper chains count.
-wrong.winning: A big red X. "Winning? Not one person." You frown at the TV. Winning is the whole point.
-wrong.prize: A big red X. "A prize, at a party? What kind of parties do you go to, son?" He's not talking to you. It feels like he is.
-wrong.money: A big red X. The audience goes "ooh." You decide the hundred people are wrong.
+found.friends: monty: Friends! Number one, {n}. The rest were thinking it.
+found.food: monty: Food! {n}. First thing I'd say.
+found.music: monty: Music! {n}. Somebody brought a guitar.
+found.games: monty: Games! {n}. Everybody gets a turn, I hope.
+found.decorations: monty: Decorations! {n}. Paper chains count.
+wrong.winning: "Winning? Not one person." Winning is the whole point.
+wrong.prize: "A prize, at a party?" Not talking to you. Feels like he is.
+wrong.money: Audience: "ooh." The hundred are wrong.
 # How it ends: "clear" if you found all five, "out" after three strikes. Then "score", then "signoff".
-clear: The whole board, and you got every one. Both arms in the air.
-out: Three strikes. Monty turns the rest of the board over himself.
-score: {n} points. Nobody's keeping score but you.
-signoff: You stand, hairbrush for a microphone, and say it with him: "Drive home safe, and be kind to somebody."
-picture: A living room at night. A kid in striped pajamas sits on the carpet much too close to a wooden TV set, where Monty Silver stands beside a board of five answers. A crayon drawing lies beside him
-picture.done: A living room at night. A kid in striped pajamas stands in front of a wooden TV set, holding up a hairbrush like a microphone. A crayon drawing lies on the carpet
+clear: Whole board. All yours. Both arms up.
+out: Three strikes. Monty flips the rest.
+score: {n} points. Just you counting.
+signoff: Hairbrush up. With him: "Drive home safe, and be kind to somebody."
+picture: Night, painted like a Norman Rockwell magazine cover. A kid in striped pajamas on a patterned carpet, too close to a wooden TV. On screen, Monty Silver, five hidden answers. Crayon drawing beside him.
+picture.done: Night, painted like a Norman Rockwell magazine cover. A kid in striped pajamas stands before a wooden TV, hairbrush microphone raised. Crayon drawing on the carpet.
 # A look around the living room: tap the lamp, the picture, the TV's knobs or the drawing (SURVEY.hots
 # in index.html). A look doesn't count as a guess.
-at.lamp: The lamp stays low on Saturdays, so you can stay up for Monty.
-at.photo: A house at the top of a field, and a girl in the grass looking up at it. It came with the frame.
-at.knobs: Two knobs. Nobody touches the channel during Ask a Hundred. That's a rule. You made it.
+at.lamp: Lamp stays low Saturdays. You stay up for Monty.
+at.photo: House, field, girl looking up. Came with the frame.
+at.knobs: Two knobs. Nobody touches the channel. Your rule.
 # Tap the knobs a second time, then a third.
-at.knobs.again: Click. A man in a gold suit and a crown: "Jackpot King Moving and Storage!" Click. Back to Monty, fast. Nobody saw.
+at.knobs.again: Click. Gold suit, crown: "Jackpot King Moving and Storage!" Click. Monty. Nobody saw.
 at.knobs.done: A rule is a rule.
-at.drawing: Your drawing, half done: a man behind a desk, a long table of people. You haven't decided which one is you.
+at.drawing: Half done. Man behind a desk, long table of people. Which one's you?
 
 [card]
 # Between Ask a Hundred and The Shadow Show: Regis at ten draws a card for the class party, in crayon.
@@ -846,32 +898,32 @@ picture.done: The same desk, the card drawn on and finished with a gold star sti
 # animal and the front of another; "whole" is the right shape but not what was asked for.
 kind: A memory
 title: The Shadow Show
-story: Eleven, Christmas Eve, and the power's out. A flashlight, a sheet over two chairs, and your first audience: three stuffed animals.
-ask: The bear wants a goose.
-ask: The duck wants a rabbit.
-ask: The elephant wants a reindeer.
+story: Eleven. Christmas Eve. Power out. Flashlight, sheet, first audience: bear, duck, elephant.
+ask: Bear wants a goose.
+ask: Duck wants a rabbit.
+ask: Elephant wants a reindeer.
 animal: goose
 animal: rabbit
 animal: dog
 animal: reindeer
 left: Left hand
 right: Right hand
-keys: Change a hand to change the shadow: tap, or press 1 and 2.
+keys: Change a hand: 1, 2, or tap.
 mixed: Half {back}, half {front}.
 # One of these after each "mixed" line, in turn.
 shrug: Nobody claps.
-shrug: The duck looks away.
-shrug: The bear isn't sure.
-shrug: The elephant has seen worse.
-shrug: Somebody's stuffing creaks.
-whole: A perfect {animal}. Wrong animal.
-good: The bear doesn't move. He's a bear. You can tell he loved it.
-good: The duck falls over. Best review you ever got.
-good: The elephant says nothing. Elephants never forget.
-sleigh: Then a shadow you didn't make crosses the sheet. Reindeer, a sleigh, gone.
-done: The lights come back on. Somebody downstairs cheers. You take a bow anyway.
-picture: A dark bedroom in a power cut: a bedsheet pegged between two chairs, a flashlight on the floor throwing a circle of light on it, two small hands in pyjama sleeves making a shadow animal (when it comes out right, for a moment it's a fine paper silhouette, lace cut into it, with curling vines round the light, like a Lotte Reiniger film), and a stuffed bear, a duck and an elephant watching from the front row
-picture.done: The same bedroom with the lights back on: the sheet plain and bright, the Christmas tree lit in the corner, and the three stuffed animals still in the front row
+shrug: Duck looks away.
+shrug: Bear isn't sure.
+shrug: Elephant's seen worse.
+shrug: Stuffing creaks.
+whole: Perfect {animal}. Wrong animal.
+good: Bear doesn't move. He's a bear. Loved it.
+good: Duck falls over. Best review ever.
+good: Elephant: silent. Elephants never forget.
+sleigh: Then a shadow you didn't make: reindeer, sleigh, gone.
+done: Lights back on. Downstairs cheers. You bow anyway.
+picture: Power out, snowy window, dark tree: sheet, flashlight circle, pyjama hands, Reiniger lace. Bear, duck, elephant, front row
+picture.done: Lights on, tree lit. Three still front row.
 
 [bells]
 # After The Shadow Show, before FriendScape: the church bell choir, Christmas Eve. Ring the low or
@@ -887,8 +939,111 @@ done.all: Every note. The director lowers her hands and looks right at you. One 
 done.most: A few notes went missing. The carol didn't mind. Neither did the back pew.
 done.few: Your bells stayed quiet most of the night. Somebody's grandpa hums your part, loud.
 # What the picture shows, for screen readers: playing, then the last note ringing out.
-picture: A church on Christmas Eve: a row of kids in red robes at a bell table, Regis in the middle with a gold tie, a dark rose window behind them that lights up pane by pane, a score scrolling on a long music stand, and the director's raised hands
-picture.done: The same church, the last note ringing out: the director's hands down, the choir still holding their bells, and the rose window lit as far as Regis's notes reached
+picture: Fra Angelico altarpiece: seven kids in red robes, halos, little wings, bell table, Regis in blue middle, gold tie, rose window lighting pane by pane, candles, score scrolling, director from behind, hands up
+picture.done: The same altarpiece, last note ringing out: director's hands down, choir holding their bells, rose window lit as far as his notes reached
+
+
+[paperroute]
+# Between The Bell Choir and The Lawn: Regis at thirteen, dawn snow, delivering papers before
+# school. Five houses roll past; the couch shouts now, and he throws as each porch light crosses
+# (Space, the button, or a tap). A miss lands in the bush and somebody fishes it out, smiling;
+# nobody loses. The last house has its light on already: throw, or place it gently.
+# S.paperroute keeps the porches hit and whether the last paper was placed gently, for the
+# Finale's audience, the ending and the credits. The picture is paperSvg(), after Edward
+# Penfield's posters: flat indigo dawn, cream houses, a red bike, gold porch lights.
+kind: Deliver the papers
+title: The Paper Route
+story: Thirteen. Dawn snow, five houses, school.
+ask: regis.thinks: Somebody waiting. Every house.
+keys: Shout now: throw at the light.
+throw: Throw
+gentle: Place it gently
+hit: Porch light. Kettle on.
+hit: Curtain twitches. Paper taken.
+hit: Dog approves. Door thumps.
+hit: Window gold. Somebody's up.
+miss: Bush. She fishes, smiling.
+miss: Snowbank. He waves: found.
+past: Past it. She waves.
+last: Last house. Light on.
+thrown: Thump. Curtain stills.
+placed: No throw. Gently, by the door.
+done: Five houses. Street awake.
+after: regis.thinks: Waiting people. Remember.
+# What the picture shows, for screen readers.
+picture: Poster dawn: cream houses, red bike, gold porches
+picture.done: Five porch lights, dawn
+
+[lawn]
+# Between The Paper Route and FriendScape: Regis at fourteen, July, mowing Mrs. Osei's lawn
+# for his first money. Five stripes, the mower rolls on its own; steer up and down (arrows,
+# buttons, or a tap on the picture's top or bottom half) round the sprinkler, the flowerpot
+# and the gnome, and the couch shouts which way. A hit costs a pause, never the run; two
+# hits, or LAWN.helpAt with no stripe done, brings the gold line to follow. Then lemonade,
+# then money, and the couch votes: boombox, or save it. Nobody can choose wrong.
+# S.lawn keeps { hits, choice }, for the Finale's audience and the credits. The picture is
+# lawnSvg(), after David Hockney: flat acrylic summer, turquoise sky, saturated stripes,
+# dotted sprinkler arcs, one red mower. No gold tie yet; he is fourteen.
+kind: Mow the stripes
+title: The Lawn
+story: Fourteen. July. Mrs. Osei's lawn, first money.
+ask: regis.thinks: Straight stripes. Like television.
+keys: Couch shouts up, down. Steer round things.
+up: Up
+down: Down
+mow: Mow this stripe
+lane: One stripe. Straight-ish.
+lane: Two stripes. Sun climbing.
+lane: Three. Lemonade on porch.
+lane: Four. Nearly a lawn.
+hit: Sprinkler. Cold. Awake now.
+hit: Flowerpot. Petals everywhere. Sorry.
+hit: Gnome down. He forgives.
+help: Gold line. Follow it.
+pay: osei: Lemonade first. Then money.
+boombox: Buy the boombox
+save: Save it
+bought: Used boombox. Radio, loud.
+saved: Envelope, drawer. For something.
+done: Five stripes. Whole street smells green.
+after: regis.thinks: Money, then lemonade. Order matters.
+# What the picture shows, for screen readers.
+picture: Hockney lawn: flat green stripes, sprinkler
+picture.done: Striped lawn, lemonade, envelope
+
+[antenna]
+# Between The Lawn and FriendScape: Regis at fifteen, Saturday night, holding the rabbit
+# ears so his parents can watch Monty Silver. Tilt the antenna (arrows, held buttons, or a
+# tap on the picture's left or right half) and keep the picture clear while the sweet spot
+# drifts; the couch shouts left and right. Three bits of the show, then the commercial.
+# Static only costs a groan and Mom's directions; two groans, or ANT.helpAt, brings a gold
+# ghost of the right angle. Then he sits down, the picture dies, and nobody minds.
+# S.antenna keeps the groans, for the Finale's audience and the credits. The picture is
+# antennaSvg(), after Bridget Riley: the static is her undulating black-and-white waves,
+# settling flat as the picture clears. No gold tie yet; he is fifteen.
+kind: Keep the picture clear
+title: The Antenna
+story: Fifteen. Saturday night. Monty Silver.
+ask: regis.thinks: Can't see it. Hear everything.
+keys: Couch shouts left, right.
+left: ◀ Left
+right: Right ▶
+bit: monty: Welcome back. Still anybody's game.
+bit: monty: She said yes. Audience, behave.
+bit: monty: Final answer? Take your time.
+react: Mom laughs. Dad too.
+react: Dad claps. Mom shushes.
+react: Both lean in.
+static.left: mom: Left. No—
+static.right: mom: Right. Your other—
+help: mom: There. Hold that.
+break: Commercial. Mom pats the couch.
+sit: Sit down
+done: Static. Nobody minds.
+after: regis.thinks: Seat was there all along.
+# What the picture shows, for screen readers.
+picture: Riley static. Couch. Boy, antenna.
+picture.done: Couch, static TV, Regis seated
 
 [mmo]
 # Right after the Playroom: a memory from Regis's teens, up too late on an old online game, the
@@ -905,7 +1060,7 @@ picture.done: The same church, the last note ringing out: the director's hands d
 # {you} is your username, just below. {tim} is the newbie's username, from [voices].
 kind: Old online game
 title: FriendScape
-story: Fourteen, 2 a.m. A blocky town, strangers yelling, a newbie by the trees. Your bag: an axe, a tinderbox, a cracker. No coins.
+story: Fourteen, 2 a.m. Blocky town, strangers yelling, cold newbie. Axe, tinderbox, cracker. No coins.
 username: Final Answer
 welcome: Welcome to FriendScape.
 
@@ -943,116 +1098,113 @@ friends.none: Nobody yet.
 friends.world: World 1
 
 # What Examine says.
-examine.tree: A tree. Perfectly ordinary, and full of logs.
-examine.stump: Somebody chopped this tree down. Somebody was you.
-examine.pine: The town tree, decked out in every colour the game has.
-examine.fire: Warm, crackly and free. The best things in this game are.
-examine.ditch: The edge of the Wilderness. Nothing good is on the other side.
-examine.house: Somebody's house. The door doesn't open. Hardly any doors here do.
-examine.cracker: It takes two people to pull a cracker.
-examine.axe: A bronze axe. It has seen better days. So have you.
-examine.tinderbox: Useful for lighting a fire.
-examine.logs: Logs, freshly cut.
+examine.tree: A tree. Full of logs.
+examine.stump: Somebody chopped it. You.
+examine.pine: Town tree, every colour there is.
+examine.fire: Warm, crackly, free. Best things are.
+examine.ditch: Wilderness edge. Nothing good beyond.
+examine.house: Somebody's house. Door won't open.
+examine.cracker: Takes two to pull.
+examine.axe: Seen better days. So have you.
+examine.tinderbox: Lights fires.
+examine.logs: Fresh logs.
 
 # Answers that come up anywhere.
-nothing: Nothing interesting happens.
-cant: You can't reach that.
-busy: {name} is too busy fishing to answer.
-report: Thank you. Someone will look at your report in a year or two.
-alone: It takes two to pull a cracker. Click it in your bag, then click a player.
-pine.chop: You raise your axe. The whole town gasps. You lower your axe.
+nothing: Nothing happens.
+cant: Can't reach that.
+busy: {name} is fishing.
+report: Thanks. Someone will look. Eventually.
+alone: Takes two. Click cracker, then a player.
+pine.chop: Axe up. Town gasps. Axe down.
 
 # The newbie, {tim}. First he's cold.
-tim.cold: tim: hi... im new. its so cold here. do u know how 2 make a fire?
-tim.how: You do, as it happens. Chop a tree, then light the logs.
-tim.wait: tim: the trees r right there i think. brrr
-tim.hands: tim: my hands r 2 cold 2 pull anything :(
-tim.trade: tim: i dont have anything 2 trade. i dont even have a fire
+tim.cold: tim: hi... im new. so cold. how do u make a fire?
+tim.how: You do. Chop a tree. Light the logs.
+tim.wait: tim: trees r right there. brrr
+tim.hands: tim: hands 2 cold 2 pull :(
+tim.trade: tim: nothing 2 trade. not even a fire
 # What he types now and then while he's cold.
-tim.chat: tim: brrr so cold
-tim.chat: tim: does any1 know how 2 make a fire?
-tim.chat: tim: hello?? any1??
+tim.chat: tim: brrr
+tim.chat: tim: how 2 make fire??
+tim.chat: tim: hello??
 # Once there's a fire, he comes over to it.
-tim.fire: tim: wave: a fire!!! can i sit here?? ty {you}!!
-tim.warm: tim: so warm :) i never pulled a cracker b4
-tim.hint: He's warming his hands by your fire. Click the cracker in your bag, then click him.
+tim.fire: tim: wave: a fire!!! can i sit?? ty {you}!!
+tim.warm: tim: so warm :) never pulled a cracker b4
+tim.hint: Warm hands. Click cracker, then him.
 
 # Chopping and lighting.
-chop: You swing your axe at the tree.
-chop.logs: You get some logs.
-chop.level: Congratulations, you've just advanced a Woodcutting level!
-chop.more: You get some more logs.
-chop.hint: Logs! Click them in your bag to light them.
-light: You crouch down and strike your tinderbox.
-light.done: The fire catches, and the logs begin to burn.
-light.level: Congratulations, you've just advanced a Firemaking level!
-light.taken: There's already a fire here.
+chop: You swing.
+chop.logs: You get logs.
+chop.level: Congratulations! Woodcutting level up!
+chop.more: More logs.
+chop.hint: Click logs. Light them.
+light: You strike the tinderbox.
+light.done: Fire catches.
+light.level: Congratulations! Firemaking level up!
+light.taken: Fire already here.
 
 # Pulling the cracker.
-pull: You each grab an end of the cracker and pull...
-pull.bang: BANG! {tim} got the prize: a blue party hat!
+pull: Two ends. Pull...
+pull.bang: BANG! Blue party hat — {tim}'s!
 tim.hat: tim: flash1: wave: OMG A PARTY HAT!!!!
 # Everyone else in town has an opinion about that hat.
-crowd: rich: flash1: SELL IT 2 ME. 1 BIL
-crowd: doubler: wave: ill double it 4 u!!
-crowd: bot: purple: scroll: BUY GOLD!! SELL HATS!!
+crowd: rich: flash1: 1 BIL. SELL IT
+crowd: doubler: wave: ill double it!!
+crowd: bot: purple: scroll: BUY GOLD!!
 crowd: pker: bring it wildy ;)
-tim.offer: tim: wait. it was ur cracker. u should have it
+tim.offer: tim: wait. it was urs. take it
 keep: Keep it, kid
 take: Take the hat
 
 # If you let him keep it.
 kept: tim: wave: god bless us every 1!!!
-kept.friend: {tim} has been added to your friends list.
-kept.end: One fire, one newbie, one friend. You've had bigger wins. Not better ones.
+kept.friend: Friend added: {tim}.
+kept.end: One fire, one newbie, one friend. None better.
 # If you take it.
-took: You put on the rarest hat in the game. Everyone in town wants to trade you.
+took: Rarest hat on. Everyone wants to trade.
 took.tim: tim: np! merry friendsmas :)
-took.gone: {tim} has logged out.
-took.end: The rarest hat in the game, and a crowd who want it. Your head has never felt colder.
+took.gone: {tim} logged out.
+took.end: Rarest hat, eager crowd. Cold head.
 
 # The scroll at the end.
 quest.done: Quest complete!
-quest.name: You have completed A Cracker for Two!
-quest.award: You are awarded:
+quest.name: Completed: A Cracker for Two!
+quest.award: Awarded:
 reward.keep: 1 Quest Point
 reward.keep: 1 friend
-reward.keep: A warm feeling
+reward.keep: Warm feeling
 reward.take: 1 Quest Point
 reward.take: 1 blue party hat
-reward.take: A cold head
+reward.take: Cold head
 
 # The Wilderness, north of the ditch.
-wild.warn: WARNING! Past this ditch, other players can attack you. Cross anyway?
+wild.warn: WARNING! Players can attack past here. Cross?
 wild.go: Cross the ditch
 wild.stay: Stay here
 wild.stayed: Probably wise.
 wild.attack: pker: red: SIT
 dead: Oh dear, you are dead!
-dead.back: You wake under the Christmas tree with all your things. This game is kinder than most.
+dead.back: You wake by the tree, everything kept. Kind game.
 dead.taunt: pker: wave: gf
 
 # Everybody else, when you talk to them, trade with them or use your cracker on them.
 rich.talk: rich: wave: buying gf
 rich.trade: rich: lol ur poor
-rich.cracker: rich: i have 6 party hats. still lonely tho
+rich.cracker: rich: 6 party hats. still lonely
 doubler.talk: doubler: flash1: DOUBLING MONEY!! trade me
-doubler.trade: You have 0 coins. Doubled, that's still 0.
-doubler.cracker: doubler: hand it over, ill pull it 4 u. trust me
-doubler.cracker.no: You've met this kind of player before. You've hosted this kind of player.
+doubler.trade: 0 coins. Doubled: still 0.
+doubler.cracker: doubler: ill pull it. trust me
+doubler.cracker.no: You've hosted this player before.
 pker.talk: pker: 1v1 me wildy
-pker.trade: pker: trade? meet me past the ditch
-pker.cracker: pker: wildy. now. bring the cracker
-bot.talk: bot: purple: scroll: CHEAP GOLD!! FAST DELIVERY!!
+pker.trade: pker: trade? past the ditch
+pker.cracker: pker: wildy. bring the cracker
+bot.talk: bot: purple: scroll: CHEAP GOLD!!
 
 # What the town types while you play, one line every few seconds, in this order.
 chat: rich: wave: buying gf
-chat: doubler: flash1: Doubling money!! trade me
-chat: bot: purple: scroll: CHEAP GOLD! 10K FOR 1 DOLLAR!
-chat: pker: glow1: 1v1 me wildy
-chat: rich: lol ur all poor
-chat: doubler: wave2: TRUST ME!! 100% LEGIT
-chat: bot: purple: scroll: BEST PRICES! TRUST US!
+chat: doubler: flash1: doubling money!!
+chat: bot: purple: scroll: CHEAP GOLD!!
+chat: pker: glow1: 1v1 wildy
 chat: rich: red: selling nothing. buying friends
 chat: pker: cyan: shake: sit
 
@@ -1071,8 +1223,80 @@ talky: You got the songs. You got the DJ too, more than once.
 thin: Mostly hiss. There's a song in there somewhere.
 after: Years later, the DJ's bits are the ones you rewind to.
 label: FRIDAY MIX
-picture: A teenager's bedroom at night: a boombox on the desk with a blank tape in the deck, a poster of Monty Silver's game show on the wall, a streetlight outside the window, and a strip along the desk showing the songs and the talking coming up on the radio. While a song plays, coloured shapes drift up off the speakers, like a Kandinsky: yellow triangles, blue circles in circles, red zigzags
-picture.done: The same bedroom, the countdown over, and the tape in the deck labelled FRIDAY MIX
+# What the picture shows, for screen readers. The picture is mixtapeSvg(), after Stuart Davis:
+# flat interlocking planes, the boombox as a still life. The shapes off the speakers are Kandinsky's.
+picture: Stuart Davis bedroom at night: boombox in flat blue, teal and ochre planes, blank tape in the deck, Monty Silver poster, streetlight window, radio strip along the desk. Songs drift off the speakers as Kandinsky shapes: yellow triangles, blue rings, red zigzags
+picture.done: Same Davis bedroom, countdown over, tape labelled FRIDAY MIX
+
+[prom]
+# Between The Countdown and The Warm-Up: Regis at seventeen, DJ at his own prom, paid in pizza.
+# Three songs: the couch votes (1 to 3), the floor fills a little more each time, and nobody can
+# pick wrong. Then the last song: stay in the booth, or dance; Sky pulls him out either way.
+# S.prom keeps which ("danced" or "pulled"), for the Finale's audience and the credits. The
+# picture is promSvg(), after Yayoi Kusama: dots on the walls, the floor, the dresses, the ball.
+kind: Keep them dancing
+title: The Last Song
+story: Seventeen. Prom DJ, paid pizza.
+ask: regis.thinks: Booth's safe. Floor's theirs.
+keys: Couch votes: 1 to 3.
+# Nine songs, three a round, and what the floor does with each, in the same order.
+song: Fast One
+song: Slow One
+song: Train Song
+song: Loud One
+song: Our Song
+song: Chicken Dance
+song: Big Finish
+song: Slow Again
+song: Teachers' Request
+did: Floor fills. Ties loose.
+did: Couples sway.
+did: Conductor arms, everybody.
+did: Walls buzz.
+did: Everybody sings, wrong words.
+did: Elbows out. Dignity gone.
+did: Confetti brains.
+did: Heads on shoulders.
+did: Teachers dance. Gasps.
+more: Next song
+last: Last song. Nobody asked.
+stay: Stay in the booth
+dance: Dance
+stayed: Sky pulls you out.
+went: Headphones off. Record plays itself.
+done: Bad dancing. Best song.
+after: regis.thinks: Booth empty. Nobody minded.
+# What the picture shows, for screen readers.
+picture: Dotted gym, mirror ball, couples
+picture.done: Regis dancing, booth empty
+
+[drive]
+# Between The Last Song and The Warm-Up: Regis at eighteen, borrowed car, snow past midnight,
+# three friends asleep in the back. Steer the bends (hold the buttons, or the arrow keys); the
+# couch shouts left and right. A snowbank only slows him and stirs somebody; ruts show the way
+# if it takes too long. Three houses, then his own. S.drive keeps the snowbanks, for the
+# Finale's audience and the credits. The picture is driveSvg(), after Eyvind Earle: flat teal
+# night, tall scalloped pines, a big moon, one pale road winding home.
+kind: Get everyone home
+title: The Drive Home
+story: Eighteen. Borrowed car, snow, midnight.
+ask: regis.thinks: Everyone asleep. Just me, driving.
+keys: Shout left, right. Hold to steer.
+left: ◀ Left
+right: Right ▶
+stop: First house. Porch light on.
+stop: Second. She waves, half asleep.
+stop: Last one. Door, wave, gone.
+on: Drive on
+snow: Snowbank. Somebody stirs.
+snow: Soft shoulder. Snore, unbothered.
+help: Ruts ahead. Follow them home.
+alone: Just you now. Radio low.
+done: Home. Porch light still on.
+after: regis.thinks: Got them home. Nobody clapped.
+# What the picture shows, for screen readers.
+picture: Stylized pines, moon, winding snowy road
+picture.done: Parked car, porch light, snow
 
 [warmup]
 # Between FriendScape and The Pilot: Regis at nineteen, the kid with the signs at somebody else's
@@ -1083,42 +1307,47 @@ picture.done: The same bedroom, the countdown over, and the tape in the deck lab
 # warmupSvg() in index.html.
 kind: The sign kid
 title: The Warm-Up
-story: Nineteen, crouched out of shot on Monty Silver's show with an armful of signs. Your job: tell four hundred people what to feel.
+story: Nineteen, out of shot, armful of signs. Monty Silver's show. Tell four hundred people what to feel.
 # Added to the story after Ask a Hundred ([survey]).
-survey: You know this show by heart. You used to answer it from the living-room carpet.
+survey: By heart. You answered from the carpet.
 start: Places
 more: ...
 sign: Applause
 sign: Laugh
 sign: Aww
 sign: Quiet
-keys: Hold up a sign: tap it, or press 1 to 4.
-line: monty: Good evening, and welcome to the show!
+keys: Tap a sign, or 1-4.
+line: monty: Good evening, everybody!
 cue: applause
-line: monty: My wife says get a real job. I said, honey, I ask questions for a living. She said, then ask yourself why you're still here.
+line: monty: Wife: get a real job. I ask questions for a living. Wife: then ask why you're here.
 cue: laugh
-line: monty: Our first contestant drove nine hours with her grandmother. Grandma turns ninety-one today.
+line: monty: She drove nine hours with Grandma. Ninety-one today.
 cue: aww
-line: monty: Sixty seconds. One question left. Here it comes.
+line: monty: Sixty seconds. Last question.
 cue: quiet
 line: monty: That is... correct!
 cue: applause
-line: monty: And that's all the time we have. Drive home safe, and be kind to somebody.
+line: monty: That's time. Drive safe, be kind to somebody.
 cue: applause
-right.applause: The room roars right on cue.
-right.laugh: Four hundred people laugh at once. It sounds like a wave hitting a pier.
-right.aww: Four hundred people go "aww," softly, like one very large grandmother.
-right.quiet: So still you can hear the lights hum.
-wrong.applause: Applause. Monty's smile doesn't move, but his eyes find you.
-wrong.laugh: The room laughs. Nothing was funny. Monty waits it out like weather.
-wrong.aww: "Aww." Nobody knows why, least of all Monty.
-wrong.quiet: Dead silence. Monty's line hangs there with nobody to catch it.
+right.applause: Roar, right on cue.
+right.laugh: Laughter, all at once. Wave on a pier.
+right.aww: Four hundred: "aww." One very large grandmother.
+right.quiet: Still. Lights hum.
+wrong.applause: Clapping. Monty's smile stays. Eyes find you.
+wrong.laugh: Laughter. Nothing funny. Monty waits it out.
+wrong.aww: "Aww." Why? Monty doesn't know either.
+wrong.quiet: Silence. His line hangs, uncaught.
 # After the last line, by how many signs were right: five or six, three or four, or fewer.
-end.great: The floor manager takes the signs. "Kid, you weren't watching Monty. You were watching them. That's a host's trick."
-end.ok: The floor manager takes the signs back. "Not bad. Stop watching Monty. Watch them."
-end.bad: The floor manager takes the signs back. "Never mind Monty. Watch the people. They'll tell you what they need."
+end.great: Manager takes the signs. "You watched them. That's hosting."
+end.ok: Manager takes them back. "Not bad. Watch them, not Monty."
+end.bad: Manager takes them back. "Watch the people. They'll tell you."
 # Always last.
-farewell: Monty claps your shoulder on the way past. "You've got a face for this, kid. Somebody should put it on camera."
+farewell: Monty pats your shoulder, passing. "Somebody should put that face on camera, kid."
+# What the picture shows, for screen readers. The picture is warmupSvg(), after Daumier.
+picture: Daumier lithograph: bleacher crowd, Monty in spotlight at desk, Regis crouched corner
+picture.sign: , holding the {sign} sign
+picture.manager: , floor manager beside him
+picture.stack: , signs on his knees
 
 [chairs]
 # Between The Warm-Up and Five Minutes to Air: Regis at twenty throws the first Friendsmas in his
@@ -1127,7 +1356,7 @@ farewell: Monty claps your shoulder on the way past. "You've got a face for this
 # index.html, one chair and "pile".
 kind: A memory
 title: The First Friendsmas
-story: Twenty. Your apartment, six friends, six chairs. You put the record on.
+story: Twenty. Six friends, six chairs, your apartment. Record on.
 start: Drop the needle
 sit: Sit!
 keys: When the music stops, sit: tap, or press Space.
@@ -1135,12 +1364,12 @@ early: Too soon. Everybody laughs. Keep walking.
 got: You got a chair.
 out: Somebody's out. They cheer from the couch.
 gave: No chairs left. Somebody stands up: "Sit. You're the host."
-round: The record goes back on. One less chair.
+round: Record back on. One less chair.
 again: Next round
 lastgo: Last round
 pile: One chair left. Everybody piles on anyway. Nobody's out at Friendsmas. That was the rule. You made it up.
-picture: A small apartment at Christmas, painted like Matisse's Harmony in Red: a red wall covered in blue vines, an ochre floor, a poster of Matisse's Dance taped up, string lights, a little tree, snow at the window, a record player on a milk crate, a couch, and a row of kitchen chairs with Regis at twenty and six friends walking round them
-picture.done: Seven people piled onto one kitchen chair in a small apartment, grinning, as a camera flash goes off
+picture: Matisse's Harmony in Red: red wall, blue vines, ochre floor, Dance poster taped up, string lights, little tree, snowy window, record player on a milk crate, couch, kitchen chairs, Regis at twenty and six friends circling
+picture.done: Seven people piled on one kitchen chair, grinning. Camera flash.
 
 [knot]
 # Between The First Friendsmas and The Rehearsal: Regis at twenty-one. Joy gives him a gold tie for
@@ -1175,23 +1404,23 @@ picture.done: Looking down at a white shirt and a brown corduroy jacket with a n
 # and a note in red crayon that isn't his.
 clip: WEEKNIGHTS 7:30
 note: PAUSE.
-kind: Hold and let go
+kind: Hold. Let go.
 title: The Rehearsal
-story: Twenty-two, the night before your first show. Your bathroom mirror. You've got the question. You need the pause.
+story: Twenty-two. Night before first show. Mirror. Question's yours. Pause isn't.
 hold: Pause
-keys: Hold Pause (or Space) after the first half. Let go for the rest.
+keys: Hold Pause (or Space). Let go for the rest.
 start: regis: Is that your...
 end: regis: ...final answer?
-rush: Too quick. It sounds like a receipt.
-close: Closer. Hold it longer.
-over: Nearly. A beat too long.
-long: Too long. The contestant has gone home.
+rush: Too quick. Receipt.
+close: Closer. Longer.
+over: Nearly. Beat too long.
+long: Too long. Contestant's gone home.
 just: The tap drips. Your reflection leans in, and answers: "Yes."
-done.just: You switch the light off. You'll say it that way for thirty years.
-done.close: Good enough. You'll find the rest on air.
+done.just: Light off. You'll say it that way for thirty years.
+done.close: Good enough. Rest: on air.
 # What the picture shows, for screen readers.
-picture: A small tiled bathroom at night: a bare bulb over a mirror, and in the mirror a young man in a brown suit and a gold tie, leaning on the sink. Tucked into the frame: a photo of Monty Silver, a strip torn from the TV listings, and a note in red crayon that says PAUSE. The tap drips
-picture.done: The same bathroom, the bulb steady, the young man in the mirror smiling
+picture: Rembrandt-dark bathroom: bare bulb, gilt mirror. Young man, brown suit, gold tie, half shadow. Monty photo, listings, red note: PAUSE.
+picture.done: Same bathroom. Gilt mirror: young man, smiling.
 
 [cuecards]
 # Right before The Pilot: Regis at twenty-two, five minutes before his very first show, drops the
@@ -1201,49 +1430,51 @@ picture.done: The same bathroom, the bulb steady, the young man in the mirror sm
 # The order is in CUE in index.html; the picture is drawn by cueSvg().
 kind: Put them in order
 title: Five Minutes to Air
-story: The next night, five minutes to air, your opening on six index cards. You miss the bottom step. The cards go everywhere.
+story: Next night, five minutes to air: your opening, six cards. Bottom step: missed. Cards everywhere.
 start: Pick them up
 # The fall, as a painting over the room until you start: its label, in the corner.
 painting: Cue Cards Descending a Staircase
-painting.note: Oil. The bottom step. Five minutes to air.
-ask: Which card comes first?
-keys: Tap the card that comes next, or press 1 to 6.
+painting.note: Oil. Bottom step.
+ask: First card?
+keys: Tap next, or press 1 to 6.
 more: ...
 # What is written on each card, in the right order. Keep them short.
 card.hello: HELLO!
-card.name: WHO I AM
-card.place: WHERE WE ARE
-card.prizes: THE PRIZES
-card.wheel: THE WHEEL
-card.meet: MEET THEM
-read.hello: regis: Good evening, and welcome to the very first show!
-read.name: regis: I'm your host, Regis. Yes, that's my real name.
-read.place: regis: Live from a church basement, brought to you by the coffee urn in the corner.
-read.prizes: regis: We've got fabulous prizes tonight. I made them myself.
-read.wheel: regis: And it all comes down to the wheel. Every spin wins. I checked.
-read.meet: regis: So let's meet tonight's contestants!
+card.name: I'M REGIS
+card.place: CHURCH BASEMENT
+card.prizes: PRIZES
+card.wheel: WHEEL
+card.meet: CONTESTANTS
+read.hello: regis: Good evening! Welcome to the first show!
+read.name: regis: Your host, Regis. Real name.
+read.place: regis: Live, church basement! Coffee urn in the corner sponsors us.
+read.prizes: regis: Fabulous prizes! I made them.
+read.wheel: regis: The wheel decides. Every spin wins. Checked.
+read.meet: regis: Meet tonight's contestants!
 # Read too soon. The first card is never too soon, so it has none.
-early.name: To the folding chairs: "I'm your host, Regis." You didn't even say hello.
-early.place: To the folding chairs: "Live from a church basement!" They don't know who you are yet.
-early.prizes: To the folding chairs: "Fabulous prizes!" They don't know where they are yet.
-early.wheel: To the folding chairs: "It all comes down to the wheel!" For what? You haven't mentioned prizes.
-early.meet: To the folding chairs: "Let's meet the contestants!" Playing what? The wheel comes first.
-after: The card that says {card} comes right before it.
+early.name: Chairs only: "Your host, Regis!" No hello yet.
+early.place: Chairs only: "Church basement, live!" Who are you?
+early.prizes: Chairs only: "Fabulous prizes!" Where are we?
+early.wheel: Chairs only: "The wheel decides!" Prizes first.
+early.meet: Chairs only: "Meet the contestants!" Wheel first.
+after: {card} comes first.
 # Tap around the basement at any time.
-at.door: Upstairs, people stamp snow off their boots. Your first audience.
-at.clock: The basement clock runs a little fast. You hope.
-at.onair: ON AIR. Your roommate wired it to a light switch. Not on yet.
-at.chairs: Folding chairs, set out by hand. The bedsheet banner is rolled up underneath, still wet.
-at.urn: The coffee urn gurgles. Tonight's sponsor, and it has no idea.
+at.door: Boots upstairs, stamping snow. First audience.
+at.clock: Clock runs fast. You hope.
+at.onair: ON AIR. Roommate wired it to a switch. Dark.
+at.chairs: Folding chairs, hand-set. Bedsheet banner underneath, still wet.
+at.urn: Coffee urn gurgles. Tonight's sponsor, clueless.
 # The ending: "done", then "clean" if nothing was read too soon, or "mixed" with how many were.
 # Then "call", from the top of the stairs.
-done: Six cards, back in order, back in your hand.
-clean: Not one out of order. Your hands are shaking anyway.
-mixed: {n} cards read out of order to the folding chairs. They won't tell.
-mixed.one: One card read out of order to the folding chairs. They won't tell.
-call: Your roommate leans over the rail: "Thirty seconds! And your tie's crooked."
-picture: A church basement before a show: wooden stairs down from a lit doorway, a row of folding chairs, a coffee urn in the corner, a clock at five to eight, and six index cards scattered across the floor around a young host in a brown suit
-picture.done: The same basement at eight o'clock, with every index card picked up and back in the young host's hand
+done: Six cards, in order, in hand.
+clean: None out of order. Hands shaking anyway.
+mixed: {n} out of order, to folding chairs. They won't tell.
+mixed.one: One out of order, to folding chairs. They won't tell.
+call: Roommate, over the rail: "Thirty seconds! Tie's crooked."
+# What the picture shows, for screen readers. The picture is cueSvg(), after Jacob Lawrence;
+# the fall over it is Duchamp's.
+picture: Jacob Lawrence panel: basement stairs, folding chairs, coffee urn, clock, six cards, young host
+picture.done: Same panel, eight: cards in hand
 
 [pilot]
 # Right after FriendScape: Regis at twenty-two, hosting the first night of his very first show on a
@@ -1253,17 +1484,17 @@ picture.done: The same basement at eight o'clock, with every index card picked u
 # let go. More power spins it further. The story shows first, then "start".
 kind: Prize wheel
 title: The Pilot
-story: Your first show, in a church basement. The prize wheel is a pizza box on a broom handle. You painted it yourself.
+story: First show. Church basement. Wheel: pizza box on a broom handle, your paint.
 # After the story, only if Regis held up the signs in The Warm-Up: "read" if five or more were right, "learn" if not.
-signs.read: Nobody down here holds up signs. You don't need them.
-signs.learn: Nobody down here holds up signs. Watch the folding chairs, like the floor manager said.
+signs.read: No signs. You don't need them.
+signs.learn: No signs. Watch them, like he said.
 # After Five Minutes to Air, this comes instead of "story": he's already down the stairs.
-story.cards: Thirty seconds later the red light comes on. The prize wheel is a pizza box on a broom handle. You painted it yourself.
+story.cards: Thirty seconds. Red light. Pizza box, broom handle, your paint.
 start: Roll camera
 banner: SPIN TO WIN!
 # What the picture shows, for screen readers: while the camera rolls, and after.
-picture: A church basement made up as a TV studio: a little folk painting of a snowy village on the panelling, a hand-painted prize wheel on a broom handle, a young host in a brown suit and a gold tie, a cardboard podium, a camera with a red light, and five people watching
-picture.off: The same basement after the show: the camera's red light is off, and the podium is empty
+picture: Church basement as TV studio: folk painting, snowy village, red church, skaters; prize wheel on broom handle; young host, brown suit, gold tie; cardboard podium; camera's red light; five watching
+picture.off: After: red light off, podium empty
 # The wedges, as painted on the wheel. Keep them short. Their order round the wheel is in PILOT in
 # index.html. SPIN AGAIN gives the same contestant another go.
 wedge.pie: PIE
@@ -1279,52 +1510,83 @@ wedge.high5: HIGH 5
 name: Mrs. Abernathy
 name: Gus
 name: Tess
-intro: regis: Our first contestant drove here through the snow with her hazards on. Mrs. Abernathy!
+intro: regis: Drove through snow, hazards on: Mrs. Abernathy!
 # After The Snowflake ([flake]), this comes instead of the first intro.
-intro.teacher: regis: Our first contestant taught me scissors in second grade. Mrs. Abernathy!
-intro: regis: Our second contestant didn't show, so please welcome the church janitor. Gus, everybody!
-intro: regis: And our last contestant is eight, standing on a phone book. Tess!
+intro.teacher: regis: Taught me scissors, second grade: Mrs. Abernathy!
+intro: regis: No second contestant. Church janitor Gus, everybody!
+intro: regis: Last: Tess. Eight, on a phone book.
 spin: Spin
-keys: Hold Spin (or Space), and let go when the bar looks right.
+keys: Hold Spin or Space; release when the bar looks right.
 spinning: Round and round it goes...
 # After about 25 seconds with no spin (PILOT.hintAfter in index.html).
-hint: Your roommate, the floor manager, holds up a cardboard sign: SPIN THE WHEEL.
+hint: Floor manager (roommate): SPIN THE WHEEL.
 # Where the wheel stops. The first line plays the first time a wedge comes up, and the second line
 # any time after that.
-pie: The pie! It's your dinner. {name} holds it up like a trophy.
-pie: No second pie. You promise {name} one by Tuesday, and write it on your hand.
-five: Five dollars from your own wallet, the last bill in there. {name} folds it like it's a hundred.
-five: Your wallet's empty. {name} gets an IOU on a napkin.
-hug: {name} wins a hug, and you give a good one. Behind the camera, somebody sniffles.
-hug: Another hug. Nobody ever complained about a second hug.
-again: Spin again! You painted the wheel, so it's the law.
-again: Spin again, again. The audience counts it down.
-song: {name} wins a song. You sing it badly. {name} joins in at the end.
-song: Another song. You only know the one, so you sing it slower.
-car: A new car! A toy one, with a bow. {name} drives it across the podium.
-car: Another new car. Same toy car. {name} doesn't mind.
-box: The mystery box! Inside, a note in your handwriting: YOU WERE GREAT.
-box: The mystery box again. The second note says YOU WERE GREAT TOO.
-high5: {name} wins a high five. Under the paint it said BANKRUPT. Nobody goes home with nothing.
-high5: Another high five. The whole audience gets in on it.
+pie: The pie. Your dinner. {name}, trophy pose.
+pie: No second pie. {name} gets Tuesday's, promised on your hand.
+five: Five dollars: your wallet's last. {name} folds it like a hundred.
+five: Empty wallet. {name} gets a napkin IOU.
+hug: {name} wins a hug, a good one. Somebody sniffles.
+hug: Another hug. No complaints about seconds.
+again: Spin again. Your paint, your law.
+again: Again, again. Audience counts down.
+song: {name} wins a song. Badly sung; {name} joins in.
+song: Another song. Same one, slower.
+car: New car! Toy with a bow. {name} drives it over the podium.
+car: Another car. Same toy. {name} doesn't mind.
+box: Mystery box. Your handwriting inside: YOU WERE GREAT.
+box: Box again. Second note: YOU WERE GREAT TOO.
+high5: {name}: high five. Under the paint, BANKRUPT. Nobody goes home with nothing.
+high5: Another high five. Audience joins in.
 # What each contestant takes home, for the credits.
 won.pie: a pie
 won.five: five dollars
 won.hug: a hug
 won.car: a toy car
 won.song: a song
-won.box: a note in a box
-won.high5: a high five
+won.box: a boxed note
+won.high5: a high-five
 next: Next contestant
 wrap: Wrap the show
 more: ...
 # The end of the show. Each line plays with one tap, and the last one ends the room.
-end: regis: That's our show! Thanks for coming out in the snow. You all won. Goodnight!
-end: The red light clicks off. Nobody got rich tonight. Everybody went home with something.
-end: regis.thinks: I gave away my own dinner. I forgot I used to do it like that.
+end: regis: That's the show. Everybody won. Goodnight!
+end: Red light off. Nobody got rich. Everybody took something home.
+end: regis.thinks: Gave away my own dinner. I'd forgotten I did that.
+
+[ask]
+# Between The Pilot and The First Dance: a rooftop at sunset, a ring in his pocket and a speech
+# memorized. Joy turns from the sunset to him and back (ASK in index.html); press Ask (or Space)
+# while she is facing him, and the couch shouts NOW. Too soon and he says something small instead;
+# too late and the moment goes. Either way the window she gives him gets wider, and after two
+# misses, or ASK.helpAt, "help" plays and the button glows. Three asks: the speech gets shorter
+# every time, until it is just the question. S.ask keeps the misses, for the Finale's audience
+# and the credits. The picture is askSvg(), after Sonia Delaunay: sunset in concentric discs.
+kind: Shout now
+title: The Ask
+story: Rooftop. Ring in pocket. Speech memorized.
+keys: Couch: shout NOW when she turns.
+ask: Ask her
+try: regis.thinks: Page one. Big finish.
+try: regis.thinks: Skip to the end.
+try: regis.thinks: Just ask her.
+say: regis: Joy, since the night—
+say: regis: What I mean is—
+say: regis: Joy. Will you marry me?
+reply: joy.neutral: There goes page one.
+reply: joy.smile: The pigeons approve.
+reply: joy.smile: Yes. Was that so hard?
+miss: regis: Nice sunset.
+miss: regis: Cold?
+miss: regis: Tea later?
+gone: Moment gone.
+help: She's waiting, couch. Shout NOW.
+done: She puts it on. It fits.
+picture: Delaunay sunset discs, rooftops, Joy turned away
+picture.done: Joy facing him, ring on
 
 [dance]
-# Between The Pilot and The Blizzard Show: Regis's wedding night, after the band has gone home. A music
+# After The Ask: Regis's wedding night, after the band has gone home. A music
 # box plays a waltz (DANCE in index.html, an original tune) and he dances with Joy. Almost no words on
 # purpose: step on the ONE of each bar as the gold ring closes in. "done" and "after" end it.
 kind: A memory
@@ -1337,35 +1599,134 @@ done: The music box winds down. She doesn't let go yet.
 # After "done", if most of the steps landed: they float as they dance, a little higher with every step.
 float: Somewhere in there your feet left the floor. Neither of you noticed.
 after: Years later, you bought her a gold one. It played a different song.
-picture: An empty ballroom at night: a tall window with snow outside, a wedding cake on a table, a music box on the floor, and Regis and Joy dancing in a pool of warm light
-picture.done: The music box has stopped. Regis and Joy stand still in the light, her head on his shoulder
+picture: Regis and Joy dancing on their wedding night, after Klimt: gold leaf, spirals and flowers behind them, snow at a tall window, a wedding cake and a music box
+picture.done: The music box has stopped. Regis and Joy stand still in the gold light, her head on his shoulder
+
+[couch]
+# Between The First Dance and The Faucet: married, first apartment, a free couch and no elevator.
+# Pivot it (arrows) until it lines up with each opening, then push (Space); the couch shouts
+# which way. A thump only costs paint, and Joy calls the correction; two thumps on one turn, or
+# half a minute, and a gold ghost shows the angle ("help"). S.couch keeps the thumps, for the
+# Finale's audience and the credits. The picture is couchSvg(), after Faith Ringgold's story
+# quilts: a patchwork border, flat bright figures, one floral couch.
+kind: Moving day
+title: The Couch
+story: Married. First apartment. Free couch, third floor.
+ask: regis: Pivot! Pivot!
+keys: Pivot ◀ ▶. Push Space. Couch, shout.
+left: ◀ Pivot
+right: Pivot ▶
+push: Push
+did: Stairs. Through.
+did: Landing. Through.
+did: Doorway. Through.
+did: Corner. Through.
+thump: Thump. Paint suffers.
+thump: Thump. Nobody's toes.
+thump: Thump. Couch wins round.
+up: joy: Your end up.
+down: joy: Your end down.
+help: joy: That angle. There.
+done: Couch in. Boxes everywhere.
+after: Everybody sits. Pizza on a box.
+home: regis.thinks: First furniture. Ours.
+# What the picture shows, for screen readers.
+picture: Ringgold quilt border, friends pivoting a floral couch
+picture.done: Couch in, everybody sitting, pizza on a box
+
+[faucet]
+# After The Couch, before he hosts at thirty: married life. Night
+# kitchen, faucet dripping into a copper pot. Joy calls for a tool (wrench, rag, mug) and the couch
+# shouts it; pass it before the drip lands (1 to 3). A wrong tool, or a drip let fall, only plinks
+# the pot: she calls again, and the right button glows. Six passes and it stops. S.faucet keeps the
+# drips that landed, for the credits. The picture is faucetSvg(), after Chardin.
+kind: Pass tools
+title: The Faucet
+story: Married. Night kitchen. Stop the drip.
+ask: regis: Grand prize: a dry sink!
+keys: Shout the tool. Beat the drip.
+call: joy: Wrench. Quarter-turn.
+call: joy: Rag. Dry hands.
+call: joy: Wrench again. Slower.
+call: joy: Mug. Listen.
+call: joy: Rag. Wipe.
+call: joy: Wrench. Last turn.
+tool.wrench: Wrench
+tool.rag: Rag
+tool.mug: Mug
+did: Lower note.
+did: Dry hands.
+did: Drip hesitates.
+did: In the mug. Music.
+did: Almost quiet.
+wrong: joy: No. Still dripping.
+wrong: joy: Bold. Wrong tool.
+late: Drip lands. Again.
+done: One last drip. Pot sings, soft.
+after: Two mugs. Kettle on.
+home: regis.thinks: Home. No audience needed.
+picture: Night kitchen: dripping faucet, copper pot, Regis, Joy, two mugs
+picture.done: Quiet faucet. Regis, Joy, mugs up.
+
+[birthday]
+# Between The Faucet and The Seating Chart: Regis at twenty-nine, home to a dark house and a
+# surprise. They sit him down — for once he doesn't host — and he blows out nine candles,
+# aiming with the arrows; the couch blows too. The middle one is a trick candle and relights
+# twice. If it takes a while everybody leans in and a puff spreads, then the whole room blows.
+# Then a wish, money or this again, kept secret. S.birthday keeps which, for the Finale's
+# audience and the credits. The picture is birthdaySvg(), after Wayne Thiebaud's cakes: pastel
+# frosting in thick bands, long shadows, one gold tie.
+kind: Sit down
+title: The Surprise
+story: Twenty-nine. Home dark, too quiet.
+ask: regis.thinks: Surprise. For me. Sit, they said.
+keys: Aim ◀ ▶. Blow Space. Couch, blow too.
+left: ◀ Left
+right: Right ▶
+blow: Blow
+lit: {n} still lit.
+half: Half dark. Cheering louder.
+out: Already out. Smoke only.
+trick: That one relights. Trick candle.
+help: Everybody leans in. Blow together.
+help.all: Whole room blowing now.
+wish: Make a wish. Don't say.
+money: Money
+again: This, again
+wished.money: Wished big. Said nothing.
+wished.again: Wished this. Said nothing.
+done: Last one out. Wish kept.
+after: regis.thinks: Sat down. Let them host.
+# What the picture shows, for screen readers.
+picture: Thiebaud cake, nine candles, friends round Regis
+picture.done: Cake dark, smoke curls, everybody cheering
 
 [seating]
-# Right after The First Dance: Regis at thirty, his turn to host Friendsmas. Seven guests behind a
+# Right after The Faucet: Regis at thirty, his turn to host Friendsmas. Seven guests behind a
 # long table, each with one wish ("note"), said when you tap them. Swap two by tapping both. "left"
 # counts the guests still unhappy, then one of their notes; "done" when everybody's happy.
 kind: A memory
 title: The Seating Chart
-story: Thirty. Your turn to host Friendsmas, and the seating chart is a mess.
-keys: Tap two friends to swap their seats.
-note.joy: Joy: "By the kitchen door. You'll need a hand."
+story: Thirty. Your turn to host Friendsmas. Chart's a mess.
+keys: Tap two to swap seats.
+note.joy: Joy: "Kitchen door. You'll need a hand."
 note.yellow: Yellow: "Window seat, or I'm leaving."
 note.blue: Blue: "Next to Yellow. Obviously."
-note.sky: Sky: "Dead center. I want to hear everything."
-note.red: Red: "Not next to Green. We're not talking."
-note.green: Green: "Not next to Red. We're not talking."
-note.purple: Purple: "Anywhere but next to Blue. The puns."
+note.sky: Sky: "Dead center. Hear everything."
+note.red: Red: "Not next to Green. Not talking."
+note.green: Green: "Not next to Red. Not talking."
+note.purple: Purple: "Not by Blue. The puns."
 host.label: You, with the clipboard
-host: Your name isn't on the chart. You're the host. Somebody has to carry the gravy.
+host: Your name isn't on the chart. Hosts carry gravy.
 left: {n} still unhappy.
 left.one: One still unhappy.
-done: Everybody's happy. Seven chairs. You count them twice. Hosts stand. You made that rule up too.
+done: Everybody's happy. Seven chairs. Counted twice. Hosts stand. Your rule.
 # Then this: the room has turned into Leonardo's Last Supper, with Sky in the middle.
-done.center: Sky, dead center, the window glowing behind like a halo. Insufferable.
+done.center: Sky, dead center. Halo window. Insufferable.
 # After The Mobile ([mobile]), under "done".
 done.mobile: regis.thinks: Everything balanced. Everyone but me.
-picture: A dining room set for Christmas: seven friends behind a long table with a turkey and two candles, a window at one end, a kitchen door at the other, and Regis standing at the window end with a clipboard
-picture.done: The same table, painted now like Leonardo's Last Supper: the walls fall back toward the middle seat, dark hangings down both sides, three windows with blue hills behind, the middle one right behind Sky. The candles are lit and every friend is smiling, and Regis stands at the end with the gravy, the only one without a chair
+picture: Seven friends behind a long Christmas table, turkey, two candles. Window left, kitchen door right. Regis standing at the window end, clipboard in hand
+picture.done: The table as Leonardo's Last Supper: walls falling back to Sky in the middle seat, window behind like a halo, candles lit, everyone smiling. Regis at the end with the gravy, no chair
 
 [corpse]
 # Right after The Seating Chart, the same night, before The Contract: after dinner, the Surrealists'
@@ -1374,48 +1735,47 @@ picture.done: The same table, painted now like Leonardo's Last Supper: the walls
 # "done." is the line for that head, then "after". The drawings are in corpseSvg() in index.html.
 kind: Exquisite corpse
 title: The Exquisite Corpse
-story: After dinner, Joy folds a sheet of paper in three. "Exquisite corpse. You do the head. No peeking."
-keys: Pick a head (1 to 4), or draw one yourself (5).
+story: Joy folds paper in three. "Exquisite corpse. Head's yours. No peeking."
+keys: Heads 1 to 4. Or draw: 5.
 head.face: Your face
 head.tv: A TV
 head.trophy: A trophy
 head.mic: A microphone
 # Or draw it yourself: "draw.how" says how, then Done or Clear; "drew.own" once it's folded under.
-head.draw: Draw it yourself
-draw.how: Draw a head in the top third, with your finger or the mouse. It's getting folded under anyway.
+head.draw: Draw one
+draw.how: Top third, finger or mouse. Folded under anyway.
 draw.done: Done
 draw.clear: Start again
-drew.own: Joy folds it under before you can fix the ears.
-drew: You draw {head}. Joy folds it under before you're done.
-fold: Joy does the middle, tongue out, her arm round the paper like it's a test.
-fold2: Folded again, over to Sky. Sky is already laughing.
-ready: Three folds. Nobody has seen the whole thing.
+drew.own: Folded under, ears unfixed.
+drew: You draw {head}. Folded under.
+fold: Joy, tongue out, guarding hers like a test.
+fold2: Sky's turn. Already laughing.
+ready: Nobody's seen the whole thing.
 unfold: Unfold it
-done.face: Your face, Joy's suit, Sky's legs. Three people, one guy. It's you.
-done.tv: A TV on top. Underneath, your suit, your gold tie, your legs mid-kick. They drew you anyway.
-done.trophy: A trophy on top. Underneath, your suit and your tie. Somebody's in there.
-done.mic: A microphone on top. Under it, the rest of you. They know who holds it.
-done.draw: Your scribble on top. Under it, your suit, your tie, your legs mid-kick. They knew who it was.
+done.face: Your face. Joy's suit. Sky's legs. Three people, one guy. It's you.
+done.tv: TV head. Suit, tie, legs mid-kick. They drew you anyway.
+done.trophy: Trophy head. Suit and tie under it. Somebody's in there.
+done.mic: Mic head. Rest of you underneath. They know who holds it.
+done.draw: Your scribble. Suit, tie, legs mid-kick. They knew who it was.
 after: regis.thinks: I drew the top. They drew the rest. Sounds about right.
 # What the picture shows, for screen readers.
-picture: The friends' table after dinner, from above: dessert plates, a coffee cup, a candle stub, and a sheet of paper folded in three, a pen lying on it
-picture.done: The same table, the paper opened out: a head on top, a purple suit and gold tie in pink-pencil hatching in the middle, and two dancing legs in striped socks in blue felt pen at the bottom
+picture: Miró constellation table, from above: blue ground, stars, ladder, dessert plates, coffee, candle, folded paper
+picture.done: Paper open on Miró blue: head, purple suit, gold tie; dancing legs, striped socks, blue felt pen
 
 [contract]
-# Between The Seating Chart and Dead Air: the moment it turned. Thirty-one, and the network wants
-# the Christmas special, live, every year, on Friendsmas night. It plays as a comic page, four
-# panels. In the third you pick what he says ("say", in order, and the boss's "reply" to each);
-# in the fourth you hold Sign. It can't be changed: he signed. Tuned in CONTRACT in index.html.
+# Between The Exquisite Corpse and The Elevator: thirty-one; the network wants the Christmas
+# special live, every year, Friendsmas night. Comic page, four panels: pick what he says
+# ("say"/"reply", in order), then hold Sign. He signed. Tuned in CONTRACT; boss credited by it.
 kind: Comic
 title: The Contract
-story: Thirty-one. The network's top floor. They want you for the Christmas special.
+story: Thirty-one. Top floor. They want you: Christmas special.
 caption.1: Thirty-one. The top floor.
 exec: The Christmas special. Live. Every year. Name your price.
 caption.2: Meanwhile, in your pocket...
 # What the phone's little screen says.
 screen: FRIENDSMAS
 buzz: BZZT!
-phone: The phone in your pocket buzzes. It's Friendsmas night. They're setting a place.
+phone: Pocket buzzes. Friendsmas night. They're setting a place.
 ask: He's waiting. What do you say?
 say: Any night but that one?
 say: Double it.
@@ -1430,39 +1790,74 @@ signkeys: Hold Sign, or hold Space.
 think: Just this once.
 done: It wasn't once.
 # What the picture shows, for screen readers.
-picture: A comic page in four panels, all thick lines and printed dots: a network boss behind a big desk, a phone buzzing in a purple pocket, Regis sweating in his gold tie, and his hand signing a contract
+picture: Comic page, four panels, thick lines, printed dots: boss behind big desk, phone buzzing in purple pocket, Regis sweating, gold tie, hand signing
+
+[elevator]
+# Between The Contract and Dead Air: signed on the top floor, and the studio is downstairs,
+# live soon. Four stops on the way down; at each one somebody hurries for the doors carrying
+# something awkward, and the room shouts hold or close (1 or 2). Held, they squeeze in; closed
+# on, they take the stairs and arrive anyway. Nobody rides alone. S.elevator keeps how many
+# doors he held, for the Finale's audience and the credits. The picture is elevatorSvg(), a woodcut.
+kind: Mind the doors
+title: The Elevator
+story: Signed. Studio below, live soon.
+ask: regis.thinks: Alone, rehearsing famous.
+keys: Shout. 1 or 2.
+hold: Hold it
+close: Close it
+down: Down
+in: In you come
+stop: Ding. Tuba, hurrying. Man attached.
+stop: Ding. Enormous poinsettia. Woman behind.
+stop: Ding. Three-tier cake. No hands.
+stop: Ding. Floor manager, cards flying.
+held: Tuba over your head.
+held: Leaves, your hair.
+held: Cake at chin height.
+held: Cards fan: BREATHE on top.
+closed: Stairs. Tuba first.
+closed: Stairs, plant high.
+closed: Stairs. Cake, slowly.
+closed: Stairs. Cards shuffling.
+stairs: Stair door bursts.
+done: Everybody in. Showtime.
+after: regis.thinks: Full. Good.
+# What the picture shows, for screen readers.
+picture: Woodcut elevator. Brass gate. Alone.
+picture.done: Full: tuba, poinsettia, cake, cards
 
 [deadair]
-# After The Seating Chart, before The Blizzard Show: the Christmas special, live, with the
+# After The Elevator, before The Blizzard Show: the Christmas special, live, with the
 # teleprompter dead. Each press of Say something plays the next "fill" line and resets the quiet.
 # Say nothing, and the "stage" lines come in order as the quiet grows. "card" comes with the third
 # fill. The timing is in DEAD in index.html.
 kind: Say nothing
 title: Dead Air
-story: The Christmas special, live. The teleprompter just went dark. Forty-five seconds to the break.
+story: Christmas special, live. Teleprompter dark. Forty-five seconds to break.
 # After The Contract ([contract]), this comes instead of "story".
-story.contract: The first Christmas special, live, on Friendsmas night. The teleprompter just went dark. Forty-five seconds to the break.
+story.contract: First Christmas special, live, Friendsmas night. Teleprompter dark. Forty-five seconds to break.
 say: Say something
-keys: Press Say something (or Space). Or don't.
+keys: Space says something. Or don't.
 fill: regis: And we're back!
-fill: regis: What a crowd tonight!
+fill: regis: What a crowd!
 fill: regis: Don't touch that dial!
 fill: regis: Folks, folks, folks.
 fill: regis: Isn't this something?
-fill: regis: Happy holidays from all of us here!
-card: The floor manager holds up a card: BREATHE.
+fill: regis: Happy holidays, everybody!
+card: Floor manager. Card: BREATHE.
 stage: A cough.
-stage: Snow, landing on the roof.
-stage: A kid in the front row waves at you.
+stage: Snow on the roof.
+stage: Front row: a kid waves.
 stage: They turn to each other.
-stage: Somebody laughs. A real one.
-done.quiet: Break. Fourteen seconds of dead air, your longest ever. Nobody remembers the show. Everybody remembers that.
+stage: Somebody laughs. Real.
+done.quiet: Break. Fourteen seconds, your longest ever. Nobody remembers the show. Everybody remembers that.
 # After a quiet break, under "done.quiet": John Cage's silent piece runs four minutes thirty-three seconds.
-done.cage: Not quite four minutes thirty-three. A start.
-done.filled: Break. You filled every second. Nobody will remember a word of it.
-# What the picture shows, for screen readers: on air, then at the break.
-picture: A TV studio, live: Regis behind a desk in a spotlight, a dark teleprompter, a camera with its red light on, a countdown on a monitor, and an audience in the dark
-picture.done: The same studio at the break: the camera's red light off, the audience turned to each other, talking
+done.cage: Not quite four thirty-three. A start.
+done.filled: Break. Filled every second. Nobody remembers a word.
+# What the picture shows, for screen readers: on air, then at the break. The picture is
+# deadSvg(), after Whistler's nocturnes; the quiet over it is Rothko's.
+picture: Whistler nocturne studio: Regis at desk, gold tie, dark teleprompter, red camera light, countdown, audience silhouettes
+picture.done: Same nocturne, break: red light off, audience turned to each other, talking
 
 [blizzard]
 # Between The Pilot and The Big Board: Regis at thirty-four, show number five hundred, on the night
@@ -1474,91 +1869,187 @@ picture.done: The same studio at the break: the camera's red light off, the audi
 # plays the next "late" line. The order of the lines is BLIZZ in index.html.
 kind: Read the prompter
 title: The Blizzard Show
-story: Show five hundred. A blizzard, three people in coats, the loading door stuck open. Snow is icing over the teleprompter.
+story: Show five hundred. Blizzard. Three in coats. Door stuck. Prompter icing.
 start: Roll camera
-keys: Pick the word under the ice, or press 1 to 3.
+keys: Pick under the ice, or press 1 to 3.
 more: ...
 said: regis: {line}
 
-line.open: Good evening, and welcome to {word} number five hundred!
+line.open: Good evening. {word} five hundred!
 word.open: show
 fake.open: snow
 fake.open: shoe
-good.open: Three people in coats clap. In mittens, it sounds like two and a half.
-oops.open: One of them laughs.
-oops.open: The camera operator mouths: shoe?
+good.open: Three in coats, mitten-clapping: sounds like two and a half.
+oops.open: One laughs.
+oops.open: Operator mouths: shoe?
 
-line.prize: Tonight, one lucky contestant drives home in a brand-new {word}!
+line.prize: Drive home tonight in a brand-new {word}!
 word.prize: car
 fake.prize: cat
 fake.prize: cart
-good.prize: The turntable creaks round. Somebody whistles.
-oops.prize: Three heads turn to the prize door, hopeful.
-oops.prize: The model glances at the car.
+good.prize: Turntable creaks. A whistle.
+oops.prize: Heads turn, hopeful.
+oops.prize: Model eyes the car.
 
-line.drive: Our first contestant drove four hours through the {word} to be here.
+line.drive: Four hours through the {word} to be here.
 word.drive: storm
 fake.drive: stork
 fake.drive: stone
-good.drive: She waves from the front row, still in her scarf.
-oops.drive: She nods slowly. Maybe she did.
-oops.drive: It sounds heroic. She sits up straighter.
+good.drive: Front row. Scarf on. Waving.
+oops.drive: She nods. Maybe.
+oops.drive: She sits straighter. Heroic.
 
-line.hand: Let's give her a big {word} of applause!
+line.hand: A big {word} of applause!
 word.hand: round
 fake.hand: mound
 fake.hand: hound
-good.hand: Three people give it everything.
+good.hand: All three. Everything.
 oops.hand: They clap anyway.
-oops.hand: Somewhere a dog barks once, on cue.
+oops.hand: Dog barks, on cue.
 
-line.home: And to everyone watching at home tonight: stay {word} out there.
+line.home: At home: stay {word} out there.
 word.home: warm
 fake.home: worm
 fake.home: warn
-good.home: Out in the dark city, a few thousand TVs, still on.
+good.home: Dark city. A few thousand TVs, still on.
 oops.home: You hold the smile.
-oops.home: It comes out like a weather alert. It is one.
+oops.home: Weather alert. It is one.
 
-line.break: We'll be right {word} after these messages!
+line.break: Right {word} after these messages!
 word.break: back
 fake.break: black
 fake.break: bark
-good.break: The red light blinks off. A frozen thumbs-up.
-oops.break: The red light blinks off anyway.
-oops.break: A dog barks back. You have a co-host.
+good.break: Red light off. Frozen thumbs-up.
+oops.break: Red light off anyway.
+oops.break: Dog barks back. Co-host.
 
 # Tap around the studio at any time. A look doesn't stop the clock.
-at.door: Stuck open since the first flake. The snow won.
-at.sign: Five hundred, in bulbs. Ordered before the snow.
-at.prompter: Frost creeps in with every gust.
+at.door: Stuck since first flake. Snow won.
+at.sign: 500 in bulbs. Ordered before snow.
+at.prompter: Frost, every gust.
 at.row: The whole audience. They came anyway.
 
 # Too late: the line scrolls off before you pick. One each time, in order.
-late: Gone. You fill it with a weather joke.
-late: Gone again. The front row cheers anyway.
-late: You make up the rest. It comes out warmer.
-late: Lost to the ice. You just talk, like in the church basement.
-late: You wing it. Nobody at home can tell.
-late: You say goodnight in your own words.
+late: Gone. Weather joke.
+late: Gone again. They cheer anyway.
+late: Made up. Warmer.
+late: Lost. You just talk, church-basement style.
+late: Winged. Home can't tell.
+late: Goodnight, your own words.
 
-done: Show five hundred is over. The snow has stopped.
-clean: Every line, right through the ice.
-mixed: The ice got {n} lines. The three in coats will tell it for years.
-mixed.one: The ice got one line. The three in coats will tell it for years.
-call: Your old roommate, still your floor manager, wipes the prompter with a sleeve. "Same time next week."
-picture: A TV studio in a snowstorm: a 500 sign in bulbs, a loading door stuck open with snow drifting in and a goose sheltering in it, the host at centre stage with snow on his shoulders, a camera with its teleprompter glass icing over, and three people in coats in the front row
-picture.done: The same studio after the show, the camera's red light off and the snow settled on the floor
+done: Five hundred, over. Snow stopped.
+clean: Every line, through ice.
+mixed: Ice got {n}. They'll tell it for years.
+mixed.one: Ice got one line. They'll tell it for years.
+call: Old roommate, still floor manager, sleeve on the prompter: "Same time next week."
+picture: TV studio, snow inside: 500 in bulbs, door stuck, goose sheltering, host snow-shouldered, prompter icing, three in coats, one red hat
+picture.done: Same studio: red light off, snow settled.
+
+[themesong]
+# Between The Blizzard Show and The Big Board: show five hundred and one, backstage, and the
+# band starts his theme through the wall. He has only ever heard it muffled, waiting to be
+# announced, and still can't hum it. First he conducts it grand and fast and the band stops;
+# then the couch hums it back, one note at a time, tapping Conduct as each block reaches the
+# ring. A missed beat just makes the band wait. S.themesong keeps the missed beats, for the
+# Finale's audience and the credits. The picture is themesongSvg(), after Mondrian.
+kind: Conduct the band
+title: The Theme Song
+story: Show five hundred and one. Backstage, the band starts your theme.
+ask: regis.thinks: Five hundred times. Still can't hum it.
+keys: Couch, hum it back. Tap Conduct on each note.
+conduct: Conduct
+grand: regis: Bigger! Faster! Like a finale!
+wait: The band waits. Kindly.
+slow: regis.thinks: Slower. Just listen.
+plain: Again. Plainly.
+done: No words. Never were. Da-da, da-da.
+after: Somebody's kid hums it in the shower. That's how they know you're coming.
+out: You hum it walking out. First time.
+# What the picture shows, for screen readers.
+picture: Mondrian grid, coloured blocks on yellow lines, Regis conducting backstage
+picture.done: The grid at rest, nine blocks lit below, baton down
+
+[signing]
+# Between The Theme Song and The Hundred: fame, a mall signing table, a line out the door.
+# Five fans step up ("fan"); the couch shouts sign or stamp. Hold Sign (or Space) and the
+# signature draws itself; Stamp is one thunk. The collector would rather you stamped. Last
+# is a kid with no money and a food-court napkin, and the stamp needs a photo, so that one
+# gets signed big. Help: at SIGNING.helpAt the buttons glow ("help"). S.signing keeps how
+# many of the five he signed by hand, for the Finale's audience and the credits. The picture
+# is signingSvg(), after Barbara Kruger: halftone crowd, red bars.
+kind: Sign or stamp
+title: The Signing
+story: Mall. Line out the door.
+keys: Couch: shout sign or stamp. Hold Space.
+sign: Hold to sign
+stamp: Stamp it
+fan: For my mother.
+fan: Don't personalize. Value.
+fan: Night shift. You were company.
+fan: Out to Big Mike.
+fan: Onesie. Six months.
+signed: Held like a window.
+signed: Worth less. Means more.
+signed: Company, returned.
+signed: BIG MIKE, underlined.
+signed: She'll outgrow it.
+stamped: "She'll know."
+stamped: Perfect. Bagged.
+stamped: Thunk. Nods anyway.
+stamped: No Mike. Just you.
+stamped: Baby unimpressed.
+kid: No money. Food-court napkin.
+kid.stamp: Stamp needs a photo.
+help: Line's waiting, couch.
+done: Line gone. Hand cramped.
+home: regis.thinks: A piece each. Still whole.
+picture: Kruger red bars, halftone line
+picture.done: Empty table. Red bars.
+
+[hundred]
+# Between The Signing and The Big Board: shows nine hundred to nine ninety-nine, one tap at a
+# time, and the couch counts out loud (HUNDRED in index.html). Three times the studio offers
+# double, then triple, to tape through a night that matters; the couch votes tape or home.
+# Nobody can choose wrong. Help: at HUNDRED.helpAt idle, "help" plays and the buttons glow.
+# S.hundred keeps how many nights he went home, for the Finale's audience and the credits.
+# The picture is hundredSvg(), after On Kawara's date paintings: one canvas, one date, and
+# Regis small under it, greying.
+kind: Count out loud
+title: The Hundred
+story: Nine hundred shows. Hundred to go.
+keys: Couch counts. Tap each show.
+show: Another show
+tape: Tape another
+gohome: Go home
+ask: Friday. Friendsmas. Studio offers double.
+ask: Joy's birthday. Double again.
+ask: Christmas Eve. Triple.
+home: Soup warm. Joy awake.
+home: Cake. Two forks.
+home: Porch light on.
+taped: Double. Envelope fat.
+taped: Double. Cake in fridge.
+taped: Triple. Snow outside studio.
+beat: Same intro. New suit.
+beat: Grey temples.
+beat: Reading glasses.
+beat: Thinner voice.
+count: Show {n}.
+help: Still counting, couch.
+done: Nine ninety-nine. Tomorrow, a thousand.
+after: regis.thinks: One more. Then what?
+picture: Kawara date painting, gold tie
+picture.done: Nine ninety-nine. Tie still gold.
 
 [bigboard]
-# Right after The Pilot: the thousandth show, years later, at the very top. Twelve tiles on the Big
+# After The Hundred: the thousandth show, at the very top. Twelve tiles on the Big
 # Board hide six prizes: turn over two at a time to find the pairs. A miss costs nothing. Each pair
 # found plays its prize's line, which is the prize and then the night it cost. The last pair plays
 # its line and then "done". The prize pictures and the order of things are in MATCH in index.html.
 kind: Match
 title: The Big Board
-story: Your thousandth show. The whole country's watching. The Big Board: twelve tiles, six prizes. Match them all.
-keys: Turn over two tiles at a time and find the pairs.
+story: Your thousandth show. Whole country watching. Twelve tiles, six prizes. Match them all.
+keys: Turn two tiles. Find pairs.
 # The tiles, for screen readers: {n} is the tile's number. Then each prize's name, once it shows.
 tile: Tile {n}
 name.car: New car
@@ -1568,25 +2059,25 @@ name.watch: Gold watch
 name.sofa: Living room set
 name.trophy: Trophy
 # What the picture shows, for screen readers: while you play, and once the board is clear.
-picture: A glitzy TV studio: Regis at a gold podium marked 1000, under a spotlight, beside a big board of twelve numbered tiles, with the audience in the dark
-picture.won: The same studio with every prize on the board turned over, printed on bright pop-art colours like a wall of silkscreens, the last column gone grey, the lights round it flashing, and every seat in the audience empty
-picture.fan: The same studio with every prize turned over in bright pop-art colours, the last column gone grey, the lights flashing, and the seats empty but one: an old woman in a cardigan, lit up at the back
+picture: TV studio: Regis, gold podium marked 1000, spotlight, twelve numbered tiles, audience dark
+picture.won: Same studio, prizes turned over, pop-art silkscreens, last column grey, lights flashing, seats empty
+picture.fan: Same board clear, seats empty but one: old woman in cardigan, lit at back
 # A miss turns the tiles back over. These take turns.
-miss: No match. The tiles flip back.
-miss: The audience groans, right on cue.
-miss: Not that one. You know this board better than most people's birthdays.
+miss: No match. Tiles flip back.
+miss: Audience groans. On cue.
+miss: Not that. You know this board.
 # One line per prize, when its pair is found.
-car: A new car! It taped the night you were supposed to drive everyone to the lake. They took the bus.
-trip: A trip for two! That one taped on a friend's birthday. Your assistant signed the card.
-tv: A big-screen TV! You watched yourself on it that Christmas, alone.
-watch: A gold watch! Perfect time. You were still late to everything that wasn't a show.
-sofa: A living room set! Eight chairs. Nobody ever sat in them.
-trophy: The trophy! Best Host, five years running. You thanked everyone in the business, and nobody else.
+car: A new car! Lake night. You were taping. They took the bus.
+trip: A trip for two! Friend's birthday, taping. Your assistant signed the card.
+tv: A big-screen TV! That Christmas, watching yourself. Alone.
+watch: A gold watch! Perfect time. Still late to everything but shows.
+sofa: A living room set! Eight chairs nobody sat in.
+trophy: The trophy! Best Host, five years running. Thanked the business. Nobody else.
 # Then this, if you played The Pilot tonight: {name} is its first contestant.
-fan: A light finds one person at the back, still clapping. {name}, from your first show. She came to all thousand. You never looked up.
+fan: One light, back row, still clapping. {name}, first show. All thousand. You never looked up.
 # After The Blizzard Show too, this comes after "fan".
-fan.storm: Even the blizzard. She was the one in the red hat.
-done: The board is clear. You won everything. You turn to tell somebody, and the stage is empty. Every prize cost a Friendsmas.
+fan.storm: Even the blizzard. Red hat.
+done: Board clear. You won everything. Turn to tell somebody. Empty stage. Every prize cost a Friendsmas.
 
 [portrait]
 # Between The Big Board and The Rerun: the thousandth show, and a portrait for it, by a painter who
@@ -1617,44 +2108,44 @@ picture.done: The finished Cubist portrait, in a gold frame
 # is drawn by rerunSvg() in index.html.
 kind: Spot the difference
 title: The Rerun
-story: Two old TVs on a cart: your first show and your thousandth. Same host, same grin. Tap what changed.
+story: Two TVs. First show, thousandth. Same grin. Tap what changed.
 # What the picture shows, for screen readers.
-picture: Two old TVs on a cart. On the left, a church basement: a pizza-box prize wheel, a young host in a brown suit, a cardboard podium with a pie on it, a bare bulb, and five people leaning in. On the right, a big studio: a board of lights, the same host in a dark suit and a gold tie, a shiny podium with a little red car on it, a lit APPLAUSE sign, and a crowd too big to make out
+picture: Two TVs on a cart. Left, church basement: pizza-box wheel, host in a brown suit, cardboard podium, pie, bare bulb, five people leaning in. Right, studio: light board, same host, dark suit, gold tie, shiny podium, red car, APPLAUSE sign, crowd
 # The labels under the two TVs.
 tv.first: EPISODE 1
 tv.last: EPISODE 1000
 status: Found {n} of 5
-found.wheel: The wheel. A pizza box you painted, then a board of lights run by nine people you've never met.
-found.host: The brown suit is gone. The tie is real gold thread now. The grin is the same grin.
-found.prize: The prize. A pie, your own dinner. Later, a car, and nobody looks hungry.
-found.light: A bare bulb, then an APPLAUSE sign, so nobody has to watch you to know when.
-found.audience: Five folding chairs, leaning in. Then a whole country, and not one face.
+found.wheel: Pizza box you painted. Then lights, run by nine strangers.
+found.host: Brown suit gone. Gold-thread tie. Same grin.
+found.prize: Pie, your dinner. Later, a car. Nobody hungry.
+found.light: Bare bulb, then APPLAUSE. Nobody need watch you to know when.
+found.audience: Five chairs leaning in. Then a country, no faces.
 # Added to the audience line after The Pilot. {name} is its first contestant.
-found.audience.fan: Except one at the back, in her good cardigan. {name}. She's in both.
-same: That's the same in both.
-same: Same. Some things didn't change.
-same: No, that's the same. Look again.
-hint: Something on the right catches the light.
+found.audience.fan: Except {name}, at the back. Good cardigan. Both times.
+same: Same.
+same: Same. Some didn't.
+same: No. Same. Look again.
+hint: Right side glints.
 more: ...
 # After the last one, the picture becomes a wall of every show in between, for screen readers.
-picture.wall: A wall of old TVs stacked to the ceiling, every one a different colour and every one the same grin, a pink neon line running through them from Episode 1 to Episode 1000
+picture.wall: TVs to the ceiling, every colour, same grin, pink neon line, Episode 1 to 1000
 # After the last one: "end", then "choose" and two buttons. The tape he keeps ("kept.") comes back
 # at the ending ([ending] "tape.").
-end: Both tapes end together. In both, you wave and say, "See you next week!" Only one of you is looking at the people.
-choose: Both tapes pop out. There's room in your pocket for one.
+end: Both end together, waving: "See you next week!" Only one sees the people.
+choose: Tapes pop out. Pocket fits one.
 # Then the picture is every show in between, a wall of TVs. Tapping it plays the next "wall" line,
 # with "choose" again after it. "wall.label" is for screen readers.
-wall.label: The wall of TVs
-wall: Episode 7. You still thanked the crew by name.
-wall: Episode 212. A man won a boat. He lived in Arizona.
-wall: Episode 388. You had the flu. Same grin.
-wall: Episode 640. Your dad called that night. You called back in March.
-wall: Episode 803. Somebody cried on stage. You went to commercial.
-wall: Episode 999. You don't remember it. You were there.
+wall.label: Wall of TVs
+wall: Episode 7. Still thanked crew by name.
+wall: Episode 212. Boat winner, lived in Arizona.
+wall: Episode 388. Flu. Same grin.
+wall: Episode 640. Dad called that night. Called back in March.
+wall: Episode 803. Someone cried. Commercial.
+wall: Episode 999. You don't remember. You were there.
 keep.first: Take Episode 1
 keep.last: Take Episode 1000
-kept.first: You take the church basement. Your handwriting on the label. Lighter than you remember.
-kept.last: You take the thousandth show. Heavier than it looks. The basement stays in the machine.
+kept.first: Church basement. Your handwriting. Lighter than you remember.
+kept.last: Heavier than it looks. Basement stays in the machine.
 
 [machine]
 # Right after The Rerun: home that night, very high up and very quiet. The answering machine has
@@ -1664,33 +2155,33 @@ kept.last: You take the thousandth show. Heavier than it looks. The basement sta
 # The picture is drawn by machineSvg() in index.html.
 kind: Messages
 title: The Answering Machine
-story: Home, late. The apartment is very high up and very quiet. On the table, a red light is blinking.
+story: Home, late. Very high up, very quiet. Red light blinking.
 # After The Contract ([contract]), this comes instead of "story".
-story.contract: Home, late. Seven Friendsmases since the top floor. On the table, a red light is blinking.
+story.contract: Home, late. Seven Friendsmases since the top floor. Red light blinking.
 start: Play
 count: "You have seven new messages."
-msg: "Regis! It's everybody! Friendsmas is Saturday, and you're bringing the wheel. No excuses!"
-msg: "Hey, it's us. You missed a good one. The goose got in again. Next year?"
-msg: "Saw you on TV. You looked tired. Saturday, if you want."
-msg: "Friendsmas is Saturday. Call us back, okay?"
-msg: "It's us. Saturday. Same as always."
+msg: "Regis! It's everybody! Saturday. Bring the wheel. No excuses!"
+msg: "Hey, it's us. Missed a good one. Goose got in. Next year?"
+msg: "You looked tired on TV. Saturday, if you want."
+msg: "Friendsmas Saturday. Call back, okay?"
+msg: "Us. Saturday. Same as always."
 msg: "Saturday."
 msg: "We're still saving you a seat."
 save: Save
 delete: Delete
-keys: Save it or delete it (or press S or D).
+keys: Save or delete (S or D).
 end: "End of messages."
 # Then one of these, by how many he saved.
-saved.all: regis.thinks: Seven Saturdays. I kept every one.
-saved: regis.thinks: {n} saved. I don't know what I'm saving them for.
-saved.one: regis.thinks: One saved. I don't know what I'm saving it for.
-saved.none: "Message deleted," seven times, in exactly the same voice.
+saved.all: regis.thinks: Seven Saturdays. Kept every one.
+saved: regis.thinks: {n} saved. Saving them for what?
+saved.one: regis.thinks: One saved. For what?
+saved.none: "Message deleted," seven times. Same voice.
 # The boy in the red coat, faint in the window glass (only if you tap him; see PEEK in index.html).
-peek: In the black glass, behind your reflection: a small boy in a red coat, standing in your living room. You turn. Nobody.
+peek: Black glass. Your reflection. Behind it, a small boy in a red coat. Turn. Nobody.
 # What the picture shows, for screen readers.
-picture: An apartment high above a city at night, painted like a Hopper: a green wall, one hanging lamp throwing a hard wedge of yellow light, and the lamp again in the black window, repeating out over the city. An answering machine blinks red on a low table, and a man stands at the window with his back to the room. Along the bottom, the tape is laid out as seven waveforms, getting shorter, all but the last
-picture.done: The same apartment. The red light has stopped blinking
-picture.turned: The same apartment. The red light has stopped blinking, and the man at the window has turned round to face the room, his gold tie catching the city light
+picture: High above the city, Hopper-style: green wall, lamp's yellow wedge repeated in black glass. Machine blinking red; man at window, back turned. Seven waveforms below, shortening but the last
+picture.done: Same apartment, red light out
+picture.turned: Same apartment, red light out. He's turned to the room, gold tie catching city light
 
 [darkroom]
 # Right after The Answering Machine, the same night. Three prints develop one at a time; pull each
@@ -1698,21 +2189,21 @@ picture.turned: The same apartment. The red light has stopped blinking, and the 
 # "good", "pale" (pulled too soon) or "dark" (too late). The pictures are drawn by darkSvg() in index.html.
 kind: Develop the prints
 title: The Darkroom
-story: The machine's light goes out. Your bathroom's a darkroom now. On the mirror, in red crayon: DEVELOP ME.
+story: Machine's light out. Bathroom's a darkroom. Mirror, red crayon: DEVELOP ME.
 start: Develop the first one
 pull: Pull it out
 next: Next print
-keys: Pull it when the picture is clear (or press Space). Somebody marked the timer in crayon.
-caption: Friendsmas. Everybody at the table, and a cardboard you in your chair.
-caption: The snowball fight. Cardboard you took one to the chest. Somebody taped his arm back on.
-caption: Last year. Cardboard you, in a party hat, with his own slice of pie.
-good: Sharp as the day it was taken.
-pale: Too soon. Faint as a ghost, but it's you.
-dark: Too long. It goes dark, then strange, every edge glowing silver. Man Ray would've kept it. You keep it.
-done: Three prints on the line, dripping.
+keys: Pull when clear. Or Space. Crayon-marked timer.
+caption: Friendsmas. Everybody at the table. Cardboard you, your chair.
+caption: Snowball fight. One to cardboard chest. Arm taped back on.
+caption: Last year. Cardboard you. Party hat, own slice of pie.
+good: Sharp as taken.
+pale: Too soon. Ghost-faint. Still you.
+dark: Too long. Dark, strange, silver edges. Man Ray would've kept it. You keep it.
+done: Three prints, dripping.
 end: regis.thinks: They brought me anyway. Every year.
-picture: A bathroom turned darkroom under a red safelight: a print coming up in the developer tray, a timer with a crayon mark, DEVELOP ME in crayon on the mirror over Regis's faint reflection, and a line overhead for hanging prints
-picture.done: The same darkroom, three prints hanging on the line: the friends at Friendsmas, each with a cardboard cutout of Regis in his place
+picture: Bathroom darkroom, red safelight. Print in tray, crayon-marked timer, DEVELOP ME on mirror over Regis's reflection, line overhead
+picture.done: Same darkroom, three prints hanging. Friends in each, cardboard Regis in his place
 
 [still]
 # Right after The Darkroom, the same night: the kitchen table, empty. Put four things on it (tap
@@ -1721,11 +2212,11 @@ picture.done: The same darkroom, three prints hanging on the line: the friends a
 # with {a} to {d} the four names in the order they went on the table. Three gold things or three warm things decide "verdict".
 kind: Still life
 title: Still Life
-story: Four in the morning. The prints are drying. The kitchen table is empty. Put four things on it.
-keys: Tap four things, or 1 to 8. Tap again to take one back.
+story: Four a.m. Prints drying. Empty kitchen table. Put four things on it.
+keys: Tap four, or 1 to 8. Tap again: undo.
 paint: Paint it
-full: The table's full. Take something off first.
-glazing: The colour comes up, one glaze at a time.
+full: Full. Something off first.
+glazing: Colour, glaze by glaze.
 name.trophy: Trophy
 name.coins: Gold Coins
 name.watch: Gold Watch
@@ -1735,97 +2226,121 @@ name.pie: Pie
 name.photo: Photograph
 name.candle: Candle
 trophy: Best Host. Heavy. Hollow.
-coins: Gold coins. They catch the light. That's their whole job.
-watch: A gold watch, for twenty years. It counts.
-mic: Your microphone. In the old paintings, this is where the skull goes.
-lemon: A lemon, half-peeled. Nobody knows why. It's tradition.
-pie: Half a pie. Somebody saved you a slice.
-photo: The friends, squinting at a flash.
-candle: A candle. Nearly done.
+coins: Catch the light. That's the job.
+watch: Twenty years. It counts.
+mic: Your microphone. Where the skull goes.
+lemon: Half-peeled. Nobody knows why. Tradition.
+pie: Somebody saved you a slice.
+photo: Friends squinting at a flash.
+candle: Nearly done.
 placard: Regis, Still Life with {a}, {b}, {c} and {d}. Oil on kitchen table.
 verdict.gold: It glows. It's cold. A museum buys it.
 verdict.warm: Nobody would pay for it. It hangs over the friends' couch.
-verdict.mixed: Half of it shines. Half of it's warm. People stand in front of it a long time.
+verdict.mixed: Half shines. Half's warm. People linger.
 # What the picture shows, for screen readers.
-picture: A dark kitchen table at night, a rumpled white cloth over one end, light from somewhere up and to the left
-picture.done: An old Dutch still life in a gilded frame: four things on a table, glowing out of the dark
+picture: Dark kitchen table. Rumpled cloth, light upper left
+picture.done: Dutch still life, gilded: four things glowing in dark
+
+[goodroom]
+# After Still Life, before the portal again: a small warm room with no prize in it. The room votes
+# on one thing to add (1 to 3); it appears in the picture, and it is waiting at the ending's table.
+# Then Sit down, and the joke lands once, plainly.
+kind: Vote, then sit
+title: A Good Room
+story: A door ajar. A small warm room. No host. No prize. Nobody watching.
+ask: regis.thinks: It needs one thing. Vote.
+keys: Shout your vote. Press 1, 2 or 3.
+add.chair: One more chair
+add.plant: A plant for the sill
+add.soup: Soup, still warm
+chair: For whoever comes next.
+plant: It leans toward the light.
+soup: Somebody will be hungry.
+sit: Sit down
+done: regis: It's a good room, anon.
+after: Nobody answers. The radiator ticks. You stay a minute.
+# What the picture shows, for screen readers.
+picture: A small warm room, patterned wallpaper, lamplight, snow at the window, Regis by one chair
+picture.done: The same room, with one thing added. Regis sits, gold tie loosened, doing nothing.
 
 [portal.again]
 # Back in the portal room. Anything not given here comes from [portal].
 story: Back in the portal room, with one socket left to fill. Pick a rune you have not tried yet.
 
 [maze]
-# A first-person maze in the style of a 90s PC game. The words painted on the walls
-# and on the panel under the view are part of the pictures, so they stay in the code.
+# A first-person maze etched like a Piranesi prison print. The words painted on the
+# walls and on the panel under the view are part of the pictures, so they stay in the code.
 kind: 3D maze
 title: The Maze
-story: The floor tilts. Torch-lit corridors, a low ceiling, everything a bit 1996. Somewhere down here is a way out.
+picture: Piranesi etching: stone arches, crosshatching, chains, one violet portal
+story: Floor tilts. Arches going nowhere. Way out, somewhere.
 map: Map
-keys: Arrow keys or W A S D: walk and turn. Q, E: sidestep. M: map. A controller stick works too.
+keys: Arrows or WASD: walk, turn. Q/E sidestep. M: map. Stick too.
 # A help button appears after a while. Who helps depends on who is with you.
-hint: Listen for the portal
-hint.cat: Ask the alley cat
+hint: Listen for portal
+hint.cat: Ask the cat
 hint.pigeon: Ask the pigeon
-heard: You hold still. The hum is coming from {where}.
-heard.cat: The cat's ears swivel {where}.
-heard.pigeon: The pigeon tips his hat {where}. "That way. Probably."
+heard: Still. Hum: {where}.
+heard.cat: Cat's ears swivel {where}.
+heard.pigeon: Pigeon tips hat {where}. "That way. Probably."
 # {where} in the lines above is one of these.
 way.ahead: straight ahead
-way.behind: back the way you came
-way.left: to the left
-way.right: to the right
+way.behind: behind you
+way.left: left
+way.right: right
 # The five dead ends. Each one is a spot in the maze.
-snowman: Dead end. A snowman is standing here. He is also lost.
-goose: Dead end. The guard goose is in the way. You decide not to argue.
-sign: Dead end. The sign is very clear about it.
-painting: A painting of you, gold tie, perfect hair, under studio lights. You don't remember sitting for it. Dead end.
-cruel: Dead end, one corridor away from the way out. Cruel.
-win: You walk into the swirl. The corridors fold away like a screensaver, and you're at the vault with both shards.
+snowman: Dead end. Snowman. He is also lost.
+goose: Dead end. Guard goose. No arguing.
+sign: Dead end. Sign's clear.
+painting: Painting of you: gold tie, perfect hair, studio lights. Don't remember sitting. Dead end.
+cruel: Dead end, one corridor from out. Cruel.
+win: Swirl. Corridors fold away like a page. Vault, both shards.
 
 [vault]
 # A small, tidy room behind the vault door. Three things to remember, then the mirror.
 kind: Story
 title: The Vault
-story: Both shards click in. The vault swings open on a small, tidy room. Cinnamon. Somebody lives here.
-status: Tap around the room. Memories stirring: {n} of 3
-status.done: All three memories are stirring. The mirror waits in its wrapping.
-tie: A spare gold tie on a hook, still in its dry-cleaning bag.
-drawing: A crayon drawing of the Friendsmas table. Every chair has a name but one. You saw it in the maze too.
+picture: A Cornell shadow box of kept things behind glass: gold tie, crayon table, tall mirror, trophy, cue card, prize wheel, APPLAUSE sign, gift boxes
+story: Both shards click. A small, tidy room. Cinnamon. Somebody lives here.
+status: Tap around. Memories: {n} of 3
+status.done: All three. The mirror waits.
+tie: Spare gold tie, still in its dry-cleaning bag.
+drawing: The crayon table from the maze. Every chair named but one.
 # Only after Ask a Hundred, added to the end of "drawing".
-drawing.kid: You drew tables like this when you were nine. You never picked a chair. You picked the desk.
-recipe: A cue card from last Friendsmas: "And the grand prize goes to..." The rest is scorched.
+drawing.kid: Age nine, you drew these. Never a chair. Always the desk.
+recipe: Last Friendsmas, scorched: "And the grand prize goes to..."
 # After Five Minutes to Air, this is added to "recipe".
-recipe.cue: Same handwriting as the cards on the basement stairs, only neater.
-boxes: Three gift boxes, wrapped with suspicious care. They can wait.
+recipe.cue: Same hand as the basement cards. Neater.
+boxes: Three boxes, wrapped too carefully. They can wait.
 # The prize wheel from Regis's first show ([pilot]), in the corner. It isn't one of the three memories.
-wheel: The pizza-box wheel from your first show. Somebody kept it. The high five is still painted over BANKRUPT.
+wheel: First show's pizza-box wheel. High five over BANKRUPT.
 # The Best Host trophy from the Big Board ([bigboard]), on a shelf. It isn't one of the three memories either.
-trophy: Your Best Host trophy, polished. Taped under it, in red crayon: BEST AT WHAT?
+trophy: Best Host trophy, polished. Red crayon: BEST AT WHAT?
 # The APPLAUSE sign from The Warm-Up ([warmup]), against the wall. Not one of the three memories.
-sign: The APPLAUSE sign from Monty Silver's show. You took it home at nineteen and never needed it again.
+sign: Monty Silver's APPLAUSE sign. Yours since nineteen. Never needed again.
 # Only after The Blizzard Show: a snapshot pinned to the wall by the shelf.
 # Only after The Countdown: the tape on the desk. It plays the slow song. "dj" if he taped any talk.
-tape: Your Friday Mix, label in marker. Somebody kept it.
+tape: Your Friday Mix. Somebody kept it.
 # Only after The Bell Choir: the handbell on the floor.
-bell: Your high bell. Property of the church. You never gave it back.
-tape.dj: The DJ still talks over the good part.
-photo: Show five hundred: three people in coats, waving under the 500 sign. On the back: SAME TIME NEXT WEEK.
+bell: Your high bell. Church property. Never returned.
+tape.dj: DJ still talks over the good part.
+photo: Show five hundred. Three coats, waving. Back: SAME TIME NEXT WEEK.
 # The boy in the red coat, crouched behind the boxes (only if you tap his face).
-peek: The boy in the red coat is behind the gift boxes, shaking one by his ear. He sees you, puts it back, and is gone.
-mirror.wait: A tall mirror, wrapped in silver cloth and roped shut, like a Christo. Not yet. Look around first.
-mirror: You untie the rope and the cloth slides off. The man in the mirror is thinner than you remember. See-through at the edges.
+peek: Behind the boxes, the boy in the red coat shakes one by his ear. Gone.
+mirror.wait: Roped shut, like a Christo. Not yet. Look around.
+mirror: Cloth off. Thinner than you remember. See-through at the edges.
 # Added to the mirror line when that companion is with you.
-mirror.cat: The cat presses against your leg.
-mirror.pigeon: The pigeon coughs. "You look like you've seen a ghost."
+mirror.cat: The cat presses close.
+mirror.pigeon: Pigeon, coughing: "Seen a ghost?"
 remember: Remember
 # After the flashback: what was he, really? The answer also changes the ending.
 who: All those years at the podium. What were you, really?
 guest: "The one who wanted a seat at the table."
 planner: "The one who always had to win."
 bandit: "A showman. The grin stays on."
-guest.after: You say it out loud. It feels like setting down something heavy.
-planner.after: It comes back. Three boxes, two traps, set by you so nobody could win. You almost remember which is which.
-bandit.after: You straighten your tie. The show must go on. There's a lucky mitten in your pocket.
+guest.after: Said out loud. Something heavy, set down.
+planner.after: It comes back: three boxes, two traps, rigged. Almost remember which.
+bandit.after: Tie straight. Show goes on. Lucky mitten, pocketed.
 
 [flashback]
 # The memory behind the mirror: last Friendsmas, in four sepia pictures, one line each, one tap each.
@@ -1865,6 +2380,11 @@ monty: Two boxes left. Monty Silver would get a whole segment out of this.
 face: Snowball to the face.
 again: Pick again.
 win: There it is: a gold envelope marked GRAND PRIZE. Your money, at last.
+# What the picture shows, for screen readers. The picture is stashSvg(), after Josef Albers.
+picture: Albers squares: Regis behind green, blue and plum gift boxes on a rug, a vanitas skull in a party hat beside gold coins
+picture.trap: , snow on his face from one trap
+picture.traps: , snow on his face from two traps
+picture.done: , the gold envelope rising out of one box
 
 [ledge]
 # The test, between the Stash and the Green Room. The vault floor cracks open on the dark of the
@@ -1874,34 +2394,34 @@ win: There it is: a gold envelope marked GRAND PRIZE. Your money, at last.
 # let go. The story shows first, with the "fall" line for whoever fell; then "reach".
 kind: The test
 title: Both Hands
-story: The envelope is heavy. Heavier than money should be. Then the floor cracks open, down to the dark.
-fall.cat: The cat goes over the edge. Claws. Yowling.
-fall.pigeon: The pigeon goes over, flapping hard. He can't fly. Never could. That's why he took up cards.
-fall.boy: The boy in the red coat goes over and catches the edge. He doesn't call out. He just looks at you.
+story: Heavy envelope. Then the floor cracks open.
+fall.cat: The cat goes over. Claws. Yowling.
+fall.pigeon: The pigeon goes over, flapping hard. Can't fly. Hence cards.
+fall.boy: The boy in red goes over. Catches the edge. Just looks.
 # What the picture shows, for screen readers: who is hanging on, and afterwards.
-picture.cat: The vault floor split open over a dark full of smoke. The alley cat hangs from the edge by its claws, and Regis stands over it holding the gold envelope
-picture.pigeon: The vault floor split open over a dark full of smoke. The pigeon hangs from the edge, and Regis stands over him holding the gold envelope
-picture.boy: The vault floor split open over a dark full of smoke. The boy in the red coat hangs from the edge, and Regis stands over him holding the gold envelope
+picture.cat: Vault floor split over smoking dark. The cat hangs by its claws; Regis holds the gold envelope
+picture.pigeon: Vault floor split over smoking dark. The pigeon hangs from the edge; Regis holds the gold envelope
+picture.boy: Vault floor split over smoking dark. The boy in red hangs from the edge; Regis holds the gold envelope
 # Added once he has let the envelope go: the ceiling as the Sistine Chapel's Creation of Adam.
-picture.fresco: Overhead, for a moment, the ceiling is a fresco like Michelangelo's Creation of Adam: his arm in its purple sleeve reaching from one side, theirs from the other, a finger's width apart
-picture.after: The vault floor closed up again, with a seam where the crack was and a gold envelope lying by the door
+picture.fresco: Overhead, Michelangelo's Creation of Adam: his purple-sleeved arm reaching, theirs reaching back, a finger apart
+picture.after: The floor closed, seam showing. Gold envelope by the door
 # The buttons.
 reach: Reach down
-one: Pull with one hand
-drop: Let go of the envelope
+one: One hand
+drop: Let go
 pull: Pull
 # After each one-handed try, in order (the last one repeats). Nobody falls.
-slip: You grab with your free hand. The other won't open. It's holding the envelope.
-slip: One hand isn't enough. They slip further.
-slip: One-handed again. The envelope weighs nothing now. You still can't put it down.
+slip: Free hand grabs. The other won't open.
+slip: One hand isn't enough. They slip.
+slip: Again, one-handed. It weighs nothing. Still can't.
 # Letting go, then pulling with both hands. "heave" is said after each pull but the last.
-dropped: You open your hand. The envelope falls into the dark and goes up in smoke. This time, it isn't you.
-heave: Both hands. You pull, and they come up a little.
+dropped: You open your hand. It falls. Smoke. Not you, this time.
+heave: Both hands. Up a little.
 # Safe, by who it was. Then "after".
-saved.cat: Up comes the cat, all claws and outrage. It sits on your foot. From a cat, that's thank you.
-saved.pigeon: Up comes the pigeon in a cloud of feathers. He straightens his hat. "We never speak of this."
-saved.boy: Up comes the boy. He smiles for the first time tonight. "You let go of it." Then he's gone.
-after: The crack closes. Your envelope lies by the door, flat and light.
+saved.cat: Up comes the cat, outraged. Sits on your foot. Thank you, in cat.
+saved.pigeon: Up comes the pigeon, feathers everywhere. Hat straightened. "We never speak of this."
+saved.boy: Up comes the boy. First smile tonight. "You let go of it." Gone.
+after: The crack closes. Envelope by the door, flat and light.
 
 [greenroom]
 # Regis's dressing room, between the Stash and the Finale. In the mirror he has almost faded away.
@@ -1919,6 +2439,8 @@ tie: You straighten the tie without being told.
 done: There you are, facing yourself. Solid enough for one more show.
 # After the Vault, added to "done": in that mirror he was see-through at the edges.
 known: In the vault you were see-through at the edges. Not now.
+# What the picture shows, for screen readers.
+picture: A dressing room as a Toulouse-Lautrec lithograph: olive spattered wall, red door with a gold star, a mirror ringed with round bulbs and Regis faded in it, a rack of gold ties, a note in red crayon
 
 [speech]
 # Right after the Green Room: the speech Regis wrote for when he wins, taped to the mirror, far too
@@ -1959,51 +2481,51 @@ places: A small knock at the door. "Places."
 # last frame is empty. The hang is GALLERY in index.html.
 kind: A gallery
 title: The Retrospective
-story: The corridor to the stage. Tonight it's a gallery, and every picture is you.
+story: The corridor to the stage, hung with you.
 back: ◀ Back
 on: On ▶
-keys: Arrows, the buttons or a drag to walk along.
-label.tapestry: Previously. Wool on linen. Unfinished.
-label.mobile: Mobile. Wire and paint. Age one.
-label.flake: Snowflake. Paper. Age seven. No two alike.
+keys: Arrows, buttons, or drag.
+label.tapestry: Previously. Wool. Unfinished.
+label.mobile: Mobile. Wire, paint. One.
+label.flake: Snowflake. Paper. Seven. No two alike.
 # With how many cuts you made in The Snowflake: {n}.
-label.flake.cuts: Snowflake. Paper. Age seven. {n} cuts, no two alike.
-label.flake.cuts.one: Snowflake. Paper. Age seven. One cut. Bold.
+label.flake.cuts: Snowflake. Paper. Seven. {n} cuts.
+label.flake.cuts.one: Snowflake. Paper. Seven. One cut. Bold.
 # The Star: "crooked" if it went on more than a few degrees off.
-label.star: The Star. Tempera and tinsel. Age eight.
-label.star.crooked: The Star, Slightly Off. Tempera and tinsel. Age eight.
-label.chairs: Harmony in Seven Chairs. Oil. Age twenty.
-label.seating: The Last Seating Chart. Tempera on drywall. Age thirty.
-label.corpse: Exquisite Corpse. Pen, pencil and felt tip. Age thirty. Three artists, one subject.
-label.contract: Just This Once. Ink. Age thirty-one.
+label.star: The Star. Tinsel. Eight.
+label.star.crooked: The Star, Slightly Off. Tinsel. Eight.
+label.chairs: Harmony in Seven Chairs. Twenty.
+label.seating: Last Seating Chart. Drywall. Thirty.
+label.corpse: Exquisite Corpse. Three artists, one subject. Thirty.
+label.contract: Just This Once. Ink. Thirty-one.
 # Dead Air: the quiet held to the break, or ("filled") talked all the way through.
-label.rothko: Fourteen Seconds. Oil. Live, on Christmas.
-label.rothko.filled: Forty-Five Seconds of Talking. Oil. Live, on Christmas.
+label.rothko: Fourteen Seconds. Live, Christmas.
+label.rothko.filled: Forty-Five Seconds of Talking. Live, Christmas.
 # The Portrait: as you sat for it. "all" with four or more sides, "flat" with none.
-label.portrait: Portrait of the Host. Oil. Show one thousand.
-label.portrait.all: Portrait of the Host, From Every Side. Oil. Show one thousand.
-label.portrait.flat: Portrait of the Host. Oil. Exactly like him. Nobody looks twice.
+label.portrait: Portrait of the Host. Show one thousand.
+label.portrait.all: Portrait, Every Side. Show one thousand.
+label.portrait.flat: Portrait of the Host. Exactly him. Nobody looks twice.
 # Still Life: three gold things, three warm things, or a mix.
-label.still: Still Life. Oil on kitchen table.
-label.still.gold: Still Life with Gold. Oil. On loan to a museum.
-label.still.warm: Still Life. Oil. On loan from the friends' couch.
+label.still: Still Life. Kitchen table.
+label.still.gold: Still Life with Gold. Loaned to a museum.
+label.still.warm: Still Life. Loaned from the friends' couch.
 # The Answering Machine: "none" if he deleted all seven.
-label.rerun: One Thousand Episodes. Cathode tubes. Same grin throughout.
-label.rerun.first: One Thousand Episodes. Cathode tubes. The artist kept the first.
-label.machine: Seven New Messages. Oil. Very high up.
-label.machine.none: Message Deleted. Oil. Very high up.
+label.rerun: One Thousand Episodes. Same grin throughout.
+label.rerun.first: One Thousand Episodes. The artist kept the first.
+label.machine: Seven New Messages. Very high up.
+label.machine.none: Message Deleted. Very high up.
 # The Speech: "poem" if what he read was the hidden poem.
-label.speech: The Speech. Paint over red pencil. Tonight.
-label.speech.poem: Can I Stay? Paint over red pencil. Tonight.
+label.speech: The Speech. Red pencil underneath. Tonight.
+label.speech.poem: Can I Stay? Red pencil underneath. Tonight.
 label.empty: Untitled. Not painted yet.
 think: regis.thinks: That one's up to me.
 # The sign on the wall past the last frame, pointing on to the stage door.
 exit: EXIT THROUGH THE GIFT SHOP
-done: At the end of the corridor, the stage door. Light under it.
+done: Stage door. Light under it.
 # If you keep walking past the last frame, once.
-shop: The gift shop's shut. In its window, a mug with your face on it, looking slightly too pleased.
+shop: Gift shop's shut. Window mug: your face, slightly too pleased.
 # What the picture shows, for screen readers.
-picture: A long white gallery with a parquet floor, a row of gold frames under spotlights, each a picture of a night from Regis's life (a tapestry, a mobile, a paper snowflake, a star with a comet's tail, a red room of chairs, a Last Supper, an exquisite corpse, a comic, a Rothko, a cubist portrait, a wall of old TVs, a lamp-lit apartment, a still life, a painted-over speech), and at the end an empty frame and a small boy in a red coat on the guard's chair, and past him a sign: EXIT THROUGH THE GIFT SHOP
+picture: A white gallery: gold frames under spotlights, his life in pictures: tapestry, mobile, snowflake, star, chairs, Last Supper, corpse, comic, Rothko, portrait, TVs, apartment, still life, speech. Last: empty frame, boy in red coat on guard's chair. EXIT THROUGH THE GIFT SHOP
 
 [wings]
 # Between The Speech and The Finale: the dark wings beside the stage. A row of nine lights hangs
@@ -2014,16 +2536,65 @@ picture: A long white gallery with a parquet floor, a row of gold frames under s
 # that helps ({n}). The room ends with "done", then "clean" if no flip was wasted.
 kind: Lights
 title: The Wings
-story: Pitch dark in the wings. Nine lights, a switch for each. A few are on. You need all nine.
-keys: Flip a switch, or press 1 to 9.
-first: It flips, and so do the two beside it. Whoever wired this was in a hurry.
-lit: {n} lights on, out of nine.
-lit.one: One light on, out of nine.
-hint: There's a note taped to the board, in red crayon: TRY {n}.
+story: Pitch dark. Nine lights, nine switches. A few on. Need all nine.
+keys: Flip a switch: 1 to 9.
+first: Neighbours flip too. Whoever wired this was in a hurry.
+lit: {n} on. Nine needed.
+lit.one: One on. Nine needed.
+hint: Note on board, red crayon: TRY {n}.
 done: The last light comes on. Last Friendsmas the lights went out on you. This time you turned them on.
 clean: You didn't waste a single flip.
-picture: The dark wings of a studio, drawn in pastel like a Degas: Regis by the edge of a red curtain at an old lighting board, and a row of nine stage lights over an empty podium, {n} of them on, each beam a sheaf of apricot and rose chalk strokes
-picture.done: The wings of a studio: Regis by a red curtain at an old lighting board, and all nine stage lights on, lighting a path to the podium
+picture: Degas pastel wings: Regis, red curtain, old lighting board; nine stage lights over empty podium, {n} on, beams of apricot and rose chalk
+picture.done: Wings: Regis, red curtain, old board; all nine lights on, path lit to podium
+
+[coatcheck]
+# Between The Wings and The Finale: the lobby coat check, nobody working it, so Regis does.
+# Three tickets, three coats to hand back (the room shouts which); the fourth coat is his,
+# unclaimed since last year. S.coatcheck keeps the wrong guesses, for the ending and credits.
+kind: Hand back three coats
+title: The Coat Check
+story: Nobody's working the coat check. So you do.
+ticket.mustard: Ticket 3: "Expired bus transfer."
+ticket.red: Ticket 7: "Red scarf in the pocket."
+ticket.green: Ticket 12: "Mittens on a string."
+keys: Shout the coat. Press 1 to 4.
+coat.red: Red coat
+coat.green: Green coat
+coat.mustard: Mustard coat
+coat.purple: Purple coat
+wrong: Not theirs. A kind head-shake.
+pocket.mustard: "1998," he says. "Good year."
+pocket.red: "Same show, twice," she says. "Best seats."
+pocket.green: He puts the mittens on. No shame.
+last: One left. Purple. Last year's ticket.
+take: Take your coat
+done: regis: Mine's been here a year.
+after: You put it on. Still fits.
+# What the picture shows, for screen readers.
+picture: Hopper lobby: teal walls, a brass rail of coats, Regis at the counter
+picture.done: The rail empty. Regis in his purple coat.
+
+[marquee]
+# Between The Coat Check and The Finale: out front for air, coat claimed, and the marquee still
+# says last year. The room votes on what it says now (1 to 3); he climbs up and changes the
+# letters. S.marquee keeps the line, for the ending and the credits.
+kind: Change the letters
+title: The Marquee
+story: Out front for air. The marquee still says last year.
+ask: regis.thinks: New letters. Vote.
+keys: Shout your vote. Press 1, 2 or 3.
+line.returns: REGIS RETURNS
+line.tonight: ONE NIGHT ONLY
+line.family: FRIENDS AND FAMILY
+returns: Big as ever.
+tonight: No pressure, then.
+family: Smaller billing. Warmer.
+down: Climb down
+done: regis: Last letter won't fit straight.
+after: You leave it crooked. Like the star. One bulb stays out.
+# What the picture shows, for screen readers.
+picture: Snowy night street, a theatre marquee still saying last year, Regis below with a letter tile
+picture.done: The marquee relit with new letters, the last one crooked, one bulb out, Regis below in his purple coat
 
 [finale]
 # The last stop before the ending: Regis's own game show, with the chairs turned around. He stands
@@ -2033,33 +2604,33 @@ picture.done: The wings of a studio: Regis by a red curtain at an old lighting b
 # every answer is allowed: pick one, and the Spirit asks "final" before it counts.
 # Each "reveal" goes with the "option" in the same place, and is what the Spirit says once you lock it in.
 # The three lifelines can each be used once, in any order, or not at all.
-kind: The final question
+kind: Final question
 title: The Finale
-story: Your studio. Your music. Your audience. But you're at the contestant's podium, and the boy in the red coat is sitting at your desk.
+story: Your studio. Your music. Your audience. Wrong chair.
 # Only after The Wings, added to the end of "story".
-lights: Overhead hang the nine lights you turned on yourself.
+lights: Nine lights overhead. Yours.
 more: ...
-talk: spirit: Welcome back! Tonight's contestant has come a long way.
+talk: spirit: Welcome back, contestant.
 talk: regis: That's my line. That's my desk.
-talk: regis.thinks: Why is my audience so quiet?
-talk: spirit: One question for the grand prize. Three lifelines. No clock.
+talk: regis.thinks: So quiet.
+talk: spirit: One question. Three lifelines. No clock.
 # Said just before the last talk line, only if you caught the boy peeking tonight (see PEEK in
 # index.html): the first line for once, the second for twice, and so on.
-seen: spirit: You caught me peeking once tonight. Most never look up.
-seen: spirit: Twice, you caught me. Most never look up.
-seen: spirit: Three times. You were looking for me, weren't you?
-seen: spirit: Four times. You kept looking up.
-seen: spirit: The window, the fire escape, the ring, the boxes, the glass. Every single time.
+seen: spirit: Once. Most never look up.
+seen: spirit: Twice. Most never look up.
+seen: spirit: Three times. Looking for me?
+seen: spirit: Four times. You kept looking.
+seen: spirit: Window, fire escape, ring, boxes, glass. Every time.
 # Said just before the last talk line, only if you picked up the ticket in the Waiting Room behind
 # the portal (one tap each, in order).
 ticket: spirit: Now serving number 9,412.
-ticket: regis: That's me. I've held it all night.
+ticket: regis: Me. Held it all night.
 ticket: spirit: Thank you for waiting.
 # Said just before the last talk line, only if you let go of the envelope in Both Hands ([ledge]).
-letgo: spirit: Earlier tonight, our contestant let go of the grand prize.
-letgo: spirit: That has never happened on this show.
+letgo: spirit: Earlier, he let go of the grand prize.
+letgo: spirit: First time ever.
 # Only if you answered "I'll get back to you" in the Trivia Room.
-backto: spirit: You said you'd get back to me. It's nearly midnight.
+backto: spirit: You said you'd get back to me. Nearly midnight.
 question: What do you want?
 option: The money
 option: To win, for once
@@ -2070,61 +2641,123 @@ life.fifty: 50:50
 life.audience: Ask the audience
 life.phone: Phone a friend
 # 50:50 always leaves the first answer and the starred one.
-fifty: Two answers blink out. A snowman asked you the same thing tonight.
+fifty: Two blink out. Snowman asked first.
 # Ask the audience: the house lights come up on everyone you met tonight. "poll" lines are their
 # votes in percent, one per option, in order. Then a line for whoever came with you, and a job for
 # the people in the real room.
-audience: The house lights come up on everyone you met tonight: the snowman, {yeti}, three snowmen from the fort, and the goose, {goose}. They vote.
+audience: Everyone you met tonight: snowman, {yeti}, three fort snowmen, goose ({goose}).
 poll: 6
 poll: 3
 poll: 4
 poll: 87
 # {yeti} in that line: whether the portal took Regis to the Ice Cave, where the yeti was asleep.
-yeti.met: a yeti in pajamas
-yeti.stranger: a yeti you've never met
+yeti.met: yeti in pajamas
+yeti.stranger: unmet yeti
 # {goose} in the line above: whether Regis woke the goose in the shed or let it sleep.
-goose.bit: still mad at you
-goose.slept: mad at you anyway
-audience.cat: The cat votes by sitting on its answer.
+goose.bit: still mad
+goose.slept: mad anyway
+# Then the fort snowmen, by how the Snow Fort ([snowfort]) ended. Nothing if it was never played.
+audience.fort.win: Fort snowmen, rebuilt. Still snickering.
+audience.fort.lose: Fort snowmen, snowballs ready. Just in case.
+audience.cat: Cat sits on its answer.
 audience.pigeon: The pigeon votes twice.
 # Then a line for the newbie from FriendScape, by whether you let him keep the party hat.
 # {you} is your FriendScape username.
-audience.tim.keep: A kid in a blue party hat holds up a sign: GL {you}!!!
-audience.tim.take: A kid you half remember votes, and waves anyway.
-# Then a line if the golden monkey statue from the jungle is in your bag.
-audience.monkey: The jaguar doesn't vote. It stares at the monkey statue in your bag.
+audience.tim.keep: Kid, blue party hat: GL {you}!!!
+audience.tim.take: Half-remembered kid, waving anyway.
+# Then a line if the golden monkey statue from the jungle is in your bag: "pet" if Regis petted
+# the jaguar there ([jaguar]), the plain line if he left it alone, or ran.
+audience.monkey: Jaguar stares at your monkey statue. No vote.
+audience.monkey.pet: Jaguar purrs at your monkey statue. Votes anyway.
+# Then a line if the macaw in the jungle got as far as whispering the question ([jungle] parrot.final).
+audience.macaw: Macaw, back row, whispering: "Is that your final answer?"
+# Then a line if the portal took Regis to the Starlit Roof and he scratched the chest open ([roof]).
+audience.chest: Chest in the aisle, lid up, tongue out, voting.
+# Then a line if the portal took Regis to the office party ([party]).
+audience.party: Penguins in ties, back row. One waves. Doug?
+# Then a line if the portal took Regis to the laundromat ([laundro]) and he took the sock.
+audience.laundro: Ghost, back row. Still folding. Or is the sheet.
 # Then a line for the three contestants from Regis's first show ([pilot]): {first}, {second} and {third} are their names.
-audience.pilot: {first}, {second} and {third}, from your first show, are clapping already.
+audience.pilot: {first}, {second}, {third}: already clapping.
 # After The Blizzard Show too, this comes after "audience.pilot".
-audience.hat: {first} still has her red hat on.
+audience.hat: {first}, red hat on.
+# Only if the dog barked at The Blizzard Show: he read "hound" or "bark" off the ice.
+audience.dog: Dog, front row. Barks on cue.
+# After The Big Board too: she was the one still clapping at the back, and he never looked up.
+audience.board: Back row, one pair of hands, still clapping. You look up.
 # Then a line if Regis held up the signs in The Warm-Up ([warmup]).
-audience.monty: In the last seat, Monty Silver doesn't vote. He watches your face.
+audience.monty: Monty Silver, last seat. Watching you.
+# After Five Minutes to Air ([cuecards]): the roommate, by whether the cards stayed in order.
+audience.roommate.clean: Roommate, back row. Cards in order. Nods.
+audience.roommate.mixed: Roommate, back row. Cards out of order. Won't tell.
+# After The First Friendsmas ([chairs]): sat in time every round, or somebody gave up a seat.
+audience.chairs.sat: Six friends. One chair. Nobody's out. That was the rule.
+audience.chairs.gave: Six friends. One chair. Somebody's already standing for you.
 # Only if you let the quiet be in Dead Air.
-audience.kid: In the middle, a kid waves. This time you wave back.
-audience.bear: On the end, a stuffed bear. Front row, like always.
+audience.kid: A kid waves. This time you wave back.
+# Only after The Shadow Show: his first audience, all three of them.
+audience.bear: Front row: bear, duck fallen over, elephant. Always.
+# After The Paper Route: the last house, light already on.
+audience.paper: Porch-light lady, front row. Paper folded neat.
+# After The Lawn: Mrs. Osei, and the lemonade that came before the money.
+audience.lawn: Mrs. Osei, front row. Lemonade.
+# After The Antenna: his mother, and the seat she saved him.
+audience.antenna: Mom, front row. Pats the seat.
+# After The Name: Dad, and the tag he kept.
+audience.name.star: Dad, front row. Tag in wallet, star first.
+audience.name.heart: Dad, front row. Tag in wallet, heart first.
+# After The Mobile: the earliest thing he ever balanced, still turning over the aisle.
+audience.mobile: Overhead, a mobile turns, slow. It hangs level.
 # After The Portrait.
-audience.painter: In the aisle, the Painter sketches you from three sides at once.
+audience.painter: Painter: you, from three sides.
 # After The Exquisite Corpse.
-audience.corpse: Sky holds up a sign: a drawing of your legs, mid-kick.
+audience.corpse: Sky's sign: legs, mid-kick.
 # After the Commercial Break's testimonial, if you watched that far.
-audience.customer: In row three, a woman with blue hair dabs at one perfect tear. She didn't ask.
+audience.customer: Blue hair, row three. One tear. Didn't ask.
+# After The Playroom: the kid in the paper crown, grown up.
+audience.crown: Paper crown, front row, grown up. Mouths: be nice.
+# After The Theme Song: they hum him in.
+audience.theme: Audience, humming: da-da, da-da. They know you're coming.
+# After The Last Song ([prom]): Sky, who got him out of the booth.
+audience.prom: Sky mouths: dance.
+# After The Drive Home ([drive]): the back seat, awake for once.
+audience.drive: Back row, asleep. Wakes, claps.
+# After The Surprise ([birthday]): they blew with him then, too.
+audience.birthday: Birthday crew, blowing with you.
+# After The Couch ([couch]): the moving crew, still sharing it.
+audience.couch: Moving crew, one couch between them.
+# After The Signing ([signing]): the kid from the mall, napkin kept.
+audience.signing: Kid, front row. Napkin, framed.
+# After The Ask ([ask]): Joy, and the ring he asked with.
+audience.ask: Joy, front row. Ring on. Still yes.
+# After The Hundred ([hundred]): somebody in the seats kept count with him.
+audience.count: Somebody counts, soft: nine ninety-nine.
+# After The Bell Choir ([bells]): every note rung, or fewer than half. In between, neither.
+audience.bells.all: Bell director, back row. One nod.
+audience.bells.few: Somebody's grandpa, humming your part. Loud.
+# After The Elevator ([elevator]): every door held, or none. In between, neither.
+audience.elevator.all: Elevator row: tuba, poinsettia, cake, cue cards.
+audience.elevator.none: Stair door bursts. Tuba first. They made it.
+# Then your reflection from The Rehearsal ([rehearsal]), by whether the pause landed.
+audience.mirror.just: Front row: you at twenty-two. Mouths: yes.
+audience.mirror.close: Front row: you at twenty-two. Still practicing.
 audience.room: Room, shout your answer!
 # Phone a friend: one number, one call.
-phone: One number in your phone: Home. It rings twice.
-phone.joy: joy.neutral: ...Regis? You never call. Pick what you'd pick if nobody was watching.
-phone.end: She hangs up before you say thank you. You were going to, this time.
+phone: One number: Home. Rings twice.
+phone.joy: joy.neutral: ...Regis? You never call. Pick like nobody's watching.
+phone.end: She hangs up. This time, you were going to thank her.
 # After about 30 seconds with no answer.
-help: spirit: No rush. That's what lifelines are for.
+help: spirit: No rush. Lifelines.
 # Locking it in.
 final: spirit: Is that your final answer?
 # After The Rehearsal, under the question.
-final.pause: He holds the pause exactly as long as you do.
+final.pause: Your pause, held.
 final.yes: Final answer
 final.no: Let me think
 think: spirit: Take your time.
-reveal: spirit: The money. You said that last year too. Open your envelope.
-reveal: spirit: To win. You did win, most years. Open your envelope.
-reveal: spirit: Your show. It was never the show you missed. Open your envelope.
+reveal: spirit: Money again. Open it.
+reveal: spirit: Winning. You did, most years. Open it.
+reveal: spirit: Your show. Not what you missed. Open it.
 reveal: spirit: Final answer. Open your envelope.
 open: Open the envelope
 # The envelope, close up before it opens: the words across the bottom, and the name in crayon on the card inside.
@@ -2133,15 +2766,15 @@ cardname: REGIS
 # The Snowman Bouncer asked the money or the love, back at his rope ([snowman]). If Regis said the
 # money there and picks the first answer here, "rope.money" comes after its reveal. If he said the
 # love and picks the starred answer, "rope.love" comes after card.right: the snowman said "We'll see."
-rope.money: The snowman snorts. "Honest, at least."
-rope.love: The snowman lowers his sunglasses. One slow nod.
+rope.money: Snowman snorts. "Honest, at least."
+rope.love: Snowman: sunglasses down. One nod.
 # If Ask a Hundred was played and he picks the starred answer, "survey" comes after card.right (and
 # after rope.love when both happen). The top answer on that board was friends, 38 of a hundred.
-survey: Friends: thirty-eight out of a hundred. Make it thirty-nine.
+survey: Friends: 38 of 100. Make it 39.
 # What is inside, for every answer. Then "card.right" for the starred answer, or "card.other".
-card: No money inside. Just a place card, with your name on it in crayon.
+card: No money. A place card. Your name, in crayon.
 card.right: For once, the answer and the prize are the same thing.
-card.other: You turn it over, looking for a number. There isn't one.
+card.other: Turn it over. No number.
 outro: spirit: Congratulations. You're going home with a seat at the table.
 
 [porch]
@@ -2200,89 +2833,105 @@ picture.done: The window wiped clear: inside, a long table of friends with one e
 title: The Ending
 top: The end
 heading: Final answer
-story: The door opens. Somebody reads your place card and pulls up a chair.
+story: Door opens. Place card read. Chair pulled up.
 # Then one of these, from his answer in the vault to "What were you, really?"
 self.guest: You wanted a seat at the table. Now you have one.
-self.planner: You always had to win. Next year, maybe just play.
-self.bandit: Still a showman. The grin stays on, and so does the gold tie.
+self.planner: Always had to win. Next year, just play.
+self.bandit: Still a showman. Grin on. Gold tie on.
 # Then this, if a companion came along.
-with.cat: The cat takes the chair next to yours without asking.
-with.pigeon: The pigeon deals everyone in.
+with.cat: Cat, next chair. No asking.
+with.pigeon: Pigeon deals everyone in.
 # Then this, if Regis took the newbie's party hat in FriendScape: he gives it back.
-hat: You put the blue party hat back on the FriendScape kid. Neither of you says a thing.
+hat: Blue party hat, back on the kid. Neither says a thing.
 # Then this, if the golden monkey statue from the jungle is in Regis's bag.
-monkey: You leave the golden monkey on the windowsill outside. By dessert it's gone, and two yellow eyes blink in the dark.
+monkey: Golden monkey on the sill. By dessert, gone. Yellow eyes in the dark.
 # Then this, for the tape Regis kept in The Rerun ([rerun]).
-tape.first: Your first show goes on the shelf, by the board games. Somebody wants to watch it. So do you.
-tape.last: The tape of your thousandth show stays in your coat pocket all night.
+tape.first: First show, shelved with the games. Somebody wants to watch. So do you.
+tape.last: Thousandth show, on tape, coat pocket all night.
+# Then one of these, for the thing the room voted to add in A Good Room ([goodroom]).
+goodroom.chair: Extra chair. For whoever's next.
+goodroom.plant: Sill plant, leaning to the light.
+goodroom.soup: Soup in the middle. Still warm.
+# Then this, if Regis worked the coat check ([coatcheck]) and claimed his coat.
+coatcheck: Coat by the door. Claimed at last.
+# Then one of these, for the line the room voted onto the marquee ([marquee]).
+marquee.returns: Across town: REGIS RETURNS, last letter crooked.
+marquee.tonight: Across town: ONE NIGHT ONLY, last letter crooked.
+marquee.family: Across town: FRIENDS AND FAMILY, last letter crooked.
+# Then this, if Regis rode The Paper Route.
+paper: Morning paper by the door. Folded neat.
 # Then this, always: the crayon drawing from the Vault and the maze is on the wall here.
-drawing: On the wall hangs a crayon drawing of this table. Somebody has drawn you into the empty chair, in purple.
+drawing: Crayon drawing of this table. You, in the empty chair, in purple.
 # Under the picture: tap anyone (or anything) at the table for one of these. "hint" shows first.
 at.hint: Tap anyone at the table.
-at.spirit: The Christmas Spirit stays in the doorway, like a host in the wings. Somebody brings him a plate anyway.
+at.spirit: Spirit in the doorway, host in the wings. Somebody brings a plate anyway.
 # Instead, if you caught the boy peeking in all five rooms.
-at.spirit.all: The Christmas Spirit stays in the doorway. He holds up five fingers at you and grins. Somebody brings him a plate.
+at.spirit.all: Christmas Spirit in the doorway. Five fingers up, grinning. A plate arrives.
 # After a minute and a half at the table, he's gone from the doorway.
-at.spirit.gone: The doorway's empty. On the step, his plate, licked clean.
-at.snowman: The Snowman Bouncer, sunglasses pushed up. In this house, nobody checks a list.
+at.spirit.gone: Doorway empty. His plate on the step, licked clean.
+at.snowman: Snowman Bouncer, shades up. No list checked here.
 # The yeti: "met" if the portal took Regis to the Ice Cave, "stranger" if not.
-at.yeti.met: The yeti is awake this time. He passes you the gravy.
-at.yeti.stranger: The yeti has never met you. He passes you the gravy anyway.
+at.yeti.met: Yeti, awake this time. Passes the gravy.
+at.yeti.stranger: Yeti, never met you. Passes the gravy anyway.
 # The goose: "bit" if Regis woke it in the shed, "slept" if not.
-at.goose.bit: The goose has its own chair and a plate of bread. Still mad at you, but closer now.
-at.goose.slept: The goose slept through the shed. Somebody told it. Now it's mad at you too.
+at.goose.bit: Goose: own chair, plate of bread. Still mad. Closer, though.
+at.goose.slept: Goose slept through the shed. Somebody told it. Mad now too.
 # The newbie from FriendScape, by how it ended there.
-at.tim.keep: The kid in the blue party hat tells everyone you're the best player he ever met. You don't correct him.
-at.tim.take: The kid keeps touching the party hat to check it's still there.
+at.tim.keep: Blue-hat kid tells everyone you're the best player ever. You don't correct him.
+at.tim.take: Kid keeps touching the hat. Still there.
 # The friends, one line per tap, in order.
-at.friends: Somebody tells the story of last Friendsmas. You're in it. It isn't flattering. Everyone laughs, you too.
-at.friends: "What have you been up to all year?" "Mostly smoke," you say. They think it's a joke.
+at.friends: Last Friendsmas retold: you're in it, unflattering. Everyone laughs, you too.
+at.friends: "What've you been up to all year?" "Mostly smoke." They think it's a joke.
 at.friends: Somebody saves you the corner piece.
 at.friends: "Host next year?" "Host what?" "Just dinner."
-at.drawing: Up close, the purple you has both hands free.
+at.drawing: Up close: purple you, both hands free.
 # The window: "jaguar" once the golden monkey statue went back.
-at.window: Snow. Not the deep kind from tonight. The kind you watch from in here.
-at.window.jaguar: The windowsill is empty. The monkey went home.
+at.window: Snow. Not tonight's deep kind. The watch-from-inside kind.
+at.window.jaguar: Sill empty. Monkey went home.
 # After Five to Midnight, added to the window's line.
-at.window.angel: Out in the yard, your angel. Already filling in.
+at.window.angel: Yard: your angel, already filling in.
 # The shelf by the door: "tape" if Regis gave it the tape of his first show.
-at.shelf: Board games, most of them missing a piece. Nobody minds.
-at.shelf.tape: Your tape, between the board games, with a note stuck on it: MOVIE NIGHT?
+at.shelf: Board games, pieces missing. Nobody minds.
+at.shelf.tape: Your tape, note stuck on: MOVIE NIGHT?
 # After Ask a Hundred, a hairbrush stands on the shelf too, and this is added to the shelf's line.
-at.shelf.brush: And a hairbrush, handle down, in case anyone needs a microphone.
-at.shelf.bear: On top, a stuffed bear, front row as always.
-at.pie: The pie, cut so everyone gets a slice. You count twice.
+at.shelf.brush: And a hairbrush, handle down. Emergency microphone.
+at.shelf.bear: On top, stuffed bear. Front row always.
+at.pie: Pie, cut for everyone. You count twice.
 # Instead of "pie", if Regis still has the lucky coin from the alley or the playroom.
-at.pie.coin: Somebody bites down on something hard. Your lucky coin, baked right into the pie. They keep the luck.
-at.chair: Your name, on a card, on a chair. You sit down.
+at.pie.coin: Somebody crunches your lucky coin, baked in. Luck's theirs.
+# Added to the pie's line after the Gingerbread Kitchen ([kitchen]): the star he iced, minus the point he ate.
+at.pie.star: By the pie, a gingerbread star. One point short. Nobody asks.
+at.chair: Your name. A card. A chair. You sit.
 # Instead, after The Answering Machine (and no speech): the seat from the last message.
-at.chair.saved: Your name, on a card, on a chair. They really did save you a seat.
+at.chair.saved: Your name, card, chair. They saved you the seat.
+# Added to the chair's line after The Big Board: the living room set nobody sat in.
+at.chair.board: Board gave eight chairs nobody sat in. This one's taken.
 # Tapping the chair after The Speech: the speech he cut down, read out at the table ({speech}).
-at.chair.speech: Somebody taps a glass. Speech! You read your card: "{speech}" Everyone claps anyway.
-at.chair.poem: Somebody taps a glass. Speech! You read your card: "{speech}" Somebody says, "You can stay."
+at.chair.speech: Glass tapped. Speech! Card out: "{speech}" Everyone claps anyway.
+at.chair.poem: Glass tapped. Speech! Card out: "{speech}" Somebody: "You can stay."
 # Joy, in the doorway, off her night shift. "phoned" if Regis used Phone a friend at the Finale,
 # "dance" if he landed 12 or more steps in The First Dance, plain otherwise.
-at.joy: Joy, off shift, snow in her hair. She takes the chair next to yours.
-at.joy.phoned: Joy, off shift. "You called," she says. "You never call." She takes the chair next to yours.
-at.joy.dance: Joy, off shift, snow in her hair. Under the table, her foot keeps time. One, two, three.
+at.joy: Joy, off shift, snow in her hair. Next chair: hers.
+at.joy.phoned: Joy, off shift. "You called. You never call." Next chair: hers.
+at.joy.dance: Joy, off shift, snow in her hair. Foot under table: one, two, three.
 # Added to Joy's line if Regis still has the lucky mitten from the pond or the snow fort.
-at.joy.mitten: She's wearing one red mitten. You give her the other. "So that's where it went."
+at.joy.mitten: One red mitten on her. You give her the other. "So that's where it went."
 # After the rooftop, by the route picked there.
-at.joy.festival: She has a goldfish in a bag. "One goldfish. Don't make it weird."
-at.joy.train: She checks her watch. "Last train's at one. You're walking me."
-at.joy.pie: She saved you the first slice. "You said pie. I remembered."
+at.joy.festival: Goldfish in a bag. "One goldfish. Don't make it weird."
+at.joy.train: Watch checked. "Last train's at one. You're walking me."
+at.joy.pie: First slice, saved for you. "You said pie. I remembered."
 # The music box on the shelf, after The First Dance. Tapping it plays the start of the waltz.
-at.musicbox: Joy brought the old music box from your wedding. Not the gold one. It plays your song.
-at.stockings: Six stockings on hooks, and one empty hook with your name on a paper tag.
-at.stockings.sock: The lonely sock from the laundromat hangs on the last hook, under your name. It was a stocking all along.
+at.musicbox: Joy brought the wedding music box. Not gold. It plays your song.
+at.stockings: Six stockings. One empty hook, your name on the tag.
+at.stockings.sock: Lonely laundromat sock, last hook, your name. A stocking all along.
 # After The Card: the card he drew at ten, framed on the wall.
-at.card: The card you made at ten. TO EVERYBODY. Somebody framed it.
-at.chart: The seating chart, in Joy's writing. Eight names. Yours is dead center.
-at.photo: The first Friendsmas. Seven of you on one kitchen chair. It broke right after.
-at.cutout: Cardboard you, pinned up on the wall in his party hat. Retired. He did his best.
+at.card: Card you made at ten: TO EVERYBODY. Framed.
+at.chart: Joy's seating chart. Eight names. You, dead center.
+at.photo: First Friendsmas. Seven, one kitchen chair. It broke.
+at.cutout: Cardboard you, party-hatted, pinned up. Retired. He did his best.
 # Whoever came along.
-at.cat: The cat has decided the table is also a chair. Nobody argues.
-at.pigeon: The pigeon deals a hand to anyone who'll sit still. Tonight the stakes are pie.
+at.cat: Cat: table's a chair too. Nobody argues.
+at.pigeon: Pigeon deals in anyone sitting still. Stakes: pie.
 # The tally at the bottom, shown only if there was a wrong turn. ".one" lines are used when the number is 1.
 finished: Finished with {list}.
 detours: {n} wrong turns
@@ -2308,9 +2957,11 @@ spirit.gone: The Christmas Spirit | as the host, who left before dessert
 joy: Joy | on the rooftop, and on the phone
 joy.rooftop: Joy | on the rooftop
 with: With
-# Always in the credits, in this order.
+# Always in the credits, in this order: the Bouncer, then the fort snowmen by how [snowfort] ended (plain line if unplayed).
 cast: The Snowman Bouncer | at the rope
-cast: Three snowmen | at the fort
+fort: Three snowmen | at the fort
+fort.win: Three snowmen | rebuilt, still snickering
+fort.lose: Three snowmen | undefeated, snowballs ready
 # Then the yeti, by whether the portal took Regis to the Ice Cave.
 yeti.met: A yeti | in pajamas
 yeti.stranger: A yeti | in pajamas, never met you, came anyway
@@ -2324,7 +2975,15 @@ pigeon: The pigeon | as the dealer
 king: The Jackpot King | and his very firm handshake
 drink: A dancer | and her drink
 jaguar: The jaguar | who saw everything
+# Instead, if Regis petted it in the jungle.
+jaguar.pet: The jaguar | petted, purring still
 monkey: The golden monkey statue | as itself
+# Only if Regis stopped to listen to the macaw in the jungle.
+macaw: A scarlet macaw | who heard all about you
+# Only if he scratched the chest open on the Starlit Roof.
+chest: A treasure chest | only wanted a scratch
+# Only if the portal took him to the Gingerbread Kitchen ([kitchen]).
+kitchen: A gingerbread star | one point short, nobody saw
 # Only if you took a ticket in the Waiting Room.
 waiting: The snowmen in the waiting room | still waiting
 # Only if you let go of the envelope in Both Hands ([ledge]): whoever went over the edge.
@@ -2334,11 +2993,18 @@ stunts.boy: The boy in the red coat | stunts
 # Only if you looked in on the office party, or the laundromat, behind the portal.
 party: Doug | whichever one he was
 laundro: A ghost | as a fitted sheet
+# Only after The Playroom, by how the castle battle ended.
+crown.win: A kid in a paper crown | lost the castle, kept the crown
+crown.lose: A kid in a paper crown | won the castle, fair and square
+crown.draw: A kid in a paper crown | tied, and said he won
 # Only for how FriendScape ended.
 tim.keep: A newbie in a blue party hat | as your biggest fan
 tim.take: A newbie | as himself
 # Only if Regis held up the signs in The Warm-Up.
 monty: Monty Silver | who said somebody ought to put you on camera
+# Only after The First Friendsmas ([chairs]): by whether somebody gave up a seat for him.
+chairs.sat: Six friends | nobody's out at Friendsmas
+chairs.gave: Six friends | somebody stood up: "Sit. You're the host."
 # Only after Five Minutes to Air ([cuecards]).
 roommate: Your roommate | as the floor manager, thirty seconds to air
 # One line for each contestant on Regis's first show ([pilot]): {name}, and {prize}, what the wheel gave them.
@@ -2348,20 +3014,81 @@ star: A pair of big hands | holding you up
 porch: Whoever kept the porch light on | one of the friends
 # Only after Still Life ([still]), if the lemon went on the table.
 lemon: A lemon | half-peeled, as is tradition
+# Only after A Good Room ([goodroom]): the one thing the room voted to add.
+goodroom.chair: One more chair | for whoever comes next
+goodroom.plant: A plant | leaning toward the light
+goodroom.soup: A pot of soup | still warm
 # Only after The Portrait ([portrait]).
 painter: The Painter | who only paints in Cubism
 sky: Sky | dead center, as requested
 corpse: Joy and Sky | the rest of you, from the neck down
 magpie: A magpie | on loan from Monet
 customer: Satisfied Customer | a woman with blue hair, who didn't ask
+# Only after The Mobile ([mobile]): levelled over the crib, at one.
+mobile: The mobile | level at last, still turning
+# Only after The Last Song ([prom]): by how he left the booth.
+prom.danced: The prom record | played itself, last song
+prom.pulled: The prom record | played itself anyway
+# Only after The Drive Home ([drive]): by how many snowbanks it took.
+drive: The borrowed car | got everyone home
+drive.snow: The borrowed car | snowbanks and all, home
+# Only after The Surprise ([birthday]): the trick candle, by the wish he kept secret.
+birthday.money: The trick candle | relit twice, wished big anyway
+birthday.again: The trick candle | out at last, wish kept
 trivia: The Christmas Spirit | who got his answer by midnight
 mirror: Your reflection | as the first contestant
 tie: One gold tie | as itself, every night for thirty years
 bells: The church bell choir | and the kid with two bells
+# Instead, after The Bell Choir ([bells]): every note rung, or fewer than half.
+bells.director: The bell director | one nod, earned
+bells.grandpa: Somebody's grandpa | humming your part, loud
+# Only after The Paper Route ([paperroute]): the last house, by how its paper arrived.
+paper.gentle: Porch-light lady | paper placed gently
+paper.thrown: Porch-light lady | paper, thump and all
+# Only after The Lawn ([lawn]): Mrs. Osei, by what the first money did.
+lawn.boombox: Mrs. Osei | lemonade, then money
+lawn.saved: Mrs. Osei | stripes straight-ish, paid
+# Only after The Antenna ([antenna]): his parents, by how much static they sat through.
+antenna.clear: Mom and Dad | picture clear, mostly
+antenna.static: Mom and Dad | a little to the left
+# After The Name ([name]): Dad, by what the couch voted beside the signature.
+name.star: Dad | first signature, star and all
+name.heart: Dad | first signature, heart and all
 # Only if you let the quiet be in Dead Air ([deadair]).
 kid: A kid in the front row | waving
 # Only after The Blizzard Show ([blizzard]).
 coats: Three people in their coats | the whole studio audience, show five hundred
+# Only if the dog barked at The Blizzard Show.
+dog: The dog | co-host, show five hundred
+# Only after The Theme Song ([themesong]).
+theme: The band | through the wall, kindly waiting
+# Only after The Coat Check ([coatcheck]).
+coatcheck: The coat check | nobody working it, somehow staffed
+# Only after The Faucet ([faucet]).
+faucet: The faucet | fixed, drip by drip
+# Only after The Couch ([couch]): the free couch, by how much paint it took.
+couch: The free couch | third floor, no elevator
+couch.thump: The free couch | paint on it, still ours
+# Only after The Signing ([signing]): the mall line, by how much of it he signed by hand.
+signing: The line | signed by hand, mostly
+signing.stamp: The line | stamped, one napkin signed
+# Only after The Ask ([ask]): the ring, by how many moments it took.
+ask: The ring | asked plainly, no audience
+ask.missed: The ring | sunset, pigeons, eventually yes
+# Only after The Hundred ([hundred]): the last hundred shows, by how many nights he went home.
+count: The last hundred shows | some nights, home
+count.tape: The last hundred shows | double, double, triple
+# Only after The Contract ([contract]): the boss, by what he said.
+contract.night: The network boss | "It's live, kid." It was.
+contract.double: The network boss | doubled it, never blinked
+contract.where: The network boss | slid the pen across
+# Only after The Elevator ([elevator]): by how many doors he held.
+elevator.door: Four awkward loads | you held the door
+elevator.stairs: Four awkward loads | took the stairs, came anyway
+# Only after The Marquee ([marquee]): the line the room voted up.
+marquee.returns: The marquee | REGIS RETURNS, one bulb out
+marquee.tonight: The marquee | ONE NIGHT ONLY, one bulb out
+marquee.family: The marquee | FRIENDS AND FAMILY, one bulb out
 thanks: Special thanks
 # Only if you caught the boy in the red coat peeking. {n} is how many times, out of 5.
 peeked: Everyone on the couch who spotted the boy in the red coat | {n} of 5
@@ -2382,6 +3109,8 @@ lighting: Lighting | nine lights on one board, wired in a hurry
 musicbox: A music box | one waltz, wound by hand
 # Only after The Shadow Show.
 bear: A stuffed bear | for watching the whole show
+duck: A stuffed duck | fell over. Best review ever
+elephant: A stuffed elephant | silent. Elephants never forget
 # Only after The Countdown: the DJ if any of his talking got on the tape, the tape if not.
 dj: The DJ | talking over the good part
 mixtape: One blank tape | Friday Mix
@@ -2390,7 +3119,7 @@ card: One index card | cut to fit
 # Only after The Answering Machine.
 machine: The answering machine | for taking every message
 darkroom: Cardboard Regis | for filling in
-# Always: the prizes on the Big Board.
+# Only after The Big Board: the prizes on it.
 prizes: Prizes on the Big Board | paid for in full
 audience: The studio audience | everyone you met tonight
 # The bloopers, after the thanks: tonight's mistakes, one line each, only for what happened.
@@ -2426,6 +3155,10 @@ blooper.storm.one: The Blizzard Show | one line lost to the ice, live
 # If Regis flipped more switches than he needed in The Wings.
 blooper.wings: The Wings | {n} switches that didn't need flipping
 blooper.wings.one: The Wings | one switch that didn't need flipping
+blooper.faucet: The Faucet | {n} drips in the pot
+blooper.faucet.one: The Faucet | one drip in the pot
+blooper.coatcheck: The coat check | {n} coats to the wrong people, kindly returned
+blooper.coatcheck.one: The coat check | one coat to the wrong person, kindly returned
 # The snowball traps he opened in the Stash.
 blooper.stash: The Stash | {n} snowballs from your own traps
 blooper.stash.one: The Stash | one snowball from your own trap

@@ -216,6 +216,47 @@ const PLAYERS = {
     }
     await p.waitForSelector('#next', { timeout: 9000 });
   },
+  async paperroute(g){                             // The Paper Route: throw at each porch light, then place the last one gently
+    const p = g.page;
+    for (let n = 0; n < 4; n++){
+      await p.waitForFunction(() => window.paperDebug.state.phase === 'ride' && window.paperDebug.state.inWindow, null, { timeout: 9000 });
+      await p.click('#prthrow');
+    }
+    await p.waitForSelector('[data-last="gentle"]', { timeout: 9000 });
+    await p.click('[data-last="gentle"]');
+    await p.waitForSelector('#next', { timeout: 9000 });
+  },
+  async lawn(g){                                   // The Lawn: steer clear of each obstacle, warp the stripes, buy the boombox
+    const p = g.page;
+    for (const off of [0, 3.8, -3.8, 3.8, 0]){
+      await p.waitForFunction(() => window.lawnDebug.state.phase === 'mow', null, { timeout: 9000 });
+      await p.evaluate(o => { window.lawnDebug.steer(o); window.lawnDebug.warp(); }, off);
+    }
+    await p.waitForSelector('#lwboom', { timeout: 9000 });
+    await p.click('#lwboom');
+    await p.waitForSelector('#next', { timeout: 9000 });
+  },
+  async antenna(g){                                // The Antenna: tilt, warp the three bits, then sit down
+    const p = g.page;
+    await p.keyboard.down('ArrowRight'); await p.waitForTimeout(300); await p.keyboard.up('ArrowRight');
+    for (let bit = 0; bit < 3; bit++){
+      await p.waitForFunction(() => window.antennaDebug.state.phase === 'play', null, { timeout: 9000 });
+      await p.evaluate(() => { window.antennaDebug.solve(); window.antennaDebug.warp(); });
+    }
+    await p.waitForSelector('#ansit', { timeout: 9000 });
+    await p.click('#ansit');
+    await p.waitForSelector('#next', { timeout: 9000 });
+  },
+  async name(g){                                   // The Name: trace the five letters, vote the star
+    const p = g.page;
+    for (let i = 0; i < 5; i++){
+      await p.waitForFunction(() => window.nameDebug.state.phase === 'trace', null, { timeout: 9000 });
+      await p.evaluate(() => window.nameDebug.trace());
+    }
+    await p.waitForSelector('#nmstar', { timeout: 9000 });
+    await p.click('#nmstar');
+    await p.waitForSelector('#next', { timeout: 9000 });
+  },
   async seating(g){                                // The Seating Chart: swap the guests into a seating that makes all seven happy
     const p = g.page, goal = [4, 1, 3, 5, 6, 2, 7];
     for (let k = 0; k < 7; k++){
@@ -255,6 +296,96 @@ const PLAYERS = {
     for (const k of ['1', '5', '6', '8']) await p.keyboard.press(k);
     await p.click('#stillpaint');
     await p.waitForSelector('#next', { timeout: 8000 });
+  },
+  async goodroom(g){                               // A Good Room: vote on one thing to add, then sit down
+    await g.page.keyboard.press('2');
+    await g.page.click('#grsit');
+    await g.page.waitForSelector('#next', { timeout: 3000 });
+  },
+  async coatcheck(g){                              // The Coat Check: three tickets, three coats, then his own
+    const p = g.page;
+    await p.evaluate(() => { window.coatcheckDebug.pick('mustard'); window.coatcheckDebug.pick('red'); window.coatcheckDebug.pick('green'); });
+    await p.click('#cctake');
+    await p.waitForSelector('#next', { timeout: 3000 });
+  },
+  async marquee(g){                                // The Marquee: vote on the line, then climb down
+    await g.page.keyboard.press('3');
+    await g.page.click('#mqdown');
+    await g.page.waitForSelector('#next', { timeout: 3000 });
+  },
+  async faucet(g){                                 // The Faucet: pass each tool Joy calls for, before the drip lands
+    const p = g.page;
+    for (const tool of ['wrench', 'rag', 'wrench', 'mug', 'rag', 'wrench']){
+      await p.click(`[data-tool="${tool}"]`);
+      await p.waitForFunction(() => window.faucetDebug.state.phase !== 'pass', null, { timeout: 3000 });
+    }
+    await p.waitForSelector('#next', { timeout: 3000 });
+  },
+  async prom(g){                                   // The Last Song: vote three songs, then dance the last one
+    const p = g.page;
+    for (const k of ['1', '3', '2']){ await p.keyboard.press(k); await p.click('#prmmore'); }
+    await p.click('[data-last="danced"]');
+    await p.waitForSelector('#next', { timeout: 3000 });
+  },
+  async birthday(g){                               // The Surprise: blow every candle out (the trick one relights), then wish
+    const p = g.page;
+    for (let round = 0; round < 6; round++){
+      await p.evaluate(() => { for (let i = 0; i < 9; i++) while (window.birthdayDebug.state.lit[i] > 0) window.birthdayDebug.blowAt(i); });
+      if (await p.evaluate(() => window.birthdayDebug.state.phase) === 'wish') break;
+      await p.waitForTimeout(1400);               // let the trick candle relight, then blow it out again
+    }
+    await p.click('[data-wish="again"]');
+    await p.waitForSelector('#next', { timeout: 3000 });
+  },
+  async couch(g){                                  // The Couch: pivot, thump once, then line it up through every opening
+    const p = g.page;
+    await p.keyboard.press('ArrowRight'); await p.click('#cvpush');
+    for (let turn = 0; turn < 4; turn++) await p.evaluate(() => window.couchDebug.solve());
+    await p.waitForSelector('#next', { timeout: 3000 });
+  },
+  async ask(g){                                    // The Ask: say something small too soon, then ask her three times, plainer each time
+    const p = g.page;
+    await p.evaluate(() => window.askDebug.press());   // too soon: she is still turned to the sunset
+    for (let round = 0; round < 3; round++){
+      await p.waitForTimeout(1300);                    // past the lockout, and into the next ask
+      await p.evaluate(() => { window.askDebug.warp(); window.askDebug.press(); });
+    }
+    await p.waitForSelector('#next', { timeout: 3000 });
+  },
+  async signing(g){                                // The Signing: sign two, stamp two, sign one, stamp at the kid, then sign the napkin
+    const p = g.page;
+    for (const how of ['sign', 'stamp', 'stamp', 'sign', 'sign']){
+      await p.evaluate(h => h === 'sign' ? window.signingDebug.sign() : window.signingDebug.stamp(), how);
+      await p.waitForTimeout(1150);
+    }
+    await p.evaluate(() => window.signingDebug.stamp());   // the kid: the stamp needs a photo
+    await p.evaluate(() => window.signingDebug.sign());
+    await p.waitForSelector('#next', { timeout: 3000 });
+  },
+  async hundred(g){                                // The Hundred: tap twenty shows to nine ninety-nine, going home twice
+    const p = g.page;
+    for (const k of ['home', 'tape', 'home']){
+      await p.evaluate(() => { while (window.hundredDebug.state.phase === 'play') window.hundredDebug.press(); });
+      await p.evaluate(h => window.hundredDebug.choose(h), k);
+    }
+    await p.evaluate(() => { while (window.hundredDebug.state.phase === 'play') window.hundredDebug.press(); });
+    await p.waitForSelector('#next', { timeout: 3000 });
+  },
+  async drive(g){                                  // The Drive Home: steer a bend, then warp each leg home
+    const p = g.page;
+    await p.keyboard.down('ArrowRight'); await p.waitForTimeout(350); await p.keyboard.up('ArrowRight');
+    for (let leg = 0; leg < 4; leg++){
+      await p.evaluate(() => window.driveDebug.warp());
+      if (leg < 3){ await p.waitForSelector('#dron', { timeout: 3000 }); await p.click('#dron'); }
+    }
+    await p.waitForSelector('#next', { timeout: 3000 });
+  },
+  async elevator(g){                               // The Elevator: hold two doors, close two, let the stairs deliver the rest
+    const p = g.page;
+    await p.click('#elvdown');
+    for (const k of ['1', '2', '1', '2']){ await p.keyboard.press(k); await p.click('#elvdown'); }
+    await p.click('#elvin');
+    await p.waitForSelector('#next', { timeout: 3000 });
   },
   async cubist(g){                                 // The Portrait: turn two parts of the face, then unveil it
     const p = g.page;
