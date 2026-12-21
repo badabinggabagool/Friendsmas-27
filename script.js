@@ -314,7 +314,7 @@ after: regis: Motherfuckers, where's my money?
 # nothing is lost.
 kind: Point and click
 title: Regis's Shed
-story: Your name over the door. You don't remember it. Something sleeps in the corner.
+story: Your name over the door. You don't remember owning a shed. Something in the corner snores like it pays rent.
 hand: In hand
 hand.empty: Nothing
 key: Brass key
@@ -325,21 +325,21 @@ key.down: Key away.
 # "goose.awake" once it has bitten you.
 key.on.window: Your reflection tries his key on you.
 key.on.plate: No fit for your own name. Ominous.
-key.on.crate: Not locked. It's a crate.
+key.on.crate: It's a crate, Regis. It isn't locked. It's a crate.
 key.on.rug: Back under the rug. Then out again. Habit.
-key.on.goose: One eye opens. Looks at the key. Closes.
+key.on.goose: One eye opens. Judges the key. Closes.
 key.on.goose.awake: You show the key. It shows the beak. Even.
 # What each thing says when tapped. ".again" lines are for the second tap.
-window: Gold tie. Perfect hair. Still got it.
+window: Gold tie. Perfect hair. This shed doesn't deserve you.
 # The boy in the red coat, peeking in at the window (only if you tap his face; see PEEK in index.html).
 peek: Small face, red coat, behind your reflection. Blink. Moon.
-crate: Jingle bell, faded ribbon. It tugs. Into the bag.
-crate.again: Packing straw.
+crate: Jingle bell, faded ribbon. It wants to come. Into the bag.
+crate.again: Packing straw. Riveting.
 rug: Brass key. Under the rug, where you always kept it.
-rug.again: Only dust.
-goose: HONK! The guard goose bites.
-goose.again: It will let this slide. Once.
-door: Locked. A key, somewhere.
+rug.again: Only dust. Vintage dust.
+goose: HONK! The guard goose bites. Union rules.
+goose.again: It lets this one slide. It wrote your name down, though.
+door: Locked. There's a key. There's always a key.
 door.hint: Locked. Tap the key below, then the door.
 # The brass plate over the back door: what it says, and its line when tapped.
 plate.name: REGIS

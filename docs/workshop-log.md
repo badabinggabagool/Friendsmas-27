@@ -2860,3 +2860,6 @@ First of the diamond middles, made funnier at M's word, same beats and lengths. 
 
 ## Round 477: the snow fort, funnier
 The Snow Fort's lines, sharper: fruitcake sinks because fruitcake usually does, sarcastic clapping, somebody tell his carrot, pity aim, a fort that's mostly snow, the mitten from a snowman who won't be needing hands, and a leftover fruitcake that will outlive us all. Regis's last word stays as it was. Words only.
+
+## Round 478: the shed, funnier
+Regis's Shed, sharper: a goose that snores like it pays rent, a crate that is just a crate, Regi, a goose that judges the key and bites by union rules then writes your name down, vintage dust, and a door that knows there's always a key. The mirror's quiet beats stay as they were. Words only. First diamond done.
