@@ -3016,3 +3016,6 @@ The Couch made more fun. On the landing, a neighbor comes down the stairs with a
 
 ## Round 529: The Faucet bursts
 The Faucet made more fun. After the third tool the handle comes off in his hand and the tap sprays: water fans out over Chardin's quiet kitchen and Joy yells RAG! RAG! RAG!, with a much shorter clock to get it to her. Then you're both soaked, Joy laughs first, and it goes back to the slow, careful fix: mug, rag, last turn. Seven passes now; the pot's notes climb through all seven. S.faucet unchanged; the check's faucet player reads the steps from FAUCET.steps.
+
+## Round 530: The Surprise gets a real breath
+The Surprise made more fun. Blowing is now about the breath: tap Blow (or Space) for a small puff at one candle, or hold it and watch the breath bar under the buttons fill; let go past the gold mark and the puff takes three candles at once, but hold it until the bar goes red and he coughs instead, and the candles flicker, amused. The trick candle, the room leaning in to help and the wish are as before. S.birthday unchanged; birthdayDebug gains bigAt().

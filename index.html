@@ -4091,7 +4091,7 @@ GAMES.couch = (t, ui) => {
    this again, kept secret; S.birthday keeps which, for the Finale's audience and the credits.
    After Wayne Thiebaud's cakes: pastel frosting in thick bands, cherries, long shadows, and
    the gold tie the one saturated thing. window.birthdayDebug for the checks. --- */
-const BIRTHDAY = { strength: [1, 2, 1, 3, 2, 1, 2, 3, 1], trick: 4, relights: 2,
+const BIRTHDAY = { strength: [1, 2, 1, 3, 2, 1, 2, 3, 1], trick: 4, relights: 2, big: .5, cough: 1.5,   // hold the breath past big for a puff three candles wide; past cough and he coughs
   helpAt: 25000, allAt: 50000, xs: [55, 61.25, 67.5, 73.75, 80, 86.25, 92.5, 98.75, 105],
   wax: ['#e5639e', '#3a86d8', '#f2b705', '#1f9d7a', '#e8a812', '#9b3bb5', '#d81f3c', '#2b6cb0', '#f08c00'] };
 function birthdayPerson(x, y, k, o){   // one guest, feet at (x, y); o: skin, hair, cloth, dress, bun, arms, hat, tie, crown, cheek
@@ -4192,16 +4192,19 @@ GAMES.birthday = (t, ui) => {
   let snd = null;
   const draw = () => { ui.scene(`<div class="roombox"><div class="roomwrap">${birthdaySvg(st)}</div></div>`);
     document.querySelectorAll('[data-candle]').forEach(r => { r.onclick = () => { st.aim = +r.dataset.candle; blow(); }; }); };
-  const hear = () => { if (!snd){ snd = birthdaySound(); if (snd) cleanup = () => snd.close(); } if (snd) snd.wake(); };
+  const hear = () => { if (!snd) snd = birthdaySound(); if (snd) snd.wake(); };
   const litCount = () => st.lit.filter(n => n > 0).length;
   const aim = d => { if (st.phase !== 'blow') return; st.aim = Math.max(0, Math.min(8, st.aim + d)); st.puffAt = -1; draw(); };
-  const blow = () => {
+  const blow = (held = 0) => {
     if (st.phase !== 'blow') return;
-    hear(); st.puffs++; st.puffAt = st.aim;
-    if (snd) snd.puff();
-    if (st.lit[st.aim] === 0 && st.help === 0){ draw(); ui.say(words('birthday.out')); return; }
+    hear();
+    if (held >= BIRTHDAY.cough){ st.coughs = (st.coughs || 0) + 1; if (snd) snd.squeak(); ui.say(wordAt('birthday.cough', (st.coughs - 1) % 2)); return; }   // held it too long: a cough, and the candles laugh at you
+    const big = held >= BIRTHDAY.big;
+    st.puffs++; st.puffAt = st.aim;
+    if (snd){ snd.puff(); if (big) later(() => snd && snd.puff(), 90); }
+    if (st.lit[st.aim] === 0 && st.help === 0 && !big){ draw(); ui.say(words('birthday.out')); return; }
     const targets = st.help >= 2 ? st.lit.map((n, i) => i)
-      : st.help === 1 ? [st.aim - 1, st.aim, st.aim + 1].filter(i => i >= 0 && i < 9) : [st.aim];
+      : st.help === 1 || big ? [st.aim - 1, st.aim, st.aim + 1].filter(i => i >= 0 && i < 9) : [st.aim];
     let wentOut = false;
     targets.forEach(i => { if (st.lit[i] > 0){ st.lit[i]--; if (st.lit[i] === 0) wentOut = true; } });
     if (wentOut && snd) snd.pop();
@@ -4237,14 +4240,31 @@ GAMES.birthday = (t, ui) => {
   const controls = () => {
     ui.controls(`<div class="choices choices--three"><button class="btn btn--alt" type="button" id="bdleft">${words('birthday.left')}</button><button class="btn" type="button" id="bdblow">${words('birthday.blow')}</button><button class="btn btn--alt" type="button" id="bdright">${words('birthday.right')}</button></div><p class="muted">${words('birthday.keys')}</p>`);
     $('#bdleft').onclick = () => aim(-1);
-    $('#bdblow').onclick = blow;
+    const b = $('#bdblow');
+    b.onpointerdown = e => { e.preventDefault(); inhale(); };
+    b.onpointerup = b.onpointercancel = () => exhale();
+    b.onpointerleave = () => { if (st.charge) exhale(); };
+    b.onclick = e => { if (e.detail === 0) blow(); };   // a keyboard click: one quick puff
     $('#bdright').onclick = () => aim(1);
     onKey = e => { if (e.key === 'ArrowLeft') aim(-1);
       else if (e.key === 'ArrowRight') aim(1);
-      else if (e.key === ' '){ e.preventDefault(); blow(); } };
+      else if (e.key === ' '){ e.preventDefault(); if (!e.repeat) inhale(); } };
+    $('#controls').insertAdjacentHTML('beforeend', `<div class="bdlung" aria-hidden="true" style="height:.55rem;margin:.3rem 0 0;background:var(--panel);border:2px solid var(--line);position:relative"><i style="position:absolute;left:0;top:0;bottom:0;width:0;background:var(--frost)"></i><b style="position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--gold);left:${BIRTHDAY.big / BIRTHDAY.cough * 100}%"></b></div>`);
     focus($('#bdblow'));
   };
-  window.birthdayDebug = { aim, blow, blowAt: i => { st.aim = i; blow(); }, finish,
+  const lungs = () => {   // the breath bar fills while he holds it: past the gold mark is a big puff, full is a cough
+    const bar = $('.bdlung i');
+    if (!st.charge){ if (bar) bar.style.width = '0'; return; }
+    const k = Math.min(1, (performance.now() - st.charge) / 1000 / BIRTHDAY.cough);
+    if (bar){ bar.style.width = (k * 100).toFixed(1) + '%'; bar.style.background = k >= 1 ? 'var(--berry)' : k >= BIRTHDAY.big / BIRTHDAY.cough ? 'var(--gold)' : 'var(--frost)'; }
+    raf = requestAnimationFrame(lungs);
+  };
+  const inhale = () => { if (st.phase !== 'blow' || st.charge) return; hear(); st.charge = performance.now(); raf = requestAnimationFrame(lungs); };
+  const exhale = () => { if (!st.charge) return; const held = (performance.now() - st.charge) / 1000; st.charge = 0; lungs(); blow(held); };
+  const keyUp = e => { if (e.key === ' '){ e.preventDefault(); exhale(); } };
+  addEventListener('keyup', keyUp);
+  cleanup = () => { removeEventListener('keyup', keyUp); if (snd) snd.close(); };
+  window.birthdayDebug = { aim, blow, blowAt: i => { st.aim = i; blow(); }, bigAt: i => { st.aim = i; blow(BIRTHDAY.big + .1); }, finish,
     get state(){ return { phase: st.phase, aim: st.aim, lit: st.lit.slice(), relights: st.relights, help: st.help, puffs: st.puffs }; } };
   draw();
   ui.say(t.story);

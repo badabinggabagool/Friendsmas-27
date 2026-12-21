@@ -1960,13 +1960,15 @@ kind: Sit down
 title: The Surprise
 story: Twenty-nine. Home dark, too quiet. Surprise party or burglars.
 ask: regis.thinks: Surprise. For me. Sit, they said.
-keys: Aim ◀ ▶. Blow Space. Couch, blow too.
+keys: Aim ◀ ▶. Tap Blow for one candle. Hold it past gold for three. Too long and you cough.
 left: ◀ Left
 right: Right ▶
 blow: Blow
 lit: {n} still lit. You're not getting younger.
 half: Half dark. Cheering louder.
 out: Already out. Smoke only. And a smoke alarm thinking about it.
+cough: You held it too long. Cough. The candles flicker, amused.
+cough: Cough again. Somebody pats your back. The candles are thriving.
 trick: That one relights. Trick candle. Somebody's laughing too hard.
 help: Everybody leans in. Blow together.
 help.all: Whole room blowing now. Somebody spits.
