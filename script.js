@@ -1074,7 +1074,7 @@ wrong.winning: "Winning? Not one person." Winning is the whole point.
 wrong.prize: "A prize, at a party?" Not talking to you. Feels like he is.
 wrong.money: Audience: "ooh." The hundred are wrong.
 # How it ends: "clear" if you found all five, "out" after three strikes. Then "score", then "signoff".
-clear: Whole board. Both arms up. The dog is unmoved.
+clear: Whole board. Both arms up. Nobody else is awake to see it.
 out: Three strikes. Monty flips the rest.
 score: {n} points. Official, because you said so.
 signoff: Hairbrush up. With him: "Drive home safe, and be kind to somebody."
@@ -1095,14 +1095,14 @@ at.drawing: Half done. Man behind a desk, long table of people. Which one's you?
 # The drawing is the player's own, and it comes back in the credits' album ("credits.album.card").
 kind: A memory
 title: The Card
-story: Ten. A box of crayons, a sheet of red paper folded in half, and the class party tomorrow.
+story: Ten. Crayons, red paper folded in half, and the class party tomorrow. No pressure. Some pressure.
 keys: Pick a crayon, then draw on the card. Or use the arrows and Space, with 1 to 7 for the crayons and the eraser.
 crayon: {color} crayon
 eraser: Eraser
 fold: Fold it
 more: More crayon. {n} squares to go.
 more.one: One more square.
-enough: That's a card. Fold it when you're ready.
+enough: That's a card. Fridge-worthy. Fold it when you're ready.
 done: Inside, in your best letters: TO EVERYBODY. You didn't want to leave anybody out.
 picture: A school desk from above: an open box of crayons, a pink eraser, safety scissors, a glue stick, and a card of red paper folded in half, open to draw on, all in a slab of afternoon light from a window
 picture.done: The same desk, the card drawn on and finished with a gold star sticker

@@ -2877,4 +2877,7 @@ The Name, sharper: a five-year-old who knows most of the letters, a star bigger 
 The Star, sharper: somebody's back is going, "my arms, my back, my everything", a festive sigh when it slips, and a straight star that gets you lowered before the word Perfect is done. The crooked ending stays, because nobody ever straightens it. Words only.
 
 ## Round 483: ask a hundred, funnier
-Ask a Hundred, sharper: nine and sitting too close, as warned; Monty would have said food first and second; somebody brought a guitar, sorry everyone; a whole board and an unmoved dog; and points that are official because you said so. The wrong answers and Monty's sign-off were already right and stay. Words only.
+Ask a Hundred, sharper: nine and sitting too close, as warned; Monty would have said food first and second; somebody brought a guitar, sorry everyone; a whole board with nobody else awake to see it; and points that are official because you said so. The wrong answers and Monty's sign-off were already right and stay. Words only.
+
+## Round 484: the card, funnier
+The Card, sharper: no pressure, some pressure, and a card that is fridge-worthy. TO EVERYBODY stays as it was. Also Ask a Hundred's whole-board line: nobody else is awake to see it (there's no dog in that room). Third diamond done.
