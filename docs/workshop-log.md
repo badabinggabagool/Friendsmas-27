@@ -2881,3 +2881,6 @@ Ask a Hundred, sharper: nine and sitting too close, as warned; Monty would have 
 
 ## Round 484: the card, funnier
 The Card, sharper: no pressure, some pressure, and a card that is fridge-worthy. TO EVERYBODY stays as it was. Also Ask a Hundred's whole-board line: nobody else is awake to see it (there's no dog in that room). Third diamond done.
+
+## Round 485: the paper route, funnier
+The Paper Route, sharper: dawn, snow, five houses, then school, glamour; a curtain that takes the paper, rude but fair; a dog nobody asked; the bush, the snowbank (waved like a fish) and a neighbour in her robe; and a waking street you did that to. The waiting-people thought stays. Words only.

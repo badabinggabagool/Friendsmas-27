@@ -1170,22 +1170,22 @@ picture.done: The same altarpiece, last note ringing out: director's hands down,
 # Penfield's posters: flat indigo dawn, cream houses, a red bike, gold porch lights.
 kind: Deliver the papers
 title: The Paper Route
-story: Thirteen. Dawn snow, five houses, school.
+story: Thirteen. Dawn, snow, five houses, then school. Glamour.
 ask: regis.thinks: Somebody waiting. Every house.
 keys: Shout now: throw at the light.
 throw: Throw
 gentle: Place it gently
 hit: Porch light. Kettle on.
-hit: Curtain twitches. Paper taken.
-hit: Dog approves. Door thumps.
+hit: Curtain twitches. Paper vanishes. Rude, but fair.
+hit: The dog approves. Nobody asked the dog.
 hit: Window gold. Somebody's up.
-miss: Bush. She fishes, smiling.
-miss: Snowbank. He waves: found.
-past: Past it. She waves.
+miss: Bush. She fishes it out, smiling like she's seen worse.
+miss: Snowbank. He digs it out and waves it like a fish.
+past: Past it. She waves anyway. In her robe.
 last: Last house. Light on.
 thrown: Thump. Curtain stills.
 placed: No throw. Gently, by the door.
-done: Five houses. Street awake.
+done: Five houses. Street awake. You did that.
 after: regis.thinks: Waiting people. Remember.
 # What the picture shows, for screen readers.
 picture: Poster dawn: cream houses, red bike, gold porches
