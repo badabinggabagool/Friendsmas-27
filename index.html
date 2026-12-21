@@ -336,6 +336,10 @@ input::placeholder{color:#7482b8}
 .dbg__group{margin:.3rem 0 0;font-family:var(--font-body);font-size:.85rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--frost)}
 .dbg__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));gap:0 .3rem}
 .dbg__room{min-height:2.35rem;padding:.3rem .7rem;font-family:var(--font-body);font-size:.95rem;line-height:1.15}
+.dbg__room--chore{background:#1d4a3c;box-shadow:inset 6px 0 0 0 var(--pine)}
+.dbg__room--chore:hover{background:#25604d}
+.dbg__key{display:flex;align-items:center;gap:.5rem;margin:0;font-size:.9rem;color:var(--frost)}
+.dbg__swatch{display:inline-block;width:1.6rem;height:1rem;background:#1d4a3c;box-shadow:inset 6px 0 0 0 var(--pine);flex:none}
 .dbg__room--here{background:#2e3a6e;box-shadow:-4px 0 0 0 var(--gold),4px 0 0 0 var(--gold),0 -4px 0 0 var(--gold),0 4px 0 0 var(--gold),0 9px 0 0 rgba(0,0,0,.5)}
 
 /* disabled buttons, and the companion's chip in the top bar */
@@ -2198,6 +2202,12 @@ function openRoomSelect(){
 
 /* Every room the room select can jump to. Each has an id that tests and tools use to find it,
    since its label can change in the script. "from" is the room a branch is reached from. */
+/* The rooms M asked to have marked in the room select (Dec 21, 2026): ones that played mostly as a
+   chore with a story round it, picked out to be made more fun. They show in green, with a key. */
+const CHORE_ROOMS = ['mobile', 'name', 'star', 'lawn', 'antenna', 'mixtape', 'drive', 'greenroom', 'angel', 'frost',
+  'paperroute', 'knot', 'rehearsal', 'couch', 'faucet', 'birthday', 'signing', 'hundred', 'darkroom', 'porch',
+  'coatcheck', 'wings', 'cuecards'];
+
 function debugRooms(){
   const whereIs = type => ROOMS.findIndex(t => t.type === type);   // where a room of this type is in the running order
   const portals = ROOMS.map((t, i) => t.type === 'portal' ? i : -1).filter(i => i >= 0);
@@ -2262,13 +2272,14 @@ function screenDebug(){
     <div class="arena__head"><div><p class="eyebrow">Debug</p><h2>Room select</h2></div>
       <div class="dbg__btns">${back ? `<button class="btn btn--alt" id="dbgback" type="button">${back}</button>` : ''}<button class="btn btn--alt" id="dbgoff" type="button">Turn debug off</button></div></div>
     <p class="muted dbg__intro">Pick how you arrive, then a room. Finishing a room carries on with the game from there. To come back here, use the Rooms tab at the top or the &#96; key (left of 1).</p>
+    <p class="dbg__key"><span class="dbg__swatch" aria-hidden="true"></span>Green rooms are the ${CHORE_ROOMS.length} that played like chores, being reworked to be more fun.</p>
     <div class="segs">
       ${group('Companion', 'buddy', [['', 'None'], ['cat', 'Alley cat'], ['pigeon', 'The pigeon']])}
       ${group('Bag', 'bag', [['empty', 'Empty'], ['all', 'Every item']])}
       ${group('Rooftop ended', 'joy', [['1', 'Tier 1: nice'], ['2', 'Tier 2: iffy'], ['3', 'Tier 3: mad']])}
     </div>
     ${rooms.map((g, gi) => `<h3 class="dbg__group">${g.name}</h3><div class="dbg__grid">${g.rooms.map((r, ri) =>
-      `<button class="btn btn--alt dbg__room${here(r) ? ' dbg__room--here' : ''}" type="button" data-room="${esc(r.id)}" data-g="${gi}" data-r="${ri}"${here(r) ? ' aria-current="true"' : ''}>${esc(r.label)}</button>`).join('')}</div>`).join('')}`;
+      `<button class="btn btn--alt dbg__room${CHORE_ROOMS.includes(r.id) ? ' dbg__room--chore' : ''}${here(r) ? ' dbg__room--here' : ''}" type="button" data-room="${esc(r.id)}"${CHORE_ROOMS.includes(r.id) ? ' data-chore="1"' : ''} data-g="${gi}" data-r="${ri}"${here(r) ? ' aria-current="true"' : ''}>${esc(r.label)}</button>`).join('')}</div>`).join('')}`;
   stage.querySelectorAll('.segbtn').forEach(b => { b.onclick = () => {
     DEBUG[b.dataset.key] = b.dataset.v;
     stage.querySelectorAll(`.segbtn[data-key="${b.dataset.key}"]`).forEach(o => o.setAttribute('aria-pressed', String(o === b)));

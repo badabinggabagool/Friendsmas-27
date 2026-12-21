@@ -2974,3 +2974,6 @@ Second pass on the ninth diamond: Regis wants the theme like a finale of a final
 
 ## Round 515: second pass, tenth diamond
 Second pass on the tenth diamond, light touch: the answering machine sounds relieved at the end, a pale print is still you, mostly, and the glazing is very slow, art. The seven messages and "They brought me anyway" are untouched. Second pass done on all thirty. Words only.
+
+## Round 516: the chore rooms, marked in green
+M asked to see which rooms play like chores. The room select now shows those 23 in green with a pine stripe, and a key line above the rooms says what green means: The Mobile, The Name, The Star, The Paper Route, The Lawn, The Antenna, The Countdown, The Drive Home, The Knot, The Rehearsal, The Cue Cards, The Couch, The Faucet, The Surprise, The Signing, The Hundred, The Darkroom, The Green Room, The Wings, The Coat Check, The Porch Light, Five to Midnight and The Window. The list is `CHORE_ROOMS`, just above `debugRooms()`. Labels and order are unchanged. Next rounds rework them one at a time to be more fun.
