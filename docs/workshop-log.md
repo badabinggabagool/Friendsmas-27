@@ -2908,3 +2908,6 @@ The Rehearsal, sharper: too quick is a cashier, too long and the contestant has 
 
 ## Round 493: five minutes to air, funnier
 Five Minutes to Air, two lines: you miss the bottom step, great start; and the roommate's thirty-second call now adds your fly. The cards, the urn and the fast clock were already funny and stay. Sixth diamond done. Words only.
+
+## Round 494: the couch, funnier
+The Couch, sharper: free couch, third floor, no elevator, free was a lie; knees filing a complaint; a quarter inch to spare; not toes, this time; an undefeated couch that looks smaller once it's in. Pizza on a box stays. Words only.

@@ -1829,23 +1829,23 @@ picture.done: The music box has stopped. Regis and Joy stand still in the gold l
 # quilts: a patchwork border, flat bright figures, one floral couch.
 kind: Moving day
 title: The Couch
-story: Married. First apartment. Free couch, third floor.
+story: Married. First apartment. Free couch, third floor, no elevator. Free was a lie.
 ask: regis: Pivot! Pivot!
 keys: Pivot ◀ ▶. Push Space. Couch, shout.
 left: ◀ Pivot
 right: Pivot ▶
 push: Push
-did: Stairs. Through.
+did: Stairs. Through. Your knees file a complaint.
 did: Landing. Through.
-did: Doorway. Through.
+did: Doorway. Through, with a quarter inch to spare.
 did: Corner. Through.
 thump: Thump. Paint suffers.
-thump: Thump. Nobody's toes.
-thump: Thump. Couch wins round.
+thump: Thump. Not toes. This time.
+thump: Thump. Couch wins the round. Couch is undefeated.
 up: joy: Your end up.
 down: joy: Your end down.
 help: joy: That angle. There.
-done: Couch in. Boxes everywhere.
+done: Couch in. It looks smaller now. Rude.
 after: Everybody sits. Pizza on a box.
 home: regis.thinks: First furniture. Ours.
 # What the picture shows, for screen readers.
