@@ -2872,3 +2872,6 @@ The Mobile, sharper: a one-year-old perfectionist who can't stand a crooked mobi
 
 ## Round 481: the name, funnier
 The Name, sharper: a five-year-old who knows most of the letters, a star bigger than the present, and the backwards S as his signature move. Mom's lines and the couch's shouted letters stay. Words only. Second diamond done.
+
+## Round 482: the star, funnier
+The Star, sharper: somebody's back is going, "my arms, my back, my everything", a festive sigh when it slips, and a straight star that gets you lowered before the word Perfect is done. The crooked ending stays, because nobody ever straightens it. Words only.

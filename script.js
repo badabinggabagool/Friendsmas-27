@@ -1027,17 +1027,17 @@ picture.done: A paper snowflake, opened out, every cut repeated twelve times
 # goes on, leaning by how far off it was; too far and it slips into the branches. Tuned in TREE in index.html.
 kind: Hold steady
 title: The Star
-story: You're eight. Big hands lift you up to the top of the tree. The star is yours to put on.
+story: You're eight. Big hands hoist you to the top of the tree. Somebody's back is going. The star is yours.
 left: ←
 left.name: Left
 right: →
 right.name: Right
 place: Put it on
 keys: Move with the arrows, the buttons or the mouse. Space puts it on.
-arms: "Quick, kiddo. My arms."
-miss: It slips into the branches. Somebody fishes it out. Again.
+arms: "Quick, kiddo. My arms. My back. My everything."
+miss: It slips into the branches. Somebody fishes it out, sighing festively.
 done.crooked: It's on. It leans. "Perfect," says somebody below. Nobody ever straightens it.
-done.straight: It's on, dead straight. "Perfect," says somebody below.
+done.straight: It's on, dead straight. "Perfect," says somebody below, already lowering you.
 # What the picture shows, for screen readers.
 picture: Up close to the top of a Christmas tree in a dim living room, two small hands in striped pyjama sleeves holding a gold star over the swaying tip
 picture.done: The top of a Christmas tree, lights twinkling, a gold star on the tip with a fiery comet's tail like the star in Giotto's Adoration, and the wall behind turned Giotto's deep blue, scattered with gold stars
