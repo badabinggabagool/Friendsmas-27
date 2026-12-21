@@ -2971,3 +2971,6 @@ Second pass on the eighth diamond: the exec says kid like it costs extra, a woma
 
 ## Round 514: second pass, ninth diamond
 Second pass on the ninth diamond: Regis wants the theme like a finale of a finale, the napkin kid's stamp lands on ketchup (close enough), and the couch is told nobody said counting would be fun. Words only.
+
+## Round 515: second pass, tenth diamond
+Second pass on the tenth diamond, light touch: the answering machine sounds relieved at the end, a pale print is still you, mostly, and the glazing is very slow, art. The seven messages and "They brought me anyway" are untouched. Second pass done on all thirty. Words only.

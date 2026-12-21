@@ -2388,7 +2388,7 @@ msg: "We're still saving you a seat."
 save: Save
 delete: Delete
 keys: Save or delete (S or D).
-end: "End of messages."
+end: "End of messages." The machine sounds relieved.
 # Then one of these, by how many he saved.
 saved.all: regis.thinks: Seven Saturdays. Kept every one.
 saved: regis.thinks: {n} saved. Saving them for what?
@@ -2416,7 +2416,7 @@ caption: Friendsmas. Everybody at the table. Cardboard you, your chair.
 caption: Snowball fight. One to cardboard chest. Arm taped back on.
 caption: Last year. Cardboard you. Party hat, own slice of pie.
 good: Sharp as taken.
-pale: Too soon. Ghost-faint. Still you.
+pale: Too soon. Ghost-faint. Still you, mostly.
 dark: Too long. Dark, strange, silver edges. Man Ray would've kept it. You keep it.
 done: Three prints, dripping. The bathroom smells like a crime scene.
 end: regis.thinks: They brought me anyway. Every year.
@@ -2434,7 +2434,7 @@ story: Four a.m. Prints drying. Empty kitchen table. Put four things on it.
 keys: Tap four, or 1 to 8. Tap again: undo.
 paint: Paint it
 full: Full. Something has to go. Choose wisely, Regis.
-glazing: Colour, glaze by glaze.
+glazing: Colour, glaze by glaze. Very slow. Art.
 name.trophy: Trophy
 name.coins: Gold Coins
 name.watch: Gold Watch
