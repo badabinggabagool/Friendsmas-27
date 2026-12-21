@@ -3031,3 +3031,6 @@ The Darkroom made more fun. Pull a print when it's clear and it's sharp, as befo
 
 ## Round 534: The Green Room brings him back in pieces
 The Green Room made more fun, and a little strange. Each bit of the reflection now comes back as he was when you powdered it: the first third at eight (the striped pyjamas from The Star), the next at fifteen (The Antenna's orange shirt), the rest at twenty-two (The Rehearsal's brown suit). So when he turns round to face himself he's a patchwork of his own ages ("All you, in pieces"), and once he's all there the pieces settle, a bit at a time, into tonight's purple suit and gold tie. Same rubbing, same Powder button; MAKEUP.eras holds the three ages' colours.
+
+## Round 535: The Wings light up a cast
+The Wings made more fun. The same lights puzzle, but now the dark stage isn't empty: each light, as it comes on, finds somebody standing under it waiting for a cue, from rooms he played tonight: the snowman in his sunglasses, Mrs. Osei's gnome (how), the moose, the cat from the tree, cardboard Regis from the darkroom, the giraffe from Channel 2, the desert man's canoe, the undefeated lobster. Each gets a line the first time it's lit, and with all nine on they're all there, waiting in the wings. A room he didn't play leaves a sandbag under that light instead; in debug everyone's there. S.lights unchanged.

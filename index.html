@@ -12057,7 +12057,23 @@ GAMES.hundred = (t, ui) => {
    whole row with WINGS.scramble switches flipped at random, so it can always be solved; after
    WINGS.hintAfter flips, a red-crayon note on the board names a switch that helps. S.lights keeps
    how many flips more than it needed, for the bloopers. The words are in [wings]; the picture is wingsSvg(). --- */
-const WINGS = { n: 9, scramble: 4, hintAfter: 10 };
+const WINGS = { n: 9, scramble: 4, hintAfter: 10,
+  // Who's standing on the dark stage under each light, waiting for a cue: somebody from a room he
+  // played tonight (the room's S value says so; in debug, everyone), or else a plain stage prop.
+  cast: [['snowman', () => S.rope], ['gnome', () => S.lawn], ['moose', () => S.drive != null], ['cat', () => S.star != null], null,
+    ['cardboard', () => S.darkroom != null], ['giraffe', () => S.antenna != null], ['canoe', () => S.hundred != null], ['lobster', () => S.antenna != null]] };
+const wingsWho = i => { const c = WINGS.cast[i]; return c && (S.debug || c[1]()) ? c[0] : null; };
+function wingsCameo(k, x){   // one of them, feet on the stage at y 80, in the light, Degas-pastel flat
+  if (k === 'snowman') return svgDisc(x, 76, 4, '#f3efe2') + svgDisc(x, 69.6, 3, '#f3efe2') + svgDisc(x, 65, 2.2, '#f3efe2') + svgRect(x - 2, 64.2, 4, 1, '#1b1b26') + `<polygon points="${x},65.6 ${x + 2.4},66 ${x},66.4" fill="#f08c00"/>`;
+  if (k === 'gnome') return `<path d="M${x - 3} 80 Q${x - 2.4} 72 ${x} 71.4 Q${x + 2.4} 72 ${x + 3} 80 Z" fill="#2e6f8e"/><circle cx="${x}" cy="70" r="2" fill="#f0c4a8"/><path d="M${x - 1.8} 70.6 Q${x} 75 ${x + 1.8} 70.6 Z" fill="#f3efe2"/><polygon points="${x - 2.2},69 ${x + 2.2},69 ${x},63" fill="#d0281c"/>`;
+  if (k === 'moose') return driveDeer(x, 80, .62, 'moose', 1);
+  if (k === 'cat') return starCat(x, 76, 1, 0, 0) + `<ellipse cx="${x}" cy="79" rx="4" ry="1.6" fill="#3a3530"/>`;
+  if (k === 'cardboard') return `<g opacity=".95">${svgSprite(x - 4, 62, .5, HOST, Object.assign({}, HOST_PAL, { u: '#b98a5a', U: '#a07a4a', l: '#c99a6a', h: '#7a5a3a', H: '#8a6a4a', s: '#d9b48a', S: '#c9a47a' }))}</g>`;
+  if (k === 'giraffe') return `<path d="M${x - 2} 80 L${x - 1} 68 L${x} 58 Q${x + 1} 56 ${x + 3} 57 L${x + 3} 59 L${x + 1.4} 59.6 L${x + .6} 68 L${x + 1} 80 Z" fill="#e8b84a"/>` + [[x - 1, 70], [x - .2, 64], [x - 1, 76]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r=".7" fill="#8a5a2a"/>`).join('');
+  if (k === 'canoe') return `<path d="M${x - 6} 76 Q${x} 81 ${x + 6} 76 Q${x} 78 ${x - 6} 76 Z" fill="#8a4a22"/><path d="M${x + 1} 79 L${x + 4} 70" stroke="#c99a6a" stroke-width=".8"/>`;
+  if (k === 'lobster') return `<ellipse cx="${x}" cy="77" rx="4" ry="2" fill="#d0281c"/><path d="M${x - 3.6} 76 Q${x - 6} 72 ${x - 4} 70 M${x + 3.6} 76 Q${x + 6} 72 ${x + 4} 70" fill="none" stroke="#d0281c" stroke-width="1.2" stroke-linecap="round"/>`;
+  return svgRect(x - 2.5, 74, 5, 6, '#3a3550') + svgRect(x - 2.5, 74, 5, 1, '#4a4a5e');   // a sandbag, nobody
+}
 function wingsFlip(on, i){ for (const j of [i - 1, i, i + 1]) if (j >= 0 && j < on.length) on[j] = !on[j]; }
 function wingsSolve(on){                                   // the one set of switches that lights the whole row
   for (const first of [false, true]){
@@ -12098,7 +12114,7 @@ function wingsSvg(on, note, done){
   s += svgRect(32, 5, 124, 2, '#2a2a3a');
   on.forEach((v, i) => {
     const x = 36 + i * 13.5;
-    if (v) s += `<polygon points="${x + 1},13 ${x + 5},13 ${x + 12},80 ${x - 6},80" fill="rgba(255,209,102,.12)"/>` + wingsPastel(i, x);
+    if (v) s += `<polygon points="${x + 1},13 ${x + 5},13 ${x + 12},80 ${x - 6},80" fill="rgba(255,209,102,.12)"/>` + wingsPastel(i, x) + (WINGS.cast[i] ? wingsCameo(wingsWho(i), x + 3) : '');
     s += svgRect(x + 2, 7, 2, 2, '#2a2a3a') + svgRect(x, 9, 6, 4, '#1b1b26') + svgRect(x + 1, 12, 4, 1, v ? '#ffd166' : '#3a3550');
   });
   s += svgRect(30, 80, 130, 20, '#1c1628') + svgRect(30, 80, 130, 1, '#2e2640');
@@ -12167,6 +12183,7 @@ GAMES.lights = (t, ui) => {
   for (let i = order.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
   order.slice(0, WINGS.scramble).forEach(i => wingsFlip(on, i));
   let flips = 0, best = wingsSolve(on).length, note = false, done = false;
+  const seen = new Set(on.map((v, i) => v && wingsWho(i) ? i : -1).filter(i => i >= 0));
   const snd = lightsSound();                         // the press that brought you here starts it
   if (snd) cleanup = () => snd.close();
   const spots = () => done ? [] : on.map((v, i) => ({ id: 'l' + i, label: 'Light ' + (i + 1), l: +((34 + i * 13.5) / 1.6).toFixed(2), t: 4, w: 6.25, h: 40 }));   // each light in the rig flips its own switch
@@ -12181,18 +12198,22 @@ GAMES.lights = (t, ui) => {
     if (done) return;
     flips++; wingsFlip(on, i);
     const lit = on.filter(Boolean).length;
+    const met = [i - 1, i, i + 1].filter(j => j >= 0 && j < on.length && on[j] && wingsWho(j) && !seen.has(j));   // somebody, newly in the light
+    met.forEach(j => seen.add(j));
     if (snd) snd.flip([i - 1, i, i + 1].filter(j => j >= 0 && j < on.length).map(j => [j, on[j]]), lit, on.length);
     if (lit === on.length){
       done = true; onKey = null; S.lights = flips - best; draw();   // S.lights: how many flips more than it needed
       if (snd) snd.done();
       const keep = cleanup; cleanup = null;           // the hush and the drum roll carry on under Continue
       ui.finish(words('wings.done') + (flips <= best ? ' ' + words('wings.clean') : ''));
+      if (WINGS.cast.some((c, j) => wingsWho(j))) sayMore($('#dialog'), words('wings.cast'));
       cleanup = keep;
       return;
     }
     if (flips >= WINGS.hintAfter) note = true;
     draw();
     ui.say(flips === 1 ? words('wings.first') : plural('wings.lit', lit));
+    if (met.length) sayMore($('#dialog'), words('wings.cameo.' + wingsWho(met[met.length - 1])));
     if (note) sayMore($('#dialog'), words('wings.hint', { n: wingsSolve(on)[0] + 1 }));
     board();
     focus($(`#controls [data-i="${i}"]`));

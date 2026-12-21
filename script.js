@@ -2852,6 +2852,17 @@ first: Neighbours flip too. Whoever wired this was in a hurry.
 lit: {n} on. Nine needed.
 lit.one: One on. Nine needed.
 hint: Note on board, red crayon: TRY {n}.
+# On the dark stage, under the lights, whoever he met tonight stands waiting for a cue. Each one's line
+# plays the first time a light finds them.
+cameo.snowman: In the light: the snowman. Still in sunglasses. Still on the list.
+cameo.gnome: In the light: Mrs. Osei's gnome. How. HOW.
+cameo.moose: In the light: the moose. Nowhere to be, still.
+cameo.cat: In the light: the cat from the tree, eyeing the stage lights.
+cameo.cardboard: In the light: cardboard you. Somebody brought it.
+cameo.giraffe: In the light: the giraffe from Channel 2, eating, slowly.
+cameo.canoe: In the light: a canoe. From the desert man, with a note: THANKS.
+cameo.lobster: In the light: the lobster. Undefeated.
+cast: And there they all are, waiting in the wings for their cue.
 done: The last light comes on. Last Friendsmas the lights went out on you. This time you turned them on.
 clean: You didn't waste a single flip.
 picture: Degas pastel wings: Regis, red curtain, old lighting board; nine stage lights over empty podium, {n} on, beams of apricot and rose chalk
