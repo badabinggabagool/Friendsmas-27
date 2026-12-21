@@ -921,8 +921,9 @@ wire: Wire {n}
 keys: 1 or 2: wire. Arrows slide the knot. Or drag. You're one, you'll figure it out.
 level.1: The top wire hangs level. Your first win.
 level.2: The little wire hangs level. You drool, proudly.
+sock: Level! Then Dad's laundry lands a sock on the moon. Everything tips again.
 hint: Heavy things want the knot closer. Like uncles.
-done: Level. It turns, slow. From the doorway: "Look at him. Balancing everything already."
+done: Level. It turns, slow, and flings the sock at the doorway. Dad, laughing: "Balancing everything already."
 # What the picture shows, for screen readers: crooked, then level and turning.
 picture: Over a crib, a crooked black-wire mobile: red disc, yellow paddle, blue moon, shadows on the wall, two small hands reaching up
 picture.done: The same mobile, hanging level and slowly turning, its shadow turning with it on the wall

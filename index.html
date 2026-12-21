@@ -6668,9 +6668,9 @@ GAMES.cubist = (t, ui) => {
    arrows slide its knot, or drag a knot). A wire tilts by how far its knot is from its balance point
    (MOBILE.w: the weights), swinging and settling. With both level it turns, slow. S.mobile is how many
    nudges it took. window.mobileDebug for the checks. --- */
-const MOBILE = { w: { red: 2, paddle: 3, moon: 1 }, top: [78, 10], len: [88, 50], drop: [18, 13], tol: .035, step: .02, start: [.46, .5], idle: 30,
+const MOBILE = { w: { red: 2, paddle: 3, moon: 1 }, sock: 2, top: [78, 10], len: [88, 50], drop: [18, 13], tol: .035, step: .02, start: [.46, .5], idle: 30,
   ink: { wall: '#f1ede3', shadow: '#cfc9bb', wire: '#141414', red: '#d0281c', yellow: '#f0bc22', blue: '#1d48a6', black: '#141414' } };
-const mobileBal = () => { const W = MOBILE.w, r = W.paddle + W.moon; return [r / (W.red + r), W.moon / (W.paddle + W.moon)]; };   // where each knot balances its wire
+const mobileBal = (extra = 0) => { const W = MOBILE.w, m = W.moon + extra, r = W.paddle + m; return [r / (W.red + r), m / (W.paddle + m)]; };   // where each knot balances its wire; extra is the sock on the moon
 function mobileBack(){
   const I = MOBILE.ink;
   let s = `<rect width="160" height="100" fill="${I.wall}"/><rect y="0" width="160" height="3" fill="#e2dccd"/>`;
@@ -6702,6 +6702,12 @@ function mobileArt(st, shadow){
   const w = Math.max(.15, Math.abs(turn));
   s += `<line x1="${l2[0].toFixed(2)}" y1="${l2[1].toFixed(2)}" x2="${l2[0].toFixed(2)}" y2="${(l2[1] + 6).toFixed(2)}" stroke="${ink(I.wire)}" stroke-width=".4"/><path d="M${l2[0].toFixed(2)},${(l2[1] + 6).toFixed(2)} q${(12 * w).toFixed(2)},2 ${(9 * w).toFixed(2)},15 q${(-8 * w).toFixed(2)},4 ${(-13 * w).toFixed(2)},-5 q${(-1 * w).toFixed(2)},-8 ${(4 * w).toFixed(2)},-10 Z" fill="${ink(I.yellow)}"/>`;
   s += `<line x1="${r2[0].toFixed(2)}" y1="${r2[1].toFixed(2)}" x2="${r2[0].toFixed(2)}" y2="${(r2[1] + 5).toFixed(2)}" stroke="${ink(I.wire)}" stroke-width=".4"/><path d="M${(r2[0] + 2 * w).toFixed(2)},${(r2[1] + 5).toFixed(2)} a${(5.5 * w).toFixed(2)},5.5 0 1,0 0,11 a${(7 * w).toFixed(2)},7 0 0,1 0,-11 Z" fill="${ink(I.blue)}"/>`;
+  // the sock Dad's laundry dropped on the moon, then flung off as it turns
+  if (st.sock){
+    const [fx, fy, fr] = st.fly || [0, 0, 0], x = r2[0] + 1 + fx, y = r2[1] + 15 + fy;
+    s += `<g transform="rotate(${(fr * 57).toFixed(1)} ${x.toFixed(2)} ${y.toFixed(2)})"><path d="M${(x - 1.6).toFixed(2)},${y.toFixed(2)} l0,7 q0,3 3,3 l4,0 q1.6,0 1.6,-1.6 q0,-1.6 -1.6,-1.6 l-2.2,0 l0,-6.8 Z" fill="${ink('#f3efe2')}" stroke="${ink('#141414')}" stroke-width=".35"/>`
+      + (shadow ? '' : `<path d="M${(x - 1.6).toFixed(2)},${(y + 1.2).toFixed(2)} h3.2 M${(x - 1.6).toFixed(2)},${(y + 3).toFixed(2)} h3.2" stroke="${I.red}" stroke-width=".8"/>`) + '</g>';
+  }
   // the knots, the bits you move: the picked one ringed
   if (!shadow) [k1, k2].forEach(([x, y], i) => { s += `<circle class="mobknot" data-wire="${i}" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${st.sel === i && !st.done ? 2 : 1.2}" fill="${I.black}" stroke="${st.sel === i && !st.done ? I.red : 'none'}" stroke-width=".6"/>`; });
   return s;
@@ -6720,13 +6726,15 @@ function mobileSound(){   // a music box, a note for each nudge, and the whole t
   let i = 0;
   return {
     nudge: () => tine(tune[i++ % tune.length], ac.currentTime + .01, .04),
+    plop: () => { const t = ac.currentTime + .02; tine(60, t, .07); tine(59, t + .12, .05); },   // the sock lands: two low notes, a little sour
     level: () => { const t = ac.currentTime + .1; tune.forEach((m, k) => tine(m, t + k * .36)); [65, 72, 69].forEach((m, k) => tine(m - 12, t + k * 1.44, .05)); },
     close: () => { try { ac.close(); } catch (e) {} }
   };
 }
 GAMES.balance = (t, ui) => {
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, bal = mobileBal();
-  const st = { p: MOBILE.start.slice(), a: [0, 0], v: [0, 0], sel: 0, spin: 0, done: false, nudges: 0, idle: 0, hinted: false, said: [false, false] };
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let bal = mobileBal();
+  const st = { p: MOBILE.start.slice(), a: [0, 0], v: [0, 0], sel: 0, spin: 0, done: false, nudges: 0, idle: 0, hinted: false, said: [false, false], sock: 0, fly: null };
   let snd = null, last = 0;
   ui.scene(`<div class="roombox"><div class="roomwrap">${mobileSvg(false)}</div></div>`);
   const target = i => Math.max(-.3, Math.min(.3, (bal[i] - st.p[i]) * 2.4));   // the tilt each wire settles to: the further its knot from balance, the more it leans
@@ -6738,8 +6746,9 @@ GAMES.balance = (t, ui) => {
     if (snd) snd.level();
     const keep = cleanup; cleanup = null; ui.finish(words('mobile.done')); cleanup = keep;
     $('.mobilepic').setAttribute('aria-label', words('mobile.picture.done'));
-    if (!still){ const spin = now => { st.spin = now / 2600; st.a = st.a.map(a => a * .96); draw(); raf = requestAnimationFrame(spin); }; raf = requestAnimationFrame(spin); }   // it turns, slow, under the Continue button
-    else { st.a = [0, 0]; draw(); }
+    let t0 = 0;
+    if (!still){ const spin = now => { st.spin = now / 2600; st.a = st.a.map(a => a * .96); t0 = t0 || now; const k = Math.min(1, (now - t0) / 900); st.fly = [k * 70, k * k * 60 - k * 22, k * 6]; draw(); raf = requestAnimationFrame(spin); }; raf = requestAnimationFrame(spin); }   // it turns, slow, under the Continue button, and flings the sock off toward the doorway
+    else { st.a = [0, 0]; st.sock = 0; draw(); }
   };
   const nudge = (i, d) => {
     if (st.done) return;
@@ -6747,7 +6756,11 @@ GAMES.balance = (t, ui) => {
     st.sel = i; st.p[i] = Math.max(.08, Math.min(.92, st.p[i] + d)); st.nudges++; st.idle = 0;
     if (snd) snd.nudge();
     if (Math.abs(st.p[i] - bal[i]) < MOBILE.tol && !st.said[i]){ st.said[i] = true; ui.say(i ? words('mobile.level.2') : words('mobile.level.1')); }
-    if (level()) finish();
+    if (!level()) return;
+    if (st.sock) return finish();
+    st.sock = 1; bal = mobileBal(MOBILE.sock); st.said = [false, false];   // level, and then a sock lands on the moon: everything tips again
+    if (snd) snd.plop();
+    ui.say(words('mobile.sock'));
   };
   const frame = now => {
     const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
@@ -6773,7 +6786,7 @@ GAMES.balance = (t, ui) => {
     else if (e.key === 'ArrowRight'){ e.preventDefault(); nudge(st.sel, MOBILE.step); }
   };
   cleanup = () => { if (snd) snd.close(); };
-  window.mobileDebug = { get state(){ return { p: st.p.slice(), bal, done: st.done }; }, nudge, solve: () => [0, 1].forEach(i => { if (!st.done) nudge(i, bal[i] - st.p[i]); }) };
+  window.mobileDebug = { get state(){ return { p: st.p.slice(), bal, done: st.done, sock: st.sock }; }, nudge, solve: () => { for (let k = 0; k < 3 && !st.done; k++) [0, 1].forEach(i => { if (!st.done) nudge(i, bal[i] - st.p[i]); }); } };   // solve levels it, sock and all
   draw();
   raf = requestAnimationFrame(frame);
   ui.say(t.story);

@@ -2977,3 +2977,6 @@ Second pass on the tenth diamond, light touch: the answering machine sounds reli
 
 ## Round 516: the chore rooms, marked in green
 M asked to see which rooms play like chores. The room select now shows those 23 in green with a pine stripe, and a key line above the rooms says what green means: The Mobile, The Name, The Star, The Paper Route, The Lawn, The Antenna, The Countdown, The Drive Home, The Knot, The Rehearsal, The Cue Cards, The Couch, The Faucet, The Surprise, The Signing, The Hundred, The Darkroom, The Green Room, The Wings, The Coat Check, The Porch Light, Five to Midnight and The Window. The list is `CHORE_ROOMS`, just above `debugRooms()`. Labels and order are unchanged. Next rounds rework them one at a time to be more fun.
+
+## Round 517: The Mobile, now with a sock
+First chore room made more fun. Level the mobile and, just as it hangs right, Dad's laundry drops a sock on the moon (MOBILE.sock adds weight), so both wires tip and you level it again. Once it's level it turns and flings the sock at the doorway, where Dad laughs. Two low sour notes when the sock lands. mobileDebug.solve() now levels it sock and all; S.mobile still counts every nudge.

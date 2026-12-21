@@ -406,7 +406,7 @@ const PLAYERS = {
     await p.click('#cubeshow');
     await p.waitForSelector('#next', { timeout: 3000 });
   },
-  async balance(g){                                // The Mobile: slide both knots to their balance points
+  async balance(g){                                // The Mobile: slide both knots to their balance points, then again once the sock lands
     const p = g.page;
     await p.evaluate(() => window.mobileDebug.solve());
     await p.waitForSelector('#next', { timeout: 3000 });
