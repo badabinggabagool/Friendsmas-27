@@ -938,7 +938,7 @@ picture.done: The same mobile, hanging level and slowly turning, its shadow turn
 # tie yet; he is five. Tuned in NAME in index.html.
 kind: Trace your name
 title: The Name
-story: Five. Christmas Eve. Dad's present, tag blank.
+story: Five. Christmas Eve. Dad's present needs a tag. You know most of the letters.
 ask: mom: From...? Couch, spell it with him.
 keys: Trace the dots. Drag, or arrows.
 help: mom: Gold dot first. Slow.
@@ -950,9 +950,9 @@ letter: S!
 vote: mom: Star, or heart?
 star: ☆ Star
 heart: ♥ Heart
-done.star: Star. Biggest thing on the tag.
+done.star: Star. Bigger than the present.
 done.heart: Heart. Bigger than the name.
-done: REGIS. Backwards S and all.
+done: REGIS. Backwards S. Signature move.
 after: mom: Dad'll keep that tag forever.
 # What the picture shows, for screen readers.
 picture: Twombly loops, gift tag, dotted REGIS, red crayon

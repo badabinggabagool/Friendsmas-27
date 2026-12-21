@@ -2869,3 +2869,6 @@ Commercial Break, sharper: even here, ads; a TV that clicks off pleased with its
 
 ## Round 480: the mobile, funnier
 The Mobile, sharper: a one-year-old perfectionist who can't stand a crooked mobile, a first win, proud drool, and heavy things that want the knot closer, like uncles. The doorway line stays as it was, because it lands. Words only.
+
+## Round 481: the name, funnier
+The Name, sharper: a five-year-old who knows most of the letters, a star bigger than the present, and the backwards S as his signature move. Mom's lines and the couch's shouted letters stay. Words only. Second diamond done.
