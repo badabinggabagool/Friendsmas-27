@@ -1203,24 +1203,24 @@ picture.done: Five porch lights, dawn
 # dotted sprinkler arcs, one red mower. No gold tie yet; he is fourteen.
 kind: Mow the stripes
 title: The Lawn
-story: Fourteen. July. Mrs. Osei's lawn, first money.
+story: Fourteen. July. Mrs. Osei's lawn. First job, first tan line.
 ask: regis.thinks: Straight stripes. Like television.
 keys: Couch shouts up, down. Steer round things.
 up: Up
 down: Down
 mow: Mow this stripe
 lane: One stripe. Straight-ish.
-lane: Two stripes. Sun climbing.
+lane: Two stripes. Sun climbing. Shirt clinging.
 lane: Three. Lemonade on porch.
 lane: Four. Nearly a lawn.
 hit: Sprinkler. Cold. Awake now.
-hit: Flowerpot. Petals everywhere. Sorry.
-hit: Gnome down. He forgives.
+hit: Flowerpot. Petals everywhere. You'll hear about this.
+hit: Gnome down. He forgives. Barely.
 help: Gold line. Follow it.
 pay: osei: Lemonade first. Then money.
 boombox: Buy the boombox
 save: Save it
-bought: Used boombox. Radio, loud.
+bought: Used boombox. Radio loud. Neighbours informed.
 saved: Envelope, drawer. For something.
 done: Five stripes. Whole street smells green.
 after: regis.thinks: Money, then lemonade. Order matters.

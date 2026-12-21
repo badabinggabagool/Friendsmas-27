@@ -2884,3 +2884,6 @@ The Card, sharper: no pressure, some pressure, and a card that is fridge-worthy.
 
 ## Round 485: the paper route, funnier
 The Paper Route, sharper: dawn, snow, five houses, then school, glamour; a curtain that takes the paper, rude but fair; a dog nobody asked; the bush, the snowbank (waved like a fish) and a neighbour in her robe; and a waking street you did that to. The waiting-people thought stays. Words only.
+
+## Round 486: the lawn, funnier
+The Lawn, sharper: first job, first tan line; shirt clinging; a flowerpot you'll hear about; a gnome who forgives, barely; and a boombox the neighbours are informed of. Lemonade first, then money, stays. Words only.
