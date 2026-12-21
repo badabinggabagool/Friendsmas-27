@@ -11351,7 +11351,10 @@ GAMES.coatcheck = (t, ui) => {
   const pick = id => {
     if (st.done || st.i >= COAT_TICKETS.length) return;
     hear();
-    if (id !== COAT_TICKETS[st.i]){ st.misses++; if (snd) snd.clink(); ui.say(words('coatcheck.wrong')); sayMore($('#dialog'), tickets[COAT_TICKETS[st.i]]); return; }
+    if (id !== COAT_TICKETS[st.i]){   // the wrong coat: a head-shake, but its pocket gives something away
+      if (id === 'purple') st.joke = true; else st.misses++;
+      if (snd) snd.clink();
+      ui.say(words('coatcheck.wrong.' + id)); sayMore($('#dialog'), tickets[COAT_TICKETS[st.i]]); return; }
     st.gone.push(id); st.i++;
     if (snd) snd.clink();
     draw(); ui.say(pockets[id]);
@@ -11369,7 +11372,7 @@ GAMES.coatcheck = (t, ui) => {
     if (snd) snd.bell();
     draw();
     const keep = cleanup; cleanup = null; ui.finish(words('coatcheck.done')); cleanup = keep;
-    sayMore($('#dialog'), words('coatcheck.after'));
+    sayMore($('#dialog'), st.joke ? words('coatcheck.after.joke') : words('coatcheck.after'));
   };
   window.coatcheckDebug = { pick, take, get state(){ return Object.assign({}, st, { gone: st.gone.slice() }); } };
   draw();

@@ -2883,7 +2883,11 @@ coat.red: Red coat
 coat.green: Green coat
 coat.mustard: Mustard coat
 coat.purple: Purple coat
-wrong: Not theirs. A kind head-shake.
+# Hand over the wrong coat and they shake their head, but its pocket gives something away.
+wrong.mustard: Not theirs. Out of the pocket falls a bus transfer. 1998. Huh.
+wrong.red: Not theirs. A red scarf is trying to escape the pocket. Huh.
+wrong.green: Not theirs. Mittens swing out of the sleeves, on a string. Huh.
+wrong.purple: That one's yours. In its pocket: last year's cracker joke. The punchline's torn off.
 pocket.mustard: "1998," he says. "Good year."
 pocket.red: "Same show, twice," she says. "Best seats."
 pocket.green: He puts the mittens on. No shame.
@@ -2891,6 +2895,7 @@ last: One left. Purple. Last year's ticket.
 take: Take your coat
 done: regis: Mine's been here a year.
 after: You put it on. Still fits.
+after.joke: You put it on. Still fits. Still no punchline. Maybe there isn't one.
 # What the picture shows, for screen readers.
 picture: Hopper lobby: teal walls, a brass rail of coats, Regis at the counter
 picture.done: The rail empty. Regis in his purple coat.

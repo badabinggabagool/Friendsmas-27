@@ -120,7 +120,14 @@ async function checkScript(browser){
     SURVEY.board.forEach(([k]) => used.add('survey.answer.' + k).add('survey.found.' + k)); SURVEY.decoys.forEach(k => used.add('survey.answer.' + k).add('survey.wrong.' + k)); ['clear', 'out', 'picture', 'picture.done'].forEach(k => used.add('survey.' + k));   // Ask a Hundred
     CUE.cards.forEach((k, i) => { used.add('cuecards.card.' + k).add('cuecards.read.' + k); if (i) used.add('cuecards.early.' + k); }); ['mixed', 'mixed.one', 'picture', 'picture.done'].forEach(k => used.add('cuecards.' + k)); CUE.hots.forEach(h => used.add('cuecards.at.' + h.id)); SURVEY.hots.forEach(h => used.add('survey.at.' + h.id)); used.add('survey.at.knobs.again').add('survey.at.knobs.done'); used.add('vault.drawing.kid'); BLIZZ.hots.forEach(h => used.add('blizzard.at.' + h.id)); BLIZZ.lines.forEach(k => ['line', 'word', 'fake', 'good', 'oops'].forEach(w => used.add(`blizzard.${w}.${k}`))); ['mixed', 'mixed.one', 'picture', 'picture.done'].forEach(k => used.add('blizzard.' + k)); ['lit.one', 'picture', 'picture.done'].forEach(k => used.add('wings.' + k));   // Five Minutes to Air          // The Warm-Up, by the sign you held up
     ['poem', 'money', 'other'].forEach(k => used.add('speech.after.' + k)); ['all', 'none'].forEach(k => used.add('machine.saved.' + k)); ['good', 'pale', 'dark'].forEach(k => used.add('darkroom.' + k)); used.add('machine.saved').add('machine.saved.one'); ['speech', 'poem', 'saved'].forEach(k => used.add('ending.at.chair.' + k)); ['joy', 'joy.phoned', 'joy.dance', 'joy.mitten', 'pie.coin'].forEach(k => used.add('ending.at.' + k));   // The Speech, by what he kept
-    ['read', 'learn'].forEach(k => used.add('pilot.signs.' + k));                                         // The Pilot, after The Warm-Up
+    ['read', 'learn'].forEach(k => used.add('pilot.signs.' + k));
+    // the chore rooms made more fun (Dec 21, 2026): lines they find by a pattern
+    ANT.chans.forEach(c => used.add('antenna.chan.' + c.k)); ['one', 'many'].forEach(k => used.add('antenna.found.' + k));
+    DRIVE.deer.forEach(d => d && ['stop', 'pass'].forEach(k => used.add('drive.' + d.kind + '.' + k)));
+    ['over', 'under', 'up', 'down'].forEach(k => used.add('knot.bow.' + k));
+    CUE.strays.forEach(k => used.add('cuecards.card.' + k).add('cuecards.stray.' + k));
+    WINGS.cast.forEach(c => c && used.add('wings.cameo.' + c[0]));
+    COATS.forEach(c => used.add('coatcheck.wrong.' + c.id));                                         // The Pilot, after The Warm-Up
     MATCH.prizes.forEach(id => ['', 'name.'].forEach(k => used.add('bigboard.' + k + id)));             // the Big Board's prizes
     ['cat', 'pigeon', 'boy'].forEach(w => { ['fall.', 'picture.', 'saved.'].forEach(k => used.add('ledge.' + k + w)); used.add('credits.stunts.' + w); });   // Both Hands, by who fell
     // the dating sim's talk: every section the rooftop's tree reaches, its three endings, and the park's three openings
