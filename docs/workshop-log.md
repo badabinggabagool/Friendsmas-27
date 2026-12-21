@@ -2905,3 +2905,6 @@ The Knot, two lines: a gold tie for your show, and you don't have a show; and a 
 
 ## Round 492: the rehearsal, funnier
 The Rehearsal, sharper: too quick is a cashier, too long and the contestant has gone home and remarried, and good enough you'll fix live, probably. The mirror's "Yes" and the thirty years stay. Words only.
+
+## Round 493: five minutes to air, funnier
+Five Minutes to Air, two lines: you miss the bottom step, great start; and the roommate's thirty-second call now adds your fly. The cards, the urn and the fast clock were already funny and stay. Sixth diamond done. Words only.

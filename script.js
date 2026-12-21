@@ -1647,7 +1647,7 @@ picture.done: Same bathroom. Gilt mirror: young man, smiling.
 # The order is in CUE in index.html; the picture is drawn by cueSvg().
 kind: Put them in order
 title: Five Minutes to Air
-story: Next night, five minutes to air: your opening, six cards. Bottom step: missed. Cards everywhere.
+story: Next night, five minutes to air: your opening, six cards. You miss the bottom step. Cards everywhere. Great start.
 start: Pick them up
 # The fall, as a painting over the room until you start: its label, in the corner.
 painting: Cue Cards Descending a Staircase
@@ -1687,7 +1687,7 @@ done: Six cards, in order, in hand.
 clean: None out of order. Hands shaking anyway.
 mixed: {n} out of order, to folding chairs. They won't tell.
 mixed.one: One out of order, to folding chairs. They won't tell.
-call: Roommate, over the rail: "Thirty seconds! Tie's crooked."
+call: Roommate, over the rail: "Thirty seconds! Tie's crooked! Also your fly!"
 # What the picture shows, for screen readers. The picture is cueSvg(), after Jacob Lawrence;
 # the fall over it is Duchamp's.
 picture: Jacob Lawrence panel: basement stairs, folding chairs, coffee urn, clock, six cards, young host
