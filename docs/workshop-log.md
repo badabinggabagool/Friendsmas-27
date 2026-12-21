@@ -2911,3 +2911,6 @@ Five Minutes to Air, two lines: you miss the bottom step, great start; and the r
 
 ## Round 494: the couch, funnier
 The Couch, sharper: free couch, third floor, no elevator, free was a lie; knees filing a complaint; a quarter inch to spare; not toes, this time; an undefeated couch that looks smaller once it's in. Pizza on a box stays. Words only.
+
+## Round 495: the faucet, funnier
+The Faucet, sharper: the pipes approve, Joy's "No. Still dripping. Still married, though.", and a drip that's mocking you now. The two mugs and no audience needed stay. Words only.

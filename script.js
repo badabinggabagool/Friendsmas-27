@@ -1872,14 +1872,14 @@ call: joy: Wrench. Last turn.
 tool.wrench: Wrench
 tool.rag: Rag
 tool.mug: Mug
-did: Lower note.
+did: Lower note. The pipes approve.
 did: Dry hands.
 did: Drip hesitates.
 did: In the mug. Music.
 did: Almost quiet.
-wrong: joy: No. Still dripping.
+wrong: joy: No. Still dripping. Still married, though.
 wrong: joy: Bold. Wrong tool.
-late: Drip lands. Again.
+late: Drip lands. It's mocking you now.
 done: One last drip. Pot sings, soft.
 after: Two mugs. Kettle on.
 home: regis.thinks: Home. No audience needed.
