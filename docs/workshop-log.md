@@ -2896,3 +2896,6 @@ The Last Song, sharper: paid in pizza, mostly crusts; circling chaperones; an un
 
 ## Round 489: the drive home, funnier
 The Drive Home, two lines: Dad's mirrors, Dad's rules; and a snowbank you blame on the car. The rest is quiet on purpose and stays, ending on nobody clapping. Words only.
+
+## Round 490: the warm-up, funnier
+The Warm-Up was already the funniest middle in this stretch, so two lines only: a right Quiet sign gets somebody's stomach, then silence; and the laugh lands like a wave on a pier, as a sentence. Fifth diamond done. Words only.

@@ -1547,9 +1547,9 @@ cue: applause
 line: monty: That's time. Drive safe, be kind to somebody.
 cue: applause
 right.applause: Roar, right on cue.
-right.laugh: Laughter, all at once. Wave on a pier.
+right.laugh: Laughter, all at once, like a wave on a pier.
 right.aww: Four hundred: "aww." One very large grandmother.
-right.quiet: Still. Lights hum.
+right.quiet: Still. Somebody's stomach. Then still.
 wrong.applause: Clapping. Monty's smile stays. Eyes find you.
 wrong.laugh: Laughter. Nothing funny. Monty waits it out.
 wrong.aww: "Aww." Why? Monty doesn't know either.
