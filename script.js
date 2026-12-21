@@ -1268,11 +1268,17 @@ react: Dad claps. Mom shushes.
 react: Both lean in. Nobody breathes on the rabbit ears.
 static.left: mom: Left. No—
 static.right: mom: Right. Your other—
+# Tilted far enough, the ears catch other channels. Each one's line plays the first time you hold on it.
+chan.wrestle: Channel 4: two men in capes, furious. Dad leans in. Mom does not.
+chan.cook: Channel 9: a chef yelling at a lobster. The lobster is winning.
+chan.nature: Channel 2: a giraffe, eating, slowly. Everyone, briefly, at peace.
 help: mom: There. Hold that.
 break: Commercial. Mom pats the couch. Your arms are dead.
 sit: Sit down
 done: Static. Nobody minds.
 after: regis.thinks: Seat was there all along.
+found.one: regis.thinks: Seat was there all along. And a whole other channel.
+found.many: regis.thinks: Seat was there all along. And {n} other channels. Nobody believes you.
 # What the picture shows, for screen readers.
 picture: Riley static. Couch. Boy, antenna.
 picture.done: Couch, static TV, Regis seated

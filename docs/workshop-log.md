@@ -2992,3 +2992,6 @@ The Paper Route made more fun. A throw dead on the porch light (within PAPER.per
 
 ## Round 521: The Lawn's sprinkler sweeps and the gnome walks
 The Lawn made more fun. The sprinkler now wanders up and down its stripe, so you time your way past it instead of just steering round. And the last stripe, which used to be empty, has the gnome in it: he's left his own stripe, and as the mower comes he shuffles toward wherever you are (slowly; nobody sees him move). Swerve late and he looks disappointed; hit him and he followed you here. Hits still only cost a pause. S.lawn unchanged; the check's lawn player now swerves on the last stripe.
+
+## Round 522: The Antenna finds other channels
+The Antenna made more fun. Tilt the rabbit ears far enough off Monty and the snow sometimes clears into another channel nobody asked for, each a flat bright little picture on the TV: Channel 4's wrestlers in capes (Dad leans in), Channel 9's chef losing to a lobster, Channel 2's giraffe eating very slowly. Each says its line the first time you hold on it, and a channel stops the groan clock while everyone watches. Sitting down, Regis thinks about the channels he found; nobody believes him. S.antenna unchanged; S.antennaFound counts the channels (not used elsewhere yet).
