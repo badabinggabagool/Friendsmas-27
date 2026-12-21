@@ -290,7 +290,7 @@ story: Three snowmen, one fort. "Game show host? Play one for once." Candy-cane 
 soaked: Middle snowman points at your wet trousers. "He fell in the pond!" One laughs his nose off.
 first: Knock all three snowmen down.
 again: Next fruitcake.
-keys: Drag back and let go, or aim with up/down and hold Space.
+keys: Drag back and let go, or aim with up/down and hold Space. Physics is on your side. Mostly.
 touch: Drag back on the picture and let go.
 fire: Fling
 # After a shot, while there are fruitcakes left.
@@ -323,7 +323,7 @@ key.up: Key raised. Tap where to use it.
 key.down: Key away.
 # The key, held up and tapped on something that isn't the door. "goose" is while it's still asleep,
 # "goose.awake" once it has bitten you.
-key.on.window: Your reflection tries his key on you.
+key.on.window: Your reflection tries his key on you. Bold.
 key.on.plate: No fit for your own name. Ominous.
 key.on.crate: It's a crate, Regis. It isn't locked. It's a crate.
 key.on.rug: Back under the rug. Then out again. Habit.
@@ -335,7 +335,7 @@ window: Gold tie. Perfect hair. This shed doesn't deserve you.
 peek: Small face, red coat, behind your reflection. Blink. Moon.
 crate: Jingle bell, faded ribbon. It wants to come. Into the bag.
 crate.again: Packing straw. Riveting.
-rug: Brass key. Under the rug, where you always kept it.
+rug: Brass key. Under the rug, where you always kept it. Security.
 rug.again: Only dust. Vintage dust.
 goose: HONK! The guard goose bites. Union rules.
 goose.again: It lets this one slide. It wrote your name down, though.

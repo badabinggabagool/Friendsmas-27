@@ -2944,3 +2944,6 @@ The Darkroom, one line: three prints dripping, and the bathroom smells like a cr
 
 ## Round 505: still life, funnier
 Still Life, two lines: the photograph always has one friend mid-blink, and a full table says something has to go, choose wisely. The hollow trophy and the tradition lemon stay. Tenth diamond done: all thirty middles have had a pass. Words only.
+
+## Round 506: second pass, first diamond
+Second pass on the first diamond's middles, lines the first pass left alone: in the shed, your reflection trying his key on you is bold, and a key under the rug is security; at the snow fort, physics is on your side, mostly. The pond needed nothing more. Words only.
