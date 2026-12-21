@@ -1998,7 +1998,7 @@ ask: He's waiting. What do you say?
 say: Any night but that one?
 say: Double it.
 say: Where do I sign?
-reply: "It's live, kid. That night is the show."
+reply: "It's live, kid. That night is the show." He says kid like it costs extra.
 reply: "Done." He doesn't blink. You check that he can.
 reply: He smiles. The pen was already out.
 next: Next panel
@@ -2026,7 +2026,7 @@ close: Close it
 down: Down
 in: In you come
 stop: Ding. Tuba, hurrying. Man attached.
-stop: Ding. Enormous poinsettia. Woman behind.
+stop: Ding. Enormous poinsettia. A woman, somewhere behind it.
 stop: Ding. Three-tier cake. No hands.
 stop: Ding. Floor manager, cards flying.
 held: Tuba over your head. Your hair is in B-flat now.
@@ -2062,7 +2062,7 @@ fill: regis: Don't touch that dial!
 fill: regis: Folks, folks, folks.
 fill: regis: Isn't this something?
 fill: regis: Happy holidays, everybody!
-card: Floor manager. Card: BREATHE.
+card: Floor manager. Card: BREATHE. Underlined twice.
 stage: A cough. Then a braver cough.
 stage: Snow on the roof.
 stage: Front row: a kid waves.

@@ -2965,3 +2965,6 @@ Second pass on the sixth diamond: Joy's "Your turn. No pressure. It's only your 
 
 ## Round 512: second pass, seventh diamond
 Second pass on the seventh diamond: Joy steering the couch ("don't look at me like that"), an almost-quiet faucet you shouldn't jinx, and a blown-out candle with a smoke alarm thinking about it. Words only.
+
+## Round 513: second pass, eighth diamond
+Second pass on the eighth diamond: the exec says kid like it costs extra, a woman somewhere behind an enormous poinsettia, and the floor manager's BREATHE card underlined twice. Words only.
