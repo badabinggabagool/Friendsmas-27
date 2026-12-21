@@ -11960,7 +11960,7 @@ function hundredSound(){   // a soft tick per show, rising; a warm chord for hom
   };
 }
 GAMES.hundred = (t, ui) => {
-  const st = { tap: 0, n: HUNDRED.start, phase: 'play', homes: 0, choice: 0, mood: null, helped: false, token: 0 };
+  const st = { tap: 0, n: HUNDRED.start, phase: 'play', homes: 0, choice: 0, mood: null, helped: false, token: 0, moment: 0 };
   let snd = null;
   const hear = () => { if (!snd) snd = hundredSound() || false; if (snd) snd.wake(); };
   const dyn = () => { const el = $('#hndyn'); if (el) el.innerHTML = hundredDyn(st); };
@@ -11994,7 +11994,8 @@ GAMES.hundred = (t, ui) => {
       ui.say(wordAt('hundred.ask', st.choice));
       controlsChoice();
       focus($('#hntape'));
-    } else ui.say(HUNDRED.beats[st.tap] != null ? wordAt('hundred.beat', HUNDRED.beats[st.tap]) : words('hundred.count', { n: st.n }));
+    } else if (HUNDRED.beats[st.tap] != null) ui.say(wordAt('hundred.beat', HUNDRED.beats[st.tap]));
+    else { const m = wordList('hundred.moment'); ui.say(words('hundred.count', { n: st.n }) + ' ' + m[st.moment++ % m.length]); }   // every show, one thing that happened on it
     scheduleHelp();
   };
   const choose = k => {

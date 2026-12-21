@@ -3022,3 +3022,6 @@ The Surprise made more fun. Blowing is now about the breath: tap Blow (or Space)
 
 ## Round 531: The Signing wears him out
 The Signing made more fun. Sign or stamp now costs something either way: every signature by hand makes his hand cramp, so the next one takes longer to hold and comes out more crooked (the R becomes more of a vibe); every stamp leaves the ink fainter, until the stamp just says EGIS, then GIS. The kid's napkin at the end has to be signed by hand, so it gets the slowest, worst signature of the day, and the kid says it's the best one. S.signing unchanged.
+
+## Round 532: The Hundred, a show at a time
+The Hundred made more fun, and kept sad. Every tap that used to say only the show's number now adds one thing that happened on that show, like the caption under one of On Kawara's dates: a man wins a canoe though he lives in a desert, a contestant proposes to him, a power cut and he hosts by flashlight, the same man wins a canoe again. Funny at first, quieter by the end: a contestant asks how he is and he answers the camera, a woman phones her mother live and her mother doesn't pick up, he checks his watch on air for the first time. Same twenty taps, same three nights, S.hundred unchanged.

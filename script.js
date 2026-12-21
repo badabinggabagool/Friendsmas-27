@@ -2320,6 +2320,19 @@ beat: Grey temples. Distinguished, says makeup.
 beat: Reading glasses. You call them props.
 beat: Thinner voice.
 count: Show {n}.
+# One thing from each show, said after its number, in order: the night, in a line, like the
+# caption under one of On Kawara's dates. Funny at first. Less so by the end.
+moment: A man wins a canoe. He lives in a desert.
+moment: A grandma wins it all, then asks what the show's called.
+moment: The wheel sticks. You push it. Nobody saw. Everybody saw.
+moment: A contestant proposes. To you. You say "Let's see the board."
+moment: Power cut. You host by flashlight. Ratings soar.
+moment: You say "Final answer?" and mean it.
+moment: The same man wins a canoe again. Different desert.
+moment: You call a contestant by the wrong name. She keeps it.
+moment: A contestant asks how you are. You answer the camera.
+moment: A woman wins, and phones her mother, live. Her mother doesn't pick up.
+moment: You check your watch on air. First time.
 help: Still counting, couch. Nobody said this would be fun.
 done: Nine ninety-nine. Tomorrow, a thousand.
 after: regis.thinks: One more. Then what?
