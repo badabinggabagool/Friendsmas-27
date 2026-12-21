@@ -2418,7 +2418,7 @@ caption: Last year. Cardboard you. Party hat, own slice of pie.
 good: Sharp as taken.
 pale: Too soon. Ghost-faint. Still you.
 dark: Too long. Dark, strange, silver edges. Man Ray would've kept it. You keep it.
-done: Three prints, dripping.
+done: Three prints, dripping. The bathroom smells like a crime scene.
 end: regis.thinks: They brought me anyway. Every year.
 picture: Bathroom darkroom, red safelight. Print in tray, crayon-marked timer, DEVELOP ME on mirror over Regis's reflection, line overhead
 picture.done: Same darkroom, three prints hanging. Friends in each, cardboard Regis in his place

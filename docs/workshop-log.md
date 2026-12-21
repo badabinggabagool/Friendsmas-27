@@ -2938,3 +2938,6 @@ The Hundred is the sad count, so two lines only, both on getting older: grey tem
 
 ## Round 503: the answering machine, one line funnier
 The Answering Machine is a pivot, so one line only: so high up and so quiet the couch echoes when you sit. The seven messages, getting shorter, stay exactly as they were. Words only.
+
+## Round 504: the darkroom, one line funnier
+The Darkroom, one line: three prints dripping, and the bathroom smells like a crime scene. The taped-on cardboard arm was already the joke, and "They brought me anyway" stays. Words only.
