@@ -1594,7 +1594,7 @@ picture.done: Seven people piled on one kitchen chair, grinning. Camera flash.
 # the buttons. A wrong step makes a bow. The steps are KNOT.steps in index.html.
 kind: Follow the steps
 title: The Knot
-story: Twenty-one. Joy hands you a long thin box. Inside, a gold tie. "For your show."
+story: Twenty-one. Joy hands you a long thin box. Inside, a gold tie. "For your show." You don't have a show.
 watch: joy.neutral: Watch my hands.
 say.over: Over.
 say.under: Under.
@@ -1606,7 +1606,7 @@ under: Under
 up: Up
 down: Down through
 keys: Arrow keys or the buttons, in her order.
-bow: It's a bow. Joy laughs. "Watch again."
+bow: It's a bow. You look like a present. Joy laughs. "Watch again."
 done: joy.neutral: There. Now you look like you.
 # What the picture shows, for screen readers.
 picture: Looking down at a white shirt collar and a brown corduroy jacket, on what looks like a page of Leonardo's notebooks, sepia studies of a hand and of the knot in the margins, notes in mirror writing, a gold tie draped round the neck, and a pair of hands in black sleeves showing how to knot it

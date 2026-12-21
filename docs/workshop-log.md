@@ -2899,3 +2899,6 @@ The Drive Home, two lines: Dad's mirrors, Dad's rules; and a snowbank you blame 
 
 ## Round 490: the warm-up, funnier
 The Warm-Up was already the funniest middle in this stretch, so two lines only: a right Quiet sign gets somebody's stomach, then silence; and the laugh lands like a wave on a pier, as a sentence. Fifth diamond done. Words only.
+
+## Round 491: the knot, funnier
+The Knot, two lines: a gold tie for your show, and you don't have a show; and a wrong knot that makes you look like a present. Joy's "Now you look like you" stays. Words only.
