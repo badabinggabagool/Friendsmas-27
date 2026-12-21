@@ -2866,3 +2866,6 @@ Regis's Shed, sharper: a goose that snores like it pays rent, a crate that is ju
 
 ## Round 479: the commercial, funnier
 Commercial Break, sharper: even here, ads; a TV that clicks off pleased with itself; the Skip ad button's last dodge now says Fine. Coward.; and skipping leaves the Jackpot King still talking somewhere. The ad itself was already the joke and stays. Words only.
+
+## Round 480: the mobile, funnier
+The Mobile, sharper: a one-year-old perfectionist who can't stand a crooked mobile, a first win, proud drool, and heavy things that want the knot closer, like uncles. The doorway line stays as it was, because it lands. Words only.

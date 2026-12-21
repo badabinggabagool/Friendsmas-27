@@ -912,16 +912,16 @@ skipped: The ad cuts off mid-sentence. Somewhere, the Jackpot King is still talk
 # its knot with the arrows or drag the wire. Level them both and it turns. Weights in MOBILE in index.html.
 kind: Balance
 title: The Mobile
-story: You're one. Christmas. Mobile over your crib, crooked. You can just reach it.
+story: You're one. Christmas. The mobile over your crib hangs crooked, and it's eating you up. You can just reach it.
 left: ◀
 left.name: Slide the knot left
 right: ▶
 right.name: Slide the knot right
 wire: Wire {n}
 keys: 1 or 2: wire. Arrows slide the knot. Or drag.
-level.1: The top wire hangs level.
-level.2: The little wire hangs level.
-hint: Heavy things want the knot closer.
+level.1: The top wire hangs level. Your first win.
+level.2: The little wire hangs level. You drool, proudly.
+hint: Heavy things want the knot closer. Like uncles.
 done: Level. It turns, slow. From the doorway: "Look at him. Balancing everything already."
 # What the picture shows, for screen readers: crooked, then level and turning.
 picture: Over a crib, a crooked black-wire mobile: red disc, yellow paddle, blue moon, shadows on the wall, two small hands reaching up
