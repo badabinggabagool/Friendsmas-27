@@ -3114,7 +3114,14 @@ jiggle: Jiggle the bulb
 keys: When the light goes out, press Jiggle (or Space).
 lost: He stops. Without the light, it's just another street.
 found: There. He's seen it again.
+# Jiggle it back on fast and a porch light comes on across the street, then the next one down. One line each, in order.
+street: Across the street, a porch light comes on. Somebody saw that.
+street: Another. Next door's in on it.
+street: Three now. He keeps walking even when yours flickers.
+street: Four. Nobody's saying anything. Everybody's doing it.
+street: The whole street. Every porch light on.
 done: He's at the gate. You leave the light on and go back in. Nobody asks who you were waiting for.
+done.street: He's at the gate. Every light on the street is on. You go back in. Nobody asks who everyone was waiting for.
 # What the picture shows, for screen readers.
 picture: A front porch at night, seen from the open doorway: a bulb by the door, steps down to a snowy path, an open gate, and far down the street a small figure in a purple suit
 picture.done: The same porch, the bulb lit and steady, the gate open, the path empty

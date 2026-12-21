@@ -6031,7 +6031,10 @@ GAMES.pause = (t, ui) => {
    the light is on he keeps coming; while it's out he stops, and if it stays out longer than PORCH.lost
    he loses the house and drifts back. Press Jiggle (or Space) to get it lit again. It flickers just
    before it goes. When he reaches the gate you go back in. S.porch: how many times you jiggled it. --- */
-const PORCH = { speed: .075, back: .05, lost: 1.2, gap: [1.2, 3], warn: .35, bulb: [18, 15],
+const PORCH = { speed: .075, back: .05, lost: 1.2, gap: [1.2, 3], warn: .35, bulb: [18, 15], quick: .5,
+  // jiggle it back fast and the house across the street answers with its own porch light, then the next:
+  // with enough of the street lit he keeps walking through your dark moments
+  street: [[138, 37], [112, 38], [84, 37], [58, 38], [30, 37]], guide: 3,
   path: [[150, 45, .3], [88, 47, .36], [80, 57, .55]] };
 function porchAt(p){   // where he is on his way to the gate (0 far down the street, 1 at the gate): x, y of his feet, and his size
   const P = PORCH.path, seg = p < .7 ? 0 : 1, u = seg ? (p - .7) / .3 : p / .7;
@@ -6118,19 +6121,20 @@ function porchSound(){   // the wind, the bulb's buzz while it's lit, the click 
   };
 }
 GAMES.porch = (t, ui) => {
-  const st = { p: 0, on: true, next: 0, dark: 0, jiggles: 0, lost: false, done: false, clock: 0, step: 0 };
+  const st = { p: 0, on: true, next: 0, dark: 0, jiggles: 0, lost: false, done: false, clock: 0, step: 0, street: 0 };
   let snd = null, last = 0, started = false;
   const gap = () => PORCH.gap[0] + Math.random() * (PORCH.gap[1] - PORCH.gap[0]);
   ui.scene(`<div class="roombox"><div class="roomwrap pixel">${porchSvg(false)}</div></div>`);
   const draw = () => {
     const el = $('#porchdyn'); if (!el) return;
     const [x, y, k] = porchAt(st.p);
-    el.innerHTML = svgSprite(x - 8 * k, y - 24 * k, k, HOST, HOST_PAL) + porchLight(st.on, st.on && st.next - st.clock < PORCH.warn);
+    el.innerHTML = PORCH.street.slice(0, st.street).map(([sx, sy]) => `<circle cx="${sx}" cy="${sy}" r="5" fill="#ffd98a" opacity=".22"/><circle cx="${sx}" cy="${sy}" r="2.6" fill="#ffd98a" opacity=".35"/><rect x="${sx - .8}" y="${sy - .8}" width="1.6" height="1.6" fill="#fff3c4"/>`).join('')   // the street answering, light by light
+      + svgSprite(x - 8 * k, y - 24 * k, k, HOST, HOST_PAL) + porchLight(st.on, st.on && st.next - st.clock < PORCH.warn);
   };
   const finish = () => {
     st.done = true; S.porch = st.jiggles; st.on = true;
     if (snd) snd.light(true);
-    const keep = cleanup; cleanup = null; ui.finish(words('porch.done')); cleanup = keep;
+    const keep = cleanup; cleanup = null; ui.finish(st.street >= PORCH.street.length ? words('porch.done.street') : words('porch.done')); cleanup = keep;
     ui.scene(`<div class="roombox"><div class="roomwrap pixel">${porchSvg(true)}</div></div>`);
     const el = $('#porchdyn'); if (el) el.innerHTML = porchLight(true, false);   // he's through the gate and out of sight round the side of the house; the light stays on
   };
@@ -6138,7 +6142,12 @@ GAMES.porch = (t, ui) => {
     if (st.done) return;
     begin();
     st.jiggles++; if (snd) snd.jiggle();
-    if (!st.on){ st.on = true; st.dark = 0; st.next = st.clock + gap(); if (snd) snd.light(true); if (st.lost){ st.lost = false; ui.say(words('porch.found')); } }
+    if (!st.on){
+      const quick = st.dark < PORCH.quick && st.street < PORCH.street.length;
+      st.on = true; st.dark = 0; st.next = st.clock + gap(); if (snd) snd.light(true);
+      if (st.lost){ st.lost = false; ui.say(words('porch.found')); }
+      else if (quick){ st.street++; ui.say(wordAt('porch.street', st.street - 1)); }   // across the street, somebody saw that
+    }
   };
   const frame = now => {
     const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
@@ -6148,7 +6157,8 @@ GAMES.porch = (t, ui) => {
       st.p += PORCH.speed * dt;
       if ((st.step += dt) > .5){ st.step = 0; if (snd) snd.step(st.p); }
       if (st.clock >= st.next){ st.on = false; st.dark = 0; if (snd) snd.light(false); }
-    } else if ((st.dark += dt) > PORCH.lost){
+    } else if (st.street >= PORCH.guide){ st.dark += dt; st.p += PORCH.speed * .5 * dt; }   // enough of the street is lit: he keeps coming, slower
+    else if ((st.dark += dt) > PORCH.lost){
       if (!st.lost){ st.lost = true; ui.say(words('porch.lost')); }
       st.p = Math.max(0, st.p - PORCH.back * dt);
     }
