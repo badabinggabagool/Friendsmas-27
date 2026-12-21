@@ -329,7 +329,7 @@ const PLAYERS = {
   },
   async faucet(g){                                 // The Faucet: pass each tool Joy calls for, before the drip lands
     const p = g.page;
-    for (const tool of ['wrench', 'rag', 'wrench', 'mug', 'rag', 'wrench']){
+    for (const tool of await p.evaluate(() => FAUCET.steps)){
       await p.click(`[data-tool="${tool}"]`);
       await p.waitForFunction(() => window.faucetDebug.state.phase !== 'pass', null, { timeout: 3000 });
     }

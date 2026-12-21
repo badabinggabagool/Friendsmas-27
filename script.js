@@ -1926,6 +1926,7 @@ keys: Shout the tool. Beat the drip.
 call: joy: Wrench. Quarter-turn.
 call: joy: Rag. Dry hands.
 call: joy: Wrench again. Slower.
+call: joy: It came off! RAG! RAG! RAG!
 call: joy: Mug. Listen.
 call: joy: Rag. Wipe.
 call: joy: Wrench. Last turn.
@@ -1934,7 +1935,8 @@ tool.rag: Rag
 tool.mug: Mug
 did: Lower note. The pipes approve.
 did: Dry hands.
-did: Drip hesitates.
+did: The handle comes off in your hand. Water everywhere.
+did: Rag on it. You're both soaked. Joy laughs first.
 did: In the mug. Music.
 did: Almost quiet. Don't jinx it.
 wrong: joy: No. Still dripping. Still married, though.

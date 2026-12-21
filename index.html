@@ -7349,8 +7349,8 @@ GAMES.elevator = (t, ui) => {
    domestic oil painting, copper and earthenware in warm browns and greys, soft window light, the
    figures in flat shapes with brush-stroke bands, the gold tie the one saturated thing.
    window.faucetDebug for the checks. --- */
-const FAUCET = { tools: ['wrench', 'rag', 'mug'], steps: ['wrench', 'rag', 'wrench', 'mug', 'rag', 'wrench'],
-  notes: [523.3, 587.3, 659.3, 784, 880, 1046.5], cycle: 3000 };   // the pot sings higher as it empties of drip
+const FAUCET = { tools: ['wrench', 'rag', 'mug'], steps: ['wrench', 'rag', 'wrench', 'rag', 'mug', 'rag', 'wrench'],
+  notes: [523.3, 587.3, 659.3, 698.5, 784, 880, 1046.5], cycle: 3000, spray: 3, sprayCycle: 1700 };   // on the fourth call the handle comes off: spray, and a rag, fast   // the pot sings higher as it empties of drip
 function faucetTool(tool, x, y, k){   // one tool, centred on (x, y), k big
   let s = `<g transform="translate(${x} ${y}) scale(${k || 1})">`;
   if (tool === 'wrench') s += `<path d="M-4.6 4.6 L2.8 -2.8" stroke="#8d93ad" stroke-width="2.4" stroke-linecap="round"/><path d="M5.8 -5.8 A3.4 3.4 0 1 0 5.8 .6 L3.4 -2.2 L5.2 -4 Z" fill="#a9b2c4" stroke="#4a4238" stroke-width=".6"/>`;
@@ -7469,7 +7469,11 @@ function faucetDyn(st){   // the drip swelling and falling, the ripple where it 
     return s;
   }
   const p = st.still ? .45 : Math.min(1, (now - st.t0) / st.cycle);
-  const shrink = 1 - st.step * .09;   // each pass, the drip itself gets smaller
+  if (st.step === FAUCET.spray && st.phase !== 'pass'){   // the handle's off: water fans out of the tap, Chardin's quiet kitchen ruined
+    const w = Math.sin(now / 70) * 1.4;
+    s += [-1, -.4, .4, 1].map((k, i) => `<path d="M74.6 45 Q${(74.6 + k * 16 + w).toFixed(1)} ${(36 - i % 2 * 3).toFixed(1)} ${(74.6 + k * 30).toFixed(1)} ${(58 + i * 2).toFixed(1)}" fill="none" stroke="#b9d2de" stroke-width="${(1.4 - Math.abs(k) * .3).toFixed(2)}" stroke-dasharray="2 1.6" stroke-dashoffset="${(-now / 30).toFixed(1)}" opacity=".85"/>`).join('');
+  }
+  const shrink = 1 - st.step * .08;   // each pass, the drip itself gets smaller
   if (p < .82){   // swelling at the spout
     const r = (0.8 + (p / .82) * 1.8) * shrink;
     s += `<path d="M74.6 ${45.4 - r * .4} Q${74.6 + r} ${45.4 + r * .8} 74.6 ${45.4 + r * 1.7} Q${74.6 - r} ${45.4 + r * .8} 74.6 ${45.4 - r * .4} Z" fill="#b9d2de" opacity=".92"/><circle cx="${(74.6 - r * .35).toFixed(1)}" cy="${(45.4 + r * .7).toFixed(1)}" r="${(r * .3).toFixed(1)}" fill="#eef6fa"/>`;
@@ -7519,7 +7523,7 @@ GAMES.faucet = (t, ui) => {
   const hint = () => document.querySelectorAll('[data-tool]').forEach(b =>
     b.classList.toggle('fc-hint', st.help && b.dataset.tool === FAUCET.steps[st.step]));
   const call = () => wordAt('faucet.call', st.step);
-  const restart = () => { st.t0 = performance.now(); st.cycle = FAUCET.cycle + st.step * 320; };   // the drip slows as it mends
+  const restart = () => { st.t0 = performance.now(); st.cycle = st.step === FAUCET.spray ? FAUCET.sprayCycle : FAUCET.cycle + st.step * 320; };   // the drip slows as it mends; the spray doesn't wait
   const frame = () => {
     if (st.phase === 'done'){ const el = $('#fcdyn'); if (el) el.innerHTML = faucetDyn(st); return; }
     if (st.phase === 'play' && !st.still && performance.now() - st.t0 >= st.cycle) land();

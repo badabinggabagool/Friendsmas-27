@@ -3013,3 +3013,6 @@ Five Minutes to Air made more fun. Two more cards are on the basement floor now,
 
 ## Round 528: The Couch meets a neighbor with a cello
 The Couch made more fun. On the landing, a neighbor comes down the stairs with a cello, and nobody gets through until you stand the couch all the way on its end to let him squeeze past ("Lovely couch." The cello says nothing). Pushing while he's there just gets "not now". Then pivot back and carry on. Thumps, help and S.couch as before; couchDebug.solve() lets the cello by first.
+
+## Round 529: The Faucet bursts
+The Faucet made more fun. After the third tool the handle comes off in his hand and the tap sprays: water fans out over Chardin's quiet kitchen and Joy yells RAG! RAG! RAG!, with a much shorter clock to get it to her. Then you're both soaked, Joy laughs first, and it goes back to the slow, careful fix: mug, rag, last turn. Seven passes now; the pot's notes climb through all seven. S.faucet unchanged; the check's faucet player reads the steps from FAUCET.steps.
