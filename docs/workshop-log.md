@@ -2929,3 +2929,6 @@ Dead Air is the quiet room, so one line only: a cough, then a braver cough. Regi
 
 ## Round 500: the theme song, funnier
 The Theme Song, one line: the band waits, kindly, union break in four minutes. Somebody's kid humming it in the shower was already the joke. Also The Elevator's opening no longer counts floors: a long way down to practice looking famous. Words only.
+
+## Round 501: the signing, funnier
+The Signing, sharper: a line past the pretzels, a fan who says it's for eBay and has it listed by dinner, and a hand that files for divorce. The night-shift fan and the napkin kid stay. Words only.

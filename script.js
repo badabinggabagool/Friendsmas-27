@@ -2197,12 +2197,12 @@ picture.done: The grid at rest, nine blocks lit below, baton down
 # is signingSvg(), after Barbara Kruger: halftone crowd, red bars.
 kind: Sign or stamp
 title: The Signing
-story: Mall. Line out the door.
+story: Mall. Line out the door, past the pretzels.
 keys: Couch: shout sign or stamp. Hold Space.
 sign: Hold to sign
 stamp: Stamp it
 fan: For my mother.
-fan: Don't personalize. Value.
+fan: Don't personalize. It's for eBay.
 fan: Night shift. You were company.
 fan: Out to Big Mike.
 fan: Onesie. Six months.
@@ -2212,14 +2212,14 @@ signed: Company, returned.
 signed: BIG MIKE, underlined.
 signed: She'll outgrow it.
 stamped: "She'll know."
-stamped: Perfect. Bagged.
+stamped: Perfect. Bagged. Listed by dinner.
 stamped: Thunk. Nods anyway.
 stamped: No Mike. Just you.
 stamped: Baby unimpressed.
 kid: No money. Food-court napkin.
 kid.stamp: Stamp needs a photo.
 help: Line's waiting, couch.
-done: Line gone. Hand cramped.
+done: Line gone. Your hand has filed for divorce.
 home: regis.thinks: A piece each. Still whole.
 picture: Kruger red bars, halftone line
 picture.done: Empty table. Red bars.
