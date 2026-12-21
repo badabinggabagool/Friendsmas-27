@@ -2950,3 +2950,6 @@ Second pass on the first diamond's middles, lines the first pass left alone: in 
 
 ## Round 507: second pass, second diamond
 Second pass on the second diamond: Regis thinks "act natural" with the Jackpot King's monkey in his bag, the mobile's controls tell a one-year-old he'll figure it out, and a heart on the tag means Dad will pretend not to cry. Words only.
+
+## Round 508: second pass, third diamond
+Second pass on the third diamond: nobody ever straightens the crooked star, nobody dares; after three strikes you'd have got the rest, probably; and the card's last square says don't rush the masterpiece. Words only.

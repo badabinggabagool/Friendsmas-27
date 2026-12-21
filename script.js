@@ -1036,7 +1036,7 @@ place: Put it on
 keys: Move with the arrows, the buttons or the mouse. Space puts it on.
 arms: "Quick, kiddo. My arms. My back. My everything."
 miss: It slips into the branches. Somebody fishes it out, sighing festively.
-done.crooked: It's on. It leans. "Perfect," says somebody below. Nobody ever straightens it.
+done.crooked: It's on. It leans. "Perfect," says somebody below. Nobody ever straightens it. Nobody dares.
 done.straight: It's on, dead straight. "Perfect," says somebody below, already lowering you.
 # What the picture shows, for screen readers.
 picture: Up close to the top of a Christmas tree in a dim living room, two small hands in striped pyjama sleeves holding a gold star over the swaying tip
@@ -1075,7 +1075,7 @@ wrong.prize: "A prize, at a party?" Not talking to you. Feels like he is.
 wrong.money: Audience: "ooh." The hundred are wrong.
 # How it ends: "clear" if you found all five, "out" after three strikes. Then "score", then "signoff".
 clear: Whole board. Both arms up. Nobody else is awake to see it.
-out: Three strikes. Monty flips the rest.
+out: Three strikes. Monty flips the rest. You'd have got them. Probably.
 score: {n} points. Official, because you said so.
 signoff: Hairbrush up. With him: "Drive home safe, and be kind to somebody."
 picture: Night, painted like a Norman Rockwell magazine cover. A kid in striped pajamas on a patterned carpet, too close to a wooden TV. On screen, Monty Silver, five hidden answers. Crayon drawing beside him.
@@ -1101,7 +1101,7 @@ crayon: {color} crayon
 eraser: Eraser
 fold: Fold it
 more: More crayon. {n} squares to go.
-more.one: One more square.
+more.one: One more square. So close. Don't rush the masterpiece.
 enough: That's a card. Fridge-worthy. Fold it when you're ready.
 done: Inside, in your best letters: TO EVERYBODY. You didn't want to leave anybody out.
 picture: A school desk from above: an open box of crayons, a pink eraser, safety scissors, a glue stick, and a card of red paper folded in half, open to draw on, all in a slab of afternoon light from a window
