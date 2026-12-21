@@ -2923,3 +2923,6 @@ The Contract, two replies: an exec who doesn't blink, and you check that he can;
 
 ## Round 498: the elevator, funnier
 The Elevator, sharper: thirty floors to practice looking famous, hair in B-flat under the tuba, festive suffocation by poinsettia, a cake at chin height (do not sneeze), and the tuba man taking the stairs, every flight in tuba. Words only.
+
+## Round 499: dead air, one line funnier
+Dead Air is the quiet room, so one line only: a cough, then a braver cough. Regis's panicked fillers were already the joke, and the fourteen seconds stay. Eighth diamond done. Words only.

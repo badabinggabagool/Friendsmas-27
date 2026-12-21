@@ -2063,7 +2063,7 @@ fill: regis: Folks, folks, folks.
 fill: regis: Isn't this something?
 fill: regis: Happy holidays, everybody!
 card: Floor manager. Card: BREATHE.
-stage: A cough.
+stage: A cough. Then a braver cough.
 stage: Snow on the roof.
 stage: Front row: a kid waves.
 stage: They turn to each other.
