@@ -2953,3 +2953,6 @@ Second pass on the second diamond: Regis thinks "act natural" with the Jackpot K
 
 ## Round 508: second pass, third diamond
 Second pass on the third diamond: nobody ever straightens the crooked star, nobody dares; after three strikes you'd have got the rest, probably; and the card's last square says don't rush the masterpiece. Words only.
+
+## Round 509: second pass, fourth diamond
+Second pass on the fourth diamond: a thrown paper earns a curtain's respect, Mrs. Osei squints approval at stripe four, Dad laughs late to be safe, and at the commercial your antenna arms are dead. Words only.

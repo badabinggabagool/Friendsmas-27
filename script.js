@@ -1183,7 +1183,7 @@ miss: Bush. She fishes it out, smiling like she's seen worse.
 miss: Snowbank. He digs it out and waves it like a fish.
 past: Past it. She waves anyway. In her robe.
 last: Last house. Light on.
-thrown: Thump. Curtain stills.
+thrown: Thump. The curtain stops twitching. Respect.
 placed: No throw. Gently, by the door.
 done: Five houses. Street awake. You did that.
 after: regis.thinks: Waiting people. Remember.
@@ -1212,7 +1212,7 @@ mow: Mow this stripe
 lane: One stripe. Straight-ish.
 lane: Two stripes. Sun climbing. Shirt clinging.
 lane: Three. Lemonade on porch.
-lane: Four. Nearly a lawn.
+lane: Four. Nearly a lawn. Mrs. Osei squints approval.
 hit: Sprinkler. Cold. Awake now.
 hit: Flowerpot. Petals everywhere. You'll hear about this.
 hit: Gnome down. He forgives. Barely.
@@ -1248,13 +1248,13 @@ right: Right ▶
 bit: monty: Welcome back. Still anybody's game.
 bit: monty: She said yes. Audience, behave.
 bit: monty: Final answer? Take your time.
-react: Mom laughs. Dad too.
+react: Mom laughs. Dad laughs late, to be safe.
 react: Dad claps. Mom shushes.
 react: Both lean in. Nobody breathes on the rabbit ears.
 static.left: mom: Left. No—
 static.right: mom: Right. Your other—
 help: mom: There. Hold that.
-break: Commercial. Mom pats the couch.
+break: Commercial. Mom pats the couch. Your arms are dead.
 sit: Sit down
 done: Static. Nobody minds.
 after: regis.thinks: Seat was there all along.
