@@ -2333,6 +2333,7 @@ moment: You call a contestant by the wrong name. She keeps it.
 moment: A contestant asks how you are. You answer the camera.
 moment: A woman wins, and phones her mother, live. Her mother doesn't pick up.
 moment: You check your watch on air. First time.
+moment: You catch yourself counting the shows. Out loud. In the car.
 help: Still counting, couch. Nobody said this would be fun.
 done: Nine ninety-nine. Tomorrow, a thousand.
 after: regis.thinks: One more. Then what?
