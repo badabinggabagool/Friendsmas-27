@@ -1534,6 +1534,15 @@ on: Drive on
 snow: Snowbank. Somebody stirs. You blame the car.
 snow: Soft shoulder. Snore, unbothered.
 help: Ruts ahead. Follow them home.
+# Somebody in the back, talking in their sleep: one a leg, while there's still somebody back there.
+sleep: From the back, asleep: "No. The other pizza."
+sleep: From the back, asleep: "I'm awake. Totally awake."
+sleep: From the back, asleep: "Love you, man." You will never bring this up.
+# Something in the road: steer round it, or stop and wait.
+deer.stop: A deer. You stop. It stares. It leaves when it's good and ready.
+deer.pass: A deer watches you pass. Judging the driving.
+moose.stop: That's not a deer. That's a moose. You wait. The moose has nowhere to be.
+moose.pass: A moose, by the road, enormous. You will tell nobody, and nobody will believe you.
 alone: Just you now. Radio low.
 done: Home. Porch light still on.
 after: regis.thinks: Got them home. Nobody clapped.

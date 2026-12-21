@@ -4398,7 +4398,8 @@ GAMES.prom = (t, ui) => {
    car finds the middle by itself between steers. S.drive keeps the snowbanks, for the Finale's
    audience and the credits. After Eyvind Earle: flat teal night, tall scalloped pines in
    layers, a big moon, one pale road winding home. window.driveDebug for the checks. --- */
-const DRIVE = { legs: 4, legTime: 20, half: .66, wide: .92, steer: 1.7,
+const DRIVE = { legs: 4, legTime: 20, half: .66, wide: .92, steer: 1.7, sleepAt: 7,
+  deer: [null, { at: .55, u: .3, kind: 'deer' }, { at: .5, u: -.34, kind: 'deer' }, { at: .5, u: .05, kind: 'moose' }], deerTol: .34,   // who's standing in the road, a leg each
   walls: ['#f0e2c4', '#e4d8ea', '#f4e7c8', '#f6efdc'], roofs: ['#274b5e', '#4a3560', '#2e4a56', '#5a3a4e'],
   coats: ['#8a3a44', '#3e5a6e', '#6e5a34'], skin: ['#c98a5e', '#f0c4a8', '#8a5a3b'] };
 const driveCenter = D => Math.max(-.95, Math.min(.95, .72 * Math.sin(D * 2.3) + .26 * Math.sin(D * 5.7 + 1.3)));
@@ -4454,6 +4455,16 @@ function driveCar(st, cx, cy, friends, driver = true){
   if (st.off) s += `<g fill="#f6efdc">${[-16, -11, 12, 17].map(dx => `<circle cx="${dx}" cy="${1 + (dx % 3)}" r="1.7"/>`).join('')}</g>`;   // snow spray
   return s + '</g>';
 }
+function driveDeer(x, y, k, kind, look){   // an Earle deer in the road, flat brown, one white tail; or a moose, much bigger, unbothered
+  const m = kind === 'moose' ? 1.7 : 1, c = kind === 'moose' ? '#3a2a20' : '#8a5a3a', w = 9 * k * m, h = 5 * k * m, f = look || 1;
+  let s = `<ellipse cx="${x.toFixed(1)}" cy="${(y - h * 1.5).toFixed(1)}" rx="${(w / 2).toFixed(1)}" ry="${(h / 2).toFixed(1)}" fill="${c}"/>`;
+  [-.35, -.18, .2, .36].forEach(dx => { s += `<path d="M${(x + dx * w).toFixed(1)} ${(y - h * 1.3).toFixed(1)} V${y.toFixed(1)}" stroke="${c}" stroke-width="${(1.1 * k * m).toFixed(2)}"/>`; });
+  const hx = x + f * w * .52, hy = y - h * 2.5;
+  s += `<path d="M${(x + f * w * .35).toFixed(1)} ${(y - h * 1.7).toFixed(1)} L${hx.toFixed(1)} ${hy.toFixed(1)}" stroke="${c}" stroke-width="${(1.8 * k * m).toFixed(2)}"/><ellipse cx="${(hx + f * 1.2 * k).toFixed(1)}" cy="${hy.toFixed(1)}" rx="${(1.9 * k * m).toFixed(1)}" ry="${(1.2 * k * m).toFixed(1)}" fill="${c}"/>`;
+  s += kind === 'moose' ? `<path d="M${(hx - 2.4 * k * m).toFixed(1)} ${(hy - 1.6 * k).toFixed(1)} l-1.6 -2.6 l1 .4 l.2 -1.8 l.9 1.6 l.8 -1.2 l.2 2.2 Z M${(hx + 1.4 * k * m).toFixed(1)} ${(hy - 1.6 * k).toFixed(1)} l1.6 -2.6 l-1 .4 l-.2 -1.8 l-.9 1.6 l-.8 -1.2 l-.2 2.2 Z" fill="#c9b48a" transform="scale(1)"/>`
+    : `<path d="M${(hx - .8 * k).toFixed(1)} ${(hy - 1 * k).toFixed(1)} l-1 -2.2 M${(hx + 1.6 * k).toFixed(1)} ${(hy - 1 * k).toFixed(1)} l1 -2.2" stroke="${c}" stroke-width="${(.8 * k).toFixed(2)}"/><circle cx="${(x - f * w * .48).toFixed(1)}" cy="${(y - h * 1.7).toFixed(1)}" r="${(1.1 * k).toFixed(2)}" fill="#f6efdc"/>`;
+  return s + `<circle cx="${(hx + f * 1.6 * k * m).toFixed(1)}" cy="${(hy - .3 * k).toFixed(1)}" r="${(.42 * k).toFixed(2)}" fill="#ffd166"/>`;   // one eye, catching the headlights
+}
 function driveDyn(st){
   const D = st.leg + st.dist, done = st.phase === 'done';
   let s = `<rect y="46" width="160" height="54" fill="#9fb4d2"/>`;
@@ -4479,6 +4490,11 @@ function driveDyn(st){
     const x = p.x + side * (p.half + (9 + (i % 3) * 8) * k);
     if (x > -24 && x < 184) s += drivePine(x, p.y + 2 * k, 13 + 40 * k, i % 2 ? '#0d2f3e' : '#123c46');
   } });
+  const dr = !done && DRIVE.deer[st.leg];
+  if (dr && st.phase !== 'stop' && (!st.deerDone || st.phase === 'deer')){   // whoever is standing in the road ahead
+    const z = st.phase === 'deer' ? .6 : Math.max(.02, (dr.at - st.dist) / 1.5);   // stopped: it stands out there in the headlights
+    if (z < 1){ const p = driveRoad(st.leg + st.dist, z), u = dr.u + (st.deerOff || 0); s += driveDeer(p.x + u * 46 * p.k, p.y, Math.max(.35, p.k * 1.6), dr.kind, u >= 0 ? -1 : 1); }
+  }
   const friends = done ? 0 : st.phase === 'stop' ? 2 - st.leg : 3 - st.leg;
   if (done){
     s += driveHouse(3, 122, 94, 1.05, false);
@@ -4533,7 +4549,7 @@ function driveSound(){   // a borrowed engine, snowbanks, a door, home
   };
 }
 GAMES.drive = (t, ui) => {
-  const st = { leg: 0, dist: 0, carX: driveCenter(0), steer: 0, banks: 0, phase: 'drive',
+  const st = { leg: 0, dist: 0, carX: driveCenter(0), steer: 0, banks: 0, phase: 'drive', deerDone: false, deerOff: 0, stopped: 0, slept: -1,
     off: false, helped: false, legT: 0, lastSay: -9, still: matchMedia('(prefers-reduced-motion: reduce)').matches };
   let snd = null, last = 0;
   const draw = () => { const el = $('#drdyn'); if (el) el.innerHTML = driveDyn(st); };
@@ -4562,12 +4578,12 @@ GAMES.drive = (t, ui) => {
   };
   const driveOn = () => {
     if (st.phase !== 'stop') return;
-    hear(); st.leg++; st.dist = 0; st.legT = 0; st.phase = 'drive'; st.off = false; st.carX = driveCenter(st.leg);   // pulling out, back on the road
+    hear(); st.leg++; st.dist = 0; st.legT = 0; st.phase = 'drive'; st.off = false; st.carX = driveCenter(st.leg); st.deerDone = false; st.deerOff = 0;   // pulling out, back on the road
     if (st.leg === DRIVE.legs - 1) ui.say(words('drive.alone'));
     steerBtns(); draw(); focus($('#drleft'));
   };
   const finish = () => {
-    st.phase = 'done'; onKey = null; S.drive = st.banks;
+    st.phase = 'done'; onKey = null; S.drive = st.banks; S.driveDeer = st.stopped;
     ui.scene(`<div class="roombox"><div class="roomwrap">${driveSvg(st)}</div></div>`);
     if (snd){ snd.engine(false); snd.home(); }
     const keep = cleanup; cleanup = null; ui.finish(words('drive.done')); cleanup = keep;   // the chord rings out under Continue
@@ -4575,9 +4591,22 @@ GAMES.drive = (t, ui) => {
   };
   const frame = now => {
     const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
+    if (st.phase === 'deer'){ st.deerOff += dt * .7 * (DRIVE.deer[st.leg].u >= 0 ? 1 : -1); draw(); }   // it wanders off, in its own time
     if (st.phase === 'drive'){
       st.legT += dt;
-      const D = st.leg + st.dist;
+      const D = st.leg + st.dist, dr = DRIVE.deer[st.leg];
+      if (dr && !st.deerDone && dr.at - st.dist < -.1) st.deerDone = true;   // skipped past (the checks' warp)
+      else if (dr && !st.deerDone && dr.at - st.dist <= .02){   // the deer: right in front of you, or passing by
+        st.deerDone = true;
+        if (Math.abs(st.carX - (driveCenter(st.leg + dr.at) + dr.u)) < DRIVE.deerTol){
+          st.phase = 'deer'; st.steer = 0; st.stopped++; if (snd){ snd.engine(false); snd.bank(); }
+          ui.say(words('drive.' + dr.kind + '.stop'));
+          later(() => { if (st.phase !== 'deer') return; st.phase = 'drive'; hear(); }, 2400);
+          raf = requestAnimationFrame(frame); return;
+        }
+        ui.say(words('drive.' + dr.kind + '.pass'));
+      }
+      if (st.leg < DRIVE.legs - 1 && st.slept < st.leg && st.legT > DRIVE.sleepAt && st.legT - st.lastSay > 3){ st.slept = st.leg; ui.say(wordAt('drive.sleep', st.leg)); }   // somebody talks in their sleep
       if (st.steer) st.carX += st.steer * DRIVE.steer * dt;
       else if (st.still) st.carX += Math.max(-.9 * dt, Math.min(.9 * dt, driveCenter(D) - st.carX));   // reduced motion: the car finds the middle
       st.carX = Math.max(-1.5, Math.min(1.5, st.carX));

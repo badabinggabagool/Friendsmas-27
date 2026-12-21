@@ -2998,3 +2998,6 @@ The Antenna made more fun. Tilt the rabbit ears far enough off Monty and the sno
 
 ## Round 523: The Countdown gets a cut-in and a dedication
 The Countdown made more fun. The DJ now barges into the middle of the second song ("Whoa, wrong record!"), a grey sliver in the yellow strip you have to let go for. And near the end comes a pink stretch with a heart over it: the DJ's dedication, "This next one goes out to Regis. From... somebody in homeroom." It's the one bit of DJ worth breaking the rule for: tape it and the tape keeps it (it wears out first); skip it and you remember it word for word anyway. The dedication doesn't count against a clean tape. New voice in [voices]: dj. S.mixtape keeps m and k as before, plus ded.
+
+## Round 524: The Drive Home has deer, a moose and sleep talk
+The Drive Home made more fun. Each leg after the first has someone standing in the road: a deer, another deer, and on the last leg, alone, a moose. Steer round it and it watches you pass, judging the driving; drive straight at it and you stop, and it stares from the headlights and leaves when it's good and ready (a moose has nowhere to be). And while there's anyone in the back, somebody talks in their sleep once a leg ("No. The other pizza.", "Love you, man."). Snowbanks, ruts and houses as before; S.drive unchanged, S.driveDeer counts the stops.
