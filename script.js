@@ -268,15 +268,15 @@ picture: Caspar David Friedrich winter night: moon, pines, lit house past a froz
 # Thin ice costs nothing.
 kind: Timing
 title: The Frozen Pond
-story: A frozen pond between you and the lights. Stop the marker on thick ice.
+story: A frozen pond between you and the lights. Stop the marker on thick ice. Walking on water, basically.
 legend.thin: Thin ice
 legend.thick: Thick ice
 legend.perfect: Perfect
 stop: Stop!
 # "win" is thick ice, "perfect" is the gold strip, "lose" is thin ice.
-win: Solid ice. You glide across like you meant to.
-perfect: Dead center. On a post at the far edge, a lucky mitten. Like someone left it for you.
-lose: Crack. Splash. You wade out soaked and shivering.
+win: Solid ice. You glide across like you have a skating sponsor.
+perfect: Dead center. On a post at the far edge, a lucky mitten. Tip for the talent.
+lose: Crack. Splash. You wade out soaked, still smiling for a camera that isn't there.
 
 [snowfort]
 # A slingshot game seen from the side, after Angry Birds and Crush the Castle. Four
