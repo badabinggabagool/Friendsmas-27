@@ -3040,3 +3040,6 @@ The Coat Check made more fun. Hand over the wrong coat and instead of a plain he
 
 ## Round 537: The Porch Light, and the street answers
 The Porch Light made more fun. Jiggle the bulb back on fast (within PORCH.quick seconds of it going out) and somebody across the street notices: their porch light comes on, then the next house's, one by one down the street, in Van Gogh's night. Once three are lit he keeps walking even while your bulb is out, slower; with all five, the ending changes: every light on the street is on, and nobody asks who everyone was waiting for. Slow jiggles still work as before. S.porch unchanged.
+
+## Round 538: Five to Midnight, and the magpie's gift
+Five to Midnight made more fun. Monet's magpie no longer just watches from the corner: every sweep it hops a little closer (curious, then eyeing his tie, then right by his hand: don't move; well, move, gently). When he stands up, it's at the angel's wing tip, and it has left something there: a bottle cap, shiny. Magpies don't give gifts. This one did. Same four sweeps; S.angel unchanged.

@@ -5499,7 +5499,8 @@ GAMES.crayon = (t, ui) => {
    to bring his arms and legs up through the snow, let go to bring them down. Each full sweep
    presses the angel deeper (ANGEL.sweeps of them). The yellow square on the snow is the light from
    their window. S.angel: true once he's made it,  --- */
-const ANGEL = { sweeps: 4, up: 1.6, down: 2.2, top: .92, bottom: .08, cx: 80, cy: 58 };
+const ANGEL = { sweeps: 4, up: 1.6, down: 2.2, top: .92, bottom: .08, cx: 80, cy: 58,
+  hops: [[0, 0], [-14, -6], [-28, -14], [-40, -20], [-30, -40]] };   // the magpie, a hop closer every sweep, until it's by his hand
 const ANGEL_FLAKES = Array.from({ length: 26 }, (_, i) => [(i * 47) % 156 + 2, (i * 29) % 96 + 2]);
 // The snow is painted the way Monet painted it in The Magpie: never white, but broken strokes of
 // lilac, blue, cream and pink, warm gold where their window's light falls, violet in every hollow.
@@ -5508,7 +5509,7 @@ const ANGEL_FLAKES = Array.from({ length: 26 }, (_, i) => [(i * 47) % 156 + 2, (
 function magpieSvg(dx, dy, k){
   return `<g shape-rendering="geometricPrecision" transform="translate(${134 + dx} ${86 + dy}) scale(${k}) translate(-134 -86)"><path d="M137 84 L150 88 L149 89.4 L137 86 Z" fill="#2f5d63"/><ellipse cx="134" cy="84" rx="4.6" ry="2.9" fill="#15161f"/><ellipse cx="134.6" cy="85.4" rx="3" ry="1.4" fill="#f3f1ea"/><path d="M131.5 82.3 Q134 80.6 136.6 82.6" stroke="#f3f1ea" stroke-width=".9" fill="none"/><circle cx="129.4" cy="82" r="2" fill="#15161f"/><path d="M127.6 81.6 L125.8 82 L127.6 82.6 Z" fill="#15161f"/><circle cx="128.8" cy="81.5" r=".35" fill="#f3f1ea"/><path d="M134 87 L133.4 89 M135.4 87 L135.6 89" stroke="#15161f" stroke-width=".4"/></g>`;
 }
-function angelBack(){
+function angelBack(noBird){
   let s = svgRect(0, 0, 160, 100, '#cdd6ea');
   const COOL = ['#bdb8de', '#c6d5ee', '#eeebe0', '#e6d7e0', '#f6f7fb', '#b4c4e4'], WARM = ['#f5d98f', '#f2c879', '#fbe7b5', '#f0d2a0'];
   let dabs = '';
@@ -5522,7 +5523,7 @@ function angelBack(){
   // the light from their window lies on the snow, a warm square with a cross in it; a shadow passes now and then
   s += `<polygon points="44,0 116,0 122,26 38,26" fill="#ffc95e" opacity=".42"/>` + svgRect(79, 0, 2, 26, '#a9a3d6', .55) + svgRect(41, 12, 78, 2, '#a9a3d6', .5);
   // the magpie, black and white with a long blue-green tail, looking at him sideways
-  s += magpieSvg(0, 0, 1) + `<ellipse cx="135" cy="90" rx="5" ry=".8" fill="#8f8fc4" opacity=".6"/>`;
+  if (!noBird) s += magpieSvg(0, 0, 1) + `<ellipse cx="135" cy="90" rx="5" ry=".8" fill="#8f8fc4" opacity=".6"/>`;
   s += `<g class="angelpass"><polygon points="60,0 70,0 72,26 58,26" fill="#2a2236" opacity=".12"/></g>`;
   // his footprints, coming in from the bottom edge of the picture
   for (let i = 0; i < 6; i++) s += svgRect(i % 2 ? 84 : 76, 99 - i * 6, 2.4, 3.2, '#9a97cc');
@@ -5548,8 +5549,9 @@ function angelRegis(a){   // Regis from above: head at the top, the purple suit,
   s += svgDisc(cx, cy - 13, 4.2, '#f0c3a0') + svgRect(cx - 4, cy - 17.6, 8, 3, '#2b2238') + svgRect(cx - 2, cy - 13, 1, 1, K) + svgRect(cx + 1, cy - 13, 1, 1, K) + svgRect(cx - 1.2, cy - 10.8, 2.4, .7, '#9e2f45');
   return s;
 }
+const angelBird = n => { const [dx, dy] = ANGEL.hops[Math.min(n, ANGEL.hops.length - 1)]; return magpieSvg(dx, dy, 1) + `<ellipse cx="${135 + dx}" cy="${90 + dy}" rx="5" ry=".8" fill="#8f8fc4" opacity=".6"/>`; };
 function angelSvg(done){
-  return svgScene(done ? words('angel.picture.done') : words('angel.picture'), angelBack() + '<g id="angdyn"></g>'
+  return svgScene(done ? words('angel.picture.done') : words('angel.picture'), angelBack(true) + '<g id="angdyn"></g>'
     + `<g class="snowfall">${ANGEL_FLAKES.map(([x, y]) => svgRect(x, y, 1, 1, '#ffffff')).join('')}${ANGEL_FLAKES.map(([x, y]) => svgRect(x, y - 100, 1, 1, '#ffffff')).join('')}</g>`);
 }
 function angelSound(){   // a soft hush for every sweep, louder the faster it goes; snow creaking; a far-off party behind glass
@@ -5575,20 +5577,21 @@ GAMES.angel = (t, ui) => {
   let snd = null, last = 0;
   ui.scene(`<div class="roombox"><div class="roomwrap pixel">${angelSvg(false)}</div></div>`);
   const dyn = () => $('#angdyn');
-  const draw = () => { const el = dyn(); if (el) el.innerHTML = angelPrint(Math.max(st.a, st.sweeps ? 1 : 0), st.sweeps + (st.a > .05 ? .5 : 0)) + angelRegis(st.a); };
+  const draw = () => { const el = dyn(); if (el) el.innerHTML = angelPrint(Math.max(st.a, st.sweeps ? 1 : 0), st.sweeps + (st.a > .05 ? .5 : 0)) + angelRegis(st.a) + angelBird(st.sweeps); };
   const finish = () => {
     st.done = true; st.held = false; S.angel = true;
     if (snd) snd.move(0);
     const keep = cleanup; cleanup = null; ui.finish(words('angel.done')); cleanup = keep;   // the last bell rings out under Continue
     ui.scene(`<div class="roombox"><div class="roomwrap pixel">${angelSvg(true)}</div></div>`);
-    const el = dyn(); if (el) el.innerHTML = angelPrint(1, ANGEL.sweeps + 1);   // he's stood up: just the angel, wings wide, and his footprints going on to the door
+    const el = dyn(); if (el) el.innerHTML = angelPrint(1, ANGEL.sweeps + 1) + angelBird(ANGEL.sweeps) + svgDisc(ANGEL.cx + 15, ANGEL.cy - 19, 1.5, '#e8c43a') + svgDisc(ANGEL.cx + 14.6, ANGEL.cy - 19.4, .5, '#fff3c4');   // he's stood up: just the angel, wings wide, the magpie, and what it left by the angel's hand
+    sayMore($('#dialog'), words('angel.magpie'));
   };
   const frame = now => {
     const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
     const before = st.a;
     st.a = Math.max(0, Math.min(1, st.a + (st.held ? ANGEL.up : -ANGEL.down) * dt));
     if (snd) snd.move(Math.abs(st.a - before) / Math.max(dt, .001));
-    if (st.a >= ANGEL.top && st.armed){ st.armed = false; st.sweeps++; if (snd) snd.sweep(st.sweeps - 1); if (st.sweeps < ANGEL.sweeps) ui.say(words('angel.more')); }
+    if (st.a >= ANGEL.top && st.armed){ st.armed = false; st.sweeps++; if (snd) snd.sweep(st.sweeps - 1); if (st.sweeps < ANGEL.sweeps) ui.say(wordAt('angel.more', st.sweeps - 1)); }   // and the magpie hops closer
     if (st.a <= ANGEL.bottom) st.armed = true;
     if (st.sweeps >= ANGEL.sweeps && st.a <= ANGEL.bottom && !st.held) return finish();
     draw();

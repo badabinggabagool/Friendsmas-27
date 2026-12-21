@@ -3137,8 +3137,12 @@ story: Five to midnight. Their front yard. You lie down in the snow, just for a 
 story.porch: Five to midnight. Their front yard, the porch light on. You lie down in the snow, just for a minute.
 sweep: Sweep
 keys: Hold Sweep (or Space) to raise your arms. Let go to bring them down.
-more: Again.
+# After each sweep but the last, in order: Monet's magpie hops a little closer every time.
+more: Again. The magpie hops closer. Curious.
+more: Again. Closer. It's looking at your tie.
+more: Again. It's right by your hand. Don't move. Well, move. Gently.
 done: You stand up. A snow angel in their yard, wings wide. You leave it there.
+magpie: The magpie leaves something by the angel's hand: a bottle cap, shiny. Magpies don't give gifts. This one did.
 # What the picture shows, for screen readers: Regis in the snow, then only the angel.
 picture: From above, painted like Monet's snow, in broken strokes of lilac, blue and gold: Regis in a purple suit lying on his back in the snow, in the square of light from a window, and a magpie in the corner watching
 picture.done: From above: a violet snow angel pressed into the yard, wings wide, in the window's light, and the magpie still watching
