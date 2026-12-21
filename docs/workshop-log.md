@@ -2857,3 +2857,6 @@ At M's word, the rooftop talk branches and keeps going. The two exchanges that w
 
 ## Round 476: the pond, funnier
 First of the diamond middles, made funnier at M's word, same beats and lengths. The Frozen Pond: walking on water, basically; a skating sponsor; the mitten is a tip for the talent; and the splash ends with Regis still smiling for a camera that isn't there. Words only, script keys unchanged.
+
+## Round 477: the snow fort, funnier
+The Snow Fort's lines, sharper: fruitcake sinks because fruitcake usually does, sarcastic clapping, somebody tell his carrot, pity aim, a fort that's mostly snow, the mitten from a snowman who won't be needing hands, and a leftover fruitcake that will outlive us all. Regis's last word stays as it was. Words only.

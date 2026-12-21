@@ -285,7 +285,7 @@ lose: Crack. Splash. You wade out soaked, still smiling for a camera that isn't 
 # ends, Regis has the last word ("after").
 kind: Slingshot
 title: The Snow Fort
-story: Three snowmen, one fort. "You host game shows? Play for once." Candy-cane slingshot. Four unwanted fruitcakes.
+story: Three snowmen, one fort. "Game show host? Play one for once." Candy-cane slingshot. Four fruitcakes nobody asked for.
 # Added to the story if Regis went through the ice on the Frozen Pond.
 soaked: Middle snowman points at your wet trousers. "He fell in the pond!" One laughs his nose off.
 first: Knock all three snowmen down.
@@ -294,18 +294,18 @@ keys: Drag back and let go, or aim with up/down and hold Space.
 touch: Drag back on the picture and let go.
 fire: Fling
 # After a shot, while there are fruitcakes left.
-miss: Thud. Fruitcake sinks. Snowmen snicker.
-hit: The fort shakes, but no snowman falls.
-down.one: One snowman down!
-down: That knocks down {n} snowmen at once!
+miss: Thud. The fruitcake sinks. Fruitcake usually does.
+hit: The fort shakes. The snowmen clap, sarcastically.
+down.one: One snowman down! Somebody tell his carrot.
+down: {n} snowmen at once! Somebody call Guinness.
 # After two shots that knock nobody down. From then on the dotted line shows the whole flight.
-help: The dotted line now shows the whole flight.
+help: Fine. The dotted line now shows the whole flight. Pity aim.
 # How it ends. A first win adds the coin line, then a line about any fruitcakes left over.
-win: The last snowman falls apart, and the fort is yours.
-win.mitten: One of them leaves behind a lucky mitten.
-spare.one: You still have one fruitcake. Nobody wants it.
-spare: You still have {n} fruitcakes. Nobody wants them.
-lose: Out of fruitcakes. The snowmen climb out and pelt you with snowballs until you leave.
+win: The last snowman falls apart. The fort is yours. It's mostly snow.
+win.mitten: One leaves a lucky mitten. He won't be needing hands.
+spare.one: One fruitcake left. It will outlive us all.
+spare: {n} fruitcakes left. Regift them.
+lose: Out of fruitcakes. The snowmen pelt you until you leave, then pelt where you stood.
 # Said out loud by Regis after the win or the loss, under the line above.
 after: regis: Motherfuckers, where's my money?
 
