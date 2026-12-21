@@ -9228,7 +9228,8 @@ GAMES.name = (t, ui) => {
    card picked up, and reaches eight o'clock with the last one. S.cue keeps how many were read too soon. */
 const CUE = {
   cards: ['hello', 'name', 'place', 'prizes', 'wheel', 'meet'],                       // the right order
-  spots: { hello: [104, 91, -8], name: [36, 86, 6], place: [129, 78, 4], prizes: [84, 82, -5], wheel: [146, 92, 9], meet: [22, 61, -4] },   // where each lands: x, y, tilt
+  strays: ['milk', 'joy'],                                                             // two cards on the floor that aren't his opening: a shopping list, and a note from Joy
+  spots: { milk: [116, 88, 14], joy: [50, 90, -10], hello: [104, 91, -8], name: [36, 86, 6], place: [129, 78, 4], prizes: [84, 82, -5], wheel: [146, 92, 9], meet: [22, 61, -4] },   // where each lands: x, y, tilt
   hots: [                                                                              // things to tap in the basement, each with its "at." line
     { id: 'door',   label: 'Doorway at the top of the stairs', l: 1.25, t: 2,  w: 11.25, h: 30 },
     { id: 'clock',  label: 'Clock',                            l: 36.9, t: 7,  w: 8.75,  h: 14 },
@@ -9315,13 +9316,14 @@ function cueSvg(st){
     + `<polygon points="146.4,47 148.6,47 148.2,49.2 146.8,49.2" fill="${INK}"/>`      // the spigot
     + `<rect x="150" y="49" width="3.4" height="3" fill="${CREAM}" stroke="${INK}" stroke-width=".45"/>`;   // the cup under it
   // the cards still on the floor: white index cards with a red line along the top
-  CUE.cards.forEach(id => {
-    if (st.got.includes(id)) return;
+  CUE.cards.concat(CUE.strays).forEach(id => {
+    if (st.got.includes(id) || (st.strays || []).includes(id) || (st.done && CUE.strays.includes(id))) return;
     const [x, y, r] = CUE.spots[id];
     s += `<g transform="rotate(${r} ${x + 4} ${y + 2.5})">`
       + svgRect(x + .7, y + .8, 8, 5, INK, .25)
-      + `<rect x="${x}" y="${y}" width="8" height="5" fill="#fffdf4" stroke="${INK}" stroke-width=".45"/>`
-      + svgRect(x, y + .8, 8, .55, RED) + svgRect(x + 1, y + 2.2, 6, .35, '#7d94b8') + svgRect(x + 1, y + 3.4, 5, .35, '#7d94b8') + '</g>';
+      + `<rect x="${x}" y="${y}" width="8" height="5" fill="${id === 'joy' ? '#f6d8e0' : id === 'milk' ? '#fff3c4' : '#fffdf4'}" stroke="${INK}" stroke-width=".45"/>`
+      + (id === 'joy' ? `<path d="M${x + 4} ${y + 3.8} l-1.2 -1.2 a.7 .7 0 0 1 1.2 -.8 a.7 .7 0 0 1 1.2 .8 Z" fill="${RED}"/>` + '</g>' : '')   // Joy's note: pink, a heart
+      + (id === 'joy' ? '' : svgRect(x, y + .8, 8, .55, RED) + svgRect(x + 1, y + 2.2, 6, .35, '#7d94b8') + svgRect(x + 1, y + 3.4, 5, .35, '#7d94b8') + '</g>');
   });
   // young Regis at the foot of the stairs, stretched into Lawrence angles: brown suit, cream
   // shirt, the gold tie already crooked, in the same place and the same size as ever
@@ -9429,22 +9431,28 @@ function cueDescending(){
   return `<svg class="duchamp" viewBox="0 0 160 100" aria-hidden="true" shape-rendering="geometricPrecision">${s}</svg>`;
 }
 GAMES.cards = (t, ui) => {
-  const order = CUE.cards.slice();
+  const order = CUE.cards.concat(CUE.strays);
   for (let i = order.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
-  const st = { got: [], done: false };
+  const st = { got: [], done: false, strays: [] };
   let early = 0;
   const snd = cueSound();                            // the press that brought you here starts it
   if (snd) cleanup = () => snd.close();
   const draw = () => drawScene(ui, cueSvg(st), st.done ? [] : CUE.hots, id => { if (snd) snd.look(id); ui.say(words('cuecards.at.' + id)); });   // a look around doesn't use up a card; once the room ends, the spots go, so a look can't wipe out how it ended
   const buttons = () => {
     ui.controls(`<div class="choices choices--two">${order.map((k, i) =>
-      `<button class="btn btn--alt" type="button" data-k="${k}"${st.got.includes(k) ? ' disabled' : ''}><span class="num">${i + 1}</span>${esc(words('cuecards.card.' + k))}</button>`).join('')}</div><p class="muted">${words('cuecards.keys')}</p>`);
+      `<button class="btn btn--alt" type="button" data-k="${k}"${st.got.includes(k) || st.strays.includes(k) ? ' disabled' : ''}><span class="num">${i + 1}</span>${esc(words('cuecards.card.' + k))}</button>`).join('')}</div><p class="muted">${words('cuecards.keys')}</p>`);
     document.querySelectorAll('#controls [data-k]').forEach(b => { b.onclick = () => pick(b.dataset.k); });
     onKey = e => { const n = +e.key; if (n >= 1 && n <= order.length) pick(order[n - 1]); };
     focus($('#controls [data-k]:not([disabled])'));
   };
   const pick = k => {
-    if (st.got.includes(k)) return;
+    if (st.got.includes(k) || st.strays.includes(k) || st.done) return;
+    if (CUE.strays.includes(k)){   // not part of the opening at all: read to the chairs anyway
+      st.strays.push(k); early++; if (snd) snd.pick();
+      ui.say(words('cuecards.stray.' + k));
+      if (snd){ const m = words('cuecards.stray.' + k).match(/"([^"]+)"/); if (m) snd.read(m[1], true); }
+      return buttons();
+    }
     const next = CUE.cards[st.got.length];
     if (snd) snd.pick();
     if (k === next){
@@ -9467,6 +9475,7 @@ GAMES.cards = (t, ui) => {
       if (snd) snd.done();
       const keep = cleanup; cleanup = null;
       ui.finish(words('cuecards.done') + ' ' + (early ? plural('cuecards.mixed', early) : words('cuecards.clean')));
+      sayMore($('#dialog'), st.strays.includes('joy') ? words('cuecards.joy.read') : words('cuecards.joy.kept'));   // the seventh card
       sayMore($('#dialog'), words('cuecards.call'));
       cleanup = keep;                                 // the ON AIR switch lands under Continue
     };

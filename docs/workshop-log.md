@@ -3007,3 +3007,6 @@ The Knot made more fun. A wrong step no longer always makes the same bow: each w
 
 ## Round 526: The Rehearsal gets a roommate
 The Rehearsal made more fun. From the second take on, the roommate bangs on the bathroom door in the middle of the pause (the mirror rattles, a new knock sound), with a new complaint each time: some of us need the bathroom, are you talking to the mirror again, I can hear you pausing. Holding through it is the trick. When he finally lands the line, the roommate answers too, from the hall: yes, final answer, now open the door. Same drips, same scoring; S.rehearsal unchanged.
+
+## Round 527: Five Minutes to Air finds two cards that aren't the opening
+Five Minutes to Air made more fun. Two more cards are on the basement floor now, and only six of the eight are his opening: a yellow shopping list (MILK, EGGS, BREAD; read it to the chairs and somebody upstairs writes it down) and a pink one with a heart, Joy's note: YOU'LL BE GREAT. Read Joy's card out and it's oh, that one's not for them; either way it goes in his breast pocket, and the end says it stays there for thirty years. A stray read out counts as out of order. S.cue unchanged in meaning; the check's cards player still picks the six in order.

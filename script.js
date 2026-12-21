@@ -1702,7 +1702,7 @@ start: Pick them up
 painting: Cue Cards Descending a Staircase
 painting.note: Oil. Bottom step.
 ask: First card?
-keys: Tap next, or press 1 to 6.
+keys: Tap next, or press 1 to 8. Not every card is the opening.
 more: ...
 # What is written on each card, in the right order. Keep them short.
 card.hello: HELLO!
@@ -1711,6 +1711,11 @@ card.place: CHURCH BASEMENT
 card.prizes: PRIZES
 card.wheel: WHEEL
 card.meet: CONTESTANTS
+# Two more cards on the floor that aren't the opening. Read them out and the chairs hear them.
+card.milk: MILK, EGGS, BREAD
+card.joy: YOU'LL BE GREAT —J
+stray.milk: Chairs only: "Milk! Eggs! Bread!" Somebody upstairs writes it down.
+stray.joy: Chairs only: "You'll be great. Love, J." ...Oh. That one's not for them.
 read.hello: regis: Good evening! Welcome to the first show!
 read.name: regis: Your host, Regis. Real name.
 read.place: regis: Live, church basement! Coffee urn in the corner sponsors us.
@@ -1736,6 +1741,8 @@ done: Six cards, in order, in hand.
 clean: None out of order. Hands shaking anyway.
 mixed: {n} out of order, to folding chairs. They won't tell.
 mixed.one: One out of order, to folding chairs. They won't tell.
+joy.kept: The card from Joy goes in your breast pocket. It stays there for thirty years.
+joy.read: You put Joy's card in your breast pocket anyway. Read once, kept forever.
 call: Roommate, over the rail: "Thirty seconds! Tie's crooked! Also your fly!"
 # What the picture shows, for screen readers. The picture is cueSvg(), after Jacob Lawrence;
 # the fall over it is Duchamp's.
