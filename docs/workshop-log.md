@@ -2941,3 +2941,6 @@ The Answering Machine is a pivot, so one line only: so high up and so quiet the 
 
 ## Round 504: the darkroom, one line funnier
 The Darkroom, one line: three prints dripping, and the bathroom smells like a crime scene. The taped-on cardboard arm was already the joke, and "They brought me anyway" stays. Words only.
+
+## Round 505: still life, funnier
+Still Life, two lines: the photograph always has one friend mid-blink, and a full table says something has to go, choose wisely. The hollow trophy and the tradition lemon stay. Tenth diamond done: all thirty middles have had a pass. Words only.

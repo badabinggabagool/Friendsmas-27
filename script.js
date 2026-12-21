@@ -2433,7 +2433,7 @@ title: Still Life
 story: Four a.m. Prints drying. Empty kitchen table. Put four things on it.
 keys: Tap four, or 1 to 8. Tap again: undo.
 paint: Paint it
-full: Full. Something off first.
+full: Full. Something has to go. Choose wisely, Regis.
 glazing: Colour, glaze by glaze.
 name.trophy: Trophy
 name.coins: Gold Coins
@@ -2449,7 +2449,7 @@ watch: Twenty years. It counts.
 mic: Your microphone. Where the skull goes.
 lemon: Half-peeled. Nobody knows why. Tradition.
 pie: Somebody saved you a slice.
-photo: Friends squinting at a flash.
+photo: Friends squinting at a flash. One mid-blink, always.
 candle: Nearly done.
 placard: Regis, Still Life with {a}, {b}, {c} and {d}. Oil on kitchen table.
 verdict.gold: It glows. It's cold. A museum buys it.
