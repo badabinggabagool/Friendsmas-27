@@ -2018,7 +2018,7 @@ picture: Comic page, four panels, thick lines, printed dots: boss behind big des
 # doors he held, for the Finale's audience and the credits. The picture is elevatorSvg(), a woodcut.
 kind: Mind the doors
 title: The Elevator
-story: Signed. Studio below, live soon.
+story: Signed. Studio below, live soon. Thirty floors to practice looking famous.
 ask: regis.thinks: Alone, rehearsing famous.
 keys: Shout. 1 or 2.
 hold: Hold it
@@ -2029,11 +2029,11 @@ stop: Ding. Tuba, hurrying. Man attached.
 stop: Ding. Enormous poinsettia. Woman behind.
 stop: Ding. Three-tier cake. No hands.
 stop: Ding. Floor manager, cards flying.
-held: Tuba over your head.
-held: Leaves, your hair.
-held: Cake at chin height.
+held: Tuba over your head. Your hair is in B-flat now.
+held: Poinsettia in your face. Festive suffocation.
+held: Cake at chin height. Do not sneeze.
 held: Cards fan: BREATHE on top.
-closed: Stairs. Tuba first.
+closed: Stairs, for him. Every flight, in tuba.
 closed: Stairs, plant high.
 closed: Stairs. Cake, slowly.
 closed: Stairs. Cards shuffling.

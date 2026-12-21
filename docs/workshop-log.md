@@ -2920,3 +2920,6 @@ The Surprise, sharper: a dark house that's a surprise party or burglars, candles
 
 ## Round 497: the contract, funnier
 The Contract, two replies: an exec who doesn't blink, and you check that he can; and a pen that was already out. "Just this once. It wasn't once." stays, because it's the point. Words only.
+
+## Round 498: the elevator, funnier
+The Elevator, sharper: thirty floors to practice looking famous, hair in B-flat under the tuba, festive suffocation by poinsettia, a cake at chin height (do not sneeze), and the tuba man taking the stairs, every flight in tuba. Words only.
