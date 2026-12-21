@@ -897,7 +897,7 @@ panel.caption: SATISFIED CUSTOMER
 panel.balloon: I DIDN'T ASK | ABOUT THE | JAGUAR.
 panel.picture: A comic-book panel in red dots on yellow: a woman with blue hair and a single tear says, in a speech balloon, I didn't ask about the jaguar
 # Only if the golden monkey statue is in your bag: just before the last "ad" line.
-monkey: regis.thinks: It's in my bag. It's right here in my bag.
+monkey: regis.thinks: It's in my bag. It's right here in my bag. Act natural.
 end: The screen goes gold, then black. The TV clicks off, pleased with itself. Somewhere behind you, a door creaks open.
 wait: Skip ad in {n}
 skip: Skip ad
@@ -918,7 +918,7 @@ left.name: Slide the knot left
 right: ▶
 right.name: Slide the knot right
 wire: Wire {n}
-keys: 1 or 2: wire. Arrows slide the knot. Or drag.
+keys: 1 or 2: wire. Arrows slide the knot. Or drag. You're one, you'll figure it out.
 level.1: The top wire hangs level. Your first win.
 level.2: The little wire hangs level. You drool, proudly.
 hint: Heavy things want the knot closer. Like uncles.
@@ -951,7 +951,7 @@ vote: mom: Star, or heart?
 star: ☆ Star
 heart: ♥ Heart
 done.star: Star. Bigger than the present.
-done.heart: Heart. Bigger than the name.
+done.heart: Heart. Bigger than the name. Dad will pretend not to cry.
 done: REGIS. Backwards S. Signature move.
 after: mom: Dad'll keep that tag forever.
 # What the picture shows, for screen readers.

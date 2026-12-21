@@ -2947,3 +2947,6 @@ Still Life, two lines: the photograph always has one friend mid-blink, and a ful
 
 ## Round 506: second pass, first diamond
 Second pass on the first diamond's middles, lines the first pass left alone: in the shed, your reflection trying his key on you is bold, and a key under the rug is security; at the snow fort, physics is on your side, mostly. The pond needed nothing more. Words only.
+
+## Round 507: second pass, second diamond
+Second pass on the second diamond: Regis thinks "act natural" with the Jackpot King's monkey in his bag, the mobile's controls tell a one-year-old he'll figure it out, and a heart on the tag means Dad will pretend not to cry. Words only.
