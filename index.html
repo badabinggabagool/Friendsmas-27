@@ -10074,7 +10074,14 @@ const MAKEUP = {
   rub: 2.2, dab: 4.4,                  // how far a rub and a button dab reach, in sprite pixels
   steps: [.3, .6],                     // a line at each of these shares
   turn: .6,                            // at this share the man in the mirror turns round to face him
-  done: .9                             // and at this share he's all there
+  done: .9,                            // and at this share he's all there
+  // Each bit of him comes back as he was when that bit was powdered: first at eight, in the striped
+  // pyjamas from The Star, then at fifteen in the orange shirt from The Antenna, then at twenty-two
+  // in the brown suit from The Rehearsal. When he turns round he's a patchwork of his own ages; all
+  // there, it settles into tonight's purple and gold.
+  eras: [[.3, { u: '#7fa7d9', U: '#5f87b9', l: '#e9eef7', y: '#e9eef7', h: '#6a4a2a', H: '#8a6a4a' }],
+    [.6, { u: '#d0603a', U: '#a8482a', l: '#e8885a', y: '#d0603a', h: '#3a2a1e', H: '#5a4232' }],
+    [1, { u: '#7a4d2c', U: '#5a3a24', l: '#a0703c', h: '#3a2a20', H: '#5a4232' }]]
 };
 /* The colour of each of his pixels seen from behind: the face is hair, the ears and the back of the
    neck stay skin, the tie and the shirt front are the suit. */
@@ -10204,27 +10211,31 @@ GAMES.makeup = (t, ui) => {
   const { x: ox, y: oy, k } = MAKEUP.at;
   const cells = [];                                             // every pixel of him that has a colour
   HOST.forEach((row, j) => [...row].forEach((ch, i) => { if (HOST_PAL[ch]) cells.push(j * 16 + i); }));
-  const on = new Set();
+  const on = new Set(), era = {};
   let step = 0, over = false;
+  const ch = c => HOST[Math.floor(c / 16)][c % 16];
+  const eraFill = c => (era[c] != null && MAKEUP.eras[era[c]][1][ch(c)]) || HOST_PAL[ch(c)];   // the colour of that bit, at the age it came back
   const snd = makeupSound();                         // the press that brought you here starts it
   if (snd) cleanup = () => snd.close();
   ui.scene(`<div class="roombox"><div class="roomwrap pixel makeup">${makeupSvg(on)}</div></div>`);
   const svg = $('.makeup svg'), puff = $('#mpuff');
   const share = () => on.size / cells.length;
-  let turned = false;
-  const turn = () => { turned = true; svg.querySelectorAll('[data-f]').forEach(el => el.setAttribute('fill', el.dataset.f)); };   // he turns round to face himself
+  let turned = false, justTurned = false;
+  const turn = () => { turned = true; svg.querySelectorAll('[data-m]').forEach(el => el.setAttribute('fill', eraFill(+el.dataset.m))); justTurned = true; };   // he turns round to face himself: all his ages at once
   const powder = (cx, cy, r) => {                               // cx, cy in sprite pixels
     cells.forEach(c => {
       const i = c % 16, j = Math.floor(c / 16);
       if (on.has(c) || (i + .5 - cx) ** 2 + (j + .5 - cy) ** 2 > r * r) return;
-      on.add(c); const el = svg.querySelector(`[data-m="${c}"]`); if (el) el.setAttribute('opacity', 1);
+      on.add(c); era[c] = MAKEUP.eras.findIndex(([upto]) => share() < upto);
+      const el = svg.querySelector(`[data-m="${c}"]`); if (el){ el.setAttribute('opacity', 1); if (turned) el.setAttribute('fill', eraFill(c)); }
     });
     if (over) return;
     if (snd) snd.solid(share());
     if (share() >= MAKEUP.done){
       over = true;
       if (!turned) turn();
-      cells.forEach(c => { on.add(c); const el = svg.querySelector(`[data-m="${c}"]`); if (el) el.setAttribute('opacity', 1); });
+      cells.forEach(c => { on.add(c); if (era[c] == null) era[c] = 2; const el = svg.querySelector(`[data-m="${c}"]`); if (el){ el.setAttribute('opacity', 1); el.setAttribute('fill', eraFill(c)); } });
+      later(() => svg.querySelectorAll('[data-m]').forEach((el, n) => later(() => el.setAttribute('fill', el.dataset.f), n * 6)), 900);   // then, a bit at a time, he's tonight
       puff.setAttribute('opacity', 0);
       if (snd) snd.done();
       const keep = cleanup; cleanup = null; ui.finish(words('greenroom.done') + (S.known ? ' ' + words('greenroom.known') : '')); cleanup = keep;   // after the Vault, he's solid at the edges now; the knock comes under Continue
@@ -10234,6 +10245,7 @@ GAMES.makeup = (t, ui) => {
     while (step < MAKEUP.steps.length && share() >= MAKEUP.steps[step]){
       ui.say(step ? words('greenroom.step2') + (S.cue != null ? ' ' + words('greenroom.tie') : '') : words('greenroom.step1')); step++;   // after Five Minutes to Air, the tie
     }
+    if (justTurned){ justTurned = false; sayMore($('#dialog'), words('greenroom.eras')); }
   };
   // rubbing: press on the picture and drag
   const at = e => {

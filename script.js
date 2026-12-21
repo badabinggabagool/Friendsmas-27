@@ -2742,9 +2742,11 @@ powder: Powder
 keys: Rub the puff over your reflection, or press Powder.
 step1: Some hair. The back of your own head. He won't turn round.
 step2: He turns round. The tie. The shoulders. A tired face. Tired shows up on camera.
+# When he turns round: each bit of him came back at the age it was when you powdered it.
+eras: Pyjamas at the knees. A teenager's shirt. The brown suit. All you, in pieces.
 # After Five Minutes to Air, this comes after "step2".
 tie: You straighten the tie without being told.
-done: There you are, facing yourself. Solid enough for one more show.
+done: The pieces settle into tonight. There you are, facing yourself. Solid enough for one more show.
 # After the Vault, added to "done": in that mirror he was see-through at the edges.
 known: In the vault you were see-through at the edges. Not now.
 # What the picture shows, for screen readers.

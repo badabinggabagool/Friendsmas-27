@@ -3028,3 +3028,6 @@ The Hundred made more fun, and kept sad. Every tap that used to say only the sho
 
 ## Round 533: The Darkroom hides something in the silver
 The Darkroom made more fun. Pull a print when it's clear and it's sharp, as before. But leave it in past clear and, for a moment before it goes too dark, words glow up white through the silver: what the friends wrote on the back of each photo (WE SAVED YOUR SEAT, THIS ONE'S FOR REGIS, SAME TIME NEXT YEAR). Pull it right then and you catch it; Regis's last thought changes if you caught any. A gamble between a clean print and the message. S.darkroom and S.darkPrints unchanged; S.darkSecrets counts the messages caught; darkDebug gains secret().
+
+## Round 534: The Green Room brings him back in pieces
+The Green Room made more fun, and a little strange. Each bit of the reflection now comes back as he was when you powdered it: the first third at eight (the striped pyjamas from The Star), the next at fifteen (The Antenna's orange shirt), the rest at twenty-two (The Rehearsal's brown suit). So when he turns round to face himself he's a patchwork of his own ages ("All you, in pieces"), and once he's all there the pieces settle, a bit at a time, into tonight's purple suit and gold tie. Same rubbing, same Powder button; MAKEUP.eras holds the three ages' colours.
