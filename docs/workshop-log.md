@@ -3004,3 +3004,6 @@ The Drive Home made more fun. Each leg after the first has someone standing in t
 
 ## Round 525: The Knot, now with funny wrong knots and eyes shut
 The Knot made more fun. A wrong step no longer always makes the same bow: each wrong direction makes its own knot (a bow, a gold pretzel, a scarf over the shoulder, a tie knotted to his shirt button). And once he gets it right, Joy says do it again with your eyes closed: the picture goes dark, with only a gold dot for each step he feels. Get it right blind and she says perfect; slip and she says open your eyes, I'll fix it, that's what I'm for. S.knot unchanged; S.knotBlind is whether the blind try worked. The check's knot player does both rounds.
+
+## Round 526: The Rehearsal gets a roommate
+The Rehearsal made more fun. From the second take on, the roommate bangs on the bathroom door in the middle of the pause (the mirror rattles, a new knock sound), with a new complaint each time: some of us need the bathroom, are you talking to the mirror again, I can hear you pausing. Holding through it is the trick. When he finally lands the line, the roommate answers too, from the hall: yes, final answer, now open the door. Same drips, same scoring; S.rehearsal unchanged.

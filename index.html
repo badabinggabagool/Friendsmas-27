@@ -5926,12 +5926,13 @@ function rehSound(){   // the tap dripping, his heart under the pause, the bulb'
     drip: () => { const t = ac.currentTime + .01, o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(1500, t); o.frequency.exponentialRampToValueAtTime(600, t + .08); g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .12); o.connect(g); g.connect(out); o.start(t); o.stop(t + .15); },
     beat: () => { const t = ac.currentTime + .01; [0, .18].forEach((d, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(70, t + d); o.frequency.exponentialRampToValueAtTime(40, t + d + .12); g.gain.setValueAtTime(i ? .12 : .2, t + d); g.gain.exponentialRampToValueAtTime(.001, t + d + .16); o.connect(g); g.connect(out); o.start(t + d); o.stop(t + d + .2); }); },
     buzz: on => hg.gain.setTargetAtTime(on ? .03 : .004, ac.currentTime, .05),
+    knock: () => { const t = ac.currentTime + .01; [0, .16].forEach(d => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(110, t + d); o.frequency.exponentialRampToValueAtTime(55, t + d + .1); g.gain.setValueAtTime(.22, t + d); g.gain.exponentialRampToValueAtTime(.001, t + d + .14); o.connect(g); g.connect(out); o.start(t + d); o.stop(t + d + .16); }); },   // the roommate, on the door
     yes: () => { const t = ac.currentTime + .05; [65, 69, 72, 77].forEach((m, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = 440 * Math.pow(2, (m - 69) / 12); g.gain.setValueAtTime(0, t + i * .12); g.gain.linearRampToValueAtTime(.05, t + i * .12 + .02); g.gain.exponentialRampToValueAtTime(.001, t + i * .12 + 2.4); o.connect(g); g.connect(out); o.start(t + i * .12); o.stop(t + i * .12 + 2.5); }); },
     close: () => { try { ac.close(); } catch (e) {} }
   };
 }
 GAMES.pause = (t, ui) => {
-  const st = { speaking: '', drips: 0, held: false, hold: 0, tries: 0, best: -1, done: false, reply: '', drop: -1, idle: 0 };
+  const st = { speaking: '', drips: 0, held: false, hold: 0, tries: 0, best: -1, done: false, reply: '', drop: -1, idle: 0, knockAt: -1, knocks: 0, shake: 0 };
   let snd = null, last = 0, started = false;
   ui.scene(`<div class="roombox"><div class="roomwrap pixel">${rehSvg(false)}</div></div>`);
   const draw = () => {
@@ -5939,6 +5940,7 @@ GAMES.pause = (t, ui) => {
     let s = rehBulb(st.held && st.drips > REH.just + 1) + rehFace(st);
     if (st.drop >= 0) s += svgRect(79.5, 72 + st.drop * 6, 1, 1.6, '#7fd0e8');
     el.innerHTML = s;
+    el.setAttribute('transform', st.shake > 0 ? `translate(${(Math.sin(st.shake * 60) * .8).toFixed(2)} 0)` : '');   // the whole mirror rattles when the door goes
   };
   const score = d => d === REH.just ? 'just' : d < 2 ? 'rush' : d < REH.just ? 'close' : d === REH.just + 1 ? 'over' : 'long';
   const settle = () => {
@@ -5955,6 +5957,7 @@ GAMES.pause = (t, ui) => {
     if (st.done) return;
     st.done = true; S.rehearsal = st.best;
     const keep = cleanup; cleanup = null; ui.finish(st.reply ? words('rehearsal.done.just') : words('rehearsal.done.close')); cleanup = keep;
+    if (st.knocks) sayMore($('#dialog'), st.reply ? words('rehearsal.roommate') : words('rehearsal.roommate.close'));   // the roommate, still at the door
     ui.scene(`<div class="roombox"><div class="roomwrap pixel">${rehSvg(true)}</div></div>`);
     st.held = false; st.speaking = ''; draw();
   };
@@ -5962,10 +5965,12 @@ GAMES.pause = (t, ui) => {
     const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
     if (st.done) return;
     if (st.drop >= 0){ st.drop += dt * 4; if (st.drop >= 1) st.drop = -1; }
+    if (st.shake > 0) st.shake = Math.max(0, st.shake - dt);
     if (st.held){
       st.hold += dt;
       const n = Math.floor(st.hold / REH.beat);
-      if (n > st.drips){ st.drips = n; st.drop = 0; if (snd){ snd.drip(); snd.beat(); snd.buzz(st.drips > REH.just + 1); } }
+      if (n > st.drips){ st.drips = n; st.drop = 0; if (snd){ snd.drip(); snd.beat(); snd.buzz(st.drips > REH.just + 1); }
+        if (st.drips === st.knockAt){ st.knocks++; st.shake = .3; if (snd) snd.knock(); sayMore($('#dialog'), wordAt('rehearsal.knock', st.knocks - 1)); } }   // the roommate, mid-pause. Hold it.
     } else if ((st.idle += dt) > 2.2){ st.idle = 0; st.drop = 0; if (snd) snd.drip(); }   // left alone, the tap still drips, slower
     draw();
     raf = requestAnimationFrame(frame);
@@ -5974,7 +5979,7 @@ GAMES.pause = (t, ui) => {
   const press = on => {
     if (st.done) return;
     begin();
-    if (on && !st.held && st.ready !== false){ st.ready = false; st.held = true; st.hold = 0; st.drips = 0; st.reply = ''; st.speaking = 'start'; ui.say(words('rehearsal.start')); later(() => { if (st.held) st.speaking = 'pause'; }, 450); }
+    if (on && !st.held && st.ready !== false){ st.ready = false; st.held = true; st.hold = 0; st.drips = 0; st.reply = ''; st.knockAt = st.tries >= 1 && st.knocks < 3 ? 2 + (st.tries % 2) : -1; /* from the second take, somebody wants the bathroom */ st.speaking = 'start'; ui.say(words('rehearsal.start')); later(() => { if (st.held) st.speaking = 'pause'; }, 450); }
     else if (!on && st.held){ st.held = false; st.speaking = 'end'; if (snd) snd.buzz(false); settle(); }
   };
   ui.controls(`<button class="btn" id="rehhold" type="button">${words('rehearsal.hold')}</button><p class="muted">${words('rehearsal.keys')}</p>`);

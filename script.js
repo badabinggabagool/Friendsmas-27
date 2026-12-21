@@ -1676,6 +1676,12 @@ close: Closer. Longer.
 over: Nearly. One beat too long. Somebody's mom just changed the channel.
 long: Too long. The contestant has gone home and remarried.
 just: The tap drips. Your reflection leans in, and answers: "Yes."
+# From the second take on, the roommate bangs on the door in the middle of the pause. One line a knock, in order.
+knock: BANG BANG. "Some of us need the bathroom!" Hold it.
+knock: BANG BANG. "Are you talking to the mirror again?" Hold it.
+knock: BANG BANG. "I can hear you pausing!" Hold it.
+roommate: From the hall, muffled: "...Yes! Final answer! Now OPEN THE DOOR."
+roommate.close: From the hall: "Great. Lovely. Now OPEN THE DOOR."
 done.just: Light off. You'll say it that way for thirty years.
 done.close: Good enough. You'll fix it live. Probably.
 # What the picture shows, for screen readers.
