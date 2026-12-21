@@ -1476,7 +1476,7 @@ did: Confetti everywhere. Somebody's eating it.
 did: Heads on shoulders.
 did: Teachers dance. Students look away.
 more: Next song
-last: Last song. Nobody asked.
+last: Last song. Nobody asked. Everybody's staying.
 stay: Stay in the booth
 dance: Dance
 stayed: Sky pulls you out.
@@ -1501,7 +1501,7 @@ ask: regis.thinks: Everyone asleep. Just me, driving.
 keys: Shout left, right. Hold to steer.
 left: ◀ Left
 right: Right ▶
-stop: First house. Porch light on.
+stop: First house. Porch light on. A mom in the window, counting heads.
 stop: Second. She waves, half asleep.
 stop: Last one. Door, wave, gone.
 on: Drive on
@@ -1552,7 +1552,7 @@ right.aww: Four hundred: "aww." One very large grandmother.
 right.quiet: Still. Somebody's stomach. Then still.
 wrong.applause: Clapping. Monty's smile stays. Eyes find you.
 wrong.laugh: Laughter. Nothing funny. Monty waits it out.
-wrong.aww: "Aww." Why? Monty doesn't know either.
+wrong.aww: "Aww." Why? Monty doesn't know either. He goes with it.
 wrong.quiet: Silence. His line hangs, uncaught.
 # After the last line, by how many signs were right: five or six, three or four, or fewer.
 end.great: Manager takes the signs. "You watched them. That's hosting."

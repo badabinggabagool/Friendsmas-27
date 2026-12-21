@@ -2956,3 +2956,6 @@ Second pass on the third diamond: nobody ever straightens the crooked star, nobo
 
 ## Round 509: second pass, fourth diamond
 Second pass on the fourth diamond: a thrown paper earns a curtain's respect, Mrs. Osei squints approval at stripe four, Dad laughs late to be safe, and at the commercial your antenna arms are dead. Words only.
+
+## Round 510: second pass, fifth diamond
+Second pass on the fifth diamond: the last song nobody asked for, and everybody's staying; a mom in the first porch window counting heads; and a wrong Aww that Monty goes with. Words only.
