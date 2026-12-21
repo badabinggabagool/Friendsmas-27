@@ -1220,7 +1220,7 @@ help: Gold line. Follow it.
 pay: osei: Lemonade first. Then money.
 boombox: Buy the boombox
 save: Save it
-bought: Used boombox. Radio loud. Neighbours informed.
+bought: Used boombox. Radio loud. Neighbors informed.
 saved: Envelope, drawer. For something.
 done: Five stripes. Whole street smells green.
 after: regis.thinks: Money, then lemonade. Order matters.
@@ -1453,7 +1453,7 @@ picture.done: Same Davis bedroom, countdown over, tape labelled FRIDAY MIX
 # picture is promSvg(), after Yayoi Kusama: dots on the walls, the floor, the dresses, the ball.
 kind: Keep them dancing
 title: The Last Song
-story: Seventeen. Prom DJ, paid pizza.
+story: Seventeen. Prom DJ. Paid in pizza. Mostly crusts.
 ask: regis.thinks: Booth's safe. Floor's theirs.
 keys: Couch votes: 1 to 3.
 # Nine songs, three a round, and what the floor does with each, in the same order.
@@ -1467,14 +1467,14 @@ song: Big Finish
 song: Slow Again
 song: Teachers' Request
 did: Floor fills. Ties loose.
-did: Couples sway.
-did: Conductor arms, everybody.
-did: Walls buzz.
+did: Couples sway. Chaperones circle.
+did: Conga line. Somebody's the caboose, unwillingly.
+did: Walls buzz. A ceiling tile leaves.
 did: Everybody sings, wrong words.
 did: Elbows out. Dignity gone.
-did: Confetti brains.
+did: Confetti everywhere. Somebody's eating it.
 did: Heads on shoulders.
-did: Teachers dance. Gasps.
+did: Teachers dance. Students look away.
 more: Next song
 last: Last song. Nobody asked.
 stay: Stay in the booth

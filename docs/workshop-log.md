@@ -2883,10 +2883,13 @@ Ask a Hundred, sharper: nine and sitting too close, as warned; Monty would have 
 The Card, sharper: no pressure, some pressure, and a card that is fridge-worthy. TO EVERYBODY stays as it was. Also Ask a Hundred's whole-board line: nobody else is awake to see it (there's no dog in that room). Third diamond done.
 
 ## Round 485: the paper route, funnier
-The Paper Route, sharper: dawn, snow, five houses, then school, glamour; a curtain that takes the paper, rude but fair; a dog nobody asked; the bush, the snowbank (waved like a fish) and a neighbour in her robe; and a waking street you did that to. The waiting-people thought stays. Words only.
+The Paper Route, sharper: dawn, snow, five houses, then school, glamour; a curtain that takes the paper, rude but fair; a dog nobody asked; the bush, the snowbank (waved like a fish) and a neighbor in her robe; and a waking street you did that to. The waiting-people thought stays. Words only.
 
 ## Round 486: the lawn, funnier
-The Lawn, sharper: first job, first tan line; shirt clinging; a flowerpot you'll hear about; a gnome who forgives, barely; and a boombox the neighbours are informed of. Lemonade first, then money, stays. Words only.
+The Lawn, sharper: first job, first tan line; shirt clinging; a flowerpot you'll hear about; a gnome who forgives, barely; and a boombox the neighbors are informed of. Lemonade first, then money, stays. Words only.
 
 ## Round 487: the antenna, funnier
 The Antenna, two lines: Saturday night, and you are the antenna; and when they lean in, nobody breathes on the rabbit ears. Mom's half-sentences were already the joke and stay. Words only. Fourth diamond done.
+
+## Round 488: the last song, funnier
+The Last Song, sharper: paid in pizza, mostly crusts; circling chaperones; an unwilling caboose; a ceiling tile that leaves; somebody eating the confetti; and teachers dancing while the students look away. Sky still pulls you out of the booth. Also The Lawn's boombox says neighbors, US spelling. Words only.
