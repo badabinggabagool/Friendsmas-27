@@ -3001,3 +3001,6 @@ The Countdown made more fun. The DJ now barges into the middle of the second son
 
 ## Round 524: The Drive Home has deer, a moose and sleep talk
 The Drive Home made more fun. Each leg after the first has someone standing in the road: a deer, another deer, and on the last leg, alone, a moose. Steer round it and it watches you pass, judging the driving; drive straight at it and you stop, and it stares from the headlights and leaves when it's good and ready (a moose has nowhere to be). And while there's anyone in the back, somebody talks in their sleep once a leg ("No. The other pizza.", "Love you, man."). Snowbanks, ruts and houses as before; S.drive unchanged, S.driveDeer counts the stops.
+
+## Round 525: The Knot, now with funny wrong knots and eyes shut
+The Knot made more fun. A wrong step no longer always makes the same bow: each wrong direction makes its own knot (a bow, a gold pretzel, a scarf over the shoulder, a tie knotted to his shirt button). And once he gets it right, Joy says do it again with your eyes closed: the picture goes dark, with only a gold dot for each step he feels. Get it right blind and she says perfect; slip and she says open your eyes, I'll fix it, that's what I'm for. S.knot unchanged; S.knotBlind is whether the blind try worked. The check's knot player does both rounds.

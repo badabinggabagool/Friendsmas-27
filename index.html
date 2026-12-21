@@ -7806,7 +7806,7 @@ function knotSound(){   // silk sliding for each step, a soft chord when it's do
   };
 }
 GAMES.knot = (t, ui) => {
-  const st = { stage: 0, mode: 'watch', misses: 0, done: false, demo: 0 };
+  const st = { stage: 0, mode: 'watch', misses: 0, done: false, demo: 0, blind: false };
   let snd = null, timer = null;
   ui.scene(`<div class="roombox"><div class="roomwrap pixel">${knotSvg(false)}</div></div>`);
   const draw = () => {
@@ -7814,6 +7814,8 @@ GAMES.knot = (t, ui) => {
     let s = knotTie(st.stage);
     if (st.mode === 'watch') s += knotHands(st.stage) + (st.stage > 0 ? knotArrow(KNOT.steps[st.stage - 1], false) : '');
     else if (st.mode === 'you' && st.misses >= 2 && st.stage >= 0 && st.stage < 5) s += knotArrow(KNOT.steps[st.stage], true);
+    else if (st.mode === 'blind') s += `<rect x="-10" y="-10" width="180" height="120" fill="#0c0806" opacity=".9"/><path d="M58 48 Q70 54 80 48 M90 48 Q100 54 112 48" fill="none" stroke="#3a2a1e" stroke-width="1.6" stroke-linecap="round"/>`   // eyes shut: just the dark, and his lashes
+      + Array.from({ length: st.stage }, (_, k) => `<circle cx="${70 + k * 5}" cy="70" r="1.2" fill="${KNOT_GOLD}" opacity=".7"/>`).join('');   // a gold dot a step, felt, not seen
     el.innerHTML = s;
   };
   const show = () => {   // Joy shows him: one step every KNOT.show seconds, then it's his turn
@@ -7826,27 +7828,36 @@ GAMES.knot = (t, ui) => {
     };
     timer = later(next, 1300);
   };
+  const blind = () => {   // tied right once: now again, eyes shut
+    st.mode = 'blind'; st.stage = 0; if (snd) snd.done(); draw();
+    ui.say(words('knot.blind'));
+  };
   const finish = () => {
-    st.done = true; S.knot = st.misses; st.mode = 'done';
+    st.done = true; S.knot = st.misses; st.mode = 'done'; S.knotBlind = st.blind;
     if (snd) snd.done();
     draw();
-    const keep = cleanup; cleanup = null; ui.finish(words('knot.done')); cleanup = keep;
+    const keep = cleanup; cleanup = null; ui.finish(st.blind ? words('knot.done.blind') : words('knot.done')); cleanup = keep;
     ui.scene(`<div class="roombox"><div class="roomwrap pixel">${knotSvg(true)}</div></div>`);
     draw();
   };
   const move = step => {
     if (snd === null) snd = knotSound() || false;
-    if (st.mode !== 'you' || st.done) return;
-    if (step === KNOT.steps[st.stage]){ st.stage++; if (snd) snd.swish(st.stage - 1); draw(); if (st.stage >= 5) finish(); return; }
+    if (st.done) return;
+    if (st.mode === 'blind'){
+      if (step === KNOT.steps[st.stage]){ st.stage++; if (snd) snd.swish(st.stage - 1); draw(); if (st.stage >= 5){ st.blind = true; finish(); } return; }
+      st.blind = false; if (snd) snd.bow(); ui.say(words('knot.blind.miss')); st.mode = 'wait'; later(finish, 1700); return;   // she fixes it; that's what she's for
+    }
+    if (st.mode !== 'you') return;
+    if (step === KNOT.steps[st.stage]){ st.stage++; if (snd) snd.swish(st.stage - 1); draw(); if (st.stage >= 5) later(blind, 700); return; }
     st.misses++; st.stage = -1; st.mode = 'bow'; if (snd) snd.bow(); draw();
-    ui.say(words('knot.bow'));
+    ui.say(words('knot.bow.' + step));   // every wrong turn makes its own knot
     later(show, 1800);
   };
   ui.controls(`<div class="choices choices--two">${['under', 'over', 'up', 'down'].map(k => `<button class="btn" type="button" data-step="${k}"><span class="num">${{ over: '→', under: '←', up: '↑', down: '↓' }[k]}</span>${words('knot.' + k)}</button>`).join('')}</div><p class="muted">${words('knot.keys')}</p>`);
   document.querySelectorAll('[data-step]').forEach(b => { b.onclick = () => move(b.dataset.step); });
   onKey = e => { const k = KNOT.keys[e.key]; if (k){ e.preventDefault(); move(k); } };
   cleanup = () => { if (snd) snd.close(); };
-  window.knotDebug = { get state(){ return Object.assign({}, st); }, move };
+  window.knotDebug = { get state(){ return Object.assign({}, st); }, move, steps: KNOT.steps };
   ui.say(t.story);
   draw();
   later(show, 2600);

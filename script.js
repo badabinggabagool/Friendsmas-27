@@ -1640,9 +1640,17 @@ over: Over
 under: Under
 up: Up
 down: Down through
-keys: Arrow keys or the buttons, in her order.
-bow: It's a bow. You look like a present. Joy laughs. "Watch again."
+keys: Arrow keys or the buttons, in her order. Then again, in the dark.
+# A wrong step makes a knot of its own, named by the step you got wrong. Then she shows you again.
+bow.over: It's a bow. You look like a present. Joy laughs. "Watch again."
+bow.under: It's a pretzel. A gold pretzel. "Watch again."
+bow.up: It's over your shoulder like a scarf. Very dashing. Very wrong. "Again."
+bow.down: You've tied it to your shirt button. Somehow. "Again."
+# Right once, and she makes you do it again with your eyes shut.
+blind: joy.smile: Good. Now again. Eyes closed.
+blind.miss: joy.smile: Open your eyes. I'll fix it. That's what I'm for.
 done: joy.neutral: There. Now you look like you.
+done.blind: joy.smile: Eyes closed. Perfect. Now you look like you.
 # What the picture shows, for screen readers.
 picture: Looking down at a white shirt collar and a brown corduroy jacket, on what looks like a page of Leonardo's notebooks, sepia studies of a hand and of the knot in the margins, notes in mirror writing, a gold tie draped round the neck, and a pair of hands in black sleeves showing how to knot it
 picture.done: Looking down at a white shirt and a brown corduroy jacket with a neatly knotted gold tie

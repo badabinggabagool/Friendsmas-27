@@ -279,9 +279,11 @@ const PLAYERS = {
     }
     await p.waitForSelector('#next', { timeout: 3000 });
   },
-  async knot(g){                                   // The Knot: wait for Joy to show the steps, then do them in her order
+  async knot(g){                                   // The Knot: wait for Joy to show the steps, do them in her order, then again with eyes shut
     const p = g.page;
     await p.waitForFunction(() => window.knotDebug.state.mode === 'you', null, { timeout: 15000 });
+    await p.evaluate(() => KNOT.steps.forEach(s => window.knotDebug.move(s)));
+    await p.waitForFunction(() => window.knotDebug.state.mode === 'blind', null, { timeout: 3000 });
     await p.evaluate(() => KNOT.steps.forEach(s => window.knotDebug.move(s)));
     await p.waitForSelector('#next', { timeout: 3000 });
   },
