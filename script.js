@@ -2280,10 +2280,13 @@ stamped: Perfect. Bagged. Listed by dinner.
 stamped: Thunk. Nods anyway.
 stamped: No Mike. Just you.
 stamped: Baby unimpressed.
+cramp: Your hand is cramping. The R is now more of a vibe.
+ink: The stamp's running dry. Now it just says EGIS.
 kid: No money. Food-court napkin.
 kid.stamp: Stamp needs a photo. The napkin has ketchup. Close enough.
 help: Line's waiting, couch.
 done: Line gone. Your hand has filed for divorce.
+napkin: The napkin got the slowest, worst signature of the day. The kid says it's the best one.
 home: regis.thinks: A piece each. Still whole.
 picture: Kruger red bars, halftone line
 picture.done: Empty table. Red bars.

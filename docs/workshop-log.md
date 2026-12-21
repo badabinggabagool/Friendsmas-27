@@ -3019,3 +3019,6 @@ The Faucet made more fun. After the third tool the handle comes off in his hand 
 
 ## Round 530: The Surprise gets a real breath
 The Surprise made more fun. Blowing is now about the breath: tap Blow (or Space) for a small puff at one candle, or hold it and watch the breath bar under the buttons fill; let go past the gold mark and the puff takes three candles at once, but hold it until the bar goes red and he coughs instead, and the candles flicker, amused. The trick candle, the room leaning in to help and the wish are as before. S.birthday unchanged; birthdayDebug gains bigAt().
+
+## Round 531: The Signing wears him out
+The Signing made more fun. Sign or stamp now costs something either way: every signature by hand makes his hand cramp, so the next one takes longer to hold and comes out more crooked (the R becomes more of a vibe); every stamp leaves the ink fainter, until the stamp just says EGIS, then GIS. The kid's napkin at the end has to be signed by hand, so it gets the slowest, worst signature of the day, and the kid says it's the best one. S.signing unchanged.

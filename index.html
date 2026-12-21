@@ -11683,7 +11683,7 @@ GAMES.themesong = (t, ui) => {
    how many of the five he signed by hand, for the Finale's audience and the credits. After
    Barbara Kruger: a halftone crowd in black and white, red bars with white words, and the gold
    tie the one warm thing. window.signingDebug for the checks. --- */
-const SIGNING = { fans: 5, hold: 1400, pause: 950, helpAt: 25000 };
+const SIGNING = { fans: 5, hold: 1400, pause: 950, helpAt: 25000, cramp: .35, ink: .24 };   // each signature by hand makes the next slower; each stamp fainter
 function signingFan(x, y, k, look, fill){   // one fan, feet at (x, y); look 0-4 the five fans, 5 the kid
   let s = `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k})">`;
   const broad = look === 3 ? 1.45 : 1;
@@ -11744,8 +11744,8 @@ function signingDyn(st){
     else s += `<g transform="rotate(-4 103 59)"><rect x="91" y="51" width="24" height="17" fill="#fdfcf6" stroke="#9a958a" stroke-width=".8"/>` +
       `<circle cx="103" cy="57" r="3.8" fill="#b9b2a2"/><path d="M99.4 55.8 Q99.8 52.6 103.2 52.8 Q106.6 53 106.6 56.2 Q104.8 54 102.6 54.4 Q100.6 54.8 99.4 55.8 Z" fill="#1d1d20"/>` +
       `<path d="M97.4 68 Q98.2 61.6 103 61.2 Q107.8 61.6 108.6 68 Z" fill="#3c3c42"/><polygon points="102.3,62 103.7,62 103.4,65.4 103,66.2 102.6,65.4" fill="#e8a812"/>` +
-      `<path d="M94 65.6 C96.6 61.4 98.4 66.6 100.8 62.4 C102.8 58.8 104.2 66.2 106.6 62.6 C108 60.6 109.6 63.4 111.6 61.8" fill="none" stroke="#1c2a6e" stroke-width="1.2" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${(100 * (1 - st.p)).toFixed(1)}"/>` +
-      (st.mark === 'stamp' ? `<g class="sgstamp"><g transform="rotate(-8 103 59)"><rect x="93" y="55.2" width="20" height="7.6" fill="none" stroke="#d81f26" stroke-width="1.5"/><text x="103" y="61" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="5.4" letter-spacing="1.2" fill="#d81f26">REGIS</text></g></g>` : '') +
+      `<path transform="rotate(${((st.hand || 0) * 3.2).toFixed(1)} 103 63) scale(1 ${(1 + (st.hand || 0) * .14).toFixed(2)})" d="M94 ${(65.6 / (1 + (st.hand || 0) * .14)).toFixed(2)} C96.6 ${(61.4 / (1 + (st.hand || 0) * .14)).toFixed(2)} 98.4 ${(66.6 / (1 + (st.hand || 0) * .14)).toFixed(2)} 100.8 ${(62.4 / (1 + (st.hand || 0) * .14)).toFixed(2)} C102.8 ${(58.8 / (1 + (st.hand || 0) * .14)).toFixed(2)} 104.2 ${(66.2 / (1 + (st.hand || 0) * .14)).toFixed(2)} 106.6 ${(62.6 / (1 + (st.hand || 0) * .14)).toFixed(2)} C108 ${(60.6 / (1 + (st.hand || 0) * .14)).toFixed(2)} 109.6 ${(63.4 / (1 + (st.hand || 0) * .14)).toFixed(2)} 111.6 ${(61.8 / (1 + (st.hand || 0) * .14)).toFixed(2)}" fill="none" stroke="#1c2a6e" stroke-width="1.2" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${(100 * (1 - st.p)).toFixed(1)}"/>` +
+      (st.mark === 'stamp' ? `<g class="sgstamp" opacity="${Math.max(.22, 1 - ((st.stamps || 1) - 1) * SIGNING.ink).toFixed(2)}"><g transform="rotate(-8 103 59)"><rect x="93" y="55.2" width="20" height="7.6" fill="none" stroke="#d81f26" stroke-width="1.5"/><text x="103" y="61" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="5.4" letter-spacing="1.2" fill="#d81f26">${['REGIS', 'REGIS', 'EGIS', 'GIS', 'GIS'][Math.min(4, Math.max(0, (st.stamps || 1) - 1))]}</text></g></g>` : '') +
       '</g>';
   }
   return s;
@@ -11792,7 +11792,7 @@ function signingSound(){   // pen scratch, the stamp's thunk, and a small chord 
   };
 }
 GAMES.signing = (t, ui) => {
-  const st = { fan: 0, signed: 0, phase: 'play', p: 0, held: false, mark: null, kidStamp: false };
+  const st = { fan: 0, signed: 0, phase: 'play', p: 0, held: false, mark: null, kidStamp: false, hand: 0, stamps: 0 };
   let snd = null, last = 0, scratchAt = 0;
   const draw = () => ui.scene(`<div class="roombox"><div class="roomwrap">${signingSvg(st)}</div></div>`);
   const dyn = () => { const el = $('#sgdyn'); if (el) el.innerHTML = signingDyn(st); };
@@ -11817,6 +11817,8 @@ GAMES.signing = (t, ui) => {
     if (st.fan >= SIGNING.fans){ finish(); return; }
     if (kind === 'sign') st.signed++;
     ui.say(kind === 'sign' ? wordAt('signing.signed', st.fan) : wordAt('signing.stamped', st.fan));
+    if (kind === 'sign' && ++st.hand === 2) sayMore($('#dialog'), words('signing.cramp'));   // the hand starts to go
+    if (kind === 'stamp' && st.stamps === 3) sayMore($('#dialog'), words('signing.ink'));     // the ink starts to go
     later(next, SIGNING.pause);
   };
   const next = () => {
@@ -11836,12 +11838,13 @@ GAMES.signing = (t, ui) => {
     const keep = cleanup; cleanup = null;
     ui.finish(words('signing.done'));
     cleanup = keep;   // the chord plays out under Continue
+    if (st.hand >= 2) sayMore($('#dialog'), words('signing.napkin'));
     sayMore($('#dialog'), words('signing.home'));
   };
   const frame = now => {
     if (!st.held || st.phase !== 'play') return;
     const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
-    st.p = Math.min(1, st.p + dt * 1000 / SIGNING.hold);
+    st.p = Math.min(1, st.p + dt * 1000 / (SIGNING.hold * (1 + st.hand * SIGNING.cramp)));   // slower with every one signed by hand
     if (snd && now - scratchAt > 130){ scratchAt = now; snd.scratch(); }
     dyn();
     if (st.p >= 1){ complete('sign'); return; }
@@ -11869,13 +11872,14 @@ GAMES.signing = (t, ui) => {
       return;
     }
     if (snd) snd.thunk();
+    st.stamps++;
     complete('stamp');
   };
   ui.controls(`<div class="choices choices--two"><button class="btn" type="button" id="sgsign"><span class="num">1</span>${words('signing.sign')}</button><button class="btn btn--alt" type="button" id="sgstamp"><span class="num">2</span>${words('signing.stamp')}</button></div><p class="muted">${words('signing.keys')}</p>`);
   const signBtn = $('#sgsign');
   signBtn.onpointerdown = e => { e.preventDefault(); press(true); };
   signBtn.onpointerup = signBtn.onpointerleave = signBtn.onpointercancel = () => press(false);
-  signBtn.onclick = e => { if (e.detail === 0){ press(true); later(() => press(false), SIGNING.hold + 80); } };   // a keyboard click: sign it whole
+  signBtn.onclick = e => { if (e.detail === 0){ press(true); later(() => press(false), SIGNING.hold * (1 + st.hand * SIGNING.cramp) + 80); } };   // a keyboard click: sign it whole
   $('#sgstamp').onclick = stamp;
   onKey = e => { if (e.key === ' ' || e.key === '1'){ e.preventDefault(); if (!e.repeat) press(true); }
     else if (e.key === 'Enter' || e.key === '2') stamp(); };
