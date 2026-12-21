@@ -2935,3 +2935,6 @@ The Signing, sharper: a line past the pretzels, a fan who says it's for eBay and
 
 ## Round 502: the hundred, funnier
 The Hundred is the sad count, so two lines only, both on getting older: grey temples, distinguished, says makeup; and reading glasses you call props. The skipped birthdays and "One more. Then what?" stay. Ninth diamond done. Words only.
+
+## Round 503: the answering machine, one line funnier
+The Answering Machine is a pivot, so one line only: so high up and so quiet the couch echoes when you sit. The seven messages, getting shorter, stay exactly as they were. Words only.

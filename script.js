@@ -2373,7 +2373,7 @@ kept.last: Heavier than it looks. Basement stays in the machine.
 # The picture is drawn by machineSvg() in index.html.
 kind: Messages
 title: The Answering Machine
-story: Home, late. Very high up, very quiet. Red light blinking.
+story: Home, late. Very high up, very quiet. The couch echoes when you sit. Red light blinking.
 # After The Contract ([contract]), this comes instead of "story".
 story.contract: Home, late. Seven Friendsmases since the top floor. Red light blinking.
 start: Play
