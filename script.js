@@ -1051,7 +1051,7 @@ picture.done: The top of a Christmas tree, lights twinkling, a gold star on the 
 # The picture is drawn by surveySvg() in index.html; "picture" and "picture.done" describe it.
 kind: Play along
 title: Ask a Hundred
-story: Tree lights blur into a TV. You're nine, too close. Guess what a hundred people said.
+story: Tree lights blur into a TV. You're nine, sitting too close, as warned. Guess what a hundred people said.
 start: Turn it up
 more: ...
 ask: monty: A hundred people. What makes a good party?
@@ -1066,17 +1066,17 @@ answer.winning: Winning
 answer.prize: A big prize
 answer.money: Money
 found.friends: monty: Friends! Number one, {n}. The rest were thinking it.
-found.food: monty: Food! {n}. First thing I'd say.
-found.music: monty: Music! {n}. Somebody brought a guitar.
+found.food: monty: Food! {n}. I'd have said food first. And second.
+found.music: monty: Music! {n}. Somebody brought a guitar. Sorry, everyone.
 found.games: monty: Games! {n}. Everybody gets a turn, I hope.
 found.decorations: monty: Decorations! {n}. Paper chains count.
 wrong.winning: "Winning? Not one person." Winning is the whole point.
 wrong.prize: "A prize, at a party?" Not talking to you. Feels like he is.
 wrong.money: Audience: "ooh." The hundred are wrong.
 # How it ends: "clear" if you found all five, "out" after three strikes. Then "score", then "signoff".
-clear: Whole board. All yours. Both arms up.
+clear: Whole board. Both arms up. The dog is unmoved.
 out: Three strikes. Monty flips the rest.
-score: {n} points. Just you counting.
+score: {n} points. Official, because you said so.
 signoff: Hairbrush up. With him: "Drive home safe, and be kind to somebody."
 picture: Night, painted like a Norman Rockwell magazine cover. A kid in striped pajamas on a patterned carpet, too close to a wooden TV. On screen, Monty Silver, five hidden answers. Crayon drawing beside him.
 picture.done: Night, painted like a Norman Rockwell magazine cover. A kid in striped pajamas stands before a wooden TV, hairbrush microphone raised. Crayon drawing on the carpet.

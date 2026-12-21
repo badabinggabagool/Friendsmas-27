@@ -2875,3 +2875,6 @@ The Name, sharper: a five-year-old who knows most of the letters, a star bigger 
 
 ## Round 482: the star, funnier
 The Star, sharper: somebody's back is going, "my arms, my back, my everything", a festive sigh when it slips, and a straight star that gets you lowered before the word Perfect is done. The crooked ending stays, because nobody ever straightens it. Words only.
+
+## Round 483: ask a hundred, funnier
+Ask a Hundred, sharper: nine and sitting too close, as warned; Monty would have said food first and second; somebody brought a guitar, sorry everyone; a whole board and an unmoved dog; and points that are official because you said so. The wrong answers and Monty's sign-off were already right and stay. Words only.
