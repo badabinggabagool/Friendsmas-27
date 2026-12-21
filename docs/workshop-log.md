@@ -2932,3 +2932,6 @@ The Theme Song, one line: the band waits, kindly, union break in four minutes. S
 
 ## Round 501: the signing, funnier
 The Signing, sharper: a line past the pretzels, a fan who says it's for eBay and has it listed by dinner, and a hand that files for divorce. The night-shift fan and the napkin kid stay. Words only.
+
+## Round 502: the hundred, funnier
+The Hundred is the sad count, so two lines only, both on getting older: grey temples, distinguished, says makeup; and reading glasses you call props. The skipped birthdays and "One more. Then what?" stay. Ninth diamond done. Words only.

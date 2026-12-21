@@ -2249,8 +2249,8 @@ taped: Double. Envelope fat.
 taped: Double. Cake in fridge.
 taped: Triple. Snow outside studio.
 beat: Same intro. New suit.
-beat: Grey temples.
-beat: Reading glasses.
+beat: Grey temples. Distinguished, says makeup.
+beat: Reading glasses. You call them props.
 beat: Thinner voice.
 count: Show {n}.
 help: Still counting, couch.
