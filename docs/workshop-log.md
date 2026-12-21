@@ -2917,3 +2917,6 @@ The Faucet, sharper: the pipes approve, Joy's "No. Still dripping. Still married
 
 ## Round 496: the surprise, funnier
 The Surprise, sharper: a dark house that's a surprise party or burglars, candles that say you're not getting younger, a trick candle with somebody laughing too hard, and a whole room blowing, somebody spitting. The wish stays unsaid. Seventh diamond done. Words only.
+
+## Round 497: the contract, funnier
+The Contract, two replies: an exec who doesn't blink, and you check that he can; and a pen that was already out. "Just this once. It wasn't once." stays, because it's the point. Words only.

@@ -1999,8 +1999,8 @@ say: Any night but that one?
 say: Double it.
 say: Where do I sign?
 reply: "It's live, kid. That night is the show."
-reply: "Done." He doesn't blink.
-reply: He smiles. The pen slides across.
+reply: "Done." He doesn't blink. You check that he can.
+reply: He smiles. The pen was already out.
 next: Next panel
 keys: Next panel, or Space.
 sign: Sign
