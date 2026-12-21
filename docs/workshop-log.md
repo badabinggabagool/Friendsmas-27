@@ -2922,7 +2922,10 @@ The Surprise, sharper: a dark house that's a surprise party or burglars, candles
 The Contract, two replies: an exec who doesn't blink, and you check that he can; and a pen that was already out. "Just this once. It wasn't once." stays, because it's the point. Words only.
 
 ## Round 498: the elevator, funnier
-The Elevator, sharper: thirty floors to practice looking famous, hair in B-flat under the tuba, festive suffocation by poinsettia, a cake at chin height (do not sneeze), and the tuba man taking the stairs, every flight in tuba. Words only.
+The Elevator, sharper: a long way down to practice looking famous, hair in B-flat under the tuba, festive suffocation by poinsettia, a cake at chin height (do not sneeze), and the tuba man taking the stairs, every flight in tuba. Words only.
 
 ## Round 499: dead air, one line funnier
 Dead Air is the quiet room, so one line only: a cough, then a braver cough. Regis's panicked fillers were already the joke, and the fourteen seconds stay. Eighth diamond done. Words only.
+
+## Round 500: the theme song, funnier
+The Theme Song, one line: the band waits, kindly, union break in four minutes. Somebody's kid humming it in the shower was already the joke. Also The Elevator's opening no longer counts floors: a long way down to practice looking famous. Words only.

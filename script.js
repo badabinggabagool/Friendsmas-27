@@ -2018,7 +2018,7 @@ picture: Comic page, four panels, thick lines, printed dots: boss behind big des
 # doors he held, for the Finale's audience and the credits. The picture is elevatorSvg(), a woodcut.
 kind: Mind the doors
 title: The Elevator
-story: Signed. Studio below, live soon. Thirty floors to practice looking famous.
+story: Signed. Studio below, live soon. A long way down to practice looking famous.
 ask: regis.thinks: Alone, rehearsing famous.
 keys: Shout. 1 or 2.
 hold: Hold it
@@ -2177,7 +2177,7 @@ ask: regis.thinks: Five hundred times. Still can't hum it.
 keys: Couch, hum it back. Tap Conduct on each note.
 conduct: Conduct
 grand: regis: Bigger! Faster! Like a finale!
-wait: The band waits. Kindly.
+wait: The band waits. Kindly. Union break in four minutes.
 slow: regis.thinks: Slower. Just listen.
 plain: Again. Plainly.
 done: No words. Never were. Da-da, da-da.
