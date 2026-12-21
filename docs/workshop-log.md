@@ -2962,3 +2962,6 @@ Second pass on the fifth diamond: the last song nobody asked for, and everybody'
 
 ## Round 511: second pass, sixth diamond
 Second pass on the sixth diamond: Joy's "Your turn. No pressure. It's only your whole career.", a pause one beat too long and somebody's mom changes the channel, and the first audience stamping snow upstairs: real people, oh no. Words only.
+
+## Round 512: second pass, seventh diamond
+Second pass on the seventh diamond: Joy steering the couch ("don't look at me like that"), an almost-quiet faucet you shouldn't jinx, and a blown-out candle with a smoke alarm thinking about it. Words only.

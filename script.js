@@ -1844,7 +1844,7 @@ thump: Thump. Not toes. This time.
 thump: Thump. Couch wins the round. Couch is undefeated.
 up: joy: Your end up.
 down: joy: Your end down.
-help: joy: That angle. There.
+help: joy: That angle. There. Don't look at me like that.
 done: Couch in. It looks smaller now. Rude.
 after: Everybody sits. Pizza on a box.
 home: regis.thinks: First furniture. Ours.
@@ -1876,7 +1876,7 @@ did: Lower note. The pipes approve.
 did: Dry hands.
 did: Drip hesitates.
 did: In the mug. Music.
-did: Almost quiet.
+did: Almost quiet. Don't jinx it.
 wrong: joy: No. Still dripping. Still married, though.
 wrong: joy: Bold. Wrong tool.
 late: Drip lands. It's mocking you now.
@@ -1904,7 +1904,7 @@ right: Right ▶
 blow: Blow
 lit: {n} still lit. You're not getting younger.
 half: Half dark. Cheering louder.
-out: Already out. Smoke only.
+out: Already out. Smoke only. And a smoke alarm thinking about it.
 trick: That one relights. Trick candle. Somebody's laughing too hard.
 help: Everybody leans in. Blow together.
 help.all: Whole room blowing now. Somebody spits.
