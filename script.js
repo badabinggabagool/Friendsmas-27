@@ -1628,13 +1628,13 @@ hold: Pause
 keys: Hold Pause (or Space). Let go for the rest.
 start: regis: Is that your...
 end: regis: ...final answer?
-rush: Too quick. Receipt.
+rush: Too quick. That's a cashier.
 close: Closer. Longer.
 over: Nearly. Beat too long.
-long: Too long. Contestant's gone home.
+long: Too long. The contestant has gone home and remarried.
 just: The tap drips. Your reflection leans in, and answers: "Yes."
 done.just: Light off. You'll say it that way for thirty years.
-done.close: Good enough. Rest: on air.
+done.close: Good enough. You'll fix it live. Probably.
 # What the picture shows, for screen readers.
 picture: Rembrandt-dark bathroom: bare bulb, gilt mirror. Young man, brown suit, gold tie, half shadow. Monty photo, listings, red note: PAUSE.
 picture.done: Same bathroom. Gilt mirror: young man, smiling.

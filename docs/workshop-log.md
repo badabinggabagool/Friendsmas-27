@@ -2902,3 +2902,6 @@ The Warm-Up was already the funniest middle in this stretch, so two lines only: 
 
 ## Round 491: the knot, funnier
 The Knot, two lines: a gold tie for your show, and you don't have a show; and a wrong knot that makes you look like a present. Joy's "Now you look like you" stays. Words only.
+
+## Round 492: the rehearsal, funnier
+The Rehearsal, sharper: too quick is a cashier, too long and the contestant has gone home and remarried, and good enough you'll fix live, probably. The mirror's "Yes" and the thirty years stay. Words only.
