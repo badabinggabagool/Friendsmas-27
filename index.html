@@ -8879,6 +8879,18 @@ function nameStroke(i){   // a finished letter in red crayon, wobbling a little;
     return `<path d="M${pts.join(' L')}" fill="none" stroke="#c63a2e" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/>`;
   }).join('');
 }
+/* What a five-year-old adds to each letter once it's done, unasked: R gets a face, E legs, G sunglasses,
+   I a little gold tie (his first), and the backwards S turns into a snake with a tongue. */
+function nameBit(i){
+  const ox = NAME.x0 + i * NAME.gap, X = u => (ox + u * NAME.w).toFixed(1), Y = v => (NAME.y0 + v * NAME.h).toFixed(1);
+  const L = c => `fill="none" stroke="${c}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"`;
+  if (i === 0) return `<circle cx="${X(.3)}" cy="${Y(.2)}" r=".9" fill="#2e4a8a"/><circle cx="${X(.56)}" cy="${Y(.2)}" r=".9" fill="#2e4a8a"/><path d="M${X(.24)} ${Y(.32)} Q${X(.43)} ${Y(.46)} ${X(.64)} ${Y(.31)}" ${L('#2e4a8a')}/>`;
+  if (i === 1) return `<path d="M${X(.2)} ${Y(1)} L${X(.12)} ${Y(1.17)} L${X(-.12)} ${Y(1.18)} M${X(.62)} ${Y(1)} L${X(.68)} ${Y(1.17)} L${X(.92)} ${Y(1.18)}" ${L('#c63a2e')}/>`;
+  if (i === 2) return `<path d="M${X(.18)} ${Y(.38)} L${X(.86)} ${Y(.38)}" ${L('#1d1d22')}/><rect x="${X(.2)}" y="${Y(.38)}" width="${(.26 * NAME.w).toFixed(1)}" height="3" rx="1" fill="#1d1d22"/><rect x="${X(.56)}" y="${Y(.38)}" width="${(.26 * NAME.w).toFixed(1)}" height="3" rx="1" fill="#1d1d22"/>`;
+  if (i === 3) return `<path d="M${X(.5)} ${Y(.06)} L${X(.36)} ${Y(.14)} L${X(.5)} ${Y(.2)} L${X(.64)} ${Y(.14)} Z M${X(.5)} ${Y(.2)} L${X(.42)} ${Y(.52)} L${X(.5)} ${Y(.6)} L${X(.58)} ${Y(.52)} Z" fill="#e8a812" stroke="#b8860b" stroke-width=".5" stroke-linejoin="round"/>`;
+  return `<circle cx="${X(.2)}" cy="${Y(.06)}" r=".9" fill="#1d1d22"/><path d="M${X(.1)} ${Y(.17)} L${X(-.22)} ${Y(.22)} M${X(-.22)} ${Y(.22)} l-1.4 -1.2 M${X(-.22)} ${Y(.22)} l-1.3 1.4" ${L('#e5546a')}/>`;
+}
+const nameTrail = st => st.trail.length ? `<path d="${st.trail.map(seg => seg.length > 1 ? 'M' + seg.map(([x, y]) => x.toFixed(1) + ' ' + y.toFixed(1)).join(' L') : '').join(' ')}" fill="none" stroke="#c63a2e" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>` : '';   // every crayon wander, kept: Twombly would approve
 function nameDoodle(st){   // the voted star or heart beside the name, or its faint place waiting
   const cx = 134, cy = 57;
   if (st.phase === 'trace' || st.phase === 'between')
@@ -8897,9 +8909,9 @@ function nameDoodle(st){   // the voted star or heart beside the name, or its fa
     `<path d="M${cx} ${cy + 7.6} C${cx - 6} ${cy + 2.6} ${cx - 4.4} ${cy - 2} ${cx} ${cy + 1.2} C${cx + 4.4} ${cy - 2} ${cx + 6} ${cy + 2.6} ${cx} ${cy + 7.6} Z" fill="none" stroke="#c63a2e" stroke-width="1.1" stroke-dasharray=".1 2.2" stroke-linecap="round" opacity=".8"/>`;
 }
 function nameDyn(st){
-  let s = '';
+  let s = nameTrail(st);
   for (let i = 0; i < 5; i++){
-    if (i < st.letter || st.phase === 'vote' || st.phase === 'done'){ s += nameStroke(i); continue; }
+    if (i < st.letter || st.phase === 'vote' || st.phase === 'done'){ s += nameStroke(i) + nameBit(i); continue; }
     const dots = st.dots[i];
     dots.forEach(([x, y], j) => {
       const hit = i === st.letter && st.hit[j];
@@ -8976,7 +8988,7 @@ function nameSound(){   // crayon scratch, a note a letter, a small chord at the
   };
 }
 GAMES.name = (t, ui) => {
-  const st = { phase: 'trace', letter: 0, dots: [0, 1, 2, 3, 4].map(nameDots), hit: null,
+  const st = { phase: 'trace', letter: 0, dots: [0, 1, 2, 3, 4].map(nameDots), hit: null, trail: [], pen: false,
     x: 0, y: 0, vx: 0, vy: 0, drawing: false, helped: false, choice: null,
     letterAt: performance.now(), still: matchMedia('(prefers-reduced-motion: reduce)').matches };
   st.hit = st.dots[0].map(() => false);
@@ -9004,6 +9016,9 @@ GAMES.name = (t, ui) => {
   };
   const trace = () => {   // dots the crayon touches turn red; enough of them and the letter is his
     if (st.phase !== 'trace') return;
+    const seg = st.pen && st.trail[st.trail.length - 1], end = seg && seg[seg.length - 1];   // the crayon line he leaves on the way
+    if (!seg) { st.trail.push([[st.x, st.y]]); st.pen = true; }
+    else if (Math.hypot(end[0] - st.x, end[1] - st.y) > .9 && st.trail.reduce((n, g) => n + g.length, 0) < 2400) seg.push([st.x, st.y]);
     const r = st.helped ? NAME.helpRadius : NAME.radius;
     let got = 0, fresh = false;
     st.dots[st.letter].forEach(([x, y], j) => {
@@ -9082,8 +9097,8 @@ GAMES.name = (t, ui) => {
   const put = e => { const r = scene.getBoundingClientRect();
     st.x = Math.max(2, Math.min(158, (e.clientX - r.left) / r.width * 160));
     st.y = Math.max(2, Math.min(98, (e.clientY - r.top) / r.height * 100)); };
-  scene.onpointerdown = e => { if (st.phase !== 'trace') return; hear(); st.drawing = true; put(e); trace(); draw(); };
-  scene.onpointermove = e => { if (st.phase !== 'trace') return; put(e); if (st.drawing) trace(); draw(); };
+  scene.onpointerdown = e => { if (st.phase !== 'trace') return; hear(); st.drawing = true; st.pen = false; put(e); trace(); draw(); };
+  scene.onpointermove = e => { if (st.phase !== 'trace') return; put(e); if (st.drawing) trace(); else st.pen = false; draw(); };
   scene.onpointerup = scene.onpointerleave = scene.onpointercancel = () => { st.drawing = false; };
   ui.say(t.story);
   sayMore($('#dialog'), words('name.ask'));

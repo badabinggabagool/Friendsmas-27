@@ -943,18 +943,18 @@ story: Five. Christmas Eve. Dad's present needs a tag. You know most of the lett
 ask: mom: From...? Couch, spell it with him.
 keys: Trace the dots. Drag, or arrows.
 help: mom: Gold dot first. Slow.
-letter: R!
-letter: E!
-letter: G!
-letter: I!
-letter: S!
+letter: R! It has a face now.
+letter: E! It has legs now.
+letter: G! Wearing sunglasses?
+letter: I! In a little gold tie. Fancy.
+letter: S! It's a snake. A backwards snake.
 vote: mom: Star, or heart?
 star: ☆ Star
 heart: ♥ Heart
 done.star: Star. Bigger than the present.
 done.heart: Heart. Bigger than the name. Dad will pretend not to cry.
-done: REGIS. Backwards S. Signature move.
-after: mom: Dad'll keep that tag forever.
+done: REGIS. A face, legs, shades, a tie and a snake. Signature move.
+after: mom: Dad'll keep that tag forever. Extra lines and all.
 # What the picture shows, for screen readers.
 picture: Twombly loops, gift tag, dotted REGIS, red crayon
 picture.done: Signed tag tied on, backwards S

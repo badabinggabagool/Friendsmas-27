@@ -2980,3 +2980,6 @@ M asked to see which rooms play like chores. The room select now shows those 23 
 
 ## Round 517: The Mobile, now with a sock
 First chore room made more fun. Level the mobile and, just as it hangs right, Dad's laundry drops a sock on the moon (MOBILE.sock adds weight), so both wires tip and you level it again. Once it's level it turns and flings the sock at the doorway, where Dad laughs. Two low sour notes when the sock lands. mobileDebug.solve() now levels it sock and all; S.mobile still counts every nudge.
+
+## Round 518: The Name grows a face, legs and a snake
+The Name made more fun. The red crayon now leaves its line wherever it wanders, kept on the tag like a Twombly scrawl, so it feels like drawing, not tracing. And each finished letter gets something a five-year-old adds unasked: R a face, E legs, G sunglasses, I a little gold tie (his first), and the backwards S becomes a snake with a tongue. Mom's lines name each one; the end line lists them, and Dad keeps the tag, extra lines and all. Same five letters, same vote, S.name unchanged.
