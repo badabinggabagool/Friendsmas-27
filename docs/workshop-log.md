@@ -2893,3 +2893,6 @@ The Antenna, two lines: Saturday night, and you are the antenna; and when they l
 
 ## Round 488: the last song, funnier
 The Last Song, sharper: paid in pizza, mostly crusts; circling chaperones; an unwilling caboose; a ceiling tile that leaves; somebody eating the confetti; and teachers dancing while the students look away. Sky still pulls you out of the booth. Also The Lawn's boombox says neighbors, US spelling. Words only.
+
+## Round 489: the drive home, funnier
+The Drive Home, two lines: Dad's mirrors, Dad's rules; and a snowbank you blame on the car. The rest is quiet on purpose and stays, ending on nobody clapping. Words only.

@@ -1496,7 +1496,7 @@ picture.done: Regis dancing, booth empty
 # night, tall scalloped pines, a big moon, one pale road winding home.
 kind: Get everyone home
 title: The Drive Home
-story: Eighteen. Borrowed car, snow, midnight.
+story: Eighteen. Borrowed car, snow, midnight. Dad's mirrors, Dad's rules.
 ask: regis.thinks: Everyone asleep. Just me, driving.
 keys: Shout left, right. Hold to steer.
 left: ◀ Left
@@ -1505,7 +1505,7 @@ stop: First house. Porch light on.
 stop: Second. She waves, half asleep.
 stop: Last one. Door, wave, gone.
 on: Drive on
-snow: Snowbank. Somebody stirs.
+snow: Snowbank. Somebody stirs. You blame the car.
 snow: Soft shoulder. Snore, unbothered.
 help: Ruts ahead. Follow them home.
 alone: Just you now. Radio low.
