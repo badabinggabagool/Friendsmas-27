@@ -3010,3 +3010,6 @@ The Rehearsal made more fun. From the second take on, the roommate bangs on the 
 
 ## Round 527: Five Minutes to Air finds two cards that aren't the opening
 Five Minutes to Air made more fun. Two more cards are on the basement floor now, and only six of the eight are his opening: a yellow shopping list (MILK, EGGS, BREAD; read it to the chairs and somebody upstairs writes it down) and a pink one with a heart, Joy's note: YOU'LL BE GREAT. Read Joy's card out and it's oh, that one's not for them; either way it goes in his breast pocket, and the end says it stays there for thirty years. A stray read out counts as out of order. S.cue unchanged in meaning; the check's cards player still picks the six in order.
+
+## Round 528: The Couch meets a neighbor with a cello
+The Couch made more fun. On the landing, a neighbor comes down the stairs with a cello, and nobody gets through until you stand the couch all the way on its end to let him squeeze past ("Lovely couch." The cello says nothing). Pushing while he's there just gets "not now". Then pivot back and carry on. Thumps, help and S.couch as before; couchDebug.solve() lets the cello by first.

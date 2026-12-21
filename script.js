@@ -1898,6 +1898,10 @@ did: Corner. Through.
 thump: Thump. Paint suffers.
 thump: Thump. Not toes. This time.
 thump: Thump. Couch wins the round. Couch is undefeated.
+# On the landing, a neighbour coming down with a cello. Pivot the couch all the way, on its end, to let him by.
+cello: Footsteps. A neighbor, coming down. With a cello. Stand the couch on end.
+cello.wait: Not now. There's a man and his cello in the way.
+cello.by: He squeezes past. "Lovely couch." The cello says nothing. Now back.
 up: joy: Your end up.
 down: joy: Your end down.
 help: joy: That angle. There. Don't look at me like that.
