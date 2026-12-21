@@ -67,6 +67,36 @@ A memory from Regis's teens, right after the Playroom (his childhood): up at two
 - **Reduced motion:** walking, chopping and the fight happen at once, and nothing wanders or chatters.
 - **The checks' handle:** `mmoDebug` (`state`, `over`, `speed`, `spot(id)`, `place`, `look`). Every visit starts with every tree standing.
 
+## The chore rooms (reworked Dec 21, 2026)
+
+23 rooms that played mostly as a chore are listed in `CHORE_ROOMS` (just above `debugRooms()`) and show in green in the room select. Each got a twist in rounds 517 to 539 (see `docs/workshop-log.md`). Where the new parts live:
+
+| Room | What's new | Where |
+| --- | --- | --- |
+| The Mobile | a sock lands on the moon after the first level | `MOBILE.sock`, `mobileBal(extra)` |
+| The Name | crayon trail; each letter grows a doodle | `nameBit()`, `nameTrail()` |
+| The Star | the cat in the tree swats the star | `starCat()`, `TREE.cat/catOff/swat` |
+| The Paper Route | perfect throws, the bike speeds up | `PAPER.perfect/faster`, `S.paperroute.perfect` |
+| The Lawn | the sprinkler sweeps; the gnome walks the last stripe | `LAWN.obstacles` (`sweep`, `walks`), `lawnOb()` |
+| The Antenna | other channels at far tilts | `ANT.chans`, `antennaOther()`, `S.antennaFound` |
+| The Countdown | the DJ's cut-in and the dedication | `MIX.segs` (`cut`, `ded`), `S.mixtape.ded` |
+| The Drive Home | deer and a moose in the road; sleep talk | `DRIVE.deer`, `driveDeer()`, `S.driveDeer` |
+| The Knot | wrong knots by step; a second try eyes shut | `knot.bow.*`, `S.knotBlind` |
+| The Rehearsal | the roommate knocks mid-pause | `rehSound().knock`, `rehearsal.knock` |
+| Five Minutes to Air | two stray cards, one from Joy | `CUE.strays` |
+| The Couch | a neighbor with a cello on the landing | `COUCH.cello` |
+| The Faucet | the handle comes off: spray | `FAUCET.spray/sprayCycle` |
+| The Surprise | hold the breath: big puff or cough | `BIRTHDAY.big/cough`, breath bar `.bdlung` |
+| The Signing | hand cramps, ink fades | `SIGNING.cramp/ink` |
+| The Hundred | a moment from every show | `hundred.moment` lines |
+| The Darkroom | words in the silver, past clear | `DARK.secret`, `S.darkSecrets` |
+| The Green Room | he comes back as his younger selves | `MAKEUP.eras` |
+| The Wings | a cast of earlier rooms under the lights | `WINGS.cast`, `wingsCameo()` |
+| The Coat Check | wrong coats give away their pockets | `coatcheck.wrong.*` |
+| The Porch Light | the street answers, light by light | `PORCH.street/quick/guide` |
+| Five to Midnight | the magpie hops closer, leaves a gift | `ANGEL.hops`, `angelBird()` |
+| The Window | glimpses; COME IN written from inside | `frost.glimpse`, `frost.written` |
+
 ## House rules for the code
 
 - **No player text in code.** Add `key: text` to the room's section of the script and show it with `words('section.key', { placeholders })`. Three things stay in code on purpose: debug and Controller Room text, labels for screen readers, and words painted into pictures.

@@ -3046,3 +3046,6 @@ Five to Midnight made more fun. Monet's magpie no longer just watches from the c
 
 ## Round 539: The Window, and somebody writes back
 The Window made more fun, gently. As the frost clears, three glimpses come through, one at a time with a moment to look: a hand reaching for the gravy, then, halfway, a finger on the inside of the glass writing in the fog, backwards from out here (COME IN, which you read anyway; it stays on the glass), and then Sky laughing, a laugh you knew before you saw it. Then the room opens as before, and the falling tune resolves. Same wiping; the creeping frost pauses while each glimpse shows.
+
+## Rebuild the one-file download (round 539)
+Code guide: a table of the 23 reworked chore rooms and where each new part lives. The one-file download rebuilt with rounds 516 to 539.

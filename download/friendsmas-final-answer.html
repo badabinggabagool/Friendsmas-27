@@ -875,6 +875,8 @@ fisher: Afk Andy
 king: The Jackpot King
 # The legend who hosts the show in The Warm-Up ([warmup]).
 monty: Monty Silver
+# The radio DJ in The Countdown ([mixtape]).
+dj: The DJ
 # Regis's second-grade teacher, in The Snowflake.
 abernathy: Mrs. Abernathy
 # The neighbour whose lawn he mows at fourteen, in The Lawn.
@@ -1728,8 +1730,9 @@ wire: Wire {n}
 keys: 1 or 2: wire. Arrows slide the knot. Or drag. You're one, you'll figure it out.
 level.1: The top wire hangs level. Your first win.
 level.2: The little wire hangs level. You drool, proudly.
+sock: Level! Then Dad's laundry lands a sock on the moon. Everything tips again.
 hint: Heavy things want the knot closer. Like uncles.
-done: Level. It turns, slow. From the doorway: "Look at him. Balancing everything already."
+done: Level. It turns, slow, and flings the sock at the doorway. Dad, laughing: "Balancing everything already."
 # What the picture shows, for screen readers: crooked, then level and turning.
 picture: Over a crib, a crooked black-wire mobile: red disc, yellow paddle, blue moon, shadows on the wall, two small hands reaching up
 picture.done: The same mobile, hanging level and slowly turning, its shadow turning with it on the wall
@@ -1749,18 +1752,18 @@ story: Five. Christmas Eve. Dad's present needs a tag. You know most of the lett
 ask: mom: From...? Couch, spell it with him.
 keys: Trace the dots. Drag, or arrows.
 help: mom: Gold dot first. Slow.
-letter: R!
-letter: E!
-letter: G!
-letter: I!
-letter: S!
+letter: R! It has a face now.
+letter: E! It has legs now.
+letter: G! Wearing sunglasses?
+letter: I! In a little gold tie. Fancy.
+letter: S! It's a snake. A backwards snake.
 vote: mom: Star, or heart?
 star: ☆ Star
 heart: ♥ Heart
 done.star: Star. Bigger than the present.
 done.heart: Heart. Bigger than the name. Dad will pretend not to cry.
-done: REGIS. Backwards S. Signature move.
-after: mom: Dad'll keep that tag forever.
+done: REGIS. A face, legs, shades, a tie and a snake. Signature move.
+after: mom: Dad'll keep that tag forever. Extra lines and all.
 # What the picture shows, for screen readers.
 picture: Twombly loops, gift tag, dotted REGIS, red crayon
 picture.done: Signed tag tied on, backwards S
@@ -1843,6 +1846,11 @@ place: Put it on
 keys: Move with the arrows, the buttons or the mouse. Space puts it on.
 arms: "Quick, kiddo. My arms. My back. My everything."
 miss: It slips into the branches. Somebody fishes it out, sighing festively.
+cat: Two yellow eyes in the branches. The cat got here first.
+cat.swat: The cat swats it clean out of your hands. Don't go near the cat.
+cat.again: The cat again. It's not even sorry.
+cat.watched: The cat watches the star all night. Plotting.
+cat.won: The cat stares at the star. Round two, it says.
 done.crooked: It's on. It leans. "Perfect," says somebody below. Nobody ever straightens it. Nobody dares.
 done.straight: It's on, dead straight. "Perfect," says somebody below, already lowering you.
 # What the picture shows, for screen readers.
@@ -1979,13 +1987,18 @@ kind: Deliver the papers
 title: The Paper Route
 story: Thirteen. Dawn, snow, five houses, then school. Glamour.
 ask: regis.thinks: Somebody waiting. Every house.
-keys: Shout now: throw at the light.
+keys: Shout now: throw at the light. Dead on it is perfect.
 throw: Throw
 gentle: Place it gently
 hit: Porch light. Kettle on.
 hit: Curtain twitches. Paper vanishes. Rude, but fair.
 hit: The dog approves. Nobody asked the dog.
 hit: Window gold. Somebody's up.
+# A throw dead on the light: one line per house, in order.
+perfect: Perfect. It lands headline-up on the mat. Somebody inside applauds.
+perfect: Perfect. Straight through the mail slot. You will never do that again.
+perfect: Perfect. The dog catches it midair. Everyone claps for the dog.
+perfect: Perfect. It lands on the porch swing and rocks it. Take a bow.
 miss: Bush. She fishes it out, smiling like she's seen worse.
 miss: Snowbank. He digs it out and waves it like a fish.
 past: Past it. She waves anyway. In her robe.
@@ -1993,6 +2006,7 @@ last: Last house. Light on.
 thrown: Thump. The curtain stops twitching. Respect.
 placed: No throw. Gently, by the door.
 done: Five houses. Street awake. You did that.
+done.legend: Five houses, {n} perfect. The street will talk about this. Mostly the dog.
 after: regis.thinks: Waiting people. Remember.
 # What the picture shows, for screen readers.
 picture: Poster dawn: cream houses, red bike, gold porches
@@ -2023,6 +2037,9 @@ lane: Four. Nearly a lawn. Mrs. Osei squints approval.
 hit: Sprinkler. Cold. Awake now.
 hit: Flowerpot. Petals everywhere. You'll hear about this.
 hit: Gnome down. He forgives. Barely.
+gnome: Wait. Is the gnome in this stripe too? Is it... closer?
+gnome.hit: Gnome down. Again. He followed you here.
+gnome.dodged: You swerve. He looks disappointed. Gnomes can do that.
 help: Gold line. Follow it.
 pay: osei: Lemonade first. Then money.
 boombox: Buy the boombox
@@ -2060,11 +2077,17 @@ react: Dad claps. Mom shushes.
 react: Both lean in. Nobody breathes on the rabbit ears.
 static.left: mom: Left. No—
 static.right: mom: Right. Your other—
+# Tilted far enough, the ears catch other channels. Each one's line plays the first time you hold on it.
+chan.wrestle: Channel 4: two men in capes, furious. Dad leans in. Mom does not.
+chan.cook: Channel 9: a chef yelling at a lobster. The lobster is winning.
+chan.nature: Channel 2: a giraffe, eating, slowly. Everyone, briefly, at peace.
 help: mom: There. Hold that.
 break: Commercial. Mom pats the couch. Your arms are dead.
 sit: Sit down
 done: Static. Nobody minds.
 after: regis.thinks: Seat was there all along.
+found.one: regis.thinks: Seat was there all along. And a whole other channel.
+found.many: regis.thinks: Seat was there all along. And {n} other channels. Nobody believes you.
 # What the picture shows, for screen readers.
 picture: Riley static. Couch. Boy, antenna.
 picture.done: Couch, static TV, Regis seated
@@ -2241,11 +2264,14 @@ title: The Countdown
 story: Sixteen, Friday night, the radio countdown. Tape the songs. Not the DJ.
 start: Turn it on
 record: Record
-keys: Hold Record, or hold Space, while a song plays.
-clean: Three songs, not one word of DJ. A perfect tape.
+keys: Hold Record, or hold Space, while a song plays. Yellow is song. Grey is DJ. Pink is... pink.
+cut: dj: Whoa, wrong record! Sorry, folks. Where were we.
+ded: dj: This next one goes out to Regis. From... somebody in homeroom. Smooth.
+clean: Three songs, no DJ chatter. A perfect tape.
 talky: You got the songs. You got the DJ too, more than once.
 thin: Mostly hiss. There's a song in there somewhere.
-after: Years later, the DJ's bits are the ones you rewind to.
+after: You didn't tape the dedication. You remember it anyway. Word for word.
+kept: Except the dedication. You broke the rule for that. It wears out first.
 label: FRIDAY MIX
 # What the picture shows, for screen readers. The picture is mixtapeSvg(), after Stuart Davis:
 # flat interlocking planes, the boombox as a still life. The shapes off the speakers are Kandinsky's.
@@ -2315,6 +2341,15 @@ on: Drive on
 snow: Snowbank. Somebody stirs. You blame the car.
 snow: Soft shoulder. Snore, unbothered.
 help: Ruts ahead. Follow them home.
+# Somebody in the back, talking in their sleep: one a leg, while there's still somebody back there.
+sleep: From the back, asleep: "No. The other pizza."
+sleep: From the back, asleep: "I'm awake. Totally awake."
+sleep: From the back, asleep: "Love you, man." You will never bring this up.
+# Something in the road: steer round it, or stop and wait.
+deer.stop: A deer. You stop. It stares. It leaves when it's good and ready.
+deer.pass: A deer watches you pass. Judging the driving.
+moose.stop: That's not a deer. That's a moose. You wait. The moose has nowhere to be.
+moose.pass: A moose, by the road, enormous. You will tell nobody, and nobody will believe you.
 alone: Just you now. Radio low.
 done: Home. Porch light still on.
 after: regis.thinks: Got them home. Nobody clapped.
@@ -2412,9 +2447,17 @@ over: Over
 under: Under
 up: Up
 down: Down through
-keys: Arrow keys or the buttons, in her order.
-bow: It's a bow. You look like a present. Joy laughs. "Watch again."
+keys: Arrow keys or the buttons, in her order. Then again, in the dark.
+# A wrong step makes a knot of its own, named by the step you got wrong. Then she shows you again.
+bow.over: It's a bow. You look like a present. Joy laughs. "Watch again."
+bow.under: It's a pretzel. A gold pretzel. "Watch again."
+bow.up: It's over your shoulder like a scarf. Very dashing. Very wrong. "Again."
+bow.down: You've tied it to your shirt button. Somehow. "Again."
+# Right once, and she makes you do it again with your eyes shut.
+blind: joy.smile: Good. Now again. Eyes closed.
+blind.miss: joy.smile: Open your eyes. I'll fix it. That's what I'm for.
 done: joy.neutral: There. Now you look like you.
+done.blind: joy.smile: Eyes closed. Perfect. Now you look like you.
 # What the picture shows, for screen readers.
 picture: Looking down at a white shirt collar and a brown corduroy jacket, on what looks like a page of Leonardo's notebooks, sepia studies of a hand and of the knot in the margins, notes in mirror writing, a gold tie draped round the neck, and a pair of hands in black sleeves showing how to knot it
 picture.done: Looking down at a white shirt and a brown corduroy jacket with a neatly knotted gold tie
@@ -2440,6 +2483,12 @@ close: Closer. Longer.
 over: Nearly. One beat too long. Somebody's mom just changed the channel.
 long: Too long. The contestant has gone home and remarried.
 just: The tap drips. Your reflection leans in, and answers: "Yes."
+# From the second take on, the roommate bangs on the door in the middle of the pause. One line a knock, in order.
+knock: BANG BANG. "Some of us need the bathroom!" Hold it.
+knock: BANG BANG. "Are you talking to the mirror again?" Hold it.
+knock: BANG BANG. "I can hear you pausing!" Hold it.
+roommate: From the hall, muffled: "...Yes! Final answer! Now OPEN THE DOOR."
+roommate.close: From the hall: "Great. Lovely. Now OPEN THE DOOR."
 done.just: Light off. You'll say it that way for thirty years.
 done.close: Good enough. You'll fix it live. Probably.
 # What the picture shows, for screen readers.
@@ -2460,7 +2509,7 @@ start: Pick them up
 painting: Cue Cards Descending a Staircase
 painting.note: Oil. Bottom step.
 ask: First card?
-keys: Tap next, or press 1 to 6.
+keys: Tap next, or press 1 to 8. Not every card is the opening.
 more: ...
 # What is written on each card, in the right order. Keep them short.
 card.hello: HELLO!
@@ -2469,6 +2518,11 @@ card.place: CHURCH BASEMENT
 card.prizes: PRIZES
 card.wheel: WHEEL
 card.meet: CONTESTANTS
+# Two more cards on the floor that aren't the opening. Read them out and the chairs hear them.
+card.milk: MILK, EGGS, BREAD
+card.joy: YOU'LL BE GREAT —J
+stray.milk: Chairs only: "Milk! Eggs! Bread!" Somebody upstairs writes it down.
+stray.joy: Chairs only: "You'll be great. Love, J." ...Oh. That one's not for them.
 read.hello: regis: Good evening! Welcome to the first show!
 read.name: regis: Your host, Regis. Real name.
 read.place: regis: Live, church basement! Coffee urn in the corner sponsors us.
@@ -2494,6 +2548,8 @@ done: Six cards, in order, in hand.
 clean: None out of order. Hands shaking anyway.
 mixed: {n} out of order, to folding chairs. They won't tell.
 mixed.one: One out of order, to folding chairs. They won't tell.
+joy.kept: The card from Joy goes in your breast pocket. It stays there for thirty years.
+joy.read: You put Joy's card in your breast pocket anyway. Read once, kept forever.
 call: Roommate, over the rail: "Thirty seconds! Tie's crooked! Also your fly!"
 # What the picture shows, for screen readers. The picture is cueSvg(), after Jacob Lawrence;
 # the fall over it is Duchamp's.
@@ -2649,6 +2705,10 @@ did: Corner. Through.
 thump: Thump. Paint suffers.
 thump: Thump. Not toes. This time.
 thump: Thump. Couch wins the round. Couch is undefeated.
+# On the landing, a neighbour coming down with a cello. Pivot the couch all the way, on its end, to let him by.
+cello: Footsteps. A neighbor, coming down. With a cello. Stand the couch on end.
+cello.wait: Not now. There's a man and his cello in the way.
+cello.by: He squeezes past. "Lovely couch." The cello says nothing. Now back.
 up: joy: Your end up.
 down: joy: Your end down.
 help: joy: That angle. There. Don't look at me like that.
@@ -2673,6 +2733,7 @@ keys: Shout the tool. Beat the drip.
 call: joy: Wrench. Quarter-turn.
 call: joy: Rag. Dry hands.
 call: joy: Wrench again. Slower.
+call: joy: It came off! RAG! RAG! RAG!
 call: joy: Mug. Listen.
 call: joy: Rag. Wipe.
 call: joy: Wrench. Last turn.
@@ -2681,7 +2742,8 @@ tool.rag: Rag
 tool.mug: Mug
 did: Lower note. The pipes approve.
 did: Dry hands.
-did: Drip hesitates.
+did: The handle comes off in your hand. Water everywhere.
+did: Rag on it. You're both soaked. Joy laughs first.
 did: In the mug. Music.
 did: Almost quiet. Don't jinx it.
 wrong: joy: No. Still dripping. Still married, though.
@@ -2705,13 +2767,15 @@ kind: Sit down
 title: The Surprise
 story: Twenty-nine. Home dark, too quiet. Surprise party or burglars.
 ask: regis.thinks: Surprise. For me. Sit, they said.
-keys: Aim ◀ ▶. Blow Space. Couch, blow too.
+keys: Aim ◀ ▶. Tap Blow for one candle. Hold it past gold for three. Too long and you cough.
 left: ◀ Left
 right: Right ▶
 blow: Blow
 lit: {n} still lit. You're not getting younger.
 half: Half dark. Cheering louder.
 out: Already out. Smoke only. And a smoke alarm thinking about it.
+cough: You held it too long. Cough. The candles flicker, amused.
+cough: Cough again. Somebody pats your back. The candles are thriving.
 trick: That one relights. Trick candle. Somebody's laughing too hard.
 help: Everybody leans in. Blow together.
 help.all: Whole room blowing now. Somebody spits.
@@ -3023,10 +3087,13 @@ stamped: Perfect. Bagged. Listed by dinner.
 stamped: Thunk. Nods anyway.
 stamped: No Mike. Just you.
 stamped: Baby unimpressed.
+cramp: Your hand is cramping. The R is now more of a vibe.
+ink: The stamp's running dry. Now it just says EGIS.
 kid: No money. Food-court napkin.
 kid.stamp: Stamp needs a photo. The napkin has ketchup. Close enough.
 help: Line's waiting, couch.
 done: Line gone. Your hand has filed for divorce.
+napkin: The napkin got the slowest, worst signature of the day. The kid says it's the best one.
 home: regis.thinks: A piece each. Still whole.
 picture: Kruger red bars, halftone line
 picture.done: Empty table. Red bars.
@@ -3060,6 +3127,20 @@ beat: Grey temples. Distinguished, says makeup.
 beat: Reading glasses. You call them props.
 beat: Thinner voice.
 count: Show {n}.
+# One thing from each show, said after its number, in order: the night, in a line, like the
+# caption under one of On Kawara's dates. Funny at first. Less so by the end.
+moment: A man wins a canoe. He lives in a desert.
+moment: A grandma wins it all, then asks what the show's called.
+moment: The wheel sticks. You push it. Nobody saw. Everybody saw.
+moment: A contestant proposes. To you. You say "Let's see the board."
+moment: Power cut. You host by flashlight. Ratings soar.
+moment: You say "Final answer?" and mean it.
+moment: The same man wins a canoe again. Different desert.
+moment: You call a contestant by the wrong name. She keeps it.
+moment: A contestant asks how you are. You answer the camera.
+moment: A woman wins, and phones her mother, live. Her mother doesn't pick up.
+moment: You check your watch on air. First time.
+moment: You catch yourself counting the shows. Out loud. In the car.
 help: Still counting, couch. Nobody said this would be fun.
 done: Nine ninety-nine. Tomorrow, a thousand.
 after: regis.thinks: One more. Then what?
@@ -3218,15 +3299,24 @@ story: Machine's light out. Bathroom's a darkroom. Mirror, red crayon: DEVELOP M
 start: Develop the first one
 pull: Pull it out
 next: Next print
-keys: Pull when clear. Or Space. Crayon-marked timer.
+keys: Pull when clear. Or Space. Crayon-marked timer. Or wait. Something else comes up, late.
 caption: Friendsmas. Everybody at the table. Cardboard you, your chair.
 caption: Snowball fight. One to cardboard chest. Arm taped back on.
 caption: Last year. Cardboard you. Party hat, own slice of pie.
 good: Sharp as taken.
 pale: Too soon. Ghost-faint. Still you, mostly.
 dark: Too long. Dark, strange, silver edges. Man Ray would've kept it. You keep it.
+# Left past clear, for a moment, words come up white in the silver: something they wrote on the back
+# of each photo, showing through. Pull it then and you catch it ("found"), one per print, in order.
+secret: WE SAVED YOUR SEAT
+secret: THIS ONE'S FOR REGIS
+secret: SAME TIME NEXT YEAR
+found: It came up late, through the silver, in their handwriting: WE SAVED YOUR SEAT.
+found: Late, in the silver, somebody's writing: THIS ONE'S FOR REGIS.
+found: Late, glowing up through the dark: SAME TIME NEXT YEAR.
 done: Three prints, dripping. The bathroom smells like a crime scene.
 end: regis.thinks: They brought me anyway. Every year.
+end.found: regis.thinks: They brought me anyway. And they wrote on the backs.
 picture: Bathroom darkroom, red safelight. Print in tray, crayon-marked timer, DEVELOP ME on mirror over Regis's reflection, line overhead
 picture.done: Same darkroom, three prints hanging. Friends in each, cardboard Regis in his place
 
@@ -3459,9 +3549,11 @@ powder: Powder
 keys: Rub the puff over your reflection, or press Powder.
 step1: Some hair. The back of your own head. He won't turn round.
 step2: He turns round. The tie. The shoulders. A tired face. Tired shows up on camera.
+# When he turns round: each bit of him came back at the age it was when you powdered it.
+eras: Pyjamas at the knees. A teenager's shirt. The brown suit. All you, in pieces.
 # After Five Minutes to Air, this comes after "step2".
 tie: You straighten the tie without being told.
-done: There you are, facing yourself. Solid enough for one more show.
+done: The pieces settle into tonight. There you are, facing yourself. Solid enough for one more show.
 # After the Vault, added to "done": in that mirror he was see-through at the edges.
 known: In the vault you were see-through at the edges. Not now.
 # What the picture shows, for screen readers.
@@ -3567,6 +3659,17 @@ first: Neighbours flip too. Whoever wired this was in a hurry.
 lit: {n} on. Nine needed.
 lit.one: One on. Nine needed.
 hint: Note on board, red crayon: TRY {n}.
+# On the dark stage, under the lights, whoever he met tonight stands waiting for a cue. Each one's line
+# plays the first time a light finds them.
+cameo.snowman: In the light: the snowman. Still in sunglasses. Still on the list.
+cameo.gnome: In the light: Mrs. Osei's gnome. How. HOW.
+cameo.moose: In the light: the moose. Nowhere to be, still.
+cameo.cat: In the light: the cat from the tree, eyeing the stage lights.
+cameo.cardboard: In the light: cardboard you. Somebody brought it.
+cameo.giraffe: In the light: the giraffe from Channel 2, eating, slowly.
+cameo.canoe: In the light: a canoe. From the desert man, with a note: THANKS.
+cameo.lobster: In the light: the lobster. Undefeated.
+cast: And there they all are, waiting in the wings for their cue.
 done: The last light comes on. Last Friendsmas the lights went out on you. This time you turned them on.
 clean: You didn't waste a single flip.
 picture: Degas pastel wings: Regis, red curtain, old lighting board; nine stage lights over empty podium, {n} on, beams of apricot and rose chalk
@@ -3587,7 +3690,11 @@ coat.red: Red coat
 coat.green: Green coat
 coat.mustard: Mustard coat
 coat.purple: Purple coat
-wrong: Not theirs. A kind head-shake.
+# Hand over the wrong coat and they shake their head, but its pocket gives something away.
+wrong.mustard: Not theirs. Out of the pocket falls a bus transfer. 1998. Huh.
+wrong.red: Not theirs. A red scarf is trying to escape the pocket. Huh.
+wrong.green: Not theirs. Mittens swing out of the sleeves, on a string. Huh.
+wrong.purple: That one's yours. In its pocket: last year's cracker joke. The punchline's torn off.
 pocket.mustard: "1998," he says. "Good year."
 pocket.red: "Same show, twice," she says. "Best seats."
 pocket.green: He puts the mittens on. No shame.
@@ -3595,6 +3702,7 @@ last: One left. Purple. Last year's ticket.
 take: Take your coat
 done: regis: Mine's been here a year.
 after: You put it on. Still fits.
+after.joke: You put it on. Still fits. Still no punchline. Maybe there isn't one.
 # What the picture shows, for screen readers.
 picture: Hopper lobby: teal walls, a brass rail of coats, Regis at the counter
 picture.done: The rail empty. Regis in his purple coat.
@@ -3813,7 +3921,14 @@ jiggle: Jiggle the bulb
 keys: When the light goes out, press Jiggle (or Space).
 lost: He stops. Without the light, it's just another street.
 found: There. He's seen it again.
+# Jiggle it back on fast and a porch light comes on across the street, then the next one down. One line each, in order.
+street: Across the street, a porch light comes on. Somebody saw that.
+street: Another. Next door's in on it.
+street: Three now. He keeps walking even when yours flickers.
+street: Four. Nobody's saying anything. Everybody's doing it.
+street: The whole street. Every porch light on.
 done: He's at the gate. You leave the light on and go back in. Nobody asks who you were waiting for.
+done.street: He's at the gate. Every light on the street is on. You go back in. Nobody asks who everyone was waiting for.
 # What the picture shows, for screen readers.
 picture: A front porch at night, seen from the open doorway: a bulb by the door, steps down to a snowy path, an open gate, and far down the street a small figure in a purple suit
 picture.done: The same porch, the bulb lit and steady, the gate open, the path empty
@@ -3829,8 +3944,12 @@ story: Five to midnight. Their front yard. You lie down in the snow, just for a 
 story.porch: Five to midnight. Their front yard, the porch light on. You lie down in the snow, just for a minute.
 sweep: Sweep
 keys: Hold Sweep (or Space) to raise your arms. Let go to bring them down.
-more: Again.
+# After each sweep but the last, in order: Monet's magpie hops a little closer every time.
+more: Again. The magpie hops closer. Curious.
+more: Again. Closer. It's looking at your tie.
+more: Again. It's right by your hand. Don't move. Well, move. Gently.
 done: You stand up. A snow angel in their yard, wings wide. You leave it there.
+magpie: The magpie leaves something by the angel's hand: a bottle cap, shiny. Magpies don't give gifts. This one did.
 # What the picture shows, for screen readers: Regis in the snow, then only the angel.
 picture: From above, painted like Monet's snow, in broken strokes of lilac, blue and gold: Regis in a purple suit lying on his back in the snow, in the square of light from a window, and a magpie in the corner watching
 picture.done: From above: a violet snow angel pressed into the yard, wings wide, in the window's light, and the magpie still watching
@@ -3847,6 +3966,12 @@ story: The friends' house, in the snow. Warm light inside, and the window all fr
 story.angel: Back on your feet, snow down your collar. Their window glows, frosted over. The place card is in your pocket.
 keys: Drag across the glass to wipe it (or press Wipe).
 wipe: Wipe
+# What shows through as the glass clears, in order. Halfway, somebody inside writes on their side of
+# the fogged glass with a finger: "written", which you see from outside, backwards.
+glimpse: Through a gap: a hand reaching for the gravy. Somebody's always reaching for the gravy.
+glimpse: On the inside of the glass, a finger writes. Backwards, from out here. You read it anyway.
+glimpse: Sky, laughing. You knew the laugh before you saw it.
+written: COME IN
 done: Inside, a long table, everyone talking at once. At the near end, one chair, pulled out. Nobody in it. Yet.
 # What the picture shows, for screen readers: frosted, then wiped clear.
 picture: Night, outside a house in the snow. A big window glows warm, but it's frosted over
@@ -7188,7 +7313,10 @@ GAMES.shadows = (t, ui) => {
    the music and of the talk on the tape, in percent. The picture is after Stuart Davis, who painted
    jazz syncopation and everyday objects as flat interlocking planes: the boombox is the still life,
    and Kandinsky's shapes (below) are what comes out of it. --- */
-const MIX = { lead: 1.6, px: 9, head: 44, segs: [['talk', 3], ['song', 6], ['talk', 2.5], ['song', 6], ['talk', 3], ['song', 7], ['talk', 2.5]], clean: [75, 12], thin: 50,
+/* segs: what's on the air, in order. A song's third number is which of the three tunes. "cut" is the DJ
+   barging into the middle of the second song; "ded" is his dedication, the one bit of DJ worth taping:
+   it doesn't count against a clean tape, and S.mixtape.ded is how much of it you kept. */
+const MIX = { lead: 1.6, px: 9, head: 44, segs: [['talk', 3], ['song', 6, 0], ['talk', 2.5], ['song', 3, 1], ['cut', 1.3], ['song', 3.2, 1], ['talk', 2], ['ded', 3.6], ['song', 7, 2], ['talk', 2.5]], clean: [75, 12], thin: 50, kept: 50,
   // three original songs for the radio: [midi notes, seconds a note], 0 a rest. Bubblegum, a slow one, and something with guitars
   songs: [[[72, 74, 76, 79, 76, 74, 72, 0, 76, 76, 74, 72, 71, 72, 74, 0], .25], [[67, 0, 72, 71, 69, 0, 67, 64, 65, 67, 69, 0, 67, 0, 0, 0], .375], [[64, 64, 67, 64, 69, 67, 64, 62, 64, 64, 67, 64, 71, 69, 67, 0], .25]] };
 const mixAt = T => { let a = MIX.lead; for (const [kind, len] of MIX.segs){ if (T >= a && T < a + len) return kind; a += len; } return null; };
@@ -7331,14 +7459,15 @@ function mixtapeDyn(T, recs, rec){
   if (rec) s += `<circle cx="90" cy="34" r="1" fill="#ff3b3b"/>`;   // the red light
   const kind = mixAt(T);
   s += mixKandinsky(T);
-  if (kind === 'talk') s += [47, 113].map(cx => svgRect(cx - 4, 42 - (T * 7 % 3), 8, 1, '#8d93ad', .7)).join('');
+  if (kind && kind !== 'song') s += [47, 113].map(cx => svgRect(cx - 4, 42 - (T * 7 % 3), 8, 1, '#8d93ad', .7)).join('');
   // the strip: everything on the air, sliding left past the tape head
   let a = MIX.lead, out = '';
   const X = t => MIX.head + (t - T) * MIX.px;
   for (const [k, len] of MIX.segs){
     const x0 = Math.max(7, X(a)), x1 = Math.min(153, X(a + len));
     if (x1 > x0){
-      if (k === 'song'){ out += svgRect(x0, 84, x1 - x0, 4, '#ffd166', a + len < T ? .35 : .9); for (let n = Math.ceil(a * 2); n < (a + len) * 2; n++){ const x = X(n / 2); if (x > 7 && x < 153) out += svgRect(x, 83 + (n % 3), 1, 1, '#1b1e33', .6); } }
+      if (k === 'ded'){ out += svgRect(x0, 84, x1 - x0, 4, '#e88ab8', a + len < T ? .35 : .9); const hx = X(a + len / 2); if (hx > 9 && hx < 151) out += `<path d="M${hx.toFixed(1)} 81.8 l-1.4 -1.4 a.8 .8 0 0 1 1.4 -.9 a.8 .8 0 0 1 1.4 .9 Z" fill="#e88ab8"/>`; }   // the dedication, in pink, with a heart over it
+      else if (k === 'song'){ out += svgRect(x0, 84, x1 - x0, 4, '#ffd166', a + len < T ? .35 : .9); for (let n = Math.ceil(a * 2); n < (a + len) * 2; n++){ const x = X(n / 2); if (x > 7 && x < 153) out += svgRect(x, 83 + (n % 3), 1, 1, '#1b1e33', .6); } }
       else for (let x = x0; x < x1; x += 2) out += svgRect(x, 85 + ((Math.round(x) / 2) % 2), 1.6, 1, '#8d93ad', a + len < T ? .35 : .8);
     }
     a += len;
@@ -7382,7 +7511,7 @@ function mixtapeSound(){   // a boombox in a bedroom: the station through a smal
   hiss.connect(hf); hf.connect(hg); hg.connect(out); hiss.start();
   return {
     now: () => ac.currentTime,
-    air: t0 => { let a = MIX.lead, k = 0; for (const [kind, len] of MIX.segs){ if (kind === 'song') song(MIX.songs[k], t0 + a, len, k++); else talk(t0 + a, len); a += len; } },
+    air: t0 => { let a = MIX.lead; for (const [kind, len, k] of MIX.segs){ if (kind === 'song') song(MIX.songs[k], t0 + a, len, k); else talk(t0 + a, len); a += len; } },
     rec: on => { const t = ac.currentTime + .01; tone('square', on ? 180 : 140, t, .05, .08, out); hg.gain.setTargetAtTime(on ? .012 : 0, t, .05); },
     close: () => { try { ac.close(); } catch (e) {} }
   };
@@ -7402,13 +7531,13 @@ GAMES.mixtape = (t, ui) => {
   };
   let t0set = false;
   const score = () => {
-    let a = MIX.lead, m = 0, k = 0, M = 0, K = 0;
+    let a = MIX.lead, m = 0, k = 0, M = 0, K = 0, d = 0, D = 0;
     for (const [kind, len] of MIX.segs){
       const got = recs.reduce((n, [r0, r1]) => n + Math.max(0, Math.min(r1, a + len) - Math.max(r0, a)), 0);
-      if (kind === 'song'){ m += got; M += len; } else { k += got; K += len; }
+      if (kind === 'song'){ m += got; M += len; } else if (kind === 'ded'){ d += got; D += len; } else { k += got; K += len; }
       a += len;
     }
-    return { m: Math.round(m / M * 100), k: Math.round(k / K * 100) };
+    return { m: Math.round(m / M * 100), k: Math.round(k / K * 100), ded: Math.round(d / D * 100) };
   };
   const finish = () => {
     if (over) return;
@@ -7421,10 +7550,12 @@ GAMES.mixtape = (t, ui) => {
     const keep = cleanup; cleanup = null;
     ui.finish(how === 'thin' ? words('mixtape.thin') : how === 'talky' ? words('mixtape.talky') : words('mixtape.clean'));
     cleanup = keep;
-    sayMore($('#dialog'), words('mixtape.after'));
+    sayMore($('#dialog'), S.mixtape.ded >= MIX.kept ? words('mixtape.kept') : words('mixtape.after'));
   };
+  let was = null;
   const frame = () => {
-    const T = clock();
+    const T = clock(), now = mixAt(T);
+    if (now !== was){ was = now; if (now === 'cut') ui.say(words('mixtape.cut')); else if (now === 'ded') ui.say(words('mixtape.ded')); }   // the DJ, barging in, then saying your name
     if (held && recs.length) recs[recs.length - 1][1] = T;
     if (dyn()) dyn().innerHTML = mixtapeDyn(T, recs, held);
     if (T >= end) return finish();
@@ -7465,7 +7596,7 @@ GAMES.mixtape = (t, ui) => {
    the thumps, for the Finale's audience and the credits. After Faith Ringgold's story quilts: a
    patchwork border with stitching, flat bright figures, patterned walls, one floral couch.
    window.couchDebug for the checks. --- */
-const COUCH = { targets: [-24, 12, 24, -12], starts: [12, -24, -12, 24], step: 12, most: 36, helpAt: 28000,
+const COUCH = { targets: [-24, 12, 24, -12], starts: [12, -24, -12, 24], step: 12, most: 36, helpAt: 28000, cello: 1,   // on the landing (turn 1) a neighbour comes down with a cello: stand the couch on end to let him by
   patch: ['#c22e4a', '#2b6cb0', '#f2b705', '#1f9d7a', '#e5639e', '#5b3a8e'] };
 function couchPerson(x, y, k, o){   // one mover, feet at (x, y); o: skin, hair, cloth, dress, bun, arms, tie
   let s = `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k})">`;
@@ -7517,6 +7648,11 @@ function couchSvg(st){
     if (st.turn === 3) s += `<rect x="104" y="8" width="3" height="70" fill="#00000022"/>`;   // the corner
     // how far in: one quilt square lit per opening cleared
     C.targets.forEach((_, i) => s += `<rect x="${14 + i * 9}" y="12" width="6.5" height="6.5" fill="${i < st.turn ? '#e8a812' : '#fdf3d8'}" stroke="#6b4423" stroke-width=".8"/>`);
+    if (st.cello === 'here'){   // the neighbour from downstairs, and his cello, in a quilt-flat brown
+      s += `<g transform="translate(100 50) rotate(-8) scale(.85)"><ellipse cx="0" cy="12" rx="7.4" ry="9.6" fill="#8a4a22" stroke="#4a2410" stroke-width=".8"/><ellipse cx="0" cy="3" rx="5.4" ry="5.6" fill="#8a4a22" stroke="#4a2410" stroke-width=".8"/>`
+        + `<rect x="-1" y="-18" width="2" height="20" fill="#3a1e0e"/><path d="M-2 4 L2 4 M-2.4 12 L2.4 12" stroke="#2a1408" stroke-width=".7"/><path d="M-3 8 Q-1.6 10 -3 12 M3 8 Q1.6 10 3 12" fill="none" stroke="#2a1408" stroke-width=".6"/><line x1="0" y1="21" x2="0" y2="25" stroke="#2a1408" stroke-width="1"/></g>`;
+      s += couchPerson(110, 78, .82, { skin: '#e0b89a', hair: '#9a9a9a', cloth: '#2b6cb0', arms: 'hold', dir: -1 });
+    }
     if (st.ghost) s += couchShape(target, true);
     const rad = st.angle * Math.PI / 180, dx = Math.cos(rad) * 42, dy = Math.sin(rad) * 42;
     s += `<g${st.thumped ? ' class="cvthump"' : ''}>${couchShape(st.angle, false)}</g>`;
@@ -7571,7 +7707,7 @@ function couchSound(){   // the scrape of a pivot, the thump, and everybody sitt
   };
 }
 GAMES.couch = (t, ui) => {
-  const st = { turn: 0, angle: COUCH.starts[0], thumps: 0, turnThumps: 0, ghost: false, thumped: false, phase: 'play' };
+  const st = { turn: 0, angle: COUCH.starts[0], thumps: 0, turnThumps: 0, ghost: false, thumped: false, phase: 'play', cello: null };
   let snd = null;
   const draw = () => ui.scene(`<div class="roombox"><div class="roomwrap">${couchSvg(st)}</div></div>`);
   const hear = () => { if (!snd){ snd = couchSound(); if (snd) cleanup = () => snd.close(); } if (snd) snd.wake(); };
@@ -7583,11 +7719,13 @@ GAMES.couch = (t, ui) => {
     hear(); st.thumped = false;
     st.angle = Math.max(-COUCH.most, Math.min(COUCH.most, st.angle + d * COUCH.step));
     if (snd) snd.scrape();
+    if (st.cello === 'here' && Math.abs(st.angle) === COUCH.most){ st.cello = 'gone'; if (snd) snd.through(); ui.say(words('couch.cello.by')); }   // on its end: he squeezes past
     draw();
   };
   const push = () => {
     if (st.phase !== 'play') return;
     hear();
+    if (st.cello === 'here'){ ui.say(words('couch.cello.wait')); return; }   // can't push through a man and his cello
     if (st.angle !== COUCH.targets[st.turn]){
       st.thumps++; st.turnThumps++; st.thumped = true;
       if (snd) snd.thump();
@@ -7607,6 +7745,7 @@ GAMES.couch = (t, ui) => {
     st.angle = COUCH.starts[st.turn];
     draw();
     ui.say(wordAt('couch.did', cleared));
+    if (st.turn === COUCH.cello){ st.cello = 'here'; draw(); sayMore($('#dialog'), words('couch.cello')); }
     scheduleHelp(st.turn);
   };
   const finish = () => {
@@ -7625,7 +7764,7 @@ GAMES.couch = (t, ui) => {
   onKey = e => { if (e.key === 'ArrowLeft') pivot(-1);
     else if (e.key === 'ArrowRight') pivot(1);
     else if (e.key === ' '){ e.preventDefault(); push(); } };
-  window.couchDebug = { pivot, push, solve: () => { st.angle = COUCH.targets[st.turn]; push(); },
+  window.couchDebug = { pivot, push, solve: () => { if (st.cello === 'here'){ st.angle = COUCH.most - COUCH.step; pivot(1); } st.angle = COUCH.targets[st.turn]; push(); },
     get state(){ return { phase: st.phase, turn: st.turn, angle: st.angle, thumps: st.thumps, ghost: st.ghost }; } };
   draw();
   ui.say(t.story);
@@ -7643,7 +7782,7 @@ GAMES.couch = (t, ui) => {
    this again, kept secret; S.birthday keeps which, for the Finale's audience and the credits.
    After Wayne Thiebaud's cakes: pastel frosting in thick bands, cherries, long shadows, and
    the gold tie the one saturated thing. window.birthdayDebug for the checks. --- */
-const BIRTHDAY = { strength: [1, 2, 1, 3, 2, 1, 2, 3, 1], trick: 4, relights: 2,
+const BIRTHDAY = { strength: [1, 2, 1, 3, 2, 1, 2, 3, 1], trick: 4, relights: 2, big: .5, cough: 1.5,   // hold the breath past big for a puff three candles wide; past cough and he coughs
   helpAt: 25000, allAt: 50000, xs: [55, 61.25, 67.5, 73.75, 80, 86.25, 92.5, 98.75, 105],
   wax: ['#e5639e', '#3a86d8', '#f2b705', '#1f9d7a', '#e8a812', '#9b3bb5', '#d81f3c', '#2b6cb0', '#f08c00'] };
 function birthdayPerson(x, y, k, o){   // one guest, feet at (x, y); o: skin, hair, cloth, dress, bun, arms, hat, tie, crown, cheek
@@ -7744,16 +7883,19 @@ GAMES.birthday = (t, ui) => {
   let snd = null;
   const draw = () => { ui.scene(`<div class="roombox"><div class="roomwrap">${birthdaySvg(st)}</div></div>`);
     document.querySelectorAll('[data-candle]').forEach(r => { r.onclick = () => { st.aim = +r.dataset.candle; blow(); }; }); };
-  const hear = () => { if (!snd){ snd = birthdaySound(); if (snd) cleanup = () => snd.close(); } if (snd) snd.wake(); };
+  const hear = () => { if (!snd) snd = birthdaySound(); if (snd) snd.wake(); };
   const litCount = () => st.lit.filter(n => n > 0).length;
   const aim = d => { if (st.phase !== 'blow') return; st.aim = Math.max(0, Math.min(8, st.aim + d)); st.puffAt = -1; draw(); };
-  const blow = () => {
+  const blow = (held = 0) => {
     if (st.phase !== 'blow') return;
-    hear(); st.puffs++; st.puffAt = st.aim;
-    if (snd) snd.puff();
-    if (st.lit[st.aim] === 0 && st.help === 0){ draw(); ui.say(words('birthday.out')); return; }
+    hear();
+    if (held >= BIRTHDAY.cough){ st.coughs = (st.coughs || 0) + 1; if (snd) snd.squeak(); ui.say(wordAt('birthday.cough', (st.coughs - 1) % 2)); return; }   // held it too long: a cough, and the candles laugh at you
+    const big = held >= BIRTHDAY.big;
+    st.puffs++; st.puffAt = st.aim;
+    if (snd){ snd.puff(); if (big) later(() => snd && snd.puff(), 90); }
+    if (st.lit[st.aim] === 0 && st.help === 0 && !big){ draw(); ui.say(words('birthday.out')); return; }
     const targets = st.help >= 2 ? st.lit.map((n, i) => i)
-      : st.help === 1 ? [st.aim - 1, st.aim, st.aim + 1].filter(i => i >= 0 && i < 9) : [st.aim];
+      : st.help === 1 || big ? [st.aim - 1, st.aim, st.aim + 1].filter(i => i >= 0 && i < 9) : [st.aim];
     let wentOut = false;
     targets.forEach(i => { if (st.lit[i] > 0){ st.lit[i]--; if (st.lit[i] === 0) wentOut = true; } });
     if (wentOut && snd) snd.pop();
@@ -7789,14 +7931,31 @@ GAMES.birthday = (t, ui) => {
   const controls = () => {
     ui.controls(`<div class="choices choices--three"><button class="btn btn--alt" type="button" id="bdleft">${words('birthday.left')}</button><button class="btn" type="button" id="bdblow">${words('birthday.blow')}</button><button class="btn btn--alt" type="button" id="bdright">${words('birthday.right')}</button></div><p class="muted">${words('birthday.keys')}</p>`);
     $('#bdleft').onclick = () => aim(-1);
-    $('#bdblow').onclick = blow;
+    const b = $('#bdblow');
+    b.onpointerdown = e => { e.preventDefault(); inhale(); };
+    b.onpointerup = b.onpointercancel = () => exhale();
+    b.onpointerleave = () => { if (st.charge) exhale(); };
+    b.onclick = e => { if (e.detail === 0) blow(); };   // a keyboard click: one quick puff
     $('#bdright').onclick = () => aim(1);
     onKey = e => { if (e.key === 'ArrowLeft') aim(-1);
       else if (e.key === 'ArrowRight') aim(1);
-      else if (e.key === ' '){ e.preventDefault(); blow(); } };
+      else if (e.key === ' '){ e.preventDefault(); if (!e.repeat) inhale(); } };
+    $('#controls').insertAdjacentHTML('beforeend', `<div class="bdlung" aria-hidden="true" style="height:.55rem;margin:.3rem 0 0;background:var(--panel);border:2px solid var(--line);position:relative"><i style="position:absolute;left:0;top:0;bottom:0;width:0;background:var(--frost)"></i><b style="position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--gold);left:${BIRTHDAY.big / BIRTHDAY.cough * 100}%"></b></div>`);
     focus($('#bdblow'));
   };
-  window.birthdayDebug = { aim, blow, blowAt: i => { st.aim = i; blow(); }, finish,
+  const lungs = () => {   // the breath bar fills while he holds it: past the gold mark is a big puff, full is a cough
+    const bar = $('.bdlung i');
+    if (!st.charge){ if (bar) bar.style.width = '0'; return; }
+    const k = Math.min(1, (performance.now() - st.charge) / 1000 / BIRTHDAY.cough);
+    if (bar){ bar.style.width = (k * 100).toFixed(1) + '%'; bar.style.background = k >= 1 ? 'var(--berry)' : k >= BIRTHDAY.big / BIRTHDAY.cough ? 'var(--gold)' : 'var(--frost)'; }
+    raf = requestAnimationFrame(lungs);
+  };
+  const inhale = () => { if (st.phase !== 'blow' || st.charge) return; hear(); st.charge = performance.now(); raf = requestAnimationFrame(lungs); };
+  const exhale = () => { if (!st.charge) return; const held = (performance.now() - st.charge) / 1000; st.charge = 0; lungs(); blow(held); };
+  const keyUp = e => { if (e.key === ' '){ e.preventDefault(); exhale(); } };
+  addEventListener('keyup', keyUp);
+  cleanup = () => { removeEventListener('keyup', keyUp); if (snd) snd.close(); };
+  window.birthdayDebug = { aim, blow, blowAt: i => { st.aim = i; blow(); }, bigAt: i => { st.aim = i; blow(BIRTHDAY.big + .1); }, finish,
     get state(){ return { phase: st.phase, aim: st.aim, lit: st.lit.slice(), relights: st.relights, help: st.help, puffs: st.puffs }; } };
   draw();
   ui.say(t.story);
@@ -7958,7 +8117,8 @@ GAMES.prom = (t, ui) => {
    car finds the middle by itself between steers. S.drive keeps the snowbanks, for the Finale's
    audience and the credits. After Eyvind Earle: flat teal night, tall scalloped pines in
    layers, a big moon, one pale road winding home. window.driveDebug for the checks. --- */
-const DRIVE = { legs: 4, legTime: 20, half: .66, wide: .92, steer: 1.7,
+const DRIVE = { legs: 4, legTime: 20, half: .66, wide: .92, steer: 1.7, sleepAt: 7,
+  deer: [null, { at: .55, u: .3, kind: 'deer' }, { at: .5, u: -.34, kind: 'deer' }, { at: .5, u: .05, kind: 'moose' }], deerTol: .34,   // who's standing in the road, a leg each
   walls: ['#f0e2c4', '#e4d8ea', '#f4e7c8', '#f6efdc'], roofs: ['#274b5e', '#4a3560', '#2e4a56', '#5a3a4e'],
   coats: ['#8a3a44', '#3e5a6e', '#6e5a34'], skin: ['#c98a5e', '#f0c4a8', '#8a5a3b'] };
 const driveCenter = D => Math.max(-.95, Math.min(.95, .72 * Math.sin(D * 2.3) + .26 * Math.sin(D * 5.7 + 1.3)));
@@ -8014,6 +8174,16 @@ function driveCar(st, cx, cy, friends, driver = true){
   if (st.off) s += `<g fill="#f6efdc">${[-16, -11, 12, 17].map(dx => `<circle cx="${dx}" cy="${1 + (dx % 3)}" r="1.7"/>`).join('')}</g>`;   // snow spray
   return s + '</g>';
 }
+function driveDeer(x, y, k, kind, look){   // an Earle deer in the road, flat brown, one white tail; or a moose, much bigger, unbothered
+  const m = kind === 'moose' ? 1.7 : 1, c = kind === 'moose' ? '#3a2a20' : '#8a5a3a', w = 9 * k * m, h = 5 * k * m, f = look || 1;
+  let s = `<ellipse cx="${x.toFixed(1)}" cy="${(y - h * 1.5).toFixed(1)}" rx="${(w / 2).toFixed(1)}" ry="${(h / 2).toFixed(1)}" fill="${c}"/>`;
+  [-.35, -.18, .2, .36].forEach(dx => { s += `<path d="M${(x + dx * w).toFixed(1)} ${(y - h * 1.3).toFixed(1)} V${y.toFixed(1)}" stroke="${c}" stroke-width="${(1.1 * k * m).toFixed(2)}"/>`; });
+  const hx = x + f * w * .52, hy = y - h * 2.5;
+  s += `<path d="M${(x + f * w * .35).toFixed(1)} ${(y - h * 1.7).toFixed(1)} L${hx.toFixed(1)} ${hy.toFixed(1)}" stroke="${c}" stroke-width="${(1.8 * k * m).toFixed(2)}"/><ellipse cx="${(hx + f * 1.2 * k).toFixed(1)}" cy="${hy.toFixed(1)}" rx="${(1.9 * k * m).toFixed(1)}" ry="${(1.2 * k * m).toFixed(1)}" fill="${c}"/>`;
+  s += kind === 'moose' ? `<path d="M${(hx - 2.4 * k * m).toFixed(1)} ${(hy - 1.6 * k).toFixed(1)} l-1.6 -2.6 l1 .4 l.2 -1.8 l.9 1.6 l.8 -1.2 l.2 2.2 Z M${(hx + 1.4 * k * m).toFixed(1)} ${(hy - 1.6 * k).toFixed(1)} l1.6 -2.6 l-1 .4 l-.2 -1.8 l-.9 1.6 l-.8 -1.2 l-.2 2.2 Z" fill="#c9b48a" transform="scale(1)"/>`
+    : `<path d="M${(hx - .8 * k).toFixed(1)} ${(hy - 1 * k).toFixed(1)} l-1 -2.2 M${(hx + 1.6 * k).toFixed(1)} ${(hy - 1 * k).toFixed(1)} l1 -2.2" stroke="${c}" stroke-width="${(.8 * k).toFixed(2)}"/><circle cx="${(x - f * w * .48).toFixed(1)}" cy="${(y - h * 1.7).toFixed(1)}" r="${(1.1 * k).toFixed(2)}" fill="#f6efdc"/>`;
+  return s + `<circle cx="${(hx + f * 1.6 * k * m).toFixed(1)}" cy="${(hy - .3 * k).toFixed(1)}" r="${(.42 * k).toFixed(2)}" fill="#ffd166"/>`;   // one eye, catching the headlights
+}
 function driveDyn(st){
   const D = st.leg + st.dist, done = st.phase === 'done';
   let s = `<rect y="46" width="160" height="54" fill="#9fb4d2"/>`;
@@ -8039,6 +8209,11 @@ function driveDyn(st){
     const x = p.x + side * (p.half + (9 + (i % 3) * 8) * k);
     if (x > -24 && x < 184) s += drivePine(x, p.y + 2 * k, 13 + 40 * k, i % 2 ? '#0d2f3e' : '#123c46');
   } });
+  const dr = !done && DRIVE.deer[st.leg];
+  if (dr && st.phase !== 'stop' && (!st.deerDone || st.phase === 'deer')){   // whoever is standing in the road ahead
+    const z = st.phase === 'deer' ? .6 : Math.max(.02, (dr.at - st.dist) / 1.5);   // stopped: it stands out there in the headlights
+    if (z < 1){ const p = driveRoad(st.leg + st.dist, z), u = dr.u + (st.deerOff || 0); s += driveDeer(p.x + u * 46 * p.k, p.y, Math.max(.35, p.k * 1.6), dr.kind, u >= 0 ? -1 : 1); }
+  }
   const friends = done ? 0 : st.phase === 'stop' ? 2 - st.leg : 3 - st.leg;
   if (done){
     s += driveHouse(3, 122, 94, 1.05, false);
@@ -8093,7 +8268,7 @@ function driveSound(){   // a borrowed engine, snowbanks, a door, home
   };
 }
 GAMES.drive = (t, ui) => {
-  const st = { leg: 0, dist: 0, carX: driveCenter(0), steer: 0, banks: 0, phase: 'drive',
+  const st = { leg: 0, dist: 0, carX: driveCenter(0), steer: 0, banks: 0, phase: 'drive', deerDone: false, deerOff: 0, stopped: 0, slept: -1,
     off: false, helped: false, legT: 0, lastSay: -9, still: matchMedia('(prefers-reduced-motion: reduce)').matches };
   let snd = null, last = 0;
   const draw = () => { const el = $('#drdyn'); if (el) el.innerHTML = driveDyn(st); };
@@ -8122,12 +8297,12 @@ GAMES.drive = (t, ui) => {
   };
   const driveOn = () => {
     if (st.phase !== 'stop') return;
-    hear(); st.leg++; st.dist = 0; st.legT = 0; st.phase = 'drive'; st.off = false; st.carX = driveCenter(st.leg);   // pulling out, back on the road
+    hear(); st.leg++; st.dist = 0; st.legT = 0; st.phase = 'drive'; st.off = false; st.carX = driveCenter(st.leg); st.deerDone = false; st.deerOff = 0;   // pulling out, back on the road
     if (st.leg === DRIVE.legs - 1) ui.say(words('drive.alone'));
     steerBtns(); draw(); focus($('#drleft'));
   };
   const finish = () => {
-    st.phase = 'done'; onKey = null; S.drive = st.banks;
+    st.phase = 'done'; onKey = null; S.drive = st.banks; S.driveDeer = st.stopped;
     ui.scene(`<div class="roombox"><div class="roomwrap">${driveSvg(st)}</div></div>`);
     if (snd){ snd.engine(false); snd.home(); }
     const keep = cleanup; cleanup = null; ui.finish(words('drive.done')); cleanup = keep;   // the chord rings out under Continue
@@ -8135,9 +8310,22 @@ GAMES.drive = (t, ui) => {
   };
   const frame = now => {
     const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
+    if (st.phase === 'deer'){ st.deerOff += dt * .7 * (DRIVE.deer[st.leg].u >= 0 ? 1 : -1); draw(); }   // it wanders off, in its own time
     if (st.phase === 'drive'){
       st.legT += dt;
-      const D = st.leg + st.dist;
+      const D = st.leg + st.dist, dr = DRIVE.deer[st.leg];
+      if (dr && !st.deerDone && dr.at - st.dist < -.1) st.deerDone = true;   // skipped past (the checks' warp)
+      else if (dr && !st.deerDone && dr.at - st.dist <= .02){   // the deer: right in front of you, or passing by
+        st.deerDone = true;
+        if (Math.abs(st.carX - (driveCenter(st.leg + dr.at) + dr.u)) < DRIVE.deerTol){
+          st.phase = 'deer'; st.steer = 0; st.stopped++; if (snd){ snd.engine(false); snd.bank(); }
+          ui.say(words('drive.' + dr.kind + '.stop'));
+          later(() => { if (st.phase !== 'deer') return; st.phase = 'drive'; hear(); }, 2400);
+          raf = requestAnimationFrame(frame); return;
+        }
+        ui.say(words('drive.' + dr.kind + '.pass'));
+      }
+      if (st.leg < DRIVE.legs - 1 && st.slept < st.leg && st.legT > DRIVE.sleepAt && st.legT - st.lastSay > 3){ st.slept = st.leg; ui.say(wordAt('drive.sleep', st.leg)); }   // somebody talks in their sleep
       if (st.steer) st.carX += st.steer * DRIVE.steer * dt;
       else if (st.still) st.carX += Math.max(-.9 * dt, Math.min(.9 * dt, driveCenter(D) - st.carX));   // reduced motion: the car finds the middle
       st.carX = Math.max(-1.5, Math.min(1.5, st.carX));
@@ -9002,7 +9190,8 @@ GAMES.crayon = (t, ui) => {
    to bring his arms and legs up through the snow, let go to bring them down. Each full sweep
    presses the angel deeper (ANGEL.sweeps of them). The yellow square on the snow is the light from
    their window. S.angel: true once he's made it,  --- */
-const ANGEL = { sweeps: 4, up: 1.6, down: 2.2, top: .92, bottom: .08, cx: 80, cy: 58 };
+const ANGEL = { sweeps: 4, up: 1.6, down: 2.2, top: .92, bottom: .08, cx: 80, cy: 58,
+  hops: [[0, 0], [-14, -6], [-28, -14], [-40, -20], [-30, -40]] };   // the magpie, a hop closer every sweep, until it's by his hand
 const ANGEL_FLAKES = Array.from({ length: 26 }, (_, i) => [(i * 47) % 156 + 2, (i * 29) % 96 + 2]);
 // The snow is painted the way Monet painted it in The Magpie: never white, but broken strokes of
 // lilac, blue, cream and pink, warm gold where their window's light falls, violet in every hollow.
@@ -9011,7 +9200,7 @@ const ANGEL_FLAKES = Array.from({ length: 26 }, (_, i) => [(i * 47) % 156 + 2, (
 function magpieSvg(dx, dy, k){
   return `<g shape-rendering="geometricPrecision" transform="translate(${134 + dx} ${86 + dy}) scale(${k}) translate(-134 -86)"><path d="M137 84 L150 88 L149 89.4 L137 86 Z" fill="#2f5d63"/><ellipse cx="134" cy="84" rx="4.6" ry="2.9" fill="#15161f"/><ellipse cx="134.6" cy="85.4" rx="3" ry="1.4" fill="#f3f1ea"/><path d="M131.5 82.3 Q134 80.6 136.6 82.6" stroke="#f3f1ea" stroke-width=".9" fill="none"/><circle cx="129.4" cy="82" r="2" fill="#15161f"/><path d="M127.6 81.6 L125.8 82 L127.6 82.6 Z" fill="#15161f"/><circle cx="128.8" cy="81.5" r=".35" fill="#f3f1ea"/><path d="M134 87 L133.4 89 M135.4 87 L135.6 89" stroke="#15161f" stroke-width=".4"/></g>`;
 }
-function angelBack(){
+function angelBack(noBird){
   let s = svgRect(0, 0, 160, 100, '#cdd6ea');
   const COOL = ['#bdb8de', '#c6d5ee', '#eeebe0', '#e6d7e0', '#f6f7fb', '#b4c4e4'], WARM = ['#f5d98f', '#f2c879', '#fbe7b5', '#f0d2a0'];
   let dabs = '';
@@ -9025,7 +9214,7 @@ function angelBack(){
   // the light from their window lies on the snow, a warm square with a cross in it; a shadow passes now and then
   s += `<polygon points="44,0 116,0 122,26 38,26" fill="#ffc95e" opacity=".42"/>` + svgRect(79, 0, 2, 26, '#a9a3d6', .55) + svgRect(41, 12, 78, 2, '#a9a3d6', .5);
   // the magpie, black and white with a long blue-green tail, looking at him sideways
-  s += magpieSvg(0, 0, 1) + `<ellipse cx="135" cy="90" rx="5" ry=".8" fill="#8f8fc4" opacity=".6"/>`;
+  if (!noBird) s += magpieSvg(0, 0, 1) + `<ellipse cx="135" cy="90" rx="5" ry=".8" fill="#8f8fc4" opacity=".6"/>`;
   s += `<g class="angelpass"><polygon points="60,0 70,0 72,26 58,26" fill="#2a2236" opacity=".12"/></g>`;
   // his footprints, coming in from the bottom edge of the picture
   for (let i = 0; i < 6; i++) s += svgRect(i % 2 ? 84 : 76, 99 - i * 6, 2.4, 3.2, '#9a97cc');
@@ -9051,8 +9240,9 @@ function angelRegis(a){   // Regis from above: head at the top, the purple suit,
   s += svgDisc(cx, cy - 13, 4.2, '#f0c3a0') + svgRect(cx - 4, cy - 17.6, 8, 3, '#2b2238') + svgRect(cx - 2, cy - 13, 1, 1, K) + svgRect(cx + 1, cy - 13, 1, 1, K) + svgRect(cx - 1.2, cy - 10.8, 2.4, .7, '#9e2f45');
   return s;
 }
+const angelBird = n => { const [dx, dy] = ANGEL.hops[Math.min(n, ANGEL.hops.length - 1)]; return magpieSvg(dx, dy, 1) + `<ellipse cx="${135 + dx}" cy="${90 + dy}" rx="5" ry=".8" fill="#8f8fc4" opacity=".6"/>`; };
 function angelSvg(done){
-  return svgScene(done ? words('angel.picture.done') : words('angel.picture'), angelBack() + '<g id="angdyn"></g>'
+  return svgScene(done ? words('angel.picture.done') : words('angel.picture'), angelBack(true) + '<g id="angdyn"></g>'
     + `<g class="snowfall">${ANGEL_FLAKES.map(([x, y]) => svgRect(x, y, 1, 1, '#ffffff')).join('')}${ANGEL_FLAKES.map(([x, y]) => svgRect(x, y - 100, 1, 1, '#ffffff')).join('')}</g>`);
 }
 function angelSound(){   // a soft hush for every sweep, louder the faster it goes; snow creaking; a far-off party behind glass
@@ -9078,20 +9268,21 @@ GAMES.angel = (t, ui) => {
   let snd = null, last = 0;
   ui.scene(`<div class="roombox"><div class="roomwrap pixel">${angelSvg(false)}</div></div>`);
   const dyn = () => $('#angdyn');
-  const draw = () => { const el = dyn(); if (el) el.innerHTML = angelPrint(Math.max(st.a, st.sweeps ? 1 : 0), st.sweeps + (st.a > .05 ? .5 : 0)) + angelRegis(st.a); };
+  const draw = () => { const el = dyn(); if (el) el.innerHTML = angelPrint(Math.max(st.a, st.sweeps ? 1 : 0), st.sweeps + (st.a > .05 ? .5 : 0)) + angelRegis(st.a) + angelBird(st.sweeps); };
   const finish = () => {
     st.done = true; st.held = false; S.angel = true;
     if (snd) snd.move(0);
     const keep = cleanup; cleanup = null; ui.finish(words('angel.done')); cleanup = keep;   // the last bell rings out under Continue
     ui.scene(`<div class="roombox"><div class="roomwrap pixel">${angelSvg(true)}</div></div>`);
-    const el = dyn(); if (el) el.innerHTML = angelPrint(1, ANGEL.sweeps + 1);   // he's stood up: just the angel, wings wide, and his footprints going on to the door
+    const el = dyn(); if (el) el.innerHTML = angelPrint(1, ANGEL.sweeps + 1) + angelBird(ANGEL.sweeps) + svgDisc(ANGEL.cx + 15, ANGEL.cy - 19, 1.5, '#e8c43a') + svgDisc(ANGEL.cx + 14.6, ANGEL.cy - 19.4, .5, '#fff3c4');   // he's stood up: just the angel, wings wide, the magpie, and what it left by the angel's hand
+    sayMore($('#dialog'), words('angel.magpie'));
   };
   const frame = now => {
     const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
     const before = st.a;
     st.a = Math.max(0, Math.min(1, st.a + (st.held ? ANGEL.up : -ANGEL.down) * dt));
     if (snd) snd.move(Math.abs(st.a - before) / Math.max(dt, .001));
-    if (st.a >= ANGEL.top && st.armed){ st.armed = false; st.sweeps++; if (snd) snd.sweep(st.sweeps - 1); if (st.sweeps < ANGEL.sweeps) ui.say(words('angel.more')); }
+    if (st.a >= ANGEL.top && st.armed){ st.armed = false; st.sweeps++; if (snd) snd.sweep(st.sweeps - 1); if (st.sweeps < ANGEL.sweeps) ui.say(wordAt('angel.more', st.sweeps - 1)); }   // and the magpie hops closer
     if (st.a <= ANGEL.bottom) st.armed = true;
     if (st.sweeps >= ANGEL.sweeps && st.a <= ANGEL.bottom && !st.held) return finish();
     draw();
@@ -9121,7 +9312,20 @@ GAMES.angel = (t, ui) => {
    Within TREE.tol of the tip it goes on, leaning by how far off it was; further off, it slips into the
    branches and he tries again with rested arms, and the tip gets easier (TREE.easy) after two slips.
    S.star: how far it leans, in degrees. --- */
-const TREE = { cx: 80, tip: 25, y: 14, speed: 30, base: 2.5, grow: .6, most: 13, tired: 7.5, tol: 4.5, easy: 7, lean: 5 };
+const TREE = { cx: 80, tip: 25, y: 14, speed: 30, base: 2.5, grow: .6, most: 13, tired: 7.5, tol: 4.5, easy: 7, lean: 5, cat: 2.4, catOff: 8, swat: 3.6 };
+/* The family cat, who climbed the tree before anyone else got the chance: its head pokes out of the top
+   branches beside the tip (side -1 or 1), eyes on the star. Hold the star over the cat and it swats. */
+function starCat(x, y, up, look, paw){
+  if (up <= 0) return '';
+  const yy = y + (1 - up) * 9, ex = Math.max(-.7, Math.min(.7, look * .12));
+  let s = `<polygon points="${x - 4.2},${yy - 1.5} ${x - 3.2},${yy - 5.6} ${x - 1.2},${yy - 2.6}" fill="#3a3530"/><polygon points="${x + 4.2},${yy - 1.5} ${x + 3.2},${yy - 5.6} ${x + 1.2},${yy - 2.6}" fill="#3a3530"/>`
+    + `<ellipse cx="${x}" cy="${yy}" rx="4.6" ry="3.8" fill="#3a3530" stroke="#8a8072" stroke-width=".35"/><ellipse cx="${x}" cy="${yy + 1.4}" rx="2.2" ry="1.5" fill="#d8cfc0"/>`
+    + `<ellipse cx="${x - 1.7 + ex}" cy="${yy - .7}" rx="1" ry="1.1" fill="#e8c43a"/><ellipse cx="${x + 1.7 + ex}" cy="${yy - .7}" rx="1" ry="1.1" fill="#e8c43a"/>`
+    + `<rect x="${(x - 1.85 + ex).toFixed(2)}" y="${(yy - 1.5).toFixed(2)}" width=".3" height="1.6" fill="#141414"/><rect x="${(x + 1.55 + ex).toFixed(2)}" y="${(yy - 1.5).toFixed(2)}" width=".3" height="1.6" fill="#141414"/>`
+    + `<path d="M${x - .5},${yy + .9} L${x + .5},${yy + .9} L${x},${yy + 1.5} Z" fill="#e5546a"/>`;
+  if (paw) s += `<path d="M${x + 2},${yy + 1} Q${x + 3 + paw * 3},${yy - 8 * paw} ${x + 1 + paw * 2},${yy - 14 * paw}" fill="none" stroke="#3a3530" stroke-width="2.4" stroke-linecap="round"/><circle cx="${x + 1 + paw * 2}" cy="${yy - 14 * paw}" r="1.6" fill="#d8cfc0"/>`;
+  return s;
+}
 function starOff(t){ const a = Math.min(TREE.most, TREE.base + TREE.grow * t); return a * Math.sin(1.25 * t) + a * .45 * Math.sin(2.9 * t + 1.3); }
 function starShape(x, y, r, deg){   // a five-point gold star at x, y, turned deg degrees
   let p = '';
@@ -9211,14 +9415,16 @@ function starSound(){   // a record crackling on the far side of the room, the t
   };
 }
 GAMES.star = (t, ui) => {
-  const st = { sx: TREE.cx, dir: 0, t: 0, misses: 0, drop: 0, done: false, tilt: 0, said: false };
+  const st = { sx: TREE.cx, dir: 0, t: 0, misses: 0, drop: 0, done: false, tilt: 0, said: false, catSide: Math.random() < .5 ? -1 : 1, catUp: 0, paw: 0, swats: 0, catSaid: false };
   let snd = null, last = 0, started = false;
+  const catX = () => tipX() + st.catSide * TREE.catOff;
   ui.scene(`<div class="roombox"><div class="roomwrap pixel">${starSvg(false)}</div></div>`);
   const tipX = () => TREE.cx + starOff(st.t);
   const draw = () => {
     const el = $('#stardyn'); if (!el) return;
     const off = st.done ? 0 : starOff(st.t);
-    let s = `<g transform="translate(${(off * .35).toFixed(2)},0)">${starRoom(st.done)}</g><g transform="translate(${off.toFixed(2)},0)">${starTree()}`;
+    let s = `<g transform="translate(${(off * .35).toFixed(2)},0)">${starRoom(st.done)}</g><g transform="translate(${off.toFixed(2)},0)">${starTree()}`
+      + starCat(TREE.cx + st.catSide * TREE.catOff, TREE.tip + 12, st.catUp, st.done ? 0 : st.sx - (TREE.cx + off + st.catSide * TREE.catOff), st.paw);
     if (st.done) s += starComet(TREE.cx + 2, TREE.tip - 5) + starShape(TREE.cx, TREE.tip - 3, 6, st.tilt);
     if (st.drop) s += starShape(st.dropX - off, TREE.tip + st.drop * 40, 5, st.drop * 200);
     s += '</g>';
@@ -9229,8 +9435,10 @@ GAMES.star = (t, ui) => {
     st.done = true; S.star = st.tilt;
     const straight = Math.abs(st.tilt) <= 3;
     if (snd) snd.place(straight);
+    st.paw = 0;
     draw();
     const keep = cleanup; cleanup = null; ui.finish(straight ? words('star.done.straight') : words('star.done.crooked')); cleanup = keep;   // the chime rings out under Continue
+    if (st.catUp > 0 || st.swats){ st.catUp = 1; sayMore($('#dialog'), st.swats ? words('star.cat.won') : words('star.cat.watched')); }
     ui.scene(`<div class="roombox"><div class="roomwrap pixel">${starSvg(true)}</div></div>`);
     draw();
   };
@@ -9238,6 +9446,12 @@ GAMES.star = (t, ui) => {
     if (st.done || st.drop) return;
     begin();
     const dx = st.sx - tipX(), tol = st.misses >= 2 ? TREE.easy : TREE.tol;
+    if (st.catUp > .8 && Math.abs(st.sx - catX()) <= TREE.swat && Math.abs(dx) > TREE.tol * .6){   // right over the cat: it swats the star clean out of your hands
+      st.misses++; st.swats++; st.paw = 1; st.drop = .01; st.dropX = st.sx; if (snd) snd.miss();
+      later(() => { st.paw = 0; st.catSide = -st.catSide; st.catUp = 0; }, 700);
+      ui.say(st.swats > 1 ? words('star.cat.again') : words('star.cat.swat'));
+      return;
+    }
     if (Math.abs(dx) <= tol){ st.tilt = Math.max(-25, Math.min(25, Math.round(dx * TREE.lean))); return finish(); }
     st.misses++; st.drop = .01; st.dropX = st.sx; if (snd) snd.miss();
     ui.say(words('star.miss'));
@@ -9249,6 +9463,7 @@ GAMES.star = (t, ui) => {
     else {
       st.t += dt;
       st.sx = Math.max(20, Math.min(140, st.sx + st.dir * TREE.speed * dt));
+      if (st.t > TREE.cat && st.catUp < 1){ st.catUp = Math.min(1, st.catUp + dt * 2.2); if (!st.catSaid && st.catUp >= 1){ st.catSaid = true; ui.say(words('star.cat')); } }   // the cat pokes its head out
       if (!st.said && TREE.base + TREE.grow * st.t >= TREE.tired){ st.said = true; ui.say(words('star.arms')); }
     }
     draw();
@@ -9271,7 +9486,7 @@ GAMES.star = (t, ui) => {
   const up = e => { if ((e.key === 'ArrowLeft' && st.dir < 0) || (e.key === 'ArrowRight' && st.dir > 0)) st.dir = 0; };
   addEventListener('keyup', up);
   cleanup = () => { removeEventListener('keyup', up); if (snd) snd.close(); };
-  window.starDebug = { get state(){ return Object.assign({ tip: tipX() }, st); }, aim(){ st.sx = tipX(); }, place };
+  window.starDebug = { get state(){ return Object.assign({ tip: tipX(), cat: catX() }, st); }, aim(){ st.sx = tipX(); }, cat(){ st.catUp = 1; st.sx = catX(); }, place };
   draw();
   ui.say(t.story);
   focus($('#starput'));
@@ -9433,12 +9648,13 @@ function rehSound(){   // the tap dripping, his heart under the pause, the bulb'
     drip: () => { const t = ac.currentTime + .01, o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(1500, t); o.frequency.exponentialRampToValueAtTime(600, t + .08); g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .12); o.connect(g); g.connect(out); o.start(t); o.stop(t + .15); },
     beat: () => { const t = ac.currentTime + .01; [0, .18].forEach((d, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(70, t + d); o.frequency.exponentialRampToValueAtTime(40, t + d + .12); g.gain.setValueAtTime(i ? .12 : .2, t + d); g.gain.exponentialRampToValueAtTime(.001, t + d + .16); o.connect(g); g.connect(out); o.start(t + d); o.stop(t + d + .2); }); },
     buzz: on => hg.gain.setTargetAtTime(on ? .03 : .004, ac.currentTime, .05),
+    knock: () => { const t = ac.currentTime + .01; [0, .16].forEach(d => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(110, t + d); o.frequency.exponentialRampToValueAtTime(55, t + d + .1); g.gain.setValueAtTime(.22, t + d); g.gain.exponentialRampToValueAtTime(.001, t + d + .14); o.connect(g); g.connect(out); o.start(t + d); o.stop(t + d + .16); }); },   // the roommate, on the door
     yes: () => { const t = ac.currentTime + .05; [65, 69, 72, 77].forEach((m, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = 440 * Math.pow(2, (m - 69) / 12); g.gain.setValueAtTime(0, t + i * .12); g.gain.linearRampToValueAtTime(.05, t + i * .12 + .02); g.gain.exponentialRampToValueAtTime(.001, t + i * .12 + 2.4); o.connect(g); g.connect(out); o.start(t + i * .12); o.stop(t + i * .12 + 2.5); }); },
     close: () => { try { ac.close(); } catch (e) {} }
   };
 }
 GAMES.pause = (t, ui) => {
-  const st = { speaking: '', drips: 0, held: false, hold: 0, tries: 0, best: -1, done: false, reply: '', drop: -1, idle: 0 };
+  const st = { speaking: '', drips: 0, held: false, hold: 0, tries: 0, best: -1, done: false, reply: '', drop: -1, idle: 0, knockAt: -1, knocks: 0, shake: 0 };
   let snd = null, last = 0, started = false;
   ui.scene(`<div class="roombox"><div class="roomwrap pixel">${rehSvg(false)}</div></div>`);
   const draw = () => {
@@ -9446,6 +9662,7 @@ GAMES.pause = (t, ui) => {
     let s = rehBulb(st.held && st.drips > REH.just + 1) + rehFace(st);
     if (st.drop >= 0) s += svgRect(79.5, 72 + st.drop * 6, 1, 1.6, '#7fd0e8');
     el.innerHTML = s;
+    el.setAttribute('transform', st.shake > 0 ? `translate(${(Math.sin(st.shake * 60) * .8).toFixed(2)} 0)` : '');   // the whole mirror rattles when the door goes
   };
   const score = d => d === REH.just ? 'just' : d < 2 ? 'rush' : d < REH.just ? 'close' : d === REH.just + 1 ? 'over' : 'long';
   const settle = () => {
@@ -9462,6 +9679,7 @@ GAMES.pause = (t, ui) => {
     if (st.done) return;
     st.done = true; S.rehearsal = st.best;
     const keep = cleanup; cleanup = null; ui.finish(st.reply ? words('rehearsal.done.just') : words('rehearsal.done.close')); cleanup = keep;
+    if (st.knocks) sayMore($('#dialog'), st.reply ? words('rehearsal.roommate') : words('rehearsal.roommate.close'));   // the roommate, still at the door
     ui.scene(`<div class="roombox"><div class="roomwrap pixel">${rehSvg(true)}</div></div>`);
     st.held = false; st.speaking = ''; draw();
   };
@@ -9469,10 +9687,12 @@ GAMES.pause = (t, ui) => {
     const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
     if (st.done) return;
     if (st.drop >= 0){ st.drop += dt * 4; if (st.drop >= 1) st.drop = -1; }
+    if (st.shake > 0) st.shake = Math.max(0, st.shake - dt);
     if (st.held){
       st.hold += dt;
       const n = Math.floor(st.hold / REH.beat);
-      if (n > st.drips){ st.drips = n; st.drop = 0; if (snd){ snd.drip(); snd.beat(); snd.buzz(st.drips > REH.just + 1); } }
+      if (n > st.drips){ st.drips = n; st.drop = 0; if (snd){ snd.drip(); snd.beat(); snd.buzz(st.drips > REH.just + 1); }
+        if (st.drips === st.knockAt){ st.knocks++; st.shake = .3; if (snd) snd.knock(); sayMore($('#dialog'), wordAt('rehearsal.knock', st.knocks - 1)); } }   // the roommate, mid-pause. Hold it.
     } else if ((st.idle += dt) > 2.2){ st.idle = 0; st.drop = 0; if (snd) snd.drip(); }   // left alone, the tap still drips, slower
     draw();
     raf = requestAnimationFrame(frame);
@@ -9481,7 +9701,7 @@ GAMES.pause = (t, ui) => {
   const press = on => {
     if (st.done) return;
     begin();
-    if (on && !st.held && st.ready !== false){ st.ready = false; st.held = true; st.hold = 0; st.drips = 0; st.reply = ''; st.speaking = 'start'; ui.say(words('rehearsal.start')); later(() => { if (st.held) st.speaking = 'pause'; }, 450); }
+    if (on && !st.held && st.ready !== false){ st.ready = false; st.held = true; st.hold = 0; st.drips = 0; st.reply = ''; st.knockAt = st.tries >= 1 && st.knocks < 3 ? 2 + (st.tries % 2) : -1; /* from the second take, somebody wants the bathroom */ st.speaking = 'start'; ui.say(words('rehearsal.start')); later(() => { if (st.held) st.speaking = 'pause'; }, 450); }
     else if (!on && st.held){ st.held = false; st.speaking = 'end'; if (snd) snd.buzz(false); settle(); }
   };
   ui.controls(`<button class="btn" id="rehhold" type="button">${words('rehearsal.hold')}</button><p class="muted">${words('rehearsal.keys')}</p>`);
@@ -9505,7 +9725,10 @@ GAMES.pause = (t, ui) => {
    the light is on he keeps coming; while it's out he stops, and if it stays out longer than PORCH.lost
    he loses the house and drifts back. Press Jiggle (or Space) to get it lit again. It flickers just
    before it goes. When he reaches the gate you go back in. S.porch: how many times you jiggled it. --- */
-const PORCH = { speed: .075, back: .05, lost: 1.2, gap: [1.2, 3], warn: .35, bulb: [18, 15],
+const PORCH = { speed: .075, back: .05, lost: 1.2, gap: [1.2, 3], warn: .35, bulb: [18, 15], quick: .5,
+  // jiggle it back fast and the house across the street answers with its own porch light, then the next:
+  // with enough of the street lit he keeps walking through your dark moments
+  street: [[138, 37], [112, 38], [84, 37], [58, 38], [30, 37]], guide: 3,
   path: [[150, 45, .3], [88, 47, .36], [80, 57, .55]] };
 function porchAt(p){   // where he is on his way to the gate (0 far down the street, 1 at the gate): x, y of his feet, and his size
   const P = PORCH.path, seg = p < .7 ? 0 : 1, u = seg ? (p - .7) / .3 : p / .7;
@@ -9592,19 +9815,20 @@ function porchSound(){   // the wind, the bulb's buzz while it's lit, the click 
   };
 }
 GAMES.porch = (t, ui) => {
-  const st = { p: 0, on: true, next: 0, dark: 0, jiggles: 0, lost: false, done: false, clock: 0, step: 0 };
+  const st = { p: 0, on: true, next: 0, dark: 0, jiggles: 0, lost: false, done: false, clock: 0, step: 0, street: 0 };
   let snd = null, last = 0, started = false;
   const gap = () => PORCH.gap[0] + Math.random() * (PORCH.gap[1] - PORCH.gap[0]);
   ui.scene(`<div class="roombox"><div class="roomwrap pixel">${porchSvg(false)}</div></div>`);
   const draw = () => {
     const el = $('#porchdyn'); if (!el) return;
     const [x, y, k] = porchAt(st.p);
-    el.innerHTML = svgSprite(x - 8 * k, y - 24 * k, k, HOST, HOST_PAL) + porchLight(st.on, st.on && st.next - st.clock < PORCH.warn);
+    el.innerHTML = PORCH.street.slice(0, st.street).map(([sx, sy]) => `<circle cx="${sx}" cy="${sy}" r="5" fill="#ffd98a" opacity=".22"/><circle cx="${sx}" cy="${sy}" r="2.6" fill="#ffd98a" opacity=".35"/><rect x="${sx - .8}" y="${sy - .8}" width="1.6" height="1.6" fill="#fff3c4"/>`).join('')   // the street answering, light by light
+      + svgSprite(x - 8 * k, y - 24 * k, k, HOST, HOST_PAL) + porchLight(st.on, st.on && st.next - st.clock < PORCH.warn);
   };
   const finish = () => {
     st.done = true; S.porch = st.jiggles; st.on = true;
     if (snd) snd.light(true);
-    const keep = cleanup; cleanup = null; ui.finish(words('porch.done')); cleanup = keep;
+    const keep = cleanup; cleanup = null; ui.finish(st.street >= PORCH.street.length ? words('porch.done.street') : words('porch.done')); cleanup = keep;
     ui.scene(`<div class="roombox"><div class="roomwrap pixel">${porchSvg(true)}</div></div>`);
     const el = $('#porchdyn'); if (el) el.innerHTML = porchLight(true, false);   // he's through the gate and out of sight round the side of the house; the light stays on
   };
@@ -9612,7 +9836,12 @@ GAMES.porch = (t, ui) => {
     if (st.done) return;
     begin();
     st.jiggles++; if (snd) snd.jiggle();
-    if (!st.on){ st.on = true; st.dark = 0; st.next = st.clock + gap(); if (snd) snd.light(true); if (st.lost){ st.lost = false; ui.say(words('porch.found')); } }
+    if (!st.on){
+      const quick = st.dark < PORCH.quick && st.street < PORCH.street.length;
+      st.on = true; st.dark = 0; st.next = st.clock + gap(); if (snd) snd.light(true);
+      if (st.lost){ st.lost = false; ui.say(words('porch.found')); }
+      else if (quick){ st.street++; ui.say(wordAt('porch.street', st.street - 1)); }   // across the street, somebody saw that
+    }
   };
   const frame = now => {
     const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
@@ -9622,7 +9851,8 @@ GAMES.porch = (t, ui) => {
       st.p += PORCH.speed * dt;
       if ((st.step += dt) > .5){ st.step = 0; if (snd) snd.step(st.p); }
       if (st.clock >= st.next){ st.on = false; st.dark = 0; if (snd) snd.light(false); }
-    } else if ((st.dark += dt) > PORCH.lost){
+    } else if (st.street >= PORCH.guide){ st.dark += dt; st.p += PORCH.speed * .5 * dt; }   // enough of the street is lit: he keeps coming, slower
+    else if ((st.dark += dt) > PORCH.lost){
       if (!st.lost){ st.lost = true; ui.say(words('porch.lost')); }
       st.p = Math.max(0, st.p - PORCH.back * dt);
     }
@@ -10234,9 +10464,9 @@ GAMES.cubist = (t, ui) => {
    arrows slide its knot, or drag a knot). A wire tilts by how far its knot is from its balance point
    (MOBILE.w: the weights), swinging and settling. With both level it turns, slow. S.mobile is how many
    nudges it took. window.mobileDebug for the checks. --- */
-const MOBILE = { w: { red: 2, paddle: 3, moon: 1 }, top: [78, 10], len: [88, 50], drop: [18, 13], tol: .035, step: .02, start: [.46, .5], idle: 30,
+const MOBILE = { w: { red: 2, paddle: 3, moon: 1 }, sock: 2, top: [78, 10], len: [88, 50], drop: [18, 13], tol: .035, step: .02, start: [.46, .5], idle: 30,
   ink: { wall: '#f1ede3', shadow: '#cfc9bb', wire: '#141414', red: '#d0281c', yellow: '#f0bc22', blue: '#1d48a6', black: '#141414' } };
-const mobileBal = () => { const W = MOBILE.w, r = W.paddle + W.moon; return [r / (W.red + r), W.moon / (W.paddle + W.moon)]; };   // where each knot balances its wire
+const mobileBal = (extra = 0) => { const W = MOBILE.w, m = W.moon + extra, r = W.paddle + m; return [r / (W.red + r), m / (W.paddle + m)]; };   // where each knot balances its wire; extra is the sock on the moon
 function mobileBack(){
   const I = MOBILE.ink;
   let s = `<rect width="160" height="100" fill="${I.wall}"/><rect y="0" width="160" height="3" fill="#e2dccd"/>`;
@@ -10268,6 +10498,12 @@ function mobileArt(st, shadow){
   const w = Math.max(.15, Math.abs(turn));
   s += `<line x1="${l2[0].toFixed(2)}" y1="${l2[1].toFixed(2)}" x2="${l2[0].toFixed(2)}" y2="${(l2[1] + 6).toFixed(2)}" stroke="${ink(I.wire)}" stroke-width=".4"/><path d="M${l2[0].toFixed(2)},${(l2[1] + 6).toFixed(2)} q${(12 * w).toFixed(2)},2 ${(9 * w).toFixed(2)},15 q${(-8 * w).toFixed(2)},4 ${(-13 * w).toFixed(2)},-5 q${(-1 * w).toFixed(2)},-8 ${(4 * w).toFixed(2)},-10 Z" fill="${ink(I.yellow)}"/>`;
   s += `<line x1="${r2[0].toFixed(2)}" y1="${r2[1].toFixed(2)}" x2="${r2[0].toFixed(2)}" y2="${(r2[1] + 5).toFixed(2)}" stroke="${ink(I.wire)}" stroke-width=".4"/><path d="M${(r2[0] + 2 * w).toFixed(2)},${(r2[1] + 5).toFixed(2)} a${(5.5 * w).toFixed(2)},5.5 0 1,0 0,11 a${(7 * w).toFixed(2)},7 0 0,1 0,-11 Z" fill="${ink(I.blue)}"/>`;
+  // the sock Dad's laundry dropped on the moon, then flung off as it turns
+  if (st.sock){
+    const [fx, fy, fr] = st.fly || [0, 0, 0], x = r2[0] + 1 + fx, y = r2[1] + 15 + fy;
+    s += `<g transform="rotate(${(fr * 57).toFixed(1)} ${x.toFixed(2)} ${y.toFixed(2)})"><path d="M${(x - 1.6).toFixed(2)},${y.toFixed(2)} l0,7 q0,3 3,3 l4,0 q1.6,0 1.6,-1.6 q0,-1.6 -1.6,-1.6 l-2.2,0 l0,-6.8 Z" fill="${ink('#f3efe2')}" stroke="${ink('#141414')}" stroke-width=".35"/>`
+      + (shadow ? '' : `<path d="M${(x - 1.6).toFixed(2)},${(y + 1.2).toFixed(2)} h3.2 M${(x - 1.6).toFixed(2)},${(y + 3).toFixed(2)} h3.2" stroke="${I.red}" stroke-width=".8"/>`) + '</g>';
+  }
   // the knots, the bits you move: the picked one ringed
   if (!shadow) [k1, k2].forEach(([x, y], i) => { s += `<circle class="mobknot" data-wire="${i}" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${st.sel === i && !st.done ? 2 : 1.2}" fill="${I.black}" stroke="${st.sel === i && !st.done ? I.red : 'none'}" stroke-width=".6"/>`; });
   return s;
@@ -10286,13 +10522,15 @@ function mobileSound(){   // a music box, a note for each nudge, and the whole t
   let i = 0;
   return {
     nudge: () => tine(tune[i++ % tune.length], ac.currentTime + .01, .04),
+    plop: () => { const t = ac.currentTime + .02; tine(60, t, .07); tine(59, t + .12, .05); },   // the sock lands: two low notes, a little sour
     level: () => { const t = ac.currentTime + .1; tune.forEach((m, k) => tine(m, t + k * .36)); [65, 72, 69].forEach((m, k) => tine(m - 12, t + k * 1.44, .05)); },
     close: () => { try { ac.close(); } catch (e) {} }
   };
 }
 GAMES.balance = (t, ui) => {
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, bal = mobileBal();
-  const st = { p: MOBILE.start.slice(), a: [0, 0], v: [0, 0], sel: 0, spin: 0, done: false, nudges: 0, idle: 0, hinted: false, said: [false, false] };
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let bal = mobileBal();
+  const st = { p: MOBILE.start.slice(), a: [0, 0], v: [0, 0], sel: 0, spin: 0, done: false, nudges: 0, idle: 0, hinted: false, said: [false, false], sock: 0, fly: null };
   let snd = null, last = 0;
   ui.scene(`<div class="roombox"><div class="roomwrap">${mobileSvg(false)}</div></div>`);
   const target = i => Math.max(-.3, Math.min(.3, (bal[i] - st.p[i]) * 2.4));   // the tilt each wire settles to: the further its knot from balance, the more it leans
@@ -10304,8 +10542,9 @@ GAMES.balance = (t, ui) => {
     if (snd) snd.level();
     const keep = cleanup; cleanup = null; ui.finish(words('mobile.done')); cleanup = keep;
     $('.mobilepic').setAttribute('aria-label', words('mobile.picture.done'));
-    if (!still){ const spin = now => { st.spin = now / 2600; st.a = st.a.map(a => a * .96); draw(); raf = requestAnimationFrame(spin); }; raf = requestAnimationFrame(spin); }   // it turns, slow, under the Continue button
-    else { st.a = [0, 0]; draw(); }
+    let t0 = 0;
+    if (!still){ const spin = now => { st.spin = now / 2600; st.a = st.a.map(a => a * .96); t0 = t0 || now; const k = Math.min(1, (now - t0) / 900); st.fly = [k * 70, k * k * 60 - k * 22, k * 6]; draw(); raf = requestAnimationFrame(spin); }; raf = requestAnimationFrame(spin); }   // it turns, slow, under the Continue button, and flings the sock off toward the doorway
+    else { st.a = [0, 0]; st.sock = 0; draw(); }
   };
   const nudge = (i, d) => {
     if (st.done) return;
@@ -10313,7 +10552,11 @@ GAMES.balance = (t, ui) => {
     st.sel = i; st.p[i] = Math.max(.08, Math.min(.92, st.p[i] + d)); st.nudges++; st.idle = 0;
     if (snd) snd.nudge();
     if (Math.abs(st.p[i] - bal[i]) < MOBILE.tol && !st.said[i]){ st.said[i] = true; ui.say(i ? words('mobile.level.2') : words('mobile.level.1')); }
-    if (level()) finish();
+    if (!level()) return;
+    if (st.sock) return finish();
+    st.sock = 1; bal = mobileBal(MOBILE.sock); st.said = [false, false];   // level, and then a sock lands on the moon: everything tips again
+    if (snd) snd.plop();
+    ui.say(words('mobile.sock'));
   };
   const frame = now => {
     const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
@@ -10339,7 +10582,7 @@ GAMES.balance = (t, ui) => {
     else if (e.key === 'ArrowRight'){ e.preventDefault(); nudge(st.sel, MOBILE.step); }
   };
   cleanup = () => { if (snd) snd.close(); };
-  window.mobileDebug = { get state(){ return { p: st.p.slice(), bal, done: st.done }; }, nudge, solve: () => [0, 1].forEach(i => { if (!st.done) nudge(i, bal[i] - st.p[i]); }) };
+  window.mobileDebug = { get state(){ return { p: st.p.slice(), bal, done: st.done, sock: st.sock }; }, nudge, solve: () => { for (let k = 0; k < 3 && !st.done; k++) [0, 1].forEach(i => { if (!st.done) nudge(i, bal[i] - st.p[i]); }); } };   // solve levels it, sock and all
   draw();
   raf = requestAnimationFrame(frame);
   ui.say(t.story);
@@ -10830,8 +11073,8 @@ GAMES.elevator = (t, ui) => {
    domestic oil painting, copper and earthenware in warm browns and greys, soft window light, the
    figures in flat shapes with brush-stroke bands, the gold tie the one saturated thing.
    window.faucetDebug for the checks. --- */
-const FAUCET = { tools: ['wrench', 'rag', 'mug'], steps: ['wrench', 'rag', 'wrench', 'mug', 'rag', 'wrench'],
-  notes: [523.3, 587.3, 659.3, 784, 880, 1046.5], cycle: 3000 };   // the pot sings higher as it empties of drip
+const FAUCET = { tools: ['wrench', 'rag', 'mug'], steps: ['wrench', 'rag', 'wrench', 'rag', 'mug', 'rag', 'wrench'],
+  notes: [523.3, 587.3, 659.3, 698.5, 784, 880, 1046.5], cycle: 3000, spray: 3, sprayCycle: 1700 };   // on the fourth call the handle comes off: spray, and a rag, fast   // the pot sings higher as it empties of drip
 function faucetTool(tool, x, y, k){   // one tool, centred on (x, y), k big
   let s = `<g transform="translate(${x} ${y}) scale(${k || 1})">`;
   if (tool === 'wrench') s += `<path d="M-4.6 4.6 L2.8 -2.8" stroke="#8d93ad" stroke-width="2.4" stroke-linecap="round"/><path d="M5.8 -5.8 A3.4 3.4 0 1 0 5.8 .6 L3.4 -2.2 L5.2 -4 Z" fill="#a9b2c4" stroke="#4a4238" stroke-width=".6"/>`;
@@ -10950,7 +11193,11 @@ function faucetDyn(st){   // the drip swelling and falling, the ripple where it 
     return s;
   }
   const p = st.still ? .45 : Math.min(1, (now - st.t0) / st.cycle);
-  const shrink = 1 - st.step * .09;   // each pass, the drip itself gets smaller
+  if (st.step === FAUCET.spray && st.phase !== 'pass'){   // the handle's off: water fans out of the tap, Chardin's quiet kitchen ruined
+    const w = Math.sin(now / 70) * 1.4;
+    s += [-1, -.4, .4, 1].map((k, i) => `<path d="M74.6 45 Q${(74.6 + k * 16 + w).toFixed(1)} ${(36 - i % 2 * 3).toFixed(1)} ${(74.6 + k * 30).toFixed(1)} ${(58 + i * 2).toFixed(1)}" fill="none" stroke="#b9d2de" stroke-width="${(1.4 - Math.abs(k) * .3).toFixed(2)}" stroke-dasharray="2 1.6" stroke-dashoffset="${(-now / 30).toFixed(1)}" opacity=".85"/>`).join('');
+  }
+  const shrink = 1 - st.step * .08;   // each pass, the drip itself gets smaller
   if (p < .82){   // swelling at the spout
     const r = (0.8 + (p / .82) * 1.8) * shrink;
     s += `<path d="M74.6 ${45.4 - r * .4} Q${74.6 + r} ${45.4 + r * .8} 74.6 ${45.4 + r * 1.7} Q${74.6 - r} ${45.4 + r * .8} 74.6 ${45.4 - r * .4} Z" fill="#b9d2de" opacity=".92"/><circle cx="${(74.6 - r * .35).toFixed(1)}" cy="${(45.4 + r * .7).toFixed(1)}" r="${(r * .3).toFixed(1)}" fill="#eef6fa"/>`;
@@ -11000,7 +11247,7 @@ GAMES.faucet = (t, ui) => {
   const hint = () => document.querySelectorAll('[data-tool]').forEach(b =>
     b.classList.toggle('fc-hint', st.help && b.dataset.tool === FAUCET.steps[st.step]));
   const call = () => wordAt('faucet.call', st.step);
-  const restart = () => { st.t0 = performance.now(); st.cycle = FAUCET.cycle + st.step * 320; };   // the drip slows as it mends
+  const restart = () => { st.t0 = performance.now(); st.cycle = st.step === FAUCET.spray ? FAUCET.sprayCycle : FAUCET.cycle + st.step * 320; };   // the drip slows as it mends; the spray doesn't wait
   const frame = () => {
     if (st.phase === 'done'){ const el = $('#fcdyn'); if (el) el.innerHTML = faucetDyn(st); return; }
     if (st.phase === 'play' && !st.still && performance.now() - st.t0 >= st.cycle) land();
@@ -11300,7 +11547,7 @@ function knotSound(){   // silk sliding for each step, a soft chord when it's do
   };
 }
 GAMES.knot = (t, ui) => {
-  const st = { stage: 0, mode: 'watch', misses: 0, done: false, demo: 0 };
+  const st = { stage: 0, mode: 'watch', misses: 0, done: false, demo: 0, blind: false };
   let snd = null, timer = null;
   ui.scene(`<div class="roombox"><div class="roomwrap pixel">${knotSvg(false)}</div></div>`);
   const draw = () => {
@@ -11308,6 +11555,8 @@ GAMES.knot = (t, ui) => {
     let s = knotTie(st.stage);
     if (st.mode === 'watch') s += knotHands(st.stage) + (st.stage > 0 ? knotArrow(KNOT.steps[st.stage - 1], false) : '');
     else if (st.mode === 'you' && st.misses >= 2 && st.stage >= 0 && st.stage < 5) s += knotArrow(KNOT.steps[st.stage], true);
+    else if (st.mode === 'blind') s += `<rect x="-10" y="-10" width="180" height="120" fill="#0c0806" opacity=".9"/><path d="M58 48 Q70 54 80 48 M90 48 Q100 54 112 48" fill="none" stroke="#3a2a1e" stroke-width="1.6" stroke-linecap="round"/>`   // eyes shut: just the dark, and his lashes
+      + Array.from({ length: st.stage }, (_, k) => `<circle cx="${70 + k * 5}" cy="70" r="1.2" fill="${KNOT_GOLD}" opacity=".7"/>`).join('');   // a gold dot a step, felt, not seen
     el.innerHTML = s;
   };
   const show = () => {   // Joy shows him: one step every KNOT.show seconds, then it's his turn
@@ -11320,27 +11569,36 @@ GAMES.knot = (t, ui) => {
     };
     timer = later(next, 1300);
   };
+  const blind = () => {   // tied right once: now again, eyes shut
+    st.mode = 'blind'; st.stage = 0; if (snd) snd.done(); draw();
+    ui.say(words('knot.blind'));
+  };
   const finish = () => {
-    st.done = true; S.knot = st.misses; st.mode = 'done';
+    st.done = true; S.knot = st.misses; st.mode = 'done'; S.knotBlind = st.blind;
     if (snd) snd.done();
     draw();
-    const keep = cleanup; cleanup = null; ui.finish(words('knot.done')); cleanup = keep;
+    const keep = cleanup; cleanup = null; ui.finish(st.blind ? words('knot.done.blind') : words('knot.done')); cleanup = keep;
     ui.scene(`<div class="roombox"><div class="roomwrap pixel">${knotSvg(true)}</div></div>`);
     draw();
   };
   const move = step => {
     if (snd === null) snd = knotSound() || false;
-    if (st.mode !== 'you' || st.done) return;
-    if (step === KNOT.steps[st.stage]){ st.stage++; if (snd) snd.swish(st.stage - 1); draw(); if (st.stage >= 5) finish(); return; }
+    if (st.done) return;
+    if (st.mode === 'blind'){
+      if (step === KNOT.steps[st.stage]){ st.stage++; if (snd) snd.swish(st.stage - 1); draw(); if (st.stage >= 5){ st.blind = true; finish(); } return; }
+      st.blind = false; if (snd) snd.bow(); ui.say(words('knot.blind.miss')); st.mode = 'wait'; later(finish, 1700); return;   // she fixes it; that's what she's for
+    }
+    if (st.mode !== 'you') return;
+    if (step === KNOT.steps[st.stage]){ st.stage++; if (snd) snd.swish(st.stage - 1); draw(); if (st.stage >= 5) later(blind, 700); return; }
     st.misses++; st.stage = -1; st.mode = 'bow'; if (snd) snd.bow(); draw();
-    ui.say(words('knot.bow'));
+    ui.say(words('knot.bow.' + step));   // every wrong turn makes its own knot
     later(show, 1800);
   };
   ui.controls(`<div class="choices choices--two">${['under', 'over', 'up', 'down'].map(k => `<button class="btn" type="button" data-step="${k}"><span class="num">${{ over: '→', under: '←', up: '↑', down: '↓' }[k]}</span>${words('knot.' + k)}</button>`).join('')}</div><p class="muted">${words('knot.keys')}</p>`);
   document.querySelectorAll('[data-step]').forEach(b => { b.onclick = () => move(b.dataset.step); });
   onKey = e => { const k = KNOT.keys[e.key]; if (k){ e.preventDefault(); move(k); } };
   cleanup = () => { if (snd) snd.close(); };
-  window.knotDebug = { get state(){ return Object.assign({}, st); }, move };
+  window.knotDebug = { get state(){ return Object.assign({}, st); }, move, steps: KNOT.steps };
   ui.say(t.story);
   draw();
   later(show, 2600);
@@ -11585,7 +11843,7 @@ GAMES.bells = (t, ui) => {
    porches hit, and whether the last paper was placed gently, for the Finale's audience, the
    ending and the credits. After Edward Penfield's posters: flat indigo dawn in bands, cream
    houses, one red bike and scarf, gold porch lights, a black keyline. window.paperDebug. --- */
-const PAPER = { houses: 5, gap: 48, first: 118, target: 104, window: 15, speed: 15,
+const PAPER = { houses: 5, gap: 48, first: 118, target: 104, window: 15, speed: 15, perfect: 4, faster: 1.14,
   walls: ['#f2e3c2', '#e8d9b8', '#dfe0c4', '#f0dcc0', '#f4e7c8'], roofs: ['#37406e', '#5a3a4e', '#2e4a56', '#4a3560', '#333c66'],
   coats: ['#7a4a5e', '#3e5a6e', '#6e5a34', '#4e6e4a', '#8a3a44'] };
 function paperHouse(st, i, x){   // one house, porch door at x, ground at y 84
@@ -11672,6 +11930,10 @@ function paperDyn(st){
   for (let k = 0; k < 9; k++){ const x = ((k * 23 - st.cam) % 207 + 207) % 207 - 24;
     s += `<path d="M${x} ${90 + (k % 3) * 3.4} h9" stroke="#aab4dc" stroke-width="1.5" stroke-linecap="round"/>`; }
   s += `<path d="M-4 89.6 Q20 88.4 34 89.2" fill="none" stroke="#8d9ac8" stroke-width="1.3" stroke-dasharray="4 3"/>`;
+  if (st.spark && performance.now() - st.spark.t < 1300){   // a perfect throw: a gold burst where it landed, poster-flat
+    const x = P.first + st.spark.i * P.gap - st.cam - 4, y = 76, k = (performance.now() - st.spark.t) / 1300, r = 4 + k * 9;
+    s += `<g opacity="${(1 - k).toFixed(2)}">` + [0, 1, 2, 3, 4, 5, 6, 7].map(a => { const q = a * Math.PI / 4; return `<path d="M${(x + Math.cos(q) * r * .45).toFixed(1)} ${(y + Math.sin(q) * r * .45).toFixed(1)} L${(x + Math.cos(q) * r).toFixed(1)} ${(y + Math.sin(q) * r).toFixed(1)}" stroke="#f4b83e" stroke-width="1.4" stroke-linecap="round"/>`; }).join('') + '</g>';
+  }
   s += paperBike(st);
   return s;
 }
@@ -11725,7 +11987,7 @@ function paperSound(){   // a paper's whoosh, a porch thump, snow taking one, da
 }
 GAMES.paperroute = (t, ui) => {
   const P = PAPER;
-  const st = { house: 0, phase: 'ride', cam: -36, count: 0, gentle: false, lit: {}, landed: {},
+  const st = { house: 0, phase: 'ride', cam: -36, count: 0, gentle: false, lit: {}, landed: {}, perfect: 0, spark: null,
     window: P.window, speed: P.speed, paper: null, flyT0: 0, done: false,
     still: matchMedia('(prefers-reduced-motion: reduce)').matches };
   let snd = null, last = 0;
@@ -11754,12 +12016,16 @@ GAMES.paperroute = (t, ui) => {
   const toss = () => {
     if (st.phase !== 'ride' || st.house >= P.houses - 1) return;
     hear(); if (snd) snd.toss();
-    const hit = st.still || Math.abs(sx() - P.target) <= st.window;
+    const off = Math.abs(sx() - P.target), hit = st.still || off <= st.window, perfect = !st.still && off <= P.perfect;   // dead on the light: a perfect throw
     st.phase = 'fly'; st.flyT0 = performance.now();
     st.paper = hit ? { x: sx() - 4, y: 78 } : { x: sx() - 14.6, y: 73 };
     draw();
     later(() => {
-      if (hit){ if (snd) snd.porch(st.house); settle('porch', wordAt('paperroute.hit', st.house)); }
+      if (perfect){
+        if (snd){ snd.porch(st.house); snd.gentle(); }
+        st.perfect++; st.spark = { i: st.house, t: performance.now() }; st.speed *= P.faster;   // downhill now: the next house comes faster
+        settle('porch', wordAt('paperroute.perfect', st.house));
+      } else if (hit){ if (snd) snd.porch(st.house); st.speed *= P.faster; settle('porch', wordAt('paperroute.hit', st.house)); }
       else {
         if (snd) snd.bush();
         st.window += 6; st.speed *= .82;   // help, before boredom: the next porch is slower and wider
@@ -11786,10 +12052,10 @@ GAMES.paperroute = (t, ui) => {
   };
   const finish = () => {
     st.done = true; st.phase = 'done'; onKey = null;
-    S.paperroute = { count: st.count, gentle: st.gentle };
+    S.paperroute = { count: st.count, gentle: st.gentle, perfect: st.perfect };
     ui.scene(`<div class="roombox"><div class="roomwrap">${paperSvg(st)}</div></div>`);
     if (snd) snd.done();
-    const keep = cleanup; cleanup = null; ui.finish(words('paperroute.done')); cleanup = keep;   // the dawn notes ring out under Continue
+    const keep = cleanup; cleanup = null; ui.finish(st.perfect >= 2 ? words('paperroute.done.legend', { n: st.perfect }) : words('paperroute.done')); cleanup = keep;   // the dawn notes ring out under Continue
     sayMore($('#dialog'), words('paperroute.after'));
   };
   const frame = now => {
@@ -11804,7 +12070,7 @@ GAMES.paperroute = (t, ui) => {
     draw();
     if (!st.done) raf = requestAnimationFrame(frame);
   };
-  window.paperDebug = { toss, choose, get state(){ return { house: st.house, phase: st.phase, count: st.count,
+  window.paperDebug = { toss, choose, aim(){ st.cam = P.first + st.house * P.gap - P.target; }, get state(){ return { house: st.house, phase: st.phase, count: st.count,
     gentle: st.gentle, sx: Math.round(sx()), inWindow: Math.abs(sx() - P.target) <= st.window, still: st.still }; } };
   if (st.still) st.cam = P.first - P.target;
   ui.scene(`<div class="roombox"><div class="roomwrap prtap" id="prscene">${paperSvg(st)}</div></div>`);
@@ -11827,11 +12093,12 @@ GAMES.paperroute = (t, ui) => {
    the credits. After David Hockney: flat acrylic summer, turquoise sky, saturated stripes,
    dotted sprinkler arcs, one red mower, and no gold tie yet. window.lawnDebug. --- */
 const LAWN = { lanes: 5, top: 25, h: 13.4, x0: 17, x1: 143, speed: 16, steer: 18, off: 4.6,
-  helpAt: 25000, obstacles: [null, { x: 86, off: -3, kind: 0 }, { x: 64, off: 3, kind: 1 },
-    { x: 102, off: -3, kind: 2 }, null] };   // sprinkler, flowerpot, gnome, one a stripe
+  helpAt: 25000, obstacles: [null, { x: 86, off: -3, kind: 0, sweep: 1.7 }, { x: 64, off: 3, kind: 1 },
+    { x: 102, off: -3, kind: 2 }, { x: 56, off: 3, kind: 2, walks: 2.6 }] };   // sprinkler (it sweeps now), flowerpot, gnome, and the gnome again, walking
+const lawnOb = (st, i) => (st.obs || LAWN.obstacles)[i];   // this run's copy: the sprinkler sweeps and the gnome walks
 const lawnY = i => LAWN.top + LAWN.h * (i + .5);
 function lawnObstacle(st, i){
-  const ob = LAWN.obstacles[i], x = ob.x, y = lawnY(i) + ob.off, hit = st.hitDone[i];
+  const ob = lawnOb(st, i), x = ob.x, y = lawnY(i) + ob.off, hit = st.hitDone[i];
   if (ob.kind === 0){   // the sprinkler, still spraying either way
     let s = `<ellipse cx="${x}" cy="${y + 2.6}" rx="7" ry="1.8" fill="#1d7a8c" opacity=".35"/>`;
     for (const [dx, dy] of [[-11, -7], [-6, -10], [0, -11], [6, -10], [11, -7]])
@@ -11891,11 +12158,12 @@ function lawnDyn(st){
     s += `<path d="M8 ${y} H152" stroke="#1d5c2e" stroke-width=".5" opacity=".45"/>`;
   }
   if (st.helped && st.phase === 'mow'){   // the gold line, round whatever is in this stripe
-    const ob = L.obstacles[st.lane], safe = ob ? -Math.sign(ob.off) * 3.8 : 0;
+    const ob = lawnOb(st, st.lane), safe = ob ? -Math.sign(ob.off) * 3.8 : 0;
     const dir = st.lane % 2 ? -1 : 1, y = lawnY(st.lane) + safe;
     s += `<path d="M${st.x.toFixed(1)} ${y.toFixed(1)} H${dir > 0 ? 150 : 10}" stroke="#ffd166" stroke-width="1.6" stroke-dasharray=".1 3.4" stroke-linecap="round"/>`;
   }
-  for (let i = 0; i < L.lanes; i++) if (L.obstacles[i]) s += lawnObstacle(st, i);
+  const moved = st.lane >= 4 || st.phase === 'pay' || st.phase === 'done';   // by the last stripe the gnome has left his own: he's in yours
+  for (let i = 0; i < L.lanes; i++) if (lawnOb(st, i) && !(moved && i === 3)) s += lawnObstacle(st, i);
   // the white picket fence, both ends of every stripe
   for (const fx of [3.4, 152.6]) for (let k = 0; k < 12; k++)
     s += `<path d="M${fx} ${L.top + 2 + k * 5.6} l1.7 -2 l1.7 2 v4.4 h-3.4 Z" fill="#fdfcf6"/>`;
@@ -11974,7 +12242,7 @@ function lawnSound(){   // the mower's putt, a splash, a clink, coins, a summer 
 }
 GAMES.lawn = (t, ui) => {
   const L = LAWN;
-  const st = { lane: 0, x: L.x0, off: 0, phase: 'mow', hits: 0, hitDone: {}, helped: false,
+  const st = { lane: 0, x: L.x0, off: 0, phase: 'mow', hits: 0, hitDone: {}, helped: false, obs: L.obstacles.map(o => o && Object.assign({}, o)), t: 0, gnomeSaid: false,
     choice: null, speed: L.speed, input: 0,
     still: matchMedia('(prefers-reduced-motion: reduce)').matches };
   let snd = null, last = 0;
@@ -12013,7 +12281,7 @@ GAMES.lawn = (t, ui) => {
     st.hitDone[st.lane] = true; st.hits++; st.phase = 'pause'; st.input = 0;
     st.speed *= .88;   // help, before boredom: the mower slows down
     hear(); if (snd) snd.hit(ob.kind); hum(); draw();
-    ui.say(wordAt('lawn.hit', ob.kind));
+    ui.say(ob.walks ? words('lawn.gnome.hit') : wordAt('lawn.hit', ob.kind));
     if (st.hits >= 2) later(help, 900);
     later(() => { if (st.phase !== 'pause') return; st.phase = 'mow'; if (then) then(); else hum(); }, st.still ? 700 : 1000);
   };
@@ -12029,7 +12297,7 @@ GAMES.lawn = (t, ui) => {
   const stillMow = () => {   // reduced motion: steer first, then the stripe is mown
     if (st.phase !== 'mow') return;
     hear();
-    const ob = L.obstacles[st.lane];
+    const ob = st.obs[st.lane];
     st.x = dir() > 0 ? L.x1 : L.x0; draw();
     if (ob && !st.hitDone[st.lane] && Math.abs(st.off - ob.off) < 3.2) hitObstacle(ob, laneDone);
     else laneDone();
@@ -12063,7 +12331,7 @@ GAMES.lawn = (t, ui) => {
   };
   const warp = () => {   // for the checks: roll to the end of the stripe as he stands
     if (st.phase !== 'mow') return;
-    const ob = L.obstacles[st.lane];
+    const ob = st.obs[st.lane];
     st.x = dir() > 0 ? L.x1 : L.x0; draw();
     if (ob && !st.hitDone[st.lane] && Math.abs(st.off - ob.off) < 3.2) hitObstacle(ob, laneDone);
     else laneDone();
@@ -12074,7 +12342,14 @@ GAMES.lawn = (t, ui) => {
       if (st.input) steer(st.input * L.steer * dt);
       const prev = st.x;
       st.x += dir() * st.speed * dt;
-      const ob = L.obstacles[st.lane];
+      const ob = st.obs[st.lane];
+      st.t += dt;
+      if (ob && ob.sweep && !st.hitDone[st.lane]) ob.off = 3.6 * Math.sin(st.t * ob.sweep);   // the sprinkler wanders up and down its stripe
+      if (ob && ob.walks && !st.hitDone[st.lane] && Math.abs(st.x - ob.x) < 44 && (ob.x - st.x) * dir() > 0){   // the gnome shuffles toward you. Nobody saw it move.
+        if (!st.gnomeSaid){ st.gnomeSaid = true; ui.say(words('lawn.gnome')); }
+        ob.off += Math.sign(st.off - ob.off) * Math.min(Math.abs(st.off - ob.off), ob.walks * dt);
+      }
+      if (ob && ob.walks && !st.hitDone[st.lane] && st.gnomeSaid && !st.dodged && (st.x - ob.x) * dir() > 2){ st.dodged = true; ui.say(words('lawn.gnome.dodged')); }
       if (ob && !st.hitDone[st.lane] && (prev - ob.x) * dir() < 0 && (st.x - ob.x) * dir() >= 0
           && Math.abs(st.off - ob.off) < 3.2) hitObstacle(ob);
       else if ((dir() > 0 && st.x >= L.x1) || (dir() < 0 && st.x <= L.x0)){ st.x = dir() > 0 ? L.x1 : L.x0; laneDone(); }
@@ -12120,7 +12395,20 @@ GAMES.lawn = (t, ui) => {
    black-and-white waves, settling flat as the picture clears, and Monty comes up through
    them. No gold tie yet; he is fifteen. window.antennaDebug for the checks. --- */
 const ANT = { bits: 3, need: 6, stillNeed: 2.5, tol: .45, stillTol: .6, speed: 1.5, step: .22,
-  helpAt: 25000, offsets: [-.35, .3, -.15], driftAmp: .4, driftMs: 9000 };
+  helpAt: 25000, offsets: [-.35, .3, -.15], driftAmp: .4, driftMs: 9000,
+  chans: [{ a: -.94, k: 'wrestle' }, { a: .94, k: 'cook' }, { a: .02, k: 'nature' }], chanTol: .09 };   // other channels, hiding at angles of their own
+const antennaChan = (st, c) => c < .15 ? (ANT.chans.find(ch => Math.abs(st.angle - ch.a) < ANT.chanTol) || null) : null;
+function antennaOther(k){   // another channel, flat and bright through the snow
+  if (k === 'wrestle') return `<rect x="15" y="35" width="38" height="32" fill="#e8762e"/><path d="M15 58 H53 M15 52 H53" stroke="#f3efe2" stroke-width=".9"/>`
+    + `<circle cx="28" cy="47" r="4" fill="#7a2a3a"/><path d="M24 50 Q20 60 22 66 L34 66 Q36 58 31 50 Z" fill="#7a2a3a"/><path d="M24 48 L16 56" stroke="#ffd166" stroke-width="2.4"/>`
+    + `<circle cx="41" cy="45" r="4" fill="#1d3a6e"/><path d="M37 48 Q34 58 36 66 L47 66 Q49 58 45 48 Z" fill="#1d3a6e"/><path d="M45 47 L52 40" stroke="#ffd166" stroke-width="2.4"/>`;
+  if (k === 'cook') return `<rect x="15" y="35" width="38" height="32" fill="#7fb8d8"/><rect x="15" y="58" width="38" height="9" fill="#f3efe2"/>`
+    + `<circle cx="25" cy="46" r="4" fill="#e8b48c"/><path d="M21 42 Q25 36 29 42 Z" fill="#fff"/><path d="M20 66 Q20 52 25 51 Q30 52 30 66 Z" fill="#fff"/><path d="M29 47 L31 45" stroke="#241a12" stroke-width=".8"/>`
+    + `<ellipse cx="42" cy="56" rx="7" ry="3.4" fill="#d0281c"/><path d="M36 54 Q32 50 34 47 M48 54 Q52 50 50 47" fill="none" stroke="#d0281c" stroke-width="1.6" stroke-linecap="round"/><circle cx="40" cy="54.6" r=".5" fill="#141414"/><circle cx="44" cy="54.6" r=".5" fill="#141414"/>`;
+  return `<rect x="15" y="35" width="38" height="32" fill="#9ccfe0"/><rect x="15" y="57" width="38" height="10" fill="#c8b04a"/><circle cx="20" cy="56" r="5" fill="#3e7a3a"/>`
+    + `<path d="M38 66 L39 52 L40 40 Q41 37 43 38 L44 41 L42.4 42 L41.6 52 L42 66 Z" fill="#e8b84a"/>${[[39.4, 46], [40.8, 50], [39.6, 56], [41.4, 60], [40.6, 43]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".8" fill="#8a5a2a"/>`).join('')}`
+    + `<path d="M42 39 Q46 38 47 41" fill="none" stroke="#3e7a3a" stroke-width="1.6" stroke-linecap="round"/>`;
+}
 function antennaSweet(st, now){
   if (st.frozen != null && now < st.freezeUntil) return st.frozen;
   const drift = st.still ? 0 : ANT.driftAmp * Math.sin((now - st.t0) / ANT.driftMs * Math.PI * 2 + st.bit * 1.7);
@@ -12150,9 +12438,10 @@ function antennaScreen(st, c){   // the picture on the TV: Monty through Riley's
     `<circle cx="45.8" cy="50.6" r="1.7" fill="#3a3f4a"/><path d="M45.2 52 L44 56" stroke="#8d93ad" stroke-width="1.1"/>` +   // the microphone
     [19, 24, 44, 49].map(x => `<circle cx="${x}" cy="65.4" r="2.1" fill="#141c28"/>`).join('') +   // the studio audience, silhouetted
     `</g>`;
+  if (st.chan) s += `<g opacity=".92">${antennaOther(st.chan)}</g>`;   // a channel nobody asked for
   if (st.phase === 'break')   // the commercial: a gold starburst, fuzzy
     s += `<g opacity=".8"><path d="M34 40 L36.4 47 L43.6 44.6 L38.6 50 L44 54.4 L37 54.6 L38.4 61.4 L34 56.4 L29.6 61.4 L31 54.6 L24 54.4 L29.4 50 L24.4 44.6 L31.6 47 Z" fill="#ffd166"/></g>`;
-  const amp = .15 + (1 - c) * 3.1, op = .18 + (1 - c) * .72;   // Riley's waves, settling flat
+  const amp = .15 + (1 - c) * 3.1, op = st.chan ? .14 : .18 + (1 - c) * .72;   // Riley's waves, settling flat
   for (let i = 0; i < 13; i++){
     const y = 36.4 + i * 2.55, ph = st.still ? 0 : Math.sin(st.t * 7 + i * 1.3) * amp * .45;
     s += `<path d="M14 ${y.toFixed(1)} Q24 ${(y - amp + ph).toFixed(1)} 34 ${y.toFixed(1)} T54 ${y.toFixed(1)}" fill="none" stroke="${i % 2 ? '#14161f' : '#f3efe2'}" stroke-width="2.3" opacity="${op.toFixed(2)}"/>`;
@@ -12283,7 +12572,7 @@ function antennaSound(){   // static that thins as it clears, Monty murmuring th
   };
 }
 GAMES.antenna = (t, ui) => {
-  const st = { bit: 0, phase: 'play', angle: 0, input: 0, clear: 0, groans: 0, helped: false,
+  const st = { bit: 0, phase: 'play', angle: 0, input: 0, clear: 0, groans: 0, helped: false, chan: null, chanT: 0, found: [],
     staticT: 0, frozen: null, freezeUntil: 0, t: 0, t0: performance.now(), wasClear: false,
     still: matchMedia('(prefers-reduced-motion: reduce)').matches };
   let snd = null, last = 0;
@@ -12326,13 +12615,13 @@ GAMES.antenna = (t, ui) => {
   };
   const sit = () => {
     if (st.phase !== 'break') return;
-    hear(); st.phase = 'done'; S.antenna = st.groans;
+    hear(); st.phase = 'done'; S.antenna = st.groans; S.antennaFound = st.found.length;
     if (snd) snd.done();
     ui.scene(`<div class="roombox"><div class="roomwrap" id="anscene">${antennaSvg(st)}</div></div>`);
     const keep = cleanup; cleanup = null;
     ui.finish(words('antenna.done'));
     cleanup = keep;
-    sayMore($('#dialog'), words('antenna.after'));
+    sayMore($('#dialog'), st.found.length ? words(st.found.length > 1 ? 'antenna.found.many' : 'antenna.found.one', { n: st.found.length }) : words('antenna.after'));
   };
   const tilt = d => { st.angle = Math.max(-1, Math.min(1, st.angle + d)); draw(); };
   const frame = now => {
@@ -12348,10 +12637,19 @@ GAMES.antenna = (t, ui) => {
         if (st.clear >= need()) bitDone();
       } else {
         st.wasClear = false;
-        if (c < .2){ st.staticT += dt; if (st.staticT > 2.2) groan(now); }
-        else st.staticT = Math.max(0, st.staticT - dt);
+        const ch = antennaChan(st, c);
+        st.chan = ch ? ch.k : null;
+        if (ch){   // another channel comes in: no groan while everyone watches it
+          st.staticT = 0; st.chanT += dt;
+          if (st.chanT > .5 && !st.found.includes(ch.k)){ st.found.push(ch.k); if (snd) snd.murmur(); ui.say(words('antenna.chan.' + ch.k)); }
+        } else {
+          st.chanT = 0;
+          if (c < .2){ st.staticT += dt; if (st.staticT > 2.2) groan(now); }
+          else st.staticT = Math.max(0, st.staticT - dt);
+        }
       }
-    } else if (snd) snd.static(antennaClarity(st, now));
+      if (c >= .6) st.chan = null;
+    } else { st.chan = null; if (snd) snd.static(antennaClarity(st, now)); }
     draw();
     if (st.phase !== 'done') raf = requestAnimationFrame(frame);
   };
@@ -12375,7 +12673,7 @@ GAMES.antenna = (t, ui) => {
   };
   addEventListener('keyup', up);
   cleanup = () => { removeEventListener('keyup', up); if (snd) snd.close(); };
-  window.antennaDebug = { solve: () => { st.angle = antennaSweet(st, performance.now()); draw(); },
+  window.antennaDebug = { solve: () => { st.angle = antennaSweet(st, performance.now()); draw(); }, tune: k => { st.angle = ANT.chans.find(ch => ch.k === k).a; draw(); },
     warp: () => { if (st.phase === 'play'){ st.clear = need(); bitDone(); } }, sit,
     get state(){ return { phase: st.phase, bit: st.bit, groans: st.groans, helped: st.helped,
       angle: +st.angle.toFixed(2), clarity: +antennaClarity(st, performance.now()).toFixed(2), still: st.still }; } };
@@ -12432,6 +12730,18 @@ function nameStroke(i){   // a finished letter in red crayon, wobbling a little;
     return `<path d="M${pts.join(' L')}" fill="none" stroke="#c63a2e" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/>`;
   }).join('');
 }
+/* What a five-year-old adds to each letter once it's done, unasked: R gets a face, E legs, G sunglasses,
+   I a little gold tie (his first), and the backwards S turns into a snake with a tongue. */
+function nameBit(i){
+  const ox = NAME.x0 + i * NAME.gap, X = u => (ox + u * NAME.w).toFixed(1), Y = v => (NAME.y0 + v * NAME.h).toFixed(1);
+  const L = c => `fill="none" stroke="${c}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"`;
+  if (i === 0) return `<circle cx="${X(.3)}" cy="${Y(.2)}" r=".9" fill="#2e4a8a"/><circle cx="${X(.56)}" cy="${Y(.2)}" r=".9" fill="#2e4a8a"/><path d="M${X(.24)} ${Y(.32)} Q${X(.43)} ${Y(.46)} ${X(.64)} ${Y(.31)}" ${L('#2e4a8a')}/>`;
+  if (i === 1) return `<path d="M${X(.2)} ${Y(1)} L${X(.12)} ${Y(1.17)} L${X(-.12)} ${Y(1.18)} M${X(.62)} ${Y(1)} L${X(.68)} ${Y(1.17)} L${X(.92)} ${Y(1.18)}" ${L('#c63a2e')}/>`;
+  if (i === 2) return `<path d="M${X(.18)} ${Y(.38)} L${X(.86)} ${Y(.38)}" ${L('#1d1d22')}/><rect x="${X(.2)}" y="${Y(.38)}" width="${(.26 * NAME.w).toFixed(1)}" height="3" rx="1" fill="#1d1d22"/><rect x="${X(.56)}" y="${Y(.38)}" width="${(.26 * NAME.w).toFixed(1)}" height="3" rx="1" fill="#1d1d22"/>`;
+  if (i === 3) return `<path d="M${X(.5)} ${Y(.06)} L${X(.36)} ${Y(.14)} L${X(.5)} ${Y(.2)} L${X(.64)} ${Y(.14)} Z M${X(.5)} ${Y(.2)} L${X(.42)} ${Y(.52)} L${X(.5)} ${Y(.6)} L${X(.58)} ${Y(.52)} Z" fill="#e8a812" stroke="#b8860b" stroke-width=".5" stroke-linejoin="round"/>`;
+  return `<circle cx="${X(.2)}" cy="${Y(.06)}" r=".9" fill="#1d1d22"/><path d="M${X(.1)} ${Y(.17)} L${X(-.22)} ${Y(.22)} M${X(-.22)} ${Y(.22)} l-1.4 -1.2 M${X(-.22)} ${Y(.22)} l-1.3 1.4" ${L('#e5546a')}/>`;
+}
+const nameTrail = st => st.trail.length ? `<path d="${st.trail.map(seg => seg.length > 1 ? 'M' + seg.map(([x, y]) => x.toFixed(1) + ' ' + y.toFixed(1)).join(' L') : '').join(' ')}" fill="none" stroke="#c63a2e" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>` : '';   // every crayon wander, kept: Twombly would approve
 function nameDoodle(st){   // the voted star or heart beside the name, or its faint place waiting
   const cx = 134, cy = 57;
   if (st.phase === 'trace' || st.phase === 'between')
@@ -12450,9 +12760,9 @@ function nameDoodle(st){   // the voted star or heart beside the name, or its fa
     `<path d="M${cx} ${cy + 7.6} C${cx - 6} ${cy + 2.6} ${cx - 4.4} ${cy - 2} ${cx} ${cy + 1.2} C${cx + 4.4} ${cy - 2} ${cx + 6} ${cy + 2.6} ${cx} ${cy + 7.6} Z" fill="none" stroke="#c63a2e" stroke-width="1.1" stroke-dasharray=".1 2.2" stroke-linecap="round" opacity=".8"/>`;
 }
 function nameDyn(st){
-  let s = '';
+  let s = nameTrail(st);
   for (let i = 0; i < 5; i++){
-    if (i < st.letter || st.phase === 'vote' || st.phase === 'done'){ s += nameStroke(i); continue; }
+    if (i < st.letter || st.phase === 'vote' || st.phase === 'done'){ s += nameStroke(i) + nameBit(i); continue; }
     const dots = st.dots[i];
     dots.forEach(([x, y], j) => {
       const hit = i === st.letter && st.hit[j];
@@ -12529,7 +12839,7 @@ function nameSound(){   // crayon scratch, a note a letter, a small chord at the
   };
 }
 GAMES.name = (t, ui) => {
-  const st = { phase: 'trace', letter: 0, dots: [0, 1, 2, 3, 4].map(nameDots), hit: null,
+  const st = { phase: 'trace', letter: 0, dots: [0, 1, 2, 3, 4].map(nameDots), hit: null, trail: [], pen: false,
     x: 0, y: 0, vx: 0, vy: 0, drawing: false, helped: false, choice: null,
     letterAt: performance.now(), still: matchMedia('(prefers-reduced-motion: reduce)').matches };
   st.hit = st.dots[0].map(() => false);
@@ -12557,6 +12867,9 @@ GAMES.name = (t, ui) => {
   };
   const trace = () => {   // dots the crayon touches turn red; enough of them and the letter is his
     if (st.phase !== 'trace') return;
+    const seg = st.pen && st.trail[st.trail.length - 1], end = seg && seg[seg.length - 1];   // the crayon line he leaves on the way
+    if (!seg) { st.trail.push([[st.x, st.y]]); st.pen = true; }
+    else if (Math.hypot(end[0] - st.x, end[1] - st.y) > .9 && st.trail.reduce((n, g) => n + g.length, 0) < 2400) seg.push([st.x, st.y]);
     const r = st.helped ? NAME.helpRadius : NAME.radius;
     let got = 0, fresh = false;
     st.dots[st.letter].forEach(([x, y], j) => {
@@ -12635,8 +12948,8 @@ GAMES.name = (t, ui) => {
   const put = e => { const r = scene.getBoundingClientRect();
     st.x = Math.max(2, Math.min(158, (e.clientX - r.left) / r.width * 160));
     st.y = Math.max(2, Math.min(98, (e.clientY - r.top) / r.height * 100)); };
-  scene.onpointerdown = e => { if (st.phase !== 'trace') return; hear(); st.drawing = true; put(e); trace(); draw(); };
-  scene.onpointermove = e => { if (st.phase !== 'trace') return; put(e); if (st.drawing) trace(); draw(); };
+  scene.onpointerdown = e => { if (st.phase !== 'trace') return; hear(); st.drawing = true; st.pen = false; put(e); trace(); draw(); };
+  scene.onpointermove = e => { if (st.phase !== 'trace') return; put(e); if (st.drawing) trace(); else st.pen = false; draw(); };
   scene.onpointerup = scene.onpointerleave = scene.onpointercancel = () => { st.drawing = false; };
   ui.say(t.story);
   sayMore($('#dialog'), words('name.ask'));
@@ -12651,7 +12964,8 @@ GAMES.name = (t, ui) => {
    card picked up, and reaches eight o'clock with the last one. S.cue keeps how many were read too soon. */
 const CUE = {
   cards: ['hello', 'name', 'place', 'prizes', 'wheel', 'meet'],                       // the right order
-  spots: { hello: [104, 91, -8], name: [36, 86, 6], place: [129, 78, 4], prizes: [84, 82, -5], wheel: [146, 92, 9], meet: [22, 61, -4] },   // where each lands: x, y, tilt
+  strays: ['milk', 'joy'],                                                             // two cards on the floor that aren't his opening: a shopping list, and a note from Joy
+  spots: { milk: [116, 88, 14], joy: [50, 90, -10], hello: [104, 91, -8], name: [36, 86, 6], place: [129, 78, 4], prizes: [84, 82, -5], wheel: [146, 92, 9], meet: [22, 61, -4] },   // where each lands: x, y, tilt
   hots: [                                                                              // things to tap in the basement, each with its "at." line
     { id: 'door',   label: 'Doorway at the top of the stairs', l: 1.25, t: 2,  w: 11.25, h: 30 },
     { id: 'clock',  label: 'Clock',                            l: 36.9, t: 7,  w: 8.75,  h: 14 },
@@ -12738,13 +13052,14 @@ function cueSvg(st){
     + `<polygon points="146.4,47 148.6,47 148.2,49.2 146.8,49.2" fill="${INK}"/>`      // the spigot
     + `<rect x="150" y="49" width="3.4" height="3" fill="${CREAM}" stroke="${INK}" stroke-width=".45"/>`;   // the cup under it
   // the cards still on the floor: white index cards with a red line along the top
-  CUE.cards.forEach(id => {
-    if (st.got.includes(id)) return;
+  CUE.cards.concat(CUE.strays).forEach(id => {
+    if (st.got.includes(id) || (st.strays || []).includes(id) || (st.done && CUE.strays.includes(id))) return;
     const [x, y, r] = CUE.spots[id];
     s += `<g transform="rotate(${r} ${x + 4} ${y + 2.5})">`
       + svgRect(x + .7, y + .8, 8, 5, INK, .25)
-      + `<rect x="${x}" y="${y}" width="8" height="5" fill="#fffdf4" stroke="${INK}" stroke-width=".45"/>`
-      + svgRect(x, y + .8, 8, .55, RED) + svgRect(x + 1, y + 2.2, 6, .35, '#7d94b8') + svgRect(x + 1, y + 3.4, 5, .35, '#7d94b8') + '</g>';
+      + `<rect x="${x}" y="${y}" width="8" height="5" fill="${id === 'joy' ? '#f6d8e0' : id === 'milk' ? '#fff3c4' : '#fffdf4'}" stroke="${INK}" stroke-width=".45"/>`
+      + (id === 'joy' ? `<path d="M${x + 4} ${y + 3.8} l-1.2 -1.2 a.7 .7 0 0 1 1.2 -.8 a.7 .7 0 0 1 1.2 .8 Z" fill="${RED}"/>` + '</g>' : '')   // Joy's note: pink, a heart
+      + (id === 'joy' ? '' : svgRect(x, y + .8, 8, .55, RED) + svgRect(x + 1, y + 2.2, 6, .35, '#7d94b8') + svgRect(x + 1, y + 3.4, 5, .35, '#7d94b8') + '</g>');
   });
   // young Regis at the foot of the stairs, stretched into Lawrence angles: brown suit, cream
   // shirt, the gold tie already crooked, in the same place and the same size as ever
@@ -12852,22 +13167,28 @@ function cueDescending(){
   return `<svg class="duchamp" viewBox="0 0 160 100" aria-hidden="true" shape-rendering="geometricPrecision">${s}</svg>`;
 }
 GAMES.cards = (t, ui) => {
-  const order = CUE.cards.slice();
+  const order = CUE.cards.concat(CUE.strays);
   for (let i = order.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
-  const st = { got: [], done: false };
+  const st = { got: [], done: false, strays: [] };
   let early = 0;
   const snd = cueSound();                            // the press that brought you here starts it
   if (snd) cleanup = () => snd.close();
   const draw = () => drawScene(ui, cueSvg(st), st.done ? [] : CUE.hots, id => { if (snd) snd.look(id); ui.say(words('cuecards.at.' + id)); });   // a look around doesn't use up a card; once the room ends, the spots go, so a look can't wipe out how it ended
   const buttons = () => {
     ui.controls(`<div class="choices choices--two">${order.map((k, i) =>
-      `<button class="btn btn--alt" type="button" data-k="${k}"${st.got.includes(k) ? ' disabled' : ''}><span class="num">${i + 1}</span>${esc(words('cuecards.card.' + k))}</button>`).join('')}</div><p class="muted">${words('cuecards.keys')}</p>`);
+      `<button class="btn btn--alt" type="button" data-k="${k}"${st.got.includes(k) || st.strays.includes(k) ? ' disabled' : ''}><span class="num">${i + 1}</span>${esc(words('cuecards.card.' + k))}</button>`).join('')}</div><p class="muted">${words('cuecards.keys')}</p>`);
     document.querySelectorAll('#controls [data-k]').forEach(b => { b.onclick = () => pick(b.dataset.k); });
     onKey = e => { const n = +e.key; if (n >= 1 && n <= order.length) pick(order[n - 1]); };
     focus($('#controls [data-k]:not([disabled])'));
   };
   const pick = k => {
-    if (st.got.includes(k)) return;
+    if (st.got.includes(k) || st.strays.includes(k) || st.done) return;
+    if (CUE.strays.includes(k)){   // not part of the opening at all: read to the chairs anyway
+      st.strays.push(k); early++; if (snd) snd.pick();
+      ui.say(words('cuecards.stray.' + k));
+      if (snd){ const m = words('cuecards.stray.' + k).match(/"([^"]+)"/); if (m) snd.read(m[1], true); }
+      return buttons();
+    }
     const next = CUE.cards[st.got.length];
     if (snd) snd.pick();
     if (k === next){
@@ -12890,6 +13211,7 @@ GAMES.cards = (t, ui) => {
       if (snd) snd.done();
       const keep = cleanup; cleanup = null;
       ui.finish(words('cuecards.done') + ' ' + (early ? plural('cuecards.mixed', early) : words('cuecards.clean')));
+      sayMore($('#dialog'), st.strays.includes('joy') ? words('cuecards.joy.read') : words('cuecards.joy.kept'));   // the seventh card
       sayMore($('#dialog'), words('cuecards.call'));
       cleanup = keep;                                 // the ON AIR switch lands under Continue
     };
@@ -13456,7 +13778,14 @@ const MAKEUP = {
   rub: 2.2, dab: 4.4,                  // how far a rub and a button dab reach, in sprite pixels
   steps: [.3, .6],                     // a line at each of these shares
   turn: .6,                            // at this share the man in the mirror turns round to face him
-  done: .9                             // and at this share he's all there
+  done: .9,                            // and at this share he's all there
+  // Each bit of him comes back as he was when that bit was powdered: first at eight, in the striped
+  // pyjamas from The Star, then at fifteen in the orange shirt from The Antenna, then at twenty-two
+  // in the brown suit from The Rehearsal. When he turns round he's a patchwork of his own ages; all
+  // there, it settles into tonight's purple and gold.
+  eras: [[.3, { u: '#7fa7d9', U: '#5f87b9', l: '#e9eef7', y: '#e9eef7', h: '#6a4a2a', H: '#8a6a4a' }],
+    [.6, { u: '#d0603a', U: '#a8482a', l: '#e8885a', y: '#d0603a', h: '#3a2a1e', H: '#5a4232' }],
+    [1, { u: '#7a4d2c', U: '#5a3a24', l: '#a0703c', h: '#3a2a20', H: '#5a4232' }]]
 };
 /* The colour of each of his pixels seen from behind: the face is hair, the ears and the back of the
    neck stay skin, the tie and the shirt front are the suit. */
@@ -13586,27 +13915,31 @@ GAMES.makeup = (t, ui) => {
   const { x: ox, y: oy, k } = MAKEUP.at;
   const cells = [];                                             // every pixel of him that has a colour
   HOST.forEach((row, j) => [...row].forEach((ch, i) => { if (HOST_PAL[ch]) cells.push(j * 16 + i); }));
-  const on = new Set();
+  const on = new Set(), era = {};
   let step = 0, over = false;
+  const ch = c => HOST[Math.floor(c / 16)][c % 16];
+  const eraFill = c => (era[c] != null && MAKEUP.eras[era[c]][1][ch(c)]) || HOST_PAL[ch(c)];   // the colour of that bit, at the age it came back
   const snd = makeupSound();                         // the press that brought you here starts it
   if (snd) cleanup = () => snd.close();
   ui.scene(`<div class="roombox"><div class="roomwrap pixel makeup">${makeupSvg(on)}</div></div>`);
   const svg = $('.makeup svg'), puff = $('#mpuff');
   const share = () => on.size / cells.length;
-  let turned = false;
-  const turn = () => { turned = true; svg.querySelectorAll('[data-f]').forEach(el => el.setAttribute('fill', el.dataset.f)); };   // he turns round to face himself
+  let turned = false, justTurned = false;
+  const turn = () => { turned = true; svg.querySelectorAll('[data-m]').forEach(el => el.setAttribute('fill', eraFill(+el.dataset.m))); justTurned = true; };   // he turns round to face himself: all his ages at once
   const powder = (cx, cy, r) => {                               // cx, cy in sprite pixels
     cells.forEach(c => {
       const i = c % 16, j = Math.floor(c / 16);
       if (on.has(c) || (i + .5 - cx) ** 2 + (j + .5 - cy) ** 2 > r * r) return;
-      on.add(c); const el = svg.querySelector(`[data-m="${c}"]`); if (el) el.setAttribute('opacity', 1);
+      on.add(c); era[c] = MAKEUP.eras.findIndex(([upto]) => share() < upto);
+      const el = svg.querySelector(`[data-m="${c}"]`); if (el){ el.setAttribute('opacity', 1); if (turned) el.setAttribute('fill', eraFill(c)); }
     });
     if (over) return;
     if (snd) snd.solid(share());
     if (share() >= MAKEUP.done){
       over = true;
       if (!turned) turn();
-      cells.forEach(c => { on.add(c); const el = svg.querySelector(`[data-m="${c}"]`); if (el) el.setAttribute('opacity', 1); });
+      cells.forEach(c => { on.add(c); if (era[c] == null) era[c] = 2; const el = svg.querySelector(`[data-m="${c}"]`); if (el){ el.setAttribute('opacity', 1); el.setAttribute('fill', eraFill(c)); } });
+      later(() => svg.querySelectorAll('[data-m]').forEach((el, n) => later(() => el.setAttribute('fill', el.dataset.f), n * 6)), 900);   // then, a bit at a time, he's tonight
       puff.setAttribute('opacity', 0);
       if (snd) snd.done();
       const keep = cleanup; cleanup = null; ui.finish(words('greenroom.done') + (S.known ? ' ' + words('greenroom.known') : '')); cleanup = keep;   // after the Vault, he's solid at the edges now; the knock comes under Continue
@@ -13616,6 +13949,7 @@ GAMES.makeup = (t, ui) => {
     while (step < MAKEUP.steps.length && share() >= MAKEUP.steps[step]){
       ui.say(step ? words('greenroom.step2') + (S.cue != null ? ' ' + words('greenroom.tie') : '') : words('greenroom.step1')); step++;   // after Five Minutes to Air, the tie
     }
+    if (justTurned){ justTurned = false; sayMore($('#dialog'), words('greenroom.eras')); }
   };
   // rubbing: press on the picture and drag
   const at = e => {
@@ -14281,7 +14615,7 @@ GAMES.machine = (t, ui) => {
    Friendsmas photos from the years he missed, and in every one there's a cardboard Regis (the kind
    a TV station props up in a lobby) in his chair. S.darkroom is how many came out clear; the ending
    has the cutout by the coats (`at.cutout`). The photos are drawn by darkPhoto(), the room by darkSvg(). --- */
-const DARK = { rate: [.26, .32, .4], good: [.82, 1.18], max: 2.2, tick: 80, print: { x: 46, y: 50, w: 52, h: 34 } };
+const DARK = { rate: [.26, .32, .4], good: [.82, 1.18], secret: [1.32, 1.66], max: 2.2, tick: 80, print: { x: 46, y: 50, w: 52, h: 34 } };   // past clear, for a moment, something they wrote comes up in the silver
 const DK = { paper: '#e9a69c', ink: '#2a0505', mid: '#7a1d17', soft: '#b65a4f' };   // everything under the safelight is red
 const DK_PAL = { k: '#2a0505', f: '#e9a69c', e: '#2a0505', w: '#fbe9e5', d: '#3d0a08', g: '#c96a5c', m: '#7a1d17', h: '#2a0505', o: '#d9775a' };
 const DK_FRIEND = ['..h..', '.hhh.', '.kkk.', 'kfffk', '.fff.', '.mmm.', 'mmmmm', 'mmmmm', 'mmmmm'];
@@ -14370,6 +14704,7 @@ function darkSvg(st){
     s += svgRect(P.x, P.y, P.w, P.h, DK.paper);
     s += `<g id="dkimg" opacity="${img.toFixed(2)}">${darkNest(st.n, P.x + 1, P.y + 1, P.w - 2, P.h - 2, darkPhoto(st.n))}</g>`;
     s += `<rect id="dkdark" x="${P.x}" y="${P.y}" width="${P.w}" height="${P.h}" fill="${DK.ink}" opacity="${dark.toFixed(2)}"/>`;
+    s += `<text id="dksecret" x="${P.x + P.w / 2}" y="${P.y + P.h * .32}" text-anchor="middle" font-family="'Pixelify Sans', monospace" font-size="4.2" letter-spacing=".3" fill="#fbe9e5" opacity="0">${esc(wordAt('darkroom.secret', st.n))}</text>`;   // what they wrote on the back of the moment
     s += svgRect(P.x, P.y + P.h - 3, P.w, 3, '#3a0b09', .55);   // the near edge, under the liquid
   }
   return svgScene(st.hung.length === 3 ? words('darkroom.picture.done') : words('darkroom.picture'), s);
@@ -14401,6 +14736,8 @@ GAMES.darkroom = (t, ui) => {
     if (img) img.setAttribute('opacity', Math.min(1, Math.pow(st.d / DARK.good[0], 1.6)).toFixed(2));
     if (dk) dk.setAttribute('opacity', Math.max(0, Math.min(.88, (st.d - DARK.good[1]) * 1.1)).toFixed(2));
     if (hand) hand.setAttribute('transform', `rotate(${(st.d / DARK.max * 360).toFixed(1)} 140 52)`);
+    const sec = $('#dksecret'), [a, b] = DARK.secret, mid = (a + b) / 2;
+    if (sec) sec.setAttribute('opacity', Math.max(0, 1 - Math.abs(st.d - mid) / ((b - a) / 2 + .12)).toFixed(2));   // it glows up through the dark, and goes
   };
   const dip = () => {
     st.n = st.hung.length; st.d = 0; st.out = false; draw();
@@ -14421,8 +14758,10 @@ GAMES.darkroom = (t, ui) => {
     stop(); onKey = null;
     if (snd) snd.pull();
     const q = st.d < DARK.good[0] ? 'pale' : st.d > DARK.good[1] ? 'dark' : 'good';
+    const found = st.d >= DARK.secret[0] && st.d <= DARK.secret[1];
+    if (found) st.found = (st.found || 0) + 1;
     st.hung.push(q); st.out = true; draw();
-    ui.say(wordAt('darkroom.caption', st.n)); sayMore($('#dialog'), words('darkroom.' + q));
+    ui.say(wordAt('darkroom.caption', st.n)); sayMore($('#dialog'), found ? wordAt('darkroom.found', st.n) : words('darkroom.' + q));
     if (st.hung.length < 3){
       ui.controls(`<button class="btn" id="dknext" type="button">${words('darkroom.next')}</button>`);
       $('#dknext').onclick = dip; later(() => focus($('#dknext')), 300);   // not at once, so a held key can't press it
@@ -14431,10 +14770,11 @@ GAMES.darkroom = (t, ui) => {
     if (snd){ const last = snd; snd = null; cleanup = null; setTimeout(() => last.close(), 2000); }   // let the drips finish
     S.darkroom = st.hung.filter(k => k === 'good').length;
     S.darkPrints = st.hung.slice();   // how each one came out, for the album at the end of the credits
+    S.darkSecrets = st.found || 0;
     ui.finish(words('darkroom.done'));
-    sayMore($('#dialog'), words('darkroom.end'));
+    sayMore($('#dialog'), st.found ? words('darkroom.end.found') : words('darkroom.end'));
   };
-  window.darkDebug = { dip, pull, at: d => { st.d = d; show(); }, state: () => ({ n: st.n, d: st.d, out: st.out, hung: st.hung.slice() }) };
+  window.darkDebug = { dip, pull, at: d => { st.d = d; show(); }, secret: () => { st.d = (DARK.secret[0] + DARK.secret[1]) / 2; show(); }, state: () => ({ n: st.n, d: st.d, out: st.out, hung: st.hung.slice() }) };
   draw();
   ui.say(t.story);
   ui.controls(`<button class="btn" id="dkstart" type="button">${words('darkroom.start')}</button>`);
@@ -14715,7 +15055,10 @@ GAMES.coatcheck = (t, ui) => {
   const pick = id => {
     if (st.done || st.i >= COAT_TICKETS.length) return;
     hear();
-    if (id !== COAT_TICKETS[st.i]){ st.misses++; if (snd) snd.clink(); ui.say(words('coatcheck.wrong')); sayMore($('#dialog'), tickets[COAT_TICKETS[st.i]]); return; }
+    if (id !== COAT_TICKETS[st.i]){   // the wrong coat: a head-shake, but its pocket gives something away
+      if (id === 'purple') st.joke = true; else st.misses++;
+      if (snd) snd.clink();
+      ui.say(words('coatcheck.wrong.' + id)); sayMore($('#dialog'), tickets[COAT_TICKETS[st.i]]); return; }
     st.gone.push(id); st.i++;
     if (snd) snd.clink();
     draw(); ui.say(pockets[id]);
@@ -14733,7 +15076,7 @@ GAMES.coatcheck = (t, ui) => {
     if (snd) snd.bell();
     draw();
     const keep = cleanup; cleanup = null; ui.finish(words('coatcheck.done')); cleanup = keep;
-    sayMore($('#dialog'), words('coatcheck.after'));
+    sayMore($('#dialog'), st.joke ? words('coatcheck.after.joke') : words('coatcheck.after'));
   };
   window.coatcheckDebug = { pick, take, get state(){ return Object.assign({}, st, { gone: st.gone.slice() }); } };
   draw();
@@ -15065,7 +15408,7 @@ GAMES.themesong = (t, ui) => {
    how many of the five he signed by hand, for the Finale's audience and the credits. After
    Barbara Kruger: a halftone crowd in black and white, red bars with white words, and the gold
    tie the one warm thing. window.signingDebug for the checks. --- */
-const SIGNING = { fans: 5, hold: 1400, pause: 950, helpAt: 25000 };
+const SIGNING = { fans: 5, hold: 1400, pause: 950, helpAt: 25000, cramp: .35, ink: .24 };   // each signature by hand makes the next slower; each stamp fainter
 function signingFan(x, y, k, look, fill){   // one fan, feet at (x, y); look 0-4 the five fans, 5 the kid
   let s = `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k})">`;
   const broad = look === 3 ? 1.45 : 1;
@@ -15126,8 +15469,8 @@ function signingDyn(st){
     else s += `<g transform="rotate(-4 103 59)"><rect x="91" y="51" width="24" height="17" fill="#fdfcf6" stroke="#9a958a" stroke-width=".8"/>` +
       `<circle cx="103" cy="57" r="3.8" fill="#b9b2a2"/><path d="M99.4 55.8 Q99.8 52.6 103.2 52.8 Q106.6 53 106.6 56.2 Q104.8 54 102.6 54.4 Q100.6 54.8 99.4 55.8 Z" fill="#1d1d20"/>` +
       `<path d="M97.4 68 Q98.2 61.6 103 61.2 Q107.8 61.6 108.6 68 Z" fill="#3c3c42"/><polygon points="102.3,62 103.7,62 103.4,65.4 103,66.2 102.6,65.4" fill="#e8a812"/>` +
-      `<path d="M94 65.6 C96.6 61.4 98.4 66.6 100.8 62.4 C102.8 58.8 104.2 66.2 106.6 62.6 C108 60.6 109.6 63.4 111.6 61.8" fill="none" stroke="#1c2a6e" stroke-width="1.2" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${(100 * (1 - st.p)).toFixed(1)}"/>` +
-      (st.mark === 'stamp' ? `<g class="sgstamp"><g transform="rotate(-8 103 59)"><rect x="93" y="55.2" width="20" height="7.6" fill="none" stroke="#d81f26" stroke-width="1.5"/><text x="103" y="61" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="5.4" letter-spacing="1.2" fill="#d81f26">REGIS</text></g></g>` : '') +
+      `<path transform="rotate(${((st.hand || 0) * 3.2).toFixed(1)} 103 63) scale(1 ${(1 + (st.hand || 0) * .14).toFixed(2)})" d="M94 ${(65.6 / (1 + (st.hand || 0) * .14)).toFixed(2)} C96.6 ${(61.4 / (1 + (st.hand || 0) * .14)).toFixed(2)} 98.4 ${(66.6 / (1 + (st.hand || 0) * .14)).toFixed(2)} 100.8 ${(62.4 / (1 + (st.hand || 0) * .14)).toFixed(2)} C102.8 ${(58.8 / (1 + (st.hand || 0) * .14)).toFixed(2)} 104.2 ${(66.2 / (1 + (st.hand || 0) * .14)).toFixed(2)} 106.6 ${(62.6 / (1 + (st.hand || 0) * .14)).toFixed(2)} C108 ${(60.6 / (1 + (st.hand || 0) * .14)).toFixed(2)} 109.6 ${(63.4 / (1 + (st.hand || 0) * .14)).toFixed(2)} 111.6 ${(61.8 / (1 + (st.hand || 0) * .14)).toFixed(2)}" fill="none" stroke="#1c2a6e" stroke-width="1.2" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${(100 * (1 - st.p)).toFixed(1)}"/>` +
+      (st.mark === 'stamp' ? `<g class="sgstamp" opacity="${Math.max(.22, 1 - ((st.stamps || 1) - 1) * SIGNING.ink).toFixed(2)}"><g transform="rotate(-8 103 59)"><rect x="93" y="55.2" width="20" height="7.6" fill="none" stroke="#d81f26" stroke-width="1.5"/><text x="103" y="61" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="5.4" letter-spacing="1.2" fill="#d81f26">${['REGIS', 'REGIS', 'EGIS', 'GIS', 'GIS'][Math.min(4, Math.max(0, (st.stamps || 1) - 1))]}</text></g></g>` : '') +
       '</g>';
   }
   return s;
@@ -15174,7 +15517,7 @@ function signingSound(){   // pen scratch, the stamp's thunk, and a small chord 
   };
 }
 GAMES.signing = (t, ui) => {
-  const st = { fan: 0, signed: 0, phase: 'play', p: 0, held: false, mark: null, kidStamp: false };
+  const st = { fan: 0, signed: 0, phase: 'play', p: 0, held: false, mark: null, kidStamp: false, hand: 0, stamps: 0 };
   let snd = null, last = 0, scratchAt = 0;
   const draw = () => ui.scene(`<div class="roombox"><div class="roomwrap">${signingSvg(st)}</div></div>`);
   const dyn = () => { const el = $('#sgdyn'); if (el) el.innerHTML = signingDyn(st); };
@@ -15199,6 +15542,8 @@ GAMES.signing = (t, ui) => {
     if (st.fan >= SIGNING.fans){ finish(); return; }
     if (kind === 'sign') st.signed++;
     ui.say(kind === 'sign' ? wordAt('signing.signed', st.fan) : wordAt('signing.stamped', st.fan));
+    if (kind === 'sign' && ++st.hand === 2) sayMore($('#dialog'), words('signing.cramp'));   // the hand starts to go
+    if (kind === 'stamp' && st.stamps === 3) sayMore($('#dialog'), words('signing.ink'));     // the ink starts to go
     later(next, SIGNING.pause);
   };
   const next = () => {
@@ -15218,12 +15563,13 @@ GAMES.signing = (t, ui) => {
     const keep = cleanup; cleanup = null;
     ui.finish(words('signing.done'));
     cleanup = keep;   // the chord plays out under Continue
+    if (st.hand >= 2) sayMore($('#dialog'), words('signing.napkin'));
     sayMore($('#dialog'), words('signing.home'));
   };
   const frame = now => {
     if (!st.held || st.phase !== 'play') return;
     const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
-    st.p = Math.min(1, st.p + dt * 1000 / SIGNING.hold);
+    st.p = Math.min(1, st.p + dt * 1000 / (SIGNING.hold * (1 + st.hand * SIGNING.cramp)));   // slower with every one signed by hand
     if (snd && now - scratchAt > 130){ scratchAt = now; snd.scratch(); }
     dyn();
     if (st.p >= 1){ complete('sign'); return; }
@@ -15251,13 +15597,14 @@ GAMES.signing = (t, ui) => {
       return;
     }
     if (snd) snd.thunk();
+    st.stamps++;
     complete('stamp');
   };
   ui.controls(`<div class="choices choices--two"><button class="btn" type="button" id="sgsign"><span class="num">1</span>${words('signing.sign')}</button><button class="btn btn--alt" type="button" id="sgstamp"><span class="num">2</span>${words('signing.stamp')}</button></div><p class="muted">${words('signing.keys')}</p>`);
   const signBtn = $('#sgsign');
   signBtn.onpointerdown = e => { e.preventDefault(); press(true); };
   signBtn.onpointerup = signBtn.onpointerleave = signBtn.onpointercancel = () => press(false);
-  signBtn.onclick = e => { if (e.detail === 0){ press(true); later(() => press(false), SIGNING.hold + 80); } };   // a keyboard click: sign it whole
+  signBtn.onclick = e => { if (e.detail === 0){ press(true); later(() => press(false), SIGNING.hold * (1 + st.hand * SIGNING.cramp) + 80); } };   // a keyboard click: sign it whole
   $('#sgstamp').onclick = stamp;
   onKey = e => { if (e.key === ' ' || e.key === '1'){ e.preventDefault(); if (!e.repeat) press(true); }
     else if (e.key === 'Enter' || e.key === '2') stamp(); };
@@ -15338,7 +15685,7 @@ function hundredSound(){   // a soft tick per show, rising; a warm chord for hom
   };
 }
 GAMES.hundred = (t, ui) => {
-  const st = { tap: 0, n: HUNDRED.start, phase: 'play', homes: 0, choice: 0, mood: null, helped: false, token: 0 };
+  const st = { tap: 0, n: HUNDRED.start, phase: 'play', homes: 0, choice: 0, mood: null, helped: false, token: 0, moment: 0 };
   let snd = null;
   const hear = () => { if (!snd) snd = hundredSound() || false; if (snd) snd.wake(); };
   const dyn = () => { const el = $('#hndyn'); if (el) el.innerHTML = hundredDyn(st); };
@@ -15372,7 +15719,8 @@ GAMES.hundred = (t, ui) => {
       ui.say(wordAt('hundred.ask', st.choice));
       controlsChoice();
       focus($('#hntape'));
-    } else ui.say(HUNDRED.beats[st.tap] != null ? wordAt('hundred.beat', HUNDRED.beats[st.tap]) : words('hundred.count', { n: st.n }));
+    } else if (HUNDRED.beats[st.tap] != null) ui.say(wordAt('hundred.beat', HUNDRED.beats[st.tap]));
+    else { const m = wordList('hundred.moment'); ui.say(words('hundred.count', { n: st.n }) + ' ' + m[st.moment++ % m.length]); }   // every show, one thing that happened on it
     scheduleHelp();
   };
   const choose = k => {
@@ -15416,7 +15764,23 @@ GAMES.hundred = (t, ui) => {
    whole row with WINGS.scramble switches flipped at random, so it can always be solved; after
    WINGS.hintAfter flips, a red-crayon note on the board names a switch that helps. S.lights keeps
    how many flips more than it needed, for the bloopers. The words are in [wings]; the picture is wingsSvg(). --- */
-const WINGS = { n: 9, scramble: 4, hintAfter: 10 };
+const WINGS = { n: 9, scramble: 4, hintAfter: 10,
+  // Who's standing on the dark stage under each light, waiting for a cue: somebody from a room he
+  // played tonight (the room's S value says so; in debug, everyone), or else a plain stage prop.
+  cast: [['snowman', () => S.rope], ['gnome', () => S.lawn], ['moose', () => S.drive != null], ['cat', () => S.star != null], null,
+    ['cardboard', () => S.darkroom != null], ['giraffe', () => S.antenna != null], ['canoe', () => S.hundred != null], ['lobster', () => S.antenna != null]] };
+const wingsWho = i => { const c = WINGS.cast[i]; return c && (S.debug || c[1]()) ? c[0] : null; };
+function wingsCameo(k, x){   // one of them, feet on the stage at y 80, in the light, Degas-pastel flat
+  if (k === 'snowman') return svgDisc(x, 76, 4, '#f3efe2') + svgDisc(x, 69.6, 3, '#f3efe2') + svgDisc(x, 65, 2.2, '#f3efe2') + svgRect(x - 2, 64.2, 4, 1, '#1b1b26') + `<polygon points="${x},65.6 ${x + 2.4},66 ${x},66.4" fill="#f08c00"/>`;
+  if (k === 'gnome') return `<path d="M${x - 3} 80 Q${x - 2.4} 72 ${x} 71.4 Q${x + 2.4} 72 ${x + 3} 80 Z" fill="#2e6f8e"/><circle cx="${x}" cy="70" r="2" fill="#f0c4a8"/><path d="M${x - 1.8} 70.6 Q${x} 75 ${x + 1.8} 70.6 Z" fill="#f3efe2"/><polygon points="${x - 2.2},69 ${x + 2.2},69 ${x},63" fill="#d0281c"/>`;
+  if (k === 'moose') return driveDeer(x, 80, .62, 'moose', 1);
+  if (k === 'cat') return starCat(x, 76, 1, 0, 0) + `<ellipse cx="${x}" cy="79" rx="4" ry="1.6" fill="#3a3530"/>`;
+  if (k === 'cardboard') return `<g opacity=".95">${svgSprite(x - 4, 62, .5, HOST, Object.assign({}, HOST_PAL, { u: '#b98a5a', U: '#a07a4a', l: '#c99a6a', h: '#7a5a3a', H: '#8a6a4a', s: '#d9b48a', S: '#c9a47a' }))}</g>`;
+  if (k === 'giraffe') return `<path d="M${x - 2} 80 L${x - 1} 68 L${x} 58 Q${x + 1} 56 ${x + 3} 57 L${x + 3} 59 L${x + 1.4} 59.6 L${x + .6} 68 L${x + 1} 80 Z" fill="#e8b84a"/>` + [[x - 1, 70], [x - .2, 64], [x - 1, 76]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r=".7" fill="#8a5a2a"/>`).join('');
+  if (k === 'canoe') return `<path d="M${x - 6} 76 Q${x} 81 ${x + 6} 76 Q${x} 78 ${x - 6} 76 Z" fill="#8a4a22"/><path d="M${x + 1} 79 L${x + 4} 70" stroke="#c99a6a" stroke-width=".8"/>`;
+  if (k === 'lobster') return `<ellipse cx="${x}" cy="77" rx="4" ry="2" fill="#d0281c"/><path d="M${x - 3.6} 76 Q${x - 6} 72 ${x - 4} 70 M${x + 3.6} 76 Q${x + 6} 72 ${x + 4} 70" fill="none" stroke="#d0281c" stroke-width="1.2" stroke-linecap="round"/>`;
+  return svgRect(x - 2.5, 74, 5, 6, '#3a3550') + svgRect(x - 2.5, 74, 5, 1, '#4a4a5e');   // a sandbag, nobody
+}
 function wingsFlip(on, i){ for (const j of [i - 1, i, i + 1]) if (j >= 0 && j < on.length) on[j] = !on[j]; }
 function wingsSolve(on){                                   // the one set of switches that lights the whole row
   for (const first of [false, true]){
@@ -15457,7 +15821,7 @@ function wingsSvg(on, note, done){
   s += svgRect(32, 5, 124, 2, '#2a2a3a');
   on.forEach((v, i) => {
     const x = 36 + i * 13.5;
-    if (v) s += `<polygon points="${x + 1},13 ${x + 5},13 ${x + 12},80 ${x - 6},80" fill="rgba(255,209,102,.12)"/>` + wingsPastel(i, x);
+    if (v) s += `<polygon points="${x + 1},13 ${x + 5},13 ${x + 12},80 ${x - 6},80" fill="rgba(255,209,102,.12)"/>` + wingsPastel(i, x) + (WINGS.cast[i] ? wingsCameo(wingsWho(i), x + 3) : '');
     s += svgRect(x + 2, 7, 2, 2, '#2a2a3a') + svgRect(x, 9, 6, 4, '#1b1b26') + svgRect(x + 1, 12, 4, 1, v ? '#ffd166' : '#3a3550');
   });
   s += svgRect(30, 80, 130, 20, '#1c1628') + svgRect(30, 80, 130, 1, '#2e2640');
@@ -15526,6 +15890,7 @@ GAMES.lights = (t, ui) => {
   for (let i = order.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
   order.slice(0, WINGS.scramble).forEach(i => wingsFlip(on, i));
   let flips = 0, best = wingsSolve(on).length, note = false, done = false;
+  const seen = new Set(on.map((v, i) => v && wingsWho(i) ? i : -1).filter(i => i >= 0));
   const snd = lightsSound();                         // the press that brought you here starts it
   if (snd) cleanup = () => snd.close();
   const spots = () => done ? [] : on.map((v, i) => ({ id: 'l' + i, label: 'Light ' + (i + 1), l: +((34 + i * 13.5) / 1.6).toFixed(2), t: 4, w: 6.25, h: 40 }));   // each light in the rig flips its own switch
@@ -15540,18 +15905,22 @@ GAMES.lights = (t, ui) => {
     if (done) return;
     flips++; wingsFlip(on, i);
     const lit = on.filter(Boolean).length;
+    const met = [i - 1, i, i + 1].filter(j => j >= 0 && j < on.length && on[j] && wingsWho(j) && !seen.has(j));   // somebody, newly in the light
+    met.forEach(j => seen.add(j));
     if (snd) snd.flip([i - 1, i, i + 1].filter(j => j >= 0 && j < on.length).map(j => [j, on[j]]), lit, on.length);
     if (lit === on.length){
       done = true; onKey = null; S.lights = flips - best; draw();   // S.lights: how many flips more than it needed
       if (snd) snd.done();
       const keep = cleanup; cleanup = null;           // the hush and the drum roll carry on under Continue
       ui.finish(words('wings.done') + (flips <= best ? ' ' + words('wings.clean') : ''));
+      if (WINGS.cast.some((c, j) => wingsWho(j))) sayMore($('#dialog'), words('wings.cast'));
       cleanup = keep;
       return;
     }
     if (flips >= WINGS.hintAfter) note = true;
     draw();
     ui.say(flips === 1 ? words('wings.first') : plural('wings.lit', lit));
+    if (met.length) sayMore($('#dialog'), words('wings.cameo.' + wingsWho(met[met.length - 1])));
     if (note) sayMore($('#dialog'), words('wings.hint', { n: wingsSolve(on)[0] + 1 }));
     board();
     focus($(`#controls [data-i="${i}"]`));
@@ -15856,7 +16225,14 @@ function frostSound(){   // the party through the glass: a murmur, a laugh now a
 }
 GAMES.frost = (t, ui) => {
   const { x, y, w, h } = FROST.glass, P = FROST.px, cw = w * P, ch = h * P;
-  let done = false, swipe = 0, last = null, cx = null, cv = null, snd = null;
+  let done = false, swipe = 0, last = null, cx = null, cv = null, snd = null, seen = 0;
+  const glimpse = k => {   // what shows through as it clears; halfway, somebody inside writes on their side of the glass
+    ui.say(wordAt('frost.glimpse', k));
+    if (k !== 1) return;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    $('.frost').insertAdjacentHTML('beforeend', `<svg class="room" viewBox="0 0 160 100" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><g opacity="${still ? .85 : 0}">${still ? '' : '<animate attributeName="opacity" values="0;.85" dur="2.4s" fill="freeze"/>'}`
+      + `<text transform="translate(160 0) scale(-1 1)" x="80" y="${y + 14}" text-anchor="middle" font-family="'Pixelify Sans', monospace" font-size="9" letter-spacing="1.4" fill="none" stroke="#fff7e0" stroke-width=".7">${esc(words('frost.written'))}</text></g></svg>`);
+  };
   const hear = () => {   // the sound starts on the first touch of the glass (a browser won't play it before)
     if (snd) return;
     snd = frostSound();
@@ -15917,6 +16293,7 @@ GAMES.frost = (t, ui) => {
     if (cx && cx.fillRect){ cx.save(); cx.globalAlpha = FROST.creep; cx.fillStyle = 'rgb(214,226,240)'; cx.fillRect(0, 0, cw, ch); cx.restore(); }   // it creeps back
     const c = cleared();
     if (snd) snd.clear(Math.min(1, c / FROST.clear));
+    if (seen < 3 && c / FROST.clear >= [.3, .6, .85][seen]){ glimpse(seen++); later(tick, 1500); return; }   // a moment to look at each glimpse before more clears
     if (c >= FROST.clear) return finish();
     later(tick, 140);
   };
