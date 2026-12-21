@@ -1600,7 +1600,7 @@ say.over: Over.
 say.under: Under.
 say.up: Up.
 say.down: Down through.
-turn: joy.neutral: Your turn.
+turn: joy.neutral: Your turn. No pressure. It's only your whole career.
 over: Over
 under: Under
 up: Up
@@ -1630,7 +1630,7 @@ start: regis: Is that your...
 end: regis: ...final answer?
 rush: Too quick. That's a cashier.
 close: Closer. Longer.
-over: Nearly. Beat too long.
+over: Nearly. One beat too long. Somebody's mom just changed the channel.
 long: Too long. The contestant has gone home and remarried.
 just: The tap drips. Your reflection leans in, and answers: "Yes."
 done.just: Light off. You'll say it that way for thirty years.
@@ -1676,7 +1676,7 @@ early.wheel: Chairs only: "The wheel decides!" Prizes first.
 early.meet: Chairs only: "Meet the contestants!" Wheel first.
 after: {card} comes first.
 # Tap around the basement at any time.
-at.door: Boots upstairs, stamping snow. First audience.
+at.door: Boots upstairs, stamping snow. First audience. Real people. Oh no.
 at.clock: Clock runs fast. You hope.
 at.onair: ON AIR. Roommate wired it to a switch. Dark.
 at.chairs: Folding chairs, hand-set. Bedsheet banner underneath, still wet.

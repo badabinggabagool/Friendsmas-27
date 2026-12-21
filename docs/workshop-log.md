@@ -2959,3 +2959,6 @@ Second pass on the fourth diamond: a thrown paper earns a curtain's respect, Mrs
 
 ## Round 510: second pass, fifth diamond
 Second pass on the fifth diamond: the last song nobody asked for, and everybody's staying; a mom in the first porch window counting heads; and a wrong Aww that Monty goes with. Words only.
+
+## Round 511: second pass, sixth diamond
+Second pass on the sixth diamond: Joy's "Your turn. No pressure. It's only your whole career.", a pause one beat too long and somebody's mom changes the channel, and the first audience stamping snow upstairs: real people, oh no. Words only.
