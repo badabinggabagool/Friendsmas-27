@@ -12534,7 +12534,14 @@ function frostSound(){   // the party through the glass: a murmur, a laugh now a
 }
 GAMES.frost = (t, ui) => {
   const { x, y, w, h } = FROST.glass, P = FROST.px, cw = w * P, ch = h * P;
-  let done = false, swipe = 0, last = null, cx = null, cv = null, snd = null;
+  let done = false, swipe = 0, last = null, cx = null, cv = null, snd = null, seen = 0;
+  const glimpse = k => {   // what shows through as it clears; halfway, somebody inside writes on their side of the glass
+    ui.say(wordAt('frost.glimpse', k));
+    if (k !== 1) return;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    $('.frost').insertAdjacentHTML('beforeend', `<svg class="room" viewBox="0 0 160 100" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><g opacity="${still ? .85 : 0}">${still ? '' : '<animate attributeName="opacity" values="0;.85" dur="2.4s" fill="freeze"/>'}`
+      + `<text transform="translate(160 0) scale(-1 1)" x="80" y="${y + 14}" text-anchor="middle" font-family="'Pixelify Sans', monospace" font-size="9" letter-spacing="1.4" fill="none" stroke="#fff7e0" stroke-width=".7">${esc(words('frost.written'))}</text></g></svg>`);
+  };
   const hear = () => {   // the sound starts on the first touch of the glass (a browser won't play it before)
     if (snd) return;
     snd = frostSound();
@@ -12595,6 +12602,7 @@ GAMES.frost = (t, ui) => {
     if (cx && cx.fillRect){ cx.save(); cx.globalAlpha = FROST.creep; cx.fillStyle = 'rgb(214,226,240)'; cx.fillRect(0, 0, cw, ch); cx.restore(); }   // it creeps back
     const c = cleared();
     if (snd) snd.clear(Math.min(1, c / FROST.clear));
+    if (seen < 3 && c / FROST.clear >= [.3, .6, .85][seen]){ glimpse(seen++); later(tick, 1500); return; }   // a moment to look at each glimpse before more clears
     if (c >= FROST.clear) return finish();
     later(tick, 140);
   };

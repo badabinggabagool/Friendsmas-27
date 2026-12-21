@@ -3043,3 +3043,6 @@ The Porch Light made more fun. Jiggle the bulb back on fast (within PORCH.quick 
 
 ## Round 538: Five to Midnight, and the magpie's gift
 Five to Midnight made more fun. Monet's magpie no longer just watches from the corner: every sweep it hops a little closer (curious, then eyeing his tie, then right by his hand: don't move; well, move, gently). When he stands up, it's at the angel's wing tip, and it has left something there: a bottle cap, shiny. Magpies don't give gifts. This one did. Same four sweeps; S.angel unchanged.
+
+## Round 539: The Window, and somebody writes back
+The Window made more fun, gently. As the frost clears, three glimpses come through, one at a time with a moment to look: a hand reaching for the gravy, then, halfway, a finger on the inside of the glass writing in the fog, backwards from out here (COME IN, which you read anyway; it stays on the glass), and then Sky laughing, a laugh you knew before you saw it. Then the room opens as before, and the falling tune resolves. Same wiping; the creeping frost pauses while each glimpse shows.

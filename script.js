@@ -3159,6 +3159,12 @@ story: The friends' house, in the snow. Warm light inside, and the window all fr
 story.angel: Back on your feet, snow down your collar. Their window glows, frosted over. The place card is in your pocket.
 keys: Drag across the glass to wipe it (or press Wipe).
 wipe: Wipe
+# What shows through as the glass clears, in order. Halfway, somebody inside writes on their side of
+# the fogged glass with a finger: "written", which you see from outside, backwards.
+glimpse: Through a gap: a hand reaching for the gravy. Somebody's always reaching for the gravy.
+glimpse: On the inside of the glass, a finger writes. Backwards, from out here. You read it anyway.
+glimpse: Sky, laughing. You knew the laugh before you saw it.
+written: COME IN
 done: Inside, a long table, everyone talking at once. At the near end, one chair, pulled out. Nobody in it. Yet.
 # What the picture shows, for screen readers: frosted, then wiped clear.
 picture: Night, outside a house in the snow. A big window glows warm, but it's frosted over
