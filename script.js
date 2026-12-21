@@ -1896,18 +1896,18 @@ picture.done: Quiet faucet. Regis, Joy, mugs up.
 # frosting in thick bands, long shadows, one gold tie.
 kind: Sit down
 title: The Surprise
-story: Twenty-nine. Home dark, too quiet.
+story: Twenty-nine. Home dark, too quiet. Surprise party or burglars.
 ask: regis.thinks: Surprise. For me. Sit, they said.
 keys: Aim ◀ ▶. Blow Space. Couch, blow too.
 left: ◀ Left
 right: Right ▶
 blow: Blow
-lit: {n} still lit.
+lit: {n} still lit. You're not getting younger.
 half: Half dark. Cheering louder.
 out: Already out. Smoke only.
-trick: That one relights. Trick candle.
+trick: That one relights. Trick candle. Somebody's laughing too hard.
 help: Everybody leans in. Blow together.
-help.all: Whole room blowing now.
+help.all: Whole room blowing now. Somebody spits.
 wish: Make a wish. Don't say.
 money: Money
 again: This, again

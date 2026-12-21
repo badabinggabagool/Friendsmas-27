@@ -2914,3 +2914,6 @@ The Couch, sharper: free couch, third floor, no elevator, free was a lie; knees 
 
 ## Round 495: the faucet, funnier
 The Faucet, sharper: the pipes approve, Joy's "No. Still dripping. Still married, though.", and a drip that's mocking you now. The two mugs and no audience needed stay. Words only.
+
+## Round 496: the surprise, funnier
+The Surprise, sharper: a dark house that's a surprise party or burglars, candles that say you're not getting younger, a trick candle with somebody laughing too hard, and a whole room blowing, somebody spitting. The wish stays unsaid. Seventh diamond done. Words only.
