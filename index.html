@@ -8306,11 +8306,12 @@ GAMES.paperroute = (t, ui) => {
    the credits. After David Hockney: flat acrylic summer, turquoise sky, saturated stripes,
    dotted sprinkler arcs, one red mower, and no gold tie yet. window.lawnDebug. --- */
 const LAWN = { lanes: 5, top: 25, h: 13.4, x0: 17, x1: 143, speed: 16, steer: 18, off: 4.6,
-  helpAt: 25000, obstacles: [null, { x: 86, off: -3, kind: 0 }, { x: 64, off: 3, kind: 1 },
-    { x: 102, off: -3, kind: 2 }, null] };   // sprinkler, flowerpot, gnome, one a stripe
+  helpAt: 25000, obstacles: [null, { x: 86, off: -3, kind: 0, sweep: 1.7 }, { x: 64, off: 3, kind: 1 },
+    { x: 102, off: -3, kind: 2 }, { x: 56, off: 3, kind: 2, walks: 2.6 }] };   // sprinkler (it sweeps now), flowerpot, gnome, and the gnome again, walking
+const lawnOb = (st, i) => (st.obs || LAWN.obstacles)[i];   // this run's copy: the sprinkler sweeps and the gnome walks
 const lawnY = i => LAWN.top + LAWN.h * (i + .5);
 function lawnObstacle(st, i){
-  const ob = LAWN.obstacles[i], x = ob.x, y = lawnY(i) + ob.off, hit = st.hitDone[i];
+  const ob = lawnOb(st, i), x = ob.x, y = lawnY(i) + ob.off, hit = st.hitDone[i];
   if (ob.kind === 0){   // the sprinkler, still spraying either way
     let s = `<ellipse cx="${x}" cy="${y + 2.6}" rx="7" ry="1.8" fill="#1d7a8c" opacity=".35"/>`;
     for (const [dx, dy] of [[-11, -7], [-6, -10], [0, -11], [6, -10], [11, -7]])
@@ -8370,11 +8371,12 @@ function lawnDyn(st){
     s += `<path d="M8 ${y} H152" stroke="#1d5c2e" stroke-width=".5" opacity=".45"/>`;
   }
   if (st.helped && st.phase === 'mow'){   // the gold line, round whatever is in this stripe
-    const ob = L.obstacles[st.lane], safe = ob ? -Math.sign(ob.off) * 3.8 : 0;
+    const ob = lawnOb(st, st.lane), safe = ob ? -Math.sign(ob.off) * 3.8 : 0;
     const dir = st.lane % 2 ? -1 : 1, y = lawnY(st.lane) + safe;
     s += `<path d="M${st.x.toFixed(1)} ${y.toFixed(1)} H${dir > 0 ? 150 : 10}" stroke="#ffd166" stroke-width="1.6" stroke-dasharray=".1 3.4" stroke-linecap="round"/>`;
   }
-  for (let i = 0; i < L.lanes; i++) if (L.obstacles[i]) s += lawnObstacle(st, i);
+  const moved = st.lane >= 4 || st.phase === 'pay' || st.phase === 'done';   // by the last stripe the gnome has left his own: he's in yours
+  for (let i = 0; i < L.lanes; i++) if (lawnOb(st, i) && !(moved && i === 3)) s += lawnObstacle(st, i);
   // the white picket fence, both ends of every stripe
   for (const fx of [3.4, 152.6]) for (let k = 0; k < 12; k++)
     s += `<path d="M${fx} ${L.top + 2 + k * 5.6} l1.7 -2 l1.7 2 v4.4 h-3.4 Z" fill="#fdfcf6"/>`;
@@ -8453,7 +8455,7 @@ function lawnSound(){   // the mower's putt, a splash, a clink, coins, a summer 
 }
 GAMES.lawn = (t, ui) => {
   const L = LAWN;
-  const st = { lane: 0, x: L.x0, off: 0, phase: 'mow', hits: 0, hitDone: {}, helped: false,
+  const st = { lane: 0, x: L.x0, off: 0, phase: 'mow', hits: 0, hitDone: {}, helped: false, obs: L.obstacles.map(o => o && Object.assign({}, o)), t: 0, gnomeSaid: false,
     choice: null, speed: L.speed, input: 0,
     still: matchMedia('(prefers-reduced-motion: reduce)').matches };
   let snd = null, last = 0;
@@ -8492,7 +8494,7 @@ GAMES.lawn = (t, ui) => {
     st.hitDone[st.lane] = true; st.hits++; st.phase = 'pause'; st.input = 0;
     st.speed *= .88;   // help, before boredom: the mower slows down
     hear(); if (snd) snd.hit(ob.kind); hum(); draw();
-    ui.say(wordAt('lawn.hit', ob.kind));
+    ui.say(ob.walks ? words('lawn.gnome.hit') : wordAt('lawn.hit', ob.kind));
     if (st.hits >= 2) later(help, 900);
     later(() => { if (st.phase !== 'pause') return; st.phase = 'mow'; if (then) then(); else hum(); }, st.still ? 700 : 1000);
   };
@@ -8508,7 +8510,7 @@ GAMES.lawn = (t, ui) => {
   const stillMow = () => {   // reduced motion: steer first, then the stripe is mown
     if (st.phase !== 'mow') return;
     hear();
-    const ob = L.obstacles[st.lane];
+    const ob = st.obs[st.lane];
     st.x = dir() > 0 ? L.x1 : L.x0; draw();
     if (ob && !st.hitDone[st.lane] && Math.abs(st.off - ob.off) < 3.2) hitObstacle(ob, laneDone);
     else laneDone();
@@ -8542,7 +8544,7 @@ GAMES.lawn = (t, ui) => {
   };
   const warp = () => {   // for the checks: roll to the end of the stripe as he stands
     if (st.phase !== 'mow') return;
-    const ob = L.obstacles[st.lane];
+    const ob = st.obs[st.lane];
     st.x = dir() > 0 ? L.x1 : L.x0; draw();
     if (ob && !st.hitDone[st.lane] && Math.abs(st.off - ob.off) < 3.2) hitObstacle(ob, laneDone);
     else laneDone();
@@ -8553,7 +8555,14 @@ GAMES.lawn = (t, ui) => {
       if (st.input) steer(st.input * L.steer * dt);
       const prev = st.x;
       st.x += dir() * st.speed * dt;
-      const ob = L.obstacles[st.lane];
+      const ob = st.obs[st.lane];
+      st.t += dt;
+      if (ob && ob.sweep && !st.hitDone[st.lane]) ob.off = 3.6 * Math.sin(st.t * ob.sweep);   // the sprinkler wanders up and down its stripe
+      if (ob && ob.walks && !st.hitDone[st.lane] && Math.abs(st.x - ob.x) < 44 && (ob.x - st.x) * dir() > 0){   // the gnome shuffles toward you. Nobody saw it move.
+        if (!st.gnomeSaid){ st.gnomeSaid = true; ui.say(words('lawn.gnome')); }
+        ob.off += Math.sign(st.off - ob.off) * Math.min(Math.abs(st.off - ob.off), ob.walks * dt);
+      }
+      if (ob && ob.walks && !st.hitDone[st.lane] && st.gnomeSaid && !st.dodged && (st.x - ob.x) * dir() > 2){ st.dodged = true; ui.say(words('lawn.gnome.dodged')); }
       if (ob && !st.hitDone[st.lane] && (prev - ob.x) * dir() < 0 && (st.x - ob.x) * dir() >= 0
           && Math.abs(st.off - ob.off) < 3.2) hitObstacle(ob);
       else if ((dir() > 0 && st.x >= L.x1) || (dir() < 0 && st.x <= L.x0)){ st.x = dir() > 0 ? L.x1 : L.x0; laneDone(); }

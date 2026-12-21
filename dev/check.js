@@ -240,7 +240,7 @@ const PLAYERS = {
   },
   async lawn(g){                                   // The Lawn: steer clear of each obstacle, warp the stripes, buy the boombox
     const p = g.page;
-    for (const off of [0, 3.8, -3.8, 3.8, 0]){
+    for (const off of [0, 3.8, -3.8, 3.8, -3.8]){
       await p.waitForFunction(() => window.lawnDebug.state.phase === 'mow', null, { timeout: 9000 });
       await p.evaluate(o => { window.lawnDebug.steer(o); window.lawnDebug.warp(); }, off);
     }

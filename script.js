@@ -1228,6 +1228,9 @@ lane: Four. Nearly a lawn. Mrs. Osei squints approval.
 hit: Sprinkler. Cold. Awake now.
 hit: Flowerpot. Petals everywhere. You'll hear about this.
 hit: Gnome down. He forgives. Barely.
+gnome: Wait. Is the gnome in this stripe too? Is it... closer?
+gnome.hit: Gnome down. Again. He followed you here.
+gnome.dodged: You swerve. He looks disappointed. Gnomes can do that.
 help: Gold line. Follow it.
 pay: osei: Lemonade first. Then money.
 boombox: Buy the boombox

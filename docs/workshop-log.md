@@ -2989,3 +2989,6 @@ The Star made more fun. A couple of seconds in, two yellow eyes open in the top 
 
 ## Round 520: The Paper Route gets perfect throws
 The Paper Route made more fun. A throw dead on the porch light (within PAPER.perfect) is now a perfect throw: a gold poster-flat burst where it lands and its own line per house (the mat headline-up, through the mail slot, the dog catching it midair, rocking the porch swing). Every hit also speeds the bike up a little (PAPER.faster), so the street gets quicker as you get good; a miss still slows it down. Two or more perfects change the end line. S.paperroute gains perfect; count and gentle unchanged.
+
+## Round 521: The Lawn's sprinkler sweeps and the gnome walks
+The Lawn made more fun. The sprinkler now wanders up and down its stripe, so you time your way past it instead of just steering round. And the last stripe, which used to be empty, has the gnome in it: he's left his own stripe, and as the mower comes he shuffles toward wherever you are (slowly; nobody sees him move). Swerve late and he looks disappointed; hit him and he followed you here. Hits still only cost a pause. S.lawn unchanged; the check's lawn player now swerves on the last stripe.
