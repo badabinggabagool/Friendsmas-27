@@ -2176,7 +2176,7 @@ story: Show five hundred and one. Backstage, the band starts your theme.
 ask: regis.thinks: Five hundred times. Still can't hum it.
 keys: Couch, hum it back. Tap Conduct on each note.
 conduct: Conduct
-grand: regis: Bigger! Faster! Like a finale!
+grand: regis: Bigger! Faster! Like a finale! Like a finale of a finale!
 wait: The band waits. Kindly. Union break in four minutes.
 slow: regis.thinks: Slower. Just listen.
 plain: Again. Plainly.
@@ -2217,7 +2217,7 @@ stamped: Thunk. Nods anyway.
 stamped: No Mike. Just you.
 stamped: Baby unimpressed.
 kid: No money. Food-court napkin.
-kid.stamp: Stamp needs a photo.
+kid.stamp: Stamp needs a photo. The napkin has ketchup. Close enough.
 help: Line's waiting, couch.
 done: Line gone. Your hand has filed for divorce.
 home: regis.thinks: A piece each. Still whole.
@@ -2253,7 +2253,7 @@ beat: Grey temples. Distinguished, says makeup.
 beat: Reading glasses. You call them props.
 beat: Thinner voice.
 count: Show {n}.
-help: Still counting, couch.
+help: Still counting, couch. Nobody said this would be fun.
 done: Nine ninety-nine. Tomorrow, a thousand.
 after: regis.thinks: One more. Then what?
 picture: Kawara date painting, gold tie

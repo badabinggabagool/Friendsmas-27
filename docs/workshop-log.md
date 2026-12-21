@@ -2968,3 +2968,6 @@ Second pass on the seventh diamond: Joy steering the couch ("don't look at me li
 
 ## Round 513: second pass, eighth diamond
 Second pass on the eighth diamond: the exec says kid like it costs extra, a woman somewhere behind an enormous poinsettia, and the floor manager's BREATHE card underlined twice. Words only.
+
+## Round 514: second pass, ninth diamond
+Second pass on the ninth diamond: Regis wants the theme like a finale of a finale, the napkin kid's stamp lands on ketchup (close enough), and the couch is told nobody said counting would be fun. Words only.
