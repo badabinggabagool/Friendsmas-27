@@ -5555,7 +5555,20 @@ GAMES.angel = (t, ui) => {
    Within TREE.tol of the tip it goes on, leaning by how far off it was; further off, it slips into the
    branches and he tries again with rested arms, and the tip gets easier (TREE.easy) after two slips.
    S.star: how far it leans, in degrees. --- */
-const TREE = { cx: 80, tip: 25, y: 14, speed: 30, base: 2.5, grow: .6, most: 13, tired: 7.5, tol: 4.5, easy: 7, lean: 5 };
+const TREE = { cx: 80, tip: 25, y: 14, speed: 30, base: 2.5, grow: .6, most: 13, tired: 7.5, tol: 4.5, easy: 7, lean: 5, cat: 2.4, catOff: 8, swat: 3.6 };
+/* The family cat, who climbed the tree before anyone else got the chance: its head pokes out of the top
+   branches beside the tip (side -1 or 1), eyes on the star. Hold the star over the cat and it swats. */
+function starCat(x, y, up, look, paw){
+  if (up <= 0) return '';
+  const yy = y + (1 - up) * 9, ex = Math.max(-.7, Math.min(.7, look * .12));
+  let s = `<polygon points="${x - 4.2},${yy - 1.5} ${x - 3.2},${yy - 5.6} ${x - 1.2},${yy - 2.6}" fill="#3a3530"/><polygon points="${x + 4.2},${yy - 1.5} ${x + 3.2},${yy - 5.6} ${x + 1.2},${yy - 2.6}" fill="#3a3530"/>`
+    + `<ellipse cx="${x}" cy="${yy}" rx="4.6" ry="3.8" fill="#3a3530" stroke="#8a8072" stroke-width=".35"/><ellipse cx="${x}" cy="${yy + 1.4}" rx="2.2" ry="1.5" fill="#d8cfc0"/>`
+    + `<ellipse cx="${x - 1.7 + ex}" cy="${yy - .7}" rx="1" ry="1.1" fill="#e8c43a"/><ellipse cx="${x + 1.7 + ex}" cy="${yy - .7}" rx="1" ry="1.1" fill="#e8c43a"/>`
+    + `<rect x="${(x - 1.85 + ex).toFixed(2)}" y="${(yy - 1.5).toFixed(2)}" width=".3" height="1.6" fill="#141414"/><rect x="${(x + 1.55 + ex).toFixed(2)}" y="${(yy - 1.5).toFixed(2)}" width=".3" height="1.6" fill="#141414"/>`
+    + `<path d="M${x - .5},${yy + .9} L${x + .5},${yy + .9} L${x},${yy + 1.5} Z" fill="#e5546a"/>`;
+  if (paw) s += `<path d="M${x + 2},${yy + 1} Q${x + 3 + paw * 3},${yy - 8 * paw} ${x + 1 + paw * 2},${yy - 14 * paw}" fill="none" stroke="#3a3530" stroke-width="2.4" stroke-linecap="round"/><circle cx="${x + 1 + paw * 2}" cy="${yy - 14 * paw}" r="1.6" fill="#d8cfc0"/>`;
+  return s;
+}
 function starOff(t){ const a = Math.min(TREE.most, TREE.base + TREE.grow * t); return a * Math.sin(1.25 * t) + a * .45 * Math.sin(2.9 * t + 1.3); }
 function starShape(x, y, r, deg){   // a five-point gold star at x, y, turned deg degrees
   let p = '';
@@ -5645,14 +5658,16 @@ function starSound(){   // a record crackling on the far side of the room, the t
   };
 }
 GAMES.star = (t, ui) => {
-  const st = { sx: TREE.cx, dir: 0, t: 0, misses: 0, drop: 0, done: false, tilt: 0, said: false };
+  const st = { sx: TREE.cx, dir: 0, t: 0, misses: 0, drop: 0, done: false, tilt: 0, said: false, catSide: Math.random() < .5 ? -1 : 1, catUp: 0, paw: 0, swats: 0, catSaid: false };
   let snd = null, last = 0, started = false;
+  const catX = () => tipX() + st.catSide * TREE.catOff;
   ui.scene(`<div class="roombox"><div class="roomwrap pixel">${starSvg(false)}</div></div>`);
   const tipX = () => TREE.cx + starOff(st.t);
   const draw = () => {
     const el = $('#stardyn'); if (!el) return;
     const off = st.done ? 0 : starOff(st.t);
-    let s = `<g transform="translate(${(off * .35).toFixed(2)},0)">${starRoom(st.done)}</g><g transform="translate(${off.toFixed(2)},0)">${starTree()}`;
+    let s = `<g transform="translate(${(off * .35).toFixed(2)},0)">${starRoom(st.done)}</g><g transform="translate(${off.toFixed(2)},0)">${starTree()}`
+      + starCat(TREE.cx + st.catSide * TREE.catOff, TREE.tip + 12, st.catUp, st.done ? 0 : st.sx - (TREE.cx + off + st.catSide * TREE.catOff), st.paw);
     if (st.done) s += starComet(TREE.cx + 2, TREE.tip - 5) + starShape(TREE.cx, TREE.tip - 3, 6, st.tilt);
     if (st.drop) s += starShape(st.dropX - off, TREE.tip + st.drop * 40, 5, st.drop * 200);
     s += '</g>';
@@ -5663,8 +5678,10 @@ GAMES.star = (t, ui) => {
     st.done = true; S.star = st.tilt;
     const straight = Math.abs(st.tilt) <= 3;
     if (snd) snd.place(straight);
+    st.paw = 0;
     draw();
     const keep = cleanup; cleanup = null; ui.finish(straight ? words('star.done.straight') : words('star.done.crooked')); cleanup = keep;   // the chime rings out under Continue
+    if (st.catUp > 0 || st.swats){ st.catUp = 1; sayMore($('#dialog'), st.swats ? words('star.cat.won') : words('star.cat.watched')); }
     ui.scene(`<div class="roombox"><div class="roomwrap pixel">${starSvg(true)}</div></div>`);
     draw();
   };
@@ -5672,6 +5689,12 @@ GAMES.star = (t, ui) => {
     if (st.done || st.drop) return;
     begin();
     const dx = st.sx - tipX(), tol = st.misses >= 2 ? TREE.easy : TREE.tol;
+    if (st.catUp > .8 && Math.abs(st.sx - catX()) <= TREE.swat && Math.abs(dx) > TREE.tol * .6){   // right over the cat: it swats the star clean out of your hands
+      st.misses++; st.swats++; st.paw = 1; st.drop = .01; st.dropX = st.sx; if (snd) snd.miss();
+      later(() => { st.paw = 0; st.catSide = -st.catSide; st.catUp = 0; }, 700);
+      ui.say(st.swats > 1 ? words('star.cat.again') : words('star.cat.swat'));
+      return;
+    }
     if (Math.abs(dx) <= tol){ st.tilt = Math.max(-25, Math.min(25, Math.round(dx * TREE.lean))); return finish(); }
     st.misses++; st.drop = .01; st.dropX = st.sx; if (snd) snd.miss();
     ui.say(words('star.miss'));
@@ -5683,6 +5706,7 @@ GAMES.star = (t, ui) => {
     else {
       st.t += dt;
       st.sx = Math.max(20, Math.min(140, st.sx + st.dir * TREE.speed * dt));
+      if (st.t > TREE.cat && st.catUp < 1){ st.catUp = Math.min(1, st.catUp + dt * 2.2); if (!st.catSaid && st.catUp >= 1){ st.catSaid = true; ui.say(words('star.cat')); } }   // the cat pokes its head out
       if (!st.said && TREE.base + TREE.grow * st.t >= TREE.tired){ st.said = true; ui.say(words('star.arms')); }
     }
     draw();
@@ -5705,7 +5729,7 @@ GAMES.star = (t, ui) => {
   const up = e => { if ((e.key === 'ArrowLeft' && st.dir < 0) || (e.key === 'ArrowRight' && st.dir > 0)) st.dir = 0; };
   addEventListener('keyup', up);
   cleanup = () => { removeEventListener('keyup', up); if (snd) snd.close(); };
-  window.starDebug = { get state(){ return Object.assign({ tip: tipX() }, st); }, aim(){ st.sx = tipX(); }, place };
+  window.starDebug = { get state(){ return Object.assign({ tip: tipX(), cat: catX() }, st); }, aim(){ st.sx = tipX(); }, cat(){ st.catUp = 1; st.sx = catX(); }, place };
   draw();
   ui.say(t.story);
   focus($('#starput'));

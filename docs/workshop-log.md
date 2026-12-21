@@ -2983,3 +2983,6 @@ First chore room made more fun. Level the mobile and, just as it hangs right, Da
 
 ## Round 518: The Name grows a face, legs and a snake
 The Name made more fun. The red crayon now leaves its line wherever it wanders, kept on the tag like a Twombly scrawl, so it feels like drawing, not tracing. And each finished letter gets something a five-year-old adds unasked: R a face, E legs, G sunglasses, I a little gold tie (his first), and the backwards S becomes a snake with a tongue. Mom's lines name each one; the end line lists them, and Dad keeps the tag, extra lines and all. Same five letters, same vote, S.name unchanged.
+
+## Round 519: The Star, and the cat in the tree
+The Star made more fun. A couple of seconds in, two yellow eyes open in the top branches: the family cat got up the tree first, and its head sways with the tip, eyes following the star. Hold the star over the cat and it swats it clean out of your hands (counts as a slip, so the tip still gets easier after two), then ducks and comes up on the other side. When the star goes on, the cat stays in the Giotto picture, staring at it: plotting, or ready for round two if it swatted you. S.star unchanged; starDebug gains cat().

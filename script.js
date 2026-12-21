@@ -1037,6 +1037,11 @@ place: Put it on
 keys: Move with the arrows, the buttons or the mouse. Space puts it on.
 arms: "Quick, kiddo. My arms. My back. My everything."
 miss: It slips into the branches. Somebody fishes it out, sighing festively.
+cat: Two yellow eyes in the branches. The cat got here first.
+cat.swat: The cat swats it clean out of your hands. Don't go near the cat.
+cat.again: The cat again. It's not even sorry.
+cat.watched: The cat watches the star all night. Plotting.
+cat.won: The cat stares at the star. Round two, it says.
 done.crooked: It's on. It leans. "Perfect," says somebody below. Nobody ever straightens it. Nobody dares.
 done.straight: It's on, dead straight. "Perfect," says somebody below, already lowering you.
 # What the picture shows, for screen readers.
