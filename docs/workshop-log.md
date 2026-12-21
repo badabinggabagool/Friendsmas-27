@@ -2986,3 +2986,6 @@ The Name made more fun. The red crayon now leaves its line wherever it wanders, 
 
 ## Round 519: The Star, and the cat in the tree
 The Star made more fun. A couple of seconds in, two yellow eyes open in the top branches: the family cat got up the tree first, and its head sways with the tip, eyes following the star. Hold the star over the cat and it swats it clean out of your hands (counts as a slip, so the tip still gets easier after two), then ducks and comes up on the other side. When the star goes on, the cat stays in the Giotto picture, staring at it: plotting, or ready for round two if it swatted you. S.star unchanged; starDebug gains cat().
+
+## Round 520: The Paper Route gets perfect throws
+The Paper Route made more fun. A throw dead on the porch light (within PAPER.perfect) is now a perfect throw: a gold poster-flat burst where it lands and its own line per house (the mat headline-up, through the mail slot, the dog catching it midair, rocking the porch swing). Every hit also speeds the bike up a little (PAPER.faster), so the street gets quicker as you get good; a miss still slows it down. Two or more perfects change the end line. S.paperroute gains perfect; count and gentle unchanged.

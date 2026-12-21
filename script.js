@@ -1178,13 +1178,18 @@ kind: Deliver the papers
 title: The Paper Route
 story: Thirteen. Dawn, snow, five houses, then school. Glamour.
 ask: regis.thinks: Somebody waiting. Every house.
-keys: Shout now: throw at the light.
+keys: Shout now: throw at the light. Dead on it is perfect.
 throw: Throw
 gentle: Place it gently
 hit: Porch light. Kettle on.
 hit: Curtain twitches. Paper vanishes. Rude, but fair.
 hit: The dog approves. Nobody asked the dog.
 hit: Window gold. Somebody's up.
+# A throw dead on the light: one line per house, in order.
+perfect: Perfect. It lands headline-up on the mat. Somebody inside applauds.
+perfect: Perfect. Straight through the mail slot. You will never do that again.
+perfect: Perfect. The dog catches it midair. Everyone claps for the dog.
+perfect: Perfect. It lands on the porch swing and rocks it. Take a bow.
 miss: Bush. She fishes it out, smiling like she's seen worse.
 miss: Snowbank. He digs it out and waves it like a fish.
 past: Past it. She waves anyway. In her robe.
@@ -1192,6 +1197,7 @@ last: Last house. Light on.
 thrown: Thump. The curtain stops twitching. Respect.
 placed: No throw. Gently, by the door.
 done: Five houses. Street awake. You did that.
+done.legend: Five houses, {n} perfect. The street will talk about this. Mostly the dog.
 after: regis.thinks: Waiting people. Remember.
 # What the picture shows, for screen readers.
 picture: Poster dawn: cream houses, red bike, gold porches

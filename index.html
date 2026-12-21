@@ -8056,7 +8056,7 @@ GAMES.bells = (t, ui) => {
    porches hit, and whether the last paper was placed gently, for the Finale's audience, the
    ending and the credits. After Edward Penfield's posters: flat indigo dawn in bands, cream
    houses, one red bike and scarf, gold porch lights, a black keyline. window.paperDebug. --- */
-const PAPER = { houses: 5, gap: 48, first: 118, target: 104, window: 15, speed: 15,
+const PAPER = { houses: 5, gap: 48, first: 118, target: 104, window: 15, speed: 15, perfect: 4, faster: 1.14,
   walls: ['#f2e3c2', '#e8d9b8', '#dfe0c4', '#f0dcc0', '#f4e7c8'], roofs: ['#37406e', '#5a3a4e', '#2e4a56', '#4a3560', '#333c66'],
   coats: ['#7a4a5e', '#3e5a6e', '#6e5a34', '#4e6e4a', '#8a3a44'] };
 function paperHouse(st, i, x){   // one house, porch door at x, ground at y 84
@@ -8143,6 +8143,10 @@ function paperDyn(st){
   for (let k = 0; k < 9; k++){ const x = ((k * 23 - st.cam) % 207 + 207) % 207 - 24;
     s += `<path d="M${x} ${90 + (k % 3) * 3.4} h9" stroke="#aab4dc" stroke-width="1.5" stroke-linecap="round"/>`; }
   s += `<path d="M-4 89.6 Q20 88.4 34 89.2" fill="none" stroke="#8d9ac8" stroke-width="1.3" stroke-dasharray="4 3"/>`;
+  if (st.spark && performance.now() - st.spark.t < 1300){   // a perfect throw: a gold burst where it landed, poster-flat
+    const x = P.first + st.spark.i * P.gap - st.cam - 4, y = 76, k = (performance.now() - st.spark.t) / 1300, r = 4 + k * 9;
+    s += `<g opacity="${(1 - k).toFixed(2)}">` + [0, 1, 2, 3, 4, 5, 6, 7].map(a => { const q = a * Math.PI / 4; return `<path d="M${(x + Math.cos(q) * r * .45).toFixed(1)} ${(y + Math.sin(q) * r * .45).toFixed(1)} L${(x + Math.cos(q) * r).toFixed(1)} ${(y + Math.sin(q) * r).toFixed(1)}" stroke="#f4b83e" stroke-width="1.4" stroke-linecap="round"/>`; }).join('') + '</g>';
+  }
   s += paperBike(st);
   return s;
 }
@@ -8196,7 +8200,7 @@ function paperSound(){   // a paper's whoosh, a porch thump, snow taking one, da
 }
 GAMES.paperroute = (t, ui) => {
   const P = PAPER;
-  const st = { house: 0, phase: 'ride', cam: -36, count: 0, gentle: false, lit: {}, landed: {},
+  const st = { house: 0, phase: 'ride', cam: -36, count: 0, gentle: false, lit: {}, landed: {}, perfect: 0, spark: null,
     window: P.window, speed: P.speed, paper: null, flyT0: 0, done: false,
     still: matchMedia('(prefers-reduced-motion: reduce)').matches };
   let snd = null, last = 0;
@@ -8225,12 +8229,16 @@ GAMES.paperroute = (t, ui) => {
   const toss = () => {
     if (st.phase !== 'ride' || st.house >= P.houses - 1) return;
     hear(); if (snd) snd.toss();
-    const hit = st.still || Math.abs(sx() - P.target) <= st.window;
+    const off = Math.abs(sx() - P.target), hit = st.still || off <= st.window, perfect = !st.still && off <= P.perfect;   // dead on the light: a perfect throw
     st.phase = 'fly'; st.flyT0 = performance.now();
     st.paper = hit ? { x: sx() - 4, y: 78 } : { x: sx() - 14.6, y: 73 };
     draw();
     later(() => {
-      if (hit){ if (snd) snd.porch(st.house); settle('porch', wordAt('paperroute.hit', st.house)); }
+      if (perfect){
+        if (snd){ snd.porch(st.house); snd.gentle(); }
+        st.perfect++; st.spark = { i: st.house, t: performance.now() }; st.speed *= P.faster;   // downhill now: the next house comes faster
+        settle('porch', wordAt('paperroute.perfect', st.house));
+      } else if (hit){ if (snd) snd.porch(st.house); st.speed *= P.faster; settle('porch', wordAt('paperroute.hit', st.house)); }
       else {
         if (snd) snd.bush();
         st.window += 6; st.speed *= .82;   // help, before boredom: the next porch is slower and wider
@@ -8257,10 +8265,10 @@ GAMES.paperroute = (t, ui) => {
   };
   const finish = () => {
     st.done = true; st.phase = 'done'; onKey = null;
-    S.paperroute = { count: st.count, gentle: st.gentle };
+    S.paperroute = { count: st.count, gentle: st.gentle, perfect: st.perfect };
     ui.scene(`<div class="roombox"><div class="roomwrap">${paperSvg(st)}</div></div>`);
     if (snd) snd.done();
-    const keep = cleanup; cleanup = null; ui.finish(words('paperroute.done')); cleanup = keep;   // the dawn notes ring out under Continue
+    const keep = cleanup; cleanup = null; ui.finish(st.perfect >= 2 ? words('paperroute.done.legend', { n: st.perfect }) : words('paperroute.done')); cleanup = keep;   // the dawn notes ring out under Continue
     sayMore($('#dialog'), words('paperroute.after'));
   };
   const frame = now => {
@@ -8275,7 +8283,7 @@ GAMES.paperroute = (t, ui) => {
     draw();
     if (!st.done) raf = requestAnimationFrame(frame);
   };
-  window.paperDebug = { toss, choose, get state(){ return { house: st.house, phase: st.phase, count: st.count,
+  window.paperDebug = { toss, choose, aim(){ st.cam = P.first + st.house * P.gap - P.target; }, get state(){ return { house: st.house, phase: st.phase, count: st.count,
     gentle: st.gentle, sx: Math.round(sx()), inWindow: Math.abs(sx() - P.target) <= st.window, still: st.still }; } };
   if (st.still) st.cam = P.first - P.target;
   ui.scene(`<div class="roombox"><div class="roomwrap prtap" id="prscene">${paperSvg(st)}</div></div>`);
