@@ -2995,3 +2995,6 @@ The Lawn made more fun. The sprinkler now wanders up and down its stripe, so you
 
 ## Round 522: The Antenna finds other channels
 The Antenna made more fun. Tilt the rabbit ears far enough off Monty and the snow sometimes clears into another channel nobody asked for, each a flat bright little picture on the TV: Channel 4's wrestlers in capes (Dad leans in), Channel 9's chef losing to a lobster, Channel 2's giraffe eating very slowly. Each says its line the first time you hold on it, and a channel stops the groan clock while everyone watches. Sitting down, Regis thinks about the channels he found; nobody believes him. S.antenna unchanged; S.antennaFound counts the channels (not used elsewhere yet).
+
+## Round 523: The Countdown gets a cut-in and a dedication
+The Countdown made more fun. The DJ now barges into the middle of the second song ("Whoa, wrong record!"), a grey sliver in the yellow strip you have to let go for. And near the end comes a pink stretch with a heart over it: the DJ's dedication, "This next one goes out to Regis. From... somebody in homeroom." It's the one bit of DJ worth breaking the rule for: tape it and the tape keeps it (it wears out first); skip it and you remember it word for word anyway. The dedication doesn't count against a clean tape. New voice in [voices]: dj. S.mixtape keeps m and k as before, plus ded.

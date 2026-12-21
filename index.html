@@ -3622,7 +3622,10 @@ GAMES.shadows = (t, ui) => {
    the music and of the talk on the tape, in percent. The picture is after Stuart Davis, who painted
    jazz syncopation and everyday objects as flat interlocking planes: the boombox is the still life,
    and Kandinsky's shapes (below) are what comes out of it. --- */
-const MIX = { lead: 1.6, px: 9, head: 44, segs: [['talk', 3], ['song', 6], ['talk', 2.5], ['song', 6], ['talk', 3], ['song', 7], ['talk', 2.5]], clean: [75, 12], thin: 50,
+/* segs: what's on the air, in order. A song's third number is which of the three tunes. "cut" is the DJ
+   barging into the middle of the second song; "ded" is his dedication, the one bit of DJ worth taping:
+   it doesn't count against a clean tape, and S.mixtape.ded is how much of it you kept. */
+const MIX = { lead: 1.6, px: 9, head: 44, segs: [['talk', 3], ['song', 6, 0], ['talk', 2.5], ['song', 3, 1], ['cut', 1.3], ['song', 3.2, 1], ['talk', 2], ['ded', 3.6], ['song', 7, 2], ['talk', 2.5]], clean: [75, 12], thin: 50, kept: 50,
   // three original songs for the radio: [midi notes, seconds a note], 0 a rest. Bubblegum, a slow one, and something with guitars
   songs: [[[72, 74, 76, 79, 76, 74, 72, 0, 76, 76, 74, 72, 71, 72, 74, 0], .25], [[67, 0, 72, 71, 69, 0, 67, 64, 65, 67, 69, 0, 67, 0, 0, 0], .375], [[64, 64, 67, 64, 69, 67, 64, 62, 64, 64, 67, 64, 71, 69, 67, 0], .25]] };
 const mixAt = T => { let a = MIX.lead; for (const [kind, len] of MIX.segs){ if (T >= a && T < a + len) return kind; a += len; } return null; };
@@ -3765,14 +3768,15 @@ function mixtapeDyn(T, recs, rec){
   if (rec) s += `<circle cx="90" cy="34" r="1" fill="#ff3b3b"/>`;   // the red light
   const kind = mixAt(T);
   s += mixKandinsky(T);
-  if (kind === 'talk') s += [47, 113].map(cx => svgRect(cx - 4, 42 - (T * 7 % 3), 8, 1, '#8d93ad', .7)).join('');
+  if (kind && kind !== 'song') s += [47, 113].map(cx => svgRect(cx - 4, 42 - (T * 7 % 3), 8, 1, '#8d93ad', .7)).join('');
   // the strip: everything on the air, sliding left past the tape head
   let a = MIX.lead, out = '';
   const X = t => MIX.head + (t - T) * MIX.px;
   for (const [k, len] of MIX.segs){
     const x0 = Math.max(7, X(a)), x1 = Math.min(153, X(a + len));
     if (x1 > x0){
-      if (k === 'song'){ out += svgRect(x0, 84, x1 - x0, 4, '#ffd166', a + len < T ? .35 : .9); for (let n = Math.ceil(a * 2); n < (a + len) * 2; n++){ const x = X(n / 2); if (x > 7 && x < 153) out += svgRect(x, 83 + (n % 3), 1, 1, '#1b1e33', .6); } }
+      if (k === 'ded'){ out += svgRect(x0, 84, x1 - x0, 4, '#e88ab8', a + len < T ? .35 : .9); const hx = X(a + len / 2); if (hx > 9 && hx < 151) out += `<path d="M${hx.toFixed(1)} 81.8 l-1.4 -1.4 a.8 .8 0 0 1 1.4 -.9 a.8 .8 0 0 1 1.4 .9 Z" fill="#e88ab8"/>`; }   // the dedication, in pink, with a heart over it
+      else if (k === 'song'){ out += svgRect(x0, 84, x1 - x0, 4, '#ffd166', a + len < T ? .35 : .9); for (let n = Math.ceil(a * 2); n < (a + len) * 2; n++){ const x = X(n / 2); if (x > 7 && x < 153) out += svgRect(x, 83 + (n % 3), 1, 1, '#1b1e33', .6); } }
       else for (let x = x0; x < x1; x += 2) out += svgRect(x, 85 + ((Math.round(x) / 2) % 2), 1.6, 1, '#8d93ad', a + len < T ? .35 : .8);
     }
     a += len;
@@ -3816,7 +3820,7 @@ function mixtapeSound(){   // a boombox in a bedroom: the station through a smal
   hiss.connect(hf); hf.connect(hg); hg.connect(out); hiss.start();
   return {
     now: () => ac.currentTime,
-    air: t0 => { let a = MIX.lead, k = 0; for (const [kind, len] of MIX.segs){ if (kind === 'song') song(MIX.songs[k], t0 + a, len, k++); else talk(t0 + a, len); a += len; } },
+    air: t0 => { let a = MIX.lead; for (const [kind, len, k] of MIX.segs){ if (kind === 'song') song(MIX.songs[k], t0 + a, len, k); else talk(t0 + a, len); a += len; } },
     rec: on => { const t = ac.currentTime + .01; tone('square', on ? 180 : 140, t, .05, .08, out); hg.gain.setTargetAtTime(on ? .012 : 0, t, .05); },
     close: () => { try { ac.close(); } catch (e) {} }
   };
@@ -3836,13 +3840,13 @@ GAMES.mixtape = (t, ui) => {
   };
   let t0set = false;
   const score = () => {
-    let a = MIX.lead, m = 0, k = 0, M = 0, K = 0;
+    let a = MIX.lead, m = 0, k = 0, M = 0, K = 0, d = 0, D = 0;
     for (const [kind, len] of MIX.segs){
       const got = recs.reduce((n, [r0, r1]) => n + Math.max(0, Math.min(r1, a + len) - Math.max(r0, a)), 0);
-      if (kind === 'song'){ m += got; M += len; } else { k += got; K += len; }
+      if (kind === 'song'){ m += got; M += len; } else if (kind === 'ded'){ d += got; D += len; } else { k += got; K += len; }
       a += len;
     }
-    return { m: Math.round(m / M * 100), k: Math.round(k / K * 100) };
+    return { m: Math.round(m / M * 100), k: Math.round(k / K * 100), ded: Math.round(d / D * 100) };
   };
   const finish = () => {
     if (over) return;
@@ -3855,10 +3859,12 @@ GAMES.mixtape = (t, ui) => {
     const keep = cleanup; cleanup = null;
     ui.finish(how === 'thin' ? words('mixtape.thin') : how === 'talky' ? words('mixtape.talky') : words('mixtape.clean'));
     cleanup = keep;
-    sayMore($('#dialog'), words('mixtape.after'));
+    sayMore($('#dialog'), S.mixtape.ded >= MIX.kept ? words('mixtape.kept') : words('mixtape.after'));
   };
+  let was = null;
   const frame = () => {
-    const T = clock();
+    const T = clock(), now = mixAt(T);
+    if (now !== was){ was = now; if (now === 'cut') ui.say(words('mixtape.cut')); else if (now === 'ded') ui.say(words('mixtape.ded')); }   // the DJ, barging in, then saying your name
     if (held && recs.length) recs[recs.length - 1][1] = T;
     if (dyn()) dyn().innerHTML = mixtapeDyn(T, recs, held);
     if (T >= end) return finish();

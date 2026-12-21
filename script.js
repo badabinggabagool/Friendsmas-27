@@ -68,6 +68,8 @@ fisher: Afk Andy
 king: The Jackpot King
 # The legend who hosts the show in The Warm-Up ([warmup]).
 monty: Monty Silver
+# The radio DJ in The Countdown ([mixtape]).
+dj: The DJ
 # Regis's second-grade teacher, in The Snowflake.
 abernathy: Mrs. Abernathy
 # The neighbour whose lawn he mows at fourteen, in The Lawn.
@@ -1455,11 +1457,14 @@ title: The Countdown
 story: Sixteen, Friday night, the radio countdown. Tape the songs. Not the DJ.
 start: Turn it on
 record: Record
-keys: Hold Record, or hold Space, while a song plays.
-clean: Three songs, not one word of DJ. A perfect tape.
+keys: Hold Record, or hold Space, while a song plays. Yellow is song. Grey is DJ. Pink is... pink.
+cut: dj: Whoa, wrong record! Sorry, folks. Where were we.
+ded: dj: This next one goes out to Regis. From... somebody in homeroom. Smooth.
+clean: Three songs, no DJ chatter. A perfect tape.
 talky: You got the songs. You got the DJ too, more than once.
 thin: Mostly hiss. There's a song in there somewhere.
-after: Years later, the DJ's bits are the ones you rewind to.
+after: You didn't tape the dedication. You remember it anyway. Word for word.
+kept: Except the dedication. You broke the rule for that. It wears out first.
 label: FRIDAY MIX
 # What the picture shows, for screen readers. The picture is mixtapeSvg(), after Stuart Davis:
 # flat interlocking planes, the boombox as a still life. The shapes off the speakers are Kandinsky's.
