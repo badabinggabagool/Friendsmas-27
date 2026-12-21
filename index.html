@@ -10899,7 +10899,7 @@ GAMES.machine = (t, ui) => {
    Friendsmas photos from the years he missed, and in every one there's a cardboard Regis (the kind
    a TV station props up in a lobby) in his chair. S.darkroom is how many came out clear; the ending
    has the cutout by the coats (`at.cutout`). The photos are drawn by darkPhoto(), the room by darkSvg(). --- */
-const DARK = { rate: [.26, .32, .4], good: [.82, 1.18], max: 2.2, tick: 80, print: { x: 46, y: 50, w: 52, h: 34 } };
+const DARK = { rate: [.26, .32, .4], good: [.82, 1.18], secret: [1.32, 1.66], max: 2.2, tick: 80, print: { x: 46, y: 50, w: 52, h: 34 } };   // past clear, for a moment, something they wrote comes up in the silver
 const DK = { paper: '#e9a69c', ink: '#2a0505', mid: '#7a1d17', soft: '#b65a4f' };   // everything under the safelight is red
 const DK_PAL = { k: '#2a0505', f: '#e9a69c', e: '#2a0505', w: '#fbe9e5', d: '#3d0a08', g: '#c96a5c', m: '#7a1d17', h: '#2a0505', o: '#d9775a' };
 const DK_FRIEND = ['..h..', '.hhh.', '.kkk.', 'kfffk', '.fff.', '.mmm.', 'mmmmm', 'mmmmm', 'mmmmm'];
@@ -10988,6 +10988,7 @@ function darkSvg(st){
     s += svgRect(P.x, P.y, P.w, P.h, DK.paper);
     s += `<g id="dkimg" opacity="${img.toFixed(2)}">${darkNest(st.n, P.x + 1, P.y + 1, P.w - 2, P.h - 2, darkPhoto(st.n))}</g>`;
     s += `<rect id="dkdark" x="${P.x}" y="${P.y}" width="${P.w}" height="${P.h}" fill="${DK.ink}" opacity="${dark.toFixed(2)}"/>`;
+    s += `<text id="dksecret" x="${P.x + P.w / 2}" y="${P.y + P.h * .32}" text-anchor="middle" font-family="'Pixelify Sans', monospace" font-size="4.2" letter-spacing=".3" fill="#fbe9e5" opacity="0">${esc(wordAt('darkroom.secret', st.n))}</text>`;   // what they wrote on the back of the moment
     s += svgRect(P.x, P.y + P.h - 3, P.w, 3, '#3a0b09', .55);   // the near edge, under the liquid
   }
   return svgScene(st.hung.length === 3 ? words('darkroom.picture.done') : words('darkroom.picture'), s);
@@ -11019,6 +11020,8 @@ GAMES.darkroom = (t, ui) => {
     if (img) img.setAttribute('opacity', Math.min(1, Math.pow(st.d / DARK.good[0], 1.6)).toFixed(2));
     if (dk) dk.setAttribute('opacity', Math.max(0, Math.min(.88, (st.d - DARK.good[1]) * 1.1)).toFixed(2));
     if (hand) hand.setAttribute('transform', `rotate(${(st.d / DARK.max * 360).toFixed(1)} 140 52)`);
+    const sec = $('#dksecret'), [a, b] = DARK.secret, mid = (a + b) / 2;
+    if (sec) sec.setAttribute('opacity', Math.max(0, 1 - Math.abs(st.d - mid) / ((b - a) / 2 + .12)).toFixed(2));   // it glows up through the dark, and goes
   };
   const dip = () => {
     st.n = st.hung.length; st.d = 0; st.out = false; draw();
@@ -11039,8 +11042,10 @@ GAMES.darkroom = (t, ui) => {
     stop(); onKey = null;
     if (snd) snd.pull();
     const q = st.d < DARK.good[0] ? 'pale' : st.d > DARK.good[1] ? 'dark' : 'good';
+    const found = st.d >= DARK.secret[0] && st.d <= DARK.secret[1];
+    if (found) st.found = (st.found || 0) + 1;
     st.hung.push(q); st.out = true; draw();
-    ui.say(wordAt('darkroom.caption', st.n)); sayMore($('#dialog'), words('darkroom.' + q));
+    ui.say(wordAt('darkroom.caption', st.n)); sayMore($('#dialog'), found ? wordAt('darkroom.found', st.n) : words('darkroom.' + q));
     if (st.hung.length < 3){
       ui.controls(`<button class="btn" id="dknext" type="button">${words('darkroom.next')}</button>`);
       $('#dknext').onclick = dip; later(() => focus($('#dknext')), 300);   // not at once, so a held key can't press it
@@ -11049,10 +11054,11 @@ GAMES.darkroom = (t, ui) => {
     if (snd){ const last = snd; snd = null; cleanup = null; setTimeout(() => last.close(), 2000); }   // let the drips finish
     S.darkroom = st.hung.filter(k => k === 'good').length;
     S.darkPrints = st.hung.slice();   // how each one came out, for the album at the end of the credits
+    S.darkSecrets = st.found || 0;
     ui.finish(words('darkroom.done'));
-    sayMore($('#dialog'), words('darkroom.end'));
+    sayMore($('#dialog'), st.found ? words('darkroom.end.found') : words('darkroom.end'));
   };
-  window.darkDebug = { dip, pull, at: d => { st.d = d; show(); }, state: () => ({ n: st.n, d: st.d, out: st.out, hung: st.hung.slice() }) };
+  window.darkDebug = { dip, pull, at: d => { st.d = d; show(); }, secret: () => { st.d = (DARK.secret[0] + DARK.secret[1]) / 2; show(); }, state: () => ({ n: st.n, d: st.d, out: st.out, hung: st.hung.slice() }) };
   draw();
   ui.say(t.story);
   ui.controls(`<button class="btn" id="dkstart" type="button">${words('darkroom.start')}</button>`);

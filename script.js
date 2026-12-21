@@ -2492,15 +2492,24 @@ story: Machine's light out. Bathroom's a darkroom. Mirror, red crayon: DEVELOP M
 start: Develop the first one
 pull: Pull it out
 next: Next print
-keys: Pull when clear. Or Space. Crayon-marked timer.
+keys: Pull when clear. Or Space. Crayon-marked timer. Or wait. Something else comes up, late.
 caption: Friendsmas. Everybody at the table. Cardboard you, your chair.
 caption: Snowball fight. One to cardboard chest. Arm taped back on.
 caption: Last year. Cardboard you. Party hat, own slice of pie.
 good: Sharp as taken.
 pale: Too soon. Ghost-faint. Still you, mostly.
 dark: Too long. Dark, strange, silver edges. Man Ray would've kept it. You keep it.
+# Left past clear, for a moment, words come up white in the silver: something they wrote on the back
+# of each photo, showing through. Pull it then and you catch it ("found"), one per print, in order.
+secret: WE SAVED YOUR SEAT
+secret: THIS ONE'S FOR REGIS
+secret: SAME TIME NEXT YEAR
+found: It came up late, through the silver, in their handwriting: WE SAVED YOUR SEAT.
+found: Late, in the silver, somebody's writing: THIS ONE'S FOR REGIS.
+found: Late, glowing up through the dark: SAME TIME NEXT YEAR.
 done: Three prints, dripping. The bathroom smells like a crime scene.
 end: regis.thinks: They brought me anyway. Every year.
+end.found: regis.thinks: They brought me anyway. And they wrote on the backs.
 picture: Bathroom darkroom, red safelight. Print in tray, crayon-marked timer, DEVELOP ME on mirror over Regis's reflection, line overhead
 picture.done: Same darkroom, three prints hanging. Friends in each, cardboard Regis in his place
 

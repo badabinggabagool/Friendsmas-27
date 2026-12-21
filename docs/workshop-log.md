@@ -3025,3 +3025,6 @@ The Signing made more fun. Sign or stamp now costs something either way: every s
 
 ## Round 532: The Hundred, a show at a time
 The Hundred made more fun, and kept sad. Every tap that used to say only the show's number now adds one thing that happened on that show, like the caption under one of On Kawara's dates: a man wins a canoe though he lives in a desert, a contestant proposes to him, a power cut and he hosts by flashlight, the same man wins a canoe again. Funny at first, quieter by the end: a contestant asks how he is and he answers the camera, a woman phones her mother live and her mother doesn't pick up, he checks his watch on air for the first time. Same twenty taps, same three nights, S.hundred unchanged.
+
+## Round 533: The Darkroom hides something in the silver
+The Darkroom made more fun. Pull a print when it's clear and it's sharp, as before. But leave it in past clear and, for a moment before it goes too dark, words glow up white through the silver: what the friends wrote on the back of each photo (WE SAVED YOUR SEAT, THIS ONE'S FOR REGIS, SAME TIME NEXT YEAR). Pull it right then and you catch it; Regis's last thought changes if you caught any. A gamble between a clean print and the message. S.darkroom and S.darkPrints unchanged; S.darkSecrets counts the messages caught; darkDebug gains secret().
