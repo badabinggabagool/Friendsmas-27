@@ -2862,4 +2862,7 @@ First of the diamond middles, made funnier at M's word, same beats and lengths. 
 The Snow Fort's lines, sharper: fruitcake sinks because fruitcake usually does, sarcastic clapping, somebody tell his carrot, pity aim, a fort that's mostly snow, the mitten from a snowman who won't be needing hands, and a leftover fruitcake that will outlive us all. Regis's last word stays as it was. Words only.
 
 ## Round 478: the shed, funnier
-Regis's Shed, sharper: a goose that snores like it pays rent, a crate that is just a crate, Regi, a goose that judges the key and bites by union rules then writes your name down, vintage dust, and a door that knows there's always a key. The mirror's quiet beats stay as they were. Words only. First diamond done.
+Regis's Shed, sharper: a goose that snores like it pays rent, a crate that is just a crate, a goose that judges the key and bites by union rules then writes your name down, vintage dust, and a door that knows there's always a key. The mirror's quiet beats stay as they were. Words only. First diamond done.
+
+## Round 479: the commercial, funnier
+Commercial Break, sharper: even here, ads; a TV that clicks off pleased with itself; the Skip ad button's last dodge now says Fine. Coward.; and skipping leaves the Jackpot King still talking somewhere. The ad itself was already the joke and stays. Words only.

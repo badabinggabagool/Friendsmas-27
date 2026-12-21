@@ -885,7 +885,7 @@ outro: Spotlight off. Stage folds away.
 # the rest of the ad and says "skipped".
 kind: A word from our sponsor
 title: Commercial Break
-story: A TV you didn't notice flickers on. "We'll be right back after these messages."
+story: A TV you didn't notice flickers on. "We'll be right back after these messages." Even here, ads.
 more: ...
 ad: king: Hi there! I'm the Jackpot King.
 ad: king: At Jackpot King Moving and Storage, we move anything. Pianos. Safes. Grown men in gold ties. No questions asked.
@@ -898,13 +898,13 @@ panel.balloon: I DIDN'T ASK | ABOUT THE | JAGUAR.
 panel.picture: A comic-book panel in red dots on yellow: a woman with blue hair and a single tear says, in a speech balloon, I didn't ask about the jaguar
 # Only if the golden monkey statue is in your bag: just before the last "ad" line.
 monkey: regis.thinks: It's in my bag. It's right here in my bag.
-end: The screen goes gold, then black, and the TV clicks off. Somewhere behind you, a door creaks open.
+end: The screen goes gold, then black. The TV clicks off, pleased with itself. Somewhere behind you, a door creaks open.
 wait: Skip ad in {n}
 skip: Skip ad
 dodge: Skip ad?
 dodge: Really?
-dodge: Fine.
-skipped: The ad cuts off mid-sentence and the TV goes dark. Somewhere behind you, a door creaks open.
+dodge: Fine. Coward.
+skipped: The ad cuts off mid-sentence. Somewhere, the Jackpot King is still talking. Behind you, a door creaks open.
 
 [mobile]
 # Between the commercial break and The Playroom: the earliest memory in the game. Regis at one, and
