@@ -1240,7 +1240,7 @@ picture.done: Striped lawn, lemonade, envelope
 # settling flat as the picture clears. No gold tie yet; he is fifteen.
 kind: Keep the picture clear
 title: The Antenna
-story: Fifteen. Saturday night. Monty Silver.
+story: Fifteen. Saturday night. Monty Silver. You are the antenna.
 ask: regis.thinks: Can't see it. Hear everything.
 keys: Couch shouts left, right.
 left: ◀ Left
@@ -1250,7 +1250,7 @@ bit: monty: She said yes. Audience, behave.
 bit: monty: Final answer? Take your time.
 react: Mom laughs. Dad too.
 react: Dad claps. Mom shushes.
-react: Both lean in.
+react: Both lean in. Nobody breathes on the rabbit ears.
 static.left: mom: Left. No—
 static.right: mom: Right. Your other—
 help: mom: There. Hold that.

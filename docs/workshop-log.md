@@ -2887,3 +2887,6 @@ The Paper Route, sharper: dawn, snow, five houses, then school, glamour; a curta
 
 ## Round 486: the lawn, funnier
 The Lawn, sharper: first job, first tan line; shirt clinging; a flowerpot you'll hear about; a gnome who forgives, barely; and a boombox the neighbours are informed of. Lemonade first, then money, stays. Words only.
+
+## Round 487: the antenna, funnier
+The Antenna, two lines: Saturday night, and you are the antenna; and when they lean in, nobody breathes on the rabbit ears. Mom's half-sentences were already the joke and stay. Words only. Fourth diamond done.
